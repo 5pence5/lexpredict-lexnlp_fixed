@@ -1,0 +1,837 @@
+{
+ "clauses": [
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "heading": "BACKGROUND",
+   "at": "6|BACKGROUND"
+  },
+  {
+   "id": "cR",
+   "label": "REMEDIAL ACTION",
+   "heading": "REMEDIAL ACTION",
+   "at": "20|REMEDIAL ACTION"
+  },
+  {
+   "id": "cI",
+   "label": "IMPLEMENTATION AND ENFORCEMENT",
+   "heading": "IMPLEMENTATION AND ENFORCEMENT",
+   "at": "31|IMPLEMENTATION AND ENFORCEMENT"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cB",
+   "at": "15|1. The ADA"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cB",
+   "at": "16|2. The City"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cB",
+   "at": "17|3. Under title"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cB",
+   "at": "18|4. Under title"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cB",
+   "at": "19|5. The subject"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cR",
+   "at": "21|6. Within 30"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cR",
+   "at": "22|7. Within 30"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cR",
+   "at": "24|8. The City"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cR",
+   "at": "25|9. In order"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cR",
+   "at": "26|10. In order"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cR",
+   "at": "27|11. In order"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cR",
+   "at": "28|12. In order"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cR",
+   "at": "29|13. In order"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cR",
+   "at": "30|14. In order"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cI",
+   "at": "32|15. At 60"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cI",
+   "at": "33|16. If at"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cI",
+   "at": "35|17. The Department"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cI",
+   "at": "37|18. Failure by"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cI",
+   "at": "38|19. In the event"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cI",
+   "at": "39|20. This Agreement"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cI",
+   "at": "40|21. The effective"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cI",
+   "at": "41|22. This Agreement"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cI",
+   "at": "43|23. This Agreement"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "United States"
+   ],
+   "at": "2|UNITED STATES OF AMERICA"
+  },
+  {
+   "id": "p2",
+   "name": "City of Wisconsin Dells, Wisconsin",
+   "kind": "public_body",
+   "role": "City",
+   "aliases": [
+    "CITY OF WISCONSIN DELLS, WISCONSIN",
+    "City of Wisconsin Dells",
+    "City"
+   ],
+   "at": "4|CITY OF WISCONSIN DELLS, WISCONSIN"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "DEPARTMENT OF JUSTICE",
+    "Department of Justice",
+    "U.S. Department of Justice",
+    "Department"
+   ],
+   "at": "7|United States Department of Justice"
+  },
+  {
+   "id": "p4",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": "11|Attorney General",
+   "note": "An office of the United States that is given a duty by name."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "7|ADA",
+   "meaning": "7|Americans with Disabilities Act of 1990"
+  },
+  {
+   "id": "d2",
+   "term": "7#2|Department",
+   "meaning": "7|United States Department of Justice",
+   "party": "p3"
+  },
+  {
+   "id": "d3",
+   "term": "7#2|City",
+   "meaning": "7|City of Wisconsin Dells, Wisconsin",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "8|DRS",
+   "meaning": "8|Disability Rights Section"
+  },
+  {
+   "id": "d5",
+   "term": "40|effective date",
+   "meaning": "40|the date of the last signature below"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "21|30 days"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "22|30 days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "24|30 days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "9",
+   "unit": "month",
+   "role": "deadline",
+   "at": "25|9 months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "26|6 months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "27|6 months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "deadline",
+   "at": "28|12 months"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "29|6 months"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "9",
+   "unit": "month",
+   "role": "deadline",
+   "at": "30|9 months"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "32|60"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "at": "32|180"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "360",
+   "unit": "day",
+   "role": "deadline",
+   "at": "32|360 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "36|30 days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "term",
+   "at": "43|two years"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": "58|_________________________"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": "65|______________________"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2001-02-07",
+   "role": "other",
+   "at": "66|February 7, 2001",
+   "note": "Stands alone after the signatures; looks like a web page date."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": "21|effective date of this Agreement",
+   "at": "21|Within 30 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "22|effective date of this Agreement",
+   "at": "22|Within 30 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "24|effective date of this Agreement",
+   "at": "24|within 30 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "25|effective date of this Agreement",
+   "at": "25|within 9 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "26|effective date of this Agreement",
+   "at": "26|within 6 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "27|effective date of this Agreement",
+   "at": "27|within 6 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "28|effective date of this Agreement",
+   "at": "28|within 12 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "29|effective date of this Agreement",
+   "at": "29|within 6 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "30|effective date of this Agreement",
+   "at": "30|within 9 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "times": [
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "anchor": "32|effective date of this Agreement",
+   "at": "32|At 60, 180, and 360 days after the effective date of this Agreement"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "anchor": "22|received",
+   "at": "22|on the same day as received"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "at": "23|on the same day"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "at": "24|in its next printing"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "33|promptly"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "36|date it provides notice to the City",
+   "at": "36|within 30 days of the date it provides notice to the City",
+   "note": "Sits inside the condition: the right to sue opens once this time has run."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "23|If the caller's concerns or questions cannot be handled promptly"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "33|If at any time the City desires >> any other reason"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "35|If the Department believes >> has been violated"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "36|If the Department is unable >> notice to the City"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "39|on request"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "13|agrees to refrain from",
+   "action": "13|undertaking further investigation",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "13|agrees to refrain from",
+   "action": "13|filing civil suit in this matter",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "21|will",
+   "action": "21|add a TTY/TDD telephone number >> administrative calls to the City",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|establish a written procedure >> as received",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l11"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "23|will",
+   "action": "23|require a City employee to speak >> the call-back",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The subject is 'the procedures'; the City has to write them that way."
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "24|will",
+   "action": "24|publish the non-emergency >> Internet web site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l13"
+   ],
+   "note": "Two places with different time limits, one act of publishing."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|complete the following actions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "The list of actions is missing from this text."
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "26|will",
+   "action": "26|complete the following actions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "The list of actions is missing from this text."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|complete the following actions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The list of actions is missing from this text."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "28|will",
+   "action": "28|complete the following actions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "The list of actions is missing from this text."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "29|will",
+   "action": "29|complete the following actions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The list of actions is missing from this text."
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|complete the following actions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The list of actions is missing from this text."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "32#1|will",
+   "action": "32|submit written reports >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "32#2|will",
+   "action": "32|include photographs >> adopted policies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|notify the Department in writing >> the proposed modification",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "35|may",
+   "action": "35|review compliance with this Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "35#1|will",
+   "action": "35|notify the City in writing",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "35#2|will",
+   "action": "35|attempt to resolve the issue or issues in good faith",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "36|may",
+   "action": "36|institute a civil action >> appropriate Federal court",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "39|will",
+   "action": "39|be provided to any person",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "at": "35|this Agreement or any portion of it has been violated",
+   "norm": "n19"
+  }
+ ],
+ "end": "44|For the United States",
+ "notes": "Paragraph 19 says all terms become enforceable in court if the City is late. Nobody has to act, so it is not a norm and has no consequence record."
+}

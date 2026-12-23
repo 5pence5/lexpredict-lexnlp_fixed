@@ -8,15 +8,17 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
-from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_PT, Locale
+from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_ES, LANG_PT, Locale
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
 from lexnlp.extract.de.amounts import get_amount_annotations as get_amount_annotations_de
 from lexnlp.extract.en.amounts import get_amount_annotations as get_amount_annotations_en
+from lexnlp.extract.es.amounts import get_amount_annotations as get_amount_annotations_es
 from lexnlp.extract.pt.amounts import get_amount_annotations as get_amount_annotations_pt
 
 ROUTINE_BY_LOCALE = {
     LANG_EN.code: get_amount_annotations_en,
     LANG_DE.code: get_amount_annotations_de,
+    LANG_ES.code: get_amount_annotations_es,
     LANG_PT.code: get_amount_annotations_pt,
 }
 
@@ -46,6 +48,9 @@ def get_amount_annotations(
     # of four. Always pass by name.
     if language == LANG_DE.code:
         yield from routine(text=text, float_digits=float_digits, return_sources=extended_sources)
+    elif language == LANG_ES.code:
+        # the separators of numbers depend on the country
+        yield from routine(text=text, float_digits=float_digits, region=locale[3:].upper() or None)
     elif language == LANG_PT.code:
         yield from routine(text=text, float_digits=float_digits)
     else:

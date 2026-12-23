@@ -1,0 +1,369 @@
+us	us-ucc	Uniform Commercial Code	U.C.C. § {section}	\d{1,2}[A-Z]?-\d{3}[A-Z]?	
+us-ak	us-ak-admin	Alaska Administrative Code	Alaska Admin. Code tit. {title}, § {section}	\d{2,3}\.\d{3}	https://www.akleg.gov/basis/aac.asp?media=print&secStart={title}.{section}&secEnd={title}.{section}
+us-ak	us-ak-const	Constitution of Alaska	Alaska Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ak	us-ak-stat	Alaska Statutes	Alaska Stat. § {section}	\d{1,3}[A-Z]?\.\d{1,3}[A-Z]?\.\d{3,4}[A-Z]?	https://www.akleg.gov/basis/statutes.asp?media=print&secStart={section}&secEnd={section}
+us-al	us-al-admin	Alabama Administrative Code	Ala. Admin. Code r. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-al	us-al-code	Code of Alabama	Ala. Code § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-al	us-al-const	Constitution of Alabama	Ala. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ar	us-ar-admin	Code of Arkansas Rules	{title} Ark. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ar	us-ar-code	Arkansas Code	Ark. Code Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-ar	us-ar-const	Constitution of Arkansas	Ark. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-as	us-as-admin	American Samoa Administrative Code	Am. Samoa Admin. Code § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-as	us-as-code	American Samoa Code	Am. Samoa Code Ann. § {section}	\d{1,2}\.\d{3,4}	
+us-as	us-as-const	Constitution of American Samoa	Am. Samoa Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-az	us-az-admin	Arizona Administrative Code	Ariz. Admin. Code § {section}	R\d{1,2}-\d{1,2}(?:\.\d)?-[A-Z]?\d{1,5}(?:\.\d{2})?	
+us-az	us-az-const	Constitution of Arizona	Ariz. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	https://www.azleg.gov/const/{title}/{section}.htm
+us-az	us-az-rs	Arizona Revised Statutes	Ariz. Rev. Stat. § {section}	\d{1,2}-\d{1,5}(?:[A-Z]\d{3})?(?:\.\d{2})?	https://www.azleg.gov/ars/{1}/{2:05}.htm
+us-ca	us-ca-bpc	California Business and Professions Code	Cal. Bus. & Prof. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-ccp	California Code of Civil Procedure	Cal. Civ. Proc. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-ccr	California Code of Regulations	Cal. Code Regs. tit. {title}, § {section}	\d{1,6}(?:[-.]\d{1,5}){0,4}[a-z]{0,2}	
+us-ca	us-ca-civ	California Civil Code	Cal. Civ. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-com	California Commercial Code	Cal. Com. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-const	Constitution of California	Cal. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ca	us-ca-corp	California Corporations Code	Cal. Corp. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-edc	California Education Code	Cal. Educ. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-elec	California Elections Code	Cal. Elec. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-evid	California Evidence Code	Cal. Evid. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-fac	California Food and Agricultural Code	Cal. Food & Agric. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-fam	California Family Code	Cal. Fam. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-fgc	California Fish and Game Code	Cal. Fish & Game Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-fin	California Financial Code	Cal. Fin. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-gov	California Government Code	Cal. Gov't Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-hnc	California Harbors and Navigation Code	Cal. Harb. & Nav. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-hsc	California Health and Safety Code	Cal. Health & Safety Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-ins	California Insurance Code	Cal. Ins. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-lab	California Labor Code	Cal. Lab. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-mvc	California Military and Veterans Code	Cal. Mil. & Vet. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-pcc	California Public Contract Code	Cal. Pub. Cont. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-pen	California Penal Code	Cal. Penal Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-prc	California Public Resources Code	Cal. Pub. Res. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-prob	California Probate Code	Cal. Prob. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-puc	California Public Utilities Code	Cal. Pub. Util. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-rtc	California Revenue and Taxation Code	Cal. Rev. & Tax. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-shc	California Streets and Highways Code	Cal. Sts. & High. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-uic	California Unemployment Insurance Code	Cal. Unemp. Ins. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-veh	California Vehicle Code	Cal. Veh. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-wat	California Water Code	Cal. Water Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-ca	us-ca-wic	California Welfare and Institutions Code	Cal. Welf. & Inst. Code § {section}	\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}	
+us-co	us-co-admin	Colorado Code of Regulations	{title} Colo. Code Regs. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-co	us-co-const	Constitution of Colorado	Colo. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-co	us-co-rs	Colorado Revised Statutes	Colo. Rev. Stat. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-ct	us-ct-admin	Regulations of Connecticut State Agencies	Conn. Agencies Regs. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ct	us-ct-const	Constitution of Connecticut	Conn. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ct	us-ct-gs	General Statutes of Connecticut	Conn. Gen. Stat. § {section}	\d{1,3}[A-Za-z]{0,2}(?:\.\d)?(?:-\d{1,5}[A-Za-z]{0,2}(?:\.\d{1,4})?){1,3}	
+us-cz	us-cz-code	Panama Canal Code	C.Z. Code tit. {title}, § {section}	\d{1,5}[A-Za-z]{0,3}(?:[-.]\d{1,4}[A-Za-z]{0,2}){0,3}	
+us-dc	us-dc-admin	District of Columbia Municipal Regulations	D.C. Mun. Regs. tit. {title}, § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-dc	us-dc-code	District of Columbia Official Code	D.C. Code § {section}	\d{1,2}[A-Z]?(?:-\d{1,5}[a-z]?|:\d{1,2}[A-Z]?-\d{3}[a-z]?)(?:\.\d{1,3}[a-z]?)?	https://code.dccouncil.gov/us/dc/council/code/sections/{section}
+us-de	us-de-admin	Delaware Administrative Code	{title} Del. Admin. Code § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-de	us-de-code	Delaware Code	Del. Code Ann. tit. {title}, § {section}	\d{1,5}[A-Z]{0,2}(?:-\d{1,4}[A-Z]?)?	
+us-de	us-de-const	Constitution of Delaware	Del. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-fl	us-fl-admin	Florida Administrative Code	Fla. Admin. Code Ann. r. {section}	\d{1,2}[A-Z]{0,3}\d{0,3}-\d{1,3}\.\d{3,6}	https://flrules.org/gateway/ruleno.asp?id={section}
+us-fl	us-fl-const	Constitution of Florida	Fla. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-fl	us-fl-stat	Florida Statutes	Fla. Stat. § {section}	\d{1,4}\.\d{1,5}[a-z]?	https://www.flsenate.gov/Laws/Statutes/2026/{section}
+us-ga	us-ga-admin	Rules and Regulations of the State of Georgia	Ga. Comp. R. & Regs. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ga	us-ga-code	Official Code of Georgia	Ga. Code Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-ga	us-ga-const	Constitution of Georgia	Ga. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-gu	us-gu-admin	Administrative Rules and Regulations of the Government of Guam	{title} Guam Admin. R. & Regs. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-gu	us-gu-gca	Guam Code	{title} Guam Code Ann. § {section}	\d{1,5}[A-Za-z]{0,3}(?:[-.]\d{1,4}[A-Za-z]{0,2}){0,3}	
+us-hi	us-hi-admin	Hawaii Administrative Rules	Haw. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-hi	us-hi-const	Constitution of Hawaii	Haw. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-hi	us-hi-rs	Hawaii Revised Statutes	Haw. Rev. Stat. § {section}	\d{1,3}[A-Z]{0,2}(?:-\d{1,4}|:\d{1,2}[A-Z]?-\d{3})(?:\.\d{1,3})?[A-Z]?	
+us-ia	us-ia-admin	Iowa Administrative Code	Iowa Admin. Code r. {title}-{section}	\d{1,3}[A-Z]?\.\d{1,3}	https://www.legis.iowa.gov/docs/iac/rule/{title}.{section}.pdf
+us-ia	us-ia-code	Code of Iowa	Iowa Code § {section}	\d{1,3}[A-Z]{0,2}\.\d{1,5}[A-Z]{0,2}	https://www.legis.iowa.gov/docs/code/{section}.pdf
+us-ia	us-ia-const	Constitution of Iowa	Iowa Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-id	us-id-admin	Idaho Administrative Code	Idaho Admin. Code r. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-id	us-id-code	Idaho Code	Idaho Code § {section}	\d{1,3}[A-Za-z]{0,2}(?:\.\d)?(?:-\d{1,5}[A-Za-z]{0,2}(?:\.\d{1,4})?){1,3}	
+us-id	us-id-const	Constitution of Idaho	Idaho Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-il	us-il-admin	Illinois Administrative Code	Ill. Admin. Code tit. {title}, § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-il	us-il-const	Constitution of Illinois	Ill. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-il	us-il-ilcs	Illinois Compiled Statutes	{title} Ill. Comp. Stat. {section}	\d{1,4}(?:\.\d)?/\d{1,4}[A-Za-z]{0,2}(?:[-.]\d{1,4}[A-Za-z]?){0,3}	
+us-in	us-in-admin	Indiana Administrative Code	{title} Ind. Admin. Code {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-in	us-in-code	Indiana Code	Ind. Code § {section}	\d{1,2}-\d{1,2}(?:\.\d{1,2})?-\d{1,3}(?:\.\d{1,2})?-\d{1,3}(?:\.\d{1,2})?	
+us-in	us-in-const	Constitution of Indiana	Ind. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ks	us-ks-admin	Kansas Administrative Regulations	Kan. Admin. Regs. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ks	us-ks-const	Constitution of Kansas	Kan. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ks	us-ks-sa	Kansas Statutes	Kan. Stat. Ann. § {section}	\d{1,2}[a-z]?-(?:\d{1,2}[a-z]?-)?\d{1,3}(?:,\d{3})?[a-z]{0,2}	
+us-ky	us-ky-admin	Kentucky Administrative Regulations	{title} Ky. Admin. Regs. {section}	\d{1,3}:\d{3}[EP]?	https://apps.legislature.ky.gov/law/kar/titles/{title:03}/{1:03}/{2:03}/
+us-ky	us-ky-const	Constitution of Kentucky	Ky. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ky	us-ky-krs	Kentucky Revised Statutes	Ky. Rev. Stat. Ann. § {section}	\d{1,3}[A-Z]?\.\d{1,2}[A-Z]?-?\d{1,4}	
+us-la	us-la-admin	Louisiana Administrative Code	La. Admin. Code tit. {title}, § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-la	us-la-cc	Louisiana Civil Code	La. Civ. Code Ann. art. {section}	\d{1,4}(?:\.\d{1,3})?[A-Z]?	
+us-la	us-la-ccp	Louisiana Code of Civil Procedure	La. Code Civ. Proc. Ann. art. {section}	\d{1,4}(?:\.\d{1,3})?[A-Z]?	
+us-la	us-la-ccrp	Louisiana Code of Criminal Procedure	La. Code Crim. Proc. Ann. art. {section}	\d{1,4}(?:\.\d{1,3})?[A-Z]?	
+us-la	us-la-ce	Louisiana Code of Evidence	La. Code Evid. Ann. art. {section}	\d{1,4}(?:\.\d{1,3})?[A-Z]?	
+us-la	us-la-chc	Louisiana Children's Code	La. Child. Code Ann. art. {section}	\d{1,4}(?:\.\d{1,3})?[A-Z]?	
+us-la	us-la-const	Constitution of Louisiana	La. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-la	us-la-rs	Louisiana Revised Statutes	La. Stat. Ann. § {section}	\d{1,2}:(?:\d{1,2}[A-Z]?-\d{3}|\d{1,5}(?:\.\d{1,3}){0,3})	
+us-ma	us-ma-admin	Code of Massachusetts Regulations	{title} Mass. Code Regs. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ma	us-ma-const	Constitution of Massachusetts	Mass. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ma	us-ma-gl	General Laws of Massachusetts	Mass. Gen. Laws ch. {title}, § {section}	\d{1,3}[A-Z]{0,2}(?:-\d{3}[A-Z]?|\.\d{2})?(?:\s?[¼½¾])?	https://malegislature.gov/Laws/GeneralLaws/Chapter{title}/Section{section}
+us-md	us-md-admin	Code of Maryland Regulations	Md. Code Regs. {section}	\d{2}[A-Z]?\.\d{2}[A-Z]?\.\d{2}[A-Z]?\.\d{2}(?:-\d{1,2})?[A-Z]?	
+us-md	us-md-const	Constitution of Maryland	Md. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-md	us-md-gab	Maryland Code, Alcoholic Beverages and Cannabis	Md. Code Ann., Al. Bev. & Cannabis § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gab&section={section}
+us-md	us-md-gag	Maryland Code, Agriculture	Md. Code Ann., Agric. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gag&section={section}
+us-md	us-md-gbo	Maryland Code, Business Occupations and Professions	Md. Code Ann., Bus. Occ. & Prof. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gbo&section={section}
+us-md	us-md-gbr	Maryland Code, Business Regulation	Md. Code Ann., Bus. Reg. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gbr&section={section}
+us-md	us-md-gca	Maryland Code, Corporations and Associations	Md. Code Ann., Corps. & Ass'ns § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section={section}
+us-md	us-md-gcj	Maryland Code, Courts and Judicial Proceedings	Md. Code Ann., Cts. & Jud. Proc. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section={section}
+us-md	us-md-gcl	Maryland Code, Commercial Law	Md. Code Ann., Com. Law § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section={section}
+us-md	us-md-gcp	Maryland Code, Criminal Procedure	Md. Code Ann., Crim. Proc. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcp&section={section}
+us-md	us-md-gcr	Maryland Code, Criminal Law	Md. Code Ann., Crim. Law § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section={section}
+us-md	us-md-gcs	Maryland Code, Correctional Services	Md. Code Ann., Corr. Servs. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcs&section={section}
+us-md	us-md-gec	Maryland Code, Economic Development	Md. Code Ann., Econ. Dev. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gec&section={section}
+us-md	us-md-ged	Maryland Code, Education	Md. Code Ann., Educ. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ged&section={section}
+us-md	us-md-gel	Maryland Code, Election Law	Md. Code Ann., Elec. Law § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gel&section={section}
+us-md	us-md-gen	Maryland Code, Environment	Md. Code Ann., Envir. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gen&section={section}
+us-md	us-md-get	Maryland Code, Estates and Trusts	Md. Code Ann., Est. & Trusts § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=get&section={section}
+us-md	us-md-gfi	Maryland Code, Financial Institutions	Md. Code Ann., Fin. Inst. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfi&section={section}
+us-md	us-md-gfl	Maryland Code, Family Law	Md. Code Ann., Fam. Law § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section={section}
+us-md	us-md-ggp	Maryland Code, General Provisions	Md. Code Ann., Gen. Prov. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ggp&section={section}
+us-md	us-md-ghg	Maryland Code, Health-General	Md. Code Ann., Health-Gen. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section={section}
+us-md	us-md-gho	Maryland Code, Health Occupations	Md. Code Ann., Health Occ. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gho&section={section}
+us-md	us-md-ghs	Maryland Code, Housing and Community Development	Md. Code Ann., Hous. & Cmty. Dev. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghs&section={section}
+us-md	us-md-ghu	Maryland Code, Human Services	Md. Code Ann., Hum. Servs. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghu&section={section}
+us-md	us-md-gin	Maryland Code, Insurance	Md. Code Ann., Ins. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gin&section={section}
+us-md	us-md-gle	Maryland Code, Labor and Employment	Md. Code Ann., Lab. & Empl. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section={section}
+us-md	us-md-glg	Maryland Code, Local Government	Md. Code Ann., Local Gov't § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glg&section={section}
+us-md	us-md-glu	Maryland Code, Land Use	Md. Code Ann., Land Use § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=glu&section={section}
+us-md	us-md-gnr	Maryland Code, Natural Resources	Md. Code Ann., Nat. Res. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gnr&section={section}
+us-md	us-md-gps	Maryland Code, Public Safety	Md. Code Ann., Pub. Safety § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gps&section={section}
+us-md	us-md-gpu	Maryland Code, Public Utilities	Md. Code Ann., Pub. Util. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section={section}
+us-md	us-md-grp	Maryland Code, Real Property	Md. Code Ann., Real Prop. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section={section}
+us-md	us-md-gsf	Maryland Code, State Finance and Procurement	Md. Code Ann., State Fin. & Proc. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gsf&section={section}
+us-md	us-md-gsg	Maryland Code, State Government	Md. Code Ann., State Gov't § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gsg&section={section}
+us-md	us-md-gsp	Maryland Code, State Personnel and Pensions	Md. Code Ann., State Pers. & Pens. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gsp&section={section}
+us-md	us-md-gtg	Maryland Code, Tax-General	Md. Code Ann., Tax-Gen. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section={section}
+us-md	us-md-gtp	Maryland Code, Tax-Property	Md. Code Ann., Tax-Prop. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtp&section={section}
+us-md	us-md-gtr	Maryland Code, Transportation	Md. Code Ann., Transp. § {section}	\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?	https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section={section}
+us-me	us-me-admin	Code of Maine Rules	{title} Me. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-me	us-me-const	Constitution of Maine	Me. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-me	us-me-stat	Maine Revised Statutes	Me. Rev. Stat. Ann. tit. {title}, § {section}	\d{1,5}(?:-[A-Z]{1,3}|-\d{1,4})?	https://www.mainelegislature.org/legis/statutes/{title}/title{title}sec{section}.html
+us-mi	us-mi-admin	Michigan Administrative Code	Mich. Admin. Code r. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-mi	us-mi-const	Constitution of Michigan	Mich. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-mi	us-mi-mcl	Michigan Compiled Laws	Mich. Comp. Laws § {section}	\d{1,3}\.\d{1,5}[a-z]{0,3}	https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-{1}-{2}
+us-mn	us-mn-admin	Minnesota Rules	Minn. R. {section}	\d{4}\.\d{4}	https://www.revisor.mn.gov/rules/{section}/
+us-mn	us-mn-const	Constitution of Minnesota	Minn. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-mn	us-mn-stat	Minnesota Statutes	Minn. Stat. § {section}	\d{1,3}[A-Z]{0,2}\.(?:\d{1,2}[A-Z]?-)?\d{2,4}	https://www.revisor.mn.gov/statutes/cite/{section}
+us-mo	us-mo-admin	Missouri Code of State Regulations	Mo. Code Regs. Ann. tit. {title}, § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-mo	us-mo-const	Constitution of Missouri	Mo. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-mo	us-mo-rs	Missouri Revised Statutes	Mo. Rev. Stat. § {section}	\d{1,3}\.(?:\d{1,2}[A-Z]?-)?\d{3,4}(?:\.\d)?	https://revisor.mo.gov/main/OneSection.aspx?section={section}
+us-mp	us-mp-admin	Northern Mariana Islands Administrative Code	{title} N. Mar. I. Admin. Code § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-mp	us-mp-cmc	Commonwealth Code (Northern Mariana Islands)	{title} N. Mar. I. Code § {section}	\d{3,5}[a-z]?	https://cnmilaw.org/pdf/cmc_section/T{title}/{section}.pdf
+us-mp	us-mp-const	Constitution of Northern Mariana Islands	N. Mar. I. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ms	us-ms-admin	Mississippi Administrative Code	{title} Miss. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ms	us-ms-code	Mississippi Code of 1972	Miss. Code Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-ms	us-ms-const	Constitution of Mississippi	Miss. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-mt	us-mt-admin	Administrative Rules of Montana	Mont. Admin. R. {section}	\d{1,2}\.\d{1,3}\.\d{1,5}[A-Z]?	
+us-mt	us-mt-code	Montana Code	Mont. Code Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-mt	us-mt-const	Constitution of Montana	Mont. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-nc	us-nc-admin	North Carolina Administrative Code	{title} N.C. Admin. Code {section}	(?:\d{1,3}[A-Z]? ?)?\.\d{4}	
+us-nc	us-nc-const	Constitution of North Carolina	N.C. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-nc	us-nc-gs	General Statutes of North Carolina	N.C. Gen. Stat. § {section}	\d{1,3}[A-Z]?-\d{1,5}[A-Z]?(?:[-.]\d{1,4}[A-Z]?){0,2}	https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_{1}/GS_{section}.html
+us-nd	us-nd-admin	North Dakota Administrative Code	N.D. Admin. Code {section}	\d{1,3}(?:\.\d)?(?:-\d{2}(?:\.\d{1,2})?){2,3}	https://ndlegis.gov/information/acdata/pdf/{1}-{2}-{3}.pdf
+us-nd	us-nd-cc	North Dakota Century Code	N.D. Cent. Code § {section}	\d{1,2}(?:\.\d)?-\d{2}(?:\.\d{1,2})?-\d{2,3}(?:\.\d{1,2})?	https://ndlegis.gov/cencode/t{1:02}c{2:02}.html
+us-nd	us-nd-const	Constitution of North Dakota	N.D. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ne	us-ne-admin	Nebraska Administrative Code	{title} Neb. Admin. Code § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ne	us-ne-const	Constitution of Nebraska	Neb. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ne	us-ne-stat	Revised Statutes of Nebraska	Neb. Rev. Stat. § {section}	\d{1,2}-\d{1,5}(?:,\d{3})?(?:\.\d{2})?	https://nebraskalegislature.gov/laws/statutes.php?statute={section}
+us-ne	us-ne-ucc	Nebraska Uniform Commercial Code	Neb. U.C.C. § {section}	\d{1,2}[A-Z]?-\d{3}[A-Z]?	https://nebraskalegislature.gov/laws/ucc.php?code={section}
+us-nh	us-nh-admin	New Hampshire Code of Administrative Rules	N.H. Code Admin. R. Ann. {title} {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-nh	us-nh-const	Constitution of New Hampshire	N.H. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-nh	us-nh-rsa	New Hampshire Revised Statutes	N.H. Rev. Stat. Ann. § {section}	\d{1,3}(?:-[A-Z]{1,2})?:(?:\d{1,2}[A-Z]?-)?\d{1,4}(?:\.\d{1,2})?(?:-[a-z]{1,2})?	
+us-nj	us-nj-admin	New Jersey Administrative Code	N.J. Admin. Code § {section}	\d{1,2}[A-Z]{0,2}:\d{1,3}[A-Z]{0,2}-\d{1,3}[A-Z]?(?:\.\d{1,3}[A-Z]?)?	
+us-nj	us-nj-const	Constitution of New Jersey	N.J. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-nj	us-nj-stat	New Jersey Statutes	N.J. Stat. Ann. § {section}	\d{1,2}[A-Z]?:\d{1,3}[A-Z]{0,2}-\d{1,4}(?:\.\d{1,3})?[a-z]{0,2}	
+us-nm	us-nm-admin	New Mexico Administrative Code	N.M. Code R. § {section}	\d{1,2}(?:\.\d{1,4}){1,3}	
+us-nm	us-nm-const	Constitution of New Mexico	N.M. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-nm	us-nm-stat	New Mexico Statutes	N.M. Stat. Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-nn	us-nn-code	Navajo Nation Code	Navajo Nation Code Ann. tit. {title}, § {section}	\d{1,5}[A-Za-z]{0,3}(?:[-.]\d{1,4}[A-Za-z]{0,2}){0,3}	
+us-nv	us-nv-admin	Nevada Administrative Code	Nev. Admin. Code § {section}	\d{1,3}[A-Z]?\.\d{1,7}	https://www.leg.state.nv.us/nac/nac-{1:03}.html
+us-nv	us-nv-const	Constitution of Nevada	Nev. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-nv	us-nv-rs	Nevada Revised Statutes	Nev. Rev. Stat. § {section}	\d{1,3}[A-Z]?\.\d{1,7}	https://www.leg.state.nv.us/nrs/nrs-{1:03}.html
+us-ny	us-ny-abc	New York Alcoholic Beverage Control Law	N.Y. Alco. Bev. Cont. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-abp	New York Abandoned Property Law	N.Y. Aband. Prop. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-aca	New York Arts and Cultural Affairs Law	N.Y. Arts & Cult. Aff. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-acg	New York Alternative County Government Law	N.Y. Alt. County Gov't Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-agm	New York Agriculture and Markets Law	N.Y. Agric. & Mkts. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-bnk	New York Banking Law	N.Y. Banking Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/BNK/{section}
+us-ny	us-ny-bsc	New York Business Corporation Law	N.Y. Bus. Corp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/BSC/{section}
+us-ny	us-ny-bvo	New York Benevolent Orders Law	N.Y. Ben. Ord. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-cal	New York Canal Law	N.Y. Canal Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-can	New York Cannabis Law	N.Y. Cannabis Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-cco	New York Cooperative Corporations Law	N.Y. Coop. Corp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-cnt	New York County Law	N.Y. County Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-com	New York Economic Development Law	N.Y. Econ. Dev. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-const	Constitution of New York	N.Y. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ny	us-ny-cor	New York Correction Law	N.Y. Correct. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-cpl	New York Criminal Procedure Law	N.Y. Crim. Proc. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/CPL/{section}
+us-ny	us-ny-cta	New York Court of Claims Act	N.Y. Ct. Cl. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-cvp	New York Civil Practice Law and Rules	N.Y. C.P.L.R. {section}	R?\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/CVP/{section}
+us-ny	us-ny-cvr	New York Civil Rights Law	N.Y. Civ. Rights Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/CVR/{section}
+us-ny	us-ny-cvs	New York Civil Service Law	N.Y. Civ. Serv. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-dcd	New York Debtor and Creditor Law	N.Y. Debt. & Cred. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/DCD/{section}
+us-ny	us-ny-dom	New York Domestic Relations Law	N.Y. Dom. Rel. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/DOM/{section}
+us-ny	us-ny-edn	New York Education Law	N.Y. Educ. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-edp	New York Eminent Domain Procedure Law	N.Y. Em. Dom. Proc. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-eld	New York Elder Law	N.Y. Elder Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-eln	New York Election Law	N.Y. Elec. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-eml	New York Employers' Liability Law	N.Y. Empl'rs Liab. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-eng	New York Energy Law	N.Y. Energy Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-env	New York Environmental Conservation Law	N.Y. Envtl. Conserv. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ept	New York Estates, Powers and Trusts Law	N.Y. Est. Powers & Trusts Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/EPT/{section}
+us-ny	us-ny-exc	New York Executive Law	N.Y. Exec. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/EXC/{section}
+us-ny	us-ny-fct	New York Family Court Act	N.Y. Fam. Ct. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-fis	New York Financial Services Law	N.Y. Fin. Serv. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/FIS/{section}
+us-ny	us-ny-gas	New York General Associations Law	N.Y. Gen. Ass'ns Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-gbs	New York General Business Law	N.Y. Gen. Bus. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/GBS/{section}
+us-ny	us-ny-gcn	New York General Construction Law	N.Y. Gen. Constr. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-gct	New York General City Law	N.Y. Gen. City Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-gmu	New York General Municipal Law	N.Y. Gen. Mun. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/GMU/{section}
+us-ny	us-ny-gob	New York General Obligations Law	N.Y. Gen. Oblig. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/GOB/{section}
+us-ny	us-ny-hay	New York Highway Law	N.Y. High. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ind	New York Indian Law	N.Y. Indian Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-isc	New York Insurance Law	N.Y. Ins. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/ISC/{section}
+us-ny	us-ny-jud	New York Judiciary Law	N.Y. Jud. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-lab	New York Labor Law	N.Y. Lab. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/LAB/{section}
+us-ny	us-ny-leg	New York Legislative Law	N.Y. Legis. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-lfn	New York Local Finance Law	N.Y. Local Fin. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-lie	New York Lien Law	N.Y. Lien Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/LIE/{section}
+us-ny	us-ny-llc	New York Limited Liability Company Law	N.Y. Ltd. Liab. Co. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/LLC/{section}
+us-ny	us-ny-mdw	New York Multiple Dwelling Law	N.Y. Mult. Dwell. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-mhr	New York Municipal Home Rule Law	N.Y. Mun. Home Rule Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-mhy	New York Mental Hygiene Law	N.Y. Mental Hyg. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-mil	New York Military Law	N.Y. Mil. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-mre	New York Multiple Residence Law	N.Y. Mult. Resid. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-nav	New York Navigation Law	N.Y. Nav. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-nca	New York City Civil Court Act	N.Y. City Civ. Ct. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ncc	New York City Criminal Court Act	N.Y. City Crim. Ct. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-npc	New York Not-for-Profit Corporation Law	N.Y. Not-for-Profit Corp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/NPC/{section}
+us-ny	us-ny-nycrr	New York Codes, Rules and Regulations	N.Y. Comp. Codes R. & Regs. tit. {title}, § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ny	us-ny-occ	New York Code of Criminal Procedure (repealed)	N.Y. Code Crim. Proc. § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-par	New York Parks, Recreation and Historic Preservation Law	N.Y. Parks Rec. & Hist. Preserv. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pba	New York Public Authorities Law	N.Y. Pub. Auth. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pbb	New York Public Buildings Law	N.Y. Pub. Bldgs. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pbg	New York Public Housing Law	N.Y. Pub. Hous. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pbh	New York Public Health Law	N.Y. Pub. Health Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/PBH/{section}
+us-ny	us-ny-pbl	New York Public Lands Law	N.Y. Pub. Lands Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pbo	New York Public Officers Law	N.Y. Pub. Off. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pbs	New York Public Service Law	N.Y. Pub. Serv. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-pen	New York Penal Law	N.Y. Penal Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/PEN/{section}
+us-ny	us-ny-pep	New York Personal Property Law	N.Y. Pers. Prop. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/PEP/{section}
+us-ny	us-ny-pml	New York Racing, Pari-Mutuel Wagering and Breeding Law	N.Y. Rac. Pari-Mut. Wag. & Breed. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ppd	New York State Printing and Public Documents Law	N.Y. State Print. & Pub. Docs. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ptr	New York Partnership Law	N.Y. P'ship Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/PTR/{section}
+us-ny	us-ny-pvh	New York Private Housing Finance Law	N.Y. Priv. Hous. Fin. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-rat	New York Rapid Transit Law	N.Y. Rapid Trans. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-rco	New York Religious Corporations Law	N.Y. Relig. Corp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-rel	New York Rural Electric Cooperative Law	N.Y. Rural Elec. Coop. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-rpa	New York Real Property Actions and Proceedings Law	N.Y. Real Prop. Acts. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/RPA/{section}
+us-ny	us-ny-rpp	New York Real Property Law	N.Y. Real Prop. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/RPP/{section}
+us-ny	us-ny-rpt	New York Real Property Tax Law	N.Y. Real Prop. Tax Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-rrd	New York Railroad Law	N.Y. R.R. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-rss	New York Retirement and Social Security Law	N.Y. Retire. & Soc. Sec. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-sap	New York State Administrative Procedure Act	N.Y. A.P.A. § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-scc	New York Second Class Cities Law	N.Y. Second Class Cities Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-scp	New York Surrogate's Court Procedure Act	N.Y. Surr. Ct. Proc. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-slg	New York Statute of Local Governments	N.Y. Stat. of Local Gov'ts § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-sos	New York Social Services Law	N.Y. Soc. Serv. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-stf	New York State Finance Law	N.Y. State Fin. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/STF/{section}
+us-ny	us-ny-stl	New York State Law	N.Y. State Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-stt	New York State Technology Law	N.Y. State Tech. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-swc	New York Soil and Water Conservation Districts Law	N.Y. Soil & Water Conserv. Dist. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-tax	New York Tax Law	N.Y. Tax Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/TAX/{section}
+us-ny	us-ny-tcp	New York Transportation Corporations Law	N.Y. Transp. Corp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-tra	New York Transportation Law	N.Y. Transp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-twn	New York Town Law	N.Y. Town Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ucc	New York Uniform Commercial Code	N.Y. U.C.C. § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/UCC/{section}
+us-ny	us-ny-ucl	New York Unconsolidated Laws	N.Y. Unconsol. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-uct	New York Uniform City Court Act	N.Y. Uniform City Ct. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-udc	New York Uniform District Court Act	N.Y. Uniform Dist. Ct. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-ujc	New York Uniform Justice Court Act	N.Y. Uniform Just. Ct. Act § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-vat	New York Vehicle and Traffic Law	N.Y. Veh. & Traf. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/VAT/{section}
+us-ny	us-ny-vaw	New York Volunteer Ambulance Workers' Benefit Law	N.Y. Vol. Ambul. Workers' Ben. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-vet	New York Veterans' Services Law	N.Y. Veterans' Services Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-vil	New York Village Law	N.Y. Village Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-vol	New York Volunteer Firefighters' Benefit Law	N.Y. Vol. Fire. Ben. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	
+us-ny	us-ny-wkc	New York Workers' Compensation Law	N.Y. Workers' Comp. Law § {section}	\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}	https://www.nysenate.gov/legislation/laws/WKC/{section}
+us-oh	us-oh-admin	Ohio Administrative Code	Ohio Admin. Code {section}	\d{3,4}(?::\d{1,2})?(?:-\d{1,3}){2,4}(?:\.\d{1,3})?	https://codes.ohio.gov/ohio-administrative-code/rule-{section}
+us-oh	us-oh-const	Constitution of Ohio	Ohio Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	https://codes.ohio.gov/ohio-constitution/section-{title}.{section}
+us-oh	us-oh-rc	Ohio Revised Code	Ohio Rev. Code Ann. § {section}	\d{3,4}\.\d{1,5}	https://codes.ohio.gov/ohio-revised-code/section-{section}
+us-ok	us-ok-admin	Oklahoma Administrative Code	Okla. Admin. Code § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ok	us-ok-const	Constitution of Oklahoma	Okla. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ok	us-ok-stat	Oklahoma Statutes	Okla. Stat. tit. {title}, § {section}	\d{1,5}[A-Z]{0,2}(?:[-.]\d{1,4}[A-Z]{0,2}){0,3}	
+us-or	us-or-admin	Oregon Administrative Rules	Or. Admin. R. {section}	\d{3}-\d{3}-\d{4}	https://secure.sos.state.or.us/oard/view.action?ruleNumber={section}
+us-or	us-or-const	Constitution of Oregon	Or. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-or	us-or-ors	Oregon Revised Statutes	Or. Rev. Stat. § {section}	\d{1,3}[A-Z]?\.\d{3,4}	https://www.oregonlegislature.gov/bills_laws/ors/ors{1:03}.html
+us-pa	us-pa-admin	Pennsylvania Code	{title} Pa. Code § {section}	\d{1,4}[a-z]?\.\d{1,4}[a-z]{0,2}	https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/{title:03}/chapter{1}/s{section}.html
+us-pa	us-pa-const	Constitution of Pennsylvania	Pa. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-pa	us-pa-cs	Pennsylvania Consolidated Statutes	{title} Pa. Cons. Stat. § {section}	\d{1,5}[A-Z]?(?:\d{3})?(?:\.\d{1,3})?	
+us-pa	us-pa-ps	Pennsylvania Statutes	{title} Pa. Stat. § {section}	\d{1,5}(?:-\d{1,4})?(?:\.\d{1,3})?[a-z]?	
+us-pr	us-pr-const	Constitution of Puerto Rico	P.R. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-pr	us-pr-lpra	Laws of Puerto Rico	P.R. Laws Ann. tit. {title}, § {section}	\d{1,5}[a-z]{0,2}(?:-\d{1,3})?	
+us-ri	us-ri-admin	Rhode Island Code of Regulations	{title} R.I. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ri	us-ri-const	Constitution of Rhode Island	R.I. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-ri	us-ri-gl	General Laws of Rhode Island	R.I. Gen. Laws § {section}	\d{1,2}[A-Z]?-\d{1,3}(?:\.\d{1,2})?-\d{1,4}(?:\.\d{1,3})?	https://webserver.rilegislature.gov/Statutes/TITLE{1}/{1}-{2}/{section}.htm
+us-sc	us-sc-admin	South Carolina Code of Regulations	S.C. Code Ann. Regs. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-sc	us-sc-code	Code of Laws of South Carolina	S.C. Code Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	https://www.scstatehouse.gov/code/t{1:02}c{2:03}.php
+us-sc	us-sc-const	Constitution of South Carolina	S.C. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-sd	us-sd-admin	Administrative Rules of South Dakota	S.D. Admin. R. {section}	\d{2}(?::\d{2}(?:\.\d{2})?){2,3}(?:\.\d{2})?	https://sdlegislature.gov/api/Rules/{section}.html
+us-sd	us-sd-cl	South Dakota Codified Laws	S.D. Codified Laws § {section}	\d{1,3}[A-Za-z]{0,2}(?:\.\d)?(?:-\d{1,5}[A-Za-z]{0,2}(?:\.\d{1,4})?){1,3}	https://sdlegislature.gov/api/Statutes/{section}.html
+us-sd	us-sd-const	Constitution of South Dakota	S.D. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-tn	us-tn-admin	Rules and Regulations of the State of Tennessee	Tenn. Comp. R. & Regs. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-tn	us-tn-code	Tennessee Code	Tenn. Code Ann. § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	
+us-tn	us-tn-const	Constitution of Tennessee	Tenn. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-tx	us-tx-admin	Texas Administrative Code	{title} Tex. Admin. Code § {section}	\d{1,4}\.\d{1,5}[a-z]?	
+us-tx	us-tx-ag	Texas Agriculture Code	Tex. Agric. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/AG/htm/AG.{1}.htm#{section}
+us-tx	us-tx-al	Texas Alcoholic Beverage Code	Tex. Alco. Bev. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/AL/htm/AL.{1}.htm#{section}
+us-tx	us-tx-bc	Texas Business and Commerce Code	Tex. Bus. & Com. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/BC/htm/BC.{1}.htm#{section}
+us-tx	us-tx-bca	Texas Business Corporation Act (expired 2010)	Tex. Bus. Corp. Act Ann. art. {section}	\d{1,2}\.\d{2}(?:-\d{1,2})?	
+us-tx	us-tx-bo	Texas Business Organizations Code	Tex. Bus. Orgs. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/BO/htm/BO.{1}.htm#{section}
+us-tx	us-tx-const	Constitution of Texas	Tex. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	https://statutes.capitol.texas.gov/Docs/CN/htm/CN.{title}.htm
+us-tx	us-tx-cp	Texas Civil Practice and Remedies Code	Tex. Civ. Prac. & Rem. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/CP/htm/CP.{1}.htm#{section}
+us-tx	us-tx-cr	Texas Code of Criminal Procedure	Tex. Code Crim. Proc. Ann. art. {section}	\d{1,3}[A-Z]?\.\d{1,4}[a-z]?(?:-\d{1,2})?	https://statutes.capitol.texas.gov/Docs/CR/htm/CR.{1}.htm#{section}
+us-tx	us-tx-ed	Texas Education Code	Tex. Educ. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/ED/htm/ED.{1}.htm#{section}
+us-tx	us-tx-el	Texas Election Code	Tex. Elec. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/EL/htm/EL.{1}.htm#{section}
+us-tx	us-tx-es	Texas Estates Code	Tex. Est. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/ES/htm/ES.{1}.htm#{section}
+us-tx	us-tx-fa	Texas Family Code	Tex. Fam. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/FA/htm/FA.{1}.htm#{section}
+us-tx	us-tx-fi	Texas Finance Code	Tex. Fin. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/FI/htm/FI.{1}.htm#{section}
+us-tx	us-tx-gv	Texas Government Code	Tex. Gov't Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/GV/htm/GV.{1}.htm#{section}
+us-tx	us-tx-hr	Texas Human Resources Code	Tex. Hum. Res. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/HR/htm/HR.{1}.htm#{section}
+us-tx	us-tx-hs	Texas Health and Safety Code	Tex. Health & Safety Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/HS/htm/HS.{1}.htm#{section}
+us-tx	us-tx-in	Texas Insurance Code	Tex. Ins. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/IN/htm/IN.{1}.htm#{section}
+us-tx	us-tx-insart	Texas Insurance Code (old articles)	Tex. Ins. Code Ann. art. {section}	\d{1,2}[A-Z]?\.\d{1,3}(?:-\d{1,2}[A-Z]?)?	
+us-tx	us-tx-la	Texas Labor Code	Tex. Lab. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/LA/htm/LA.{1}.htm#{section}
+us-tx	us-tx-lg	Texas Local Government Code	Tex. Loc. Gov't Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/LG/htm/LG.{1}.htm#{section}
+us-tx	us-tx-nr	Texas Natural Resources Code	Tex. Nat. Res. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/NR/htm/NR.{1}.htm#{section}
+us-tx	us-tx-oc	Texas Occupations Code	Tex. Occ. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/OC/htm/OC.{1}.htm#{section}
+us-tx	us-tx-pe	Texas Penal Code	Tex. Penal Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/PE/htm/PE.{1}.htm#{section}
+us-tx	us-tx-pr	Texas Property Code	Tex. Prop. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/PR/htm/PR.{1}.htm#{section}
+us-tx	us-tx-prob	Texas Probate Code (repealed 2014)	Tex. Prob. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}	
+us-tx	us-tx-pw	Texas Parks and Wildlife Code	Tex. Parks & Wild. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/PW/htm/PW.{1}.htm#{section}
+us-tx	us-tx-rcs	Texas Revised Civil Statutes	Tex. Rev. Civ. Stat. Ann. art. {section}	\d{1,4}[a-z]{0,2}(?:-\d{1,3}[a-z]?)?	
+us-tx	us-tx-sd	Texas Special District Local Laws Code	Tex. Spec. Dists. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/SD/htm/SD.{1}.htm#{section}
+us-tx	us-tx-tn	Texas Transportation Code	Tex. Transp. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/TN/htm/TN.{1}.htm#{section}
+us-tx	us-tx-tx	Texas Tax Code	Tex. Tax Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/TX/htm/TX.{1}.htm#{section}
+us-tx	us-tx-ut	Texas Utilities Code	Tex. Util. Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/UT/htm/UT.{1}.htm#{section}
+us-tx	us-tx-wa	Texas Water Code	Tex. Water Code Ann. § {section}	\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?	https://statutes.capitol.texas.gov/Docs/WA/htm/WA.{1}.htm#{section}
+us-ut	us-ut-admin	Utah Administrative Code	Utah Admin. Code r. {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-ut	us-ut-code	Utah Code	Utah Code § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	https://le.utah.gov/xcode/Title{1}/Chapter{2}/{1}-{2}-S{3}.html
+us-ut	us-ut-const	Constitution of Utah	Utah Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-va	us-va-admin	Virginia Administrative Code	{title} Va. Admin. Code § {section}	\d{1,3}(?:-\d{1,5}(?::\d{1,3})?){1,3}	https://law.lis.virginia.gov/admincode/{title}VAC{section}/
+us-va	us-va-code	Code of Virginia	Va. Code Ann. § {section}	\d{1,2}\.?\d?[A-Z]?-\d{1,5}(?:\.\d{1,3}){0,3}(?::\d{1,3})?	https://law.lis.virginia.gov/vacode/{section}/
+us-va	us-va-const	Constitution of Virginia	Va. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	https://law.lis.virginia.gov/constitution/article{title}/section{section}/
+us-vi	us-vi-admin	Virgin Islands Rules and Regulations	{title} V.I. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-vi	us-vi-code	Virgin Islands Code	V.I. Code Ann. tit. {title}, § {section}	\d{1,5}[A-Za-z]{0,3}(?:[-.]\d{1,4}[A-Za-z]{0,2}){0,3}	
+us-vt	us-vt-admin	Code of Vermont Rules	{title} Vt. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-vt	us-vt-const	Constitution of Vermont	Vt. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-vt	us-vt-stat	Vermont Statutes	Vt. Stat. Ann. tit. {title}, § {section}	\d{1,5}[A-Za-z]{0,2}(?:-\d{3})?	
+us-wa	us-wa-admin	Washington Administrative Code	Wash. Admin. Code § {section}	\d{1,3}[A-Z]?-\d{1,3}[A-Z]?-\d{3,5}[A-Z]?	https://app.leg.wa.gov/WAC/default.aspx?cite={section}
+us-wa	us-wa-const	Constitution of Washington	Wash. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-wa	us-wa-rcw	Revised Code of Washington	Wash. Rev. Code § {section}	\d{1,2}[A-Z]?\.(?:\d{1,3}[A-Z]?\.\d{3,4}|\d{1,2}[A-Z]?-\d{3,4}[A-Z]?)	https://app.leg.wa.gov/RCW/default.aspx?cite={section}
+us-wi	us-wi-admin	Wisconsin Administrative Code	Wis. Admin. Code {title} § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-wi	us-wi-const	Constitution of Wisconsin	Wis. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-wi	us-wi-stat	Wisconsin Statutes	Wis. Stat. § {section}	\d{1,3}\.\d{1,4}[a-z]{0,2}	
+us-wv	us-wv-admin	West Virginia Code of State Rules	W. Va. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-wv	us-wv-code	West Virginia Code	W. Va. Code § {section}	\d{1,3}[A-Z]{0,2}(?:\.\d)?-\d{1,3}[A-Za-z]{0,2}(?:\.\d{1,2})?-\d{1,5}(?:\.\d{1,4})?[A-Za-z]{0,2}	https://code.wvlegislature.gov/{section}/
+us-wv	us-wv-const	Constitution of West Virginia	W. Va. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-wy	us-wy-admin	Wyoming Administrative Rules	{title} Wyo. Code R. § {section}	[0-9A-Z]{1,6}(?:[-.:]{1,2}[0-9A-Za-z]{1,6}){0,6}	
+us-wy	us-wy-const	Constitution of Wyoming	Wyo. Const. art. {title}, § {section}	(?:\d{1,3}|[IVXLC]{1,7})(?:[.-]?[0-9A-Za-z]{1,3})?	
+us-wy	us-wy-stat	Wyoming Statutes	Wyo. Stat. Ann. § {section}	\d{1,2}(?:\.\d)?-\d{1,2}(?:\.[A-Z])?-\d{3,4}	

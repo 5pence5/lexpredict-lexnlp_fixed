@@ -1,0 +1,3281 @@
+{
+ "format": "1.0",
+ "id": "us-doj-budget-rent-a-car",
+ "language": "en",
+ "title": "Settlement agreement with Budget Rent a Car Systems, Inc.",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "test",
+ "group": "doj-budget-rent-a-car",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/budget.htm",
+ "url": "https://archive.ada.gov/budget.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "7252241f1782e7429f274cccc643084b156d52f711c7bc48991159544e657306",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cA",
+   "label": "A",
+   "heading": "Background",
+   "at": {
+    "start": 205,
+    "end": 1258,
+    "quote": "A. Background\n\n1. This action was initiated by three Complaints filed with the United States Department of Justice (\"the Department\") against Budget Rent a Car Systems, Inc. (\"Budget\"). The Complaints were investigated by the Department under the authority granted by Section 308(b) of the Americans with Disabilities Act of 1990 (\"ADA\"), 42 U.S.C. § 12188. Two of the Complaints allege that Budget violated the ADA because its policies prohibited persons who are unable to drive due to a disability from renting vehicles even when they were accompanied by licensed drivers. The third Complaint alleges that Budget violated the ADA when its airport shuttle bus driver refused to allow three blind customers accompanied by guide dogs to board the shuttle bus unless the dogs were restrained in kennels.\n\n2. The parties to this Agreement have agreed to forego litigation on the claims presented in these matters and to resolve them as set forth below.\n\n3. The parties to this settlement agreement (\"Agreement\") are the United States of America and Budget."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cA",
+   "at": {
+    "start": 220,
+    "end": 1006,
+    "quote": "1. This action was initiated by three Complaints filed with the United States Department of Justice (\"the Department\") against Budget Rent a Car Systems, Inc. (\"Budget\"). The Complaints were investigated by the Department under the authority granted by Section 308(b) of the Americans with Disabilities Act of 1990 (\"ADA\"), 42 U.S.C. § 12188. Two of the Complaints allege that Budget violated the ADA because its policies prohibited persons who are unable to drive due to a disability from renting vehicles even when they were accompanied by licensed drivers. The third Complaint alleges that Budget violated the ADA when its airport shuttle bus driver refused to allow three blind customers accompanied by guide dogs to board the shuttle bus unless the dogs were restrained in kennels."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cA",
+   "at": {
+    "start": 1008,
+    "end": 1154,
+    "quote": "2. The parties to this Agreement have agreed to forego litigation on the claims presented in these matters and to resolve them as set forth below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cA",
+   "at": {
+    "start": 1156,
+    "end": 1258,
+    "quote": "3. The parties to this settlement agreement (\"Agreement\") are the United States of America and Budget."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "B",
+   "heading": "Title III Coverage",
+   "at": {
+    "start": 1260,
+    "end": 3020,
+    "quote": "B. Title III Coverage\n\n4. Budget is a public accommodation as defined in section 301(7)(e) of the ADA, 42 U.S.C. § 12181, and its implementing regulation, 28 C.F.R. § 36.104. In part, the ADA requires public accommodations to make reasonable modifications to their policies and practices as necessary to afford their goods and services to persons with disabilities, as long as doing so does not fundamentally alter the nature of their goods and services, 42 U.S.C. § 12182(b)(2)(A)(ii) and 28 C.F.R. § 36.302.\n\n5. The subject of this settlement agreement is the modification of rental policies nationwide by Budget to permit persons who are unable to drive to rent vehicles when they are accompanied by licensed drivers and the modification of policies to provide services to persons with disabilities who use service animals.\n\n6. The Department initiated an investigation of Budget's policy affecting non-driving renters after receiving a Complaint dated October 7, 1992, from a person who has a visual impairment and is unable to drive, alleging that Budget would not allow him to rent a vehicle to be driven by an accompanying licensed driver (Case file DJ 202-79-16). The Department received a similar Complaint on November 12, 1993 (Case file DJ 202-79-42). In November 1995, the Department received a Complaint regarding the treatment of persons with disabilities who are accompanied by service animals (Case file DJ 202-79-50).\n\n7. As described below, Budget has now agreed to modify its policies and procedures. These modifications to Budget's rental policies and procedures are necessary to afford services to individuals with disabilities; the modifications are reasonable and do not fundamentally alter the nature of the services provided by Budget."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cB",
+   "at": {
+    "start": 1283,
+    "end": 1769,
+    "quote": "4. Budget is a public accommodation as defined in section 301(7)(e) of the ADA, 42 U.S.C. § 12181, and its implementing regulation, 28 C.F.R. § 36.104. In part, the ADA requires public accommodations to make reasonable modifications to their policies and practices as necessary to afford their goods and services to persons with disabilities, as long as doing so does not fundamentally alter the nature of their goods and services, 42 U.S.C. § 12182(b)(2)(A)(ii) and 28 C.F.R. § 36.302."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cB",
+   "at": {
+    "start": 1771,
+    "end": 2086,
+    "quote": "5. The subject of this settlement agreement is the modification of rental policies nationwide by Budget to permit persons who are unable to drive to rent vehicles when they are accompanied by licensed drivers and the modification of policies to provide services to persons with disabilities who use service animals."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cB",
+   "at": {
+    "start": 2088,
+    "end": 2694,
+    "quote": "6. The Department initiated an investigation of Budget's policy affecting non-driving renters after receiving a Complaint dated October 7, 1992, from a person who has a visual impairment and is unable to drive, alleging that Budget would not allow him to rent a vehicle to be driven by an accompanying licensed driver (Case file DJ 202-79-16). The Department received a similar Complaint on November 12, 1993 (Case file DJ 202-79-42). In November 1995, the Department received a Complaint regarding the treatment of persons with disabilities who are accompanied by service animals (Case file DJ 202-79-50)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cB",
+   "at": {
+    "start": 2696,
+    "end": 3020,
+    "quote": "7. As described below, Budget has now agreed to modify its policies and procedures. These modifications to Budget's rental policies and procedures are necessary to afford services to individuals with disabilities; the modifications are reasonable and do not fundamentally alter the nature of the services provided by Budget."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC",
+   "label": "C",
+   "heading": "Actions to be taken by Budget",
+   "at": {
+    "start": 3022,
+    "end": 7222,
+    "quote": "C. Actions to be taken by Budget\n\n8. In order to afford services to people with disabilities, Budget agrees to nationwide implementation of the following rental policies within 30 days of the date of this agreement.\n\n9. For individuals who are unable to drive due to a physical or mental disability, Budget will not require that the method of payment and driver's license belong to the same individual. All persons who wish to be renters must have the capacity to enter into contracts.\n\n10. Budget may require the authorized driver (\"driver\") to present a valid driver's license and otherwise meet driver qualification requirements imposed by Budget on its authorized drivers generally, such as minimum age requirements and the customer with a disability (\"renter\") to present a qualified method of payment and otherwise meet credit qualification requirements imposed by Budget on its renters generally. Renters need not show valid driver's licenses. Budget may require the renter to present some form of photo identification to ensure that he or she is in fact the same person authorized to use a specific method of payment (cash qualification or credit card). Budget may not require the renter to document that he or she has a disability and may not inquire into the nature or severity of the disability. Budget may, however, require the renter to identify himself or herself as a person with a disability in order to qualify for this procedure. The renter must be required to sign the rental contract. Each person who is permitted to drive the vehicle may be required to be present at the time the vehicle is rented, may be required to present a valid driver's license, may be required to sign the rental agreement solely in the capacity as authorized driver or as an additional authorized driver, as applicable, may be required to submit to a driver's license history check, where applicable, and otherwise meet driver qualification requirements imposed by Budget on its authorized drivers generally.\n\n11. Budget shall waive any \"additional driver\" charges for one person accompanying a renter with a disability that would otherwise apply, and shall not impose any other surcharge on the renter in connection with actions required by this policy.\n\n12. Budget shall allow persons with disabilities the use of service animals under the ADA, including guide dogs, signal dogs, or other animals individually trained to do work or perform tasks for the benefit of an individual with a disability. Budget shall not require people with disabilities to provide any type of identification or certification of an animal as having been trained as a service animal. Budget shall not require persons with disabilities to be separated from their service animals at any time.\n\n13. Budget shall make available to those individuals who have vision impairments or who are otherwise unable to read the rental contract at time of rental an alternative means of access to the contract terms (e.g., a live reader).\n\n14. Budget shall inform all employees who have contact with the public of the rental policies as described above, and shall remind all such employees on an annual basis for the four years following the effective date of this Agreement. Budget shall incorporate the policies into all appropriate training manuals and programs for employees.\n\n15. All prospective renters, upon request, shall be advised of Budget's rental policies as described above.\n\n16. Budget shall notify all current Licensees of the U.S. Budget Rent a Car Systems of the rental policies as described above, and shall urge current Licensees to adopt those policies. This notification shall consist of distributing the Announcement that is attached hereto as Exhibit A to all Licensees within thirty (30) days of the effective date of this Agreement. Within ten (10) days of the effective date of each such contract, Budget will distribute this Announcement to all new or renewing Licensees entering into licensing contracts with Budget.\n\n17. Budget shall pay $6,000 in total damages to the three complainants as a group who filed DJ 202-79-50. Budget shall not pay damages to the complainants who filed DJ 202-79-16 and DJ 202-79-42."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cC",
+   "at": {
+    "start": 3056,
+    "end": 3237,
+    "quote": "8. In order to afford services to people with disabilities, Budget agrees to nationwide implementation of the following rental policies within 30 days of the date of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cC",
+   "at": {
+    "start": 3239,
+    "end": 3507,
+    "quote": "9. For individuals who are unable to drive due to a physical or mental disability, Budget will not require that the method of payment and driver's license belong to the same individual. All persons who wish to be renters must have the capacity to enter into contracts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cC",
+   "at": {
+    "start": 3509,
+    "end": 5026,
+    "quote": "10. Budget may require the authorized driver (\"driver\") to present a valid driver's license and otherwise meet driver qualification requirements imposed by Budget on its authorized drivers generally, such as minimum age requirements and the customer with a disability (\"renter\") to present a qualified method of payment and otherwise meet credit qualification requirements imposed by Budget on its renters generally. Renters need not show valid driver's licenses. Budget may require the renter to present some form of photo identification to ensure that he or she is in fact the same person authorized to use a specific method of payment (cash qualification or credit card). Budget may not require the renter to document that he or she has a disability and may not inquire into the nature or severity of the disability. Budget may, however, require the renter to identify himself or herself as a person with a disability in order to qualify for this procedure. The renter must be required to sign the rental contract. Each person who is permitted to drive the vehicle may be required to be present at the time the vehicle is rented, may be required to present a valid driver's license, may be required to sign the rental agreement solely in the capacity as authorized driver or as an additional authorized driver, as applicable, may be required to submit to a driver's license history check, where applicable, and otherwise meet driver qualification requirements imposed by Budget on its authorized drivers generally."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cC",
+   "at": {
+    "start": 5028,
+    "end": 5272,
+    "quote": "11. Budget shall waive any \"additional driver\" charges for one person accompanying a renter with a disability that would otherwise apply, and shall not impose any other surcharge on the renter in connection with actions required by this policy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cC",
+   "at": {
+    "start": 5274,
+    "end": 5786,
+    "quote": "12. Budget shall allow persons with disabilities the use of service animals under the ADA, including guide dogs, signal dogs, or other animals individually trained to do work or perform tasks for the benefit of an individual with a disability. Budget shall not require people with disabilities to provide any type of identification or certification of an animal as having been trained as a service animal. Budget shall not require persons with disabilities to be separated from their service animals at any time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cC",
+   "at": {
+    "start": 5788,
+    "end": 6018,
+    "quote": "13. Budget shall make available to those individuals who have vision impairments or who are otherwise unable to read the rental contract at time of rental an alternative means of access to the contract terms (e.g., a live reader)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cC",
+   "at": {
+    "start": 6020,
+    "end": 6359,
+    "quote": "14. Budget shall inform all employees who have contact with the public of the rental policies as described above, and shall remind all such employees on an annual basis for the four years following the effective date of this Agreement. Budget shall incorporate the policies into all appropriate training manuals and programs for employees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cC",
+   "at": {
+    "start": 6361,
+    "end": 6468,
+    "quote": "15. All prospective renters, upon request, shall be advised of Budget's rental policies as described above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cC",
+   "at": {
+    "start": 6470,
+    "end": 7025,
+    "quote": "16. Budget shall notify all current Licensees of the U.S. Budget Rent a Car Systems of the rental policies as described above, and shall urge current Licensees to adopt those policies. This notification shall consist of distributing the Announcement that is attached hereto as Exhibit A to all Licensees within thirty (30) days of the effective date of this Agreement. Within ten (10) days of the effective date of each such contract, Budget will distribute this Announcement to all new or renewing Licensees entering into licensing contracts with Budget."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cC",
+   "at": {
+    "start": 7027,
+    "end": 7222,
+    "quote": "17. Budget shall pay $6,000 in total damages to the three complainants as a group who filed DJ 202-79-50. Budget shall not pay damages to the complainants who filed DJ 202-79-16 and DJ 202-79-42."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cD",
+   "label": "D",
+   "heading": "Implementation and Enforcement of the Settlement Agreement",
+   "at": {
+    "start": 7224,
+    "end": 9846,
+    "quote": "D. Implementation and Enforcement of the Settlement Agreement\n\n18. Under Section 308(b)(1)(B) of the ADA, 42 U.S.C. § 12188(b)(1)(B), the Attorney General is authorized to bring a civil action under title III in any situation where a pattern or practice of discrimination is believed to exist or where a matter of general public importance is raised. In consideration of this Agreement as set forth above, the Attorney General agrees to refrain from undertaking further investigation or from filing civil suit under title III in these matters.\n\n19. The Department may review compliance with this agreement within four years of the date of this Agreement. If the Department believes that this Agreement or any requirement thereof has been violated, it may institute a civil action in the Federal district court for the District of Columbia, or any other appropriate federal district court. A violation of this Agreement shall be deemed a violation of the ADA. 42 U.S.C. § 12188(b)(3) and 28 C.F.R. § 36.504(b). If the United States demonstrates to a court of competent jurisdiction that such violation has occurred, each individual identified by the United States as aggrieved by the violation shall be compensated by Budget in an amount of no less than $5,000. The United States may also seek civil penalties and other appropriate relief as authorized by the ADA.\n\n20. This Agreement is a public document. A copy of this document or any information contained herein may be made available to any person. Budget or the Department shall provide a copy of this Agreement to any person upon request.\n\n21. This Agreement shall become effective as of the date of the last signature below. This Agreement shall be binding on Budget and its successors in interest. The owners and operators of Budget have a duty to so notify all such successors in interest.\n\n22. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement shall be enforceable. This Agreement does not purport to remedy any other violations of the ADA or any other federal law other than those specifically addressed herein. This Agreement does not affect Budget's continuing responsibility to comply with all aspects of the ADA.\n\n23. A signatory to this document in a representative capacity for a partnership, corporation, or other such entity represents that he or she is authorized to bind such partnership, corporation, or other entity to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cD",
+   "at": {
+    "start": 7287,
+    "end": 7767,
+    "quote": "18. Under Section 308(b)(1)(B) of the ADA, 42 U.S.C. § 12188(b)(1)(B), the Attorney General is authorized to bring a civil action under title III in any situation where a pattern or practice of discrimination is believed to exist or where a matter of general public importance is raised. In consideration of this Agreement as set forth above, the Attorney General agrees to refrain from undertaking further investigation or from filing civil suit under title III in these matters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cD",
+   "at": {
+    "start": 7769,
+    "end": 8587,
+    "quote": "19. The Department may review compliance with this agreement within four years of the date of this Agreement. If the Department believes that this Agreement or any requirement thereof has been violated, it may institute a civil action in the Federal district court for the District of Columbia, or any other appropriate federal district court. A violation of this Agreement shall be deemed a violation of the ADA. 42 U.S.C. § 12188(b)(3) and 28 C.F.R. § 36.504(b). If the United States demonstrates to a court of competent jurisdiction that such violation has occurred, each individual identified by the United States as aggrieved by the violation shall be compensated by Budget in an amount of no less than $5,000. The United States may also seek civil penalties and other appropriate relief as authorized by the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cD",
+   "at": {
+    "start": 8589,
+    "end": 8818,
+    "quote": "20. This Agreement is a public document. A copy of this document or any information contained herein may be made available to any person. Budget or the Department shall provide a copy of this Agreement to any person upon request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cD",
+   "at": {
+    "start": 8820,
+    "end": 9072,
+    "quote": "21. This Agreement shall become effective as of the date of the last signature below. This Agreement shall be binding on Budget and its successors in interest. The owners and operators of Budget have a duty to so notify all such successors in interest."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cD",
+   "at": {
+    "start": 9074,
+    "end": 9616,
+    "quote": "22. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement shall be enforceable. This Agreement does not purport to remedy any other violations of the ADA or any other federal law other than those specifically addressed herein. This Agreement does not affect Budget's continuing responsibility to comply with all aspects of the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cD",
+   "at": {
+    "start": 9618,
+    "end": 9846,
+    "quote": "23. A signatory to this document in a representative capacity for a partnership, corporation, or other such entity represents that he or she is authorized to bind such partnership, corporation, or other entity to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cEx",
+   "label": "Exhibit A",
+   "heading": "Announcement",
+   "at": {
+    "start": 10346,
+    "end": 12835,
+    "quote": "Exhibit A\n\nAnnouncement\n\nOn July ___, 1997, Budget Rent a Car Systems, Inc. and the United States Department of Justice entered into a settlement agreement under title III of the Americans with Disabilities Act of 1990. As part of that agreement, Budget is distributing this Announcement to its licensees.\n\nBudget has adopted the following policies and strongly urges its licensees to do the same:\n\n- Some people have disabilities that prevent them from driving, such as blindness or epilepsy. They will be allowed to rent vehicles from Budget when accompanied by a licensed driver. The person with a disability will be considered the \"renter\" under these circumstances and will bear the primary financial responsibility for the rental. The renter must present a qualified method of payment and otherwise meet generally imposed credit qualification requirements. The driver must have a valid driver's license and otherwise meet generally imposed driver qualification requirements. Budget will treat the driver as an \"additional driver\" on the Rental Agreement. Budget will not require the renter to document that he or she has a disability and will not inquire into the nature or severity of the disability.\n\n- People with disabilities who use service animals will have the same access to Budget's goods and services as other customers. They will not be denied access to rental cars or shuttle buses. They will not be separated from their service animals at any time. Budget representatives will not require people with disabilities to provide any type of identification or certification of an animal as having been trained as a service animal. Service animals may be used by people with different kinds of disabilities such as hearing, vision, and mobility impairments as well as seizure disorders.\n\n- Budget shall waive any \"additional driver\" charges for one person accompanying a renter with a disability that would otherwise apply, and shall not impose any other surcharge on the renter in connection with actions required by this policy.\n\nCopies of the settlement agreement are available from the United States or Budget.\n\nWant more information? The Department of Justice operates a toll-free ADA Information Line to provide technical assistance to persons and businesses having rights and responsibilities under the ADA. Please call:\n\n1-800-514-0301 (voice)\n\n1-833-610-1264 (TDD)\n\nYou can also access the Department's ADA web site at:\n\nhttp:/http://www.ada.gov/index.html\n\nEXHIBIT A"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "Department",
+    "U.S. Department of Justice",
+    "Department of Justice"
+   ],
+   "at": {
+    "start": 284,
+    "end": 319,
+    "quote": "United States Department of Justice"
+   },
+   "note": "Acts for the United States, but is given rights and a duty under its own label.",
+   "mentions": [
+    {
+     "start": 284,
+     "end": 319,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 326,
+     "end": 336,
+     "quote": "Department"
+    },
+    {
+     "start": 431,
+     "end": 441,
+     "quote": "Department"
+    },
+    {
+     "start": 2095,
+     "end": 2105,
+     "quote": "Department"
+    },
+    {
+     "start": 2436,
+     "end": 2446,
+     "quote": "Department"
+    },
+    {
+     "start": 2545,
+     "end": 2555,
+     "quote": "Department"
+    },
+    {
+     "start": 7777,
+     "end": 7787,
+     "quote": "Department"
+    },
+    {
+     "start": 7886,
+     "end": 7896,
+     "quote": "Department"
+    },
+    {
+     "start": 8741,
+     "end": 8751,
+     "quote": "Department"
+    },
+    {
+     "start": 10085,
+     "end": 10111,
+     "quote": "U.S. Department of Justice"
+    },
+    {
+     "start": 10430,
+     "end": 10465,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 12502,
+     "end": 12523,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 12758,
+     "end": 12768,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Budget Rent a Car Systems, Inc.",
+   "kind": "company",
+   "role": "Budget",
+   "aliases": [
+    "Budget",
+    "BUDGET RENT A CAR SYSTEMS, INC."
+   ],
+   "at": {
+    "start": 347,
+    "end": 378,
+    "quote": "Budget Rent a Car Systems, Inc."
+   },
+   "mentions": [
+    {
+     "start": 116,
+     "end": 147,
+     "quote": "BUDGET RENT A CAR SYSTEMS, INC."
+    },
+    {
+     "start": 347,
+     "end": 378,
+     "quote": "Budget Rent a Car Systems, Inc."
+    },
+    {
+     "start": 381,
+     "end": 387,
+     "quote": "Budget"
+    },
+    {
+     "start": 597,
+     "end": 603,
+     "quote": "Budget"
+    },
+    {
+     "start": 813,
+     "end": 819,
+     "quote": "Budget"
+    },
+    {
+     "start": 1251,
+     "end": 1257,
+     "quote": "Budget"
+    },
+    {
+     "start": 1286,
+     "end": 1292,
+     "quote": "Budget"
+    },
+    {
+     "start": 1868,
+     "end": 1874,
+     "quote": "Budget"
+    },
+    {
+     "start": 2136,
+     "end": 2142,
+     "quote": "Budget"
+    },
+    {
+     "start": 2313,
+     "end": 2319,
+     "quote": "Budget"
+    },
+    {
+     "start": 2719,
+     "end": 2725,
+     "quote": "Budget"
+    },
+    {
+     "start": 2803,
+     "end": 2809,
+     "quote": "Budget"
+    },
+    {
+     "start": 3013,
+     "end": 3019,
+     "quote": "Budget"
+    },
+    {
+     "start": 3048,
+     "end": 3054,
+     "quote": "Budget"
+    },
+    {
+     "start": 3116,
+     "end": 3122,
+     "quote": "Budget"
+    },
+    {
+     "start": 3322,
+     "end": 3328,
+     "quote": "Budget"
+    },
+    {
+     "start": 3513,
+     "end": 3519,
+     "quote": "Budget"
+    },
+    {
+     "start": 3665,
+     "end": 3671,
+     "quote": "Budget"
+    },
+    {
+     "start": 3893,
+     "end": 3899,
+     "quote": "Budget"
+    },
+    {
+     "start": 3973,
+     "end": 3979,
+     "quote": "Budget"
+    },
+    {
+     "start": 4184,
+     "end": 4190,
+     "quote": "Budget"
+    },
+    {
+     "start": 4329,
+     "end": 4335,
+     "quote": "Budget"
+    },
+    {
+     "start": 4983,
+     "end": 4989,
+     "quote": "Budget"
+    },
+    {
+     "start": 5032,
+     "end": 5038,
+     "quote": "Budget"
+    },
+    {
+     "start": 5278,
+     "end": 5284,
+     "quote": "Budget"
+    },
+    {
+     "start": 5518,
+     "end": 5524,
+     "quote": "Budget"
+    },
+    {
+     "start": 5680,
+     "end": 5686,
+     "quote": "Budget"
+    },
+    {
+     "start": 5792,
+     "end": 5798,
+     "quote": "Budget"
+    },
+    {
+     "start": 6024,
+     "end": 6030,
+     "quote": "Budget"
+    },
+    {
+     "start": 6256,
+     "end": 6262,
+     "quote": "Budget"
+    },
+    {
+     "start": 6424,
+     "end": 6430,
+     "quote": "Budget"
+    },
+    {
+     "start": 6474,
+     "end": 6480,
+     "quote": "Budget"
+    },
+    {
+     "start": 6528,
+     "end": 6534,
+     "quote": "Budget"
+    },
+    {
+     "start": 6905,
+     "end": 6911,
+     "quote": "Budget"
+    },
+    {
+     "start": 7018,
+     "end": 7024,
+     "quote": "Budget"
+    },
+    {
+     "start": 7031,
+     "end": 7037,
+     "quote": "Budget"
+    },
+    {
+     "start": 7133,
+     "end": 7139,
+     "quote": "Budget"
+    },
+    {
+     "start": 8441,
+     "end": 8447,
+     "quote": "Budget"
+    },
+    {
+     "start": 8727,
+     "end": 8733,
+     "quote": "Budget"
+    },
+    {
+     "start": 8941,
+     "end": 8947,
+     "quote": "Budget"
+    },
+    {
+     "start": 9008,
+     "end": 9014,
+     "quote": "Budget"
+    },
+    {
+     "start": 9543,
+     "end": 9549,
+     "quote": "Budget"
+    },
+    {
+     "start": 10176,
+     "end": 10207,
+     "quote": "Budget Rent a Car Systems, Inc."
+    },
+    {
+     "start": 10390,
+     "end": 10421,
+     "quote": "Budget Rent a Car Systems, Inc."
+    },
+    {
+     "start": 10593,
+     "end": 10599,
+     "quote": "Budget"
+    },
+    {
+     "start": 10653,
+     "end": 10659,
+     "quote": "Budget"
+    },
+    {
+     "start": 10883,
+     "end": 10889,
+     "quote": "Budget"
+    },
+    {
+     "start": 11327,
+     "end": 11333,
+     "quote": "Budget"
+    },
+    {
+     "start": 11407,
+     "end": 11413,
+     "quote": "Budget"
+    },
+    {
+     "start": 11635,
+     "end": 11641,
+     "quote": "Budget"
+    },
+    {
+     "start": 11814,
+     "end": 11820,
+     "quote": "Budget"
+    },
+    {
+     "start": 12149,
+     "end": 12155,
+     "quote": "Budget"
+    },
+    {
+     "start": 12466,
+     "end": 12472,
+     "quote": "Budget"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "United States",
+    "UNITED STATES OF AMERICA"
+   ],
+   "at": {
+    "start": 1222,
+    "end": 1246,
+    "quote": "United States of America"
+   },
+   "mentions": [
+    {
+     "start": 85,
+     "end": 109,
+     "quote": "UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 1222,
+     "end": 1246,
+     "quote": "United States of America"
+    },
+    {
+     "start": 8241,
+     "end": 8254,
+     "quote": "United States"
+    },
+    {
+     "start": 8373,
+     "end": 8386,
+     "quote": "United States"
+    },
+    {
+     "start": 8489,
+     "end": 8502,
+     "quote": "United States"
+    },
+    {
+     "start": 9856,
+     "end": 9869,
+     "quote": "United States"
+    },
+    {
+     "start": 12449,
+     "end": 12462,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "authorized driver",
+   "kind": "class",
+   "role": "driver",
+   "at": {
+    "start": 3536,
+    "end": 3553,
+    "quote": "authorized driver"
+   },
+   "note": "'driver' alone also appears in 'driver's license' and 'additional driver', so it is not an alias.",
+   "mentions": [
+    {
+     "start": 3536,
+     "end": 3553,
+     "quote": "authorized driver"
+    },
+    {
+     "start": 4766,
+     "end": 4783,
+     "quote": "authorized driver"
+    },
+    {
+     "start": 4804,
+     "end": 4821,
+     "quote": "authorized driver"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "renter",
+   "kind": "class",
+   "role": "renter",
+   "at": {
+    "start": 3779,
+    "end": 3785,
+    "quote": "renter"
+   },
+   "note": "Defined as the customer with a disability. The plural is often used for all renters, so it is not an alias.",
+   "mentions": [
+    {
+     "start": 3779,
+     "end": 3785,
+     "quote": "renter"
+    },
+    {
+     "start": 3996,
+     "end": 4002,
+     "quote": "renter"
+    },
+    {
+     "start": 4211,
+     "end": 4217,
+     "quote": "renter"
+    },
+    {
+     "start": 4362,
+     "end": 4368,
+     "quote": "renter"
+    },
+    {
+     "start": 4474,
+     "end": 4480,
+     "quote": "renter"
+    },
+    {
+     "start": 5113,
+     "end": 5119,
+     "quote": "renter"
+    },
+    {
+     "start": 5214,
+     "end": 5220,
+     "quote": "renter"
+    },
+    {
+     "start": 10982,
+     "end": 10988,
+     "quote": "renter"
+    },
+    {
+     "start": 11087,
+     "end": 11093,
+     "quote": "renter"
+    },
+    {
+     "start": 11435,
+     "end": 11441,
+     "quote": "renter"
+    },
+    {
+     "start": 12230,
+     "end": 12236,
+     "quote": "renter"
+    },
+    {
+     "start": 12331,
+     "end": 12337,
+     "quote": "renter"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": {
+    "start": 7362,
+    "end": 7378,
+    "quote": "Attorney General"
+   },
+   "not_in": [
+    "Acting Assistant Attorney General",
+    "Assistant Attorney General"
+   ],
+   "note": "Acts for the United States. Named as the one who agrees not to sue.",
+   "mentions": [
+    {
+     "start": 7362,
+     "end": 7378,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 7634,
+     "end": 7650,
+     "quote": "Attorney General"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 326,
+    "end": 336,
+    "quote": "Department"
+   },
+   "meaning": {
+    "start": 280,
+    "end": 319,
+    "quote": "the United States Department of Justice"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 298,
+     "end": 308,
+     "quote": "Department"
+    },
+    {
+     "start": 326,
+     "end": 336,
+     "quote": "Department"
+    },
+    {
+     "start": 431,
+     "end": 441,
+     "quote": "Department"
+    },
+    {
+     "start": 2095,
+     "end": 2105,
+     "quote": "Department"
+    },
+    {
+     "start": 2436,
+     "end": 2446,
+     "quote": "Department"
+    },
+    {
+     "start": 2545,
+     "end": 2555,
+     "quote": "Department"
+    },
+    {
+     "start": 7777,
+     "end": 7787,
+     "quote": "Department"
+    },
+    {
+     "start": 7886,
+     "end": 7896,
+     "quote": "Department"
+    },
+    {
+     "start": 8741,
+     "end": 8751,
+     "quote": "Department"
+    },
+    {
+     "start": 10090,
+     "end": 10100,
+     "quote": "Department"
+    },
+    {
+     "start": 10444,
+     "end": 10454,
+     "quote": "Department"
+    },
+    {
+     "start": 12502,
+     "end": 12512,
+     "quote": "Department"
+    },
+    {
+     "start": 12758,
+     "end": 12768,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 381,
+    "end": 387,
+    "quote": "Budget"
+   },
+   "meaning": {
+    "start": 347,
+    "end": 378,
+    "quote": "Budget Rent a Car Systems, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 347,
+     "end": 353,
+     "quote": "Budget"
+    },
+    {
+     "start": 381,
+     "end": 387,
+     "quote": "Budget"
+    },
+    {
+     "start": 597,
+     "end": 603,
+     "quote": "Budget"
+    },
+    {
+     "start": 813,
+     "end": 819,
+     "quote": "Budget"
+    },
+    {
+     "start": 1251,
+     "end": 1257,
+     "quote": "Budget"
+    },
+    {
+     "start": 1286,
+     "end": 1292,
+     "quote": "Budget"
+    },
+    {
+     "start": 1868,
+     "end": 1874,
+     "quote": "Budget"
+    },
+    {
+     "start": 2136,
+     "end": 2142,
+     "quote": "Budget"
+    },
+    {
+     "start": 2313,
+     "end": 2319,
+     "quote": "Budget"
+    },
+    {
+     "start": 2719,
+     "end": 2725,
+     "quote": "Budget"
+    },
+    {
+     "start": 2803,
+     "end": 2809,
+     "quote": "Budget"
+    },
+    {
+     "start": 3013,
+     "end": 3019,
+     "quote": "Budget"
+    },
+    {
+     "start": 3048,
+     "end": 3054,
+     "quote": "Budget"
+    },
+    {
+     "start": 3116,
+     "end": 3122,
+     "quote": "Budget"
+    },
+    {
+     "start": 3322,
+     "end": 3328,
+     "quote": "Budget"
+    },
+    {
+     "start": 3513,
+     "end": 3519,
+     "quote": "Budget"
+    },
+    {
+     "start": 3665,
+     "end": 3671,
+     "quote": "Budget"
+    },
+    {
+     "start": 3893,
+     "end": 3899,
+     "quote": "Budget"
+    },
+    {
+     "start": 3973,
+     "end": 3979,
+     "quote": "Budget"
+    },
+    {
+     "start": 4184,
+     "end": 4190,
+     "quote": "Budget"
+    },
+    {
+     "start": 4329,
+     "end": 4335,
+     "quote": "Budget"
+    },
+    {
+     "start": 4983,
+     "end": 4989,
+     "quote": "Budget"
+    },
+    {
+     "start": 5032,
+     "end": 5038,
+     "quote": "Budget"
+    },
+    {
+     "start": 5278,
+     "end": 5284,
+     "quote": "Budget"
+    },
+    {
+     "start": 5518,
+     "end": 5524,
+     "quote": "Budget"
+    },
+    {
+     "start": 5680,
+     "end": 5686,
+     "quote": "Budget"
+    },
+    {
+     "start": 5792,
+     "end": 5798,
+     "quote": "Budget"
+    },
+    {
+     "start": 6024,
+     "end": 6030,
+     "quote": "Budget"
+    },
+    {
+     "start": 6256,
+     "end": 6262,
+     "quote": "Budget"
+    },
+    {
+     "start": 6424,
+     "end": 6430,
+     "quote": "Budget"
+    },
+    {
+     "start": 6474,
+     "end": 6480,
+     "quote": "Budget"
+    },
+    {
+     "start": 6528,
+     "end": 6534,
+     "quote": "Budget"
+    },
+    {
+     "start": 6905,
+     "end": 6911,
+     "quote": "Budget"
+    },
+    {
+     "start": 7018,
+     "end": 7024,
+     "quote": "Budget"
+    },
+    {
+     "start": 7031,
+     "end": 7037,
+     "quote": "Budget"
+    },
+    {
+     "start": 7133,
+     "end": 7139,
+     "quote": "Budget"
+    },
+    {
+     "start": 8441,
+     "end": 8447,
+     "quote": "Budget"
+    },
+    {
+     "start": 8727,
+     "end": 8733,
+     "quote": "Budget"
+    },
+    {
+     "start": 8941,
+     "end": 8947,
+     "quote": "Budget"
+    },
+    {
+     "start": 9008,
+     "end": 9014,
+     "quote": "Budget"
+    },
+    {
+     "start": 9543,
+     "end": 9549,
+     "quote": "Budget"
+    },
+    {
+     "start": 10176,
+     "end": 10182,
+     "quote": "Budget"
+    },
+    {
+     "start": 10390,
+     "end": 10396,
+     "quote": "Budget"
+    },
+    {
+     "start": 10593,
+     "end": 10599,
+     "quote": "Budget"
+    },
+    {
+     "start": 10653,
+     "end": 10659,
+     "quote": "Budget"
+    },
+    {
+     "start": 10883,
+     "end": 10889,
+     "quote": "Budget"
+    },
+    {
+     "start": 11327,
+     "end": 11333,
+     "quote": "Budget"
+    },
+    {
+     "start": 11407,
+     "end": 11413,
+     "quote": "Budget"
+    },
+    {
+     "start": 11635,
+     "end": 11641,
+     "quote": "Budget"
+    },
+    {
+     "start": 11814,
+     "end": 11820,
+     "quote": "Budget"
+    },
+    {
+     "start": 12149,
+     "end": 12155,
+     "quote": "Budget"
+    },
+    {
+     "start": 12466,
+     "end": 12472,
+     "quote": "Budget"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 537,
+    "end": 540,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 491,
+    "end": 534,
+    "quote": "the Americans with Disabilities Act of 1990"
+   },
+   "uses": [
+    {
+     "start": 537,
+     "end": 540,
+     "quote": "ADA"
+    },
+    {
+     "start": 617,
+     "end": 620,
+     "quote": "ADA"
+    },
+    {
+     "start": 833,
+     "end": 836,
+     "quote": "ADA"
+    },
+    {
+     "start": 1358,
+     "end": 1361,
+     "quote": "ADA"
+    },
+    {
+     "start": 1448,
+     "end": 1451,
+     "quote": "ADA"
+    },
+    {
+     "start": 5360,
+     "end": 5363,
+     "quote": "ADA"
+    },
+    {
+     "start": 7325,
+     "end": 7328,
+     "quote": "ADA"
+    },
+    {
+     "start": 8178,
+     "end": 8181,
+     "quote": "ADA"
+    },
+    {
+     "start": 8583,
+     "end": 8586,
+     "quote": "ADA"
+    },
+    {
+     "start": 9435,
+     "end": 9438,
+     "quote": "ADA"
+    },
+    {
+     "start": 9612,
+     "end": 9615,
+     "quote": "ADA"
+    },
+    {
+     "start": 12545,
+     "end": 12548,
+     "quote": "ADA"
+    },
+    {
+     "start": 12669,
+     "end": 12672,
+     "quote": "ADA"
+    },
+    {
+     "start": 12771,
+     "end": 12774,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1202,
+    "end": 1211,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 1179,
+    "end": 1199,
+    "quote": "settlement agreement"
+   },
+   "uses": [
+    {
+     "start": 1031,
+     "end": 1040,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1202,
+     "end": 1211,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6245,
+     "end": 6254,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6828,
+     "end": 6837,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7276,
+     "end": 7285,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7600,
+     "end": 7609,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7868,
+     "end": 7877,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7916,
+     "end": 7925,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8133,
+     "end": 8142,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8598,
+     "end": 8607,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8781,
+     "end": 8790,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8829,
+     "end": 8838,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8911,
+     "end": 8920,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9083,
+     "end": 9092,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9333,
+     "end": 9342,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9370,
+     "end": 9379,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9517,
+     "end": 9526,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9836,
+     "end": 9845,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11396,
+     "end": 11405,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 3556,
+    "end": 3562,
+    "quote": "driver"
+   },
+   "meaning": {
+    "start": 3532,
+    "end": 3553,
+    "quote": "the authorized driver"
+   },
+   "party": "p6",
+   "uses": [
+    {
+     "start": 866,
+     "end": 872,
+     "quote": "driver"
+    },
+    {
+     "start": 2399,
+     "end": 2405,
+     "quote": "driver"
+    },
+    {
+     "start": 3377,
+     "end": 3383,
+     "quote": "driver"
+    },
+    {
+     "start": 3547,
+     "end": 3553,
+     "quote": "driver"
+    },
+    {
+     "start": 3556,
+     "end": 3562,
+     "quote": "driver"
+    },
+    {
+     "start": 3584,
+     "end": 3590,
+     "quote": "driver"
+    },
+    {
+     "start": 3620,
+     "end": 3626,
+     "quote": "driver"
+    },
+    {
+     "start": 3954,
+     "end": 3960,
+     "quote": "driver"
+    },
+    {
+     "start": 4677,
+     "end": 4683,
+     "quote": "driver"
+    },
+    {
+     "start": 4777,
+     "end": 4783,
+     "quote": "driver"
+    },
+    {
+     "start": 4815,
+     "end": 4821,
+     "quote": "driver"
+    },
+    {
+     "start": 4869,
+     "end": 4875,
+     "quote": "driver"
+    },
+    {
+     "start": 4938,
+     "end": 4944,
+     "quote": "driver"
+    },
+    {
+     "start": 5067,
+     "end": 5073,
+     "quote": "driver"
+    },
+    {
+     "start": 10921,
+     "end": 10927,
+     "quote": "driver"
+    },
+    {
+     "start": 11213,
+     "end": 11219,
+     "quote": "driver"
+    },
+    {
+     "start": 11238,
+     "end": 11244,
+     "quote": "driver"
+    },
+    {
+     "start": 11292,
+     "end": 11298,
+     "quote": "driver"
+    },
+    {
+     "start": 11349,
+     "end": 11355,
+     "quote": "driver"
+    },
+    {
+     "start": 11374,
+     "end": 11380,
+     "quote": "driver"
+    },
+    {
+     "start": 12184,
+     "end": 12190,
+     "quote": "driver"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 3779,
+    "end": 3785,
+    "quote": "renter"
+   },
+   "meaning": {
+    "start": 3746,
+    "end": 3776,
+    "quote": "the customer with a disability"
+   },
+   "party": "p5",
+   "note": "Exhibit A gives the same meaning again.",
+   "uses": [
+    {
+     "start": 3779,
+     "end": 3785,
+     "quote": "renter"
+    },
+    {
+     "start": 3996,
+     "end": 4002,
+     "quote": "renter"
+    },
+    {
+     "start": 4211,
+     "end": 4217,
+     "quote": "renter"
+    },
+    {
+     "start": 4362,
+     "end": 4368,
+     "quote": "renter"
+    },
+    {
+     "start": 4474,
+     "end": 4480,
+     "quote": "renter"
+    },
+    {
+     "start": 5113,
+     "end": 5119,
+     "quote": "renter"
+    },
+    {
+     "start": 5214,
+     "end": 5220,
+     "quote": "renter"
+    },
+    {
+     "start": 10982,
+     "end": 10988,
+     "quote": "renter"
+    },
+    {
+     "start": 11087,
+     "end": 11093,
+     "quote": "renter"
+    },
+    {
+     "start": 11435,
+     "end": 11441,
+     "quote": "renter"
+    },
+    {
+     "start": 12230,
+     "end": 12236,
+     "quote": "renter"
+    },
+    {
+     "start": 12331,
+     "end": 12337,
+     "quote": "renter"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4901,
+    "end": 4917,
+    "quote": "where applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 6390,
+    "end": 6402,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 7879,
+    "end": 7970,
+    "quote": "If the Department believes that this Agreement or any requirement thereof has been violated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 8234,
+    "end": 8337,
+    "quote": "If the United States demonstrates to a court of competent jurisdiction that such violation has occurred"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 8805,
+    "end": 8817,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 10890,
+    "end": 10927,
+    "quote": "when accompanied by a licensed driver"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-10-07",
+   "role": "other",
+   "at": {
+    "start": 2216,
+    "end": 2231,
+    "quote": "October 7, 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1993-11-12",
+   "role": "other",
+   "at": {
+    "start": 2479,
+    "end": 2496,
+    "quote": "November 12, 1993"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 2526,
+    "end": 2539,
+    "quote": "November 1995"
+   },
+   "note": "No day given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3199,
+    "end": 3206,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "4",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 6197,
+    "end": 6207,
+    "quote": "four years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6781,
+    "end": 6797,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6846,
+    "end": 6859,
+    "quote": "ten (10) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "4",
+   "unit": "year",
+   "role": "deadline",
+   "at": {
+    "start": 7837,
+    "end": 7847,
+    "quote": "four years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 9935,
+    "end": 9939,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 10215,
+    "end": 10219,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 10374,
+    "end": 10388,
+    "quote": "July ___, 1997"
+   },
+   "note": "Day left blank.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 3214,
+    "end": 3236,
+    "quote": "date of this agreement"
+   },
+   "at": {
+    "start": 3192,
+    "end": 3236,
+    "quote": "within 30 days of the date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": {
+    "start": 4623,
+    "end": 4640,
+    "quote": "vehicle is rented"
+   },
+   "at": {
+    "start": 4607,
+    "end": 4640,
+    "quote": "at the time the vehicle is rented"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "anchor": {
+    "start": 5936,
+    "end": 5942,
+    "quote": "rental"
+   },
+   "at": {
+    "start": 5925,
+    "end": 5942,
+    "quote": "at time of rental"
+   },
+   "note": "Could instead belong to 'unable to read'.",
+   "found_by": "b"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 6222,
+    "end": 6254,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 6189,
+    "end": 6254,
+    "quote": "for the four years following the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 6805,
+    "end": 6837,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 6774,
+    "end": 6837,
+    "quote": "within thirty (30) days of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 6867,
+    "end": 6903,
+    "quote": "effective date of each such contract"
+   },
+   "at": {
+    "start": 6839,
+    "end": 6903,
+    "quote": "Within ten (10) days of the effective date of each such contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 7855,
+    "end": 7877,
+    "quote": "date of this Agreement"
+   },
+   "at": {
+    "start": 7830,
+    "end": 7877,
+    "quote": "within four years of the date of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": {
+    "start": 7048,
+    "end": 7054,
+    "quote": "$6,000"
+   },
+   "value": "6000",
+   "currency": "USD",
+   "role": "damages",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "at": {
+    "start": 8477,
+    "end": 8483,
+    "quote": "$5,000"
+   },
+   "value": "5000",
+   "currency": "USD",
+   "role": "minimum compensation",
+   "note": "For each aggrieved individual.",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3123,
+    "end": 3132,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3133,
+    "end": 3191,
+    "quote": "nationwide implementation of the following rental policies"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3329,
+    "end": 3337,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3338,
+    "end": 3423,
+    "quote": "require that the method of payment and driver's license belong to the same individual"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Applies to individuals unable to drive because of a disability.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3460,
+    "end": 3464,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3465,
+    "end": 3506,
+    "quote": "have the capacity to enter into contracts"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Said of all persons who wish to be renters, wider than the defined 'renter'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 3520,
+    "end": 3523,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3524,
+    "end": 3741,
+    "quote": "require the authorized driver (\"driver\") to present a valid driver's license and otherwise meet driver qualification requirements imposed by Budget on its authorized drivers generally, such as minimum age requirements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 3520,
+    "end": 3523,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3746,
+    "end": 3924,
+    "quote": "the customer with a disability (\"renter\") to present a qualified method of payment and otherwise meet credit qualification requirements imposed by Budget on its renters generally"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "note": "Shares 'may require' with the norm on drivers.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": {
+    "start": 3934,
+    "end": 3942,
+    "quote": "need not"
+   },
+   "action": {
+    "start": 3943,
+    "end": 3971,
+    "quote": "show valid driver's licenses"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 3980,
+    "end": 3983,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3984,
+    "end": 4182,
+    "quote": "require the renter to present some form of photo identification to ensure that he or she is in fact the same person authorized to use a specific method of payment (cash qualification or credit card)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4191,
+    "end": 4198,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 4199,
+    "end": 4261,
+    "quote": "require the renter to document that he or she has a disability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4266,
+    "end": 4273,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 4274,
+    "end": 4327,
+    "quote": "inquire into the nature or severity of the disability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 4336,
+    "end": 4339,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4350,
+    "end": 4468,
+    "quote": "require the renter to identify himself or herself as a person with a disability in order to qualify for this procedure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4481,
+    "end": 4485,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4486,
+    "end": 4525,
+    "quote": "be required to sign the rental contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "note": "Budget is the one who must require it.",
+   "found_by": "ab",
+   "disputed": "\"The renter must be required to sign the rental contract\": the one who must sign is the renter. Should be: p5"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 4577,
+    "end": 4580,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4581,
+    "end": 4606,
+    "quote": "be required to be present"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 4642,
+    "end": 4645,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4646,
+    "end": 4693,
+    "quote": "be required to present a valid driver's license"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4695,
+    "end": 4698,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4699,
+    "end": 4836,
+    "quote": "be required to sign the rental agreement solely in the capacity as authorized driver or as an additional authorized driver, as applicable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 4838,
+    "end": 4841,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4842,
+    "end": 4899,
+    "quote": "be required to submit to a driver's license history check"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 4838,
+    "end": 4841,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4923,
+    "end": 5025,
+    "quote": "otherwise meet driver qualification requirements imposed by Budget on its authorized drivers generally"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5039,
+    "end": 5044,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5045,
+    "end": 5164,
+    "quote": "waive any \"additional driver\" charges for one person accompanying a renter with a disability that would otherwise apply"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5170,
+    "end": 5179,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5180,
+    "end": 5271,
+    "quote": "impose any other surcharge on the renter in connection with actions required by this policy"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5285,
+    "end": 5290,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5291,
+    "end": 5516,
+    "quote": "allow persons with disabilities the use of service animals under the ADA, including guide dogs, signal dogs, or other animals individually trained to do work or perform tasks for the benefit of an individual with a disability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5525,
+    "end": 5534,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5535,
+    "end": 5678,
+    "quote": "require people with disabilities to provide any type of identification or certification of an animal as having been trained as a service animal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5687,
+    "end": 5696,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5697,
+    "end": 5785,
+    "quote": "require persons with disabilities to be separated from their service animals at any time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5799,
+    "end": 5804,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5805,
+    "end": 6017,
+    "quote": "make available to those individuals who have vision impairments or who are otherwise unable to read the rental contract at time of rental an alternative means of access to the contract terms (e.g., a live reader)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 6031,
+    "end": 6036,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6037,
+    "end": 6132,
+    "quote": "inform all employees who have contact with the public of the rental policies as described above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 6138,
+    "end": 6143,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6144,
+    "end": 6188,
+    "quote": "remind all such employees on an annual basis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6263,
+    "end": 6268,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6269,
+    "end": 6358,
+    "quote": "incorporate the policies into all appropriate training manuals and programs for employees"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6404,
+    "end": 6409,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6410,
+    "end": 6467,
+    "quote": "be advised of Budget's rental policies as described above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Owed to all prospective renters, who are not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 6481,
+    "end": 6486,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6487,
+    "end": 6595,
+    "quote": "notify all current Licensees of the U.S. Budget Rent a Car Systems of the rental policies as described above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6601,
+    "end": 6606,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6607,
+    "end": 6653,
+    "quote": "urge current Licensees to adopt those policies"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 6673,
+    "end": 6678,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6679,
+    "end": 6773,
+    "quote": "consist of distributing the Announcement that is attached hereto as Exhibit A to all Licensees"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "Says how the notice is given, so kept as its own norm.",
+   "found_by": "a"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 6912,
+    "end": 6916,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6917,
+    "end": 7024,
+    "quote": "distribute this Announcement to all new or renewing Licensees entering into licensing contracts with Budget"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 7038,
+    "end": 7043,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7044,
+    "end": 7131,
+    "quote": "pay $6,000 in total damages to the three complainants as a group who filed DJ 202-79-50"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Paid to the three complainants, who are not parties.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7140,
+    "end": 7149,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7150,
+    "end": 7221,
+    "quote": "pay damages to the complainants who filed DJ 202-79-16 and DJ 202-79-42"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Worded as a ban, though it works as a release from paying.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7651,
+    "end": 7673,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 7674,
+    "end": 7707,
+    "quote": "undertaking further investigation"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7651,
+    "end": 7673,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 7716,
+    "end": 7766,
+    "quote": "filing civil suit under title III in these matters"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 7788,
+    "end": 7791,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7792,
+    "end": 7829,
+    "quote": "review compliance with this agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 7975,
+    "end": 7978,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7979,
+    "end": 8111,
+    "quote": "institute a civil action in the Federal district court for the District of Columbia, or any other appropriate federal district court"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 8417,
+    "end": 8422,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8423,
+    "end": 8483,
+    "quote": "be compensated by Budget in an amount of no less than $5,000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "Paid to each aggrieved individual, who is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 8503,
+    "end": 8506,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8512,
+    "end": 8586,
+    "quote": "seek civil penalties and other appropriate relief as authorized by the ADA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 8690,
+    "end": 8693,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8694,
+    "end": 8725,
+    "quote": "be made available to any person"
+   },
+   "note": "Passive. Who may make it available is not said.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 8752,
+    "end": 8757,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8758,
+    "end": 8804,
+    "quote": "provide a copy of this Agreement to any person"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9015,
+    "end": 9029,
+    "quote": "have a duty to"
+   },
+   "action": {
+    "start": 9030,
+    "end": 9071,
+    "quote": "so notify all such successors in interest"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Falls on the owners and operators of Budget.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 10845,
+    "end": 10849,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10850,
+    "end": 10889,
+    "quote": "be allowed to rent vehicles from Budget"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 11020,
+    "end": 11024,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11025,
+    "end": 11081,
+    "quote": "bear the primary financial responsibility for the rental"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 11094,
+    "end": 11098,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11099,
+    "end": 11136,
+    "quote": "present a qualified method of payment"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 11094,
+    "end": 11098,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11141,
+    "end": 11207,
+    "quote": "otherwise meet generally imposed credit qualification requirements"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 11220,
+    "end": 11224,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11225,
+    "end": 11254,
+    "quote": "have a valid driver's license"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 11220,
+    "end": 11224,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11259,
+    "end": 11325,
+    "quote": "otherwise meet generally imposed driver qualification requirements"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 11334,
+    "end": 11338,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11339,
+    "end": 11405,
+    "quote": "treat the driver as an \"additional driver\" on the Rental Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11414,
+    "end": 11422,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11423,
+    "end": 11485,
+    "quote": "require the renter to document that he or she has a disability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11490,
+    "end": 11498,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11499,
+    "end": 11552,
+    "quote": "inquire into the nature or severity of the disability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 11606,
+    "end": 11610,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11611,
+    "end": 11681,
+    "quote": "have the same access to Budget's goods and services as other customers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11688,
+    "end": 11696,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11697,
+    "end": 11745,
+    "quote": "be denied access to rental cars or shuttle buses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11752,
+    "end": 11760,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11761,
+    "end": 11812,
+    "quote": "be separated from their service animals at any time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11837,
+    "end": 11845,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11846,
+    "end": 11989,
+    "quote": "require people with disabilities to provide any type of identification or certification of an animal as having been trained as a service animal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Said of Budget representatives.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 12156,
+    "end": 12161,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12162,
+    "end": 12281,
+    "quote": "waive any \"additional driver\" charges for one person accompanying a renter with a disability that would otherwise apply"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12287,
+    "end": 12296,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12297,
+    "end": 12388,
+    "quote": "impose any other surcharge on the renter in connection with actions required by this policy"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cEx"
+   ],
+   "at": {
+    "start": 6747,
+    "end": 6756,
+    "quote": "Exhibit A"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n36",
+   "at": {
+    "start": 7911,
+    "end": 7970,
+    "quote": "this Agreement or any requirement thereof has been violated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n38",
+   "at": {
+    "start": 8113,
+    "end": 8142,
+    "quote": "A violation of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n37",
+   "at": {
+    "start": 8310,
+    "end": 8337,
+    "quote": "such violation has occurred"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

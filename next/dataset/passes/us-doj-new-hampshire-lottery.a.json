@@ -1,0 +1,1093 @@
+{
+ "end": "56|For the United States of America",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "10|1. The Commission is"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "11|2. A"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "12|3. Under title II"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "14|4. Title II requires"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "15|5. The accessibility of"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "16|6. The Commission, as"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "20|7. The Commission will"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "30|8. In the event"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "35|9. In preparing"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "37|10. The Commission agrees"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "40|11. The Commission agrees"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "43|12. If the Commission"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "45|13. The Commission will"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "46|14. The Commission will"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "47|15. The owners"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "50|16. The Department"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "51|17. The effective date"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "52|18. This Agreement"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "54|19. This Agreement"
+  },
+  {
+   "id": "c7.a",
+   "label": "7(a)",
+   "parent": "c7",
+   "at": "24|a) a survey"
+  },
+  {
+   "id": "c7.b",
+   "label": "7(b)",
+   "parent": "c7",
+   "at": "25|(b) an evaluation"
+  },
+  {
+   "id": "c7.c",
+   "label": "7(c)",
+   "parent": "c7",
+   "at": "27|(c) in making"
+  },
+  {
+   "id": "c8.a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": "31|(a) identify"
+  },
+  {
+   "id": "c8.b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": "32|(b) describe"
+  },
+  {
+   "id": "c8.c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": "33|(c) specify"
+  },
+  {
+   "id": "c8.d",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": "34|(d) indicate"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "at": "3|UNITED STATES OF AMERICA",
+   "role": "Department",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "Department",
+    "United States Department of Justice",
+    "U.S. Department of Justice",
+    "Department of Justice"
+   ],
+   "note": "The United States is the named party and acts throughout as the Department of Justice; treated as one party"
+  },
+  {
+   "id": "p2",
+   "name": "New Hampshire Sweepstakes Commission",
+   "kind": "public_body",
+   "at": "5|NEW HAMPSHIRE SWEEPSTAKES COMMISSION",
+   "role": "Commission",
+   "aliases": [
+    "NEW HAMPSHIRE SWEEPSTAKES COMMISSION",
+    "Commission"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "7|ADA",
+   "meaning": "7|Americans with Disabilities Act of 1990"
+  },
+  {
+   "id": "d2",
+   "term": "7#2|Department",
+   "meaning": "7|United States Department of Justice",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "7#2|Commission",
+   "meaning": "7|New Hampshire Sweepstakes Commission",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "8#2|Agreement",
+   "meaning": "8|voluntary Settlement Agreement"
+  },
+  {
+   "id": "d5",
+   "term": "11|lottery retailer",
+   "meaning": "11|any entity in New Hampshire authorized by the Commission to sell lottery tickets"
+  },
+  {
+   "id": "d6",
+   "term": "16|ADA Coordinator",
+   "meaning": "16|individual"
+  },
+  {
+   "id": "d7",
+   "term": "51|effective date",
+   "meaning": "51|the date of the last signature below"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "28|If the Commission determines >> individuals with disabilities"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "30|In the event that structural changes to facilities are required in order to achieve program accessibility"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "38|If the Department rejects the self-evaluation report or the transition plan"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "39|If the parties disagree on the adequacy of the self-evaluation report and transition plan"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "43|If the Commission desires >> impossible or impractical"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "50|If it believes that this Agreement, or any requirement thereof, has been violated"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "54|upon request"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "16|30 days"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "at": "20|180 days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "36|10 days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "210",
+   "unit": "day",
+   "role": "deadline",
+   "at": "37|210 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "37|30 days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "39|30 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "40#1|30 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "40#2|30 days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "at": "41|180 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "210",
+   "unit": "day",
+   "role": "deadline",
+   "at": "42|210th day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "42|three years"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "210",
+   "unit": "day",
+   "role": "deadline",
+   "at": "45|210 days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "45|30 days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "49|30 days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "55|five years"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "1997-11-10",
+   "role": "signature",
+   "at": "66|November 10, 1997"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "1997-11-03",
+   "role": "signature",
+   "at": "73|November 3, 1997"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2001-02-07",
+   "role": "other",
+   "at": "74|February 7, 2001",
+   "note": "Stands alone at the foot of the page, probably a web page date"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": "16|effective date of this Agreement",
+   "at": "16|within 30 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "20|effective date of this Agreement",
+   "at": "20|within 180 days after the effective date of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "36|effective date of this Agreement",
+   "at": "36|Within 10 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "37|effective date of this Agreement",
+   "at": "37|within 210 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "37|its receipt of the report and plan",
+   "at": "37|within 30 days of its receipt of the report and plan"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "39|receipt",
+   "at": "39|within 30 days of receipt"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "40|receiving the Department's acceptance >> transition plan",
+   "at": "40|within 30 days of receiving >> transition plan",
+   "note": "Whichever is earlier of this and the next"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "40|Commission's acceptance of the Department's proposed revisions",
+   "at": "40|within 30 days of the Commission's acceptance of the Department's proposed revisions",
+   "note": "Whichever is earlier of this and the one before"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "41|receiving the Department's acceptance >> transition plan",
+   "at": "41|within 180 days of receiving >> self-evaluation report and transition plan"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "at": "42|No later than the 210th day",
+   "note": "The start of the count is not stated"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "times": [
+    "t11"
+   ],
+   "at": "42|for a period of three years"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "43|promptly"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "45|effective date of this Agreement",
+   "at": "45|within 210 days of the effective date of this Agreement"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "45|Commission's completion of its obligations under this Agreement",
+   "at": "45|Within 30 days of >> under this Agreement"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": "49|receipt of an appropriate notice from the Department",
+   "at": "49|within 30 days of >> annually thereafter"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "16#1|will",
+   "action": "16|designate an individual >> under title II",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The 30 days is read as limiting only the publicity that follows the second 'will'"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16#2|will",
+   "action": "16|publicize the name, office address, and telephone number of such employee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17|adopt and publish grievance procedures >> prohibited by the ADA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "18#1|will",
+   "action": "18|be available in alternate formats >> vision impairments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "18#2|will",
+   "action": "18|be published on two separate occasions >> State of New Hampshire",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "19|will",
+   "action": "19|be prominently posted >> lottery retailers' facilities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "20|will",
+   "action": "20|conduct a self-evaluation >> individuals with disabilities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "21|will",
+   "action": "21|evaluate the facilities of each lottery retailer >> the counter)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|include an evaluation >> other individuals",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "23|will",
+   "action": "23|prepare a self-evaluation report",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items (a) and (b) describe the report, so they are not separate norms"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "24|will",
+   "action": "24|include a review of each lottery retailer's policies, if any, concerning access for persons with disabilities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|assess the convenience >> use of the retailers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|identify both interim and permanent modification(s) to make the program accessible",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "29|must",
+   "action": "29|ensure substantially equivalent access >> frequency of use",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|develop a transition plan setting forth the steps necessary to complete such changes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "31|identify physical obstacles >> implementing the transition plan",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items (a) to (d) describe one thing, the plan, so this is one norm"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|provide an opportunity >> submitting comments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "For the benefit of interested persons"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|publish a notice >> self-evaluation report",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "37#1|agrees to",
+   "action": "37|submit the self-evaluation report and transition plan to the Department",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "37#2|agrees to",
+   "action": "37|either accept or reject the self-evaluation report and transition plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "38|will not",
+   "action": "38|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|identify revisions that would make the report or plan acceptable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "39|will",
+   "action": "39|accept or reject the Department's proposed revisions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "39|may",
+   "action": "39|be adjudicated by petition to the Federal District Court for the District of New Hampshire",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "40|will",
+   "action": "40|be implemented",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7",
+    "l8"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "41|will",
+   "action": "41|be implemented",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "42|agrees to",
+   "action": "42|submit to the Department a final report on compliance with the ADA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "42|will",
+   "action": "42|maintain and make available for public inspection the self-evaluation and transition plan",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|notify the Department in writing >> justify the modification",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "44|must",
+   "action": "44|provide a proposed alternative provision",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "44|shall not",
+   "action": "44|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "45#1|will",
+   "action": "45|publish and make available to the public the list of accessible lottery retailers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "45#2|will",
+   "action": "45|update and republish the list of accessible lottery retailers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|do a biennial survey and evaluation of all lottery retailers >> individuals with disabilities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|assist the Department in reminding >> to lottery retailers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "50#1|may",
+   "action": "50|review compliance with this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "50#2|may",
+   "action": "50|institute a civil action >> District of New Hampshire",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "54|may",
+   "action": "54|be made available to any person",
+   "note": "The contract does not say who may do this"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "54|will",
+   "action": "54|provide a copy of this Agreement to any person",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "Performed to any person who asks"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "29|paragraph 5"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c7.a"
+   ],
+   "at": "45|Paragraph 7(a)"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n37",
+   "at": "50|this Agreement, or any requirement thereof, has been violated"
+  }
+ ]
+}

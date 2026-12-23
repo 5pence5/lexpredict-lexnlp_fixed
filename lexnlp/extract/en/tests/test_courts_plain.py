@@ -31,7 +31,7 @@ class TestCourtsPlain(TestCase):
     def test_bankr_court_annotations(self):
         text = "One one Bankr. E.D.N.C. two two two."
         courts = list(get_court_annotations(text))
-        self.assertEqual(2, len(courts))
+        self.assertEqual(["Bankruptcy Court"], [court.court_type for court in courts])
 
     def build_courts_config(self) -> list[DictionaryEntry]:
         """

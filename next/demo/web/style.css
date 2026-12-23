@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0f1217);
+  --ink: light-dark(#10131a, #e8eaee);
+  --soft: light-dark(#59606d, #a2aab8);
+  --rule: light-dark(#d9dce2, #2b313c);
+  --field: light-dark(#f3f4f6, #191e27);
+  --main: light-dark(#0b4f8a, #7fbcf0);
+  --on-main: light-dark(#fff, #0b1622);
+  --duty: light-dark(#6a3aa8, #c3a1f2);
+  --time: light-dark(#9a4a00, #f2ae66);
+  --money: light-dark(#17703c, #79d29b);
+  --party: light-dark(#0b4f8a, #7fbcf0);
+  --term: light-dark(#4b5563, #b0b8c5);
+  --ref: light-dark(#0c6b70, #6fd0d3);
+  --check: light-dark(#c1121f, #ff8b8b);
+  --other: light-dark(#4b5563, #b0b8c5);
+  --serif: Literata, "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100% }
+[hidden] { display: none !important }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif;
+  display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden;
+}
+h1, h2, h3, p { margin: 0 }
+h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2 }
+h2 { font-size: 24px }
+h3 { font-size: 18px }
+button, select, input { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 1px solid var(--rule); border-radius: 6px; min-height: 44px; padding: 6px 14px }
+button.main { background: var(--main); color: var(--on-main); border-color: var(--main) }
+select, input[type=search], input[type=date], input[type=file] { min-height: 44px; width: 100%; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px }
+input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--main) }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--main) }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.scroll { overflow-x: auto; scrollbar-width: none }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center }
+.soft { color: var(--soft); font-size: 14px }
+
+header { padding: 12px max(16px, 2vw) 0 }
+.bar { display: flex; gap: 12px; align-items: center }
+h1 { flex: 1; font-size: 16px }
+h1 label { position: absolute; clip-path: inset(50%) }
+h1 select { font: 600 clamp(20px, 2.6vw, 30px)/1.15 var(--serif); border-color: transparent; padding-left: 0; margin-left: -4px; text-overflow: ellipsis }
+#open { flex: none }
+#summary { max-width: 75ch }
+#mode { margin: 6px 0 2px }
+#mode button { min-height: 44px }
+#about b.real { color: var(--money) }
+#about summary { font-size: 14px; padding: 3px 0; color: var(--ink) }
+#about b { color: var(--check); font-weight: 600 }
+#origin { color: var(--soft); font-size: 14px; max-width: 110ch }
+#strip { position: relative; height: 40px; margin-top: 10px; background: var(--field); cursor: pointer; overflow: hidden; touch-action: manipulation }
+#strip i { position: absolute; width: 2px; height: 8px }
+#strip span { position: absolute; top: 0; bottom: 0; border: 2px solid var(--ink); border-radius: 2px; pointer-events: none }
+
+#tabs { display: flex; border-bottom: 1px solid var(--rule); padding: 0 max(16px, 2vw) }
+#tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0 }
+#tabs button[aria-current] { border-color: var(--main); font-weight: 600 }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0 }
+#text, #panel { overflow-y: auto; overscroll-behavior: contain; min-height: 0 }
+#tools { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px max(16px, 2vw); border-bottom: 1px solid var(--rule); display: grid; gap: 6px }
+#tools .row { flex-wrap: nowrap }
+#jump { flex: 1; max-width: 340px }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 44px }
+#chips, .pick { display: flex; gap: 6px }
+#chips button, .pick button { flex: none; font-size: 14px; padding: 4px 12px; border-radius: 22px }
+#chips button::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; border: 2px solid var(--c) }
+#chips button[aria-pressed=true]::before { background: var(--c) }
+#chips button[aria-pressed=false] { color: var(--soft) }
+.pick { flex-wrap: wrap }
+.pick button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+[data-g=duty] { --c: var(--duty) } [data-g=time] { --c: var(--time) } [data-g=money] { --c: var(--money) } [data-g=party] { --c: var(--party) }
+[data-g=term] { --c: var(--term) } [data-g=ref] { --c: var(--ref) } [data-g=check] { --c: var(--check) } [data-g=other] { --c: var(--other) }
+
+#paper { font: 17px/1.75 var(--serif); max-width: 40em; margin: 0 auto; padding: 20px max(16px, 2vw) 50vh; overflow-wrap: break-word }
+#paper p { margin: 0 0 1em }
+#paper p[data-d="2"] { padding-left: 1em }
+#paper p[data-d="3"] { padding-left: 2em }
+#paper .page { color: var(--soft); font: 13px/1.4 system-ui, sans-serif; text-align: center; border-top: 1px dashed var(--rule); padding-top: 4px }
+#paper b { font-weight: 700 }
+mark { background: none; color: inherit; cursor: pointer; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone }
+mark.fill { background: color-mix(in srgb, var(--c) 17%, transparent); box-shadow: 0 1px 0 var(--c); padding-block: 1px }
+mark.line { text-decoration: underline 2px color-mix(in srgb, var(--duty) 55%, transparent); text-underline-offset: 5px; text-decoration-skip-ink: none }
+mark.dots { border-bottom: 1px dotted var(--c) }
+mark.def:not(.fill) { background: color-mix(in srgb, var(--term) 9%, transparent) }
+mark.wave { text-decoration: underline wavy 1.5px var(--check); text-underline-offset: 4px; text-decoration-skip-ink: none }
+mark.on { background: var(--main); color: var(--on-main); box-shadow: none; text-decoration-color: transparent; border-color: transparent }
+mark.near { outline: 2px solid var(--main); outline-offset: 1px }
+sup { font: 600 11px/1 system-ui, sans-serif; color: var(--c, var(--soft)); margin-left: 1px; user-select: none }
+mark.on sup { color: inherit }
+
+#panel { padding: 20px max(16px, 2vw) 40px }
+#panel > div { display: none; max-width: 760px; margin: 0 auto }
+body[data-view=duties] #duties, body[data-view=dates] #dates, body[data-view=facts] #facts, body[data-view=checks] #checks, body[data-view=changes] #changes { display: grid; gap: 14px; align-content: start }
+body[data-view=text] #panel, body:not([data-view=text]) #text { display: none }
+
+.item { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0; line-height: 1.4 }
+.item:hover strong, .item:hover .do { text-decoration: underline }
+.item strong { font-weight: 600 }
+.item small, .step small { display: block; color: var(--soft); font-size: 14px }
+.item em { font-style: normal; color: var(--c); font-weight: 600; font-size: 14px }
+
+.sides { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--ink); padding-bottom: 8px; position: sticky; top: -20px; background: var(--bg); z-index: 1; padding-top: 8px }
+.sides b { font: 600 20px/1.2 var(--serif) }
+.sides small { display: block; font: 14px/1.3 system-ui, sans-serif; color: var(--soft) }
+.sides b:last-child { text-align: right }
+.step { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; padding: 0 0 14px; position: relative }
+.step .do { display: block; width: 82%; line-height: 1.35 }
+.step .do em { font-style: normal; font-weight: 700; color: var(--duty) }
+.step .do em.no { color: var(--check) }
+.step .do em.may { color: var(--ref) }
+.step.right .do { margin-left: auto; text-align: right }
+.arrow { display: block; height: 11px; margin: 5px 0 4px; position: relative }
+.arrow::before { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; border-top: 2px solid var(--duty) }
+.arrow::after { content: ""; position: absolute; top: 1px; width: 8px; height: 8px; border: solid var(--duty); border-width: 2px 2px 0 0; right: 2px; transform: rotate(45deg) }
+.right .arrow::after { right: auto; left: 2px; transform: rotate(-135deg) }
+.one .arrow::before { right: 62% } .one .arrow::after { right: 62%; transform: none; border: 0; background: var(--duty); border-radius: 50%; top: 2px }
+.right.one .arrow::before { left: 62%; right: 2px } .right.one .arrow::after { left: 62%; right: auto; transform: none }
+.both .do { width: 100%; text-align: center }
+.both .arrow::before { left: 2px; right: 2px }
+.both .arrow::after { right: 2px; left: 2px; width: auto; border: solid var(--duty); border-width: 0 8px; background: none; transform: none; border-radius: 4px; right: 2px }
+.right small { text-align: right } .both small { text-align: center }
+.tag { display: inline-block; font-size: 13px; line-height: 1.3; padding: 2px 8px; border-radius: 4px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); margin: 3px 3px 0 0 }
+
+.when { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 8px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule) }
+.due { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: baseline }
+.due > b { font: 600 17px/1.25 var(--serif); color: var(--time) }
+.due > b small { display: block; font: 13px/1.3 system-ui, sans-serif; color: var(--soft) }
+.due.unsure > b { font-weight: 400; font-style: italic }
+.due.start > b, .due.start strong { color: var(--soft); font-weight: 400 }
+
+#card { background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: 0 max(16px, 2vw) 28px }
+#card:focus, #panel:focus { outline: none }
+#card .top { position: sticky; top: 0; background: var(--bg); display: flex; gap: 8px; align-items: center; padding: 10px 0; z-index: 1 }
+#card .top em { flex: 1; font-style: normal; font-weight: 600; color: var(--c); font-size: 15px }
+#card .top button { padding: 6px 12px; font-size: 14px }
+#card h2 { margin-bottom: 8px; overflow-wrap: anywhere }
+#card blockquote { margin: 12px 0; padding: 12px 14px; background: var(--field); font: 16px/1.6 var(--serif); border-radius: 6px; overflow-wrap: anywhere }
+#card blockquote footer { font: 14px/1.4 system-ui, sans-serif; color: var(--soft); margin-top: 6px }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 12px 0; font-size: 15px }
+dt { color: var(--soft) } dd { margin: 0; overflow-wrap: anywhere }
+meter { width: 110px; height: 12px; vertical-align: -1px; margin-right: 8px }
+.map { margin: 18px 0 0; position: relative; padding-left: 20px }
+.map::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 26px; border-left: 2px solid var(--rule) }
+.map h3 { font: 600 14px/1.3 system-ui, sans-serif; color: var(--soft); margin: 12px 0 4px; position: relative }
+.map h3::before { content: ""; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--soft) }
+#paper.lines p { white-space: pre-wrap; tab-size: 6 }
+.change { border-top: 1px solid var(--rule); padding: 14px 0; line-height: 1.4; overflow-wrap: anywhere }
+.change em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--duty) }
+.change[data-level=check] em { color: var(--check) }
+.change[data-level=same] em { color: var(--soft) }
+.change strong { font-weight: 600 }
+.change small { display: block; color: var(--soft); font-size: 14px }
+.change .tag { display: table; margin-top: 4px; --c: var(--money) }
+.change .tag[data-effect=worse] { --c: var(--check) }
+.change p { margin-top: 8px; font-family: var(--serif) }
+.change p span { display: block; font: 600 13px/1.4 system-ui, sans-serif; color: var(--soft) }
+.change del { color: var(--check); text-decoration-thickness: 1px }
+.change ins { color: var(--money); font-weight: 600; text-underline-offset: 3px }
+.change button { margin-top: 10px }
+#changes form { margin-top: 20px }
+.map .item { border: 1px solid var(--rule); border-left: 4px solid var(--c); border-radius: 6px; padding: 8px 12px; margin-bottom: 6px }
+.map .item small { font-size: 13px }
+details summary { cursor: pointer; padding: 11px 0; line-height: 22px; color: var(--main); font-size: 15px }
+
+dialog { border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--ink); max-width: 460px; width: calc(100% - 32px); padding: 20px }
+dialog::backdrop { background: #0008 }
+dialog form { display: grid; gap: 10px }
+#own-error { color: var(--check) }
+#own-error:empty { display: none }
+
+@media (min-width: 900px) {
+  main { grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr) }
+  body:not([data-view=text]) #text, body[data-view=text] #panel { display: block }
+  body[data-view=text] #duties { display: grid; gap: 14px; align-content: start }
+  #tabs button[data-to=text] { display: none }
+  #tabs { justify-content: flex-end; padding-right: 2vw }
+  #panel { border-left: 1px solid var(--rule); padding-inline: 24px }
+  #card { position: fixed; right: 0; bottom: 0; top: var(--top, 200px); width: calc(100% / 2.35); min-width: 360px; border-left: 1px solid var(--rule); padding-inline: 24px }
+}
+@media (max-width: 899px) {
+  body { grid-template-rows: auto minmax(0, 1fr) auto }
+  header { grid-row: 1 } main { grid-row: 2 }
+  #tabs { grid-row: 3; border: 0; border-top: 1px solid var(--rule); padding: 0 4px env(safe-area-inset-bottom, 0) }
+  #tabs button { flex: 1; padding: 6px 0; border-bottom: 0; border-top: 3px solid transparent; min-height: 50px; font-size: clamp(13px, 3.8vw, 15px) }
+  #card { position: fixed; left: 0; right: 0; bottom: 0; max-height: 58%; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 30px #0005; z-index: 5 }
+  #card.tall { max-height: 92% }
+  body.picked #tools, body.picked #mode { display: none }
+  body.picked main { border-top: 1px solid var(--rule); margin-top: 6px }
+  #strip { height: 32px } #strip i { height: 6px }
+  #summary { font-size: 14px; line-height: 1.4 }
+  #summary:not(:has(~ #about[open])), body:not([data-view=text]) #strip { display: none }
+  #jump { max-width: none } .check { font-size: 13px; line-height: 1.2; flex: 0 1 150px }
+}
+@media (max-width: 380px) { .when { grid-template-columns: 1fr } .due { grid-template-columns: 88px minmax(0, 1fr) } }
+@media (prefers-reduced-motion: no-preference) { #card { animation: up .16s ease-out } @keyframes up { from { transform: translateY(16px); opacity: 0 } } }
+@media (max-height: 500px) {
+  /* A phone on its side, or a page zoomed to 400%: the contract comes first. */
+  #tools { position: static }
+  #strip, #summary { display: none }
+  header { padding-top: 4px }
+}
