@@ -48,7 +48,7 @@ python_version = "3.13"
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-extend-exclude = ["dataset", "demo"] # written to the style of the main package
+extend-exclude = ["dataset", "demo", "graph"] # written to the style of the main package
 
 [tool.ruff.lint]
 select = ["A", "ARG", "B", "C4", "D", "E", "F", "I", "N", "PIE", "PL", "PT", "RET", "RUF", "S", "SIM", "T20", "TC", "UP", "W"]
