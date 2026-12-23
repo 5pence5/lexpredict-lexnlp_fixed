@@ -250,17 +250,13 @@ class Asker:
             own = replace(sessions[index], calls=[])
             return index, read(own, wanted[index], window), own.calls
 
-        for number in range(max((len(s.windows) for s in sessions), default=0)):
-            steps = [
-                (i, s.windows[number]) for i, s in enumerate(sessions) if number < len(s.windows)
-            ]
+        for row in zip_longest(*(session.windows for session in sessions)):
+            steps = [(index, window) for index, window in enumerate(row) if window is not None]
             # The first goes alone. The others can then use what the server has kept.
-            for index, result, calls in (
-                *self._each(step, steps[:1]),
-                *self._each(step, steps[1:]),
-            ):
-                results[index].append(result)
-                sessions[index].calls.extend(calls)
+            for some in (steps[:1], steps[1:]):
+                for index, result, calls in self._each(step, some):
+                    results[index].append(result)
+                    sessions[index].calls.extend(calls)
         return results
 
     def _open(self, document: Document, query: str) -> _Session:

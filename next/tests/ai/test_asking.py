@@ -753,6 +753,8 @@ def test_preview_is_what_is_sent_and_sends_nothing() -> None:
     asker.fill(text, fields)
     # Sent window by window, so in another order.
     assert Counter(r.fingerprint for r in shown) == Counter(r.fingerprint for r in model.requests)
+    assert not any("acme" in (r.document + r.task).lower() for r in shown)
+    assert asker.preview(text) == ()
 
 
 def test_a_window_is_read_for_every_question_before_anything_else() -> None:
@@ -761,9 +763,6 @@ def test_a_window_is_read_for_every_question_before_anything_else() -> None:
     documents = [r.document for r in model.requests]
     assert len(documents) > 3
     assert documents == [d for d in dict.fromkeys(documents) for _ in range(3)]
-    assert [r.fingerprint for r in shown] == [r.fingerprint for r in model.requests]
-    assert not any("acme" in (r.document + r.task).lower() for r in shown)
-    assert asker.preview(text) == ()
 
 
 def test_too_many_requests_are_refused_before_the_first() -> None:
