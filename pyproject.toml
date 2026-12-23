@@ -44,7 +44,8 @@ dependencies = [
   "dateparser>=1.2,<2",
   "elasticsearch>=8.17,<10",
   # gensim has no wheels for Python 3.14 and its sdist does not compile there.
-  # Only the Doc2Vec contract-type helpers need it, and they import it on use.
+  # It is needed by the Doc2Vec contract-type helpers and by the published
+  # is-contract model, so is_contract() does not work on 3.14 until gensim does.
   "gensim>=4.3.3,<5; python_version < '3.14'",
   "joblib>=1.5,<2",
   "lxml>=5.3,<7",

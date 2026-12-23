@@ -68,7 +68,7 @@ CONTRACT_MODEL_TAG = resolve_contract_model_tag()
 STANFORD_DOWNLOADS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
         "stanford-postagger-full-2017-06-09.zip",
-        "https://nlp.stanford.edu/software/stanford-postagger-full-2017-06-09.zip",
+        "https://downloads.cs.stanford.edu/nlp/software/stanford-postagger-full-2017-06-09.zip",
         (
             "stanford-postagger-full-2017-06-09/stanford-postagger.jar",
             "stanford-postagger-full-2017-06-09/models/english-bidirectional-distsim.tagger",
@@ -76,7 +76,7 @@ STANFORD_DOWNLOADS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ),
     (
         "stanford-ner-2017-06-09.zip",
-        "https://nlp.stanford.edu/software/stanford-ner-2017-06-09.zip",
+        "https://downloads.cs.stanford.edu/nlp/software/stanford-ner-2017-06-09.zip",
         (
             "stanford-ner-2017-06-09/stanford-ner.jar",
             "stanford-ner-2017-06-09/classifiers/english.all.3class.distsim.crf.ser.gz",

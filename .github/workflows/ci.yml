@@ -133,8 +133,9 @@ jobs:
 
       - name: Run base suite (advisory, 3.14)
         # gensim has no Python 3.14 build, so it is not installed here (see
-        # pyproject.toml). These files test the optional code that needs it and
-        # run in the 3.13 job above.
+        # pyproject.toml). These files import it directly and cannot be collected;
+        # they run in the 3.13 job above. test_is_contract also needs it, through
+        # the published model, and is left to fail here: that is a real gap on 3.14.
         run: |
           .venv/bin/pytest lexnlp \
             --ignore=lexnlp/ml/tests/test_gensim_utils_coverage.py \
@@ -325,7 +326,7 @@ jobs:
           uv venv .venv --python "${PYTHON_VERSION}"
           uv sync --frozen --python .venv/bin/python --group dev
 
-      # nlp.stanford.edu is slow and sometimes unreachable, and these archives
+      # These downloads are large and the host is not always reachable. The archives
       # are pinned releases that never change.
       - name: Cache Stanford archives
         uses: actions/cache@v4
