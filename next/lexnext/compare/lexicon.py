@@ -79,6 +79,19 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("fee", "charge"),
     ("nothing", "none"),
     ("other", "remaining"),
+    ("govern", "is subject to", "are subject to", "governed by"),
+    ("comply with", "observe", "adhere to", "abide by"),
+    ("perform", "carry out", "fulfil", "discharge"),
+    ("breach", "violation", "contravention"),
+    ("consider", "regard", "treat"),
+    ("claim", "action", "proceeding", "suit"),
+    ("prevent", "preclude", "stop"),
+    ("supersede", "replace"),
+    ("explain", "describe", "set out", "set forth", "specify", "state", "detail"),
+    ("inspect", "examine"),
+    ("share", "disclose", "reveal", "divulge"),
+    ("same", "identical"),
+    ("available", "accessible"),
     ("exceeding", "more than", "in excess of", "greater than", "over"),
     ("take effect", "be effective", "become effective", "is effective", "takes effect"),
     ("whenever", "each time", "every time"),
@@ -124,7 +137,7 @@ GATE_FRAME = frozenset(
     effective valid binding writing written instrument document change it but and or by with if
     require any every consent approval permission prior
     party under this agreement oral orally provision term have effect give""".split()
-) | {"may not"}
+) | {"may not", "take effect"}
 # Openers that add nothing: "the parties expressly acknowledge and agree that".
 PREAMBLE = frozenset(
     """party parties hereto expressly understand understood acknowledge acknowledges agree agrees

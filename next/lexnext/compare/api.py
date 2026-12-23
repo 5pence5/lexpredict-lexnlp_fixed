@@ -5,12 +5,12 @@ from __future__ import annotations
 import re
 from bisect import bisect_right
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from lexnext import Document, Extraction, Span
 from lexnext.compare.align import Side, align
-from lexnext.compare.classify import Finding, Setting, classify
+from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
 from lexnext.compare.classify import label_shift as _shift
 from lexnext.compare.describe import shorten, summarize
 from lexnext.compare.hunks import Hunk, diff, overlap
@@ -38,6 +38,7 @@ def compare(
     template: bool | None = None,
     old_facts: Iterable[Extraction[object]] = (),
     new_facts: Iterable[Extraction[object]] = (),
+    judge: Callable[[Change], bool | None] | None = None,
 ) -> Comparison:
     """Compare two versions of a contract by meaning.
 
@@ -54,10 +55,36 @@ def compare(
             percentage, date, duration and number values replace the built-in
             reading of the same words.
         new_facts: The same for the new text.
+        judge: Asked about each difference that no rule could explain, for
+            example by a language model. ``True`` means it alters meaning,
+            ``False`` that it does not, and ``None`` leaves it unexplained.
     """
     first = old if isinstance(old, Document) else Document(old)
     second = new if isinstance(new, Document) else Document(new)
-    return _Comparer(first, second, template, list(old_facts), list(new_facts)).run()
+    result = _Comparer(first, second, template, list(old_facts), list(new_facts)).run()
+    return _judged(result, judge) if judge else result
+
+
+def _judged(result: Comparison, judge: Callable[[Change], bool | None]) -> Comparison:
+    settled: dict[int, Change] = {}
+    for change in result.unexplained:
+        verdict = judge(change)
+        if verdict is not None:
+            settled[id(change)] = replace(
+                change, substantive=verdict, explained=True, rule=f"{change.rule}+judge"
+            )
+    impacts = [
+        replace(
+            i,
+            changes=tuple(c for old in i.changes if (c := settled.get(id(old), old)).substantive),
+        )
+        for i in result.impacts
+    ]
+    return replace(
+        result,
+        changes=tuple(settled.get(id(c), c) for c in result.changes),
+        impacts=tuple(i for i in impacts if i.changes),
+    )
 
 
 @dataclass(slots=True, eq=False)
@@ -127,6 +154,7 @@ class _Comparer:
         self._collect_unmatched()
         self._settle_residues()
         self._settle_knock_on()
+        self._join_neighbours()
         self.changes.sort(key=self._order)
         return Comparison(
             self.old_text,
@@ -228,7 +256,9 @@ class _Comparer:
             for n in range(len(side.tokens)):
                 unit_tokens = _bare_references(side.text, side.tokens[n], table)
                 side.tokens[n] = [
-                    replace(t, key="ref:" + "+".join(self._targets(t, table, old))) if t.refs else t
+                    replace(t, key="ref:" + "+".join(self._targets(t, table, old)))
+                    if t.refs and not t.key.startswith("?title:")
+                    else t
                     for t in unit_tokens
                 ]
 
@@ -403,6 +433,50 @@ class _Comparer:
                 rest = Hunk(hunk.old, hunk.new, hunk.i1, i2, hunk.j1, j2)
                 self._report(_Residue(rest, residue.old_unit, residue.new_unit))
 
+    def _join_neighbours(self) -> None:
+        """Report a run of three or more clauses that came or went together as one."""
+        for kind, side in (("clause_removed", self.old), ("clause_added", self.new)):
+            place = {u.start: u for u in side.units}
+
+            def span(change: Change, old: bool = kind == "clause_removed") -> Span:
+                found = change.old if old else change.new
+                assert found is not None  # noqa: S101
+                return found
+
+            whole = [c for c in self.changes if c.kind == kind and c.rule == "clause.unmatched"]
+            whole.sort(key=lambda c: span(c).start)
+            runs: list[list[Change]] = []
+            for change in whole:
+                unit = place[span(change).start]
+                if runs:
+                    last = runs[-1][-1]
+                    between = side.text[span(last).end : span(change).start]
+                    if place[span(last).start].parent is unit.parent and not between.strip():
+                        runs[-1].append(change)
+                        continue
+                runs.append([change])
+            for run in runs:
+                if len(run) < 3:
+                    continue
+                first, last = run[0], run[-1]
+                joined = Span(span(first).start, span(last).end)
+                text = side.text[joined.start : joined.end]
+                refs = [c.old_clause or c.new_clause for c in run]
+                names = [r.label for r in refs if r and r.label]
+                which = f" ({names[0]} to {names[-1]})" if len(set(names)) > 1 else ""
+                old = side is self.old
+                merged = replace(
+                    first,
+                    old=joined if old else None,
+                    new=None if old else joined,
+                    old_text=text if old else "",
+                    new_text="" if old else text,
+                    summary=f"{len(run)} clauses {first.direction}{which}: “{shorten(text)}”.",
+                    rule="clause.run",
+                )
+                self.changes = [c for c in self.changes if not any(c is r for r in run)]
+                self.changes.append(merged)
+
     def _settle_knock_on(self) -> None:
         """Set aside wording that only follows from a clause having become mutual."""
         mutual = {
@@ -529,6 +603,7 @@ class _Comparer:
                 new_clause=self._ref(b) if b else None,
                 summary=summary,
                 rule=finding.rule,
+                explained=finding.rule not in CATCH_ALL,
             )
         )
 
@@ -651,6 +726,12 @@ def _whole(unit: Unit, matched: Mapping[int, int]) -> bool:
     return all(c.index not in matched and _whole(c, matched) for c in unit.children)
 
 
+_TITLED = re.compile(
+    r"(?P<range>\s(?:to|and|-|\u2013)\s\d{1,2}\.\d{1,3})?\s\((?P<title>[A-Z][^()\n]{2,60})\)"
+)
+"""The heading after a number: 8.66 (Mediation), or 8.10 to 8.12 (Audit)."""
+
+
 def _bare_references(
     text: str, tokens: list[Token], table: dict[tuple[str, str], int]
 ) -> list[Token]:
@@ -662,14 +743,18 @@ def _bare_references(
             continue
         printed = text[t.start : t.end]
         dotted = t.kind == "number" and re.fullmatch(r"\d{1,2}(?:\.\d{1,3})+", printed)
-        if not dotted or ("clause", printed) not in table:
+        named = _TITLED.match(text, t.end)
+        if not dotted or (("clause", printed) not in table and not named):
             result.append(t)
             continue
-        named = re.match(r"\s\([A-Z][^()\n]{2,60}\)", text[t.end : t.end + 70])
-        skip_to = t.end + named.end() if named else t.end
-        result.append(
-            replace(t, kind="reference", value=None, refs=("clause", printed), end=skip_to)
-        )
+        alone = named is not None and named["range"] is None
+        title = " ".join(named["title"].lower().split()) if named else ""
+        key = t.key
+        if ("clause", printed) not in table:
+            key = f"?title:{'' if alone else 'up to '}{title}"
+        skip_to = named.end() if named and alone else t.end
+        refs = ("clause", printed)
+        result.append(replace(t, kind="reference", value=None, refs=refs, end=skip_to, key=key))
     return result
 
 

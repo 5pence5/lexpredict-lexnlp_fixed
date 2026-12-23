@@ -101,7 +101,8 @@ def phrase_renames(
         named = all(t.kind in _NAMES for t in (*a, *b))
         if not (0 < len(a) <= 3 and 0 < len(b) <= 3 and named and _capital(a) and _capital(b)):
             continue
-        x, y = tuple(t.key for t in a), tuple(t.key for t in b)
+        x: Phrase = tuple(t.key for t in a)
+        y: Phrase = tuple(t.key for t in b)
         votes[x, y] += 1
         if hunk.i2 < len(hunk.old) and _capital(hunk.old[hunk.i2 : hunk.i2 + 1]):
             after = hunk.old[hunk.i2].key
@@ -115,14 +116,14 @@ def phrase_renames(
     old_counts = _phrase_counts(old_side, {p for pair in likely for p in pair})
     new_counts = _phrase_counts(new_side, {p for pair in likely for p in pair})
     found: dict[Phrase, Phrase] = {}
-    for (a, b), n in sorted(likely.items(), key=lambda v: (len(v[0][0]), -v[1])):
+    for (gone, came), n in sorted(likely.items(), key=lambda v: (len(v[0][0]), -v[1])):
         slips = 0.1 * n
-        if new_counts[a] > slips or old_counts[b] > slips or n < 0.5 * old_counts[a]:
+        if new_counts[gone] > slips or old_counts[came] > slips or n < 0.5 * old_counts[gone]:
             continue
-        if any(set(OPERATORS) & set(p) for p in (a, b)) or b in found or a in found.values():
+        if set(OPERATORS) & {*gone, *came} or came in found or gone in found.values():
             continue
-        if not any(_holds(b, known) for known in found):
-            found[b] = a
+        if not any(_holds(came, known) for known in found):
+            found[came] = gone
     return found
 
 

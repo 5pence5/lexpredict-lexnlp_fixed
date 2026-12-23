@@ -45,12 +45,19 @@ _LAW = frozenset(stem(w) for w in LAW_WORDS)
 _LIABILITY = frozenset(stem(w) for w in LIABILITY_WORDS)
 _COMPARE = {"lesser": -1, "lower": -1, "least": 0, "greater": 1, "higher": 1}
 _PARTY_SCOPE = {"either": 2, "each": 2, "neither": 2, "both": 2}
+CATCH_ALL = frozenset({"words.changed", "scope.words"})
+"""Rules that report a difference without knowing what it means."""
 _IDLE = ({"shall"}, {"period"}, {"both"})
 _FORM = frozenset({"written", "writ", "instrument", "document", "not", "and", "oral", "orally"})
 _TIME = frozenset(stem(w) for w in "long period term termination during perpetual while".split())
-_WIDE = frozenset({"entire", "world", "worldwid", "global", "similar", "indirect", "indirectly"})
-_NARROW = frozenset({"only", "solely", "directly", "specific", "certain", "limit"})
+_WIDE = frozenset(
+    {"entire", "world", "worldwid", "global", "similar", "indirect", "indirectly", "non-exclusiv"}
+)
+_NARROW = frozenset(
+    {"only", "solely", "directly", "specific", "certain", "limit", "exclusiv", "namely"}
+)
 _SPREAD: dict[str, Direction] = {"added": "broadened", "removed": "narrowed"}
+_OFTEN = frozenset({"daily", "weekly", "monthly", "quarterly", "yearly"})
 _BREADTH = _WIDE | _NARROW
 
 
@@ -290,7 +297,12 @@ def _references(old: Sequence[Token], new: Sequence[Token], setting: Setting) ->
                 x == y or label_shift(x, y) in setting.shifts
                 for x, y in zip(a.refs[1:], b.refs[1:], strict=True)
             ]
-            same = all(moves)
+            named = [
+                re.search(r"\(([A-Z][^()]{2,60})\)$", side[t.start : t.end])
+                for side, t in ((setting.old_text, a), (setting.new_text, b))
+            ]
+            titled = named[0] and named[1] and named[0][1].lower() == named[1][1].lower()
+            same = all(moves) or bool(titled)
         printed = [setting.old_text[a.start : a.end], setting.new_text[b.start : b.end]]
         if same:
             found.append(
@@ -417,7 +429,12 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
     if valued and way != "changed" and size_out + size_in <= 8:
         return _lone_value(valued[0], old, new, way, setting)
     if way == "changed":
+        often = words_out & _OFTEN, words_in & _OFTEN
         timed = [t for t in valued if t.kind == "duration"]
+        if (often[0] and (often[1] or timed)) or (often[1] and timed):
+            return make("duration", "changed", "value.frequency")
+        if words & {"cost", "expens"} and (who or words & {"own", "equal", "share"}):
+            return make("party", "changed", "party.cost")
         if len(timed) == 1 and words & _TIME:
             shown = show_value(timed[0].value) if timed[0].value else None
             return Finding(

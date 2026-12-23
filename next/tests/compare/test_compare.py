@@ -205,6 +205,15 @@ def test_changed_definition_lists_the_clauses_it_reaches() -> None:
     assert [ref.label for ref in impact.clauses] == ["2"]
 
 
+def test_judge_settles_what_no_rule_explains() -> None:
+    old, new = "1. The goods are robust.", "1. The goods are sturdy."
+    result = compare(old, new)
+    assert len(result.unexplained) == 1
+    assert compare(old, new, judge=lambda _: False).substantive == ()
+    assert compare(old, new, judge=lambda _: True).unexplained == ()
+    assert compare(old, new, judge=lambda _: None) == result
+
+
 def test_template_blanks() -> None:
     old = HEAD + "1. The fee is [●].\n\n2. The Supplier shall use best endeavours to help."
     new = HEAD + "1. The fee is £500.\n\n2. The Supplier shall use reasonable endeavours to help."

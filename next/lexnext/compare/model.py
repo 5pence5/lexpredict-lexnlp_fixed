@@ -104,6 +104,9 @@ class Change:
     summary: str
     rule: str
     """Which rule decided, so that a surprising answer can be traced."""
+    explained: bool = True
+    """``False`` when the words differ but no rule knows what that means. A person should read
+    it: it may be a real change or only another way to say the same."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,6 +134,11 @@ class Comparison:
     def substantive(self) -> tuple[Change, ...]:
         """The changes that alter, or may alter, what the contract means."""
         return tuple(c for c in self.changes if c.substantive)
+
+    @property
+    def unexplained(self) -> tuple[Change, ...]:
+        """The part of ``substantive`` that no rule could explain. Often only rewording."""
+        return tuple(c for c in self.changes if c.substantive and not c.explained)
 
     @property
     def neutral(self) -> tuple[Change, ...]:
@@ -164,6 +172,7 @@ class Comparison:
                 "kind": c.kind,
                 "direction": c.direction,
                 "substantive": c.substantive,
+                "explained": c.explained,
                 "summary": c.summary,
                 "old": side(c.old, c.old_text, c.old_value, c.old_clause),
                 "new": side(c.new, c.new_text, c.new_value, c.new_clause),

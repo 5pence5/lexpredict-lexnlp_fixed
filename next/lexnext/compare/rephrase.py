@@ -87,12 +87,17 @@ def _voice(items: list[Hunk], _old: str, _new: str, parties: Set[str]) -> list[H
         if not gone or gone != came:
             continue
         old, new = run[0].old, run[0].new
-        i1, i2 = max(0, run[0].i1 - 3), min(len(old), run[-1].i2 + 4)
-        j1, j2 = max(0, run[0].j1 - 3), min(len(new), run[-1].j2 + 4)
-        was, now = _agent(old[i1:i2], parties), _agent(new[j1:j2], parties)
-        if now and not was and _subject(old[i1:i2], parties) == now:
+        was = {a for h in run if (a := _agent(old, h.i1, h.i2, parties))}
+        now = {a for h in run if (a := _agent(new, h.j1, h.j2, parties))}
+        before = _subjects(old[max(0, run[0].i1 - 6) : run[-1].i2 + 4], parties)
+        after = _subjects(new[max(0, run[0].j1 - 6) : run[-1].j2 + 4], parties)
+        if (now and not was and now <= before) or (was and not now and was <= after):
             return run
-        if was and not now and _subject(new[j1:j2], parties) == was:
+        passive_old = any(t.key == "be" for h in run for t in h.before)
+        passive_new = any(t.key == "be" for h in run for t in h.after)
+        if not was and not now and passive_old != passive_new:
+            # "Records shall be kept" against "the Company shall keep records": nobody
+            # named before is replaced, because the names on both sides are the same.
             return run
     return None
 
@@ -101,23 +106,23 @@ def _named(token: Token, parties: Set[str]) -> bool:
     return token.key.removeprefix("term:") in parties
 
 
-def _agent(tokens: Sequence[Token], parties: Set[str]) -> str | None:
-    """Return the party after "by"."""
-    for n, token in enumerate(tokens):
-        if token.key == "by":
+def _agent(tokens: Sequence[Token], start: int, end: int, parties: Set[str]) -> str | None:
+    """Return the party after a "by" that is part of the change."""
+    for n in range(start, end):
+        if tokens[n].key == "by":
             following = next((t for t in tokens[n + 1 : n + 4] if not t.light), None)
             if following and _named(following, parties):
                 return following.key
     return None
 
 
-def _subject(tokens: Sequence[Token], parties: Set[str]) -> str | None:
-    """Return the party in front of the first verb of duty."""
+def _subjects(tokens: Sequence[Token], parties: Set[str]) -> set[str]:
+    """Return the parties just in front of a verb of duty."""
+    found: set[str] = set()
     for n, token in enumerate(tokens):
         if token.key in _MODALS:
-            named = [t for t in tokens[max(0, n - 3) : n] if _named(t, parties)]
-            return named[-1].key if named else None
-    return None
+            found |= {t.key for t in tokens[max(0, n - 5) : n] if _named(t, parties)}
+    return found
 
 
 def _gate(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> list[Hunk] | None:

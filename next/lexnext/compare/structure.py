@@ -205,6 +205,12 @@ def split_text(text: str) -> list[Unit]:  # noqa: PLR0915
     last_num = 0
     for start, end in _paragraphs(text):
         match = _LABEL.match(text, start)
+        if match and match["bullet"]:
+            # "- 3.3.1. Fees": the number counts, not the bullet in front of it.
+            inner = re.compile(r"\s+").match(text, match.end())
+            numbered = _LABEL.match(text, inner.end()) if inner else None
+            if numbered and not numbered["bullet"]:
+                match = numbered
         unit = Unit(len(units), start, end, start)
         style = ""
         if match:
@@ -267,10 +273,27 @@ def split_text(text: str) -> list[Unit]:  # noqa: PLR0915
             unit.defines = defined["quoted"] or defined["plain"]
             unit.heading = None
             unit.title_only = False
+        above = units[-1] if units else None
+        if above and _carries_on(above, unit, match is not None):
+            # "3. Grant." on its own line and the clause below it are one clause.
+            above.end, above.title_only = end, False
+            continue
         if unit.parent:
             unit.parent.children.append(unit)
         units.append(unit)
     return units
+
+
+def _carries_on(above: Unit, unit: Unit, labelled: bool) -> bool:
+    return (
+        above.title_only
+        and above.label is not None
+        and above.family == ""
+        and unit.parent is above
+        and not labelled
+        and not unit.title_only
+        and unit.defines is None
+    )
 
 
 def _full_label(style: str, shown: str, stack: list[tuple[str, int, Unit]]) -> str | None:

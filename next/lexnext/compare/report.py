@@ -56,8 +56,13 @@ def to_markdown(comparison: Comparison) -> str:
     lines = ["# What changed", ""]
     if not comparison.substantive:
         lines += ["No change of substance was found.", ""]
-    for change in comparison.substantive:
-        lines.append(f"- **{_where(change)}** · {title(change.kind)}. {change.summary}")
+    known = [c for c in comparison.substantive if c.explained]
+    lines += [f"- **{_where(c)}** · {title(c.kind)}. {c.summary}" for c in known]
+    if comparison.unexplained:
+        lines += ["", "## Different wording to check", ""]
+        lines.append("No rule could tell whether these alter the meaning.")
+        lines.append("")
+        lines += [f"- **{_where(c)}** · {c.summary}" for c in comparison.unexplained]
     if comparison.impacts:
         lines += ["", "## Definitions that reach other clauses", ""]
         for impact in comparison.impacts:
@@ -168,19 +173,28 @@ def to_html(comparison: Comparison, title_text: str = "Contract comparison") -> 
             f'<a class="where" href="{link(change)}">{escape(_where(change))}</a></li>'
         )
 
-    real, calm = comparison.substantive, comparison.neutral
+    real = [c for c in comparison.substantive if c.explained]
+    check, calm = comparison.unexplained, comparison.neutral
     parts = [
         "<!DOCTYPE html>",
         '<html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f"<title>{escape(title_text)}</title><style>{_STYLE}</style></head><body>",
         f"<h1>{escape(title_text)}</h1>",
-        f'<p class="soft">{len(real)} changes that may alter meaning, '
-        f"{len(calm)} differences that do not.</p>",
+        f'<p class="soft">{len(real)} changes of substance, {len(check)} passages to check, '
+        f"{len(calm)} differences that keep the meaning.</p>",
         '<ol class="changes">',
         *map(item, real),
         "</ol>",
     ]
+    if check:
+        parts += [
+            "<h2>Different wording to check</h2>",
+            '<p class="soft">No rule could tell whether these alter the meaning.</p>',
+            '<ol class="changes">',
+            *map(item, check),
+            "</ol>",
+        ]
     if comparison.impacts:
         parts.append("<h2>Definitions that reach other clauses</h2>")
         for impact in comparison.impacts:

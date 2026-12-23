@@ -145,6 +145,13 @@ def _context(old: Side, new: Side, i: int, j: int, pairs: dict[int, int]) -> flo
     return agree / seen if seen else 0.0
 
 
+def _shared_children(a: Unit, b: Unit, pairs: dict[int, int]) -> float:
+    """Return the share of clauses under two headings that are matched to each other."""
+    size = max(len(a.children), len(b.children))
+    inside = {u.index for u in b.children}
+    return sum(pairs.get(u.index) in inside for u in a.children) / size if size else 0.0
+
+
 def align(old: Side, new: Side) -> Alignment:
     """Match the clauses of two versions."""
     bags_old = [_features(old.content(n)) for n in range(len(old.units))]
@@ -160,11 +167,17 @@ def align(old: Side, new: Side) -> Alignment:
 
     pairs: dict[int, int] = {}
     for _ in range(_ROUNDS):
+        for i, j in pairs.items():
+            # Sections whose clauses match are candidates whatever their headings say.
+            above = _parent(old.units[i]), _parent(new.units[j])
+            if above[0] is not None and above[1] is not None:
+                similar.setdefault((above[0], above[1]), 0.0)
         scores: dict[tuple[int, int], float] = {}
         for (i, j), similarity in similar.items():
             same_head = bool(old.headings[i]) and old.headings[i] == new.headings[j]
             a, b = old.units[i], new.units[j]
             near = _context(old, new, i, j, pairs)
+            below = _shared_children(a, b, pairs)
             if a.title_only != b.title_only and similarity < 0.8:
                 continue
             if (a.body == a.end) != (b.body == b.end):
@@ -177,6 +190,7 @@ def align(old: Side, new: Side) -> Alignment:
             enough = (
                 similarity >= _GOOD
                 or bare
+                or below >= 0.5
                 or same_term
                 or (same_head and (similarity >= 0.1 or near >= 0.5))
                 or (similarity >= _POSSIBLE and near >= 0.5 and not defined)
@@ -189,6 +203,7 @@ def align(old: Side, new: Side) -> Alignment:
                 + 0.3 * same_term
                 + 0.04 * (a.full is not None and a.full == b.full)
                 + 0.2 * near
+                + 0.3 * below
             )
         pairs = _assign(scores)
     result = Alignment(pairs, {p: similar.get(p, 0.0) for p in pairs.items()}, {}, {}, set())

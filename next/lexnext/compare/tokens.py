@@ -130,7 +130,7 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "duration",
         re.compile(
-            rf"\b(?P<count>{_NUMBER}|an?(?=\s+(?:period\s+of\s+)?(?:year|month|week|fortnight)\b))[\s-]*"
+            rf"\b(?P<count>{_NUMBER}|(?<!once\s)(?<!twice\s)(?<!times\s)an?(?=\s+(?:period\s+of\s+)?(?:year|month|week|fortnight)\b))[\s-]*"
             r"(?:(?:full|further|additional|successive|clear)\s+)?"
             r"(?:(?P<adj>consecutive|calendar|business|working|banking)[\s-]+)?"
             r"(?P<unit>minute|hour|day|week|fortnight|month|quarter|year)(?:\(s\)|s)?['\u2019]?(?![\w])",
