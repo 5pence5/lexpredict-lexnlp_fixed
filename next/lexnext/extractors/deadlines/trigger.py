@@ -319,6 +319,8 @@ class _Reader:
 
     def _goes_on_after_comma(self, position: int) -> bool:
         text = self.text
+        if not self.words:
+            return False
         before_digit = text[position - 1].isdigit()
         return bool(
             (before_digit and re.match(r"\d{3}", text[position + 1 : position + 4]))

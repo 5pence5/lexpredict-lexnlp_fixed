@@ -369,3 +369,8 @@ def test_readme_example() -> None:
     assert value.offset == lexnext.DurationValue(Decimal(10), "day", True)
     (trigger,) = deadline.parts_of("trigger")
     assert text[trigger.start : trigger.end] == "receipt of notice"
+
+
+@pytest.mark.parametrize("text", ["six month\nbeginning ,", "as soon as practicableafter ,"])
+def test_a_comma_right_after_the_cue(text: str) -> None:
+    assert lexnext.extract(text, locale="en").document.text == text
