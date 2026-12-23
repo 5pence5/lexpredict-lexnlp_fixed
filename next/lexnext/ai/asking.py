@@ -124,7 +124,7 @@ class Asker:
         model: The model to use. There is no default.
         mask: Names to hide from the model, see :class:`Mask`.
         read: ``closest`` finds the passages that fit the question best and reads those
-            first. It goes on to the next best only while there is no sound answer, for
+            first. It goes on to the next best only while there is no answer, for
             at most ``rounds`` requests. The model points at numbered sentences, and
             the quotes are cut from the text. This is for questions; fields are read
             as with ``all``.
@@ -519,7 +519,7 @@ class Asker:
         return _Outcome(window, tuple(good), tuple(problems), tuple(notes))
 
     def _step_through(self, session: _Session, question: str) -> Answer:
-        """Read one round after the other until there is a sound answer."""
+        """Read one round after the other until there is an answer that is not refused."""
         hidden = self.mask.hide(question)
         outcomes: list[_Outcome[Statement]] = []
         kept: tuple[Statement, ...] = ()
@@ -544,10 +544,10 @@ class Asker:
             if settled is None:
                 refused = True
                 notes.append("not_supported")
-            elif not kept or not any(s.support == "doubtful" for s in settled):
-                kept = settled
             codes += notes
-            if settled and not any(s.support == "doubtful" for s in settled):
+            if settled:
+                # Also when it is doubtful. Reading on then seldom finds a better answer.
+                kept = settled
                 break
         read, read_all = _coverage(replace(session, complete=True), outcomes)
         # What was planned but not needed was not read.
@@ -793,7 +793,7 @@ class Asker:
     def _blind(self, session: _Session, claim: Claim, codes: list[str]) -> bool | None:
         """Have the question answered from the clause alone. ``None`` if that failed."""
         request = Request(
-            prompts.BLIND,
+            prompts.blind_system(claim),
             prompts.blind_document(claim, session.seal),
             prompts.blind_task(claim),
             prompts.BLIND_SCHEMA,

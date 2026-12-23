@@ -40,7 +40,7 @@ Use `ask_many` for several questions about one document.
 1. **Find.** The contract is cut into passages, and the ones that fit the question best are chosen, about two pages. The search knows the words contracts use: "how long does it last" also looks for "term", "period" and "expire".
 2. **Read.** The model sees those passages with a number before each sentence. It answers and names the numbers. The program cuts the quotes from the contract, so a quote is always genuine.
 3. **Check.** The answer is checked against its sentences, see below.
-4. **Read on.** Without a sound answer, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+4. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
 
 `search=` takes a better search: any object with `scores(text, spans, query)`. It must run on this machine.
 

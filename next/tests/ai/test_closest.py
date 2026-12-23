@@ -7,7 +7,16 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from lexnext.ai import Asker, ContextOverflowError, ModelError, Reply, Request, ask, ask_many
+from lexnext.ai import (
+    Asker,
+    ContextOverflowError,
+    ModelError,
+    Reply,
+    Request,
+    ask,
+    ask_many,
+    prompts,
+)
 from lexnext.ai.evidence import is_empty_field
 from lexnext.ai.quotes import sentences
 from lexnext.ai.reading import split_passages
@@ -200,25 +209,28 @@ def test_it_reads_on_after_a_miss() -> None:
     assert purposes(answer) == ["read", "again", "judge", "blind"]
 
 
-def test_it_reads_on_after_an_answer_was_refused_or_doubtful() -> None:
+def test_it_reads_on_after_an_answer_was_refused_but_not_after_a_doubtful_one() -> None:
     text = far_apart(LAW, FEE)
     search = First(LAW, "gardens 0", FEE)
 
     def judge(request: Request) -> Said:
         return "yes" if FEE in request.document else "no"
 
-    for blind in ("no", "yes"):
-        model = Fake(
-            in_turn(points(("It is governed.", LAW)), FEE_ANSWER),
-            judge,
-            blind=lambda r, said=blind: "yes" if FEE in r.document else said,
-        )
-        answer = ask(text, "What is the fee?", model=model, search=search)
-        assert (answer.status, answer.text) == ("answered", "The fee is $5,000.")
-        assert "not_supported" not in codes(answer)
-    doubtful = Fake(in_turn(points(("It is governed.", LAW)), NOTHING), "yes", blind="no")
-    answer = ask(text, "What is the fee?", model=doubtful, search=search)
+    model = Fake(in_turn(points(("It is governed.", LAW)), FEE_ANSWER), judge)
+    answer = ask(text, "What is the fee?", model=model, search=search)
+    assert (answer.status, answer.text) == ("answered", "The fee is $5,000.")
+    assert "not_supported" not in codes(answer)
+    model = Fake(points(("It is governed.", LAW)), "yes", blind="no")
+    answer = ask(text, "What is the fee?", model=model, search=search)
     assert (answer.status, answer.text) == ("check_the_text", "It is governed.")
+    assert len(model.reads) == 1
+
+
+def test_questions_for_more_than_yes_or_no_have_their_own_instructions() -> None:
+    model = Fake(FEE_ANSWER)
+    ask(TEXT, "What is the fee?", model=model)
+    ask(TEXT, "Is there a fee?", model=model)
+    assert [r.system for r in model.blinded] == [prompts.BLIND_OPEN, prompts.BLIND]
 
 
 @pytest.mark.parametrize(("rounds", "status"), [(1, "not_found_in_part_read"), (None, "not_found")])

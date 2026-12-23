@@ -11,6 +11,7 @@ from lexnext.ai import Destination, Reply, Request, prompts
 type Said = str | dict | list | Reply | Exception
 type Script = Callable[[Request], Said]
 
+BLINDS = (prompts.BLIND, prompts.BLIND_OPEN)
 HERE = Destination("localhost", on_this_machine=True)
 
 
@@ -45,7 +46,7 @@ class Fake:
     def generate(self, request: Request) -> Reply:
         with self._lock:
             self.requests.append(request)
-        if request.system == prompts.BLIND:
+        if request.system in BLINDS:
             return self._answer_blind(request)
         judging = request.system == prompts.JUDGE
         script = self._judge if judging else self._read
@@ -82,7 +83,7 @@ class Fake:
 
     @property
     def reads(self) -> list[Request]:
-        return [r for r in self.requests if r.system not in (prompts.JUDGE, prompts.BLIND)]
+        return [r for r in self.requests if r.system not in (prompts.JUDGE, *BLINDS)]
 
     @property
     def judged(self) -> list[Request]:
@@ -90,7 +91,7 @@ class Fake:
 
     @property
     def blinded(self) -> list[Request]:
-        return [r for r in self.requests if r.system == prompts.BLIND]
+        return [r for r in self.requests if r.system in BLINDS]
 
 
 def in_turn(*replies: Script | Said) -> Script:
