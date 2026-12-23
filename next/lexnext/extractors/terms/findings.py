@@ -14,6 +14,7 @@ from collections.abc import Iterator, Sequence
 from functools import cache
 from itertools import pairwise
 
+from .definitions import Occurrences
 from .labels import number, readings
 from .mentions import ATTACHMENTS, split_label
 from .model import Clause, Definition, Finding, FindingKind, Range, Reference, Severity, Use
@@ -503,7 +504,6 @@ def _definitions(
         mine = by_id[use.definition]
         if mine.kind == "inline" or not mine.body[0] <= use.start < mine.body[1]:
             used[mine.term] += 1
-    refs = {r.id: r for r in references}
 
     @cache
     def squashed(at: Range) -> str:
@@ -529,9 +529,11 @@ def _definitions(
                     continue  # an abbreviation spelled out again
                 if _clash(text, outline, earlier, d):
                     same = squashed(earlier.body) == squashed(d.body)
+                    # "If A is sued, A is the "Lead Party". If B is sued, B is."
+                    cases = d.rule == earlier.rule == "called" and _close(outline, d, earlier)
                     report.add(
                         "duplicate_definition",
-                        "info" if same else "warning",
+                        "info" if same or cases else "warning",
                         (d.start, d.end),
                         f'"{d.term}" is defined in {_where(outline, d.start)}'
                         f" and also in {_where(outline, earlier.start)}"
@@ -540,6 +542,8 @@ def _definitions(
                         d.term,
                     )
                     break
+    written = set(re.findall(r"\w+", text))
+    counter = Occurrences(text)
     seen: set[str] = set()
     for d in definitions:
         if d.term in seen:
@@ -554,9 +558,10 @@ def _definitions(
             continue
         if d.kind == "inline" and _NAME_BEFORE.search(text[d.body[0] : d.start]) and d.start < 6000:
             continue  # a party that is only named once is not a drafting fault
-        if any(
-            o is not d and key(o.term) != key(d.term) and key(o.term) in variants(d.term)
-            for o in definitions
+        if any(form in by_term and form != key(d.term) for form in variants(d.term)):
+            continue
+        if any(form in written for form in _derived(d.term)) or any(
+            counter.count(form) for form in _respelled(d.term)
         ):
             continue
         report.add(
@@ -567,7 +572,23 @@ def _definitions(
             subject=d.term,
         )
 
-    # A definition that says "has the meaning in Section 3" must find one there.
+    _pointers(report, text, outline, definitions, uses, references)
+    _circles(report, definitions, uses)
+
+
+def _pointers(
+    report: _Report,
+    text: str,
+    outline: Outline,
+    definitions: Sequence[Definition],
+    uses: Sequence[Use],
+    references: Sequence[Reference],
+) -> None:
+    """Check that "has the meaning in Section 3" finds a definition there."""
+    refs = {r.id: r for r in references}
+    by_term: dict[tuple[str, ...], list[Definition]] = defaultdict(list)
+    for d in definitions:
+        by_term[key(d.term)].append(d)
     for d in definitions:
         ref = refs.get(d.source or "")
         if (
@@ -582,8 +603,9 @@ def _definitions(
         forms = variants(d.term)
         others += [
             o
-            for o in definitions
-            if o.kind != "pointer" and key(o.term) in forms and o not in others and o.id != d.id
+            for form in sorted(forms - {key(d.term)})
+            for o in by_term.get(form, ())
+            if o.kind != "pointer"
         ]
         target = outline.by_id[ref.targets[0]]
         if any(
@@ -622,7 +644,36 @@ def _definitions(
                 [(target.start, target.label_end)],
                 d.term,
             )
-    _circles(report, definitions, uses)
+
+
+_IRREGULAR = {"Child": "Children", "Person": "People", "Man": "Men", "Woman": "Women"}
+
+
+def _derived(term: str) -> set[str]:
+    """Return "Processed", "Controlling" and the like for a term that is one word."""
+    if len(term) < 4 or not term.isalpha():
+        return set()
+    stems = {term, term.removesuffix("e"), term + term[-1]}
+    if term.endswith("y"):
+        stems.add(term[:-1] + "i")
+    out = {stem + tail for stem in stems for tail in ("ed", "ing", "er", "ers", "or", "ors")}
+    return out | {_IRREGULAR[term]} if term in _IRREGULAR else out
+
+
+def _respelled(term: str) -> set[str]:
+    """Return the term with its hyphens as spaces, and with each space as a hyphen."""
+    out = {term.replace("-", " ")} if "-" in term else set()
+    out |= {term[: m.start()] + "-" + term[m.end() :] for m in re.finditer(" ", term)}
+    return out
+
+
+def _close(outline: Outline, a: Definition, b: Definition) -> bool:
+    """Whether two definitions stand in the same numbered clause."""
+    tops = [
+        next((c.id for c in outline.chain(outline.at(d.start)) if c.number and not c.marks), None)
+        for d in (a, b)
+    ]
+    return tops[0] == tops[1]
 
 
 def _same_place(outline: Outline, target: Clause, pos: int) -> bool:
@@ -630,6 +681,7 @@ def _same_place(outline: Outline, target: Clause, pos: int) -> bool:
     here = outline.at(pos)
     return here is not None and (
         here.id == target.parent
+        or (here.kind == "article" and here.number[:1] == target.number[:1])
         or any(c.number and c.number == target.number for c in outline.chain(here))
     )
 
@@ -739,6 +791,7 @@ def _undefined(
     titles = headings(outline.clauses)
     titled = {_squash(text[a:b]) for a, b in titles}
     covered = sorted((u.start, u.end) for u in uses)
+    solid = sorted((u.start, u.end) for u in uses if not u.embedded)
     marks = sorted({r.mention for r in references} | {(d.start, d.end) for d in definitions})
     names = _names(text, definitions)
     seen: dict[tuple[str, ...], list[Range]] = defaultdict(list)
@@ -748,8 +801,10 @@ def _undefined(
         if (
             len(phrase) > 5
             or any(ch.isdigit() for w in phrase for ch in w)
-            or in_ranges(covered, at[0])
-            or in_ranges(covered, at[1] - 1)
+            or in_ranges(solid, at[0])
+            or in_ranges(solid, at[1] - 1)
+            or all(in_ranges(covered, w.start) for w in run if w.word not in _JOINERS)
+            or " ".join(phrase) in _PUBLIC
             or in_ranges(marks, at[0])
             or in_ranges(titles, at[0])
             or _loud(text, at)
@@ -819,6 +874,25 @@ def _undefined(
             places[1:],
             " ".join(phrase),
         )
+
+
+_PUBLIC = frozenset(
+    {
+        "Confidential Treatment Requested",  # stamped on filed contracts
+        "Confidential Treatment",
+        "Land Registry",
+        "Companies House",
+        "Royal Mail",
+        "Information Commissioner",
+        "Incoterms",
+        "Internal Revenue Service",
+        "Federal Reserve",
+        "Supreme Court",
+        "High Court",
+        "European Union",
+        "United Nations",
+    }
+)
 
 
 def _capital(word: str) -> bool:
@@ -954,6 +1028,9 @@ def _doubt(kids: Sequence[Clause], marks: Sequence[str], base: Clause) -> Severi
     styles = {style for style, _ in readings(want)}
     labels = [c.label for c in kids]
     alike = [c for c in kids if c.marks and styles & {style for style, _ in readings(c.marks[-1])}]
+    asked = dict(readings(want))
+    if any(value > asked.get(style, 99) for c in alike for style, value in readings(c.marks[-1])):
+        return "info"  # it has (c) and (e), so (d) was probably misread
     if len(alike) > 1 and len(set(labels)) == len(labels):
         return "error"
     return "warning" if not kids else "info"
@@ -966,7 +1043,8 @@ def _self(report: _Report, text: str, outline: Outline, r: Reference) -> None:
         return
     here = outline.at(r.start)
     chain = [c for c in outline.chain(here) if c.number and not c.marks]
-    if not target.marks and any(c.number[: len(target.number)] == target.number for c in chain):
+    said = number(split_label(r.label)[0]) or target.number
+    if not target.marks and any(c.number[: len(said)] == said for c in chain):
         return
     if not chain or target.confidence < 0.8 or r.confidence < 0.7:
         return
@@ -1017,7 +1095,7 @@ def _initials(a: str, b: str) -> bool:
 
 def _title(report: _Report, text: str, outline: Outline, r: Reference) -> None:
     """Check that "clause 23 (Termination)" is about termination."""
-    if r.title is None:
+    if r.title is None or len(r.targets) != 1:
         return
     given = text[slice(*r.title)].strip('"“”. ')
     chain = outline.chain(outline.by_id[r.targets[-1]])

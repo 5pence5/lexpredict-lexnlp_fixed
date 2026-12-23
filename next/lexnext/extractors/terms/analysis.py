@@ -8,10 +8,11 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
-from .definitions import Found, find_definitions
+from .definitions import Found, find_definitions, sentence_end, sentence_start
 from .findings import find_faults
+from .labels import number
 from .mentions import find_mentions
-from .model import Analysis, Definition, Range, Reference, Use
+from .model import Analysis, Clause, Definition, Range, Reference, Use
 from .outline import Outline, outline_document, outline_text
 from .references import resolve_mentions
 from .uses import find_uses, tokens
@@ -159,9 +160,81 @@ def _documents(text: str, found: Iterable[Found]) -> tuple[frozenset[str], froze
 
 
 _LIMIT = re.compile(
-    r"\bthis\s+(?:sub-?)?(section|clause|article|paragraph|schedule|exhibit|annex|appendix|part)\b",
+    r"\b(?P<how>for\s+(?:the\s+)?purposes?\s+of|(?:as|when)\s+used\s+in|used\s+in|in)\s+this\s+"
+    r"(?:sub-?)?(?P<word>section|clause|article|paragraph|schedule|exhibit|annex|appendix|part)\b"
+    r"(?:\s+(?P<label>\d+(?:\.\d+)*(?:\([a-z0-9]+\))*))?",
     re.IGNORECASE,
 )
+
+
+def _limit(text: str, start: int, end: int, *, opening: bool) -> re.Match[str] | None:
+    """Find "for the purposes of this Section". A mere "in this Section" must open the sentence."""
+    for m in _LIMIT.finditer(text, start, end):
+        if m["how"].lower() != "in" or (opening and not text[start : m.start()].strip(" \t\xa0(")):
+            return m
+    return None
+
+
+class _Scopes:
+    """Works out which part of the contract a definition is limited to."""
+
+    def __init__(self, text: str, outline: Outline) -> None:
+        self.text = text
+        self.outline = outline
+        self._leads: dict[str, tuple[int, str | None]] = {}
+
+    def of(self, d: Found) -> str | None:
+        """Return the id of the clause that limits ``d``, or ``None``."""
+        text = self.text
+        chain = self.outline.chain(self.outline.at(d.start))
+        low = sentence_start(text, d.start, chain[0].label_end if chain else 0)
+        m = _limit(text, low, d.start, opening=True)
+        if m is None:
+            high = sentence_end(text, d.end, min(len(text), d.end + 70))
+            m = _limit(text, d.end, high, opening=False)
+        if m is not None and (found := self._named(m, chain)):
+            return found
+        for clause in chain:
+            after, scope = self._lead(clause)
+            if scope and d.start >= after:
+                return scope
+        return None
+
+    def _lead(self, clause: Clause) -> tuple[int, str | None]:
+        """Read "For purposes of this Section 2:" at the top of a clause, for the list below it."""
+        if clause.id not in self._leads:
+            stop = min(clause.end, clause.label_end + 300)
+            colon = self.text.find(":", clause.label_end, stop)
+            m = _limit(self.text, clause.label_end, colon, opening=False) if colon > 0 else None
+            if m is None and colon > 0:
+                m = _LIMIT.search(self.text, clause.label_end, colon)
+                if m and not re.search(
+                    r"\b(?:follow|mean|defin|terms?)", self.text[clause.label_end : colon], re.I
+                ):
+                    m = None
+            self._leads[clause.id] = (
+                colon,
+                self._named(m, self.outline.chain(clause)) if m else None,
+            )
+        return self._leads[clause.id]
+
+    def _named(self, m: re.Match[str], chain: list[Clause]) -> str | None:
+        word, label = m["word"].lower(), m["label"]
+        if word in {"schedule", "exhibit", "annex", "appendix"}:
+            return next((c.id for c in chain if c.kind == "attachment"), None)
+        if word in {"article", "part"}:
+            return next((c.id for c in chain if c.kind == word), None)
+        numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
+        if label:
+            head = number(label.split("(")[0])
+            exact = [c for c in chain if c.full == label] or [
+                c for c in numbered if c.number == head
+            ]
+            if exact:
+                return exact[0].id
+        if not numbered:
+            return None
+        return (numbered[-1] if word == "clause" else numbered[0]).id
 
 
 def _number(text: str, found: list[Found], outline: Outline) -> list[Definition]:
@@ -169,20 +242,9 @@ def _number(text: str, found: list[Found], outline: Outline) -> list[Definition]
     for i, d in enumerate(found, 1):
         groups.setdefault(d.group, []).append(f"d{i}")
     out = []
+    scopes = _Scopes(text, outline)
     for i, d in enumerate(found, 1):
         here = outline.at(d.start)
-        scope = None
-        if d.scoped:
-            near = text[max(0, d.start - 130) : d.end + 60]
-            word = m[1].lower() if (m := _LIMIT.search(near)) else ""
-            chain = outline.chain(here)
-            if word in {"schedule", "exhibit", "annex", "appendix"}:
-                scope = next((c.id for c in chain if c.kind == "attachment"), None)
-            elif word == "article":
-                scope = next((c.id for c in chain if c.kind == "article"), None)
-            elif word:
-                numbered = [c for c in chain if c.number and not c.marks]
-                scope = numbered[0].id if numbered else None
         out.append(
             Definition(
                 id=f"d{i}",
@@ -192,7 +254,7 @@ def _number(text: str, found: list[Found], outline: Outline) -> list[Definition]
                 kind=d.kind,
                 body=d.body,
                 clause=here.id if here else None,
-                scope=scope,
+                scope=scopes.of(d),
                 aliases=tuple(x for x in groups[d.group] if x != f"d{i}"),
                 rule=d.rule,
             )

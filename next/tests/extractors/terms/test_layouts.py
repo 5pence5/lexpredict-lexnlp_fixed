@@ -114,7 +114,8 @@ def test_contents_page_before_a_schedule_that_starts_at_one() -> None:
     text = (
         "CONTENTS\n1. Definitions 1\n2. Supply 2\n3. Payment 3\n4. Liability 4\n"
         "Schedule 1 Services 5\n\n1. Definitions\n1.1 Terms.\n1.2 See clause 1.\n2. Supply\n"
-        "2.1 Supply.\n3. Payment\n3.1 Pay.\n4. Liability\n4.1 Limit.\nSCHEDULE 1\nServices\n1. Scope."
+        "2.1 Supply.\n3. Payment\n3.1 Pay.\n4. Liability\n4.1 Limit.\nSCHEDULE 1\n"
+        "Services\n1. Scope."
     )
     assert full(text) == [
         *("1", "1.1", "1.2", "2", "2.1", "3", "3.1", "4", "4.1"),
@@ -183,8 +184,8 @@ def test_numbering_that_restarts_without_a_heading() -> None:
 
 def test_short_schedules_are_not_a_list_of_schedules() -> None:
     text = (
-        f"{BODY}SCHEDULE 1\nFees\n\n£10,000 per month, payable in advance on the first Business Day "
-        "of each month.\n\nSCHEDULE 2\nServices\n\nMonthly analysis of sales data."
+        f"{BODY}SCHEDULE 1\nFees\n\n£10,000 per month, payable in advance on the first Business "
+        "Day of each month.\n\nSCHEDULE 2\nServices\n\nMonthly analysis of sales data."
     )
     assert full(text)[3:] == ["Schedule 1", "Schedule 2"]
 

@@ -155,6 +155,8 @@ def _inherit(previous: str, marks: tuple[str, ...]) -> str:
                     rank = (new_value - value, len(old) - depth)
                     if best is None or rank < best[0]:
                         best = (rank, depth)
+    if best is None and all(value > 1 for _, value in new):
+        return ""  # "Section 4.9(g), or (iii) any costs": the next item of a running list
     depth = best[1] if best else len(old) - 1
     return head + "".join(f"({m})" for m in (*old[:depth], *marks))
 
@@ -247,6 +249,8 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
                 if ";" in sep[0]:
                     return
                 label = _inherit(last.label, split_label(label)[1])
+                if not label:
+                    return
             elif (m["decimal"] and _NOT_A_LABEL.match(text, m.end())) or (
                 m["decimal"]
                 and not plural

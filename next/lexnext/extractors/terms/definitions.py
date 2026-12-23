@@ -27,7 +27,8 @@ _VERB = re.compile(
     r"|ies))\s+(?:the|its|such|that)\s+(?:respective\s+|same\s+)?"
     r"(?:meanings?|definitions?)|(?:is|are|shall be|will be|has been"
     r"|have been)\s+(?:as\s+)?(?:defined|described|specified|set\s+(?:forth|out))"
-    r"|(?:shall|will)\s+be\s+as\s+(?:defined|set\s+(?:forth|out)))"
+    r"|(?:shall|will)\s+be\s+as\s+(?:defined|set\s+(?:forth|out))"
+    r"|(?:shall|will|is\s+to|are\s+to)\s+be\s+(?:construed|interpreted|read)\s+accordingly)"
     r"|(?P<includes>(?:shall|will)?\s*(?:mean\s+and\s+)?includes?\b(?!\s+(?:the\s+)?words)"
     r"|including\s+means)"
     r"|(?P<means>(?:shall|will|is\s+used\s+to|is\s+intended\s+to|may)?\s*(?:only\s+|also\s+"
@@ -76,6 +77,7 @@ _NOT_DEFINED = re.compile(
     r"|e\.g\.)\b[^\"“]{0,40}$",
     re.IGNORECASE,
 )
+_AS_DEFINED = re.compile(r"\s*,?\s*(?:is\s+)?as\s+defined\b", re.IGNORECASE)
 _NOT_TERMS = {
     "as is",
     "as-is",
@@ -123,12 +125,6 @@ _BORROWED = re.compile(
 _GATHERS = re.compile(
     r"\b(?:collectively?|together|jointly|hereinafter|hereafter|called|referred)\b", re.IGNORECASE
 )
-_SCOPE = re.compile(
-    r"\b(?:for\s+(?:the\s+)?purposes?\s+of|as\s+used\s+in|when\s+used\s+in|used\s+in"
-    r"|in)\s+this\s+(?:sub-?)?(?P<word>section|clause|article|paragraph|schedule|exhibit|annex"
-    r"|appendix|part)\b",
-    re.IGNORECASE,
-)
 _DEFINITIONS_TITLE = re.compile(
     r"\b(?:definitions?|defined\s+terms|interpretation|glossary)\b", re.IGNORECASE
 )
@@ -151,7 +147,6 @@ class Found:
     body: Range
     rule: str
     group: int = 0
-    scoped: bool = False
 
 
 @dataclass(slots=True)
@@ -160,6 +155,10 @@ class _Quote:
     end: int
     outer_start: int
     outer_end: int
+
+
+# Spaces, marks for bold type, and the article in “the Works”.
+_EDGE = re.compile(r"[\s_*]*(?:(?:[Tt]he|[Aa]n|a)\s+(?=[A-Z]))?")
 
 
 def _quotes(text: str) -> list[_Quote]:
@@ -175,8 +174,10 @@ def _quotes(text: str) -> list[_Quote]:
             pos = m.start() + 1  # this mark closed something else
             continue
         pos = m.end()
-        lead = len(inner) - len(inner.lstrip(" \t\n\r\xa0_*"))
-        tail = len(inner.rstrip(" \t\n\r\xa0,;:_*"))
+        lead = len(_EDGE.match(inner)[0])  # type: ignore[index]
+        tail = len(inner)
+        while tail > lead and (inner[tail - 1].isspace() or inner[tail - 1] in ",;:_*"):
+            tail -= 1
         if tail > lead:
             if inner[lead:tail].endswith(".") and inner[lead:tail].count(".") == 1:
                 tail -= 1
@@ -221,7 +222,11 @@ def sentence_end(text: str, pos: int, ceiling: int) -> int:
             text, max(pos, m.start() - 6), m.start()
         ):
             continue
-        return m.start() + (text[m.start()] in ".;")
+        if text[m.start()] in ".;":
+            return m.start() + 1
+        if text[pos : m.start()].strip(" \t\r\xa0:"):  # else the meaning starts on the next line
+            ceiling = m.start()
+            break
     while ceiling > pos and text[ceiling - 1].isspace():
         ceiling -= 1
     return ceiling
@@ -265,16 +270,11 @@ class _Finder:
 
     def _add(self, items: list[_Quote], kind: DefinitionKind, body: Range, rule: str) -> None:
         self._group += 1
-        first, last = items[0].outer_start, items[-1].outer_end
-        near = (self.text[max(0, first - 120) : first], self.text[last : last + 60])
-        scoped = any(_SCOPE.search(x) for x in near)
         for q in items:
             term = self.text[q.start : q.end]
             if q.start not in self.taken and _is_term(term):
                 self.taken.add(q.start)
-                self.found.append(
-                    Found(term, q.start, q.end, kind, body, rule, self._group, scoped)
-                )
+                self.found.append(Found(term, q.start, q.end, kind, body, rule, self._group))
 
     def _bracketed(self) -> None:
         """Find (the "Buyer") and ("Buyer" or "Purchaser")."""
@@ -339,8 +339,13 @@ class _Finder:
             end = _body_end(text, verb.end(), last.outer_end, ceiling, outline)
             self._add(items, kind, (first.outer_start, end), "means")
         elif (
-            _CALLED.search(before) or _continues_list(text, quotes, first_index, self.taken)
-        ) and not _NOT_DEFINED.search(before):
+            (
+                (_CALLED.search(before) and not _denied(text, first.outer_start))
+                or _continues_list(text, quotes, first_index, self.taken)
+            )
+            and not _NOT_DEFINED.search(before)
+            and not _AS_DEFINED.match(text, last.outer_end)
+        ):
             self._add(
                 items, "inline", (sentence_start(text, first.outer_start), last.outer_end), "called"
             )
@@ -383,13 +388,23 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
     found += _emphasised(text, outline, emphasis, taken)
     found.sort(key=lambda f: (f.start, f.end))
     out: list[Found] = []
+    bodies = {f.term: f.body for f in found if f.kind == "means"}
     for item in found:
+        low, high = bodies.get(item.term, (0, 0))
+        if item.rule == "called" and low <= item.start < high:
+            continue  # the definition mentions its own term
         if not out or item.start >= out[-1].end:
+            low, high = item.body
+            while low < high and text[low].isspace():
+                low += 1
+            while high > low and text[high - 1].isspace():
+                high -= 1
+            item.body = (low, high)
             out.append(item)
     return out
 
 
-class _Counter:
+class Occurrences:
     """Counts how often a term is written, without reading the text again each time."""
 
     def __init__(self, text: str, but: re.Pattern[str] | None = None) -> None:
@@ -469,8 +484,8 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
     sure: list[Found] = []
     led: list[Found] = []
     bare: list[Found] = []
-    quoted = 0
-    uses = _Counter(text).count
+    quoted = plain = 0
+    uses = Occurrences(text).count
     for start, end in sorted(brackets.items()):
         inner = text[start + 1 : end]
         if len(inner) > 160:
@@ -494,13 +509,18 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         )
         if m["open"] or m["close"] or _GATHERS.search(m["lead"]):
             sure.append(item)
+        elif _after_party(text, start) and uses(m["term"]) > 1:
+            sure.append(item)  # "Acme Limited, a company registered in England (Supplier)"
+            plain += bool(m["lead"])
         elif m["lead"]:
             led.append(item)
         elif _abbreviates(text, start, m["term"]):
             sure += [item] if uses(m["term"]) > 1 else []
         else:
             bare.append(item)
-    if len(led) >= 3 and len(led) > quoted:  # this contract defines its terms so
+    if (
+        led and len(led) + plain >= 3 and len(led) + plain > quoted
+    ):  # this contract defines its terms so
         sure += led
         sure += [f for f in bare if uses(f.term) > 2]
     return sure
@@ -516,6 +536,25 @@ _BRACKET_NOISE = re.compile(
 )
 
 
+_PARTY = re.compile(
+    r"\b(?:limited|ltd|plc|llp|llc|inc|corp(?:oration)?|company|partnership|gmbh|incorporated"
+    r"|registered|organi[sz]ed|whose|residing|resident)\b",
+    re.IGNORECASE,
+)
+
+
+def _after_party(text: str, pos: int) -> bool:
+    """Whether the bracket at ``pos`` closes the description of a company or a person."""
+    if pos > 8000:
+        return False
+    line = text[max(0, pos - 500) : pos].rsplit("\n", 1)[-1]
+    if not re.search(r"[;.)]?\s*(?:and|or)?\s*(?:\n|$)|\.", text[pos + 1 : pos + 80]):
+        return False
+    return bool(_PARTY.search(line)) and bool(
+        re.match(r"\s*(?:\(?(?:\d{1,2}|[a-z])[.)]\s*)?(?:[A-Z][\w&’'-]*[\s,.]+){2}", line)
+    )
+
+
 def _abbreviates(text: str, pos: int, short: str) -> bool:
     """Whether "NCS" stands behind "Northgate Cedar Supply"."""
     if not (2 <= len(short) <= 6 and short.isalpha() and short.isupper()):
@@ -524,6 +563,19 @@ def _abbreviates(text: str, pos: int, short: str) -> bool:
         w[0] for w in re.findall(r"[A-Za-z][\w’']*", text[max(0, pos - 90) : pos]) if w[0].isupper()
     )
     return short in initials[-len(short) - 3 :]
+
+
+def _denied(text: str, pos: int) -> bool:
+    """Whether it says that something is not the term: "none of these shall be a "Loss""."""
+    before = text[max(sentence_start(text, pos), pos - 260) : pos]
+    return bool(
+        re.search(
+            r"(?:\b(?:none|neither|nor|no(?!\s+(?:later|less|more|longer)))\b[^\"“.;]{0,120}"
+            r"\b(?:be|constitutes?)|\bnot\s+(?:be|constitute))\b[^\"“]{0,40}$",
+            before,
+            re.I | re.S,
+        )
+    )
 
 
 def _continues_list(text: str, quotes: list[_Quote], i: int, taken: set[int]) -> bool:
@@ -585,7 +637,7 @@ def _accept_verb(text: str, verb: re.Match[str], named: bool, opening: bool, fir
         return named or ((opening or article is not None) and text[first.start].isupper())
     if verb["includes"]:
         return named or opening or text[first.start : first.end][:1].isupper()
-    if verb["pointer"] and not re.search(r"meaning|definition|defined", word):
+    if verb["pointer"] and not re.search(r"meaning|definition|defined|accordingly", word):
         return named or opening
     return True
 
@@ -625,6 +677,14 @@ def _in_definitions(text: str, outline: Outline, pos: int, *, strict: bool = Fal
     return any(
         c.heading and title.search(text[c.heading[0] : c.heading[1]])
         for c in outline.chain(outline.at(pos))
+    )
+
+
+def _announced(text: str, outline: Outline, pos: int) -> bool:
+    """Whether a clause called "Interpretation" says that definitions follow."""
+    return _in_definitions(text, outline, pos) and any(
+        re.search(r"\bdefinitions?\b|\bfollowing\b", text[c.start : min(pos, c.start + 300)], re.I)
+        for c in outline.chain(outline.at(pos))[:2]
     )
 
 
@@ -690,7 +750,10 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
         if (
             start in taken
             or start in done
-            or not _in_definitions(text, outline, start, strict=True)
+            or not (
+                _in_definitions(text, outline, start, strict=True)
+                or (":" in m["sep"] and _announced(text, outline, start))
+            )
         ):
             continue
         if any(c.start <= start < c.label_end for c in outline.chain(outline.at(start))):
@@ -738,7 +801,7 @@ def _key_terms(text: str, taken: set[int]) -> list[Found]:
     Nothing marks where one value stops and the next name starts, so the name
     is the longest run of words before the colon that the contract uses again.
     """
-    counter = _Counter(text, but=re.compile(r"\s?:"))
+    counter = Occurrences(text, but=re.compile(r"\s?:"))
     runs: list[list[tuple[int, int, int]]] = []
     last = -1000
     for m in _KEY_TERM.finditer(text):

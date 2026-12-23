@@ -64,7 +64,7 @@ _SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SC
 _CITED = re.compile(
     r"(?:\b(?:sections?|articles?|clauses?|paragraphs?|paras?|items?|parts?|exhibits?"
     r"|schedules?|annex(?:es)?|appendix|rules?|form|no"
-    r"|see|as|under|in|of|to|and|or|by|with|than|from|page|for|is|are|at|per|through)\.?"
+    r"|see|as|this|under|in|of|to|and|or|by|with|than|from|page|for|is|are|at|per|through)\.?"
     r"|[-–—&§$£€])\s*$",
     re.IGNORECASE,
 )
@@ -562,11 +562,9 @@ class _Builder:
         carried = self._last_decimal(box) if article is not None and not runs else None
 
         # A title in capitals carries on the count whose titles are in capitals.
-        nearest = (
-            sorted(runs[::-1], key=lambda x: mark.loud and not x.mark.loud)
-            if len(n) == 1
-            else runs[::-1]
-        )
+        nearest = runs[::-1]
+        if len(n) == 1:
+            nearest.sort(key=lambda x: mark.loud and not x.mark.loud)
         for fits in (_succeeds, lambda old, new: self._skips(i, mark, old, new)):
             for node in nearest:
                 if fits(node.number, n):

@@ -80,6 +80,7 @@ def plural(word: str) -> str:
     return out.upper() if upper and len(word) > 4 else out
 
 
+@lru_cache(maxsize=8192)
 def key(term: str) -> tuple[str, ...]:
     """Return the words of a term, ready for comparison. Case is kept."""
     term = re.sub(r"\((?:s|es|ies)\)", "", term)
@@ -141,12 +142,22 @@ class Governing:
         scoped = [d for d in options if d.scope is not None and d.scope in chain]
         if scoped:
             return max(scoped, key=lambda d: d.start)
+        if all(d.scope for d in options):
+            # "In this clause 3" where nothing is numbered 3, only 3.1 and 3.2.
+            top = self._top(pos)
+            alike = [d for d in options if top and self._top(d.start) == top]
+            options = alike or options
         box = self._box(pos)
         general = [d for d in options if d.scope is None] or list(options)
         local = [d for d in general if self._box(d.start) == box] or general
         full = [d for d in local if d.kind != "pointer"] or local
         before = [d for d in full if d.start <= pos]
         return before[0] if before else full[0]
+
+    def _top(self, pos: int) -> tuple[str | None, int] | None:
+        chain = self.outline.chain(self.outline.at(pos))
+        first = next((c.number[0] for c in chain if c.number), None)
+        return None if first is None else (self._box(pos), first)
 
     def _box(self, pos: int) -> str | None:
         box = self.outline.container(self.outline.at(pos))
