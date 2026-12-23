@@ -388,10 +388,9 @@ def bootstrap_contract_model(*, dry_run: bool, tag: str) -> None:
             # Re-export legacy artifact into the requested tag so modern defaults
             # work even before a Release asset exists for `pipeline/is-contract/0.2`.
             try:
-                from cloudpickle import load
-
                 from lexnlp.extract.en.contracts.predictors import ProbabilityPredictorIsContract
                 from lexnlp.ml.catalog import CATALOG, get_path_from_catalog
+                from lexnlp.ml.doc2vec import load_pickle
 
                 source_path = get_path_from_catalog(legacy_tag)
                 destination_dir = CATALOG / tag
@@ -399,7 +398,7 @@ def bootstrap_contract_model(*, dry_run: bool, tag: str) -> None:
                 destination_dir.mkdir(parents=True, exist_ok=True)
 
                 with source_path.open("rb") as source_file:
-                    pipeline = load(source_file)
+                    pipeline = load_pickle(source_file)
 
                 # Validate and apply runtime compatibility patches before dumping.
                 ProbabilityPredictorIsContract(pipeline=pipeline)

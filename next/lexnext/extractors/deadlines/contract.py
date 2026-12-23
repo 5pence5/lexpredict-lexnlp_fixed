@@ -95,7 +95,9 @@ class AgreementDate:
 
     mention: DateMention
     effective: bool
-    """Whether it is the date of effect ("as of") or the date it is made ("made on")."""
+    """Whether the contract has effect from that date: "dated as of", "effective on"."""
+    made: bool = True
+    """Whether the contract is dated or made then. "It becomes effective on 1 May" is not."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -257,6 +259,9 @@ _AGREED_ON: Final = re.compile(
 _DATED_LINE: Final = re.compile(
     r"(?:^|\n|[^\S\n]{2})[^\S\n]*(?:Dated?|DATED?)\s*(?::|-|of)?\s*(?:the\s+|this\s+)?$"
 )
+# "Brussels, 17 November 2004", then "Sir," on a letter
+_LETTER_FROM: Final = re.compile(r"(?:^|\n)[^\S\n]*[A-Z][\w-]+(?:\s[A-Z][\w-]+)?,?[^\S\n]+$")
+_SALUTATION: Final = re.compile(r"\s{1,6}(?:By\s+\w+\s+)?(?:Dear\b|Sirs?\b|Madam\b|Gentlemen\b)")
 _LINE_START: Final = re.compile(r"(?:^|\n)[^\S\n]*(?:the[^\S\n]+)?$", re.IGNORECASE)
 _OWN: Final = re.compile(rf"\bthis\s+(?:[\w&-]+\s+){{0,6}}?{_PAPER}\b", re.IGNORECASE)
 # "the Base Indenture dated", "to the Supply Agreement between A and B dated": another document.
@@ -265,7 +270,7 @@ _ANOTHER_NAMED: Final = re.compile(
     rf"(?<!\bis\s)\ban?\s+(?i:{_PAPER})\b(?:\s+of\s+\w+){{0,2}}\s+dated\s*(?:the\s*)?$|"
     r"\b(?:varied|amended|supplemented|novated|modified)\s+(?:and\s+\w+\s+)?by\b[^.;]{0,60}\bdated\s*(?:the\s*)?$|"
     rf"\b(?:a|an)\s+(?:[a-z-]+\s+){{1,6}}{_PAPER}\b[^.;]{{0,30}}$|"
-    rf"\b(?:the|to|in|under|a|an)\s+(?:[A-Z][\w&-]+\s+){{1,5}}(?i:{_PAPER})\b(?:\s+of\s+[A-Z]\w+){{0,3}}(?:\s*\([^)]*\))?"
+    rf"\b(?:the|to|in|under|a|an)\s+(?:[A-Z][\w&-]+\s+(?:(?:and|of|for)\s+)?){{1,5}}(?i:{_PAPER})\b(?:\s+of\s+[A-Z]\w+){{0,3}}(?:\s*\([^)]*\))?"
     r"(?:\s+(?:between|among|with)\b[^;]{0,90}?)?,?\s*(?:dated|entered\s+into|made)?"
     r"\s*(?:as\s+of|on)?\s*(?:the\s*)?$"
 )
@@ -309,10 +314,24 @@ _UNDER_A_MASTER: Final = re.compile(
     r"\b(?:call[\s-]?off|work\s+order|order\s+form|statement\s+of\s+work|task\s+order)\b",
     re.IGNORECASE,
 )
+# "Dated as of" gives the contract's own date. "Becomes effective on" gives only its start.
+_MADE: Final = re.compile(
+    r"\b(?:dated|made|entered\s+into|executed|is\s+between|restated(?!\s+effective))\b[^.;]{0,60}$",
+    re.IGNORECASE,
+)
 _STARTS_ON: Final = re.compile(
     rf"\b(?:this|the)\s+(?:(?!the\b|this\b)[\w-]+\s+){{0,3}}?(?:{_PAPER}|term|appointment|employment|tenancy)\s+"
     r"(?:(?:shall|will|is\s+to|is\s+deemed\s+to(?:\s+have)?)\s+)?(?:commence|start|begin|take\s+effect|run)(?:s|d)?\s+"
-    r"(?:on|from|with\s+effect\s+from)(?:\s+and\s+including)?\s+(?:the\s+)?$",
+    r"(?:on|from|with\s+effect\s+from)(?:\s+and\s+including)?\s+(?:the\s+)?$"
+    rf"|\b(?:this|the|these|present)\s+(?:(?!the\b|this\b)[\w-]+\s+){{0,3}}?(?:{_PAPER}|memorandum(?:\s+of\s+understanding)?|"
+    r"directions|arrangement|franchise|indemnity|venture)\b[^.;]{0,60}?\s+"
+    r"(?:(?:shall|will)\s+)?(?:(?:be\s+in|comes?\s+into|enters?\s+into)\s+(?:full\s+)?(?:force|effect|operation)(?:\s+and\s+effect)?|"
+    r"(?:is|be)\s+effective|applies|apply|have\s+effect|has\s+effect)\s+"
+    r"(?:commencing\s+)?(?:on|as\s+of|from|as\s+from|with\s+effect\s+from)\s+(?:the\s+)?$"
+    rf"|\b(?:term|duration|period)\s+of\s+(?:this|the)\s+(?:[\w-]+\s+){{0,2}}?(?:{_PAPER}|franchise|venture|arrangement)\b[^.;]{{0,60}}?,?\s+"
+    r"(?:commencing|beginning|starting|(?:will|shall)\s+(?:commence|begin|start)|is)\s+(?:on|from)?\s*(?:the\s+)?$"
+    r"|\beffective\s+date\s+of\s+(?:this|the)\s+[\w\s]{2,30}?(?:shall\s+be|will\s+be|is)\s+(?:the\s+)?$"
+    r"|(?:^|\n)[^\S\n]*(?-i:Effective\s+Date|EFFECTIVE\s+DATE|Commencement\s+Date|Start\s+Date)\s*:\s*$",
     re.IGNORECASE,
 )
 
@@ -345,7 +364,7 @@ def _agreement_date(text: str, dates: Sequence[DateMention]) -> AgreementDate | 
         if _ANOTHER_ONE.search(near) or _ANOTHER_NAMED.search(near):
             continue
         if _AGREED_AS_OF.search(near):
-            return AgreementDate(mention, effective=True)
+            return AgreementDate(mention, effective=True, made=_MADE.search(near) is not None)
         top = mention.start < _TOP
         alone = (
             _LINE_START.search(before)
@@ -353,7 +372,10 @@ def _agreement_date(text: str, dates: Sequence[DateMention]) -> AgreementDate | 
             and re.search(r"[A-Za-z]{3}", text[mention.start : mention.end])
         )
         titled = _TITLED.search(before) and _TITLE_END.match(text, mention.end)
-        if _AGREED_ON.search(near) or (top and (alone or titled or _DATED_LINE.search(before))):
+        letter = _LETTER_FROM.search(before) and _SALUTATION.match(text, mention.end)
+        if _AGREED_ON.search(near) or (
+            top and (alone or titled or letter or _DATED_LINE.search(before))
+        ):
             return AgreementDate(mention, effective=False)
     for mention in dates:
         if mention.value is None or plain_date(mention.value) is None:

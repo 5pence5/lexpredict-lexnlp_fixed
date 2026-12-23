@@ -1,0 +1,4 @@
+version 1.0.0
+## uk-services
+54:170 citation.case '[1932] AC 562' {"candidates": [], "court": null, "date": "1932", "fields": [["page", "562"], ["report", "Law Reports, Appeal Cases"], ["reporter", "AC"]], "form": "full", "id": "ukrep:ac/1932/562", "jurisdiction": "gb", "pinpoint": [], "status": "resolved", "title": "Donoghue v Stevenson", "type": "reference", "url": null, "work_id": "ukrep:ac/1932/562"}
+    case_name='Donoghue v Stevenson'

@@ -12,31 +12,43 @@ __email__ = "support@contraxsuite.com"
 import time
 from collections.abc import Callable
 from decimal import Decimal
+from unittest.mock import patch
 
 import pytest
+from num2words import num2words
 
 from lexnlp.extract.common.annotations.phrase_position_finder import PhrasePositionFinder
-from lexnlp.extract.common.date_parsing.datefinder import find_dates
+from lexnlp.extract.common.date_parsing.datefinder import DateFinder, find_dates
 from lexnlp.extract.common.preprocessing.html_cleaner import clean_html, extract_clauses, html_to_text
+from lexnlp.extract.de.court_citations import get_court_citation_list
 from lexnlp.extract.de.dates import get_date_annotation_list as get_de_dates
 from lexnlp.extract.de.definitions import get_definition_list as get_de_definitions
+from lexnlp.extract.de.durations import get_duration_list as get_de_durations
 from lexnlp.extract.de.percents import get_percent_list as get_de_percents
-from lexnlp.extract.en.amounts import cleanup, get_amount_annotation_list
+from lexnlp.extract.en.acts import get_act_list
+from lexnlp.extract.en.amounts import cleanup, find_unit, get_amount_annotation_list, get_amount_list, get_np, text2num
+from lexnlp.extract.en.copyright import get_copyright_list
 from lexnlp.extract.en.durations import get_duration_list
-from lexnlp.extract.en.entities.nltk_maxent import get_parties_as
+from lexnlp.extract.en.entities.nltk_maxent import get_companies, get_parties_as
 from lexnlp.extract.en.money import get_money_list
 from lexnlp.extract.en.percents import get_percent_list
+from lexnlp.extract.en.regulations import get_regulation_list
+from lexnlp.extract.en.trademarks import get_trademark_list
 from lexnlp.extract.en.urls import get_url_list
 from lexnlp.extract.es.definitions import get_definition_list as get_es_definitions
+from lexnlp.extract.es.numbers import get_amount_annotations as get_es_amounts
 from lexnlp.extract.pt.amounts import get_amount_list as get_pt_amounts
 from lexnlp.extract.pt.definitions import get_definition_list as get_pt_definitions
 from lexnlp.extract.pt.money import get_money_list as get_pt_money
+from lexnlp.extract.pt.trademarks import get_entity_suffix_list
+from lexnlp.nlp.en.segments.paragraphs import get_paragraph_list
+from lexnlp.nlp.en.segments.sections import get_sections_re
 
 # Every case below takes well under a second. Before the fixes they took from ten
 # seconds to effectively forever.
 TIME_LIMIT = 6.0
 
-HANGS: list[tuple[str, Callable, str, int]] = [
+HANGS: list[tuple[str, Callable, str, int | None]] = [
     ("url-dot-leader", get_url_list, "See www.example.com" + "." * 40 + " 12", 1),
     ("de-percent-digits", get_de_percents, "1" * 3000 + " und 5 Prozent", 1),
     ("de-percent-dots", get_de_percents, "Anlage " + "." * 3000 + " 5 Prozent", 1),
@@ -47,17 +59,33 @@ HANGS: list[tuple[str, Callable, str, int]] = [
     ("es-quotes", get_es_definitions, '"a ' * 3000, 0),
     ("de-im-sinne", get_de_definitions, "a " * 3000, 0),
     ("pt-spaces", get_pt_definitions, " " * 4000, 0),
+    ("de-duration-words", get_de_durations, "ein " * 2000 + "und dann 5 Tage", 1),
+    ("en-duration-words", get_duration_list, "one " * 2000 + "and then 5 days", 1),
+    ("pt-money-words", get_pt_money, "um " * 2500 + "; R$ 5,00", 1),
+    ("en-amount-digits", get_amount_list, "1" * 12000, 0),
+    ("en-amount-headings", get_amount_list, "\n1. " * 1000, 1000),
+    ("en-act-titles", get_act_list, "Aa   " * 2000 + "; the Clean Air Act of 1970", 1),
+    ("en-regulation-digits", get_regulation_list, "1" * 40000 + "; 123 Stat. 45", 1),
+    ("en-company-banks", lambda text: list(get_companies(text)), "Bank " * 2000 + "; Acme, Inc.", None),
+    ("en-trademark-letters", get_trademark_list, "A" * 12000 + " (Widget™)", 1),
+    ("en-copyright-percents", get_copyright_list, "% " * 5000 + "© 2019 Acme Corp", None),
+    ("en-url-dots", get_url_list, "a." * 8000 + " www.example.com", 1),
+    ("number-table", lambda text: list(find_dates(text)), "1.5 " * 2500, 0),
+    ("pt-company-letters", get_entity_suffix_list, "A" * 12000 + " Acme Ltda.", 1),
+    ("paragraph-one-line", get_paragraph_list, "a" * 20000, 1),
+    ("de-citation-brackets", get_court_citation_list, "(" * 20000, 0),
+    ("en-section-blank-lines", lambda text: list(get_sections_re(text)), "Terms:\n" + "\n" * 15000 + "1. Term", None),
     ("en-party-spaces", lambda text: list(get_parties_as(text)), " " * 6000, 0),
 ]
 
 
 @pytest.mark.parametrize(("extractor", "text", "found"), [case[1:] for case in HANGS], ids=[case[0] for case in HANGS])
-def test_long_runs_finish_quickly(extractor: Callable, text: str, found: int) -> None:
+def test_long_runs_finish_quickly(extractor: Callable, text: str, found: int | None) -> None:
     start = time.perf_counter()
     results = extractor(text)
     elapsed = time.perf_counter() - start
     assert elapsed < TIME_LIMIT
-    assert len(results) == found
+    assert found is None or len(results) == found
 
 
 def test_number_next_to_its_unit_is_still_one_match() -> None:
@@ -117,3 +145,54 @@ def test_empty_text_has_no_dates() -> None:
     from lexnlp.extract.es.dates import get_date_annotation_list
 
     assert get_date_annotation_list("") == []
+
+
+def test_spanish_numbers_longer_than_decimal_precision() -> None:
+    digits = "9" * 40
+    assert [a.value for a in get_es_amounts(digits)] == [Decimal(digits)]
+
+
+def test_the_longest_written_numbers_stay_whole() -> None:
+    words = num2words(999_999_999_999_999).replace(",", "")
+    assert [a.value for a in get_amount_annotation_list(words)] == [Decimal(999_999_999_999_999)]
+    assert get_pt_amounts(num2words(999_999_999_999, lang="pt_BR").replace(",", "")) == [Decimal(999_999_999_999)]
+
+
+@pytest.mark.parametrize("text", ["", " ", "k"])
+def test_text2num_without_a_number(text: str) -> None:
+    assert text2num(text) is None
+
+
+@pytest.mark.parametrize("text", ["1.2.3", "1.2.3 million", "1/0"])
+def test_text2num_refuses_malformed_digits(text: str) -> None:
+    with pytest.raises(ValueError):
+        text2num(text)
+
+
+@pytest.mark.parametrize(
+    ("text", "unit"),
+    [
+        ("", ""),
+        (" shares of stock", ""),
+        ("of stock", ""),
+        ("shares of stock", "shares"),
+        ("common shares which the holder of the notes may sell at any time", "common shares"),
+        ("year\nterm", ""),
+        ("cash " * 14 + "flow", "cash " * 14 + "flow"),
+    ],
+)
+def test_unit_is_the_phrase_which_touches_the_number(text: str, unit: str) -> None:
+    assert find_unit(text) == unit
+
+
+def test_noun_phrases() -> None:
+    assert list(get_np("The holder sells common shares.")) == ["holder", "common shares"]
+
+
+def test_dates_are_not_looked_for_in_long_tables() -> None:
+    finder = DateFinder()
+    assert finder.parse_date_string("1 " * 101, {}) is None
+    assert finder.parse_date_string("3.5.7.9.1", {}) is None
+    with patch("lexnlp.extract.common.date_parsing.datefinder.dateparser.parse") as parse:
+        assert finder.parse_date_string("3.5.7.9.1", {}) is None
+    parse.assert_not_called()

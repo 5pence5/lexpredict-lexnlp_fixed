@@ -26,8 +26,7 @@ def get_token_distribution(text: str, lowercase=False, stopword=False) -> dict[s
     tokens = list(get_tokens(text, lowercase=lowercase, stopword=stopword))
 
     # Calculate distribution
-    token_distribution = {t: tokens.count(t) for t in set(tokens)}
-    return token_distribution
+    return dict(collections.Counter(tokens))
 
 
 def get_stem_distribution(text: str, lowercase=False, stopword=False) -> dict[str, int]:
@@ -38,8 +37,7 @@ def get_stem_distribution(text: str, lowercase=False, stopword=False) -> dict[st
     tokens = list(get_stems(text, lowercase=lowercase, stopword=stopword))
 
     # Calculate distribution
-    token_distribution = {t: tokens.count(t) for t in set(tokens)}
-    return token_distribution
+    return dict(collections.Counter(tokens))
 
 
 def get_ngram_distribution(text: str, n: int, lowercase=False, stopword=False) -> dict[str, int]:

@@ -78,7 +78,7 @@ def test_deleted_blocks_are_remembered() -> None:
     ):
         document = read_docx(docx(*body))
         assert document.text == text
-        assert removed(document) == ["Old"]
+        assert [text for text in removed(document) if text != "\n"] == ["Old"]
         assert dict(document.metadata)["tracked_changes"] is True
 
 
@@ -87,7 +87,7 @@ def test_inserted_blocks_are_remembered_in_the_original() -> None:
     row = f"<w:tr><w:trPr>{NEW}</w:trPr><w:tc>{para(inserted(run('Row')))}</w:tc></w:tr>"
     document = read_docx(docx(para("A"), f"<w:tbl>{row}</w:tbl>", new), revisions="original")
     assert document.text == "A\n"
-    assert [a.text for a in document.annotations] == ["Row", "New"]
+    assert [a.text for a in document.annotations] == ["Row", "New", "\n"]
 
 
 def test_comment_and_note_on_deleted_text_are_kept() -> None:

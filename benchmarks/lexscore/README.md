@@ -110,6 +110,11 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 | `obligation`, `prohibition`, `permission`, `exemption` | who is bound or free, or `none`; the span is the words that carry the force |
 | `party`, `company`, `court`, `law`, `citation`, `definition` | optional |
 
+## Label files that come with the scoreboard
+
+`labels/` has two sets made by AI and checked by no person: roles and short names of parties, and the clause structure
+of contracts. `labels/README.md` says how to use them and how they are licensed.
+
 ## Use your own scorer
 
 Some answers don't fit in one span, such as links between facts or the parts of an obligation. Score those with

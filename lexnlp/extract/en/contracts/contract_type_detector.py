@@ -8,16 +8,12 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-from typing import TYPE_CHECKING
-
 import joblib
 from pandas import Series
 from sklearn.ensemble import RandomForestClassifier
 
+from lexnlp.ml.doc2vec import Doc2VecInference
 from lexnlp.nlp.en.tokens import get_tokens
-
-if TYPE_CHECKING:
-    from gensim.models.doc2vec import Doc2Vec
 
 
 class ContractTypeDetector:
@@ -32,13 +28,9 @@ class ContractTypeDetector:
             rf_model_path (str):
             d2v_model_path (str):
         """
-        # gensim publishes no build for Python 3.14 yet, so it is imported only
-        # where a Doc2Vec model is actually loaded.
-        from gensim.models.doc2vec import Doc2Vec
-
         with open(rf_model_path, "rb") as rf_model_file:
             self.rf_model: RandomForestClassifier = joblib.load(rf_model_file)
-        self.d2v_model: Doc2Vec = Doc2Vec.load(d2v_model_path)
+        self.d2v_model: Doc2VecInference = Doc2VecInference.load(d2v_model_path)
 
     @staticmethod
     def detect_contract_type(

@@ -1,0 +1,375 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
+"""Read lists whose items are sentences or more, far from the words that open the list.
+
+"The Tenant covenants with the Landlord: 1. To pay the rent. ... 2. Not to assign."
+"You agree to:" and then one line for each duty.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from dataclasses import dataclass, replace
+
+from . import lexicon as lx
+from .model import NormKind
+from .people import is_adverb
+from .records import Trigger
+from .subjects import SubjectReader
+from .tokens import ends_sentence, label_style
+
+PROMISES = lx.word_set("""
+    covenants covenant agrees agree undertakes undertake promises promise
+""")
+FORCE: dict[str, NormKind] = {
+    "shall": "obligation",
+    "must": "obligation",
+    "will": "obligation",
+    "may": "right",
+    "can": "right",
+}
+NO_VERBS = lx.DETERMINERS | lx.PREPOSITIONS | lx.PRONOUNS | lx.SUBORDINATORS | lx.CONJ
+ORDINALS = lx.word_set("""
+    first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth
+""")
+OPENERS = lx.word_set("""
+    within on at by before after from if during upon when where in as throughout promptly
+""")
+"""Words that can stand before the "to" of a promise: "Within two months to send a plan"."""
+REACH = 400
+"""How many words after its last item a list may still go on."""
+MISFITS = 2
+"""How many items in a row may be something else before the list counts as over."""
+
+
+@dataclass(slots=True)
+class Lead:
+    """The words that open a list, as token positions."""
+
+    trigger: tuple[int, int]
+    kind: NormKind
+    promise: bool
+    actor: tuple[int, int] | None
+    other: tuple[int, int] | None
+    first: int
+    """Where the first item starts."""
+
+
+@dataclass(slots=True)
+class Entry:
+    """One duty from a list."""
+
+    lead: Lead
+    negative: bool
+    verb: int
+    act: int
+    end: int
+    fronted: tuple[int, int] | None
+    label: str | None
+
+
+class ListReader(SubjectReader):
+    """Finds the lists and their items."""
+
+    def _entries(self) -> Iterator[Entry]:
+        toks = self.toks
+        schedules = self._schedules()
+        for colon, t in enumerate(toks):
+            if (t.text == ":" and (lead := self._lead(colon))) or (
+                t.low in PROMISES and (lead := self._schedule_lead(colon, schedules))
+            ):
+                yield from self._items_of(lead)
+
+    def _schedules(self) -> dict[str, list[tuple[int, int]]]:
+        """Return each schedule's heading and first item, by the schedule's number."""
+        found: dict[str, list[tuple[int, int]]] = {}
+        for h, t in enumerate(self.toks):
+            if t.low != "schedule":
+                continue
+            numbered = self._low(h - 1) in ORDINALS
+            start = h - numbered
+            start -= self._low(start - 1) == "the"
+            if start < 0 or "\n" not in self.toks[start].gap:
+                continue
+            name = self._low(h - 1) if numbered else self._low(h + 1)
+            first = next(
+                (k for k in range(h + 1, min(h + 40, len(self.toks))) if self._mark(k)), None
+            )
+            if first is not None:
+                found.setdefault(name, []).append((h, first))
+        return found
+
+    def _schedule_lead(self, i: int, schedules: dict[str, list[tuple[int, int]]]) -> Lead | None:
+        """Read "The Tenant covenants to observe the Fifth Schedule", and find that schedule.
+
+        Each schedule is read once, for the first who promises to observe it.
+        """
+        toks = self.toks
+        end = next((j for j in range(i, min(len(toks), i + 45)) if toks[j].text in ".;:"), None)
+        if end is None or not any(
+            self._low(j) == "to" and self._low(j + 1) in ("observe", "perform", "comply")
+            for j in range(i + 1, end)
+        ):
+            return None
+        at = next((j for j in range(i, end) if self._low(j) == "schedule"), None)
+        actor = self._who(i)
+        if at is None or actor is None:
+            return None
+        name = self._low(at - 1) if self._low(at - 1) in ORDINALS else self._low(at + 1)
+        headings = schedules.get(name, [])
+        here = next((n for n, (h, _) in enumerate(headings) if h >= end), None)
+        if here is None:
+            return None
+        first = headings[here][1]
+        del schedules[name]
+        return Lead((i, i + 1), "obligation", True, actor, None, first)
+
+    def _items_of(self, lead: Lead) -> Iterator[Entry]:
+        toks = self.toks
+        k = last = lead.first
+        if k >= len(toks):
+            return
+        marked = self._mark(k) is not None
+        style: str | None = None
+        label, misfits = None, 0
+        seen = k
+        while k < len(toks) and k - last < REACH:
+            if any(toks[j].text == ":" and self._lead(j) for j in range(seen, k)):
+                return  # another list has begun
+            seen = k
+            mark = self._mark(k)
+            if (mark is None) if marked else not (k == lead.first or "\n" in toks[k].gap):
+                k += 1
+                continue
+            if self._opens(k, lead):
+                return
+            if lead.promise and (nested := self._nested(lead, k)):
+                yield from self._items_of(nested)
+                if mark:
+                    style, label = label_style(mark, label), mark
+                last = k = nested.first
+                continue
+            this = label_style(mark, label) if mark else ""
+            entry = self._entry(lead, k, mark) if style in (None, this) else None
+            if entry is None:
+                if style in (None, this):
+                    misfits += 1
+                    if misfits > MISFITS or style is None:
+                        return
+                k += 1
+                continue
+            style, label, last, misfits = this, mark, k, 0
+            k = max(entry.end, k + 1)
+            yield from self._parts_of(entry)
+
+    def _parts_of(self, entry: Entry) -> Iterator[Entry]:
+        """Split "To keep the land tidy and not to burn waste" into its duties."""
+        end = entry.end
+        for j in range(entry.verb + 1, end - 2):
+            if self._low(j) not in ("and", "or", ";", ","):
+                continue
+            neg = self._low(j + 1) == "not"
+            to = j + 1 + neg
+            if self._low(to) != "to" or (not neg and self._low(to + 1) not in lx.ACTION_VERBS):
+                continue
+            yield replace(entry, end=j)
+            entry = replace(entry, negative=neg, verb=to + 1, act=to + 1, end=end, fronted=None)
+        yield entry
+
+    def _opens(self, k: int, lead: Lead) -> bool:
+        """Return whether another list opens on this line."""
+        for j in range(k, min(k + 25, len(self.toks))):
+            if j > k and (self._mark(j) or "\n" in self.toks[j].gap):
+                return False
+            if self.toks[j].text == ":" and j > lead.first and self._lead(j):
+                return True
+        return False
+
+    def _entry(self, lead: Lead, k: int, mark: str | None) -> Entry | None:
+        toks = self.toks
+        first = k
+        if mark is not None:
+            first += 1 + (toks[k].label is None and self._low(k + 1) == ".")
+        if lead.promise:
+            first = self._after_heading(first)
+        neg = self._low(first) == "not"
+        to = self._item_verb(first + neg, neg)
+        bare = to is None
+        if to is None:
+            start = first + neg
+            while start < len(toks) - 1 and is_adverb(toks[start]):
+                start += 1
+            word = self._low(start)
+            known = word in lx.ACTION_VERBS
+            if self._duties(lead.trigger[1]):
+                known = known or word.endswith("ing")
+            elif not lead.promise and (mark or k == lead.first) and start < len(toks):
+                known = known or (toks[start].word and toks[start].low not in NO_VERBS)
+            if not known or (lead.promise and neg):
+                return None
+            if self._low(start + 1) in lx.MODALS | {"of", ":", "."}:
+                return None  # "Notice of ...", "Use: ..."
+            to = start - 1
+        verb = self._skip(to + 1, len(toks), [])
+        if verb >= len(toks) or not toks[verb].word:
+            return None
+        end = verb + 1
+        while end < len(toks) and not (
+            self._mark(end) or ends_sentence(toks, end) or "\n" in toks[end].gap[1:]
+        ):
+            end += 1
+        act = verb
+        if self._low(verb) == "be" and verb + 1 < end:
+            verb += 1
+        early = (first + neg, to) if not bare and to > first + neg else None
+        return Entry(lead, neg, verb, act, end, early, mark)
+
+    def _after_heading(self, k: int) -> int:
+        """Pass over an item's heading, as in "Dealings: not to assign" or "Rent" on its line."""
+        toks = self.toks
+        if k >= len(toks) or not toks[k].cap:
+            return k
+        for j in range(k + 1, min(k + 9, len(toks) - 1)):
+            colon = toks[j].text == ":"
+            if colon or "\n" in toks[j].gap:
+                at = j + colon
+                to = at + (self._low(at) == "not")
+                return at if self._low(to) == "to" else k
+            if not toks[j].word:
+                break
+        return k
+
+    def _nested(self, lead: Lead, k: int) -> Lead | None:
+        """Read "Not to:" inside a list of promises. It opens a list of bans."""
+        k += 1 + (self.toks[k].label is None and self._low(k + 1) == ".") if self._mark(k) else 0
+        if k >= len(self.toks):
+            return None
+        k = self._after_heading(k)
+        neg = self._low(k) == "not"
+        k += neg
+        if self._low(k) != "to" or self._low(k + 1) != ":":
+            return None
+        first = k + 2
+        if first >= len(self.toks) or self._mark(first) is None:
+            return None
+        kind: NormKind = "prohibition" if neg else "obligation"
+        return replace(lead, kind=kind, promise=False, first=first)
+
+    def _mark(self, k: int) -> str | None:
+        """Return the list label at ``k``, or what starts its line, as in "4.1 To" or "- To"."""
+        t = self.toks[k]
+        if t.label:
+            return t.label
+        starts = "\n" in t.gap and (t.text[0].isdigit() or t.text in ("-", "–", "*", "·"))
+        return t.text if starts else None
+
+    def _lead(self, colon: int) -> Lead | None:
+        """Return who must or may do what the list after this colon says."""
+        toks = self.toks
+        list_at = colon
+        if toks[colon - 1].text == ")":  # "You must (where you do any of these):"
+            opened = (k for k in range(colon - 2, max(0, colon - 40), -1) if toks[k].text == "(")
+            colon = next(opened, colon)
+        for i in range(colon - 1, max(-1, colon - 30), -1):
+            low = toks[i].low
+            if low == "free" and self._low(i - 1) in lx.BE_FORMS and self._low(colon - 1) == "to":
+                break
+            if toks[i].text in ".;:" or toks[i].label:
+                return None
+            if (low in PROMISES and self._low(i - 1) not in lx.MODALS) or (
+                low in FORCE
+                and (
+                    colon - i <= 3
+                    or self._low(i + 1) == ","
+                    or self._duties(colon)
+                    or self._only_when(i + 1, colon)
+                )
+            ):
+                break
+            if low in ("has", "have") and self._duties(colon):
+                break
+        else:
+            return None
+        promise = low in PROMISES
+        between = [self._low(j) for j in range(i + 1, colon)]
+        negative = "not" in between
+        if any(w in lx.MODALS or w == "that" for w in between):
+            return None
+        if promise:
+            if not (between[:1] == ["with"] or between in ([], ["to"], ["not", "to"])) and (
+                "follows" not in between
+            ):
+                return None
+        elif low != "free" and not (
+            between in ([], ["not"], ["also"])
+            or between[:1] == [","]
+            or self._duties(colon)
+            or self._only_when(i + 1, colon)
+        ):
+            return None
+        kind = "obligation" if promise else FORCE.get(low, "obligation")
+        if low == "free":  # "You are free, subject to the conditions below, to:"
+            kind, i = "right", i - 1
+        if negative:
+            kind = "prohibition"
+        k = list_at + 1
+        while k < len(toks) and not toks[k].word and self._mark(k) is None:
+            k += 1
+        if k < len(toks) and self._mark(k) in ("-", "–") and "\n" in toks[k + 1 : k + 2][0].gap:
+            k += 1  # "agree to: -" and then the first line
+        actor = self._who(i)
+        if actor is None and not (promise and toks[i].cap and "\n" in toks[i].gap):
+            return None
+        other = None
+        if between[:1] == ["with"]:
+            stop = self.people.full_phrase(i + 2, colon)
+            other = (i + 2, stop) if stop else None
+        return Lead((i, colon), kind, promise, actor, other, k)
+
+    def _only_when(self, a: int, colon: int) -> bool:
+        """Return whether only a time stands before the colon: "will within seven days of it:"."""
+        return (
+            self._low(a) in ("within", "on", "upon", "before", "after", "during", "from")
+            and colon - a < 16
+            and not any(self._participle(q) or self._low(q) == "," for q in range(a, colon))
+        )
+
+    def _duties(self, colon: int) -> bool:
+        """Return whether the lead-in ends "the following responsibilities:"."""
+        return self._low(colon - 1) in ("responsibilities", "duties", "obligations", "tasks")
+
+    def _who(self, i: int) -> tuple[int, int] | None:
+        """Return the actor that ends right before the words of force at ``i``."""
+        toks = self.toks
+        e = i
+        while e > 0 and (toks[e - 1].low in PROMISES | {"and", "also"} or is_adverb(toks[e - 1])):
+            e -= 1
+        for s in range(max(0, e - 8), e):
+            if s and toks[s - 1].low == "the" and not toks[s].gap.count("\n"):
+                continue
+            if self.people.full_phrase(s, e) == e:
+                return s, e
+        if self._low(e - 1) == ")" and self._low(e - 2) == "name":  # "(Supplier name) agrees to:"
+            return next(
+                ((s, e) for s in range(e - 2, max(-1, e - 7), -1) if toks[s].text == "("), None
+            )
+        return None
+
+    def _item_verb(self, k: int, neg: bool) -> int | None:
+        """Return where the "to" of an item is, right away or after "without consent"."""
+        if self._low(k) == "to":
+            return k
+        openers = ("without", "at", "during", "except") if neg else OPENERS
+        if self._low(k) in openers:
+            for j in range(k + 1, min(k + 25, len(self.toks))):
+                if self.toks[j].text in ".;:":
+                    return None
+                if self._low(j) == "to" and self._low(j + 1) in lx.ACTION_VERBS | {"be"}:
+                    return j
+        return None
+
+
+def trigger_of(entry: Entry, kind: NormKind) -> Trigger:
+    """Return the trigger for one item: the verb of force in the lead-in."""
+    a = entry.lead.trigger[0]
+    return Trigger(a, a + 1, kind, entry.verb, "far-list")

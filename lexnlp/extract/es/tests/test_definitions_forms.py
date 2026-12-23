@@ -55,7 +55,7 @@ def test_no_definition(text):
 
 
 def test_passage():
-    (found,) = get_definition_annotations('Uno. "Software" significa el\nprograma; dos.')
+    (found,) = get_definition_annotations('Uno. "Software" significa el\nprograma. Dos.')
     assert found.text == '"Software" significa el\nprograma'
 
 

@@ -1,0 +1,130 @@
+version 1.6.1
+## amendment-one-line
+1:448 payment.term 'the higher of (a) 6% of Net Sales and (b) €15,000 per quarter' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.06"}, {"end": 480, "name": "Net Sales", "op": "var", "start": 471, "text": "Net Sales"}], "op": "mul"}, {"currency": "EUR", "form": "money", "op": "const", "per": "quarter", "value": "15000"}], "op": "max"}, "issues": [], "purpose": "royalty", "reading": "royalty: max(6% × [Net Sales], EUR 15,000 per quarter)", "type": "payment.term_value"}
+    input='Net Sales'
+    purpose='royalty'
+    bound=exact
+    is_note=False
+    is_trigger=False
+    purpose=royalty
+    purpose_probability_percent=98
+1:466 percent '6%' {"percent": "6", "type": "percent"}
+1:490 money '€15,000' {"amount": "15000", "currency": "EUR", "type": "money"}
+    currency_basis=stated
+
+## data-terms
+32:74 money '€25,000' {"amount": "25000", "currency": "EUR", "type": "money"}
+    currency_basis=stated
+32:74 payment.term '€25,000' {"bound": "exact", "defined_as": null, "formula": {"currency": "EUR", "form": "money", "op": "const", "value": "25000"}, "issues": [], "purpose": "damages", "reading": "damages: EUR 25,000", "type": "payment.term_value"}
+    purpose='If the'
+    bound=exact
+    is_note=False
+    is_trigger=False
+    purpose=damages
+    purpose_probability_percent=57
+32:105 money '€100,000' {"amount": "100000", "currency": "EUR", "type": "money"}
+    currency_basis=stated
+32:105 payment.cap '€100,000' {"bound": "at_most", "defined_as": null, "formula": {"currency": "EUR", "form": "money", "op": "const", "value": "100000"}, "issues": [], "purpose": "fee", "reading": "fee: ≤ EUR 100,000", "type": "payment.term_value"}
+    bound='up to'
+    purpose='shall pay'
+    bound=at_most
+    is_note=False
+    is_trigger=False
+    purpose=fee
+    purpose_probability_percent=20
+
+## uk-services
+34:79 payment.term '4% a year above the base rate of the Bank of England' {"bound": "exact", "defined_as": null, "formula": {"items": [{"end": 1388, "hint": "rate", "name": "base rate of the Bank of England", "op": "var", "start": 1352, "text": "the base rate of the Bank of England"}, {"form": "percent", "op": "const", "per": "year", "value": "0.04"}], "op": "add"}, "issues": [], "purpose": "interest", "reading": "interest: [base rate of the Bank of England] + 4% per year", "type": "payment.term_value"}
+    input='the base rate of the Bank of England'
+    purpose='interest'
+    bound=exact
+    is_note=False
+    is_trigger=False
+    purpose=interest
+    purpose_probability_percent=62
+34:79 percent '4%' {"percent": "4", "type": "percent"}
+36:30 money '£120,000 (one hundred and twenty thousand pounds)' {"amount": "120000", "currency": "GBP", "type": "money"}
+    currency_basis=stated
+36:30 payment.cap '£120,000 (one hundred and twenty thousand pounds)' {"bound": "at_most", "defined_as": null, "formula": {"currency": "GBP", "form": "money", "op": "const", "value": "120000"}, "issues": [], "purpose": "fee", "reading": "fee: ≤ GBP 120,000", "type": "payment.term_value"}
+    bound='exceed'
+    purpose='Fees'
+    bound=at_most
+    is_note=False
+    is_trigger=False
+    purpose=fee
+    purpose_probability_percent=81
+42:76 payment.cap 'the greater of £250,000 and 150% of the Fees paid in the 12 months before the claim arose' {"bound": "at_most", "defined_as": null, "formula": {"items": [{"currency": "GBP", "form": "money", "op": "const", "value": "250000"}, {"items": [{"form": "percent", "op": "const", "value": "1.50"}, {"end": 1770, "name": "Fees paid", "op": "var", "start": 1717, "text": "the Fees paid in the 12 months before the claim arose"}], "op": "mul"}], "op": "max"}, "issues": [], "purpose": "liability", "reading": "liability: ≤ max(GBP 250,000, 150% × [Fees paid])", "type": "payment.term_value"}
+    input='the Fees paid in the 12 months before the claim arose'
+    bound='exceed'
+    purpose='liability'
+    liable="the Supplier's"
+    bound=at_most
+    is_note=False
+    is_trigger=False
+    purpose=liability
+    purpose_probability_percent=95
+42:91 money '£250,000' {"amount": "250000", "currency": "GBP", "type": "money"}
+    currency_basis=stated
+42:104 percent '150%' {"percent": "150", "type": "percent"}
+63:1 payment.term '£10,000 per month' {"bound": "exact", "defined_as": null, "formula": {"currency": "GBP", "form": "money", "op": "const", "per": "month", "value": "10000"}, "issues": [], "purpose": "fee", "reading": "fee: GBP 10,000 per month", "type": "payment.term_value"}
+    purpose='per'
+    bound=exact
+    is_note=False
+    is_trigger=False
+    purpose=fee
+    purpose_probability_percent=52
+63:1 money '£10,000' {"amount": "10000", "currency": "GBP", "type": "money"}
+    currency_basis=stated
+
+## us-supply
+26:11 payment.term '1.5% of the price of the late Products for each week of delay, up to a maximum of 10%' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.015"}, {"end": 1124, "name": "price of the late Products", "op": "var", "start": 1094, "text": "the price of the late Products"}, {"counts": "week", "end": 1147, "name": "weeks of delay", "op": "var", "start": 1134, "text": "week of delay"}], "op": "mul"}, {"items": [{"form": "percent", "op": "const", "value": "0.10"}, {"end": 1124, "name": "price of the late Products", "op": "var", "start": 1094, "text": "the price of the late Products"}], "op": "mul"}], "op": "min"}, "issues": [], "purpose": "discount", "reading": "discount: min(1.5% × [price of the late Products] × [weeks of delay], 10% × [price of the late Products])", "type": "payment.term_value"}
+    input='the price of the late Products'
+    input='week of delay'
+    purpose='a'
+    bound=exact
+    is_note=False
+    is_trigger=False
+    purpose=discount
+    purpose_probability_percent=63
+26:11 percent '1.5%' {"percent": "1.5", "type": "percent"}
+27:14 percent '10%' {"percent": "10", "type": "percent"}
+32:55 money 'US$42.50' {"amount": "42.50", "currency": "USD", "type": "money"}
+    currency_basis=stated
+32:55 payment.term 'US$42.50' {"bound": "exact", "defined_as": null, "formula": {"currency": "USD", "form": "money", "op": "const", "value": "42.50"}, "issues": [], "purpose": "price", "reading": "price: USD 42.50", "type": "payment.term_value"}
+    purpose='price'
+    bound=exact
+    is_note=False
+    is_trigger=False
+    purpose=price
+    purpose_probability_percent=95
+33:59 payment.cap 'the lesser of (i) 3% and (ii) the change in the Consumer Price Index' {"bound": "at_most", "defined_as": null, "formula": {"items": [{"form": "percent", "op": "const", "value": "0.03"}, {"end": 1464, "name": "change in the Consumer Price Index", "op": "var", "start": 1426, "text": "the change in the Consumer Price Index"}], "op": "min"}, "issues": [], "purpose": "price", "reading": "price: ≤ min(3%, [change in the Consumer Price Index])", "type": "payment.term_value"}
+    input='the change in the Consumer Price Index'
+    bound='more than'
+    purpose='Price'
+    bound=at_most
+    is_note=False
+    is_trigger=False
+    purpose=price
+    purpose_probability_percent=39
+34:1 percent '3%' {"percent": "3", "type": "percent"}
+37:1 money '$1.2 million' {"amount": "1200000.0", "currency": "USD", "type": "money"}
+    currency_basis=assumed
+37:1 payment.floor '$1.2 million' {"bound": "at_least", "defined_as": null, "formula": {"currency": "USD", "form": "money", "op": "const", "value": "1200000.0"}, "issues": [], "purpose": "price", "reading": "price: ≥ USD 1,200,000", "type": "payment.term_value"}
+    bound='less than'
+    purpose='Price'
+    bound=at_least
+    is_note=False
+    is_trigger=False
+    purpose=price
+    purpose_probability_percent=22
+54:24 money '$5,000,000' {"amount": "5000000", "currency": "USD", "type": "money"}
+    currency_basis=assumed
+54:24 payment.cap '$5,000,000' {"bound": "at_most", "defined_as": null, "formula": {"currency": "USD", "form": "money", "op": "const", "value": "5000000"}, "issues": [], "purpose": "liability", "reading": "liability: ≤ USD 5,000,000", "type": "payment.term_value"}
+    bound='EXCEED'
+    purpose='LIABILITY'
+    liable="NEITHER PARTY'S"
+    bound=at_most
+    is_note=False
+    is_trigger=False
+    purpose=liability
+    purpose_probability_percent=95

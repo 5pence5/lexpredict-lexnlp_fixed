@@ -17,6 +17,10 @@ Added
 * ``get_cusip`` finds CINS codes, which begin with a letter.  ``get_ssns`` and
   ``get_us_phones`` accept non-breaking hyphens, and
   ``get_us_phones`` finds a number inside parentheses.
+* Identifiers and phone numbers are found in more of the forms that real
+  contracts use: an area code before a slash, a code run together with the next
+  word, a number whose label follows it on a cover page, and tables of patents
+  and trademarks.
 * English definition annotations carry the meaning of the term, how it is
   defined, its aliases and its scope.  Condition annotations carry their kind,
   the clause they introduce and the clause they govern.  Constraint annotations
@@ -26,6 +30,15 @@ Added
   model, annotations have the same shape as those of the rules, and texts over
   127 words no longer fail.  ``definition_model_layered.skops.zip`` is no longer
   bundled.  ``LayeredDefinitionDetector`` still reads models trained by users.
+* Conditions and constraints in German, Spanish and Portuguese, in
+  ``lexnlp.extract.{de,es,pt}.conditions`` and ``constraints``, with the same
+  fields as the English ones.
+* German, Spanish and Portuguese definitions are found by a new grammar, which
+  reads glossaries, operators such as "significa" and party labels such as
+  "nachfolgend", and gives the meaning, kind and aliases.  **Changed:** as in
+  English, ``coords`` now cover the term only and ``name`` has no quotation
+  marks.  Statements such as "the contract is void" are no longer definitions.
+  The ``make_*_definitions_parser`` functions still give the old results.
 * ``scripts/score_clauses.py`` and labelled contract passages in
   ``benchmarks/labels`` measure all of this.
 * An experimental lossless English legal-document hierarchy with exact source
@@ -73,6 +86,9 @@ Added
 Changed
 ~~~~~~~
 
+* Citations are found about twice as fast in court opinions and five times as
+  fast in contracts when eyecite is installed, with the same results.  A
+  citation after whitespace at the very start of a text is no longer missed.
 * Contract-type probabilities are calibrated.  The previous default model was so
   unsure of right answers that ``detect_contract_type`` almost never answered on
   full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to

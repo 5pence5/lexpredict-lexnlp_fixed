@@ -1,0 +1,36 @@
+DATA PROCESSING TERMS
+
+Contents
+1. Scope
+2. Duties of the processor
+3. Transfers
+4. Breaches
+Annex A
+
+1. Scope
+
+These terms apply where Fenwick Cloud GmbH (the “Processor”) processes personal data for a customer (the “Controller”). “GDPR” means Regulation (EU) 2016/679.
+
+2. Duties of the processor
+
+The Processor must:
+
+• process personal data only on the Controller’s written instructions;
+• keep a record of processing under Article 30(2) of the GDPR; and
+• delete all personal data within 60 days after the services end, unless Union law requires storage.
+
+The Processor must not engage another processor without the Controller’s authorisation. The Controller may object within 14 days.
+
+3. Transfers
+
+3.1 Personal data shall not be transferred outside the European Economic Area unless Chapter V of the GDPR is complied with. See Case C-311/18 Data Protection Commissioner v Facebook Ireland Ltd and Schrems, EU:C:2020:559.
+
+4. Breaches
+
+4.1 The Processor shall notify the Controller without undue delay, and in any event within 48 hours, after becoming aware of a personal data breach.
+
+4.2 If the Processor breaches paragraph 4.1, it shall pay the Controller €25,000 for each breach, up to €100,000 in total.
+
+Annex A
+
+Categories of data: names, email addresses and order history.

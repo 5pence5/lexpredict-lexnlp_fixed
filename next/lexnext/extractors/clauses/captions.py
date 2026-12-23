@@ -221,7 +221,7 @@ _FORM_LINES: Final = {
     kind: re.compile(rf"^[ \t]*(?:[-*\u2022|][ \t]*)?(?=[A-Z])(?i:{pattern})", re.MULTILINE)
     for kind, pattern in {
         "governing_law": r"(?:governing|applicable) law(?: and jurisdiction)?"
-        r"[ \t]*(?:[:|\t-][ \t]*(?!\d)|(?=(?:the )?(?:laws? of|state of|england|scotland)\b))",
+        r"[ \t]*(?:[:|\t-][ \t]*(?=[^\s\d])|(?=(?:the )?(?:laws? of|state of|england|scotland)\b))",
         "term": r"(?:(?:(?:minimum|initial|contract(?:ual)?|lease|licen[cs]e|agreement) )?"
         rf"(?:term|duration)\b|contract period)[ \t]*[:|\t-]?{_VALUE}[^\n]{{0,12}}?"
         r"(?:years?|months?|weeks?|days?)\b"
@@ -241,5 +241,7 @@ def form_lines(text: str, start: int, end: int) -> dict[str, tuple[int, int]]:
     for kind, pattern in _FORM_LINES.items():
         if match := pattern.search(text, start, end):
             stop = text.find("\n", match.end(), end)
-            found[kind] = (match.start(), end if stop == -1 else stop)
+            line = text[match.start() : end if stop == -1 else stop]
+            first = match.start() + len(line) - len(line.lstrip())
+            found[kind] = (first, first + len(line.strip()))
     return found

@@ -99,7 +99,8 @@ def _voice(items: list[Hunk], _old: str, _new: str, parties: Set[str]) -> list[H
             return run
         passive_old = any(t.key == "be" for h in run for t in h.before)
         passive_new = any(t.key == "be" for h in run for t in h.after)
-        if not was and not now and passive_old != passive_new:
+        others = {t.key for h in items if h not in run for t in (*h.before, *h.after)}
+        if not was and not now and passive_old != passive_new and "by" not in others:
             # "Records shall be kept" against "the Company shall keep records": nobody
             # named before is replaced, because the names on both sides are the same.
             return run

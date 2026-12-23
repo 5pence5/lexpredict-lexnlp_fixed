@@ -6,7 +6,7 @@ import heapq
 import math
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
 
@@ -20,6 +20,8 @@ _COMMON = 200
 _ROUNDS = 3
 _GOOD = 0.42
 _POSSIBLE = 0.18
+_SHARED = 0.25
+_CERTAIN = 0.3
 
 
 @dataclass(slots=True)
@@ -195,8 +197,12 @@ def _shared_children(a: Unit, b: Unit, pairs: dict[int, int]) -> float:
     return sum(pairs.get(u.index) in inside for u in a.children) / size if size else 0.0
 
 
-def align(old: Side, new: Side) -> Alignment:
-    """Match the clauses of two versions."""
+def align(old: Side, new: Side, known: Mapping[tuple[int, int], float] | None = None) -> Alignment:
+    """Match the clauses of two versions.
+
+    ``known`` says which part of two clauses is certainly the same text.
+    """
+    known = known or {}
     bags_old = [_features(old.content(n)) for n in range(len(old.units))]
     bags_new = [_features(new.content(n)) for n in range(len(new.units))]
     spread: Counter[str] = Counter()
@@ -207,6 +213,10 @@ def align(old: Side, new: Side) -> Alignment:
     similar = _candidates(_vectors(bags_old, weight), _vectors(bags_new, weight))
     for i, j in _label_pairs(old, new):
         similar.setdefault((i, j), 0.0)
+
+    for pair, share in known.items():
+        if share >= _CERTAIN:
+            similar[pair] = max(similar.get(pair, 0.0), share)
 
     pairs: dict[int, int] = {}
     for _ in range(_ROUNDS):
@@ -247,12 +257,36 @@ def align(old: Side, new: Side) -> Alignment:
                 + 0.04 * (a.full is not None and a.full == b.full)
                 + 0.2 * near
                 + 0.3 * below
+                + 2.0 * known.get((i, j), 0.0)
             )
         pairs = _assign(scores)
+    _fill_gaps(old, new, bags_old, bags_new, pairs)
     result = Alignment(pairs, {p: similar.get(p, 0.0) for p in pairs.items()}, {}, {}, set())
     _attach_pieces(old, new, weight, bags_old, bags_new, result)
     result.moved = _moved(old, new, pairs)
     return result
+
+
+def _fill_gaps(
+    old: Side,
+    new: Side,
+    bags_old: list[Counter[str]],
+    bags_new: list[Counter[str]],
+    pairs: dict[int, int],
+) -> None:
+    """Match two clauses that are each alone between the same neighbours and share some words."""
+    taken = set(pairs.values())
+    ends = {**pairs, -1: -1, len(old.units): len(new.units)}
+    for i in range(len(old.units)):
+        j = ends.get(i - 1, -2) + 1
+        if i in pairs or j <= -1 or j in taken or ends.get(i + 1) != j + 1:
+            continue
+        a, b = old.units[i], new.units[j]
+        most = max(bags_old[i].total(), bags_new[j].total())
+        common = (bags_old[i] & bags_new[j]).total()
+        if a.defines or b.defines or a.title_only or b.title_only or common < _SHARED * most:
+            continue
+        pairs[i] = j
 
 
 def _label_pairs(old: Side, new: Side) -> list[tuple[int, int]]:

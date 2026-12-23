@@ -72,13 +72,12 @@ class ProbabilityPredictorIsContract(ProbabilityPredictor):
             )
 
             try:
-                from cloudpickle import load
-
                 from lexnlp.ml.catalog import get_path_from_catalog
+                from lexnlp.ml.doc2vec import load_pickle
 
                 legacy_path = get_path_from_catalog(cls._LEGACY_FALLBACK_PIPELINE)
                 with legacy_path.open("rb") as legacy_file:
-                    return load(legacy_file)
+                    return load_pickle(legacy_file)
             except Exception as fallback_error:
                 raise RuntimeError(
                     "Failed to load default contract model and legacy fallback model. "

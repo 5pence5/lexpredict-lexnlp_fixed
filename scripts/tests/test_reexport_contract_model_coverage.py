@@ -262,7 +262,7 @@ def _patch_main_runtime(
 
     monkeypatch.setattr(script_mod, "ensure_tag_downloaded", lambda tag: source)
     monkeypatch.setattr("lexnlp.ml.catalog.CATALOG", catalog)
-    monkeypatch.setattr(script_mod, "load", lambda _fh: pipeline)
+    monkeypatch.setattr("lexnlp.ml.doc2vec.load_pickle", lambda _fh: pipeline)
 
     class FakePredictor:
         def __init__(self, pipeline=None) -> None:

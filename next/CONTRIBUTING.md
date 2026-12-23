@@ -62,8 +62,8 @@ def register(registry: Registry) -> None:
 - **Links:** give a candidate a `key` and point to it with `Link(kind="term.refers_to", key="agreement")`. A link can also point to a `block_id` of the document or to an `extraction_id` from `context.results()`. Declare link kinds in `spec.relations`.
 - **Other extractors' results:** declare `depends_on` when you cannot work without a kind, or `uses` when it only helps. Then call `context.results("date")`. If you emit `date.effective` yourself, `date` means plain dates only. Two extractors cannot read each other. `engine.unmet()` lists kinds that nothing makes, which finds typing errors.
 - **Two kinds of position.** `context.results()` and document blocks use positions in the original text. Candidates and parts use positions in the view. Convert with `context.to_view(span)`, or let `context.part("due", extraction)` make the part.
-- **Layers,** such as sentences: declare `optional_layers` unless you cannot work without one. A required layer that nobody provides stops the whole engine.
-- **Structure:** `context.document.blocks` holds clauses, headings and tables when a reader found them. It is empty for plain text.
+- **Sentences:** declare `optional_layers={"sentences"}` or `{"segments"}` and call `context.layer("sentences")`. A sentence keeps a list with the words that introduce it. A segment is one sentence, heading or list item. Neither includes clause numbers, and page numbers do not cut them. Other layers work the same way. A layer in `layers` that nobody provides stops the whole engine.
+- **Clauses:** `lexnext.structure.outline(context.document)` returns the document with its clauses as blocks, the same for text, Word and PDF. Then use `block_at()`, `children()` and `blocks_of("clause")`. It is worked out once, however many extractors ask. `context.document.blocks` holds only what a reader found, and is empty for plain text.
 - **Overlaps:** of overlapping results of one kind, the longest stays. Set `nested=True` when overlaps are normal, as for clauses.
 - **Locale** is language, not jurisdiction. All packs for contracts written in English declare `en`, so that they run together. `und` works for any language and always runs. `en-GB` replaces `en` for the same exact kind, so use it only for a better version of the same thing.
 - **Data and models** load on first use, through `LazyResource`. If loading takes more than a moment, add a `load()` method that does it, so that batches can load before the clock starts.
@@ -72,7 +72,7 @@ def register(registry: Registry) -> None:
 ## Readers
 
 A reader is a function that returns a `Document`: `read_docx(source, *, revisions="final") -> Document`.
-Fill `blocks` (with `Label` for clause numbers), `annotations` (comments, notes, tracked changes), `origins` (where the text was in the file) and `issues` (warnings).
+Fill `blocks` with the kinds in [KINDS.md](KINDS.md#blocks) (and a `Label` for clause numbers), `annotations` (comments, notes, tracked changes), `origins` (where the text was in the file) and `issues` (warnings).
 
 ## Checks
 
@@ -82,12 +82,17 @@ Fill `blocks` (with `Label` for clause numbers), `annotations` (comments, notes,
     uv run ruff check . && uv run ruff format --check .
     uv run mypy
 
-Every extractor needs these three in its tests:
+`tests/together` runs every extractor over fixed contracts and compares the results with files in `tests/together/expected`, one for each extractor. An extractor may change its results only with a new version, and then you need not touch those files: the core updates them. If the test fails under an unchanged version, either raise yours, or another extractor's results may have changed because of yours. Read the differences, and if they are right, run `uv run python -m tests.together` and commit the files.
+
+Raise an extractor's `version` whenever its results change. Confidence tables are looked up by version, so an old table would otherwise put wrong probabilities on the new results. The command above refuses changed results under an old version.
+
+Every extractor needs these four in its tests:
 
 ```python
-from lexnext.testing import check_extractor, check_hostile, check_scaling
+from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 check_extractor(RefExtractor(), SAMPLES, "en")  # deterministic, thread-safe, survives JSON
 check_scaling(RefExtractor(), SAMPLES[0])  # cost grows with length, not its square
-check_hostile(RefExtractor())  # no endless regular expressions
+check_hostile(RefExtractor(), samples=SAMPLES)  # no endless regular expressions
+check_fragments(RefExtractor(), SAMPLES)  # works on text that is cut off
 ```
