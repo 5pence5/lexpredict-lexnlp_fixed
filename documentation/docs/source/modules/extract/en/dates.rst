@@ -32,20 +32,23 @@ Example ::
     [datetime.date(2020, 3, 15)]
     >>> text = "This agreement shall terminate on the 2nd of Apr 2030."
     >>> print(list(lexnlp.extract.en.dates.get_dates(text)))
-    [datetime.date(2030, 4, 1)]
+    [datetime.date(2030, 4, 2)]
 
 .. note::
-    This method combines both pattern-matching approaches as well as machine learning and NLP
-    to remove false positive matches.  If speed is more important than precision, then users
-    should examine the `get_raw_dates` method below or train their own model using a smaller
-    feature space or faster machine learning model type.  For more details, see the Advanced
-    Usage section below.
+    English dates are read by the grammar in :mod:`lexnlp.extract.en.date_grammar`.  Where the
+    text leaves out the day or the year, it is filled in, and ``DateAnnotation.implied_parts``
+    names it: "June 2017" gives the first of June with ``("day",)``, and "March 31" gives
+    the year of ``base_date`` with ``("year",)``.  Pass ``strict=True`` for complete dates only, or
+    ``threshold=0.8`` to leave out those whose year is a guess.  ``score`` is fixed for each kind
+    of mention and is not a probability.  A bare "12/21" is not reported, and neither are
+    dates which recur ("March 31 of each year") or have a blank ("March __, 2021").
+    The time zone of a time of day is not resolved.
 
 
 
 Advanced usage and customization
 --------------------------------
-Out of the box, LexNLP uses a cross-validated logistic classifier whose inputs are
+For the languages without date rules of their own, LexNLP uses a cross-validated logistic classifier whose inputs are
 the one-character and two-character sequence distributions within a 5-character window
 of the potential date match.  The training and assessment data used can be found
 in `train_default_model` and unit tests.
