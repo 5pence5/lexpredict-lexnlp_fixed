@@ -73,24 +73,25 @@ References, on contracts kept back (first run; precision / coverage): "both part
 
 ### Long and varied SEC contracts (our labels)
 
-280 contracts of many kinds, among them loans with long lists of lenders: 160 for tuning, 120 kept
-back (145 and 111 of them have parties). The kept-back group was scored once before this round of
-work and once after. Two labellers agreed on 98.6% of the parties.
+380 contracts of many kinds, among them loans with long lists of lenders. 280 were used for tuning
+(256 of them have parties). Of these, 120 were first kept back and scored twice, then opened to find
+the causes of the mistakes. A new group of 100 (85 with parties), from other companies, was labelled
+for the final measurement and scored once before and once after that work. Two labellers agreed on all
+46 parties of the 20 contracts that both read.
 
-| | Tuned on, before | Tuned on, after | Kept back, before | Kept back, after |
+| | Tuned on, group 1 | Tuned on, group 2 | Kept back, before | Kept back, after |
 | --- | --- | --- | --- | --- |
-| Party F1 | 0.71 | 0.88 | 0.61 | 0.71 |
-| Party recall over all parties | not kept | 0.80 | 0.49 | 0.62 |
-| Party precision | not kept | 0.97 | 0.83 | 0.85 |
-| Contracts with every party right | 66% | 80% | 55% | 53% |
+| Party F1 | 0.93 | 0.90 | 0.74 | 0.83 |
+| Party recall over all parties | 0.89 | 0.85 | 0.65 | 0.77 |
+| Party precision | 0.98 | 0.96 | 0.88 | 0.91 |
+| Contracts with every party right | 83% | 76% | 61% | 65% |
 
-On unseen contracts more parties are found, but the share of contracts with every party right did not
-improve (one or two contracts fewer, which is within chance). The gap to the tuning group shows that
-part of the gain is fitted to it.
+The kept-back contracts with every party right rose by three of 85, which chance could explain. The
+gain in parties found is larger.
 
-A small open tagging model (Ettin, 32M parameters) was tried as a helper. On the tuning group it
-reached a party F1 of 0.64 alone, and no way of combining it with the rules beat the rules. It is not
-included.
+A small open tagging model (Ettin, 32M parameters) was tried as a helper, twice. Alone it reached a
+party F1 of 0.64 and 0.59 on the two tuning groups. Combined with the rules it changed the share of
+contracts with every party right by two of 111 at best and by none of 145, so it is not included.
 
 ### Forms, templates and public contracts
 
@@ -119,7 +120,7 @@ as "Purchasers", so 100% is not possible. Extra parties are not measured here.
 
 - Recall is much lower on unseen contracts than on the ones used for tuning.
 - Contracts with long lists of parties, or parties named only in a schedule, often lose some. About
-  four in ten parties are missed in the long, varied set above.
+  a quarter of the parties are missed in the long, varied set above.
 - `capacity` is right about half the time unless the role word gives it.
 - Only English is read. Scanned text with broken words is not repaired.
 
