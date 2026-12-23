@@ -1090,3 +1090,42 @@ def test_a_time_that_opens_a_sentence_belongs_to_its_duty(text, due):
     start, end = at(facts.text, "Within 5 days of a request")
     limit = Deadline(id="limit", start=start, end=end, relation="within", value=5, unit="day")
     assert links(build_graph(replace(facts, deadlines=(limit,))), "due") == due
+
+
+def test_a_time_before_a_list_belongs_to_every_item():
+    text = (
+        "Pike agrees that by 1 May 2026 it will: A. mow the lawn; "
+        "B. paint the gate by 3 June 2026; C. fix the roof. A. feed the cat."
+    )
+    quotes = ("mow the lawn", "paint the gate by 3 June 2026", "fix the roof", "feed the cat")
+    facts = contract(text, [duty(q.split()[0], q, None) for q in quotes])
+    limits = []
+    for name, quote, day in (
+        ("may", "by 1 May 2026", "2026-05-01"),
+        ("june", "by 3 June 2026", "2026-06-03"),
+    ):
+        start, end = at(facts.text, quote)
+        limits.append(Deadline(id=name, start=start, end=end, relation="by", date=day))
+    assert links(build_graph(replace(facts, deadlines=tuple(limits))), "due") == {
+        ("mow", "may"),
+        ("paint", "june"),
+        ("fix", "may"),
+    }
+
+
+@pytest.mark.parametrize(
+    ("second", "linked"),
+    [
+        ("Construction will be completed by 1 May 2026.", True),
+        ("Pike will do this by 1 May 2026.", True),
+        ("Pike will call Rowe by 1 May 2026.", False),
+    ],
+)
+def test_a_time_for_the_same_act_belongs_to_the_duty_before_it(second, linked):
+    facts = contract(
+        f"Pike shall build a ramp. {second}", [duty("build", "Pike shall build a ramp", "Pike")]
+    )
+    start, end = at(facts.text, "by 1 May 2026")
+    limit = Deadline(id="may", start=start, end=end, relation="by", date="2026-05-01")
+    found = links(build_graph(replace(facts, deadlines=(limit,))), "due")
+    assert (("build", "may") in found) is linked

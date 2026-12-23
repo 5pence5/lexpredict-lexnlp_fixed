@@ -86,6 +86,13 @@ _SOON: Final = re.compile(
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
 _OFTEN: Final = 3
+_EVENT_RELATION: Final[dict[str, Relation]] = {
+    "during": "during",
+    "until": "during",
+    "from": "after",
+    "after": "after",
+    "upon": "on",
+}
 # "Customer", "Childminder agency", "APHA". Not "Services", "Goods" or "Agreement".
 _ROLE_NAME: Final = re.compile(
     r"(?:[A-Z][\w-]*\s+){0,2}?(?:[A-Z][a-z]*(?:er|or|ee|ant|ent)|Agency|Authority|Bank|Client|Company"
@@ -420,6 +427,7 @@ class _Reader:
             if limit.relation == "within" and _touches(limit.range, periods):
                 limit = replace(limit, relation="during")
             made.append(limit)
+        made += self.event_periods(norms, [d.range for d in made])
         yield from made
         taken = [d.range for d in made]
         taken += [
@@ -461,6 +469,21 @@ class _Reader:
                 if read is not None and read.range not in done:
                     done.add(read.range)
                     yield read
+
+    def event_periods(self, norms: tuple[Norm, ...], taken: list[Range]) -> Iterator[Deadline]:
+        """Return times in duties that an event alone sets: "until the Closing"."""
+        homes = [n.range for n in norms]
+        for found in self.of("period.event"):
+            relation = _EVENT_RELATION.get(str(getattr(found.value, "relation", "")))
+            inside = any(s <= found.start and found.end <= e for s, e in homes)
+            if relation is None or not inside or _touches((found.start, found.end), taken):
+                continue
+            trigger = self.parts(found, "trigger")
+            yield Deadline(
+                **self.common(found),
+                relation=relation,
+                trigger=trigger[0] if trigger else None,
+            )
 
     def deadline(self, found: Found) -> Deadline | None:
         """Return a limit from its typed value. ``None`` for a period that only measures."""

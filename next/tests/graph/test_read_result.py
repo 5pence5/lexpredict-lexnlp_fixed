@@ -82,6 +82,11 @@ class MoneyTerm:
     bound: str = "exact"
 
 
+@dataclass(frozen=True)
+class EventTime:
+    relation: str
+
+
 MADE = Provenance("test", "1", "rule", "en", "text")
 
 
@@ -423,3 +428,14 @@ def test_a_form_that_only_uses_roles_still_has_parties():
         subject = quote.split(" shall")[0]
         b.add("obligation", quote, actor=subject, action=quote.split("shall ")[1])
     assert [p.name for p in b.facts().parties] == ["Customer"]
+
+
+def test_a_time_set_by_an_event_alone_is_a_deadline():
+    b = Builder("The Seller shall insure the goods until the Closing. Rain falls during the Term.")
+    b.add("obligation", "The Seller shall insure the goods until the Closing", action="insure")
+    b.add("period.event", "until the Closing", EventTime("until"), trigger="the Closing")
+    b.add("period.event", "during the Term", EventTime("during"), trigger="the Term")
+    facts = b.facts()
+    assert [(d.relation, facts.text[slice(*d.trigger)]) for d in facts.deadlines] == [
+        ("during", "the Closing")
+    ]

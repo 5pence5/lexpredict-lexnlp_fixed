@@ -127,6 +127,17 @@ _ANY_SUM: Final = frozenset(
 )
 _SHORT: Final = 60  # a passage that says little besides "for any such breach"
 _OPENS: Final = re.compile(r"\s*(?:,|:)?\s*(?:\(?\w{1,4}[.)]\s*)?(?:[^.;:]{0,60}[,:]\s*)?")
+_SKIPPED: Final = 4  # how many items of a list may hold no duty
+_LISTS: Final = re.compile(r"[^.;:]{0,250}:\s*(?=\(?\w{1,3}[.)]\s)")  # "it will: A. pay; B. go"
+_ITEM: Final = re.compile(r"(?<![^\s(])(\(?)([a-z]|\d{1,2})([.)])\s*$", re.I)
+# "It will do this within 5 days", "Construction will be completed by 1 May".
+_SAME_ACT: Final = re.compile(
+    r"\b(?:tak(?:e|es|ing) (?:this|that|such) action|do(?:es)? (?:this|that|so)"
+    r"|(?:this|that|such (?:work|action)|(?:the )?(?:works?|construction|installation|alterations?"
+    r"|modifications?|repairs?|renovations?|improvements?|replacement))"
+    r" (?:shall|will|must|is to|are to) be (?:done|completed|finished|made|carried out))\b",
+    re.I,
+)
 _NEXT: Final = 300  # how near "such a breach" must stand to the duty it speaks of
 _CONSENT: Final = frozenset(content("prior written consent approval permission either"))
 _MADE_GOOD: Final = re.compile(r"\b(?:replac|repair|correct|remed|refund|credit|re-?perform)", re.I)
@@ -474,6 +485,8 @@ class _Builder:
                             0.75 * deadline.confidence,
                         )  # fmt: skip
         self.link_opening_times(homes)
+        self.link_list_times(homes)
+        self.link_same_act(homes)
         self.link_survival(homes)
 
     def link_opening_times(self, homes: Mapping[str, _Duty | None]) -> None:
@@ -492,6 +505,68 @@ class _Builder:
             duty.timed = True
             self.link(
                 duty.norm.id, deadline.id, "due", "opens_sentence", [deadline.range],
+                0.7 * deadline.confidence,
+            )  # fmt: skip
+
+    def link_list_times(self, homes: Mapping[str, _Duty | None]) -> None:
+        """Give "by 1 May the Seller will: A. repair ...; B. paint ..." to every item."""
+        for deadline in self.f.deadlines:
+            lead = None if homes[deadline.id] else _LISTS.match(self.text, deadline.end)
+            if lead is None:
+                continue
+            style, last = None, 0
+            for duty in self.duties:
+                start = duty.norm.start
+                if start < lead.end():
+                    continue
+                label = _ITEM.search(self.text, max(lead.end(), start - 8), start)
+                if label is None:
+                    if style is None:
+                        break  # the list does not begin with a duty
+                    continue
+                name = label[2]
+                looks = (label[1], label[3], name.isdigit(), name.isupper())
+                place = int(name) if name.isdigit() else ord(name.lower()) - ord("a") + 1
+                if style is None:
+                    style = looks
+                if looks != style:
+                    continue
+                if not last < place <= last + _SKIPPED:
+                    break  # another list
+                last = place
+                if self.has_own_time(duty):
+                    continue
+                duty.timed = True
+                self.link(
+                    duty.norm.id, deadline.id, "due", "opens_list", [deadline.range],
+                    0.7 * deadline.confidence,
+                )  # fmt: skip
+
+    def has_own_time(self, duty: _Duty) -> bool:
+        """Whether a duty has a length of time or a date, not only "promptly"."""
+        ids = {e.target for e in self.g.out(duty.norm.id, "due")}
+        return any(
+            d.id in ids and (d.value is not None or d.date is not None) for d in self.f.deadlines
+        )
+
+    def link_same_act(self, homes: Mapping[str, _Duty | None]) -> None:
+        """Give "The works will be completed by 1 May" to the duty just before it too."""
+        for deadline in self.f.deadlines:
+            start = self.sentence(deadline.start)[0]
+            if not _SAME_ACT.search(self.text, start, deadline.start):
+                continue
+            before = [d for d in self.duties if d.norm.end <= start]
+            if not before:
+                continue
+            duty = max(before, key=lambda d: (d.norm.end, d.norm.start))
+            home = homes[deadline.id]
+            if duty.timed or self.text[duty.norm.end : start].strip(" \n.;,)]"):
+                continue
+            if home and home.clause != duty.clause:
+                continue
+            duty.timed = True
+            self.link(
+                duty.norm.id, deadline.id, "due", "same_act", [deadline.range],
                 0.7 * deadline.confidence,
             )  # fmt: skip
 
