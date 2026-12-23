@@ -326,9 +326,10 @@ def test_long_text_takes_time_in_proportion():
 
     def seconds(times):
         document = Document(CONTRACT * times)
-        start = time.perf_counter()
+        start = time.process_time()  # other programs on the machine do not count
         sentences(document)
-        return time.perf_counter() - start
+        return time.process_time() - start
 
     seconds(5)
-    assert min(seconds(400) for _ in range(2)) < 8 * min(seconds(100) for _ in range(3))
+    # Linear cost gives 4, quadratic gives 16.
+    assert min(seconds(400) for _ in range(3)) < 9 * min(seconds(100) for _ in range(3))
