@@ -1,0 +1,1101 @@
+{
+ "contract": "software_licence",
+ "title": "Software Licence Agreement",
+ "date": "2025-06-02",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "Meaning of words",
+   "parent": null,
+   "starts": "1 Meaning of",
+   "ends": "supplied under this agreement."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "The licence",
+   "parent": null,
+   "starts": "2 The licence",
+   "ends": "an Authorised User leaves."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.1 The Licensee",
+   "ends": "date of this agreement."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.2 The Software",
+   "ends": "copy for each museum."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.3 The Licensee",
+   "ends": "Authorised User use it."
+  },
+  {
+   "id": "c-2.3(a)",
+   "label": "2.3(a)",
+   "heading": "",
+   "parent": "c-2.3",
+   "starts": "(a) decompile or",
+   "ends": "engineer the Software; or"
+  },
+  {
+   "id": "c-2.3(b)",
+   "label": "2.3(b)",
+   "heading": "",
+   "parent": "c-2.3",
+   "starts": "(b) let anyone",
+   "ends": "Authorised User use it."
+  },
+  {
+   "id": "c-2.4",
+   "label": "2.4",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.4 Logins must",
+   "ends": "an Authorised User leaves."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "Delivery and acceptance",
+   "parent": null,
+   "starts": "3 Delivery and",
+   "ends": "is treated as accepted."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 The Licensor",
+   "ends": "full week of delay."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 Acceptance tests",
+   "ends": "is treated as accepted."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "Fees",
+   "parent": null,
+   "starts": "4 Fees\n4.1",
+   "ends": "than 60 days' notice."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 The Annual",
+   "ends": "date of this agreement."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 Invoices shall",
+   "ends": "any invoice paid late."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.3 The Annual",
+   "ends": "than 60 days' notice."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "Support",
+   "parent": null,
+   "starts": "5 Support\n5.1",
+   "ends": "applies despite section 5.2."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 Every Fault",
+   "ends": "within the Response Time."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 The Licensor",
+   "ends": "open Faults every month."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.3 If a",
+   "ends": "until it is corrected."
+  },
+  {
+   "id": "c-5.4",
+   "label": "5.4",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.4 Updates will",
+   "ends": "Licensee free of charge."
+  },
+  {
+   "id": "c-5.5",
+   "label": "5.5",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.5 The Licensor",
+   "ends": "applies despite section 5.2."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "Source code",
+   "parent": null,
+   "starts": "6 Source code",
+   "ends": "of a written request."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 Ostrava must",
+   "ends": "week of its release."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 The Escrow",
+   "ends": "except under section 6.3."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 If Ostrava",
+   "ends": "of a written request."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "Confidential Material and data",
+   "parent": null,
+   "starts": "7 Confidential Material",
+   "ends": "section 7.1 or 7.2."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.1 Confidential Material",
+   "ends": "whichever party receives it."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.2 If donor",
+   "ends": "hours of finding out."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.3 The Licensor",
+   "ends": "section 7.1 or 7.2."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "Responsibility for loss",
+   "parent": null,
+   "starts": "8 Responsibility for",
+   "ends": "than £50,000 in total."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 The Licensor's",
+   "ends": "Fee in any year."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 Section 8.1",
+   "ends": "allow to be limited."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 The Escrow",
+   "ends": "than £50,000 in total."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "Ending the agreement",
+   "parent": null,
+   "starts": "9 Ending the",
+   "ends": "Fee will be refunded."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.1 Ostrava may",
+   "ends": "after it was due."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.2 Ostrava may",
+   "ends": "section 2.3 is broken."
+  },
+  {
+   "id": "c-9.3",
+   "label": "9.3",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.3 The Trust",
+   "ends": "serious breach of it."
+  },
+  {
+   "id": "c-9.4",
+   "label": "9.4",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.4 When this",
+   "ends": "this has been done."
+  },
+  {
+   "id": "c-9.5",
+   "label": "9.5",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.5 If the",
+   "ends": "Fee will be refunded."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "General",
+   "parent": null,
+   "starts": "10 General\n10.1",
+   "ends": "had never been included."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.1 This agreement",
+   "ends": "consent of the other."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.2 Ostrava may",
+   "ends": "least 14 days' notice."
+  },
+  {
+   "id": "c-10.3",
+   "label": "10.3",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.3 The law",
+   "ends": "all three have signed."
+  },
+  {
+   "id": "c-10.4",
+   "label": "10.4",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.4 If a",
+   "ends": "had never been included."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Ostrava Systems Ltd",
+   "aliases": ["Licensor", "Ostrava"],
+   "forms": ["Ostrava Systems Ltd", "Licensor", "Ostrava"],
+   "count": 21,
+   "at": {"clause": null, "quote": "Ostrava Systems Ltd (\"Ostrava\" or the \"Licensor\")"}
+  },
+  {
+   "id": "p2",
+   "name": "Penhallow Museums Trust",
+   "aliases": ["Licensee", "Trust"],
+   "forms": ["Penhallow Museums Trust", "Licensee", "Trust"],
+   "count": 18,
+   "at": {"clause": null, "quote": "Penhallow Museums Trust (\"the Trust\" or the \"Licensee\")"}
+  },
+  {
+   "id": "p3",
+   "name": "Keystone Escrow Services Ltd",
+   "aliases": ["Escrow Agent"],
+   "forms": ["Keystone Escrow Services Ltd", "Escrow Agent"],
+   "count": 7,
+   "at": {"clause": null, "quote": "Keystone Escrow Services Ltd (the \"Escrow Agent\")"}
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Licensor",
+   "forms": ["Licensor"],
+   "count": 10,
+   "at": {"clause": null, "quote": "Ostrava Systems Ltd (\"Ostrava\" or the \"Licensor\")"}
+  },
+  {
+   "id": "t2",
+   "term": "Licensee",
+   "forms": ["Licensee"],
+   "count": 11,
+   "at": {"clause": null, "quote": "Penhallow Museums Trust (\"the Trust\" or the \"Licensee\")"}
+  },
+  {
+   "id": "t3",
+   "term": "Escrow Agent",
+   "forms": ["Escrow Agent"],
+   "count": 4,
+   "at": {"clause": null, "quote": "Keystone Escrow Services Ltd (the \"Escrow Agent\")"}
+  },
+  {
+   "id": "t4",
+   "term": "Authorised User",
+   "forms": ["Authorised User", "Authorised Users"],
+   "count": 3,
+   "at": {
+    "clause": "1",
+    "quote": "\"Authorised User\" means a member of the Licensee's staff or a volunteer who has been given a login."
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Annual Fee",
+   "forms": ["Annual Fee"],
+   "count": 5,
+   "at": {"clause": "1", "quote": "\"Annual Fee\" means £24,000 a year."}
+  },
+  {
+   "id": "t6",
+   "term": "Confidential Material",
+   "forms": ["Confidential Material"],
+   "count": 1,
+   "at": {
+    "clause": "1",
+    "quote": "\"Confidential Material\" means the source code of the Software, the Licensee's donor records and anything else marked as confidential."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Fault",
+   "forms": ["Fault", "Faults"],
+   "count": 7,
+   "at": {
+    "clause": "1",
+    "quote": "\"Fault\" means a failure of the Software to do what the Manual says it does."
+   }
+  },
+  {
+   "id": "t8",
+   "term": "Manual",
+   "forms": ["Manual"],
+   "count": 1,
+   "at": {"clause": "1", "quote": "\"Manual\" means the user guide supplied with the Software."}
+  },
+  {
+   "id": "t9",
+   "term": "Response Time",
+   "forms": ["Response Time"],
+   "count": 1,
+   "at": {
+    "clause": "1",
+    "quote": "\"Response Time\" means eight hours from the time a Fault is reported."
+   }
+  },
+  {
+   "id": "t10",
+   "term": "Software",
+   "forms": ["Software"],
+   "count": 11,
+   "at": {
+    "clause": "1",
+    "quote": "\"Software\" means version 6 of Curio and every update supplied under this agreement."
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["5.2"],
+   "relation": "breach_of",
+   "at": {"clause": "5.3", "quote": "section 5.2"}
+  },
+  {
+   "id": "r2",
+   "targets": ["5.2"],
+   "relation": "notwithstanding",
+   "at": {"clause": "5.5", "quote": "This applies despite section 5.2"}
+  },
+  {
+   "id": "r3",
+   "targets": ["6.3"],
+   "relation": "refers_to",
+   "at": {"clause": "6.2", "quote": "section 6.3"}
+  },
+  {
+   "id": "r4",
+   "targets": ["7.1", "7.2"],
+   "relation": "breach_of",
+   "at": {"clause": "7.3", "quote": "section 7.1 or 7.2"}
+  },
+  {
+   "id": "r5",
+   "targets": ["8.1"],
+   "relation": "refers_to",
+   "at": {"clause": "8.2", "quote": "Section 8.1"}
+  },
+  {
+   "id": "r6",
+   "targets": ["7.3"],
+   "relation": "refers_to",
+   "at": {"clause": "8.2", "quote": "section 7.3"}
+  },
+  {
+   "id": "r7",
+   "targets": ["2.3"],
+   "relation": "breach_of",
+   "at": {"clause": "9.2", "quote": "section 2.3"}
+  },
+  {
+   "id": "r8",
+   "targets": ["9.3"],
+   "relation": "refers_to",
+   "at": {"clause": "9.5", "quote": "section 9.3"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1-1",
+   "kind": "right",
+   "at": {
+    "clause": "2.1",
+    "quote": "The Licensee is entitled to install and use the Software at its five museums for five years from the date of this agreement."
+   },
+   "bearer": {"clause": "2.1", "quote": "Licensee"},
+   "action": {"clause": "2.1", "quote": "install and use the Software at its five museums"},
+   "timing": [{"clause": "2.1", "quote": "for five years from the date of this agreement"}]
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.2",
+    "quote": "The Software must not be copied except to make one back-up copy for each museum."
+   },
+   "action": {"clause": "2.2", "quote": "copied"},
+   "exceptions": [{"clause": "2.2", "quote": "except to make one back-up copy for each museum"}]
+  },
+  {
+   "id": "n-2.3(a)-1",
+   "kind": "prohibition",
+   "at": {"clause": "2.3(a)", "quote": "decompile or reverse engineer the Software"},
+   "bearer": {"clause": "2.3", "quote": "Licensee"},
+   "action": {"clause": "2.3(a)", "quote": "decompile or reverse engineer the Software"}
+  },
+  {
+   "id": "n-2.3(b)-1",
+   "kind": "prohibition",
+   "at": {"clause": "2.3(b)", "quote": "let anyone who is not an Authorised User use it"},
+   "bearer": {"clause": "2.3", "quote": "Licensee"},
+   "action": {"clause": "2.3(b)", "quote": "let anyone who is not an Authorised User use it"}
+  },
+  {
+   "id": "n-2.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.4",
+    "quote": "Logins must be cancelled within three working days after an Authorised User leaves."
+   },
+   "action": {"clause": "2.4", "quote": "cancelled"},
+   "timing": [{"clause": "2.4", "quote": "within three working days after an Authorised User leaves"}]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "The Licensor will install the Software at all five museums by 29 August 2025."
+   },
+   "bearer": {"clause": "3.1", "quote": "Licensor"},
+   "action": {"clause": "3.1", "quote": "install the Software at all five museums"},
+   "timing": [{"clause": "3.1", "quote": "by 29 August 2025"}]
+  },
+  {
+   "id": "n-3.1-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "If installation is not finished by that date, 2% of the Annual Fee is credited to the Licensee for each full week of delay."
+   },
+   "action": {
+    "clause": "3.1",
+    "quote": "2% of the Annual Fee is credited to the Licensee for each full week of delay"
+   },
+   "counterparties": [{"clause": "3.1", "quote": "Licensee"}],
+   "conditions": [{"clause": "3.1", "quote": "If installation is not finished by that date"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "Acceptance tests must be carried out within 14 days after installation."
+   },
+   "action": {"clause": "3.2", "quote": "carried out"},
+   "timing": [{"clause": "3.2", "quote": "within 14 days after installation"}]
+  },
+  {
+   "id": "n-3.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "If no Fault is reported in that time, the Software is treated as accepted."
+   },
+   "action": {"clause": "3.2", "quote": "is treated as accepted"},
+   "conditions": [{"clause": "3.2", "quote": "If no Fault is reported in that time"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {"clause": "4.1", "quote": "The Annual Fee is payable in advance"},
+   "action": {"clause": "4.1", "quote": "payable"},
+   "timing": [{"clause": "4.1", "quote": "in advance"}]
+  },
+  {
+   "id": "n-4.1-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "the Licensor will invoice it on each anniversary of the date of this agreement"
+   },
+   "bearer": {"clause": "4.1", "quote": "Licensor"},
+   "action": {"clause": "4.1", "quote": "invoice it"},
+   "timing": [{"clause": "4.1", "quote": "on each anniversary of the date of this agreement"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {"clause": "4.2", "quote": "Invoices shall be paid within 30 days of receipt."},
+   "action": {"clause": "4.2", "quote": "paid", "in": "paid within"},
+   "timing": [{"clause": "4.2", "quote": "within 30 days of receipt"}]
+  },
+  {
+   "id": "n-4.2-2",
+   "kind": "obligation",
+   "at": {"clause": "4.2", "quote": "Interest at 8% a year is payable on any invoice paid late."},
+   "action": {"clause": "4.2", "quote": "Interest at 8% a year is payable"},
+   "conditions": [{"clause": "4.2", "quote": "on any invoice paid late"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "prohibition",
+   "at": {"clause": "4.3", "quote": "The Annual Fee may not be increased during the first two years."},
+   "action": {"clause": "4.3", "quote": "increased"},
+   "timing": [{"clause": "4.3", "quote": "during the first two years"}]
+  },
+  {
+   "id": "n-4.3-2",
+   "kind": "permission",
+   "at": {
+    "clause": "4.3",
+    "quote": "After that Ostrava may increase it by up to 5% a year on not less than 60 days' notice."
+   },
+   "bearer": {"clause": "4.3", "quote": "Ostrava"},
+   "action": {"clause": "4.3", "quote": "increase it by up to 5% a year"},
+   "conditions": [{"clause": "4.3", "quote": "on not less than 60 days' notice"}],
+   "timing": [
+    {"clause": "4.3", "quote": "After that"},
+    {"clause": "4.3", "quote": "not less than 60 days' notice"}
+   ]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "Every Fault report must be acknowledged by the Licensor within the Response Time."
+   },
+   "bearer": {"clause": "5.1", "quote": "Licensor"},
+   "action": {"clause": "5.1", "quote": "acknowledged by the Licensor"},
+   "timing": [{"clause": "5.1", "quote": "within the Response Time"}]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "The Licensor will correct each Fault within ten working days of the report"
+   },
+   "bearer": {"clause": "5.2", "quote": "Licensor"},
+   "action": {"clause": "5.2", "quote": "correct each Fault"},
+   "timing": [{"clause": "5.2", "quote": "within ten working days of the report"}]
+  },
+  {
+   "id": "n-5.2-2",
+   "kind": "obligation",
+   "at": {"clause": "5.2", "quote": "will send the Trust a list of open Faults every month"},
+   "bearer": {"clause": "5.2", "quote": "Licensor"},
+   "action": {"clause": "5.2", "quote": "send the Trust a list of open Faults"},
+   "counterparties": [{"clause": "5.2", "quote": "Trust"}],
+   "timing": [{"clause": "5.2", "quote": "every month"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "If a Fault is not corrected in the time allowed by section 5.2, the Licensor will refund £150 for each day until it is corrected."
+   },
+   "bearer": {"clause": "5.3", "quote": "Licensor"},
+   "action": {"clause": "5.3", "quote": "refund £150 for each day until it is corrected"},
+   "conditions": [{"clause": "5.3", "quote": "If a Fault is not corrected in the time allowed by section 5.2"}]
+  },
+  {
+   "id": "n-5.4-1",
+   "kind": "obligation",
+   "at": {"clause": "5.4", "quote": "Updates will be supplied to the Licensee free of charge."},
+   "action": {"clause": "5.4", "quote": "supplied to the Licensee free of charge"},
+   "counterparties": [{"clause": "5.4", "quote": "Licensee"}]
+  },
+  {
+   "id": "n-5.5-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "5.5",
+    "quote": "The Licensor does not have to provide support for a Fault caused by a change that the Licensee has made to the Software."
+   },
+   "bearer": {"clause": "5.5", "quote": "Licensor"},
+   "action": {"clause": "5.5", "quote": "provide support"},
+   "conditions": [
+    {
+     "clause": "5.5",
+     "quote": "for a Fault caused by a change that the Licensee has made to the Software"
+    }
+   ]
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1",
+    "quote": "Ostrava must deposit the source code with the Escrow Agent within one month of the date of this agreement"
+   },
+   "bearer": {"clause": "6.1", "quote": "Ostrava"},
+   "action": {"clause": "6.1", "quote": "deposit the source code with the Escrow Agent"},
+   "counterparties": [{"clause": "6.1", "quote": "Escrow Agent"}],
+   "timing": [{"clause": "6.1", "quote": "within one month of the date of this agreement"}]
+  },
+  {
+   "id": "n-6.1-2",
+   "kind": "obligation",
+   "at": {"clause": "6.1", "quote": "must deposit each update within one week of its release"},
+   "bearer": {"clause": "6.1", "quote": "Ostrava"},
+   "action": {"clause": "6.1", "quote": "deposit each update"},
+   "timing": [{"clause": "6.1", "quote": "within one week of its release"}]
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "obligation",
+   "at": {"clause": "6.2", "quote": "The Escrow Agent must keep the source code in a secure store"},
+   "bearer": {"clause": "6.2", "quote": "Escrow Agent"},
+   "action": {"clause": "6.2", "quote": "keep the source code in a secure store"}
+  },
+  {
+   "id": "n-6.2-2",
+   "kind": "prohibition",
+   "at": {"clause": "6.2", "quote": "must not release it except under section 6.3"},
+   "bearer": {"clause": "6.2", "quote": "Escrow Agent"},
+   "action": {"clause": "6.2", "quote": "release it"},
+   "exceptions": [{"clause": "6.2", "quote": "except under section 6.3"}]
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.3",
+    "quote": "If Ostrava becomes insolvent or stops supporting the Software, the Escrow Agent must release the source code to the Licensee within five days of a written request."
+   },
+   "bearer": {"clause": "6.3", "quote": "Escrow Agent"},
+   "action": {"clause": "6.3", "quote": "release the source code to the Licensee"},
+   "counterparties": [{"clause": "6.3", "quote": "Licensee"}],
+   "conditions": [{"clause": "6.3", "quote": "If Ostrava becomes insolvent or stops supporting the Software"}],
+   "timing": [{"clause": "6.3", "quote": "within five days of a written request"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "Confidential Material must be kept secret by whichever party receives it."
+   },
+   "bearer": {"clause": "7.1", "quote": "whichever party receives it"},
+   "action": {"clause": "7.1", "quote": "kept secret by whichever party receives it"}
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.2",
+    "quote": "If donor records are lost or disclosed, the Licensor must tell the Licensee within 24 hours of finding out."
+   },
+   "bearer": {"clause": "7.2", "quote": "Licensor"},
+   "action": {"clause": "7.2", "quote": "tell the Licensee"},
+   "counterparties": [{"clause": "7.2", "quote": "Licensee"}],
+   "conditions": [{"clause": "7.2", "quote": "If donor records are lost or disclosed"}],
+   "timing": [{"clause": "7.2", "quote": "within 24 hours of finding out"}]
+  },
+  {
+   "id": "n-7.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.3",
+    "quote": "The Licensor will make good any loss the Licensee suffers because the Licensor has not complied with section 7.1 or 7.2."
+   },
+   "bearer": {"clause": "7.3", "quote": "Licensor", "in": "Licensor will"},
+   "action": {"clause": "7.3", "quote": "make good any loss the Licensee suffers"},
+   "counterparties": [{"clause": "7.3", "quote": "Licensee"}],
+   "conditions": [{"clause": "7.3", "quote": "because the Licensor has not complied with section 7.1 or 7.2"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.1",
+    "quote": "The Licensor's total liability under this agreement is limited to 125% of the Annual Fee in any year."
+   },
+   "bearer": {"clause": "8.1", "quote": "Licensor"},
+   "action": {"clause": "8.1", "quote": "is limited to 125% of the Annual Fee in any year"}
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.3",
+    "quote": "The Escrow Agent's liability will not be more than £50,000 in total."
+   },
+   "bearer": {"clause": "8.3", "quote": "Escrow Agent"},
+   "action": {"clause": "8.3", "quote": "will not be more than £50,000 in total"}
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.1",
+    "quote": "Ostrava may end this agreement by notice if an invoice is still unpaid 60 days after it was due."
+   },
+   "bearer": {"clause": "9.1", "quote": "Ostrava"},
+   "action": {"clause": "9.1", "quote": "end this agreement by notice"},
+   "conditions": [{"clause": "9.1", "quote": "if an invoice is still unpaid 60 days after it was due"}]
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "permission",
+   "at": {"clause": "9.2", "quote": "Ostrava may end the licence at once if section 2.3 is broken."},
+   "bearer": {"clause": "9.2", "quote": "Ostrava"},
+   "action": {"clause": "9.2", "quote": "end the licence at once"},
+   "conditions": [{"clause": "9.2", "quote": "if section 2.3 is broken"}]
+  },
+  {
+   "id": "n-9.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.3",
+    "quote": "The Trust may end this agreement by giving at least 30 days' notice if Ostrava commits a serious breach of it."
+   },
+   "bearer": {"clause": "9.3", "quote": "Trust"},
+   "action": {"clause": "9.3", "quote": "end this agreement by giving at least 30 days' notice"},
+   "conditions": [{"clause": "9.3", "quote": "if Ostrava commits a serious breach of it"}],
+   "timing": [{"clause": "9.3", "quote": "at least 30 days' notice"}]
+  },
+  {
+   "id": "n-9.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "9.4",
+    "quote": "When this agreement ends, the Software must be removed from every computer within ten days"
+   },
+   "action": {"clause": "9.4", "quote": "removed from every computer"},
+   "timing": [
+    {"clause": "9.4", "quote": "When this agreement ends"},
+    {"clause": "9.4", "quote": "within ten days"}
+   ]
+  },
+  {
+   "id": "n-9.4-2",
+   "kind": "obligation",
+   "at": {"clause": "9.4", "quote": "the Licensee must confirm in writing that this has been done"},
+   "bearer": {"clause": "9.4", "quote": "Licensee"},
+   "action": {"clause": "9.4", "quote": "confirm in writing that this has been done"}
+  },
+  {
+   "id": "n-9.5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "9.5",
+    "quote": "If the Trust ends this agreement under section 9.3, the unused part of the Annual Fee will be refunded."
+   },
+   "action": {"clause": "9.5", "quote": "refunded"},
+   "conditions": [{"clause": "9.5", "quote": "If the Trust ends this agreement under section 9.3"}]
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "10.1",
+    "quote": "This agreement may not be transferred by either of the first two parties without the written consent of the other."
+   },
+   "bearer": {"clause": "10.1", "quote": "either of the first two parties"},
+   "action": {"clause": "10.1", "quote": "transferred by either of the first two parties"},
+   "exceptions": [{"clause": "10.1", "quote": "without the written consent of the other"}]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.2",
+    "quote": "Ostrava may check how many Authorised Users there are once a year on at least 14 days' notice."
+   },
+   "bearer": {"clause": "10.2", "quote": "Ostrava"},
+   "action": {"clause": "10.2", "quote": "check how many Authorised Users there are"},
+   "conditions": [{"clause": "10.2", "quote": "on at least 14 days' notice"}],
+   "timing": [
+    {"clause": "10.2", "quote": "once a year"},
+    {"clause": "10.2", "quote": "at least 14 days' notice"}
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1-1",
+   "relation": "within",
+   "value": 8.0,
+   "unit": "hour",
+   "at": {"clause": "1", "quote": "eight hours from the time a Fault is reported"},
+   "trigger": {"clause": "1", "quote": "the time a Fault is reported"}
+  },
+  {
+   "id": "d-2.1-1",
+   "relation": "during",
+   "value": 5.0,
+   "unit": "year",
+   "at": {"clause": "2.1", "quote": "for five years from the date of this agreement"},
+   "trigger": {"clause": "2.1", "quote": "the date of this agreement"}
+  },
+  {
+   "id": "d-2.4-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "business_day",
+   "at": {"clause": "2.4", "quote": "within three working days after an Authorised User leaves"},
+   "trigger": {"clause": "2.4", "quote": "an Authorised User leaves"}
+  },
+  {
+   "id": "d-3.1-1",
+   "relation": "by",
+   "date": "2025-08-29",
+   "at": {"clause": "3.1", "quote": "by 29 August 2025"}
+  },
+  {
+   "id": "d-3.2-1",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "3.2", "quote": "within 14 days after installation"},
+   "trigger": {"clause": "3.2", "quote": "installation"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "4.2", "quote": "within 30 days of receipt"},
+   "trigger": {"clause": "4.2", "quote": "receipt"}
+  },
+  {
+   "id": "d-4.3-1",
+   "relation": "during",
+   "value": 2.0,
+   "unit": "year",
+   "at": {"clause": "4.3", "quote": "during the first two years"}
+  },
+  {
+   "id": "d-4.3-2",
+   "relation": "at_least_before",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "4.3", "quote": "not less than 60 days' notice"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "5.2", "quote": "within ten working days of the report"},
+   "trigger": {"clause": "5.2", "quote": "the report"}
+  },
+  {
+   "id": "d-6.1-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "month",
+   "at": {"clause": "6.1", "quote": "within one month of the date of this agreement"},
+   "trigger": {"clause": "6.1", "quote": "the date of this agreement"}
+  },
+  {
+   "id": "d-6.1-2",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "week",
+   "at": {"clause": "6.1", "quote": "within one week of its release"},
+   "trigger": {"clause": "6.1", "quote": "its release"}
+  },
+  {
+   "id": "d-6.3-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "day",
+   "at": {"clause": "6.3", "quote": "within five days of a written request"},
+   "trigger": {"clause": "6.3", "quote": "a written request"}
+  },
+  {
+   "id": "d-7.2-1",
+   "relation": "within",
+   "value": 24.0,
+   "unit": "hour",
+   "at": {"clause": "7.2", "quote": "within 24 hours of finding out"},
+   "trigger": {"clause": "7.2", "quote": "finding out"}
+  },
+  {
+   "id": "d-9.1-1",
+   "relation": "after",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "9.1", "quote": "60 days after it was due"},
+   "trigger": {"clause": "9.1", "quote": "it was due"}
+  },
+  {
+   "id": "d-9.3-1",
+   "relation": "at_least_before",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "9.3", "quote": "at least 30 days' notice"}
+  },
+  {
+   "id": "d-9.4-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "9.4", "quote": "within ten days"}
+  },
+  {
+   "id": "d-10.2-1",
+   "relation": "at_least_before",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "10.2", "quote": "at least 14 days' notice"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-1-1",
+   "kind": "fixed",
+   "value": "24000",
+   "currency": "GBP",
+   "per": "year",
+   "at": {"clause": "1", "quote": "£24,000 a year"}
+  },
+  {
+   "id": "a-3.1-1",
+   "kind": "percent",
+   "value": "2",
+   "at": {"clause": "3.1", "quote": "2% of the Annual Fee"},
+   "base": {"clause": "3.1", "quote": "the Annual Fee"}
+  },
+  {
+   "id": "a-4.2-1",
+   "kind": "rate",
+   "value": "8",
+   "per": "year",
+   "at": {"clause": "4.2", "quote": "8% a year"}
+  },
+  {"id": "a-4.3-1", "kind": "cap", "value": "5", "at": {"clause": "4.3", "quote": "up to 5%"}},
+  {
+   "id": "a-5.3-1",
+   "kind": "rate",
+   "value": "150",
+   "currency": "GBP",
+   "per": "day",
+   "at": {"clause": "5.3", "quote": "£150 for each day"}
+  },
+  {
+   "id": "a-8.1-1",
+   "kind": "cap",
+   "value": "125",
+   "at": {"clause": "8.1", "quote": "125% of the Annual Fee"},
+   "base": {"clause": "8.1", "quote": "the Annual Fee"}
+  },
+  {
+   "id": "a-8.3-1",
+   "kind": "cap",
+   "value": "50000",
+   "currency": "GBP",
+   "at": {"clause": "8.3", "quote": "£50,000"}
+  }
+ ]
+}
