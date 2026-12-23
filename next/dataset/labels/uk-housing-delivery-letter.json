@@ -1,0 +1,1447 @@
+{
+ "format": "1.0",
+ "id": "uk-housing-delivery-letter",
+ "language": "en",
+ "title": "Housing supply delivery agreement letter (example)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "grant",
+ "split": "dev",
+ "group": "housing-delivery-letter",
+ "publisher": "Homes England",
+ "page": "https://www.gov.uk/guidance/capital-funding-guide/4-housing-for-rent",
+ "url": "https://assets.publishing.service.gov.uk/media/62bd9b768fa8f535ae149889/DRAFT_EXAMPLE_-_Housing_Supply_Delivery_Agreement__HSDA__letter.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "7ee0c9b9f75bd204b19b9c802ec773d977640c5a3035011ab6b9230ced8ea7a0",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "Introduction",
+   "at": {
+    "start": 116,
+    "end": 1154,
+    "quote": "Introduction\n\nI write further to your request for the Homes and Communities Agency (trading as Homes England) (Homes England) to enter into a housing supply delivery agreement (HSDA) with you and our response dated [xxxx]. The purpose of the HSDA is to permit you to charge an Affordable Rent in respect of new homes built for rent where you are not party to a Grant Agreement with Homes England in respect of its Affordable Homes Programme 2021 to 2026 (AHP 2021/26).\n\nParagraph 3.10(a) of the Rent Standard set by the Regulator of Social Housing permits an Affordable Rent to be charged where the home in question is provided by a registered provider pursuant to a housing supply delivery agreement between that provider and the Homes and Communities Agency (now trading as Homes England) and such home is permitted by that agreement to be let at an Affordable Rent.\n\nIf you are not a party to a Grant Agreement with Homes England entered into in respect of the AHP 2021/26 you may only charge an Affordable Rent if an HSDA is in place."
+   },
+   "heading": "Introduction",
+   "found_by": "ab"
+  },
+  {
+   "id": "cT",
+   "label": "Terms of Agreement",
+   "at": {
+    "start": 1156,
+    "end": 5180,
+    "quote": "Terms of Agreement\n\n1. The terms of this letter constitute the HSDA between you and Homes England.\n\n2. This letter is intended by you and Homes England to have legal effect and to be binding upon each signatory.\n\n3. Pursuant to this HSDA, Homes England hereby grants permission for you to charge an Affordable Rent provided that you comply with the obligations and acknowledgements set out in paragraphs 4 to 8 (inclusive) (Your Obligations). By signing and returning this letter you acknowledge that this is sufficient consideration for the purposes of this HSDA.\n\n4. You must not charge an Affordable Rent in respect of any home unless that home has been permitted under this HSDA to be let at an Affordable Rent from time to time.\n\n5. You must ensure that the homes which are permitted by this HSDA to be let at an Affordable Rent from time to time (the Permitted Homes):\n\na. constitute genuine new housing supply – ie they are newly built homes and have not previously been let at a Social Rent (meaning a rent calculated in accordance with the formula for calculating social rents set out in the Rent Standard (subject to any contrary legislation));\n\nb. are located outside of the administrative area of the Greater London Authority; and\n\nc. are subject to and compliant with the requirements of the Regulatory Standards (which can be found at https://www.gov.uk/guidance/regulatory-standards) set by the Regulator of Social Housing from time to time.\n\n6. You must, where any of the Permitted Homes have benefitted from funds drawn from your Recycled Capital Grant Fund (RCGF):\n\na. comply with all applicable terms of the Capital Funding Guide and with [the funding conditions set out in the example registered provider grant agreement for the Affordable Homes Programme 2021 to 2026 (which can be found at https://www.gov.uk/government/publications/grant-agreement-examples-for- the-affordable-homes-programme-2021-to-2026)];\n\nb. comply with the terms of the Recovery of Capital Grants and Recycled Capital Grant Fund General Determination 2017 (Recovery Determination) (which includes (but is not limited to) compliance on any disposal or change of use of a Permitted Home);\n\nc. permit any eligible occupant to exercise the Right to Shared Ownership (RtSO) in respect of any such Permitted Home, unless it is specifically exempted from the RtSO; and\n\nd. notify Homes England of any disposal of your interest in a Permitted Home.\n\n7. You must retain a copy of this countersigned HDSA with the scheme records applicable to any Permitted Home.\n\n8. By countersigning this letter, you acknowledge and agree, where RCGF monies have been applied to the provision of the Permitted Homes:\n\na. that such monies are treated as being subject to the same contractual conditions as apply to the giving of social housing assistance under the AHP 2021/26 including (but without limitation) the obligation to comply with the RtSO;\n\nb. that such monies constitute \"Capital Grant\" for the purposes of the Recovery Determination; and\n\nc. that a breach of any of Your Obligations will constitute a relevant event under paragraph 7(e) of the Recovery Determination.\n\n9. Any breach of Your Obligations will entitle Homes England (without incurring any liability) to terminate this HSDA in whole or in part immediately on the giving of not less than 14 days written notice.\n\n10. The permissions granted by Homes England in this letter shall cease in respect of any Permitted Home which is subject to a change of use.\n\n11. Termination of this HSDA (in whole or in part) will revoke your entitlement to charge an Affordable Rent in respect of the accommodation specified in the notice issued by Homes England.\n\n12. You acknowledge that the Permitted Homes have not been delivered with the benefit of any funding made available under the AHP 2021/26 and have not been reviewed or submitted as part of any Homes England funding approval or investment decision (including but not limited to any application for funding which is pending approval);"
+   },
+   "heading": "Terms of Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cT",
+   "at": {
+    "start": 1176,
+    "end": 1254,
+    "quote": "1. The terms of this letter constitute the HSDA between you and Homes England."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cT",
+   "at": {
+    "start": 1256,
+    "end": 1367,
+    "quote": "2. This letter is intended by you and Homes England to have legal effect and to be binding upon each signatory."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cT",
+   "at": {
+    "start": 1369,
+    "end": 1720,
+    "quote": "3. Pursuant to this HSDA, Homes England hereby grants permission for you to charge an Affordable Rent provided that you comply with the obligations and acknowledgements set out in paragraphs 4 to 8 (inclusive) (Your Obligations). By signing and returning this letter you acknowledge that this is sufficient consideration for the purposes of this HSDA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cT",
+   "at": {
+    "start": 1722,
+    "end": 1889,
+    "quote": "4. You must not charge an Affordable Rent in respect of any home unless that home has been permitted under this HSDA to be let at an Affordable Rent from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cT",
+   "at": {
+    "start": 1891,
+    "end": 2612,
+    "quote": "5. You must ensure that the homes which are permitted by this HSDA to be let at an Affordable Rent from time to time (the Permitted Homes):\n\na. constitute genuine new housing supply – ie they are newly built homes and have not previously been let at a Social Rent (meaning a rent calculated in accordance with the formula for calculating social rents set out in the Rent Standard (subject to any contrary legislation));\n\nb. are located outside of the administrative area of the Greater London Authority; and\n\nc. are subject to and compliant with the requirements of the Regulatory Standards (which can be found at https://www.gov.uk/guidance/regulatory-standards) set by the Regulator of Social Housing from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5.a",
+   "parent": "c5",
+   "at": {
+    "start": 2032,
+    "end": 2310,
+    "quote": "a. constitute genuine new housing supply – ie they are newly built homes and have not previously been let at a Social Rent (meaning a rent calculated in accordance with the formula for calculating social rents set out in the Rent Standard (subject to any contrary legislation));"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5.b",
+   "parent": "c5",
+   "at": {
+    "start": 2312,
+    "end": 2398,
+    "quote": "b. are located outside of the administrative area of the Greater London Authority; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5c",
+   "label": "5.c",
+   "parent": "c5",
+   "at": {
+    "start": 2400,
+    "end": 2612,
+    "quote": "c. are subject to and compliant with the requirements of the Regulatory Standards (which can be found at https://www.gov.uk/guidance/regulatory-standards) set by the Regulator of Social Housing from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cT",
+   "at": {
+    "start": 2614,
+    "end": 3591,
+    "quote": "6. You must, where any of the Permitted Homes have benefitted from funds drawn from your Recycled Capital Grant Fund (RCGF):\n\na. comply with all applicable terms of the Capital Funding Guide and with [the funding conditions set out in the example registered provider grant agreement for the Affordable Homes Programme 2021 to 2026 (which can be found at https://www.gov.uk/government/publications/grant-agreement-examples-for- the-affordable-homes-programme-2021-to-2026)];\n\nb. comply with the terms of the Recovery of Capital Grants and Recycled Capital Grant Fund General Determination 2017 (Recovery Determination) (which includes (but is not limited to) compliance on any disposal or change of use of a Permitted Home);\n\nc. permit any eligible occupant to exercise the Right to Shared Ownership (RtSO) in respect of any such Permitted Home, unless it is specifically exempted from the RtSO; and\n\nd. notify Homes England of any disposal of your interest in a Permitted Home."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6a",
+   "label": "6.a",
+   "parent": "c6",
+   "at": {
+    "start": 2740,
+    "end": 3087,
+    "quote": "a. comply with all applicable terms of the Capital Funding Guide and with [the funding conditions set out in the example registered provider grant agreement for the Affordable Homes Programme 2021 to 2026 (which can be found at https://www.gov.uk/government/publications/grant-agreement-examples-for- the-affordable-homes-programme-2021-to-2026)];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6b",
+   "label": "6.b",
+   "parent": "c6",
+   "at": {
+    "start": 3089,
+    "end": 3337,
+    "quote": "b. comply with the terms of the Recovery of Capital Grants and Recycled Capital Grant Fund General Determination 2017 (Recovery Determination) (which includes (but is not limited to) compliance on any disposal or change of use of a Permitted Home);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6c",
+   "label": "6.c",
+   "parent": "c6",
+   "at": {
+    "start": 3339,
+    "end": 3512,
+    "quote": "c. permit any eligible occupant to exercise the Right to Shared Ownership (RtSO) in respect of any such Permitted Home, unless it is specifically exempted from the RtSO; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6d",
+   "label": "6.d",
+   "parent": "c6",
+   "at": {
+    "start": 3514,
+    "end": 3591,
+    "quote": "d. notify Homes England of any disposal of your interest in a Permitted Home."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cT",
+   "at": {
+    "start": 3593,
+    "end": 3703,
+    "quote": "7. You must retain a copy of this countersigned HDSA with the scheme records applicable to any Permitted Home."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cT",
+   "at": {
+    "start": 3705,
+    "end": 4306,
+    "quote": "8. By countersigning this letter, you acknowledge and agree, where RCGF monies have been applied to the provision of the Permitted Homes:\n\na. that such monies are treated as being subject to the same contractual conditions as apply to the giving of social housing assistance under the AHP 2021/26 including (but without limitation) the obligation to comply with the RtSO;\n\nb. that such monies constitute \"Capital Grant\" for the purposes of the Recovery Determination; and\n\nc. that a breach of any of Your Obligations will constitute a relevant event under paragraph 7(e) of the Recovery Determination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8.a",
+   "parent": "c8",
+   "at": {
+    "start": 3844,
+    "end": 4076,
+    "quote": "a. that such monies are treated as being subject to the same contractual conditions as apply to the giving of social housing assistance under the AHP 2021/26 including (but without limitation) the obligation to comply with the RtSO;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8.b",
+   "parent": "c8",
+   "at": {
+    "start": 4078,
+    "end": 4176,
+    "quote": "b. that such monies constitute \"Capital Grant\" for the purposes of the Recovery Determination; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8.c",
+   "parent": "c8",
+   "at": {
+    "start": 4178,
+    "end": 4306,
+    "quote": "c. that a breach of any of Your Obligations will constitute a relevant event under paragraph 7(e) of the Recovery Determination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cT",
+   "at": {
+    "start": 4308,
+    "end": 4512,
+    "quote": "9. Any breach of Your Obligations will entitle Homes England (without incurring any liability) to terminate this HSDA in whole or in part immediately on the giving of not less than 14 days written notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cT",
+   "at": {
+    "start": 4514,
+    "end": 4655,
+    "quote": "10. The permissions granted by Homes England in this letter shall cease in respect of any Permitted Home which is subject to a change of use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cT",
+   "at": {
+    "start": 4657,
+    "end": 4846,
+    "quote": "11. Termination of this HSDA (in whole or in part) will revoke your entitlement to charge an Affordable Rent in respect of the accommodation specified in the notice issued by Homes England."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cT",
+   "at": {
+    "start": 4848,
+    "end": 5180,
+    "quote": "12. You acknowledge that the Permitted Homes have not been delivered with the benefit of any funding made available under the AHP 2021/26 and have not been reviewed or submitted as part of any Homes England funding approval or investment decision (including but not limited to any application for funding which is pending approval);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP",
+   "label": "Permitted Homes",
+   "at": {
+    "start": 5182,
+    "end": 6047,
+    "quote": "Permitted Homes\n\nHomes England permits the following homes to be let at an Affordable Rent:\n\n1. those identified in the table below; and\n\n2. those that are recorded with Homes England's written approval (which can be by email) on a HSDA Schedule from time to time The currently approved form of HSDA Schedule is appended to this HSDA. Homes England reserves the right to amend the form and content of the HSDA Schedule from time to time including requiring it to be in electronic form.\n\nRegistered Provider\n\nRegistration number\n\nScheme name/Address\n\nTotal number of new homes\n\nLocal Authority:\n\nA copy of this HSDA should be counter signed by your organisation and returned to Homes England at XXXXXXXXXXXXXXXXXXXXXXXXXX.\n\nWhilst we await your countersigned copy please confirm receipt of this letter by contacting XXXXXXXXXXXXXXXXXXXXXXXXXX within the next 5 days."
+   },
+   "heading": "Permitted Homes",
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1",
+   "label": "Permitted Homes 1",
+   "parent": "cP",
+   "at": {
+    "start": 5275,
+    "end": 5318,
+    "quote": "1. those identified in the table below; and"
+   },
+   "note": "Numbering starts again under this title",
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2",
+   "label": "Permitted Homes 2",
+   "parent": "cP",
+   "at": {
+    "start": 5320,
+    "end": 6047,
+    "quote": "2. those that are recorded with Homes England's written approval (which can be by email) on a HSDA Schedule from time to time The currently approved form of HSDA Schedule is appended to this HSDA. Homes England reserves the right to amend the form and content of the HSDA Schedule from time to time including requiring it to be in electronic form.\n\nRegistered Provider\n\nRegistration number\n\nScheme name/Address\n\nTotal number of new homes\n\nLocal Authority:\n\nA copy of this HSDA should be counter signed by your organisation and returned to Homes England at XXXXXXXXXXXXXXXXXXXXXXXXXX.\n\nWhilst we await your countersigned copy please confirm receipt of this letter by contacting XXXXXXXXXXXXXXXXXXXXXXXXXX within the next 5 days."
+   },
+   "note": "Numbering starts again under this title",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Homes and Communities Agency",
+   "kind": "public_body",
+   "role": "Homes England",
+   "aliases": [
+    "Homes England"
+   ],
+   "not_in": [
+    "Homes England Supply Delivery Agreement"
+   ],
+   "at": {
+    "start": 170,
+    "end": 198,
+    "quote": "Homes and Communities Agency"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 170,
+     "end": 198,
+     "quote": "Homes and Communities Agency"
+    },
+    {
+     "start": 211,
+     "end": 224,
+     "quote": "Homes England"
+    },
+    {
+     "start": 227,
+     "end": 240,
+     "quote": "Homes England"
+    },
+    {
+     "start": 498,
+     "end": 511,
+     "quote": "Homes England"
+    },
+    {
+     "start": 847,
+     "end": 875,
+     "quote": "Homes and Communities Agency"
+    },
+    {
+     "start": 892,
+     "end": 905,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1035,
+     "end": 1048,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1240,
+     "end": 1253,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1294,
+     "end": 1307,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1395,
+     "end": 1408,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3524,
+     "end": 3537,
+     "quote": "Homes England"
+    },
+    {
+     "start": 4355,
+     "end": 4368,
+     "quote": "Homes England"
+    },
+    {
+     "start": 4545,
+     "end": 4558,
+     "quote": "Homes England"
+    },
+    {
+     "start": 4832,
+     "end": 4845,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5041,
+     "end": 5054,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5199,
+     "end": 5212,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5352,
+     "end": 5365,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5517,
+     "end": 5530,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5859,
+     "end": 5872,
+     "quote": "Homes England"
+    },
+    {
+     "start": 6072,
+     "end": 6085,
+     "quote": "Homes England"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Registered Provider",
+   "kind": "company",
+   "role": "Registered Provider",
+   "at": {
+    "start": 5669,
+    "end": 5688,
+    "quote": "Registered Provider"
+   },
+   "note": "Template: the name is blank. Written as 'you' in the letter",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 5669,
+     "end": 5688,
+     "quote": "Registered Provider"
+    },
+    {
+     "start": 6143,
+     "end": 6162,
+     "quote": "Registered Provider"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "term": {
+    "start": 50,
+    "end": 54,
+    "quote": "HSDA"
+   },
+   "meaning": {
+    "start": 15,
+    "end": 48,
+    "quote": "Housing Supply Delivery Agreement"
+   },
+   "id": "dnew1",
+   "uses": [
+    {
+     "start": 50,
+     "end": 54,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1219,
+     "end": 1223,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1389,
+     "end": 1393,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1715,
+     "end": 1719,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1834,
+     "end": 1838,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1953,
+     "end": 1957,
+     "quote": "HSDA"
+    },
+    {
+     "start": 4421,
+     "end": 4425,
+     "quote": "HSDA"
+    },
+    {
+     "start": 4681,
+     "end": 4685,
+     "quote": "HSDA"
+    },
+    {
+     "start": 5414,
+     "end": 5418,
+     "quote": "HSDA"
+    },
+    {
+     "start": 5477,
+     "end": 5481,
+     "quote": "HSDA"
+    },
+    {
+     "start": 5511,
+     "end": 5515,
+     "quote": "HSDA"
+    },
+    {
+     "start": 5587,
+     "end": 5591,
+     "quote": "HSDA"
+    },
+    {
+     "start": 5792,
+     "end": 5796,
+     "quote": "HSDA"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "d1",
+   "term": {
+    "start": 227,
+    "end": 240,
+    "quote": "Homes England"
+   },
+   "meaning": {
+    "start": 166,
+    "end": 225,
+    "quote": "the Homes and Communities Agency (trading as Homes England)"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 75,
+     "end": 88,
+     "quote": "Homes England"
+    },
+    {
+     "start": 211,
+     "end": 224,
+     "quote": "Homes England"
+    },
+    {
+     "start": 227,
+     "end": 240,
+     "quote": "Homes England"
+    },
+    {
+     "start": 498,
+     "end": 511,
+     "quote": "Homes England"
+    },
+    {
+     "start": 892,
+     "end": 905,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1035,
+     "end": 1048,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1240,
+     "end": 1253,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1294,
+     "end": 1307,
+     "quote": "Homes England"
+    },
+    {
+     "start": 1395,
+     "end": 1408,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3524,
+     "end": 3537,
+     "quote": "Homes England"
+    },
+    {
+     "start": 4355,
+     "end": 4368,
+     "quote": "Homes England"
+    },
+    {
+     "start": 4545,
+     "end": 4558,
+     "quote": "Homes England"
+    },
+    {
+     "start": 4832,
+     "end": 4845,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5041,
+     "end": 5054,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5199,
+     "end": 5212,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5352,
+     "end": 5365,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5517,
+     "end": 5530,
+     "quote": "Homes England"
+    },
+    {
+     "start": 5859,
+     "end": 5872,
+     "quote": "Homes England"
+    },
+    {
+     "start": 6072,
+     "end": 6085,
+     "quote": "Homes England"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 293,
+    "end": 297,
+    "quote": "HSDA"
+   },
+   "meaning": {
+    "start": 256,
+    "end": 291,
+    "quote": "a housing supply delivery agreement"
+   },
+   "note": "Also 'Housing Supply Delivery Agreement (HSDA)' in the title line; clause 1 says the terms of this letter constitute the HSDA",
+   "uses": [
+    {
+     "start": 293,
+     "end": 297,
+     "quote": "HSDA"
+    },
+    {
+     "start": 358,
+     "end": 362,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1137,
+     "end": 1141,
+     "quote": "HSDA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 571,
+    "end": 582,
+    "quote": "AHP 2021/26"
+   },
+   "meaning": {
+    "start": 530,
+    "end": 569,
+    "quote": "Affordable Homes Programme 2021 to 2026"
+   },
+   "uses": [
+    {
+     "start": 571,
+     "end": 582,
+     "quote": "AHP 2021/26"
+    },
+    {
+     "start": 1080,
+     "end": 1091,
+     "quote": "AHP 2021/26"
+    },
+    {
+     "start": 3990,
+     "end": 4001,
+     "quote": "AHP 2021/26"
+    },
+    {
+     "start": 4974,
+     "end": 4985,
+     "quote": "AHP 2021/26"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1580,
+    "end": 1596,
+    "quote": "Your Obligations"
+   },
+   "meaning": {
+    "start": 1501,
+    "end": 1578,
+    "quote": "the obligations and acknowledgements set out in paragraphs 4 to 8 (inclusive)"
+   },
+   "uses": [
+    {
+     "start": 1580,
+     "end": 1596,
+     "quote": "Your Obligations"
+    },
+    {
+     "start": 4205,
+     "end": 4221,
+     "quote": "Your Obligations"
+    },
+    {
+     "start": 4325,
+     "end": 4341,
+     "quote": "Your Obligations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2013,
+    "end": 2028,
+    "quote": "Permitted Homes"
+   },
+   "meaning": {
+    "start": 1915,
+    "end": 2007,
+    "quote": "the homes which are permitted by this HSDA to be let at an Affordable Rent from time to time"
+   },
+   "uses": [
+    {
+     "start": 2013,
+     "end": 2028,
+     "quote": "Permitted Homes"
+    },
+    {
+     "start": 2644,
+     "end": 2659,
+     "quote": "Permitted Homes"
+    },
+    {
+     "start": 3826,
+     "end": 3841,
+     "quote": "Permitted Homes"
+    },
+    {
+     "start": 4877,
+     "end": 4892,
+     "quote": "Permitted Homes"
+    },
+    {
+     "start": 5182,
+     "end": 5197,
+     "quote": "Permitted Homes"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2143,
+    "end": 2154,
+    "quote": "Social Rent"
+   },
+   "meaning": {
+    "start": 2164,
+    "end": 2308,
+    "quote": "a rent calculated in accordance with the formula for calculating social rents set out in the Rent Standard (subject to any contrary legislation)"
+   },
+   "uses": [
+    {
+     "start": 2143,
+     "end": 2154,
+     "quote": "Social Rent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2732,
+    "end": 2736,
+    "quote": "RCGF"
+   },
+   "meaning": {
+    "start": 2698,
+    "end": 2730,
+    "quote": "your Recycled Capital Grant Fund"
+   },
+   "uses": [
+    {
+     "start": 2732,
+     "end": 2736,
+     "quote": "RCGF"
+    },
+    {
+     "start": 3772,
+     "end": 3776,
+     "quote": "RCGF"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3208,
+    "end": 3230,
+    "quote": "Recovery Determination"
+   },
+   "meaning": {
+    "start": 3117,
+    "end": 3206,
+    "quote": "the Recovery of Capital Grants and Recycled Capital Grant Fund General Determination 2017"
+   },
+   "uses": [
+    {
+     "start": 3208,
+     "end": 3230,
+     "quote": "Recovery Determination"
+    },
+    {
+     "start": 4149,
+     "end": 4171,
+     "quote": "Recovery Determination"
+    },
+    {
+     "start": 4283,
+     "end": 4305,
+     "quote": "Recovery Determination"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3414,
+    "end": 3418,
+    "quote": "RtSO"
+   },
+   "meaning": {
+    "start": 3383,
+    "end": 3412,
+    "quote": "the Right to Shared Ownership"
+   },
+   "uses": [
+    {
+     "start": 3414,
+     "end": 3418,
+     "quote": "RtSO"
+    },
+    {
+     "start": 3503,
+     "end": 3507,
+     "quote": "RtSO"
+    },
+    {
+     "start": 4071,
+     "end": 4075,
+     "quote": "RtSO"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 1471,
+    "end": 1578,
+    "quote": "provided that you comply with the obligations and acknowledgements set out in paragraphs 4 to 8 (inclusive)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 1787,
+    "end": 1888,
+    "quote": "unless that home has been permitted under this HSDA to be let at an Affordable Rent from time to time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2627,
+    "end": 2737,
+    "quote": "where any of the Permitted Homes have benefitted from funds drawn from your Recycled Capital Grant Fund (RCGF)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 3459,
+    "end": 3507,
+    "quote": "unless it is specifically exempted from the RtSO"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "at": {
+    "start": 331,
+    "end": 337,
+    "quote": "[xxxx]"
+   },
+   "kind": "date",
+   "role": "other",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "at": {
+    "start": 4489,
+    "end": 4496,
+    "quote": "14 days"
+   },
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "notice",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "at": {
+    "start": 6040,
+    "end": 6046,
+    "quote": "5 days"
+   },
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "at": {
+    "start": 6179,
+    "end": 6183,
+    "quote": "Date"
+   },
+   "kind": "date",
+   "role": "signature",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": {
+    "start": 4446,
+    "end": 4511,
+    "quote": "immediately on the giving of not less than 14 days written notice"
+   },
+   "times": [
+    "t2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 1416,
+    "end": 1433,
+    "quote": "grants permission"
+   },
+   "action": {
+    "start": 1445,
+    "end": 1470,
+    "quote": "charge an Affordable Rent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1729,
+    "end": 1737,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 1738,
+    "end": 1786,
+    "quote": "charge an Affordable Rent in respect of any home"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1898,
+    "end": 1902,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2035,
+    "end": 2309,
+    "quote": "constitute genuine new housing supply – ie they are newly built homes and have not previously been let at a Social Rent (meaning a rent calculated in accordance with the formula for calculating social rents set out in the Rent Standard (subject to any contrary legislation))"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1898,
+    "end": 1902,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2315,
+    "end": 2393,
+    "quote": "are located outside of the administrative area of the Greater London Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1898,
+    "end": 1902,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2403,
+    "end": 2611,
+    "quote": "are subject to and compliant with the requirements of the Regulatory Standards (which can be found at https://www.gov.uk/guidance/regulatory-standards) set by the Regulator of Social Housing from time to time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2621,
+    "end": 2625,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2743,
+    "end": 3086,
+    "quote": "comply with all applicable terms of the Capital Funding Guide and with [the funding conditions set out in the example registered provider grant agreement for the Affordable Homes Programme 2021 to 2026 (which can be found at https://www.gov.uk/government/publications/grant-agreement-examples-for- the-affordable-homes-programme-2021-to-2026)]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2621,
+    "end": 2625,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3092,
+    "end": 3336,
+    "quote": "comply with the terms of the Recovery of Capital Grants and Recycled Capital Grant Fund General Determination 2017 (Recovery Determination) (which includes (but is not limited to) compliance on any disposal or change of use of a Permitted Home)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2621,
+    "end": 2625,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3342,
+    "end": 3457,
+    "quote": "permit any eligible occupant to exercise the Right to Shared Ownership (RtSO) in respect of any such Permitted Home"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2621,
+    "end": 2625,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3517,
+    "end": 3590,
+    "quote": "notify Homes England of any disposal of your interest in a Permitted Home"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3600,
+    "end": 3604,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3605,
+    "end": 3702,
+    "quote": "retain a copy of this countersigned HDSA with the scheme records applicable to any Permitted Home"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'HDSA' is a slip for HSDA",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 4342,
+    "end": 4354,
+    "quote": "will entitle"
+   },
+   "action": {
+    "start": 4406,
+    "end": 4445,
+    "quote": "terminate this HSDA in whole or in part"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "'Immediately' and 'not less than 14 days written notice' pull against each other. The breach that triggers it is in the consequences",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 5213,
+    "end": 5220,
+    "quote": "permits"
+   },
+   "action": {
+    "start": 5221,
+    "end": 5272,
+    "quote": "the following homes to be let at an Affordable Rent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Permission given to the provider; items 1 and 2 say which homes",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 5531,
+    "end": 5552,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 5553,
+    "end": 5666,
+    "quote": "amend the form and content of the HSDA Schedule from time to time including requiring it to be in electronic form"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "at": {
+    "start": 1549,
+    "end": 1566,
+    "quote": "paragraphs 4 to 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 5414,
+    "end": 5427,
+    "quote": "HSDA Schedule"
+   },
+   "note": "Not attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 5477,
+    "end": 5490,
+    "quote": "HSDA Schedule"
+   },
+   "note": "Said to be appended, but not attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 5587,
+    "end": 5600,
+    "quote": "HSDA Schedule"
+   },
+   "note": "Not attached",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c4",
+   "norm": "n12",
+   "at": {
+    "start": 4311,
+    "end": 4341,
+    "quote": "Any breach of Your Obligations"
+   },
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c5",
+   "norm": "n12",
+   "at": {
+    "start": 4311,
+    "end": 4341,
+    "quote": "Any breach of Your Obligations"
+   },
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph",
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c6",
+   "norm": "n12",
+   "at": {
+    "start": 4311,
+    "end": 4341,
+    "quote": "Any breach of Your Obligations"
+   },
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph",
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n12",
+   "at": {
+    "start": 4311,
+    "end": 4341,
+    "quote": "Any breach of Your Obligations"
+   },
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph",
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "clause": "c8",
+   "norm": "n12",
+   "at": {
+    "start": 4311,
+    "end": 4341,
+    "quote": "Any breach of Your Obligations"
+   },
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph",
+   "found_by": "a"
+  }
+ ]
+}

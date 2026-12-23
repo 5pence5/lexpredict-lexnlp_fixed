@@ -1,0 +1,2010 @@
+{
+ "clauses": [
+  {
+   "id": "cS",
+   "label": "Schedule 1",
+   "heading": "Affordable Housing",
+   "at": "1|Schedule 1"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "parent": "cS",
+   "at": "2|1. Definitions2"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "3|1.1"
+  },
+  {
+   "id": "c1.1pa",
+   "label": "1.1(a)",
+   "parent": "c1.1",
+   "at": "14|(a)",
+   "note": "Item inside the definition of Affordable Housing Provider."
+  },
+  {
+   "id": "c1.1pb",
+   "label": "1.1(b)",
+   "parent": "c1.1",
+   "at": "15|(b)",
+   "note": "Item inside the definition of Affordable Housing Provider."
+  },
+  {
+   "id": "c1.1pc",
+   "label": "1.1(c)",
+   "parent": "c1.1",
+   "at": "16|(c)",
+   "note": "Item inside the definition of Affordable Housing Provider."
+  },
+  {
+   "id": "c1.1ma",
+   "label": "1.1(a) (alternative)",
+   "parent": "c1.1",
+   "at": "32|(a)",
+   "note": "Item inside the definition of Market Value. The letters start again in each definition."
+  },
+  {
+   "id": "c1.1mb",
+   "label": "1.1(b) (alternative)",
+   "parent": "c1.1",
+   "at": "33|(b)",
+   "note": "Item inside the definition of Market Value. The letters start again in each definition."
+  },
+  {
+   "id": "c1.1mc",
+   "label": "1.1(c) (alternative)",
+   "parent": "c1.1",
+   "at": "34|(c)",
+   "note": "Item inside the definition of Market Value. The letters start again in each definition."
+  },
+  {
+   "id": "c1.1md",
+   "label": "1.1(d)",
+   "parent": "c1.1",
+   "at": "35|(d)",
+   "note": "Item inside the definition of Market Value."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Owner’s covenants",
+   "parent": "cS",
+   "at": "45|2. Owner"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "46|2.1"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "47|2.2"
+  },
+  {
+   "id": "c2.2(a)",
+   "label": "2.2(a)",
+   "parent": "c2.2",
+   "at": "48|(a)"
+  },
+  {
+   "id": "c2.2(b)",
+   "label": "2.2(b)",
+   "parent": "c2.2",
+   "at": "49|(b)"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": "50|2.3"
+  },
+  {
+   "id": "c2.3(a)",
+   "label": "2.3(a)",
+   "parent": "c2.3",
+   "at": "55|(a)"
+  },
+  {
+   "id": "c2.3(b)",
+   "label": "2.3(b)",
+   "parent": "c2.3",
+   "at": "56|(b)"
+  },
+  {
+   "id": "c2.3(c)",
+   "label": "2.3(c)",
+   "parent": "c2.3",
+   "at": "57|(c)"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": "58|2.4"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "parent": "c2",
+   "at": "59|2.5"
+  },
+  {
+   "id": "c2.5(a)",
+   "label": "2.5(a)",
+   "parent": "c2.5",
+   "at": "60|(a)"
+  },
+  {
+   "id": "c2.5(b)",
+   "label": "2.5(b)",
+   "parent": "c2.5",
+   "at": "60|(b)"
+  },
+  {
+   "id": "c2.5(c)",
+   "label": "2.5(c)",
+   "parent": "c2.5",
+   "at": "60|(c)"
+  },
+  {
+   "id": "c2.5(d)",
+   "label": "2.5(d)",
+   "parent": "c2.5",
+   "at": "60|(d)"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Cascade",
+   "parent": "cS",
+   "at": "61|3. [Cascade19"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "62|3.1"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": "63|3.2"
+  },
+  {
+   "id": "c3.2(a)",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": "64#1|(a)"
+  },
+  {
+   "id": "c3.2(b)",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": "65#1|(b)"
+  },
+  {
+   "id": "c3.2(c)",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": "70#1|(c)"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": "71|3.3"
+  },
+  {
+   "id": "c3.3(a)",
+   "label": "3.3(a)",
+   "parent": "c3.3",
+   "at": "72#1|(a)"
+  },
+  {
+   "id": "c3.3(b)",
+   "label": "3.3(b)",
+   "parent": "c3.3",
+   "at": "73#1|(b)"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": "74|3.4"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "parent": "c3",
+   "at": "76|3.5"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "parent": "c3",
+   "at": "77|3.6"
+  },
+  {
+   "id": "c3.6(a)",
+   "label": "3.6(a)",
+   "parent": "c3.6",
+   "at": "78#1|(a)"
+  },
+  {
+   "id": "c3.6(b)",
+   "label": "3.6(b)",
+   "parent": "c3.6",
+   "at": "79#1|(b)"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "parent": "c3",
+   "at": "80|3.7"
+  },
+  {
+   "id": "c3.7(a)",
+   "label": "3.7(a)",
+   "parent": "c3.7",
+   "at": "81#1|(a)"
+  },
+  {
+   "id": "c3.7(b)",
+   "label": "3.7(b)",
+   "parent": "c3.7",
+   "at": "82#1|(b)"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "parent": "c3",
+   "at": "83|3.8"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "parent": "c3",
+   "at": "85|3.9"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "parent": "c3",
+   "at": "86|3.10"
+  },
+  {
+   "id": "c3.10(a)",
+   "label": "3.10(a)",
+   "parent": "c3.10",
+   "at": "87#1|(a)"
+  },
+  {
+   "id": "c3.10(b)",
+   "label": "3.10(b)",
+   "parent": "c3.10",
+   "at": "88#1|(b)"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "parent": "c3",
+   "at": "89|3.11"
+  },
+  {
+   "id": "c3.11(a)",
+   "label": "3.11(a)",
+   "parent": "c3.11",
+   "at": "90#1|(a)"
+  },
+  {
+   "id": "c3.11(b)",
+   "label": "3.11(b)",
+   "parent": "c3.11",
+   "at": "91#1|(b)"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "parent": "c3",
+   "at": "92|3.12"
+  },
+  {
+   "id": "c3.13",
+   "label": "3.13",
+   "parent": "c3",
+   "at": "93|3.13"
+  },
+  {
+   "id": "c3.14",
+   "label": "3.14",
+   "parent": "c3",
+   "at": "95|3.14"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Enforceability",
+   "parent": "cS",
+   "at": "97|4. Enforceability21"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "98|4.1"
+  },
+  {
+   "id": "c4.1(a)",
+   "label": "4.1(a)",
+   "parent": "c4.1",
+   "at": "99|(a)"
+  },
+  {
+   "id": "c4.1(b)",
+   "label": "4.1(b)",
+   "parent": "c4.1",
+   "at": "100|(b)"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "101|4.2"
+  },
+  {
+   "id": "c4.2(a)",
+   "label": "4.2(a)",
+   "parent": "c4.2",
+   "at": "102|(a)"
+  },
+  {
+   "id": "c4.2(b)",
+   "label": "4.2(b)",
+   "parent": "c4.2",
+   "at": "103|(b)"
+  },
+  {
+   "id": "c4.2(c)",
+   "label": "4.2(c)",
+   "parent": "c4.2",
+   "at": "104|(c)"
+  },
+  {
+   "id": "c4.2(d)",
+   "label": "4.2(d)",
+   "parent": "c4.2",
+   "at": "105|(d)"
+  },
+  {
+   "id": "cA1",
+   "label": "Annex 1",
+   "heading": "Affordable Housing Mix",
+   "parent": "cS",
+   "at": "109|Schedule 1: ANNEX 1"
+  },
+  {
+   "id": "cA2",
+   "label": "Annex 2",
+   "heading": "Affordable Housing Plan",
+   "parent": "cS",
+   "at": "124|[Schedule 1: ANNEX 2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Owner",
+   "kind": "other",
+   "at": "5|Owner",
+   "role": "Owner",
+   "note": "Named in the main deed, not here.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Council",
+   "kind": "public_body",
+   "at": "4|Council",
+   "role": "Council",
+   "note": "Named in the main deed, not here.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p4",
+   "name": "mortgagee or chargee",
+   "kind": "class",
+   "at": "98#1|mortgagee or chargee",
+   "aliases": [
+    "mortgagee, chargee"
+   ],
+   "note": "Given duties and rights together with a Receiver in paragraph 4.1.",
+   "standing": "other"
+  },
+  {
+   "id": "p5",
+   "name": "Receiver",
+   "kind": "class",
+   "at": "98#1|receiver",
+   "role": "Receiver",
+   "standing": "other"
+  },
+  {
+   "id": "p6",
+   "name": "expert",
+   "kind": "other",
+   "at": "75|expert",
+   "note": "Appointed under clause 26 of the main deed.",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4#1|Affordable Housing",
+   "meaning": "4|housing for sale or rent >> updated from time to time"
+  },
+  {
+   "id": "d2",
+   "term": "5#1|Affordable Housing >> Contribution",
+   "meaning": "5|a financial sum to be paid by the Owner >> Units4",
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term."
+  },
+  {
+   "id": "d3",
+   "term": "11#1|Affordable Housing Mix",
+   "meaning": "11|the mix of tenures and sizes >> or otherwise5"
+  },
+  {
+   "id": "d4",
+   "term": "12#1|Affordable Housing >> Plan[s]",
+   "meaning": "12|the plan attached to this Deed >> Affordable Housing Units7",
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term."
+  },
+  {
+   "id": "d5",
+   "term": "13|Affordable Housing means: Provider",
+   "meaning": "14|an organisation which provides >> in writing by the Council8",
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term."
+  },
+  {
+   "id": "d6",
+   "term": "17#1|Affordable Housing >> Units",
+   "meaning": "17|the Dwellings which are to be provided >> in accordance with this Schedule",
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term."
+  },
+  {
+   "id": "d7",
+   "term": "18|Affordable Rented Unit",
+   "meaning": "18|an Affordable Housing Unit provided by >> eligible households"
+  },
+  {
+   "id": "d8",
+   "term": "26|Allocations Policy",
+   "meaning": "26|the Council’s policy for allocating tenants >> at the relevant time)"
+  },
+  {
+   "id": "d9",
+   "term": "27|Alternative Affordable >> Housing Mix",
+   "meaning": "27|a scheme setting out the mix >> provisions of this Schedule",
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term."
+  },
+  {
+   "id": "d10",
+   "term": "28|Dwelling",
+   "meaning": "28|any residential dwelling >> Planning Permission11"
+  },
+  {
+   "id": "d11",
+   "term": "29|Market Housing Unit",
+   "meaning": "29|a Dwelling which is not an Affordable Housing Unit12"
+  },
+  {
+   "id": "d12",
+   "term": "30|Nominations Agreement",
+   "meaning": "30|an agreement entered into >> Affordable Housing Units"
+  },
+  {
+   "id": "d13",
+   "term": "31|Market Value",
+   "meaning": "31|the estimated amount >> without compulsion"
+  },
+  {
+   "id": "d14",
+   "term": "36|Practically Complete",
+   "meaning": "36|the issue of a certificate >> or part thereof",
+   "note": "Footnotes interrupt the meaning."
+  },
+  {
+   "id": "d15",
+   "term": "42|Residential Phase",
+   "meaning": "42|a Phase which includes Dwellings"
+  },
+  {
+   "id": "d16",
+   "term": "43|Shared Ownership Unit",
+   "meaning": "43|an Affordable Housing Unit provided by >> equity in the relevant unit"
+  },
+  {
+   "id": "d17",
+   "term": "44|Social Rented Unit",
+   "meaning": "44|the Affordable Housing Units provided by >> national rent regime"
+  },
+  {
+   "id": "d18",
+   "term": "98#1|Receiver",
+   "meaning": "98|any receiver (including >> housing administrator",
+   "party": "p5"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "62|six (6) months"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "63|six (6) month"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "64|six (6) month"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "73|three (3) months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "88|three (3) months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "91|three (3) month"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "99|three (3) months"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "100|three (3) month"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "contribution",
+   "at": "5|£[X]",
+   "currency": "GBP"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "contribution",
+   "at": "5|such sum to be calculated in accordance with the Council’s policy document entitled [ ]"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "contribution",
+   "at": "5|the difference between (A) >> the payment is due"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "role": "contribution",
+   "at": "5|x%",
+   "base": "5|the Market Value of the relevant [insert relevant tenure definition] Units"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "role": "contribution",
+   "at": "5|y%",
+   "base": "5|the Market Value of the [insert relevant tenure definition] Units4"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "role": "maximum equity share",
+   "at": "43|[ ] %",
+   "base": "43|the equity in the relevant unit"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "role": "maximum occupation",
+   "at": "47|[x] percent",
+   "base": "47#1|Market Housing Units"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "role": "minimum completion",
+   "at": "48|[x] percent",
+   "base": "48#1|Affordable Housing Units"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "disposal price",
+   "at": "99|the amount due and outstanding >> costs and expenses"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "100",
+   "role": "maximum equity share",
+   "at": "52#1|100%",
+   "note": "In a drafting footnote."
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "100",
+   "role": "maximum equity share",
+   "at": "52#2|100%",
+   "note": "In a drafting footnote."
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "100",
+   "role": "equity share",
+   "base": "108|the equity in a Shared Ownership Unit",
+   "at": "108|100%",
+   "note": "In a drafting footnote."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "46|shall",
+   "action": "46|provide the Affordable Housing Units >> Affordable Housing Plan]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "47|shall not",
+   "action": "47|Occupy or permit the Occupation of more than >> [within a Residential Phase]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a7",
+    "a8"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "50|shall",
+   "action": "50|be: >> easements, rights and utilities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Three qualities of one transfer, so one norm. Footnotes interrupt the action."
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "58#1|shall not",
+   "action": "58|Occupy or permit the Occupation of >> [an Affordable Rented Unit]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "58#2|shall not",
+   "action": "58|permit the granting of a tenancy, letting or any other disposal in respect of the unit",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "58#1|shall not",
+   "action": "58|Occupy or permit the Occupation of >> by a tenant",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Template alternative to the Nominations Agreement wording."
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "59|shall not",
+   "action": "60#1|the Affordable Housing Units for any purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "59|shall not",
+   "action": "60|the Social Rented Units for any purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "59|shall not",
+   "action": "60|the Affordable Rented Units for any purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "59|shall not",
+   "action": "60|the Shared Ownership Units for any purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "62|shall",
+   "action": "62|use reasonable endeavours for a period >> reasonable commercial terms",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "64|notify the Council in writing of the expiry of the six (6) month period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "65|set out in writing the reason >> in accordance with paragraph 3.1 above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "70|submit an Alternative Affordable Housing Mix to the Council for approval",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "72|shall",
+   "action": "72|notify the Owner and provide reasons for its decision in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "73|may",
+   "action": "73|require the Owner in writing to use reasonable endeavours >> by the Council for its decision",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "73|shall not",
+   "action": "73|require this period to exceed three (3) months",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "75|shall",
+   "action": "75|be referred to an expert pursuant to clause 26 (Dispute Resolution)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes."
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "76|may",
+   "action": "76|submit an amended mix to the Council for approval",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "76|shall",
+   "action": "76|be referred to an expert pursuant to clause 26 (Dispute Resolution)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes."
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "78|shall",
+   "action": "78|provide directions to the Owner of the steps >> such reasonable endeavours",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "79|shall",
+   "action": "79|provide directions to the Owner setting out >> make it acceptable",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14",
+    "x16"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "81|may",
+   "action": "81|take the steps prescribed by the expert",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "81|may",
+   "action": "81|submit documentary evidence of compliance >> for approval to the Council",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "82|may",
+   "action": "82|submit the amended Alternative Affordable Housing Mix to the Council in accordance with the directions of the expert",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "83|shall",
+   "action": "83|confirm in writing that the Owner has used >> relevant Affordable Housing Units",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "84|may",
+   "action": "84|be referred to the expert again as necessary pursuant to Clause 26",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes."
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "85|shall",
+   "action": "85|in writing approve the Alternative Affordable Housing Mix",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "85|may",
+   "action": "85|referred to the expert again as necessary pursuant to Clause 26",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes."
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "88|shall",
+   "action": "88|use reasonable endeavours for a period >> approved Alternative Affordable Housing Mix",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "91|may",
+   "action": "91|elect in writing to pay the Affordable Housing Contribution in lieu of the provision of the relevant Affordable Housing Units",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "91|shall",
+   "action": "91|submit confirmation of the proposed quantum of the Affordable Housing Contribution to the Council for agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "93|shall",
+   "action": "93|be paid in accordance with the deadlines and restrictions set out in paragraph 2.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "94|shall",
+   "action": "94#2|be provided",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The units that are to be provided on Site."
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "94|shall",
+   "action": "94|paid in a manner and at the times required >> restrictions in paragraph 2.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The Affordable Housing Contribution."
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "95|shall be entitled to",
+   "action": "95|dispose of the same on the open market >> restrictions in this Schedule",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "trigger": "98|shall",
+   "action": "98|None of the provisions contained at paragraph 2 >> such mortgagee or chargee or Receiver",
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "99#1|shall",
+   "action": "99|give written notice to the Council of its intention to dispose of the Affordable Housing Units",
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "99#2|shall",
+   "action": "99|have used reasonable endeavours over >> costs and expenses",
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "100|shall be entitled to",
+   "action": "100|dispose of the Affordable Housing Units free from the provisions contained at paragraph 2 of this Schedule",
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "exemption",
+   "trigger": "101|shall not",
+   "action": "101|bind nor be enforceable against the following: >> sub-paragraphs (a)-(c) above",
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Protects the classes listed in (a) to (d), who are not parties."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "47|Unless otherwise agreed in writing with the Council"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "58|otherwise than in accordance with the terms of a Nominations Agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "58|otherwise than in accordance with the Allocations Policy"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "60|other than as Affordable Housing"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "60|other than as Social Rented Units"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "60|other than as Affordable Rented Units"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "60|other than as Shared Ownership Units"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "63|If the Owner has been unable to enter >> paragraph 3.1 above"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "70|if the reason an unconditional contract >> Affordable Housing Mix"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "71|If following consideration of >> in accordance with paragraph 3.1"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "75|If following consideration of >> transfer of the Affordable Housing Units"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "76|If the Council confirms in writing >> submitted to it is not approved"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "76|If that amended mix is not approved by the Council"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "77|If the matters in paragraphs 3.4 and/or 3.5 above are referred to an expert pursuant to clause 26 (Dispute Resolution)"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "77|if the expert determines that: >> in accordance with paragraph 3.4"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "79|the Alternative Affordable Housing Mix should not be approved",
+   "note": "Second branch of the if in the opening words of 3.6."
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "80|If the Owner is directed pursuant to: >> paragraph 3.6(a) above"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "82|paragraph 3.6(b) above",
+   "note": "Second branch of the if in the opening words of 3.7."
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "83|If the Council is satisfied >> paragraph 3.7(a) above"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "84|If the Council is not satisfied that the directions have been complied with"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "85|If the Owner submits an amended >> directions of the expert"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "85|If the Council does not approve the Alternative Affordable Housing Mix"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "86|If an Alternative Affordable Housing Mix is submitted >> Alternative Affordable Housing Mix is approved"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "89|If: >> with the approved Alternative Affordable Housing Mix"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "93|If the agreed Affordable Housing Contribution >> all the Affordable Housing Units"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "94|If the agreed Affordable Housing Contribution >> but not all of the Affordable Housing Units"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "95|Upon receipt by the Council >> relevant Affordable Housing Units"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "98|PROVIDED THAT: >> costs and expenses"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "100|if such disposal has not been completed within the three (3) month period"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": "48|[[x] percent] of the Affordable Housing Units] >> has been entered into",
+   "at": "47|until: >> has been entered into"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": "58|a Nominations Agreement relating to the unit has been entered into",
+   "at": "58|until a Nominations Agreement relating to the unit has been entered into"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "times": [
+    "t1"
+   ],
+   "at": "62|for a period of no less than six (6) months"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t2"
+   ],
+   "anchor": "63|expiry of the six (6) month period",
+   "at": "63|by the date of expiry of the six (6) month period referred to in paragraph 3.1 above"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "at": "73|exceed three (3) months",
+   "note": "Longest further period the Council may set."
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "85|promptly"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "at": "88|for a period of three (3) months"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "times": [
+    "t6"
+   ],
+   "anchor": "91|expiry of the three (3) month period",
+   "at": "91|by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "anchor": "99|the date of the written notice",
+   "at": "99|over a period of three (3) months from the date of the written notice"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "at": "100|within the three (3) month period"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "at": "93|in accordance with the deadlines and restrictions set out in paragraph 2.2",
+   "note": "Paragraph 2.2 bars occupation past a set share of the market homes until the affordable homes are delivered."
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "at": "94|at the times required >> restrictions in paragraph 2.2",
+   "note": "As for paragraph 2.2 above."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n17",
+   "at": "71|the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n18",
+   "at": "71|the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n20",
+   "at": "75|the Council is still not satisfied that the Owner has used reasonable endeavours"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n23",
+   "at": "78|the Owner has not used reasonable endeavours in accordance with paragraph 3.4"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n31",
+   "at": "85|the Council does not approve the Alternative Affordable Housing Mix"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "4|Annex 2 of the National Planning Policy Framework3",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA1"
+   ],
+   "at": "11|Annex 1 to this Schedule"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "12|Annex 2"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "17|this Schedule"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "18|paragraph b of Annex 29 of the NPPF10",
+   "external": true,
+   "note": "The 9 in 29 is a footnote mark. Annex 2 is meant."
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "27|this Schedule"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "34|this Schedule"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "49|paragraph 2.3"
+  },
+  {
+   "id": "r9",
+   "relation": "subject_to",
+   "targets": [
+    "c4.2"
+   ],
+   "at": "59|paragraph 4.2 of this Schedule 1"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "63|paragraph 3.1"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "65|paragraph 3.1"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": "71|paragraph 3.2"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "71|paragraph 3.1"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": "74|paragraph 3.3"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": "74|paragraph 3.2"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "75|clause 26",
+   "external": true,
+   "note": "In the main deed."
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "76|clause 26",
+   "external": true
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c3.4",
+    "c3.5"
+   ],
+   "at": "77|paragraphs 3.4 and/or 3.5"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "77|clause 26",
+   "external": true
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c3.4"
+   ],
+   "at": "78|paragraph 3.4"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c3.6(a)"
+   ],
+   "at": "81|paragraph 3.6(a)"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c3.6(b)"
+   ],
+   "at": "82|paragraph 3.6(b)"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c3.7(a)"
+   ],
+   "at": "83|paragraph 3.7(a)"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": "84|Clause 26",
+   "external": true
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c3.7(b)"
+   ],
+   "at": "85|paragraph 3.7(b)"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "at": "85|Clause 26",
+   "external": true
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "88|this Schedule"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c3.10"
+   ],
+   "at": "91|paragraph 3.10"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "at": "92|paragraph 2.16",
+   "note": "No such paragraph; 3.11 seems meant."
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "92#2|paragraph 2"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "93|paragraph 2.2"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "94|paragraph 2.2"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "95|this paragraph 2",
+   "note": "Sits in paragraph 3."
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "95|this Schedule"
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": "98|paragraph 2 [or 3] of this Schedule"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "100|paragraph 2 of this Schedule"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": "101|paragraph 2 [or 3] of this Schedule"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": "103|paragraph [4.1 / 4.1]"
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "targets": [
+    "c4.2(a)",
+    "c4.2(b)",
+    "c4.2(c)"
+   ],
+   "at": "105|sub-paragraphs (a)-(c)"
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "at": "9|Annex B",
+   "external": true,
+   "note": "In a drafting footnote."
+  },
+  {
+   "id": "r41",
+   "relation": "refers_to",
+   "at": "24|Annex B",
+   "external": true,
+   "note": "In a drafting footnote."
+  },
+  {
+   "id": "r42",
+   "relation": "refers_to",
+   "at": "54|paragraph 2.2(a) and (b)",
+   "targets": [
+    "c2.2(a)",
+    "c2.2(b)"
+   ],
+   "note": "In a drafting footnote."
+  },
+  {
+   "id": "r43",
+   "relation": "refers_to",
+   "at": "67|Paragraph 3",
+   "targets": [
+    "c3"
+   ],
+   "note": "In a drafting footnote."
+  }
+ ],
+ "notes": "Template schedule to a main deed that is not here. The numbered drafting footnotes carry no norms, but their percentages and references are labelled."
+}

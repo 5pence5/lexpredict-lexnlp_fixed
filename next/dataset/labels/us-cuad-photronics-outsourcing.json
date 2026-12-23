@@ -1,0 +1,6560 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-photronics-outsourcing",
+ "language": "en",
+ "title": "PhotronicsInc 20171219 10-QA EX-10.28 10982650 EX-10.28 Outsourcing Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "outsourcing",
+ "split": "dev",
+ "group": "cuad-photronicsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "59b0d3dfd4d156a8bd7bb5a9ee77fe3886699636bfd79f7406b734bc7d100257",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c_Article_1",
+   "label": "Article 1",
+   "heading": "BACKGROUND",
+   "at": {
+    "start": 1401,
+    "end": 3065,
+    "quote": "ARTICLE 1. BACKGROUND   Photronics and DNP wish to participate in a joint venture, either directly or indirectly through their respective Affiliates, as equity interest owners in the Company, and to carry on the Business through the Company. The Parties are engaged, among other things, in the design, development, fabrication and sale of advanced photomasks. Photronics and DNP, directly or indirectly, are the shareholders of and own PDMC, a joint venture of Photronics and DNP in Taiwan. In connection with the formation of the Company, Photronics and DNP have entered into \"Joint Venture Operating Agreement\" (the \"China JV Operating Agreement\") dated as of the 16t h day of May, 2017. In connection with the China JV Operating Agreement and in order to support the business objective of the Company, including but not limited in order to (i) [***]the Company desires to outsource or [***]of the Company pursuant to the terms and conditions set forth herein.\n\nThe Parties hereby agree and confirm the exclusive distribution mechanism set forth in Section 10.1 hereof. All terms and conditions for [***]will be governed by this Agreement. Any and all [***]set forth in Section 5.15 of the China JV Operating Agreement.\n\n1.1 Defined Terms   Unless otherwise defined in this Agreement and Schedule 1 hereof, terms defined in the China JV Operating Agreement shall have the same meanings when used in this Agreement.\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n1.2 Incorporation by Reference   Section 12 (Miscellaneous) of the China JV Operating Agreement shall be incorporated by reference into and form an integral part of this Agreement, mutatis mutandis."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_1_i",
+   "label": "Article 1(i)",
+   "parent": "c_Article_1",
+   "at": {
+    "start": 2244,
+    "end": 2622,
+    "quote": "(i) [***]the Company desires to outsource or [***]of the Company pursuant to the terms and conditions set forth herein.\n\nThe Parties hereby agree and confirm the exclusive distribution mechanism set forth in Section 10.1 hereof. All terms and conditions for [***]will be governed by this Agreement. Any and all [***]set forth in Section 5.15 of the China JV Operating Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_1_1",
+   "label": "1.1",
+   "heading": "Defined Terms",
+   "parent": "c_Article_1",
+   "at": {
+    "start": 2624,
+    "end": 2861,
+    "quote": "1.1 Defined Terms   Unless otherwise defined in this Agreement and Schedule 1 hereof, terms defined in the China JV Operating Agreement shall have the same meanings when used in this Agreement.\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_1_2",
+   "label": "1.2",
+   "heading": "Incorporation by Reference",
+   "parent": "c_Article_1",
+   "at": {
+    "start": 2867,
+    "end": 3065,
+    "quote": "1.2 Incorporation by Reference   Section 12 (Miscellaneous) of the China JV Operating Agreement shall be incorporated by reference into and form an integral part of this Agreement, mutatis mutandis."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_2",
+   "label": "Article 2",
+   "heading": "PURCHASE ORDERS",
+   "at": {
+    "start": 3067,
+    "end": 10683,
+    "quote": "ARTICLE 2. PURCHASE ORDERS\n\n2.1 Outsource and Issuance of Purchase Orders   Subject to the terms and conditions mentioned hereunder, the Parties agree to the outsource model based on [***]as follows, and the Parties also agree that they may add additional Products to this Agreement through additional Purchase Orders [***]\n\nFor the avoidance of doubt, the outsource model is purely made based on the [***]\n\nMoreover, it is acknowledged by the Parties that[***] Therefore, subject to the prior notification to, and the instruction and the express approval of the customers, the Steering Committee could reasonably decide or change the outsource model at its own discretion in accordance with the China JV Operating Agreement.\n\nIn any case, none of the Parties shall unreasonably [***] of the Products to take advantage of the outsource relationship or [***]\n\nA. Outsource Transition Period   During the Outsource Transition Period, as for the Purchase Orders received by the Company from: (a) [***] (b) [***] (c) [***]\n\n(d) [***]and\n\n(e) [***]\n\nB. Post Outsource Transition Period   (a) During the Post Outsource Transition Period, the following rules for outsourcing the Purchase Orders to the Suppliers (the \"Outsource Stepdown Rules\") will apply: Year 1: [***] Year 2: [***] Year 3: [***] Year 4 and thereafter: [***]\n\nFor the sake of clarity and by way of example, as for the above calculation; X: [***] Y: [***] Z: [***]\n\n2\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n(b) If PDMC and the Company [***] (i) if [***]or (ii) if [***].\n\nC. General (a) The Purchase Orders for the [***][***]in accordance with the .\n\n(b) PDMC and the Company will make best efforts to be [***]The terms and conditions of such [***]\n\n(c) For the avoidance of doubt, the Parties agree and confirm that, during the Outsource Transition Period and aside from the Outsource Stepdown Rules in [***].\n\n(d) The Parties acknowledge and agree that [***]\n\n2.2 Purchase Orders   The Suppliers will make good faith efforts to accept all [***]from the Company that comply with this Agreement including adhering to all relevant specifications of the Product as set forth in the [***]entered into between the Company and the Supplier (including the [***] (as defined below)). The Suppliers shall notify the Company of acceptance or rejection of a [***]within [***]hours of receipt of a [***]. Failure of the Suppliers to accept or reject a [***]within [***]hours shall constitute acceptance of such [***]. The lead time for the Products will be as set forth in the applicable [***]. Each [***]shall include the following: (a) the Company's [***]number; (b) identification of the quantity and type of the Product ordered by the Company; (c) the price of each Product ordered per Schedule 2 attached hereto; (d) the requested delivery date (subject to the applicable Product Lead Time); (e) any shipping instructions, including preferred carrier and shipping destination; and (f) the specifications for the Product.   Notwithstanding anything contained in this Agreement and the China JV Operating Agreement to the contrary, and for the sake of clarity, [***].   2.3 Purchase Order Terms   All [***]agreed to between the Company and a Supplier shall be governed by this Agreement unless otherwise agreed by the Company and the [***]which receives such [***]in writing; the Parties agree that the [***]submitted by the Company to any of the [***] will mirror the terms and conditions of the [***]with respect to specification for the Product and the end customer's requirement submitted to the Company by the Company's [***]. Those terms and conditions of the [***]may be discussed and agreed between the Company and any of the Suppliers prior to issuance of such [***]to any of the [***].\n\n2.4 Rescheduling and Cancellation   The Company may not [***]any portion of an accepted [***]unless the Supplier fails to fulfill any material term of such accepted [***]. The Suppliers shall at all times use prudent material planning practices, including by way of example, [***]. The Company [***]will be provided on a [***] basis covering a rolling [***]period. The Company will provide the Suppliers with such [***]which will be updated [***] and [***]which will be updated [***] and will be used for planning purposes only. If a Supplier's ability to supply any Product is constrained for any reason, such Supplier shall immediately notify the Company of such supply constraint for the purpose of resolving the same.\n\n3\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n2.5 End of Life   Each of the Suppliers may terminate its obligations to supply a particular Product under this Agreement by giving written notice of the end of life of such Product to the Company at least [***]before the effective date of such termination (a \"Product EOL Notice\"), provided that (a) the relevant Supplier shall supply, and the Company shall purchase, such Product ordered pursuant to this Agreement until the effective date of such termination and including any accepted Purchase Orders outstanding on the effective date of termination, and (b) the relevant Supplier is [***]to its other [***] with respect to such Product. When the Company becomes aware that any of its customers will finish purchasing any type of the Products, the Company shall promptly notify the Supplier(s) thereof. Notwithstanding the above, if the Company has a long term supply agreement with a customer and the Suppliers (i) has confirmed in writing its intention to [***] hereunder and (ii) are actually providing Product in support of such supply agreement, neither Supplier can, to the extent of its confirmation, to supply the Company until such s[***]; provided however that, if a Shareholder terminates the [***], such Shareholder can immediately terminate [***].\n\n2.6 Certain Claims   Notwithstanding any other provisions in this Agreement, either Supplier may [***]after Suppliers' receipt of a written [***] that is deemed credible by written opinion of the relevant Supplier's outside counsel, provided that the relevant Supplier also [***] with respect to such Product; provided further that (i) relevant Supplier shall give the Company at [***]calendar days prior written notice of its intent to discontinue [***], and (ii) at the Company's request, if the Company will using the [***], Suppliers will provide the Company with all reasonable information and assistance necessary, [***]to the relevant [***]in accordance with the terms and conditions to be agreed by the relevant Supplier and the Company, to enable the Company to manufacture or have the [***].   Any such granted [***]shall [***] and provided information shall be destroyed or returned in the event the relevant Supplier resumes[***]. The Company shall defend, indemnify and hold harmless the relevant Supplier from and against any claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement of third party claims (if negotiated and approved by the Company), damages and liability arising from or related to [***]or the violation of the [***] of any [***]solely with respect to the Company's manufacture, use, sale, offering for sale, importation or distribution of any [***]during the [***]calendar days period specified in this Section 2.6 or manufactured by or on behalf of the Company under the license granted in this Section 2.6.\n\n2.7 Priority for New Products   [***] for the Company will be reviewed and discussed by the Steering Committee. The Steering Committee role will be as defined in Section 5.15 of the China JV Operating Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1",
+   "label": "2.1",
+   "heading": "Outsource and Issuance of Purchase Orders",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 3095,
+    "end": 4998,
+    "quote": "2.1 Outsource and Issuance of Purchase Orders   Subject to the terms and conditions mentioned hereunder, the Parties agree to the outsource model based on [***]as follows, and the Parties also agree that they may add additional Products to this Agreement through additional Purchase Orders [***]\n\nFor the avoidance of doubt, the outsource model is purely made based on the [***]\n\nMoreover, it is acknowledged by the Parties that[***] Therefore, subject to the prior notification to, and the instruction and the express approval of the customers, the Steering Committee could reasonably decide or change the outsource model at its own discretion in accordance with the China JV Operating Agreement.\n\nIn any case, none of the Parties shall unreasonably [***] of the Products to take advantage of the outsource relationship or [***]\n\nA. Outsource Transition Period   During the Outsource Transition Period, as for the Purchase Orders received by the Company from: (a) [***] (b) [***] (c) [***]\n\n(d) [***]and\n\n(e) [***]\n\nB. Post Outsource Transition Period   (a) During the Post Outsource Transition Period, the following rules for outsourcing the Purchase Orders to the Suppliers (the \"Outsource Stepdown Rules\") will apply: Year 1: [***] Year 2: [***] Year 3: [***] Year 4 and thereafter: [***]\n\nFor the sake of clarity and by way of example, as for the above calculation; X: [***] Y: [***] Z: [***]\n\n2\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n(b) If PDMC and the Company [***] (i) if [***]or (ii) if [***].\n\nC. General (a) The Purchase Orders for the [***][***]in accordance with the .\n\n(b) PDMC and the Company will make best efforts to be [***]The terms and conditions of such [***]\n\n(c) For the avoidance of doubt, the Parties agree and confirm that, during the Outsource Transition Period and aside from the Outsource Stepdown Rules in [***].\n\n(d) The Parties acknowledge and agree that [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_A",
+   "label": "2.1.A",
+   "heading": "Outsource Transition Period",
+   "parent": "c_2_1",
+   "at": {
+    "start": 3926,
+    "end": 4110,
+    "quote": "A. Outsource Transition Period   During the Outsource Transition Period, as for the Purchase Orders received by the Company from: (a) [***] (b) [***] (c) [***]\n\n(d) [***]and\n\n(e) [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_A_a",
+   "label": "2.1.A(a)",
+   "parent": "c_2_1_A",
+   "at": {
+    "start": 4056,
+    "end": 4065,
+    "quote": "(a) [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_A_b",
+   "label": "2.1.A(b)",
+   "parent": "c_2_1_A",
+   "at": {
+    "start": 4066,
+    "end": 4075,
+    "quote": "(b) [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_A_c",
+   "label": "2.1.A(c)",
+   "parent": "c_2_1_A",
+   "at": {
+    "start": 4076,
+    "end": 4085,
+    "quote": "(c) [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_A_d",
+   "label": "2.1.A(d)",
+   "parent": "c_2_1_A",
+   "at": {
+    "start": 4087,
+    "end": 4099,
+    "quote": "(d) [***]and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_A_e",
+   "label": "2.1.A(e)",
+   "parent": "c_2_1_A",
+   "at": {
+    "start": 4101,
+    "end": 4110,
+    "quote": "(e) [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_B",
+   "label": "2.1.B",
+   "heading": "Post Outsource Transition Period",
+   "parent": "c_2_1",
+   "at": {
+    "start": 4112,
+    "end": 4608,
+    "quote": "B. Post Outsource Transition Period   (a) During the Post Outsource Transition Period, the following rules for outsourcing the Purchase Orders to the Suppliers (the \"Outsource Stepdown Rules\") will apply: Year 1: [***] Year 2: [***] Year 3: [***] Year 4 and thereafter: [***]\n\nFor the sake of clarity and by way of example, as for the above calculation; X: [***] Y: [***] Z: [***]\n\n2\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n(b) If PDMC and the Company [***] (i) if [***]or (ii) if [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_B_a",
+   "label": "2.1.B(a)",
+   "parent": "c_2_1_B",
+   "at": {
+    "start": 4150,
+    "end": 4539,
+    "quote": "(a) During the Post Outsource Transition Period, the following rules for outsourcing the Purchase Orders to the Suppliers (the \"Outsource Stepdown Rules\") will apply: Year 1: [***] Year 2: [***] Year 3: [***] Year 4 and thereafter: [***]\n\nFor the sake of clarity and by way of example, as for the above calculation; X: [***] Y: [***] Z: [***]\n\n2\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_B_b",
+   "label": "2.1.B(b)",
+   "parent": "c_2_1_B",
+   "at": {
+    "start": 4545,
+    "end": 4608,
+    "quote": "(b) If PDMC and the Company [***] (i) if [***]or (ii) if [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_B_b_i",
+   "label": "2.1.B(b)(i)",
+   "parent": "c_2_1_B_b",
+   "at": {
+    "start": 4579,
+    "end": 4593,
+    "quote": "(i) if [***]or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_B_b_ii",
+   "label": "2.1.B(b)(ii)",
+   "parent": "c_2_1_B_b",
+   "at": {
+    "start": 4594,
+    "end": 4608,
+    "quote": "(ii) if [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_C",
+   "label": "2.1.C",
+   "heading": "General",
+   "parent": "c_2_1",
+   "at": {
+    "start": 4610,
+    "end": 4998,
+    "quote": "C. General (a) The Purchase Orders for the [***][***]in accordance with the .\n\n(b) PDMC and the Company will make best efforts to be [***]The terms and conditions of such [***]\n\n(c) For the avoidance of doubt, the Parties agree and confirm that, during the Outsource Transition Period and aside from the Outsource Stepdown Rules in [***].\n\n(d) The Parties acknowledge and agree that [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_C_a",
+   "label": "2.1.C(a)",
+   "parent": "c_2_1_C",
+   "at": {
+    "start": 4621,
+    "end": 4687,
+    "quote": "(a) The Purchase Orders for the [***][***]in accordance with the ."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_C_b",
+   "label": "2.1.C(b)",
+   "parent": "c_2_1_C",
+   "at": {
+    "start": 4689,
+    "end": 4786,
+    "quote": "(b) PDMC and the Company will make best efforts to be [***]The terms and conditions of such [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_C_c",
+   "label": "2.1.C(c)",
+   "parent": "c_2_1_C",
+   "at": {
+    "start": 4788,
+    "end": 4948,
+    "quote": "(c) For the avoidance of doubt, the Parties agree and confirm that, during the Outsource Transition Period and aside from the Outsource Stepdown Rules in [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_1_C_d",
+   "label": "2.1.C(d)",
+   "parent": "c_2_1_C",
+   "at": {
+    "start": 4950,
+    "end": 4998,
+    "quote": "(d) The Parties acknowledge and agree that [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2",
+   "label": "2.2",
+   "heading": "Purchase Orders",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 5000,
+    "end": 6197,
+    "quote": "2.2 Purchase Orders   The Suppliers will make good faith efforts to accept all [***]from the Company that comply with this Agreement including adhering to all relevant specifications of the Product as set forth in the [***]entered into between the Company and the Supplier (including the [***] (as defined below)). The Suppliers shall notify the Company of acceptance or rejection of a [***]within [***]hours of receipt of a [***]. Failure of the Suppliers to accept or reject a [***]within [***]hours shall constitute acceptance of such [***]. The lead time for the Products will be as set forth in the applicable [***]. Each [***]shall include the following: (a) the Company's [***]number; (b) identification of the quantity and type of the Product ordered by the Company; (c) the price of each Product ordered per Schedule 2 attached hereto; (d) the requested delivery date (subject to the applicable Product Lead Time); (e) any shipping instructions, including preferred carrier and shipping destination; and (f) the specifications for the Product.   Notwithstanding anything contained in this Agreement and the China JV Operating Agreement to the contrary, and for the sake of clarity, [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2_a",
+   "label": "2.2(a)",
+   "parent": "c_2_2",
+   "at": {
+    "start": 5661,
+    "end": 5691,
+    "quote": "(a) the Company's [***]number;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2_b",
+   "label": "2.2(b)",
+   "parent": "c_2_2",
+   "at": {
+    "start": 5692,
+    "end": 5774,
+    "quote": "(b) identification of the quantity and type of the Product ordered by the Company;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2_c",
+   "label": "2.2(c)",
+   "parent": "c_2_2",
+   "at": {
+    "start": 5775,
+    "end": 5844,
+    "quote": "(c) the price of each Product ordered per Schedule 2 attached hereto;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2_d",
+   "label": "2.2(d)",
+   "parent": "c_2_2",
+   "at": {
+    "start": 5845,
+    "end": 5923,
+    "quote": "(d) the requested delivery date (subject to the applicable Product Lead Time);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2_e",
+   "label": "2.2(e)",
+   "parent": "c_2_2",
+   "at": {
+    "start": 5924,
+    "end": 6012,
+    "quote": "(e) any shipping instructions, including preferred carrier and shipping destination; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_2_f",
+   "label": "2.2(f)",
+   "parent": "c_2_2",
+   "at": {
+    "start": 6013,
+    "end": 6197,
+    "quote": "(f) the specifications for the Product.   Notwithstanding anything contained in this Agreement and the China JV Operating Agreement to the contrary, and for the sake of clarity, [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_3",
+   "label": "2.3",
+   "heading": "Purchase Order Terms",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 6200,
+    "end": 6825,
+    "quote": "2.3 Purchase Order Terms   All [***]agreed to between the Company and a Supplier shall be governed by this Agreement unless otherwise agreed by the Company and the [***]which receives such [***]in writing; the Parties agree that the [***]submitted by the Company to any of the [***] will mirror the terms and conditions of the [***]with respect to specification for the Product and the end customer's requirement submitted to the Company by the Company's [***]. Those terms and conditions of the [***]may be discussed and agreed between the Company and any of the Suppliers prior to issuance of such [***]to any of the [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_4",
+   "label": "2.4",
+   "heading": "Rescheduling and Cancellation",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 6827,
+    "end": 7595,
+    "quote": "2.4 Rescheduling and Cancellation   The Company may not [***]any portion of an accepted [***]unless the Supplier fails to fulfill any material term of such accepted [***]. The Suppliers shall at all times use prudent material planning practices, including by way of example, [***]. The Company [***]will be provided on a [***] basis covering a rolling [***]period. The Company will provide the Suppliers with such [***]which will be updated [***] and [***]which will be updated [***] and will be used for planning purposes only. If a Supplier's ability to supply any Product is constrained for any reason, such Supplier shall immediately notify the Company of such supply constraint for the purpose of resolving the same.\n\n3\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_5",
+   "label": "2.5",
+   "heading": "End of Life",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 7601,
+    "end": 8865,
+    "quote": "2.5 End of Life   Each of the Suppliers may terminate its obligations to supply a particular Product under this Agreement by giving written notice of the end of life of such Product to the Company at least [***]before the effective date of such termination (a \"Product EOL Notice\"), provided that (a) the relevant Supplier shall supply, and the Company shall purchase, such Product ordered pursuant to this Agreement until the effective date of such termination and including any accepted Purchase Orders outstanding on the effective date of termination, and (b) the relevant Supplier is [***]to its other [***] with respect to such Product. When the Company becomes aware that any of its customers will finish purchasing any type of the Products, the Company shall promptly notify the Supplier(s) thereof. Notwithstanding the above, if the Company has a long term supply agreement with a customer and the Suppliers (i) has confirmed in writing its intention to [***] hereunder and (ii) are actually providing Product in support of such supply agreement, neither Supplier can, to the extent of its confirmation, to supply the Company until such s[***]; provided however that, if a Shareholder terminates the [***], such Shareholder can immediately terminate [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_5_a",
+   "label": "2.5(a)",
+   "parent": "c_2_5",
+   "at": {
+    "start": 7898,
+    "end": 8159,
+    "quote": "(a) the relevant Supplier shall supply, and the Company shall purchase, such Product ordered pursuant to this Agreement until the effective date of such termination and including any accepted Purchase Orders outstanding on the effective date of termination, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_5_b",
+   "label": "2.5(b)",
+   "parent": "c_2_5",
+   "at": {
+    "start": 8160,
+    "end": 8516,
+    "quote": "(b) the relevant Supplier is [***]to its other [***] with respect to such Product. When the Company becomes aware that any of its customers will finish purchasing any type of the Products, the Company shall promptly notify the Supplier(s) thereof. Notwithstanding the above, if the Company has a long term supply agreement with a customer and the Suppliers"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_5_i",
+   "label": "2.5(i)",
+   "parent": "c_2_5",
+   "at": {
+    "start": 8517,
+    "end": 8582,
+    "quote": "(i) has confirmed in writing its intention to [***] hereunder and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_5_ii",
+   "label": "2.5(ii)",
+   "parent": "c_2_5",
+   "at": {
+    "start": 8583,
+    "end": 8865,
+    "quote": "(ii) are actually providing Product in support of such supply agreement, neither Supplier can, to the extent of its confirmation, to supply the Company until such s[***]; provided however that, if a Shareholder terminates the [***], such Shareholder can immediately terminate [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_6",
+   "label": "2.6",
+   "heading": "Certain Claims",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 8867,
+    "end": 10470,
+    "quote": "2.6 Certain Claims   Notwithstanding any other provisions in this Agreement, either Supplier may [***]after Suppliers' receipt of a written [***] that is deemed credible by written opinion of the relevant Supplier's outside counsel, provided that the relevant Supplier also [***] with respect to such Product; provided further that (i) relevant Supplier shall give the Company at [***]calendar days prior written notice of its intent to discontinue [***], and (ii) at the Company's request, if the Company will using the [***], Suppliers will provide the Company with all reasonable information and assistance necessary, [***]to the relevant [***]in accordance with the terms and conditions to be agreed by the relevant Supplier and the Company, to enable the Company to manufacture or have the [***].   Any such granted [***]shall [***] and provided information shall be destroyed or returned in the event the relevant Supplier resumes[***]. The Company shall defend, indemnify and hold harmless the relevant Supplier from and against any claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement of third party claims (if negotiated and approved by the Company), damages and liability arising from or related to [***]or the violation of the [***] of any [***]solely with respect to the Company's manufacture, use, sale, offering for sale, importation or distribution of any [***]during the [***]calendar days period specified in this Section 2.6 or manufactured by or on behalf of the Company under the license granted in this Section 2.6."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_6_i",
+   "label": "2.6(i)",
+   "parent": "c_2_6",
+   "at": {
+    "start": 9199,
+    "end": 9326,
+    "quote": "(i) relevant Supplier shall give the Company at [***]calendar days prior written notice of its intent to discontinue [***], and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_6_ii",
+   "label": "2.6(ii)",
+   "parent": "c_2_6",
+   "at": {
+    "start": 9327,
+    "end": 10470,
+    "quote": "(ii) at the Company's request, if the Company will using the [***], Suppliers will provide the Company with all reasonable information and assistance necessary, [***]to the relevant [***]in accordance with the terms and conditions to be agreed by the relevant Supplier and the Company, to enable the Company to manufacture or have the [***].   Any such granted [***]shall [***] and provided information shall be destroyed or returned in the event the relevant Supplier resumes[***]. The Company shall defend, indemnify and hold harmless the relevant Supplier from and against any claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement of third party claims (if negotiated and approved by the Company), damages and liability arising from or related to [***]or the violation of the [***] of any [***]solely with respect to the Company's manufacture, use, sale, offering for sale, importation or distribution of any [***]during the [***]calendar days period specified in this Section 2.6 or manufactured by or on behalf of the Company under the license granted in this Section 2.6."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_7",
+   "label": "2.7",
+   "heading": "Priority for New Products",
+   "parent": "c_Article_2",
+   "at": {
+    "start": 10472,
+    "end": 10683,
+    "quote": "2.7 Priority for New Products   [***] for the Company will be reviewed and discussed by the Steering Committee. The Steering Committee role will be as defined in Section 5.15 of the China JV Operating Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_3",
+   "label": "Article 3",
+   "heading": "PURCHASE ORDER ALLOCATION",
+   "at": {
+    "start": 10685,
+    "end": 11808,
+    "quote": "ARTICLE 3. PURCHASE ORDER ALLOCATION\n\nNotwithstanding any other provisions in this Agreement, the Parties agree that, [***]hereunder by the Company to any of the Suppliers shall be at [***] pursuant to the [***]of the Company taking into account the [***]of the Company's [***]and the [***] for the [***]; provided however that the Company will attempt to allocate the [***] with each Supplier pursuant to the [***]set forth in Section 2.1 above. The Parties will review the [***] of orders between Suppliers on a [***]. If at the end of each [***]the [***]to one of the Suppliers is not consistent with the [***]set forth in Section 2.1 above, the Company will attempt to [***]to the Suppliers with [***]for the [***]until such Supplier has received [***]set forth in Section 2.1 above. Notwithstanding the above, each of the Parties agrees and acknowledges that if a Supplier cannot provide Product to the Company because of [***]of the Company, then the Company will be [***] to seek the Product from the other Supplier without [***]of Product orders between the Suppliers.\n\n4\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_4",
+   "label": "Article 4",
+   "heading": "PRODUCT PRICES AND PAYMENT",
+   "at": {
+    "start": 11814,
+    "end": 12967,
+    "quote": "ARTICLE 4. PRODUCT PRICES AND PAYMENT\n\n4.1 Prices   The purchase price for the Product shall be as set forth in Schedule 2.\n\n4.2 Invoices; Payments   The Suppliers shall issue invoices to the Company for any amounts payable to the Suppliers pursuant to this Agreement upon shipment of the applicable Products to the Company. Payments for Products delivered in accordance with the Purchase Orders, and any other to be made by the Company to Suppliers hereunder, shall be made in the Applicable Currency within [***]from the shipment of the applicable Products delivered.\n\n4.3 Taxes   All amounts payable for Product sold by the Suppliers to the Company hereunder are exclusive of any taxes. The Company shall be responsible for and shall pay any applicable sales, use, excise or similar taxes, including value added taxes and customs duties due on the importation of the Products and arising from purchases made by the Company under this Agreement, excluding any taxes based on the Suppliers' income and any applicable withholding taxes. All such taxes shall be determined based upon the final shipment designation of the items identified on the invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_4_1",
+   "label": "4.1",
+   "heading": "Prices",
+   "parent": "c_Article_4",
+   "at": {
+    "start": 11853,
+    "end": 11937,
+    "quote": "4.1 Prices   The purchase price for the Product shall be as set forth in Schedule 2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_4_2",
+   "label": "4.2",
+   "heading": "Invoices; Payments",
+   "parent": "c_Article_4",
+   "at": {
+    "start": 11939,
+    "end": 12383,
+    "quote": "4.2 Invoices; Payments   The Suppliers shall issue invoices to the Company for any amounts payable to the Suppliers pursuant to this Agreement upon shipment of the applicable Products to the Company. Payments for Products delivered in accordance with the Purchase Orders, and any other to be made by the Company to Suppliers hereunder, shall be made in the Applicable Currency within [***]from the shipment of the applicable Products delivered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_4_3",
+   "label": "4.3",
+   "heading": "Taxes",
+   "parent": "c_Article_4",
+   "at": {
+    "start": 12385,
+    "end": 12967,
+    "quote": "4.3 Taxes   All amounts payable for Product sold by the Suppliers to the Company hereunder are exclusive of any taxes. The Company shall be responsible for and shall pay any applicable sales, use, excise or similar taxes, including value added taxes and customs duties due on the importation of the Products and arising from purchases made by the Company under this Agreement, excluding any taxes based on the Suppliers' income and any applicable withholding taxes. All such taxes shall be determined based upon the final shipment designation of the items identified on the invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_5",
+   "label": "Article 5",
+   "heading": "DELIVERY",
+   "at": {
+    "start": 12970,
+    "end": 13820,
+    "quote": "ARTICLE 5. DELIVERY\n\n5.1 Risk of Loss and Title   Delivery of all Products shall be made pursuant to the Delivery Term. Risk of loss for the Products and title to the Products shall pass to the Company in accordance with the Delivery Term.\n\n5.2 Delivery   Suppliers shall deliver the Product to the Company in accordance with the Delivery Term, shipping instructions in the Purchase Order issued by the Company with regard to the requested delivery date (subject to the Product Lead Time), ship-to address, and carrier. If the Company does not provide shipping instructions, the Suppliers will select the carrier on a commercially reasonable basis. Suppliers shall be responsible for paying freight, handling, shipping and/or insurance charges to the delivery point in accordance with the Delivery Term.\n\n5\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_1",
+   "label": "5.1",
+   "heading": "Risk of Loss and Title",
+   "parent": "c_Article_5",
+   "at": {
+    "start": 12991,
+    "end": 13209,
+    "quote": "5.1 Risk of Loss and Title   Delivery of all Products shall be made pursuant to the Delivery Term. Risk of loss for the Products and title to the Products shall pass to the Company in accordance with the Delivery Term."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_2",
+   "label": "5.2",
+   "heading": "Delivery",
+   "parent": "c_Article_5",
+   "at": {
+    "start": 13211,
+    "end": 13820,
+    "quote": "5.2 Delivery   Suppliers shall deliver the Product to the Company in accordance with the Delivery Term, shipping instructions in the Purchase Order issued by the Company with regard to the requested delivery date (subject to the Product Lead Time), ship-to address, and carrier. If the Company does not provide shipping instructions, the Suppliers will select the carrier on a commercially reasonable basis. Suppliers shall be responsible for paying freight, handling, shipping and/or insurance charges to the delivery point in accordance with the Delivery Term.\n\n5\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_6",
+   "label": "Article 6",
+   "heading": "LIMITED WARRANTIES",
+   "at": {
+    "start": 13826,
+    "end": 15207,
+    "quote": "ARTICLE 6. LIMITED WARRANTIES\n\n6.1 Suppliers Limited Warranty   Each of the Suppliers warrants that the Products shall comply with the specifications and documentation agreed by the relevant Supplier and the Company in writing that is applicable to such Products for the Warranty Period. This warranty does not apply to any Product failures resulting from misuse, storage in or exposure to environmental conditions inconsistent with those specified in the applicable specifications or documentation, modification of the Product by anyone other than the relevant Supplier. If a Product fails to comply with the foregoing warranty, the relevant Supplier shall, at its option, either [***]such Product, or, in the event the foregoing options are not commercially practicable, [***]to the Company any amounts paid for the applicable Product. Without limiting the remedies specified in Article 8 and Section 9.2, this Section 6.1 states the exclusive remedy of the Company for failure of a Product to conform to the warranty provisions set forth in this Section 6.1.\n\n6.2 Disclaimer   EXCEPT AS EXPRESSLY SET FORTH IN THIS ARTICLE 6, THE PARTIES MAKE NO WARRANTIES OR REPRESENTATIONS TO THE OTHER PARTIES AND EACH PARTY HEREBY DISCLAIMS ANY AND ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT AND FITNESS FOR A PARTICULAR PURPOSE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_6_1",
+   "label": "6.1",
+   "heading": "Suppliers Limited Warranty",
+   "parent": "c_Article_6",
+   "at": {
+    "start": 13857,
+    "end": 14887,
+    "quote": "6.1 Suppliers Limited Warranty   Each of the Suppliers warrants that the Products shall comply with the specifications and documentation agreed by the relevant Supplier and the Company in writing that is applicable to such Products for the Warranty Period. This warranty does not apply to any Product failures resulting from misuse, storage in or exposure to environmental conditions inconsistent with those specified in the applicable specifications or documentation, modification of the Product by anyone other than the relevant Supplier. If a Product fails to comply with the foregoing warranty, the relevant Supplier shall, at its option, either [***]such Product, or, in the event the foregoing options are not commercially practicable, [***]to the Company any amounts paid for the applicable Product. Without limiting the remedies specified in Article 8 and Section 9.2, this Section 6.1 states the exclusive remedy of the Company for failure of a Product to conform to the warranty provisions set forth in this Section 6.1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_6_2",
+   "label": "6.2",
+   "heading": "Disclaimer",
+   "parent": "c_Article_6",
+   "at": {
+    "start": 14889,
+    "end": 15207,
+    "quote": "6.2 Disclaimer   EXCEPT AS EXPRESSLY SET FORTH IN THIS ARTICLE 6, THE PARTIES MAKE NO WARRANTIES OR REPRESENTATIONS TO THE OTHER PARTIES AND EACH PARTY HEREBY DISCLAIMS ANY AND ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT AND FITNESS FOR A PARTICULAR PURPOSE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_7",
+   "label": "Article 7",
+   "heading": "TERM AND TERMINATION",
+   "at": {
+    "start": 15209,
+    "end": 15940,
+    "quote": "ARTICLE 7. TERM AND TERMINATION\n\n7.1 Term   This Agreement shall become effective as of the Effective Date and shall continue to be in full force and effect for so long as Photronics and DNP, or any of their Affiliates, each remains a Shareholder of the Company.\n\n7.2 Termination for Cause   A Party shall have the right to terminate its obligations under this Agreement if the other Party materially breaches this Agreement and fails to cure such breach within thirty (30) days after its receipt of written notice of the breach specifying such default.\n\n7.3 Survival   Article 6 (for the duration of the applicable warranty period), Article 7, Article 8 and Article 9 shall survive any termination or expiration of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7_1",
+   "label": "7.1",
+   "heading": "Term",
+   "parent": "c_Article_7",
+   "at": {
+    "start": 15242,
+    "end": 15471,
+    "quote": "7.1 Term   This Agreement shall become effective as of the Effective Date and shall continue to be in full force and effect for so long as Photronics and DNP, or any of their Affiliates, each remains a Shareholder of the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7_2",
+   "label": "7.2",
+   "heading": "Termination for Cause",
+   "parent": "c_Article_7",
+   "at": {
+    "start": 15473,
+    "end": 15762,
+    "quote": "7.2 Termination for Cause   A Party shall have the right to terminate its obligations under this Agreement if the other Party materially breaches this Agreement and fails to cure such breach within thirty (30) days after its receipt of written notice of the breach specifying such default."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7_3",
+   "label": "7.3",
+   "heading": "Survival",
+   "parent": "c_Article_7",
+   "at": {
+    "start": 15764,
+    "end": 15940,
+    "quote": "7.3 Survival   Article 6 (for the duration of the applicable warranty period), Article 7, Article 8 and Article 9 shall survive any termination or expiration of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_8",
+   "label": "Article 8",
+   "heading": "INDEMNIFICATION",
+   "at": {
+    "start": 15942,
+    "end": 19116,
+    "quote": "ARTICLE 8. INDEMNIFICATION\n\n8.1 Indemnification by the Suppliers   Each of the Suppliers shall, with respect to Products supplied by such Supplier, defend, indemnify and hold harmless the Company from and against any third party claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement (if negotiated and approved by the relevant Supplier), damages and liability to the extent arising from a claim (a) alleging that a Product infringes or misappropriates any Intellectual Property Rights, or (b) arising under products liability theory from a manufacturing defect, and shall pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the relevant Supplier arising from such claims.  The foregoing indemnity does not cover claims that solely arise from (i) the modification of the Product by any party other than the relevant Supplier, (ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the relevant Supplier, or (iii) the fault of the Company.\n\n6\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n8.2 Indemnification by the Company   Other than claims for which the Suppliers are obligated to indemnify the Company under Section 8.1, the Company shall defend, indemnify and hold harmless the Suppliers from and against any third party claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement (if negotiated and approved by the Company), damages and liability to the extent arising from a claim (a) alleging that a Product supplied by such Supplier infringes or misappropriates any Intellectual Property Rights, or (b) arising under products liability theory from a manufacturing defect, and shall pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the Company arising from such claims. The foregoing indemnity does not cover claims that solely arise from (i) the modification of the Product by any party other than the Company, or (ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the Company.\n\n8.3 Procedure   The Party seeking indemnification hereunder (the \"Indemnified Party\") agrees to promptly inform the other Party (the \"Indemnifying Party\") in writing of such claim and furnish a copy of each communication, notice or other action relating to the claim and the alleged infringement. The Indemnified Party shall permit the Indemnifying Party to have sole control over the defense and negotiations for a settlement or compromise, provided that the Indemnifying Party may not settle or compromise a claim in a manner that imposes or purports to impose any liability or obligations on the Indemnified Party without obtaining the Indemnified Party's prior written consent. The Indemnified Party agrees to give all reasonable authority, information and assistance necessary to defend or settle such suit or proceeding at the Indemnifying Party's reasonable request and at the Indemnifying Party's expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_1",
+   "label": "8.1",
+   "heading": "Indemnification by the Suppliers",
+   "parent": "c_Article_8",
+   "at": {
+    "start": 15970,
+    "end": 17111,
+    "quote": "8.1 Indemnification by the Suppliers   Each of the Suppliers shall, with respect to Products supplied by such Supplier, defend, indemnify and hold harmless the Company from and against any third party claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement (if negotiated and approved by the relevant Supplier), damages and liability to the extent arising from a claim (a) alleging that a Product infringes or misappropriates any Intellectual Property Rights, or (b) arising under products liability theory from a manufacturing defect, and shall pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the relevant Supplier arising from such claims.  The foregoing indemnity does not cover claims that solely arise from (i) the modification of the Product by any party other than the relevant Supplier, (ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the relevant Supplier, or (iii) the fault of the Company.\n\n6\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_1_a",
+   "label": "8.1(a)",
+   "parent": "c_8_1",
+   "at": {
+    "start": 16403,
+    "end": 16496,
+    "quote": "(a) alleging that a Product infringes or misappropriates any Intellectual Property Rights, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_1_b",
+   "label": "8.1(b)",
+   "parent": "c_8_1",
+   "at": {
+    "start": 16497,
+    "end": 16796,
+    "quote": "(b) arising under products liability theory from a manufacturing defect, and shall pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the relevant Supplier arising from such claims.  The foregoing indemnity does not cover claims that solely arise from"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_1_i",
+   "label": "8.1(i)",
+   "parent": "c_8_1",
+   "at": {
+    "start": 16797,
+    "end": 16879,
+    "quote": "(i) the modification of the Product by any party other than the relevant Supplier,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_1_ii",
+   "label": "8.1(ii)",
+   "parent": "c_8_1",
+   "at": {
+    "start": 16880,
+    "end": 17032,
+    "quote": "(ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the relevant Supplier, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_1_iii",
+   "label": "8.1(iii)",
+   "parent": "c_8_1",
+   "at": {
+    "start": 17033,
+    "end": 17111,
+    "quote": "(iii) the fault of the Company.\n\n6\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_2",
+   "label": "8.2",
+   "heading": "Indemnification by the Company",
+   "parent": "c_Article_8",
+   "at": {
+    "start": 17117,
+    "end": 18201,
+    "quote": "8.2 Indemnification by the Company   Other than claims for which the Suppliers are obligated to indemnify the Company under Section 8.1, the Company shall defend, indemnify and hold harmless the Suppliers from and against any third party claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement (if negotiated and approved by the Company), damages and liability to the extent arising from a claim (a) alleging that a Product supplied by such Supplier infringes or misappropriates any Intellectual Property Rights, or (b) arising under products liability theory from a manufacturing defect, and shall pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the Company arising from such claims. The foregoing indemnity does not cover claims that solely arise from (i) the modification of the Product by any party other than the Company, or (ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_2_a",
+   "label": "8.2(a)",
+   "parent": "c_8_2",
+   "at": {
+    "start": 17577,
+    "end": 17696,
+    "quote": "(a) alleging that a Product supplied by such Supplier infringes or misappropriates any Intellectual Property Rights, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_2_b",
+   "label": "8.2(b)",
+   "parent": "c_8_2",
+   "at": {
+    "start": 17697,
+    "end": 17985,
+    "quote": "(b) arising under products liability theory from a manufacturing defect, and shall pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the Company arising from such claims. The foregoing indemnity does not cover claims that solely arise from"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_2_i",
+   "label": "8.2(i)",
+   "parent": "c_8_2",
+   "at": {
+    "start": 17986,
+    "end": 18061,
+    "quote": "(i) the modification of the Product by any party other than the Company, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_2_ii",
+   "label": "8.2(ii)",
+   "parent": "c_8_2",
+   "at": {
+    "start": 18062,
+    "end": 18201,
+    "quote": "(ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8_3",
+   "label": "8.3",
+   "heading": "Procedure",
+   "parent": "c_Article_8",
+   "at": {
+    "start": 18203,
+    "end": 19116,
+    "quote": "8.3 Procedure   The Party seeking indemnification hereunder (the \"Indemnified Party\") agrees to promptly inform the other Party (the \"Indemnifying Party\") in writing of such claim and furnish a copy of each communication, notice or other action relating to the claim and the alleged infringement. The Indemnified Party shall permit the Indemnifying Party to have sole control over the defense and negotiations for a settlement or compromise, provided that the Indemnifying Party may not settle or compromise a claim in a manner that imposes or purports to impose any liability or obligations on the Indemnified Party without obtaining the Indemnified Party's prior written consent. The Indemnified Party agrees to give all reasonable authority, information and assistance necessary to defend or settle such suit or proceeding at the Indemnifying Party's reasonable request and at the Indemnifying Party's expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_9",
+   "label": "Article 9",
+   "heading": "LIABILITY AND REMEDY",
+   "at": {
+    "start": 19118,
+    "end": 21522,
+    "quote": "ARTICLE 9. LIABILITY AND REMEDY\n\n9.1 Limited Liability   EXCEPT FOR LIABILITY ARISING FROM BREACHES OF A PARTY'S CONFIDENTIALITY OBLIGATIONS CONTAINED IN THE NON-DISCLOSURE CLAUSE IN SECTION 12.17 OF THE CHINA JV OPERATING AGREEMENT, BREACHES OF LICENSE GRANTS CONTAINED HEREIN, AND EXCEPT FOR AMOUNTS PAYABLE TO THIRD PARTIES TO FULFILL INDEMNITY OBLIGATIONS DESCRIBED IN ARTICLE 8, (A) IN NO EVENT SHALL ANY PARTY HAVE ANY LIABILITY TO THE OTHERS, OR TO ANY PARTY CLAIMING THROUGH OR UNDER THE OTHER, FOR ANY LOST PROFITS, ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES OF ANY KIND IN ANY WAY ARISING OUT OF OR RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES; AND (B) IN NO EVENT SHALL A PARTY'S CUMULATIVE LIABILITY ARISING OUT OF THIS AGREEMENT EXCEED THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY SUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH HEREUNDER PURSUANT TO THIS AGREEMENT DURING THE TWELVE (12) MONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT FOR WHICH A PARTY RECOVERS DAMAGES HEREUNDER. THESE LIMITATIONS SHALL APPLY NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY REMEDY. THE PARTIES ACKNOWLEDGE AND AGREE THAT THIS ARTICLE 9 IS AN ESSENTIAL ELEMENT OF THE BARGAIN AND ABSENT THIS ARTICLE 9 THE ECONOMIC AND OTHER TERMS OF THIS AGREEMENT WOULD BE SUBSTANTIALLY DIFFERENT.\n\n7\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\n9.2 Remedies   Notwithstanding anything stated to the contrary in this Agreement, the Parties acknowledge that any breach of Section 2.5 [***]of this Agreement and/or the non-disclosure clause in Section 12.17 of the China JV Operating Agreement by a Party would cause irreparable harm to the other Parties, and that the damages arising from any such breach would be difficult or impossible to ascertain. As such, the Parties agree that a Party shall be entitled to injunctive relief and other equitable remedies in the event of any breach or threatened breach of Section 2.5 of this Agreement and/or the non-disclosure clause in Section 12.17 of the China JV Operating Agreement. Such injunctive or other equitable relief shall be in addition to, and not in lieu of, any other remedies that may be available to that Party. The Parties shall be entitled reasonable attorney fees and costs of enforcement of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_9_1",
+   "label": "9.1",
+   "heading": "Limited Liability",
+   "parent": "c_Article_9",
+   "at": {
+    "start": 19151,
+    "end": 20594,
+    "quote": "9.1 Limited Liability   EXCEPT FOR LIABILITY ARISING FROM BREACHES OF A PARTY'S CONFIDENTIALITY OBLIGATIONS CONTAINED IN THE NON-DISCLOSURE CLAUSE IN SECTION 12.17 OF THE CHINA JV OPERATING AGREEMENT, BREACHES OF LICENSE GRANTS CONTAINED HEREIN, AND EXCEPT FOR AMOUNTS PAYABLE TO THIRD PARTIES TO FULFILL INDEMNITY OBLIGATIONS DESCRIBED IN ARTICLE 8, (A) IN NO EVENT SHALL ANY PARTY HAVE ANY LIABILITY TO THE OTHERS, OR TO ANY PARTY CLAIMING THROUGH OR UNDER THE OTHER, FOR ANY LOST PROFITS, ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES OF ANY KIND IN ANY WAY ARISING OUT OF OR RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES; AND (B) IN NO EVENT SHALL A PARTY'S CUMULATIVE LIABILITY ARISING OUT OF THIS AGREEMENT EXCEED THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY SUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH HEREUNDER PURSUANT TO THIS AGREEMENT DURING THE TWELVE (12) MONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT FOR WHICH A PARTY RECOVERS DAMAGES HEREUNDER. THESE LIMITATIONS SHALL APPLY NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY REMEDY. THE PARTIES ACKNOWLEDGE AND AGREE THAT THIS ARTICLE 9 IS AN ESSENTIAL ELEMENT OF THE BARGAIN AND ABSENT THIS ARTICLE 9 THE ECONOMIC AND OTHER TERMS OF THIS AGREEMENT WOULD BE SUBSTANTIALLY DIFFERENT.\n\n7\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_9_1_A",
+   "label": "9.1(A)",
+   "parent": "c_9_1",
+   "at": {
+    "start": 19502,
+    "end": 19895,
+    "quote": "(A) IN NO EVENT SHALL ANY PARTY HAVE ANY LIABILITY TO THE OTHERS, OR TO ANY PARTY CLAIMING THROUGH OR UNDER THE OTHER, FOR ANY LOST PROFITS, ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES OF ANY KIND IN ANY WAY ARISING OUT OF OR RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES; AND"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_9_1_B",
+   "label": "9.1(B)",
+   "parent": "c_9_1",
+   "at": {
+    "start": 19896,
+    "end": 20594,
+    "quote": "(B) IN NO EVENT SHALL A PARTY'S CUMULATIVE LIABILITY ARISING OUT OF THIS AGREEMENT EXCEED THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY SUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH HEREUNDER PURSUANT TO THIS AGREEMENT DURING THE TWELVE (12) MONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT FOR WHICH A PARTY RECOVERS DAMAGES HEREUNDER. THESE LIMITATIONS SHALL APPLY NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY REMEDY. THE PARTIES ACKNOWLEDGE AND AGREE THAT THIS ARTICLE 9 IS AN ESSENTIAL ELEMENT OF THE BARGAIN AND ABSENT THIS ARTICLE 9 THE ECONOMIC AND OTHER TERMS OF THIS AGREEMENT WOULD BE SUBSTANTIALLY DIFFERENT.\n\n7\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_9_2",
+   "label": "9.2",
+   "heading": "Remedies",
+   "parent": "c_Article_9",
+   "at": {
+    "start": 20600,
+    "end": 21522,
+    "quote": "9.2 Remedies   Notwithstanding anything stated to the contrary in this Agreement, the Parties acknowledge that any breach of Section 2.5 [***]of this Agreement and/or the non-disclosure clause in Section 12.17 of the China JV Operating Agreement by a Party would cause irreparable harm to the other Parties, and that the damages arising from any such breach would be difficult or impossible to ascertain. As such, the Parties agree that a Party shall be entitled to injunctive relief and other equitable remedies in the event of any breach or threatened breach of Section 2.5 of this Agreement and/or the non-disclosure clause in Section 12.17 of the China JV Operating Agreement. Such injunctive or other equitable relief shall be in addition to, and not in lieu of, any other remedies that may be available to that Party. The Parties shall be entitled reasonable attorney fees and costs of enforcement of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Article_10",
+   "label": "Article 10",
+   "heading": "OTHER ARRANGEMENT",
+   "at": {
+    "start": 21524,
+    "end": 21662,
+    "quote": "ARTICLE 10. OTHER ARRANGEMENT\n\n[***][***].\n\n(Signature Page Follows)\n\n8\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017\n\n\n\n\n\nExecution Version"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Schedule_1",
+   "label": "Schedule 1",
+   "heading": "Definitions",
+   "at": {
+    "start": 22158,
+    "end": 24923,
+    "quote": "Schedule 1\n\nDefinitions\n\nCapitalized words and phrases used and not otherwise defined elsewhere in this Agreement shall have the following meanings:\n\n1. \"Affiliate\" of a Person means any other Person which, directly or indirectly, controls, is controlled by, or is under common control with, such Person. The term \"control\" (including, with correlative meaning, the terms \"controlled by\" and \"under common control with\"), as used with respect to any Person, means the possession, directly or indirectly, of the power to direct or cause the direction of the management and policies of such Person, whether through the ownership of voting securities, by contract or otherwise. A Person shall be deemed an Affiliate of another Person only so long as such control relationship exists.\n\n2. \"Applicable Currency\" means (i) for payments in relation to Photronics, U.S. Dollars, (ii) for payments in relation to DNP, U.S. Dollars, and (iii) for payments in relation to PDMC, US Dollars.\n\n3. \"Delivery Term\" means DDP (Incoterms 2010) at delivery point in China. The Delivery Term may be otherwise determined by the Company and the Supplier in the Purchase Order where delivery point is other place than China.\n\n4. [***].\n\n5. \"Intellectual Property Rights\" means all rights in and to (a) U.S. and foreign patents and patent applications, including all divisions, substitutions, continuations, continuations-in-part, and any reissues, re-examinations and extensions thereof, (b) copyrights and other rights in works of authorship, (c) unpatented inventions, trade secrets, data, processes, or materials, (d) mask work rights, and (e) other intellectual property or proprietary rights of any kind now known or hereafter recognized in any jurisdiction, but excluding trademarks, service marks, trade names, trade dress, domain names, logos and similar rights, and the goodwill associated therewith.\n\n6. [***].\n\n7. [***].\n\n8. [***].\n\n9. [***].\n\n10. [***].   11. \"Product\" means photolithographic integrated circuit photomasks for [***] and related services.\n\n12. \"Purchase Order\" means any of the following (a) a written purchase order issued to the Company by third party buyers for the purchase of certain Products; (b) a written purchase order issued by the Company to a Supplier for a quantity of the Product.\n\n13. \"Warranty Period\" means a period of [***]from the relevant Supplier's shipment of the Product.   *** Confidential treatment has been requested by Photronics, Inc. for redacted portions of this exhibit. This copy omits the information subject to the confidentiality request. Omissions are designated as [***]. A complete version of this exhibit has been provided separately to the Securities and Exchange Commission.\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_1",
+   "label": "1",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 22308,
+    "end": 22938,
+    "quote": "1. \"Affiliate\" of a Person means any other Person which, directly or indirectly, controls, is controlled by, or is under common control with, such Person. The term \"control\" (including, with correlative meaning, the terms \"controlled by\" and \"under common control with\"), as used with respect to any Person, means the possession, directly or indirectly, of the power to direct or cause the direction of the management and policies of such Person, whether through the ownership of voting securities, by contract or otherwise. A Person shall be deemed an Affiliate of another Person only so long as such control relationship exists."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2",
+   "label": "2",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 22940,
+    "end": 23136,
+    "quote": "2. \"Applicable Currency\" means (i) for payments in relation to Photronics, U.S. Dollars, (ii) for payments in relation to DNP, U.S. Dollars, and (iii) for payments in relation to PDMC, US Dollars."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_i",
+   "label": "2(i)",
+   "parent": "c_2",
+   "at": {
+    "start": 22971,
+    "end": 23028,
+    "quote": "(i) for payments in relation to Photronics, U.S. Dollars,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_ii",
+   "label": "2(ii)",
+   "parent": "c_2",
+   "at": {
+    "start": 23029,
+    "end": 23084,
+    "quote": "(ii) for payments in relation to DNP, U.S. Dollars, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2_iii",
+   "label": "2(iii)",
+   "parent": "c_2",
+   "at": {
+    "start": 23085,
+    "end": 23136,
+    "quote": "(iii) for payments in relation to PDMC, US Dollars."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_3",
+   "label": "3",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 23138,
+    "end": 23359,
+    "quote": "3. \"Delivery Term\" means DDP (Incoterms 2010) at delivery point in China. The Delivery Term may be otherwise determined by the Company and the Supplier in the Purchase Order where delivery point is other place than China."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_4",
+   "label": "4",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 23361,
+    "end": 23370,
+    "quote": "4. [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5",
+   "label": "5",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 23372,
+    "end": 24044,
+    "quote": "5. \"Intellectual Property Rights\" means all rights in and to (a) U.S. and foreign patents and patent applications, including all divisions, substitutions, continuations, continuations-in-part, and any reissues, re-examinations and extensions thereof, (b) copyrights and other rights in works of authorship, (c) unpatented inventions, trade secrets, data, processes, or materials, (d) mask work rights, and (e) other intellectual property or proprietary rights of any kind now known or hereafter recognized in any jurisdiction, but excluding trademarks, service marks, trade names, trade dress, domain names, logos and similar rights, and the goodwill associated therewith."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_a",
+   "label": "5(a)",
+   "parent": "c_5",
+   "at": {
+    "start": 23433,
+    "end": 23622,
+    "quote": "(a) U.S. and foreign patents and patent applications, including all divisions, substitutions, continuations, continuations-in-part, and any reissues, re-examinations and extensions thereof,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b",
+   "label": "5(b)",
+   "parent": "c_5",
+   "at": {
+    "start": 23623,
+    "end": 23678,
+    "quote": "(b) copyrights and other rights in works of authorship,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_c",
+   "label": "5(c)",
+   "parent": "c_5",
+   "at": {
+    "start": 23679,
+    "end": 23751,
+    "quote": "(c) unpatented inventions, trade secrets, data, processes, or materials,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_d",
+   "label": "5(d)",
+   "parent": "c_5",
+   "at": {
+    "start": 23752,
+    "end": 23777,
+    "quote": "(d) mask work rights, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_e",
+   "label": "5(e)",
+   "parent": "c_5",
+   "at": {
+    "start": 23778,
+    "end": 24044,
+    "quote": "(e) other intellectual property or proprietary rights of any kind now known or hereafter recognized in any jurisdiction, but excluding trademarks, service marks, trade names, trade dress, domain names, logos and similar rights, and the goodwill associated therewith."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_6",
+   "label": "6",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24046,
+    "end": 24055,
+    "quote": "6. [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7",
+   "label": "7",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24057,
+    "end": 24066,
+    "quote": "7. [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8",
+   "label": "8",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24068,
+    "end": 24077,
+    "quote": "8. [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_9",
+   "label": "9",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24079,
+    "end": 24088,
+    "quote": "9. [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_10",
+   "label": "10",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24090,
+    "end": 24100,
+    "quote": "10. [***]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_11",
+   "label": "11",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24103,
+    "end": 24202,
+    "quote": "11. \"Product\" means photolithographic integrated circuit photomasks for [***] and related services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_12",
+   "label": "12",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24204,
+    "end": 24458,
+    "quote": "12. \"Purchase Order\" means any of the following (a) a written purchase order issued to the Company by third party buyers for the purchase of certain Products; (b) a written purchase order issued by the Company to a Supplier for a quantity of the Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_12_a",
+   "label": "12(a)",
+   "parent": "c_12",
+   "at": {
+    "start": 24252,
+    "end": 24362,
+    "quote": "(a) a written purchase order issued to the Company by third party buyers for the purchase of certain Products;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_12_b",
+   "label": "12(b)",
+   "parent": "c_12",
+   "at": {
+    "start": 24363,
+    "end": 24458,
+    "quote": "(b) a written purchase order issued by the Company to a Supplier for a quantity of the Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_13",
+   "label": "13",
+   "parent": "c_Schedule_1",
+   "at": {
+    "start": 24460,
+    "end": 24923,
+    "quote": "13. \"Warranty Period\" means a period of [***]from the relevant Supplier's shipment of the Product.   *** Confidential treatment has been requested by Photronics, Inc. for redacted portions of this exhibit. This copy omits the information subject to the confidentiality request. Omissions are designated as [***]. A complete version of this exhibit has been provided separately to the Securities and Exchange Commission.\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Schedule_2",
+   "label": "Schedule 2",
+   "heading": "Product Prices",
+   "at": {
+    "start": 24929,
+    "end": 25392,
+    "quote": "Schedule 2\n\nProduct Prices\n\nThe prices for each Product outsourced to the Suppliers shall be [***].\n\n*** Confidential treatment has been requested by Photronics, Inc. for redacted portions of this exhibit. This copy omits the information subject to the confidentiality request. Omissions are designated as [***]. A complete version of this exhibit has been provided separately to the Securities and Exchange Commission.\n\nSource: PHOTRONICS INC, 10-Q/A, 12/19/2017"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Photronics, Inc.",
+   "kind": "company",
+   "role": "Photronics",
+   "aliases": [
+    "Photronics",
+    "PHOTRONICS, INC.",
+    "PHOTRONICS INC"
+   ],
+   "at": {
+    "start": 178,
+    "end": 194,
+    "quote": "Photronics, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 178,
+     "end": 194,
+     "quote": "Photronics, Inc."
+    },
+    {
+     "start": 310,
+     "end": 320,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1064,
+     "end": 1074,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1425,
+     "end": 1435,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1761,
+     "end": 1771,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1862,
+     "end": 1872,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1941,
+     "end": 1951,
+     "quote": "Photronics"
+    },
+    {
+     "start": 2827,
+     "end": 2841,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 4505,
+     "end": 4519,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 7561,
+     "end": 7575,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 11774,
+     "end": 11788,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 13786,
+     "end": 13800,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 15381,
+     "end": 15391,
+     "quote": "Photronics"
+    },
+    {
+     "start": 17077,
+     "end": 17091,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 20560,
+     "end": 20574,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 21605,
+     "end": 21619,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 21784,
+     "end": 21800,
+     "quote": "PHOTRONICS, INC."
+    },
+    {
+     "start": 22118,
+     "end": 22132,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 23003,
+     "end": 23013,
+     "quote": "Photronics"
+    },
+    {
+     "start": 24610,
+     "end": 24626,
+     "quote": "Photronics, Inc."
+    },
+    {
+     "start": 24889,
+     "end": 24903,
+     "quote": "PHOTRONICS INC"
+    },
+    {
+     "start": 25079,
+     "end": 25095,
+     "quote": "Photronics, Inc."
+    },
+    {
+     "start": 25358,
+     "end": 25372,
+     "quote": "PHOTRONICS INC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Dai Nippon Printing Co., Ltd.",
+   "kind": "company",
+   "role": "DNP",
+   "aliases": [
+    "DNP",
+    "DAI NIPPON PRINTING CO., LTD."
+   ],
+   "at": {
+    "start": 325,
+    "end": 354,
+    "quote": "Dai Nippon Printing Co., Ltd."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 325,
+     "end": 354,
+     "quote": "Dai Nippon Printing Co., Ltd."
+    },
+    {
+     "start": 478,
+     "end": 481,
+     "quote": "DNP"
+    },
+    {
+     "start": 1079,
+     "end": 1082,
+     "quote": "DNP"
+    },
+    {
+     "start": 1440,
+     "end": 1443,
+     "quote": "DNP"
+    },
+    {
+     "start": 1776,
+     "end": 1779,
+     "quote": "DNP"
+    },
+    {
+     "start": 1877,
+     "end": 1880,
+     "quote": "DNP"
+    },
+    {
+     "start": 1956,
+     "end": 1959,
+     "quote": "DNP"
+    },
+    {
+     "start": 15396,
+     "end": 15399,
+     "quote": "DNP"
+    },
+    {
+     "start": 21844,
+     "end": 21873,
+     "quote": "DAI NIPPON PRINTING CO., LTD."
+    },
+    {
+     "start": 23062,
+     "end": 23065,
+     "quote": "DNP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Photronics DNP Photomask Corporation",
+   "kind": "company",
+   "role": "PDMC",
+   "aliases": [
+    "PDMC",
+    "Photronics DNP Mask Corporation"
+   ],
+   "at": {
+    "start": 486,
+    "end": 522,
+    "quote": "Photronics DNP Photomask Corporation"
+   },
+   "note": "Printed as 'Photronics DNP Mask Corporation' in the signature block",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 486,
+     "end": 522,
+     "quote": "Photronics DNP Photomask Corporation"
+    },
+    {
+     "start": 719,
+     "end": 723,
+     "quote": "PDMC"
+    },
+    {
+     "start": 1198,
+     "end": 1202,
+     "quote": "PDMC"
+    },
+    {
+     "start": 1837,
+     "end": 1841,
+     "quote": "PDMC"
+    },
+    {
+     "start": 4552,
+     "end": 4556,
+     "quote": "PDMC"
+    },
+    {
+     "start": 4693,
+     "end": 4697,
+     "quote": "PDMC"
+    },
+    {
+     "start": 21917,
+     "end": 21948,
+     "quote": "Photronics DNP Mask Corporation"
+    },
+    {
+     "start": 23119,
+     "end": 23123,
+     "quote": "PDMC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Xiamen American Japan Photronics Mask Co., Ltd.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Photronics DNP Mask Corporation Xiamen"
+   ],
+   "not_in": [
+    "Company Act"
+   ],
+   "at": {
+    "start": 732,
+    "end": 779,
+    "quote": "Xiamen American Japan Photronics Mask Co., Ltd."
+   },
+   "note": "Signs under a different name, 'Photronics DNP Mask Corporation Xiamen'",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 732,
+     "end": 779,
+     "quote": "Xiamen American Japan Photronics Mask Co., Ltd."
+    },
+    {
+     "start": 1044,
+     "end": 1051,
+     "quote": "Company"
+    },
+    {
+     "start": 1317,
+     "end": 1324,
+     "quote": "Company"
+    },
+    {
+     "start": 1584,
+     "end": 1591,
+     "quote": "Company"
+    },
+    {
+     "start": 1634,
+     "end": 1641,
+     "quote": "Company"
+    },
+    {
+     "start": 1932,
+     "end": 1939,
+     "quote": "Company"
+    },
+    {
+     "start": 2197,
+     "end": 2204,
+     "quote": "Company"
+    },
+    {
+     "start": 2257,
+     "end": 2264,
+     "quote": "Company"
+    },
+    {
+     "start": 2301,
+     "end": 2308,
+     "quote": "Company"
+    },
+    {
+     "start": 4042,
+     "end": 4049,
+     "quote": "Company"
+    },
+    {
+     "start": 4565,
+     "end": 4572,
+     "quote": "Company"
+    },
+    {
+     "start": 4706,
+     "end": 4713,
+     "quote": "Company"
+    },
+    {
+     "start": 5093,
+     "end": 5100,
+     "quote": "Company"
+    },
+    {
+     "start": 5248,
+     "end": 5255,
+     "quote": "Company"
+    },
+    {
+     "start": 5346,
+     "end": 5353,
+     "quote": "Company"
+    },
+    {
+     "start": 5669,
+     "end": 5676,
+     "quote": "Company"
+    },
+    {
+     "start": 5766,
+     "end": 5773,
+     "quote": "Company"
+    },
+    {
+     "start": 6258,
+     "end": 6265,
+     "quote": "Company"
+    },
+    {
+     "start": 6348,
+     "end": 6355,
+     "quote": "Company"
+    },
+    {
+     "start": 6455,
+     "end": 6462,
+     "quote": "Company"
+    },
+    {
+     "start": 6630,
+     "end": 6637,
+     "quote": "Company"
+    },
+    {
+     "start": 6645,
+     "end": 6652,
+     "quote": "Company"
+    },
+    {
+     "start": 6741,
+     "end": 6748,
+     "quote": "Company"
+    },
+    {
+     "start": 6867,
+     "end": 6874,
+     "quote": "Company"
+    },
+    {
+     "start": 7113,
+     "end": 7120,
+     "quote": "Company"
+    },
+    {
+     "start": 7196,
+     "end": 7203,
+     "quote": "Company"
+    },
+    {
+     "start": 7476,
+     "end": 7483,
+     "quote": "Company"
+    },
+    {
+     "start": 7790,
+     "end": 7797,
+     "quote": "Company"
+    },
+    {
+     "start": 7946,
+     "end": 7953,
+     "quote": "Company"
+    },
+    {
+     "start": 8252,
+     "end": 8259,
+     "quote": "Company"
+    },
+    {
+     "start": 8353,
+     "end": 8360,
+     "quote": "Company"
+    },
+    {
+     "start": 8442,
+     "end": 8449,
+     "quote": "Company"
+    },
+    {
+     "start": 8727,
+     "end": 8734,
+     "quote": "Company"
+    },
+    {
+     "start": 9236,
+     "end": 9243,
+     "quote": "Company"
+    },
+    {
+     "start": 9339,
+     "end": 9346,
+     "quote": "Company"
+    },
+    {
+     "start": 9365,
+     "end": 9372,
+     "quote": "Company"
+    },
+    {
+     "start": 9422,
+     "end": 9429,
+     "quote": "Company"
+    },
+    {
+     "start": 9604,
+     "end": 9611,
+     "quote": "Company"
+    },
+    {
+     "start": 9627,
+     "end": 9634,
+     "quote": "Company"
+    },
+    {
+     "start": 9814,
+     "end": 9821,
+     "quote": "Company"
+    },
+    {
+     "start": 10084,
+     "end": 10091,
+     "quote": "Company"
+    },
+    {
+     "start": 10217,
+     "end": 10224,
+     "quote": "Company"
+    },
+    {
+     "start": 10416,
+     "end": 10423,
+     "quote": "Company"
+    },
+    {
+     "start": 10518,
+     "end": 10525,
+     "quote": "Company"
+    },
+    {
+     "start": 10825,
+     "end": 10832,
+     "quote": "Company"
+    },
+    {
+     "start": 10903,
+     "end": 10910,
+     "quote": "Company"
+    },
+    {
+     "start": 10947,
+     "end": 10954,
+     "quote": "Company"
+    },
+    {
+     "start": 11017,
+     "end": 11024,
+     "quote": "Company"
+    },
+    {
+     "start": 11334,
+     "end": 11341,
+     "quote": "Company"
+    },
+    {
+     "start": 11593,
+     "end": 11600,
+     "quote": "Company"
+    },
+    {
+     "start": 11624,
+     "end": 11631,
+     "quote": "Company"
+    },
+    {
+     "start": 11642,
+     "end": 11649,
+     "quote": "Company"
+    },
+    {
+     "start": 12006,
+     "end": 12013,
+     "quote": "Company"
+    },
+    {
+     "start": 12130,
+     "end": 12137,
+     "quote": "Company"
+    },
+    {
+     "start": 12243,
+     "end": 12250,
+     "quote": "Company"
+    },
+    {
+     "start": 12458,
+     "end": 12465,
+     "quote": "Company"
+    },
+    {
+     "start": 12508,
+     "end": 12515,
+     "quote": "Company"
+    },
+    {
+     "start": 12732,
+     "end": 12739,
+     "quote": "Company"
+    },
+    {
+     "start": 13164,
+     "end": 13171,
+     "quote": "Company"
+    },
+    {
+     "start": 13269,
+     "end": 13276,
+     "quote": "Company"
+    },
+    {
+     "start": 13373,
+     "end": 13380,
+     "quote": "Company"
+    },
+    {
+     "start": 13497,
+     "end": 13504,
+     "quote": "Company"
+    },
+    {
+     "start": 14034,
+     "end": 14041,
+     "quote": "Company"
+    },
+    {
+     "start": 14611,
+     "end": 14618,
+     "quote": "Company"
+    },
+    {
+     "start": 14786,
+     "end": 14793,
+     "quote": "Company"
+    },
+    {
+     "start": 15463,
+     "end": 15470,
+     "quote": "Company"
+    },
+    {
+     "start": 16130,
+     "end": 16137,
+     "quote": "Company"
+    },
+    {
+     "start": 17056,
+     "end": 17063,
+     "quote": "Company"
+    },
+    {
+     "start": 17144,
+     "end": 17151,
+     "quote": "Company"
+    },
+    {
+     "start": 17227,
+     "end": 17234,
+     "quote": "Company"
+    },
+    {
+     "start": 17258,
+     "end": 17265,
+     "quote": "Company"
+    },
+    {
+     "start": 17510,
+     "end": 17517,
+     "quote": "Company"
+    },
+    {
+     "start": 17883,
+     "end": 17890,
+     "quote": "Company"
+    },
+    {
+     "start": 18050,
+     "end": 18057,
+     "quote": "Company"
+    },
+    {
+     "start": 18193,
+     "end": 18200,
+     "quote": "Company"
+    },
+    {
+     "start": 21994,
+     "end": 22032,
+     "quote": "Photronics DNP Mask Corporation Xiamen"
+    },
+    {
+     "start": 23265,
+     "end": 23272,
+     "quote": "Company"
+    },
+    {
+     "start": 24295,
+     "end": 24302,
+     "quote": "Company"
+    },
+    {
+     "start": 24406,
+     "end": 24413,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 93,
+    "end": 102,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 59,
+    "end": 85,
+    "quote": "This OUTSOURCING AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 93,
+     "end": 102,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2003,
+     "end": 2012,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2532,
+     "end": 2541,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2677,
+     "end": 2686,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2807,
+     "end": 2816,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3037,
+     "end": 3046,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3340,
+     "end": 3349,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5123,
+     "end": 5132,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6098,
+     "end": 6107,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6307,
+     "end": 6316,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7713,
+     "end": 7722,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8008,
+     "end": 8017,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8933,
+     "end": 8942,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10768,
+     "end": 10777,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12072,
+     "end": 12081,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12751,
+     "end": 12760,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15258,
+     "end": 15267,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15570,
+     "end": 15579,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15624,
+     "end": 15633,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15930,
+     "end": 15939,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20671,
+     "end": 20680,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20750,
+     "end": 20759,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21184,
+     "end": 21193,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21512,
+     "end": 21521,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21728,
+     "end": 21737,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22084,
+     "end": 22093,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22262,
+     "end": 22271,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 310,
+    "end": 320,
+    "quote": "Photronics"
+   },
+   "meaning": {
+    "start": 178,
+    "end": 194,
+    "quote": "Photronics, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 178,
+     "end": 188,
+     "quote": "Photronics"
+    },
+    {
+     "start": 310,
+     "end": 320,
+     "quote": "Photronics"
+    },
+    {
+     "start": 486,
+     "end": 496,
+     "quote": "Photronics"
+    },
+    {
+     "start": 754,
+     "end": 764,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1064,
+     "end": 1074,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1425,
+     "end": 1435,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1761,
+     "end": 1771,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1862,
+     "end": 1872,
+     "quote": "Photronics"
+    },
+    {
+     "start": 1941,
+     "end": 1951,
+     "quote": "Photronics"
+    },
+    {
+     "start": 15381,
+     "end": 15391,
+     "quote": "Photronics"
+    },
+    {
+     "start": 21917,
+     "end": 21927,
+     "quote": "Photronics"
+    },
+    {
+     "start": 21994,
+     "end": 22004,
+     "quote": "Photronics"
+    },
+    {
+     "start": 23003,
+     "end": 23013,
+     "quote": "Photronics"
+    },
+    {
+     "start": 24610,
+     "end": 24620,
+     "quote": "Photronics"
+    },
+    {
+     "start": 25079,
+     "end": 25089,
+     "quote": "Photronics"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 478,
+    "end": 481,
+    "quote": "DNP"
+   },
+   "meaning": {
+    "start": 325,
+    "end": 354,
+    "quote": "Dai Nippon Printing Co., Ltd."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 478,
+     "end": 481,
+     "quote": "DNP"
+    },
+    {
+     "start": 497,
+     "end": 500,
+     "quote": "DNP"
+    },
+    {
+     "start": 1079,
+     "end": 1082,
+     "quote": "DNP"
+    },
+    {
+     "start": 1440,
+     "end": 1443,
+     "quote": "DNP"
+    },
+    {
+     "start": 1776,
+     "end": 1779,
+     "quote": "DNP"
+    },
+    {
+     "start": 1877,
+     "end": 1880,
+     "quote": "DNP"
+    },
+    {
+     "start": 1956,
+     "end": 1959,
+     "quote": "DNP"
+    },
+    {
+     "start": 15396,
+     "end": 15399,
+     "quote": "DNP"
+    },
+    {
+     "start": 21928,
+     "end": 21931,
+     "quote": "DNP"
+    },
+    {
+     "start": 22005,
+     "end": 22008,
+     "quote": "DNP"
+    },
+    {
+     "start": 23062,
+     "end": 23065,
+     "quote": "DNP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 719,
+    "end": 723,
+    "quote": "PDMC"
+   },
+   "meaning": {
+    "start": 486,
+    "end": 522,
+    "quote": "Photronics DNP Photomask Corporation"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 719,
+     "end": 723,
+     "quote": "PDMC"
+    },
+    {
+     "start": 1198,
+     "end": 1202,
+     "quote": "PDMC"
+    },
+    {
+     "start": 1837,
+     "end": 1841,
+     "quote": "PDMC"
+    },
+    {
+     "start": 4552,
+     "end": 4556,
+     "quote": "PDMC"
+    },
+    {
+     "start": 4693,
+     "end": 4697,
+     "quote": "PDMC"
+    },
+    {
+     "start": 23119,
+     "end": 23123,
+     "quote": "PDMC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1044,
+    "end": 1051,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 732,
+    "end": 779,
+    "quote": "Xiamen American Japan Photronics Mask Co., Ltd."
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 583,
+     "end": 590,
+     "quote": "Company"
+    },
+    {
+     "start": 1044,
+     "end": 1051,
+     "quote": "Company"
+    },
+    {
+     "start": 1317,
+     "end": 1324,
+     "quote": "Company"
+    },
+    {
+     "start": 1584,
+     "end": 1591,
+     "quote": "Company"
+    },
+    {
+     "start": 1634,
+     "end": 1641,
+     "quote": "Company"
+    },
+    {
+     "start": 1932,
+     "end": 1939,
+     "quote": "Company"
+    },
+    {
+     "start": 2197,
+     "end": 2204,
+     "quote": "Company"
+    },
+    {
+     "start": 2257,
+     "end": 2264,
+     "quote": "Company"
+    },
+    {
+     "start": 2301,
+     "end": 2308,
+     "quote": "Company"
+    },
+    {
+     "start": 4042,
+     "end": 4049,
+     "quote": "Company"
+    },
+    {
+     "start": 4565,
+     "end": 4572,
+     "quote": "Company"
+    },
+    {
+     "start": 4706,
+     "end": 4713,
+     "quote": "Company"
+    },
+    {
+     "start": 5093,
+     "end": 5100,
+     "quote": "Company"
+    },
+    {
+     "start": 5248,
+     "end": 5255,
+     "quote": "Company"
+    },
+    {
+     "start": 5346,
+     "end": 5353,
+     "quote": "Company"
+    },
+    {
+     "start": 5669,
+     "end": 5676,
+     "quote": "Company"
+    },
+    {
+     "start": 5766,
+     "end": 5773,
+     "quote": "Company"
+    },
+    {
+     "start": 6258,
+     "end": 6265,
+     "quote": "Company"
+    },
+    {
+     "start": 6348,
+     "end": 6355,
+     "quote": "Company"
+    },
+    {
+     "start": 6455,
+     "end": 6462,
+     "quote": "Company"
+    },
+    {
+     "start": 6630,
+     "end": 6637,
+     "quote": "Company"
+    },
+    {
+     "start": 6645,
+     "end": 6652,
+     "quote": "Company"
+    },
+    {
+     "start": 6741,
+     "end": 6748,
+     "quote": "Company"
+    },
+    {
+     "start": 6867,
+     "end": 6874,
+     "quote": "Company"
+    },
+    {
+     "start": 7113,
+     "end": 7120,
+     "quote": "Company"
+    },
+    {
+     "start": 7196,
+     "end": 7203,
+     "quote": "Company"
+    },
+    {
+     "start": 7476,
+     "end": 7483,
+     "quote": "Company"
+    },
+    {
+     "start": 7790,
+     "end": 7797,
+     "quote": "Company"
+    },
+    {
+     "start": 7946,
+     "end": 7953,
+     "quote": "Company"
+    },
+    {
+     "start": 8252,
+     "end": 8259,
+     "quote": "Company"
+    },
+    {
+     "start": 8353,
+     "end": 8360,
+     "quote": "Company"
+    },
+    {
+     "start": 8442,
+     "end": 8449,
+     "quote": "Company"
+    },
+    {
+     "start": 8727,
+     "end": 8734,
+     "quote": "Company"
+    },
+    {
+     "start": 9236,
+     "end": 9243,
+     "quote": "Company"
+    },
+    {
+     "start": 9339,
+     "end": 9346,
+     "quote": "Company"
+    },
+    {
+     "start": 9365,
+     "end": 9372,
+     "quote": "Company"
+    },
+    {
+     "start": 9422,
+     "end": 9429,
+     "quote": "Company"
+    },
+    {
+     "start": 9604,
+     "end": 9611,
+     "quote": "Company"
+    },
+    {
+     "start": 9627,
+     "end": 9634,
+     "quote": "Company"
+    },
+    {
+     "start": 9814,
+     "end": 9821,
+     "quote": "Company"
+    },
+    {
+     "start": 10084,
+     "end": 10091,
+     "quote": "Company"
+    },
+    {
+     "start": 10217,
+     "end": 10224,
+     "quote": "Company"
+    },
+    {
+     "start": 10416,
+     "end": 10423,
+     "quote": "Company"
+    },
+    {
+     "start": 10518,
+     "end": 10525,
+     "quote": "Company"
+    },
+    {
+     "start": 10825,
+     "end": 10832,
+     "quote": "Company"
+    },
+    {
+     "start": 10903,
+     "end": 10910,
+     "quote": "Company"
+    },
+    {
+     "start": 10947,
+     "end": 10954,
+     "quote": "Company"
+    },
+    {
+     "start": 11017,
+     "end": 11024,
+     "quote": "Company"
+    },
+    {
+     "start": 11334,
+     "end": 11341,
+     "quote": "Company"
+    },
+    {
+     "start": 11593,
+     "end": 11600,
+     "quote": "Company"
+    },
+    {
+     "start": 11624,
+     "end": 11631,
+     "quote": "Company"
+    },
+    {
+     "start": 11642,
+     "end": 11649,
+     "quote": "Company"
+    },
+    {
+     "start": 12006,
+     "end": 12013,
+     "quote": "Company"
+    },
+    {
+     "start": 12130,
+     "end": 12137,
+     "quote": "Company"
+    },
+    {
+     "start": 12243,
+     "end": 12250,
+     "quote": "Company"
+    },
+    {
+     "start": 12458,
+     "end": 12465,
+     "quote": "Company"
+    },
+    {
+     "start": 12508,
+     "end": 12515,
+     "quote": "Company"
+    },
+    {
+     "start": 12732,
+     "end": 12739,
+     "quote": "Company"
+    },
+    {
+     "start": 13164,
+     "end": 13171,
+     "quote": "Company"
+    },
+    {
+     "start": 13269,
+     "end": 13276,
+     "quote": "Company"
+    },
+    {
+     "start": 13373,
+     "end": 13380,
+     "quote": "Company"
+    },
+    {
+     "start": 13497,
+     "end": 13504,
+     "quote": "Company"
+    },
+    {
+     "start": 14034,
+     "end": 14041,
+     "quote": "Company"
+    },
+    {
+     "start": 14611,
+     "end": 14618,
+     "quote": "Company"
+    },
+    {
+     "start": 14786,
+     "end": 14793,
+     "quote": "Company"
+    },
+    {
+     "start": 15463,
+     "end": 15470,
+     "quote": "Company"
+    },
+    {
+     "start": 16130,
+     "end": 16137,
+     "quote": "Company"
+    },
+    {
+     "start": 17056,
+     "end": 17063,
+     "quote": "Company"
+    },
+    {
+     "start": 17144,
+     "end": 17151,
+     "quote": "Company"
+    },
+    {
+     "start": 17227,
+     "end": 17234,
+     "quote": "Company"
+    },
+    {
+     "start": 17258,
+     "end": 17265,
+     "quote": "Company"
+    },
+    {
+     "start": 17510,
+     "end": 17517,
+     "quote": "Company"
+    },
+    {
+     "start": 17883,
+     "end": 17890,
+     "quote": "Company"
+    },
+    {
+     "start": 18050,
+     "end": 18057,
+     "quote": "Company"
+    },
+    {
+     "start": 18193,
+     "end": 18200,
+     "quote": "Company"
+    },
+    {
+     "start": 23265,
+     "end": 23272,
+     "quote": "Company"
+    },
+    {
+     "start": 24295,
+     "end": 24302,
+     "quote": "Company"
+    },
+    {
+     "start": 24406,
+     "end": 24413,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1116,
+    "end": 1127,
+    "quote": "Shareholder"
+   },
+   "meaning": {
+    "start": 1056,
+    "end": 1082,
+    "quote": "Each of Photronics and DNP"
+   },
+   "uses": [
+    {
+     "start": 1116,
+     "end": 1127,
+     "quote": "Shareholder"
+    },
+    {
+     "start": 8782,
+     "end": 8793,
+     "quote": "Shareholder"
+    },
+    {
+     "start": 8821,
+     "end": 8832,
+     "quote": "Shareholder"
+    },
+    {
+     "start": 15444,
+     "end": 15455,
+     "quote": "Shareholder"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1154,
+    "end": 1166,
+    "quote": "Shareholders"
+   },
+   "meaning": {
+    "start": 1056,
+    "end": 1082,
+    "quote": "Each of Photronics and DNP"
+   },
+   "uses": [
+    {
+     "start": 1154,
+     "end": 1166,
+     "quote": "Shareholders"
+    },
+    {
+     "start": 1181,
+     "end": 1193,
+     "quote": "Shareholders"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1236,
+    "end": 1244,
+    "quote": "Supplier"
+   },
+   "meaning": {
+    "start": 1169,
+    "end": 1202,
+    "quote": "each of the Shareholders and PDMC"
+   },
+   "uses": [
+    {
+     "start": 1236,
+     "end": 1244,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5264,
+     "end": 5272,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6272,
+     "end": 6280,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6931,
+     "end": 6939,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7361,
+     "end": 7369,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7438,
+     "end": 7446,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7915,
+     "end": 7923,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8177,
+     "end": 8185,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8387,
+     "end": 8395,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8664,
+     "end": 8672,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8951,
+     "end": 8959,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9072,
+     "end": 9080,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9127,
+     "end": 9135,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9212,
+     "end": 9220,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9587,
+     "end": 9595,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9787,
+     "end": 9795,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9877,
+     "end": 9885,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11070,
+     "end": 11078,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11414,
+     "end": 11422,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11554,
+     "end": 11562,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11699,
+     "end": 11707,
+     "quote": "Supplier"
+    },
+    {
+     "start": 14017,
+     "end": 14025,
+     "quote": "Supplier"
+    },
+    {
+     "start": 14388,
+     "end": 14396,
+     "quote": "Supplier"
+    },
+    {
+     "start": 14469,
+     "end": 14477,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16080,
+     "end": 16088,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16335,
+     "end": 16343,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16692,
+     "end": 16700,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16870,
+     "end": 16878,
+     "quote": "Supplier"
+    },
+    {
+     "start": 17020,
+     "end": 17028,
+     "quote": "Supplier"
+    },
+    {
+     "start": 17622,
+     "end": 17630,
+     "quote": "Supplier"
+    },
+    {
+     "start": 23281,
+     "end": 23289,
+     "quote": "Supplier"
+    },
+    {
+     "start": 24419,
+     "end": 24427,
+     "quote": "Supplier"
+    },
+    {
+     "start": 24523,
+     "end": 24531,
+     "quote": "Supplier"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1271,
+    "end": 1280,
+    "quote": "Suppliers"
+   },
+   "meaning": {
+    "start": 1169,
+    "end": 1202,
+    "quote": "each of the Shareholders and PDMC"
+   },
+   "uses": [
+    {
+     "start": 1271,
+     "end": 1280,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 1299,
+     "end": 1308,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 4262,
+     "end": 4271,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 5026,
+     "end": 5035,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 5319,
+     "end": 5328,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 5447,
+     "end": 5456,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 6764,
+     "end": 6773,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 7003,
+     "end": 7012,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 7221,
+     "end": 7230,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 7631,
+     "end": 7640,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 8507,
+     "end": 8516,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 8975,
+     "end": 8984,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 9395,
+     "end": 9404,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 10847,
+     "end": 10856,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 11184,
+     "end": 11193,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 11256,
+     "end": 11265,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 11370,
+     "end": 11379,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 11751,
+     "end": 11760,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 11968,
+     "end": 11977,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 12045,
+     "end": 12054,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 12254,
+     "end": 12263,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 12441,
+     "end": 12450,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 12795,
+     "end": 12804,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 13226,
+     "end": 13235,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 13549,
+     "end": 13558,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 13619,
+     "end": 13628,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 13861,
+     "end": 13870,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 13902,
+     "end": 13911,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 15997,
+     "end": 16006,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 16021,
+     "end": 16030,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 17186,
+     "end": 17195,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 17312,
+     "end": 17321,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 25003,
+     "end": 25012,
+     "quote": "Suppliers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1358,
+    "end": 1363,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 1287,
+    "end": 1324,
+    "quote": "each of the Suppliers and the Company"
+   },
+   "uses": [
+    {
+     "start": 1358,
+     "end": 1363,
+     "quote": "Party"
+    },
+    {
+     "start": 15503,
+     "end": 15508,
+     "quote": "Party"
+    },
+    {
+     "start": 15593,
+     "end": 15598,
+     "quote": "Party"
+    },
+    {
+     "start": 18223,
+     "end": 18228,
+     "quote": "Party"
+    },
+    {
+     "start": 18325,
+     "end": 18330,
+     "quote": "Party"
+    },
+    {
+     "start": 20851,
+     "end": 20856,
+     "quote": "Party"
+    },
+    {
+     "start": 21039,
+     "end": 21044,
+     "quote": "Party"
+    },
+    {
+     "start": 21417,
+     "end": 21422,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1390,
+    "end": 1397,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 1287,
+    "end": 1324,
+    "quote": "each of the Suppliers and the Company"
+   },
+   "uses": [
+    {
+     "start": 1390,
+     "end": 1397,
+     "quote": "Parties"
+    },
+    {
+     "start": 1647,
+     "end": 1654,
+     "quote": "Parties"
+    },
+    {
+     "start": 2369,
+     "end": 2376,
+     "quote": "Parties"
+    },
+    {
+     "start": 3204,
+     "end": 3211,
+     "quote": "Parties"
+    },
+    {
+     "start": 3275,
+     "end": 3282,
+     "quote": "Parties"
+    },
+    {
+     "start": 3511,
+     "end": 3518,
+     "quote": "Parties"
+    },
+    {
+     "start": 3819,
+     "end": 3826,
+     "quote": "Parties"
+    },
+    {
+     "start": 4824,
+     "end": 4831,
+     "quote": "Parties"
+    },
+    {
+     "start": 4958,
+     "end": 4965,
+     "quote": "Parties"
+    },
+    {
+     "start": 6410,
+     "end": 6417,
+     "quote": "Parties"
+    },
+    {
+     "start": 10783,
+     "end": 10790,
+     "quote": "Parties"
+    },
+    {
+     "start": 11136,
+     "end": 11143,
+     "quote": "Parties"
+    },
+    {
+     "start": 11512,
+     "end": 11519,
+     "quote": "Parties"
+    },
+    {
+     "start": 20686,
+     "end": 20693,
+     "quote": "Parties"
+    },
+    {
+     "start": 20899,
+     "end": 20906,
+     "quote": "Parties"
+    },
+    {
+     "start": 21018,
+     "end": 21025,
+     "quote": "Parties"
+    },
+    {
+     "start": 21428,
+     "end": 21435,
+     "quote": "Parties"
+    },
+    {
+     "start": 21689,
+     "end": 21696,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2020,
+    "end": 2048,
+    "quote": "China JV Operating Agreement"
+   },
+   "meaning": {
+    "start": 1978,
+    "end": 2013,
+    "quote": "\"Joint Venture Operating Agreement\""
+   },
+   "uses": [
+    {
+     "start": 2020,
+     "end": 2048,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 2114,
+     "end": 2142,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 2593,
+     "end": 2621,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 2731,
+     "end": 2759,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 2934,
+     "end": 2962,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 3763,
+     "end": 3791,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 6116,
+     "end": 6144,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 10654,
+     "end": 10682,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 20817,
+     "end": 20845,
+     "quote": "China JV Operating Agreement"
+    },
+    {
+     "start": 21251,
+     "end": 21279,
+     "quote": "China JV Operating Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 4278,
+    "end": 4302,
+    "quote": "Outsource Stepdown Rules"
+   },
+   "meaning": {
+    "start": 4199,
+    "end": 4271,
+    "quote": "the following rules for outsourcing the Purchase Orders to the Suppliers"
+   },
+   "uses": [
+    {
+     "start": 4278,
+     "end": 4302,
+     "quote": "Outsource Stepdown Rules"
+    },
+    {
+     "start": 4914,
+     "end": 4938,
+     "quote": "Outsource Stepdown Rules"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 7862,
+    "end": 7880,
+    "quote": "Product EOL Notice"
+   },
+   "meaning": {
+    "start": 7733,
+    "end": 7857,
+    "quote": "written notice of the end of life of such Product to the Company at least [***]before the effective date of such termination"
+   },
+   "uses": [
+    {
+     "start": 7862,
+     "end": 7880,
+     "quote": "Product EOL Notice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 18269,
+    "end": 18286,
+    "quote": "Indemnified Party"
+   },
+   "meaning": {
+    "start": 18219,
+    "end": 18262,
+    "quote": "The Party seeking indemnification hereunder"
+   },
+   "uses": [
+    {
+     "start": 18269,
+     "end": 18286,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18504,
+     "end": 18521,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18802,
+     "end": 18819,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18842,
+     "end": 18859,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18889,
+     "end": 18906,
+     "quote": "Indemnified Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 18337,
+    "end": 18355,
+    "quote": "Indemnifying Party"
+   },
+   "meaning": {
+    "start": 18315,
+    "end": 18330,
+    "quote": "the other Party"
+   },
+   "uses": [
+    {
+     "start": 18337,
+     "end": 18355,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18539,
+     "end": 18557,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18663,
+     "end": 18681,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 19036,
+     "end": 19054,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 19087,
+     "end": 19105,
+     "quote": "Indemnifying Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 22312,
+    "end": 22321,
+    "quote": "Affiliate"
+   },
+   "meaning": {
+    "start": 22341,
+    "end": 22461,
+    "quote": "any other Person which, directly or indirectly, controls, is controlled by, or is under common control with, such Person"
+   },
+   "uses": [
+    {
+     "start": 22312,
+     "end": 22321,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 22861,
+     "end": 22870,
+     "quote": "Affiliate"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 22436,
+    "end": 22443,
+    "quote": "control"
+   },
+   "meaning": {
+    "start": 22622,
+    "end": 22831,
+    "quote": "the possession, directly or indirectly, of the power to direct or cause the direction of the management and policies of such Person, whether through the ownership of voting securities, by contract or otherwise"
+   },
+   "uses": [
+    {
+     "start": 18571,
+     "end": 18578,
+     "quote": "control"
+    },
+    {
+     "start": 22473,
+     "end": 22480,
+     "quote": "control"
+    },
+    {
+     "start": 22910,
+     "end": 22917,
+     "quote": "control"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d25",
+   "term": {
+    "start": 22531,
+    "end": 22544,
+    "quote": "controlled by"
+   },
+   "meaning": {
+    "start": 22622,
+    "end": 22831,
+    "quote": "the possession, directly or indirectly, of the power to direct or cause the direction of the management and policies of such Person, whether through the ownership of voting securities, by contract or otherwise"
+   },
+   "note": "Correlative meaning of control",
+   "uses": [
+    {
+     "start": 22402,
+     "end": 22415,
+     "quote": "controlled by"
+    },
+    {
+     "start": 22531,
+     "end": 22544,
+     "quote": "controlled by"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d26",
+   "term": {
+    "start": 22551,
+    "end": 22576,
+    "quote": "under common control with"
+   },
+   "meaning": {
+    "start": 22622,
+    "end": 22831,
+    "quote": "the possession, directly or indirectly, of the power to direct or cause the direction of the management and policies of such Person, whether through the ownership of voting securities, by contract or otherwise"
+   },
+   "note": "Correlative meaning of control",
+   "uses": [
+    {
+     "start": 22423,
+     "end": 22448,
+     "quote": "under common control with"
+    },
+    {
+     "start": 22551,
+     "end": 22576,
+     "quote": "under common control with"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 22944,
+    "end": 22963,
+    "quote": "Applicable Currency"
+   },
+   "meaning": {
+    "start": 22971,
+    "end": 23135,
+    "quote": "(i) for payments in relation to Photronics, U.S. Dollars, (ii) for payments in relation to DNP, U.S. Dollars, and (iii) for payments in relation to PDMC, US Dollars"
+   },
+   "uses": [
+    {
+     "start": 12296,
+     "end": 12315,
+     "quote": "Applicable Currency"
+    },
+    {
+     "start": 22944,
+     "end": 22963,
+     "quote": "Applicable Currency"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 23142,
+    "end": 23155,
+    "quote": "Delivery Term"
+   },
+   "meaning": {
+    "start": 23163,
+    "end": 23210,
+    "quote": "DDP (Incoterms 2010) at delivery point in China"
+   },
+   "uses": [
+    {
+     "start": 13075,
+     "end": 13088,
+     "quote": "Delivery Term"
+    },
+    {
+     "start": 13195,
+     "end": 13208,
+     "quote": "Delivery Term"
+    },
+    {
+     "start": 13300,
+     "end": 13313,
+     "quote": "Delivery Term"
+    },
+    {
+     "start": 13759,
+     "end": 13772,
+     "quote": "Delivery Term"
+    },
+    {
+     "start": 23142,
+     "end": 23155,
+     "quote": "Delivery Term"
+    },
+    {
+     "start": 23216,
+     "end": 23229,
+     "quote": "Delivery Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 23376,
+    "end": 23404,
+    "quote": "Intellectual Property Rights"
+   },
+   "meaning": {
+    "start": 23412,
+    "end": 24043,
+    "quote": "all rights in and to (a) U.S. and foreign patents and patent applications, including all divisions, substitutions, continuations, continuations-in-part, and any reissues, re-examinations and extensions thereof, (b) copyrights and other rights in works of authorship, (c) unpatented inventions, trade secrets, data, processes, or materials, (d) mask work rights, and (e) other intellectual property or proprietary rights of any kind now known or hereafter recognized in any jurisdiction, but excluding trademarks, service marks, trade names, trade dress, domain names, logos and similar rights, and the goodwill associated therewith"
+   },
+   "uses": [
+    {
+     "start": 16464,
+     "end": 16492,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 17664,
+     "end": 17692,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 23376,
+     "end": 23404,
+     "quote": "Intellectual Property Rights"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d22",
+   "term": {
+    "start": 24108,
+    "end": 24115,
+    "quote": "Product"
+   },
+   "meaning": {
+    "start": 24123,
+    "end": 24201,
+    "quote": "photolithographic integrated circuit photomasks for [***] and related services"
+   },
+   "uses": [
+    {
+     "start": 5190,
+     "end": 5197,
+     "quote": "Product"
+    },
+    {
+     "start": 5743,
+     "end": 5750,
+     "quote": "Product"
+    },
+    {
+     "start": 5797,
+     "end": 5804,
+     "quote": "Product"
+    },
+    {
+     "start": 5904,
+     "end": 5911,
+     "quote": "Product"
+    },
+    {
+     "start": 6044,
+     "end": 6051,
+     "quote": "Product"
+    },
+    {
+     "start": 6570,
+     "end": 6577,
+     "quote": "Product"
+    },
+    {
+     "start": 7394,
+     "end": 7401,
+     "quote": "Product"
+    },
+    {
+     "start": 7694,
+     "end": 7701,
+     "quote": "Product"
+    },
+    {
+     "start": 7775,
+     "end": 7782,
+     "quote": "Product"
+    },
+    {
+     "start": 7975,
+     "end": 7982,
+     "quote": "Product"
+    },
+    {
+     "start": 8234,
+     "end": 8241,
+     "quote": "Product"
+    },
+    {
+     "start": 8611,
+     "end": 8618,
+     "quote": "Product"
+    },
+    {
+     "start": 9168,
+     "end": 9175,
+     "quote": "Product"
+    },
+    {
+     "start": 11578,
+     "end": 11585,
+     "quote": "Product"
+    },
+    {
+     "start": 11676,
+     "end": 11683,
+     "quote": "Product"
+    },
+    {
+     "start": 11724,
+     "end": 11731,
+     "quote": "Product"
+    },
+    {
+     "start": 11893,
+     "end": 11900,
+     "quote": "Product"
+    },
+    {
+     "start": 12421,
+     "end": 12428,
+     "quote": "Product"
+    },
+    {
+     "start": 13254,
+     "end": 13261,
+     "quote": "Product"
+    },
+    {
+     "start": 13440,
+     "end": 13447,
+     "quote": "Product"
+    },
+    {
+     "start": 14150,
+     "end": 14157,
+     "quote": "Product"
+    },
+    {
+     "start": 14346,
+     "end": 14353,
+     "quote": "Product"
+    },
+    {
+     "start": 14403,
+     "end": 14410,
+     "quote": "Product"
+    },
+    {
+     "start": 14517,
+     "end": 14524,
+     "quote": "Product"
+    },
+    {
+     "start": 14655,
+     "end": 14662,
+     "quote": "Product"
+    },
+    {
+     "start": 14811,
+     "end": 14818,
+     "quote": "Product"
+    },
+    {
+     "start": 16423,
+     "end": 16430,
+     "quote": "Product"
+    },
+    {
+     "start": 16825,
+     "end": 16832,
+     "quote": "Product"
+    },
+    {
+     "start": 16915,
+     "end": 16922,
+     "quote": "Product"
+    },
+    {
+     "start": 17597,
+     "end": 17604,
+     "quote": "Product"
+    },
+    {
+     "start": 18014,
+     "end": 18021,
+     "quote": "Product"
+    },
+    {
+     "start": 18097,
+     "end": 18104,
+     "quote": "Product"
+    },
+    {
+     "start": 24108,
+     "end": 24115,
+     "quote": "Product"
+    },
+    {
+     "start": 24450,
+     "end": 24457,
+     "quote": "Product"
+    },
+    {
+     "start": 24550,
+     "end": 24557,
+     "quote": "Product"
+    },
+    {
+     "start": 24941,
+     "end": 24948,
+     "quote": "Product"
+    },
+    {
+     "start": 24977,
+     "end": 24984,
+     "quote": "Product"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d23",
+   "term": {
+    "start": 24209,
+    "end": 24223,
+    "quote": "Purchase Order"
+   },
+   "meaning": {
+    "start": 24231,
+    "end": 24457,
+    "quote": "any of the following (a) a written purchase order issued to the Company by third party buyers for the purchase of certain Products; (b) a written purchase order issued by the Company to a Supplier for a quantity of the Product"
+   },
+   "uses": [
+    {
+     "start": 6204,
+     "end": 6218,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 13344,
+     "end": 13358,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 23297,
+     "end": 23311,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 24209,
+     "end": 24223,
+     "quote": "Purchase Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d24",
+   "term": {
+    "start": 24465,
+    "end": 24480,
+    "quote": "Warranty Period"
+   },
+   "meaning": {
+    "start": 24488,
+    "end": 24557,
+    "quote": "a period of [***]from the relevant Supplier's shipment of the Product"
+   },
+   "uses": [
+    {
+     "start": 14097,
+     "end": 14112,
+     "quote": "Warranty Period"
+    },
+    {
+     "start": 24465,
+     "end": 24480,
+     "quote": "Warranty Period"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3540,
+    "end": 3639,
+    "quote": "subject to the prior notification to, and the instruction and the express approval of the customers"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 6920,
+    "end": 6997,
+    "quote": "unless the Supplier fails to fulfill any material term of such accepted [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 7356,
+    "end": 7431,
+    "quote": "If a Supplier's ability to supply any Product is constrained for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 8164,
+    "end": 8241,
+    "quote": "the relevant Supplier is [***]to its other [***] with respect to such Product"
+   },
+   "note": "Proviso (b); proviso (a) is labelled as two duties",
+   "found_by": "b"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 8243,
+    "end": 8347,
+    "quote": "When the Company becomes aware that any of its customers will finish purchasing any type of the Products"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 8435,
+    "end": 8654,
+    "quote": "if the Company has a long term supply agreement with a customer and the Suppliers (i) has confirmed in writing its intention to [***] hereunder and (ii) are actually providing Product in support of such supply agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 8777,
+    "end": 8814,
+    "quote": "if a Shareholder terminates the [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9100,
+    "end": 9175,
+    "quote": "provided that the relevant Supplier also [***] with respect to such Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 9332,
+    "end": 9356,
+    "quote": "at the Company's request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 9358,
+    "end": 9393,
+    "quote": "if the Company will using the [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 9761,
+    "end": 9808,
+    "quote": "in the event the relevant Supplier resumes[***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 11206,
+    "end": 11328,
+    "quote": "If at the end of each [***]the [***]to one of the Suppliers is not consistent with the [***]set forth in Section 2.1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 11549,
+    "end": 11631,
+    "quote": "if a Supplier cannot provide Product to the Company because of [***]of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 12762,
+    "end": 12849,
+    "quote": "excluding any taxes based on the Suppliers' income and any applicable withholding taxes"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 13490,
+    "end": 13543,
+    "quote": "If the Company does not provide shipping instructions"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": {
+    "start": 14128,
+    "end": 14396,
+    "quote": "does not apply to any Product failures resulting from misuse, storage in or exposure to environmental conditions inconsistent with those specified in the applicable specifications or documentation, modification of the Product by anyone other than the relevant Supplier"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 14398,
+    "end": 14454,
+    "quote": "If a Product fails to comply with the foregoing warranty"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 14530,
+    "end": 14597,
+    "quote": "in the event the foregoing options are not commercially practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 15580,
+    "end": 15663,
+    "quote": "if the other Party materially breaches this Agreement and fails to cure such breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 16752,
+    "end": 17063,
+    "quote": "does not cover claims that solely arise from (i) the modification of the Product by any party other than the relevant Supplier, (ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the relevant Supplier, or (iii) the fault of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": {
+    "start": 17154,
+    "end": 17252,
+    "quote": "Other than claims for which the Suppliers are obligated to indemnify the Company under Section 8.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 17941,
+    "end": 18200,
+    "quote": "does not cover claims that solely arise from (i) the modification of the Product by any party other than the Company, or (ii) the combination or use of the Product with other products, processes, methods, materials or devices except as approved by the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 18820,
+    "end": 18883,
+    "quote": "without obtaining the Indemnified Party's prior written consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 19029,
+    "end": 19075,
+    "quote": "at the Indemnifying Party's reasonable request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": {
+    "start": 19175,
+    "end": 19350,
+    "quote": "EXCEPT FOR LIABILITY ARISING FROM BREACHES OF A PARTY'S CONFIDENTIALITY OBLIGATIONS CONTAINED IN THE NON-DISCLOSURE CLAUSE IN SECTION 12.17 OF THE CHINA JV OPERATING AGREEMENT"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "exception",
+   "at": {
+    "start": 19352,
+    "end": 19395,
+    "quote": "BREACHES OF LICENSE GRANTS CONTAINED HEREIN"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x27",
+   "kind": "exception",
+   "at": {
+    "start": 19401,
+    "end": 19500,
+    "quote": "EXCEPT FOR AMOUNTS PAYABLE TO THIRD PARTIES TO FULFILL INDEMNITY OBLIGATIONS DESCRIBED IN ARTICLE 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 21113,
+    "end": 21279,
+    "quote": "in the event of any breach or threatened breach of Section 2.5 of this Agreement and/or the non-disclosure clause in Section 12.17 of the China JV Operating Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2017-05-16",
+   "role": "agreement",
+   "at": {
+    "start": 140,
+    "end": 162,
+    "quote": "16t h day of May, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2017-05-16",
+   "role": "other",
+   "at": {
+    "start": 2067,
+    "end": 2089,
+    "quote": "16t h day of May, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 2851,
+    "end": 2861,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 4529,
+    "end": 4539,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 5398,
+    "end": 5408,
+    "quote": "[***]hours"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 5491,
+    "end": 5501,
+    "quote": "[***]hours"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 7179,
+    "end": 7184,
+    "quote": "[***]"
+   },
+   "note": "Redacted",
+   "found_by": "a"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 7585,
+    "end": 7595,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 7807,
+    "end": 7812,
+    "quote": "[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 9247,
+    "end": 9265,
+    "quote": "[***]calendar days"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 10321,
+    "end": 10339,
+    "quote": "[***]calendar days"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 11798,
+    "end": 11808,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 12323,
+    "end": 12328,
+    "quote": "[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 13810,
+    "end": 13820,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": 30,
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 15671,
+    "end": 15687,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 17101,
+    "end": 17111,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": 12,
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 20144,
+    "end": 20162,
+    "quote": "TWELVE (12) MONTHS"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 20584,
+    "end": 20594,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 21629,
+    "end": 21639,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 22142,
+    "end": 22152,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 24500,
+    "end": 24505,
+    "quote": "[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 24913,
+    "end": 24923,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": {
+    "start": 25382,
+    "end": 25392,
+    "quote": "12/19/2017"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 5412,
+    "end": 5430,
+    "quote": "receipt of a [***]"
+   },
+   "at": {
+    "start": 5391,
+    "end": 5430,
+    "quote": "within [***]hours of receipt of a [***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 7453,
+    "end": 7464,
+    "quote": "immediately"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t17"
+   ],
+   "anchor": {
+    "start": 7819,
+    "end": 7857,
+    "quote": "the effective date of such termination"
+   },
+   "at": {
+    "start": 7798,
+    "end": 7857,
+    "quote": "at least [***]before the effective date of such termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "anchor": {
+    "start": 8024,
+    "end": 8062,
+    "quote": "the effective date of such termination"
+   },
+   "at": {
+    "start": 8018,
+    "end": 8062,
+    "quote": "until the effective date of such termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 8367,
+    "end": 8375,
+    "quote": "promptly"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "until",
+   "at": {
+    "start": 8735,
+    "end": 8752,
+    "quote": "until such s[***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 8837,
+    "end": 8848,
+    "quote": "immediately"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "anchor": {
+    "start": 8975,
+    "end": 9098,
+    "quote": "Suppliers' receipt of a written [***] that is deemed credible by written opinion of the relevant Supplier's outside counsel"
+   },
+   "at": {
+    "start": 8969,
+    "end": 9098,
+    "quote": "after Suppliers' receipt of a written [***] that is deemed credible by written opinion of the relevant Supplier's outside counsel"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t18"
+   ],
+   "at": {
+    "start": 9244,
+    "end": 9286,
+    "quote": "at [***]calendar days prior written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "until",
+   "anchor": {
+    "start": 11409,
+    "end": 11471,
+    "quote": "such Supplier has received [***]set forth in Section 2.1 above"
+   },
+   "at": {
+    "start": 11403,
+    "end": 11471,
+    "quote": "until such Supplier has received [***]set forth in Section 2.1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "anchor": {
+    "start": 12087,
+    "end": 12137,
+    "quote": "shipment of the applicable Products to the Company"
+   },
+   "at": {
+    "start": 12082,
+    "end": 12137,
+    "quote": "upon shipment of the applicable Products to the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "anchor": {
+    "start": 12333,
+    "end": 12382,
+    "quote": "the shipment of the applicable Products delivered"
+   },
+   "at": {
+    "start": 12316,
+    "end": 12382,
+    "quote": "within [***]from the shipment of the applicable Products delivered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": {
+    "start": 14089,
+    "end": 14112,
+    "quote": "for the Warranty Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t21"
+   ],
+   "anchor": {
+    "start": 15694,
+    "end": 15761,
+    "quote": "its receipt of written notice of the breach specifying such default"
+   },
+   "at": {
+    "start": 15664,
+    "end": 15761,
+    "quote": "within thirty (30) days after its receipt of written notice of the breach specifying such default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": {
+    "start": 18299,
+    "end": 18307,
+    "quote": "promptly"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 19986,
+    "end": 20252,
+    "quote": "THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY SUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH HEREUNDER PURSUANT TO THIS AGREEMENT DURING THE TWELVE (12) MONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT FOR WHICH A PARTY RECOVERS DAMAGES HEREUNDER"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 25022,
+    "end": 25027,
+    "quote": "[***]"
+   },
+   "note": "Redacted price table; kind is a guess",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 3304,
+    "end": 3307,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3308,
+    "end": 3384,
+    "quote": "add additional Products to this Agreement through additional Purchase Orders"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 3664,
+    "end": 3669,
+    "quote": "could"
+   },
+   "action": {
+    "start": 3670,
+    "end": 3791,
+    "quote": "reasonably decide or change the outsource model at its own discretion in accordance with the China JV Operating Agreement"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Held by the Steering Committee, taken as a board of the Company",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: Steering Committee sits under the Company's JV Operating Agreement; committees are the body / Steering Committee is not a party and text doesn't place it inside one Should be: Xiamen American Japan Photronics Mask Co., Ltd."
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3827,
+    "end": 3832,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3833,
+    "end": 3924,
+    "quote": "unreasonably [***] of the Products to take advantage of the outsource relationship or [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Partly redacted; 'none' is printed away from 'shall'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 4714,
+    "end": 4718,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4719,
+    "end": 4748,
+    "quote": "make best efforts to be [***]"
+   },
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "note": "Redacted; who it is owed to is not plain",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 5036,
+    "end": 5040,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5041,
+    "end": 5313,
+    "quote": "make good faith efforts to accept all [***]from the Company that comply with this Agreement including adhering to all relevant specifications of the Product as set forth in the [***]entered into between the Company and the Supplier (including the [***] (as defined below))"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 5329,
+    "end": 5334,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5335,
+    "end": 5391,
+    "quote": "notify the Company of acceptance or rejection of a [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 5632,
+    "end": 5637,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5638,
+    "end": 6051,
+    "quote": "include the following: (a) the Company's [***]number; (b) identification of the quantity and type of the Product ordered by the Company; (c) the price of each Product ordered per Schedule 2 attached hereto; (d) the requested delivery date (subject to the applicable Product Lead Time); (e) any shipping instructions, including preferred carrier and shipping destination; and (f) the specifications for the Product"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "A list of what each order must contain",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 6483,
+    "end": 6487,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6488,
+    "end": 6660,
+    "quote": "mirror the terms and conditions of the [***]with respect to specification for the Product and the end customer's requirement submitted to the Company by the Company's [***]"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6875,
+    "end": 6882,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6883,
+    "end": 6920,
+    "quote": "[***]any portion of an accepted [***]"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 7013,
+    "end": 7018,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7019,
+    "end": 7107,
+    "quote": "at all times use prudent material planning practices, including by way of example, [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 7126,
+    "end": 7130,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7131,
+    "end": 7190,
+    "quote": "be provided on a [***] basis covering a rolling [***]period"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Partly redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 7204,
+    "end": 7208,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7209,
+    "end": 7354,
+    "quote": "provide the Suppliers with such [***]which will be updated [***] and [***]which will be updated [***] and will be used for planning purposes only"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 7447,
+    "end": 7452,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7465,
+    "end": 7547,
+    "quote": "notify the Company of such supply constraint for the purpose of resolving the same"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 7641,
+    "end": 7644,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7645,
+    "end": 7797,
+    "quote": "terminate its obligations to supply a particular Product under this Agreement by giving written notice of the end of life of such Product to the Company"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7924,
+    "end": 7929,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7930,
+    "end": 8017,
+    "quote": "supply, and the Company shall purchase, such Product ordered pursuant to this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Extra words of the Company's duty sit inside the span",
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 7954,
+    "end": 7959,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7960,
+    "end": 8017,
+    "quote": "purchase, such Product ordered pursuant to this Agreement"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 8361,
+    "end": 8366,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8376,
+    "end": 8406,
+    "quote": "notify the Supplier(s) thereof"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8673,
+    "end": 8676,
+    "quote": "can"
+   },
+   "action": {
+    "start": 8713,
+    "end": 8734,
+    "quote": "to supply the Company"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "A verb such as 'cease' seems to be lost; labelled as printed. 'Neither' is printed away from 'can'",
+   "found_by": "a"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 8833,
+    "end": 8836,
+    "quote": "can"
+   },
+   "action": {
+    "start": 8849,
+    "end": 8864,
+    "quote": "terminate [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Act redacted; probably ends supply to the Company",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 8960,
+    "end": 8963,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8964,
+    "end": 8969,
+    "quote": "[***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The act is redacted, probably stopping supply",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 9221,
+    "end": 9226,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9227,
+    "end": 9321,
+    "quote": "give the Company at [***]calendar days prior written notice of its intent to discontinue [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 9405,
+    "end": 9409,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9410,
+    "end": 9667,
+    "quote": "provide the Company with all reasonable information and assistance necessary, [***]to the relevant [***]in accordance with the terms and conditions to be agreed by the relevant Supplier and the Company, to enable the Company to manufacture or have the [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 9730,
+    "end": 9735,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9736,
+    "end": 9760,
+    "quote": "be destroyed or returned"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 9822,
+    "end": 9827,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9828,
+    "end": 10469,
+    "quote": "defend, indemnify and hold harmless the relevant Supplier from and against any claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement of third party claims (if negotiated and approved by the Company), damages and liability arising from or related to [***]or the violation of the [***] of any [***]solely with respect to the Company's manufacture, use, sale, offering for sale, importation or distribution of any [***]during the [***]calendar days period specified in this Section 2.6 or manufactured by or on behalf of the Company under the license granted in this Section 2.6"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 10526,
+    "end": 10530,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10531,
+    "end": 10582,
+    "quote": "be reviewed and discussed by the Steering Committee"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Falls on the Steering Committee, taken as a board of the Company",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: Steering Committee is the Company's committee under the JV Operating Agreement / Steering Committee is not a listed party, nor shown inside the Company Should be: Xiamen American Japan Photronics Mask Co., Ltd."
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 11025,
+    "end": 11029,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11030,
+    "end": 11130,
+    "quote": "attempt to allocate the [***] with each Supplier pursuant to the [***]set forth in Section 2.1 above"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 11144,
+    "end": 11148,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11149,
+    "end": 11204,
+    "quote": "review the [***] of orders between Suppliers on a [***]"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 11342,
+    "end": 11346,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11347,
+    "end": 11403,
+    "quote": "attempt to [***]to the Suppliers with [***]for the [***]"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 11650,
+    "end": 11657,
+    "quote": "will be"
+   },
+   "action": {
+    "start": 11658,
+    "end": 11760,
+    "quote": "[***] to seek the Product from the other Supplier without [***]of Product orders between the Suppliers"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Trigger partly redacted; read as a freedom to buy elsewhere",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 11978,
+    "end": 11983,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11984,
+    "end": 12081,
+    "quote": "issue invoices to the Company for any amounts payable to the Suppliers pursuant to this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 12275,
+    "end": 12280,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12281,
+    "end": 12315,
+    "quote": "be made in the Applicable Currency"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 12516,
+    "end": 12554,
+    "quote": "shall be responsible for and shall pay"
+   },
+   "action": {
+    "start": 12555,
+    "end": 12760,
+    "quote": "any applicable sales, use, excise or similar taxes, including value added taxes and customs duties due on the importation of the Products and arising from purchases made by the Company under this Agreement"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 13045,
+    "end": 13050,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13051,
+    "end": 13088,
+    "quote": "be made pursuant to the Delivery Term"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 13236,
+    "end": 13241,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13242,
+    "end": 13488,
+    "quote": "deliver the Product to the Company in accordance with the Delivery Term, shipping instructions in the Purchase Order issued by the Company with regard to the requested delivery date (subject to the Product Lead Time), ship-to address, and carrier"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 13559,
+    "end": 13563,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13564,
+    "end": 13617,
+    "quote": "select the carrier on a commercially reasonable basis"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 13629,
+    "end": 13653,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 13654,
+    "end": 13772,
+    "quote": "paying freight, handling, shipping and/or insurance charges to the delivery point in accordance with the Delivery Term"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 13939,
+    "end": 13944,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13945,
+    "end": 14088,
+    "quote": "comply with the specifications and documentation agreed by the relevant Supplier and the Company in writing that is applicable to such Products"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 14478,
+    "end": 14483,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14507,
+    "end": 14524,
+    "quote": "[***]such Product"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "note": "Redacted, probably repair or replace; at the Supplier's option",
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 14478,
+    "end": 14483,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14599,
+    "end": 14662,
+    "quote": "[***]to the Company any amounts paid for the applicable Product"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "note": "Redacted, probably refund",
+   "found_by": "a"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 14751,
+    "end": 14778,
+    "quote": "states the exclusive remedy"
+   },
+   "action": {
+    "start": 14798,
+    "end": 14886,
+    "quote": "failure of a Product to conform to the warranty provisions set forth in this Section 6.1"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "note": "An exclusive remedy, so the Suppliers owe nothing more for a failure of warranty",
+   "found_by": "settling"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 15509,
+    "end": 15532,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 15533,
+    "end": 15579,
+    "quote": "terminate its obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 16031,
+    "end": 16036,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16090,
+    "end": 16568,
+    "quote": "defend, indemnify and hold harmless the Company from and against any third party claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement (if negotiated and approved by the relevant Supplier), damages and liability to the extent arising from a claim (a) alleging that a Product infringes or misappropriates any Intellectual Property Rights, or (b) arising under products liability theory from a manufacturing defect"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 16574,
+    "end": 16579,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16580,
+    "end": 16725,
+    "quote": "pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the relevant Supplier arising from such claims"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 17266,
+    "end": 17271,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17272,
+    "end": 17768,
+    "quote": "defend, indemnify and hold harmless the Suppliers from and against any third party claims, expenses and costs (including but not limited to attorney and other professional fees and expenses), settlement (if negotiated and approved by the Company), damages and liability to the extent arising from a claim (a) alleging that a Product supplied by such Supplier infringes or misappropriates any Intellectual Property Rights, or (b) arising under products liability theory from a manufacturing defect"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x21",
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 17774,
+    "end": 17779,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17780,
+    "end": 17915,
+    "quote": "pay any judgments finally awarded by a court or any amounts contained in a settlement agreed to by the Company arising from such claims"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x21",
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 18289,
+    "end": 18298,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 18308,
+    "end": 18382,
+    "quote": "inform the other Party (the \"Indemnifying Party\") in writing of such claim"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 18289,
+    "end": 18298,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 18387,
+    "end": 18498,
+    "quote": "furnish a copy of each communication, notice or other action relating to the claim and the alleged infringement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity",
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 18522,
+    "end": 18527,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18528,
+    "end": 18643,
+    "quote": "permit the Indemnifying Party to have sole control over the defense and negotiations for a settlement or compromise"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity",
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18682,
+    "end": 18689,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 18690,
+    "end": 18819,
+    "quote": "settle or compromise a claim in a manner that imposes or purports to impose any liability or obligations on the Indemnified Party"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity",
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 18907,
+    "end": 18916,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 18917,
+    "end": 19028,
+    "quote": "give all reasonable authority, information and assistance necessary to defend or settle such suit or proceeding"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity, at the Indemnifying Party's expense",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "exemption",
+   "trigger": {
+    "start": 19506,
+    "end": 19523,
+    "quote": "IN NO EVENT SHALL"
+   },
+   "action": {
+    "start": 19534,
+    "end": 19890,
+    "quote": "HAVE ANY LIABILITY TO THE OTHERS, OR TO ANY PARTY CLAIMING THROUGH OR UNDER THE OTHER, FOR ANY LOST PROFITS, ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES OF ANY KIND IN ANY WAY ARISING OUT OF OR RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x26",
+    "x30",
+    "x27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "exemption",
+   "trigger": {
+    "start": 19900,
+    "end": 19917,
+    "quote": "IN NO EVENT SHALL"
+   },
+   "action": {
+    "start": 19979,
+    "end": 20252,
+    "quote": "EXCEED THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY SUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH HEREUNDER PURSUANT TO THIS AGREEMENT DURING THE TWELVE (12) MONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT FOR WHICH A PARTY RECOVERS DAMAGES HEREUNDER"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x26",
+    "x30",
+    "x27"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": {
+    "start": 21045,
+    "end": 21065,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 21066,
+    "end": 21112,
+    "quote": "injunctive relief and other equitable remedies"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": {
+    "start": 21436,
+    "end": 21453,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 21454,
+    "end": 21521,
+    "quote": "reasonable attorney fees and costs of enforcement of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 2452,
+    "end": 2464,
+    "quote": "Section 10.1"
+   },
+   "note": "Article 10 has no printed 10.1; its text is redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2573,
+    "end": 2621,
+    "quote": "Section 5.15 of the China JV Operating Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c_Schedule_1"
+   ],
+   "at": {
+    "start": 2691,
+    "end": 2701,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2900,
+    "end": 2962,
+    "quote": "Section 12 (Miscellaneous) of the China JV Operating Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c_Schedule_2"
+   ],
+   "at": {
+    "start": 5817,
+    "end": 5827,
+    "quote": "Schedule 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_6"
+   ],
+   "at": {
+    "start": 10360,
+    "end": 10376,
+    "quote": "this Section 2.6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_6"
+   ],
+   "at": {
+    "start": 10453,
+    "end": 10469,
+    "quote": "this Section 2.6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10634,
+    "end": 10682,
+    "quote": "Section 5.15 of the China JV Operating Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_1"
+   ],
+   "at": {
+    "start": 11113,
+    "end": 11124,
+    "quote": "Section 2.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_1"
+   ],
+   "at": {
+    "start": 11311,
+    "end": 11322,
+    "quote": "Section 2.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_1"
+   ],
+   "at": {
+    "start": 11454,
+    "end": 11465,
+    "quote": "Section 2.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c_Schedule_2"
+   ],
+   "at": {
+    "start": 11926,
+    "end": 11936,
+    "quote": "Schedule 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "notwithstanding",
+   "targets": [
+    "c_Article_8"
+   ],
+   "at": {
+    "start": 14707,
+    "end": 14716,
+    "quote": "Article 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c_9_2"
+   ],
+   "at": {
+    "start": 14721,
+    "end": 14732,
+    "quote": "Section 9.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c_6_1"
+   ],
+   "at": {
+    "start": 14734,
+    "end": 14750,
+    "quote": "this Section 6.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c_6_1"
+   ],
+   "at": {
+    "start": 14870,
+    "end": 14886,
+    "quote": "this Section 6.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_6"
+   ],
+   "at": {
+    "start": 14939,
+    "end": 14953,
+    "quote": "THIS ARTICLE 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_6"
+   ],
+   "at": {
+    "start": 15779,
+    "end": 15788,
+    "quote": "Article 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_7"
+   ],
+   "at": {
+    "start": 15843,
+    "end": 15852,
+    "quote": "Article 7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_8"
+   ],
+   "at": {
+    "start": 15854,
+    "end": 15863,
+    "quote": "Article 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_9"
+   ],
+   "at": {
+    "start": 15868,
+    "end": 15877,
+    "quote": "Article 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c_8_1"
+   ],
+   "at": {
+    "start": 17241,
+    "end": 17252,
+    "quote": "Section 8.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "breach_of",
+   "external": true,
+   "at": {
+    "start": 19301,
+    "end": 19350,
+    "quote": "SECTION 12.17 OF THE CHINA JV OPERATING AGREEMENT"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_8"
+   ],
+   "at": {
+    "start": 19491,
+    "end": 19500,
+    "quote": "ARTICLE 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_9"
+   ],
+   "at": {
+    "start": 20387,
+    "end": 20401,
+    "quote": "THIS ARTICLE 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_9"
+   ],
+   "at": {
+    "start": 20452,
+    "end": 20466,
+    "quote": "THIS ARTICLE 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "breach_of",
+   "targets": [
+    "c_2_5"
+   ],
+   "at": {
+    "start": 20725,
+    "end": 20736,
+    "quote": "Section 2.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "breach_of",
+   "external": true,
+   "at": {
+    "start": 20796,
+    "end": 20845,
+    "quote": "Section 12.17 of the China JV Operating Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "breach_of",
+   "targets": [
+    "c_2_5"
+   ],
+   "at": {
+    "start": 21164,
+    "end": 21175,
+    "quote": "Section 2.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "breach_of",
+   "external": true,
+   "at": {
+    "start": 21230,
+    "end": 21279,
+    "quote": "Section 12.17 of the China JV Operating Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n39",
+   "norm": "n40",
+   "at": {
+    "start": 14398,
+    "end": 14454,
+    "quote": "If a Product fails to comply with the foregoing warranty"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n39",
+   "norm": "n41",
+   "at": {
+    "start": 14398,
+    "end": 14454,
+    "quote": "If a Product fails to comply with the foregoing warranty"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n42",
+   "at": {
+    "start": 15580,
+    "end": 15633,
+    "quote": "if the other Party materially breaches this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c_2_5",
+   "norm": "n54",
+   "at": {
+    "start": 21129,
+    "end": 21193,
+    "quote": "any breach or threatened breach of Section 2.5 of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

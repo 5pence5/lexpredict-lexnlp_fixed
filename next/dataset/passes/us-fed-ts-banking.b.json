@@ -1,0 +1,925 @@
+{
+ "clauses": [
+  {
+   "id": "cSource of Strength",
+   "label": "Source of Strength",
+   "at": "14|Source of Strength",
+   "heading": "Source of Strength"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "15|1. The boards",
+   "parent": "cSource of Strength"
+  },
+  {
+   "id": "cCapital Plan",
+   "label": "Capital Plan",
+   "at": "17|Capital Plan",
+   "heading": "Capital Plan"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "18|2. Within 60",
+   "parent": "cCapital Plan"
+  },
+  {
+   "id": "c2(a)",
+   "label": "2(a)",
+   "at": "20|(a) an assessment",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(b)",
+   "label": "2(b)",
+   "at": "21|(b) an action",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(c)",
+   "label": "2(c)",
+   "at": "22|(c) an enhanced",
+   "parent": "c2"
+  },
+  {
+   "id": "cCash Flow Projections",
+   "label": "Cash Flow Projections",
+   "at": "23|Cash Flow Projections",
+   "heading": "Cash Flow Projections"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "24|3. Within 30",
+   "parent": "cCash Flow Projections"
+  },
+  {
+   "id": "cCapital Conservation",
+   "label": "Capital Conservation",
+   "at": "27|Capital Conservation",
+   "heading": "Capital Conservation"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "28|4. (a)",
+   "parent": "cCapital Conservation"
+  },
+  {
+   "id": "c4(a)",
+   "label": "4(a)",
+   "at": "28|(a) Effective",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(b)",
+   "label": "4(b)",
+   "at": "30|(b) Effective",
+   "parent": "c4"
+  },
+  {
+   "id": "cCompliance with Laws and Regulations",
+   "label": "Compliance with Laws and Regulations",
+   "at": "32|Compliance with Laws",
+   "heading": "Compliance with Laws and Regulations"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "33|5. (a)",
+   "parent": "cCompliance with Laws and Regulations"
+  },
+  {
+   "id": "c5(a)",
+   "label": "5(a)",
+   "at": "33|(a) In appointing",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(b)",
+   "label": "5(b)",
+   "at": "35|(b) The Companies",
+   "parent": "c5"
+  },
+  {
+   "id": "cProgress Reports",
+   "label": "Progress Reports",
+   "at": "36|Progress Reports",
+   "heading": "Progress Reports"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "37|6. Within",
+   "parent": "cProgress Reports"
+  },
+  {
+   "id": "cApproval and Implementation of Plans and Statements",
+   "label": "Approval and Implementation of Plans and Statements",
+   "at": "38|Approval and Implementation",
+   "heading": "Approval and Implementation of Plans and Statements"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "39|7. (a)",
+   "parent": "cApproval and Implementation of Plans and Statements"
+  },
+  {
+   "id": "c7(a)",
+   "label": "7(a)",
+   "at": "39|(a) The Companies",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(b)",
+   "label": "7(b)",
+   "at": "40|(b) Within",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(c)",
+   "label": "7(c)",
+   "at": "41|(c) During",
+   "parent": "c7"
+  },
+  {
+   "id": "cCommunications",
+   "label": "Communications",
+   "at": "43|Communications",
+   "heading": "Communications"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "44|8. All communications",
+   "parent": "cCommunications"
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "at": "45|(a) Corey",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "at": "46|(b) Joshua",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(c)",
+   "label": "8(c)",
+   "at": "47|(c) Joshua",
+   "parent": "c8"
+  },
+  {
+   "id": "cMiscellaneous",
+   "label": "Miscellaneous",
+   "at": "47|Miscellaneous",
+   "heading": "Miscellaneous"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "48|9. Notwithstanding",
+   "parent": "cMiscellaneous"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "49|10. The provisions",
+   "parent": "cMiscellaneous"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "51|11. Each",
+   "parent": "cMiscellaneous"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "52|12. The provisions",
+   "parent": "cMiscellaneous"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "54|13. Pursuant",
+   "parent": "cMiscellaneous"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "TS Banking Group, Inc.",
+   "kind": "company",
+   "at": "5|TS Banking Group, Inc.",
+   "role": "TSBG",
+   "aliases": [
+    "TSBG",
+    "TS BANKING GROUP, INC.",
+    "TS BANKING GROUP"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "TS Contrarian Bancshares, Inc.",
+   "kind": "company",
+   "at": "5|TS Contrarian Bancshares, Inc.",
+   "role": "Bancshares",
+   "aliases": [
+    "Bancshares",
+    "TS CONTRARIAN BANCSHARES, INC."
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Federal Reserve Bank of Chicago",
+   "kind": "public_body",
+   "at": "10|Federal Reserve Bank of Chicago",
+   "role": "Reserve Bank",
+   "aliases": [
+    "Reserve Bank",
+    "FEDERAL RESERVE BANK OF CHICAGO"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Board of Governors of the Federal Reserve System",
+   "kind": "public_body",
+   "at": "15|Board of Governors of the Federal Reserve System",
+   "role": "Board of Governors",
+   "aliases": [
+    "Board of Governors",
+    "BOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Director of Supervision and Regulation of the Board of Governors",
+   "kind": "person",
+   "at": "28|Director of Supervision and Regulation of the Board of Governors",
+   "role": "Director",
+   "aliases": [
+    "Director"
+   ],
+   "not_in": [
+    "Regional Director"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5|TSBG",
+   "meaning": "5|TS Banking Group, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "5#2|Bancshares",
+   "meaning": "5|TS Contrarian Bancshares, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "6|FDIC",
+   "meaning": "6|Federal Deposit Insurance Corporation"
+  },
+  {
+   "id": "d4",
+   "term": "7|OCC",
+   "meaning": "7|Office of the Comptroller of the Currency"
+  },
+  {
+   "id": "d5",
+   "term": "7|FNBTC",
+   "meaning": "7|First National Bank & Trust Company"
+  },
+  {
+   "id": "d6",
+   "term": "7|Banks",
+   "meaning": "7|FNBTC,” and collectively with TS Bank and The Bank of Tioga"
+  },
+  {
+   "id": "d7",
+   "term": "8#2|Formal Agreement",
+   "meaning": "8|a Formal Agreement"
+  },
+  {
+   "id": "d8",
+   "term": "10#1|Companies",
+   "meaning": "9|TSBG, Bancshares"
+  },
+  {
+   "id": "d9",
+   "term": "10#2|Reserve Bank",
+   "meaning": "10|Federal Reserve Bank of Chicago",
+   "party": "p3"
+  },
+  {
+   "id": "d10",
+   "term": "11#2|Agreement",
+   "meaning": "11|Written Agreement"
+  },
+  {
+   "id": "d11",
+   "term": "15|FDI Act",
+   "meaning": "15|the Federal Deposit Insurance Act, as amended"
+  },
+  {
+   "id": "d12",
+   "term": "15#2|Board of Governors",
+   "meaning": "15|the Board of Governors of the Federal Reserve System",
+   "party": "p4"
+  },
+  {
+   "id": "d13",
+   "term": "19#1|Capital Plan",
+   "meaning": "18|a written plan >> assistance to the Banks"
+  },
+  {
+   "id": "d14",
+   "term": "24|Cash Flow Projection",
+   "meaning": "24|a written statement of their planned sources >> and other purposes"
+  },
+  {
+   "id": "d15",
+   "term": "28#2|Director",
+   "meaning": "28|the Director of Supervision and Regulation of the Board of Governors",
+   "party": "p5"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "28|without the prior written approval of the Reserve Bank and the Director of Supervision and Regulation of the Board of Governors"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "30|without the prior written approval of the Reserve Bank and the Director"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "33|In appointing any new director >> a different senior executive officer position"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "40|Upon adoption"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "41|without the prior written approval of the Reserve Bank"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2025-07-16",
+   "role": "other",
+   "at": "8|July 16, 2025"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "18|60 days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "24|30 days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "at": "25|one month"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "29|30 days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "31|30 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "37|30 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "40|10 days"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2026-07-06",
+   "role": "agreement",
+   "at": "55|6th day of July, 2026"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "18|Within 60 days of the effective date of this Agreement",
+   "times": [
+    "t2"
+   ],
+   "anchor": "18|effective date of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "24|Within 30 days of the effective date of this Agreement",
+   "times": [
+    "t3"
+   ],
+   "anchor": "24|effective date of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "at": "25|at least one month prior to the beginning of that calendar year",
+   "times": [
+    "t4"
+   ],
+   "anchor": "25|beginning of that calendar year"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "28|Effective immediately"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "at": "29|at least 30 days prior to the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral",
+   "times": [
+    "t5"
+   ],
+   "anchor": "29|the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "30|Effective immediately"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "at": "31|at least 30 days prior to the proposed transaction date",
+   "times": [
+    "t6"
+   ],
+   "anchor": "31|proposed transaction date"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "37|Within 30 days after the end of each calendar quarter following the date of this Agreement",
+   "times": [
+    "t7"
+   ],
+   "anchor": "37|end of each calendar quarter following the date of this Agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "40|Within 10 days of approval by the Reserve Bank of the written plan set forth in paragraph 2",
+   "times": [
+    "t8"
+   ],
+   "anchor": "40|approval by the Reserve Bank"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "40|promptly"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": "41|During the term of this Agreement"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "at": "40|thereafter"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "at": "21|up to the amount of the Companies’ capital",
+   "role": "asset contribution"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|take appropriate steps >> the Banks’ federal or state regulators",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "boards of directors act for the Companies"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "18|submit a written plan >> assistance to the Banks",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|include the following three items: >> short-term and long-term capital needs",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|submit to the Reserve Bank a written statement >> for the remainder of 2026",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|submit to the Reserve Bank a Cash Flow Projection for each calendar year subsequent to 2026",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "28|shall not",
+   "action": "28|directly or indirectly, declare or pay dividends >> due on subordinated debentures",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "29#1|shall",
+   "action": "29|be received in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "29#2|shall",
+   "action": "29|contain, at a minimum >> for the proposed payment or distribution",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "30|shall not",
+   "action": "30|directly or indirectly, incur, increase, prepay, or guarantee any debt",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|be received",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|contain, but not be limited to >> meet such debt repayment",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|comply with the notice provisions of section 32 >> (12 C.F.R. §§ 225.71 et seq.)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|comply with the restrictions on indemnification >> (12 C.F.R. Part 359)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|submit to the Reserve Bank written progress reports >> and the results thereof",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "39#1|shall",
+   "action": "39|submit the written plans and statements to the Reserve Bank as set forth in paragraphs 2 and 3 of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "39#2|shall",
+   "action": "39|contain a timeline >> of the plan or statement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "40#1|shall",
+   "action": "40|adopt the approved plan",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "40#2|shall",
+   "action": "40|implement the approved plan",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "40#2|shall",
+   "action": "40|fully comply with them",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "41|shall not",
+   "action": "41|be amended or rescinded",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "44|shall",
+   "action": "44|be sent to: >> Treynor, IA 51575",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "all parties send; addresses are the three recipients"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|grant written extensions of time to the Companies to comply with any provision of this Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": "39|paragraphs 2 and 3"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "40|paragraph 2"
+  }
+ ],
+ "consequences": [],
+ "end": "55|IN WITNESS",
+ "notes": "Paragraphs 12 and 13 (no bar on other agency action; enforceable by the Board of Governors) are read as statements, not norms."
+}

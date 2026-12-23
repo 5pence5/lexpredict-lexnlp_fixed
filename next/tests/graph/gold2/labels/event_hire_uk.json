@@ -1,0 +1,1271 @@
+{
+ "contract": "event_hire_uk",
+ "title": "Hire of Marquee and Stage",
+ "date": "2026-03-09",
+ "clauses": [
+  {
+   "id": "c-PART-A",
+   "label": "PART A",
+   "heading": "THE BOOKING",
+   "parent": null,
+   "starts": "PART A: THE BOOKING",
+   "ends": "changed and what it costs."
+  },
+  {
+   "id": "c-A1",
+   "label": "A1",
+   "heading": "",
+   "parent": "c-PART-A",
+   "starts": "A1 In these terms",
+   "ends": " meadow at Fennick Farm."
+  },
+  {
+   "id": "c-A2",
+   "label": "A2",
+   "heading": "",
+   "parent": "c-PART-A",
+   "starts": "A2 The Owner agrees",
+   "ends": "throughout the Hire Period."
+  },
+  {
+   "id": "c-A3",
+   "label": "A3",
+   "heading": "",
+   "parent": "c-PART-A",
+   "starts": "A3 The Equipment",
+   "ends": ", lend it or let it out."
+  },
+  {
+   "id": "c-A4",
+   "label": "A4",
+   "heading": "",
+   "parent": "c-PART-A",
+   "starts": "A4 The Booking",
+   "ends": "changed and what it costs."
+  },
+  {
+   "id": "c-PART-B",
+   "label": "PART B",
+   "heading": "PAYING",
+   "parent": null,
+   "starts": "PART B: PAYING",
+   "ends": "carry interest at 8% a year."
+  },
+  {
+   "id": "c-B1",
+   "label": "B1",
+   "heading": "",
+   "parent": "c-PART-B",
+   "starts": "B1 The Hirer must",
+   "ends": " of signing these terms."
+  },
+  {
+   "id": "c-B2",
+   "label": "B2",
+   "heading": "",
+   "parent": "c-PART-B",
+   "starts": "B2 The Hirer must",
+   "ends": " the Hire Period begins."
+  },
+  {
+   "id": "c-B3",
+   "label": "B3",
+   "heading": "",
+   "parent": "c-PART-B",
+   "starts": "B3 If the booking",
+   "ends": " go to another customer."
+  },
+  {
+   "id": "c-B4",
+   "label": "B4",
+   "heading": "",
+   "parent": "c-PART-B",
+   "starts": "B4 If the Hirer",
+   "ends": "booking fee is forfeited."
+  },
+  {
+   "id": "c-B5",
+   "label": "B5",
+   "heading": "",
+   "parent": "c-PART-B",
+   "starts": "B5 The Hirer is",
+   "ends": "after the Hire Period ends."
+  },
+  {
+   "id": "c-B6",
+   "label": "B6",
+   "heading": "",
+   "parent": "c-PART-B",
+   "starts": "B6 All late sums",
+   "ends": "carry interest at 8% a year."
+  },
+  {
+   "id": "c-PART-C",
+   "label": "PART C",
+   "heading": "DELIVERY AND SETTING UP",
+   "parent": null,
+   "starts": "PART C: DELIVERY AND SETTING UP",
+   "ends": "before the public are let in."
+  },
+  {
+   "id": "c-C1",
+   "label": "C1",
+   "heading": "",
+   "parent": "c-PART-C",
+   "starts": "C1 The Hirer must",
+   "ends": "parking for two lorries."
+  },
+  {
+   "id": "c-C1(a)",
+   "label": "C1(a)",
+   "heading": "",
+   "parent": "c-C1",
+   "starts": "(a) have the Site",
+   "ends": "and clear by 14 July 2026;"
+  },
+  {
+   "id": "c-C1(b)",
+   "label": "C1(b)",
+   "heading": "",
+   "parent": "c-C1",
+   "starts": "(b) mark the line",
+   "ends": "and cable on the Site; and"
+  },
+  {
+   "id": "c-C1(c)",
+   "label": "C1(c)",
+   "heading": "",
+   "parent": "c-C1",
+   "starts": "(c) provide parking",
+   "ends": "parking for two lorries."
+  },
+  {
+   "id": "c-C2",
+   "label": "C2",
+   "heading": "",
+   "parent": "c-PART-C",
+   "starts": "C2 The Owner may",
+   "ends": " not been complied with."
+  },
+  {
+   "id": "c-C3",
+   "label": "C3",
+   "heading": "",
+   "parent": "c-PART-C",
+   "starts": "C3 The Hirer alone",
+   "ends": "cable that it did not mark."
+  },
+  {
+   "id": "c-C4",
+   "label": "C4",
+   "heading": "",
+   "parent": "c-PART-C",
+   "starts": "C4 The Owner is",
+   "ends": "300 off the Hire Charge."
+  },
+  {
+   "id": "c-C5",
+   "label": "C5",
+   "heading": "",
+   "parent": "c-PART-C",
+   "starts": "C5 If the Equipment",
+   "ends": "within five working days."
+  },
+  {
+   "id": "c-C6",
+   "label": "C6",
+   "heading": "",
+   "parent": "c-PART-C",
+   "starts": "C6 The Owner must",
+   "ends": "before the public are let in."
+  },
+  {
+   "id": "c-PART-D",
+   "label": "PART D",
+   "heading": "WHILE THE EQUIPMENT IS ON SITE",
+   "parent": null,
+   "starts": "PART D: WHILE THE EQUIPMENT IS ON SITE",
+   "ends": "of a call from the Hirer."
+  },
+  {
+   "id": "c-D1",
+   "label": "D1",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D1 The Hirer must",
+   "ends": "anything to the Equipment."
+  },
+  {
+   "id": "c-D2",
+   "label": "D2",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D2 Despite paragraph",
+   "ends": "from the hooks provided."
+  },
+  {
+   "id": "c-D3",
+   "label": "D3",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D3 No fire, barbecue",
+   "ends": "ten metres of the marquee."
+  },
+  {
+   "id": "c-D4",
+   "label": "D4",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D4 A Hirer who",
+   "ends": "Owner a surcharge of £750."
+  },
+  {
+   "id": "c-D5",
+   "label": "D5",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D5 If the wind",
+   "ends": "the Owner within one hour."
+  },
+  {
+   "id": "c-D6",
+   "label": "D6",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D6 The Equipment",
+   "ends": "must be guarded overnight."
+  },
+  {
+   "id": "c-D7",
+   "label": "D7",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D7 Any damage ",
+   "ends": "to be the Hirer's fault."
+  },
+  {
+   "id": "c-D8",
+   "label": "D8",
+   "heading": "",
+   "parent": "c-PART-D",
+   "starts": "D8 The Owner is",
+   "ends": "of a call from the Hirer."
+  },
+  {
+   "id": "c-PART-E",
+   "label": "PART E",
+   "heading": "LOSS, INSURANCE AND LIMITS",
+   "parent": null,
+   "starts": "PART E: LOSS, INSURANCE AND LIMITS",
+   "ends": "refund under paragraph C5."
+  },
+  {
+   "id": "c-E1",
+   "label": "E1",
+   "heading": "",
+   "parent": "c-PART-E",
+   "starts": "E1 The Hirer must",
+   "ends": "whole of the Hire Period."
+  },
+  {
+   "id": "c-E2",
+   "label": "E2",
+   "heading": "",
+   "parent": "c-PART-E",
+   "starts": "E2 If it does ",
+   "ends": "premium to the Hire Charge."
+  },
+  {
+   "id": "c-E3",
+   "label": "E3",
+   "heading": "",
+   "parent": "c-PART-E",
+   "starts": "E3 The Hirer must",
+   "ends": " wear and tear excepted."
+  },
+  {
+   "id": "c-E4",
+   "label": "E4",
+   "heading": "",
+   "parent": "c-PART-E",
+   "starts": "E4 The Owner must",
+   "ends": "of at least £10,000,000."
+  },
+  {
+   "id": "c-E5",
+   "label": "E5",
+   "heading": "",
+   "parent": "c-PART-E",
+   "starts": "E5 The Owner cannot",
+   "ends": "all claims put together."
+  },
+  {
+   "id": "c-E6",
+   "label": "E6",
+   "heading": "",
+   "parent": "c-PART-E",
+   "starts": "E6 Paragraph E5",
+   "ends": "refund under paragraph C5."
+  },
+  {
+   "id": "c-PART-F",
+   "label": "PART F",
+   "heading": "ENDING AND COLLECTION",
+   "parent": null,
+   "starts": "PART F: ENDING AND COLLECTION",
+   "ends": "order of a public authority."
+  },
+  {
+   "id": "c-F1",
+   "label": "F1",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F1 The Hirer may",
+   "ends": "half of the Hire Charge."
+  },
+  {
+   "id": "c-F2",
+   "label": "F2",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F2 The Owner may",
+   "ends": "breach of any of these terms."
+  },
+  {
+   "id": "c-F3",
+   "label": "F3",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F3 The Hirer must",
+   "ends": "them at the Hirer's risk."
+  },
+  {
+   "id": "c-F4",
+   "label": "F4",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F4 The Owner is",
+   "ends": "Equipment by 21 July 2026."
+  },
+  {
+   "id": "c-F5",
+   "label": "F5",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F5 The Owner must",
+   "ends": "Equipment is still there."
+  },
+  {
+   "id": "c-F6",
+   "label": "F6",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F6 The Hirer is",
+   "ends": "arrives and when it leaves."
+  },
+  {
+   "id": "c-F7",
+   "label": "F7",
+   "heading": "",
+   "parent": "c-PART-F",
+   "starts": "F7 Neither side",
+   "ends": "order of a public authority."
+  },
+  {
+   "id": "c-PART-G",
+   "label": "PART G",
+   "heading": "GENERAL",
+   "parent": null,
+   "starts": "PART G: GENERAL",
+   "ends": "English law applies to them."
+  },
+  {
+   "id": "c-G1",
+   "label": "G1",
+   "heading": "",
+   "parent": "c-PART-G",
+   "starts": "G1 Neither side",
+   "ends": "other agrees in writing."
+  },
+  {
+   "id": "c-G2",
+   "label": "G2",
+   "heading": "",
+   "parent": "c-PART-G",
+   "starts": "G2 Notices must",
+   "ends": "last gave for that purpose."
+  },
+  {
+   "id": "c-G3",
+   "label": "G3",
+   "heading": "",
+   "parent": "c-PART-G",
+   "starts": "G3 These terms",
+   "ends": "English law applies to them."
+  },
+  {
+   "id": "c-BOOKING-SHEET",
+   "label": "BOOKING SHEET",
+   "heading": "BOOKING SHEET",
+   "parent": null,
+   "starts": "BOOKING SHEET\n",
+   "ends": "the Hirer's own generator."
+  },
+  {
+   "id": "c-BOOKING-SHEET.1",
+   "label": "BOOKING SHEET.1",
+   "heading": "",
+   "parent": "c-BOOKING-SHEET",
+   "starts": "1. One traditional",
+   "ends": " walls and a hard floor."
+  },
+  {
+   "id": "c-BOOKING-SHEET.2",
+   "label": "BOOKING SHEET.2",
+   "heading": "",
+   "parent": "c-BOOKING-SHEET",
+   "starts": "2. One covered",
+   "ends": "at both sides and a ramp."
+  },
+  {
+   "id": "c-BOOKING-SHEET.3",
+   "label": "BOOKING SHEET.3",
+   "heading": "",
+   "parent": "c-BOOKING-SHEET",
+   "starts": "3. Trestle tables",
+   "ends": "300 people, with benches."
+  },
+  {
+   "id": "c-BOOKING-SHEET.4",
+   "label": "BOOKING SHEET.4",
+   "heading": "",
+   "parent": "c-BOOKING-SHEET",
+   "starts": "4. Festoon lighting",
+   "ends": "the Hirer's own generator."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Pennywhistle Event Structures Limited",
+   "aliases": ["Owner"],
+   "forms": ["Pennywhistle Event Structures Limited", "Owner"],
+   "count": 27,
+   "at": {
+    "clause": null,
+    "quote": "Pennywhistle Event Structures Limited, of Kettering (the \"Owner\")"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Orchard Lane Festival CIC",
+   "aliases": ["Hirer"],
+   "forms": ["Orchard Lane Festival CIC", "Hirer"],
+   "count": 30,
+   "at": {"clause": null, "quote": "Orchard Lane Festival CIC, of Oundle (the \"Hirer\")"}
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Owner",
+   "forms": ["Owner"],
+   "count": 25,
+   "at": {
+    "clause": null,
+    "quote": "Pennywhistle Event Structures Limited, of Kettering (the \"Owner\")"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Hirer",
+   "forms": ["Hirer"],
+   "count": 28,
+   "at": {"clause": null, "quote": "Orchard Lane Festival CIC, of Oundle (the \"Hirer\")"}
+  },
+  {
+   "id": "t3",
+   "term": "Equipment",
+   "forms": ["Equipment"],
+   "count": 13,
+   "at": {"clause": "A1", "quote": "\"Equipment\" means everything listed in the Booking Sheet"}
+  },
+  {
+   "id": "t4",
+   "term": "Event",
+   "forms": ["Event"],
+   "count": 0,
+   "at": {"clause": "A1", "quote": "\"Event\" means the Orchard Lane folk festival"}
+  },
+  {
+   "id": "t5",
+   "term": "Hire Charge",
+   "forms": ["Hire Charge"],
+   "count": 5,
+   "at": {"clause": "A1", "quote": "\"Hire Charge\" means £18,600"}
+  },
+  {
+   "id": "t6",
+   "term": "Hire Period",
+   "forms": ["Hire Period"],
+   "count": 5,
+   "at": {"clause": "A1", "quote": "\"Hire Period\" means the eight days beginning on 14 July 2026"}
+  },
+  {
+   "id": "t7",
+   "term": "Site",
+   "forms": ["Site"],
+   "count": 5,
+   "at": {"clause": "A1", "quote": "\"Site\" means the lower meadow at Fennick Farm."}
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["BOOKING SHEET"],
+   "relation": "refers_to",
+   "at": {"clause": "A1", "quote": "Booking Sheet"}
+  },
+  {
+   "id": "r2",
+   "targets": ["BOOKING SHEET"],
+   "relation": "refers_to",
+   "at": {"clause": "A4", "quote": "Booking Sheet", "in": "Booking Sheet may"}
+  },
+  {
+   "id": "r3",
+   "targets": ["B2"],
+   "relation": "breach_of",
+   "at": {"clause": "B4", "quote": "paragraph B2"}
+  },
+  {
+   "id": "r4",
+   "targets": ["C1"],
+   "relation": "breach_of",
+   "at": {"clause": "C2", "quote": "paragraph C1"}
+  },
+  {
+   "id": "r5",
+   "targets": ["D1"],
+   "relation": "notwithstanding",
+   "at": {"clause": "D2", "quote": "Despite paragraph D1"}
+  },
+  {
+   "id": "r6",
+   "targets": ["D1", "D3"],
+   "relation": "breach_of",
+   "at": {"clause": "D4", "quote": "paragraph D1 or D3"}
+  },
+  {
+   "id": "r7",
+   "targets": ["E5"],
+   "relation": "refers_to",
+   "at": {"clause": "E6", "quote": "Paragraph E5"}
+  },
+  {
+   "id": "r8",
+   "targets": ["C5"],
+   "relation": "refers_to",
+   "at": {"clause": "E6", "quote": "paragraph C5"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-A2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "A2",
+    "quote": "The Owner agrees to supply the Equipment to the Hirer throughout the Hire Period."
+   },
+   "bearer": {"clause": "A2", "quote": "Owner"},
+   "action": {"clause": "A2", "quote": "supply the Equipment to the Hirer"},
+   "counterparties": [{"clause": "A2", "quote": "Hirer"}],
+   "timing": [{"clause": "A2", "quote": "throughout the Hire Period"}]
+  },
+  {
+   "id": "n-A3-1",
+   "kind": "prohibition",
+   "at": {"clause": "A3", "quote": "The Hirer must not sell it, lend it or let it out."},
+   "bearer": {"clause": "A3", "quote": "Hirer"},
+   "action": {"clause": "A3", "quote": "sell it, lend it or let it out"}
+  },
+  {
+   "id": "n-A4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "A4",
+    "quote": "The Hirer may add tables or benches without that agreement, provided that the Owner has them in stock."
+   },
+   "bearer": {"clause": "A4", "quote": "Hirer"},
+   "action": {"clause": "A4", "quote": "add tables or benches without that agreement"},
+   "conditions": [{"clause": "A4", "quote": "provided that the Owner has them in stock"}]
+  },
+  {
+   "id": "n-A4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "A4",
+    "quote": "The Owner will then send a new Booking Sheet showing what has changed and what it costs."
+   },
+   "bearer": {"clause": "A4", "quote": "Owner", "in": "Owner will"},
+   "action": {
+    "clause": "A4",
+    "quote": "send a new Booking Sheet showing what has changed and what it costs"
+   },
+   "timing": [{"clause": "A4", "quote": "then"}]
+  },
+  {
+   "id": "n-B1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "B1",
+    "quote": "The Hirer must pay 25% of the Hire Charge as a booking fee within seven days of signing these terms."
+   },
+   "bearer": {"clause": "B1", "quote": "Hirer"},
+   "action": {"clause": "B1", "quote": "pay 25% of the Hire Charge as a booking fee"},
+   "timing": [{"clause": "B1", "quote": "within seven days of signing these terms"}]
+  },
+  {
+   "id": "n-B2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "B2",
+    "quote": "The Hirer must pay the rest of the Hire Charge at least 28 days before the Hire Period begins."
+   },
+   "bearer": {"clause": "B2", "quote": "Hirer"},
+   "action": {"clause": "B2", "quote": "pay the rest of the Hire Charge"},
+   "timing": [{"clause": "B2", "quote": "at least 28 days before the Hire Period begins"}]
+  },
+  {
+   "id": "n-B3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "B3",
+    "quote": "If the booking fee does not arrive in time, the Owner is free to let the Equipment go to another customer."
+   },
+   "bearer": {"clause": "B3", "quote": "Owner"},
+   "action": {"clause": "B3", "quote": "let the Equipment go to another customer"},
+   "conditions": [{"clause": "B3", "quote": "If the booking fee does not arrive in time"}]
+  },
+  {
+   "id": "n-B4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "B4",
+    "quote": "If the Hirer has not complied with paragraph B2, the Owner may refuse to deliver"
+   },
+   "bearer": {"clause": "B4", "quote": "Owner"},
+   "action": {"clause": "B4", "quote": "refuse to deliver"},
+   "conditions": [{"clause": "B4", "quote": "If the Hirer has not complied with paragraph B2"}]
+  },
+  {
+   "id": "n-B4-2",
+   "kind": "obligation",
+   "at": {"clause": "B4", "quote": "the booking fee is forfeited"},
+   "action": {"clause": "B4", "quote": "the booking fee is forfeited"},
+   "conditions": [{"clause": "B4", "quote": "If the Hirer has not complied with paragraph B2"}]
+  },
+  {
+   "id": "n-B5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "B5",
+    "quote": "The Hirer is also to pay a damage deposit of £2,500 by 10 July 2026."
+   },
+   "bearer": {"clause": "B5", "quote": "Hirer"},
+   "action": {"clause": "B5", "quote": "pay a damage deposit of £2,500"},
+   "timing": [{"clause": "B5", "quote": "by 10 July 2026"}]
+  },
+  {
+   "id": "n-B5-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "B5",
+    "quote": "The Owner must return it, less the cost of any damage, within 14 days after the Hire Period ends."
+   },
+   "bearer": {"clause": "B5", "quote": "Owner"},
+   "action": {"clause": "B5", "quote": "return it, less the cost of any damage"},
+   "timing": [{"clause": "B5", "quote": "within 14 days after the Hire Period ends"}]
+  },
+  {
+   "id": "n-B6-1",
+   "kind": "obligation",
+   "at": {"clause": "B6", "quote": "All late sums carry interest at 8% a year."},
+   "action": {"clause": "B6", "quote": "carry interest at 8% a year"},
+   "conditions": [{"clause": "B6", "quote": "All late sums"}]
+  },
+  {
+   "id": "n-C1(a)-1",
+   "kind": "obligation",
+   "at": {"clause": "C1(a)", "quote": "have the Site level, drained and clear by 14 July 2026"},
+   "bearer": {"clause": "C1", "quote": "Hirer"},
+   "action": {"clause": "C1(a)", "quote": "have the Site level, drained and clear"},
+   "timing": [{"clause": "C1(a)", "quote": "by 14 July 2026"}]
+  },
+  {
+   "id": "n-C1(b)-1",
+   "kind": "obligation",
+   "at": {"clause": "C1(b)", "quote": "mark the line of every underground pipe and cable on the Site"},
+   "bearer": {"clause": "C1", "quote": "Hirer"},
+   "action": {"clause": "C1(b)", "quote": "mark the line of every underground pipe and cable on the Site"}
+  },
+  {
+   "id": "n-C1(c)-1",
+   "kind": "obligation",
+   "at": {"clause": "C1(c)", "quote": "provide parking for two lorries"},
+   "bearer": {"clause": "C1", "quote": "Hirer"},
+   "action": {"clause": "C1(c)", "quote": "provide parking for two lorries"}
+  },
+  {
+   "id": "n-C2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "C2",
+    "quote": "The Owner may charge £95 for each hour that its crew is kept waiting because paragraph C1 has not been complied with."
+   },
+   "bearer": {"clause": "C2", "quote": "Owner"},
+   "action": {"clause": "C2", "quote": "charge £95 for each hour that its crew is kept waiting"},
+   "conditions": [{"clause": "C2", "quote": "because paragraph C1 has not been complied with"}]
+  },
+  {
+   "id": "n-C3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "C3",
+    "quote": "The Hirer alone bears the cost of any damage to a pipe or cable that it did not mark."
+   },
+   "bearer": {"clause": "C3", "quote": "Hirer"},
+   "action": {"clause": "C3", "quote": "bears the cost of any damage to a pipe or cable"},
+   "conditions": [{"clause": "C3", "quote": "that it did not mark"}]
+  },
+  {
+   "id": "n-C4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "C4",
+    "quote": "The Owner is to have the Equipment standing and ready for use by 16 July 2026."
+   },
+   "bearer": {"clause": "C4", "quote": "Owner", "in": "Owner is"},
+   "action": {"clause": "C4", "quote": "have the Equipment standing and ready for use"},
+   "timing": [{"clause": "C4", "quote": "by 16 July 2026"}]
+  },
+  {
+   "id": "n-C4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "C4",
+    "quote": "For each hour of delay after 9 a.m. on that day, the Owner must knock £300 off the Hire Charge."
+   },
+   "bearer": {"clause": "C4", "quote": "Owner", "in": "Owner must"},
+   "action": {"clause": "C4", "quote": "knock £300 off the Hire Charge"},
+   "conditions": [{"clause": "C4", "quote": "For each hour of delay after 9 a.m. on that day"}]
+  },
+  {
+   "id": "n-C5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "C5",
+    "quote": "If the Equipment is still not ready at noon on 17 July 2026, the Hirer may call off the hire."
+   },
+   "bearer": {"clause": "C5", "quote": "Hirer"},
+   "action": {"clause": "C5", "quote": "call off the hire"},
+   "conditions": [{"clause": "C5", "quote": "If the Equipment is still not ready at noon on 17 July 2026"}]
+  },
+  {
+   "id": "n-C5-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "C5",
+    "quote": "Everything it has paid must then be refunded within five working days."
+   },
+   "action": {"clause": "C5", "quote": "refunded"},
+   "timing": [{"clause": "C5", "quote": "within five working days"}]
+  },
+  {
+   "id": "n-C6-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "C6",
+    "quote": "The Owner must hand over a signed safety certificate before the public are let in."
+   },
+   "bearer": {"clause": "C6", "quote": "Owner"},
+   "action": {"clause": "C6", "quote": "hand over a signed safety certificate"},
+   "timing": [{"clause": "C6", "quote": "before the public are let in"}]
+  },
+  {
+   "id": "n-D1-1",
+   "kind": "prohibition",
+   "at": {"clause": "D1", "quote": "The Hirer must not move, alter or fix anything to the Equipment."},
+   "bearer": {"clause": "D1", "quote": "Hirer"},
+   "action": {"clause": "D1", "quote": "move, alter or fix anything to the Equipment"}
+  },
+  {
+   "id": "n-D2-1",
+   "kind": "permission",
+   "at": {"clause": "D2", "quote": "the Hirer may hang bunting from the hooks provided"},
+   "bearer": {"clause": "D2", "quote": "Hirer"},
+   "action": {"clause": "D2", "quote": "hang bunting from the hooks provided"}
+  },
+  {
+   "id": "n-D3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "D3",
+    "quote": "No fire, barbecue or firework is to be lit within ten metres of the marquee."
+   },
+   "action": {"clause": "D3", "quote": "lit within ten metres of the marquee"}
+  },
+  {
+   "id": "n-D4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "D4",
+    "quote": "A Hirer who breaks paragraph D1 or D3 must pay the Owner a surcharge of £750."
+   },
+   "bearer": {"clause": "D4", "quote": "Hirer"},
+   "action": {"clause": "D4", "quote": "pay the Owner a surcharge of £750"},
+   "counterparties": [{"clause": "D4", "quote": "Owner"}],
+   "conditions": [{"clause": "D4", "quote": "who breaks paragraph D1 or D3"}]
+  },
+  {
+   "id": "n-D5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "D5",
+    "quote": "If the wind is forecast to pass 45 miles an hour, the Hirer must clear everyone out of the marquee at once"
+   },
+   "bearer": {"clause": "D5", "quote": "Hirer"},
+   "action": {"clause": "D5", "quote": "clear everyone out of the marquee"},
+   "conditions": [{"clause": "D5", "quote": "If the wind is forecast to pass 45 miles an hour"}],
+   "timing": [{"clause": "D5", "quote": "at once"}]
+  },
+  {
+   "id": "n-D5-2",
+   "kind": "obligation",
+   "at": {"clause": "D5", "quote": "must tell the Owner within one hour"},
+   "bearer": {"clause": "D5", "quote": "Hirer"},
+   "action": {"clause": "D5", "quote": "tell the Owner"},
+   "counterparties": [{"clause": "D5", "quote": "Owner"}],
+   "conditions": [{"clause": "D5", "quote": "If the wind is forecast to pass 45 miles an hour"}],
+   "timing": [{"clause": "D5", "quote": "within one hour"}]
+  },
+  {
+   "id": "n-D6-1",
+   "kind": "obligation",
+   "at": {"clause": "D6", "quote": "The Equipment must be guarded overnight."},
+   "action": {"clause": "D6", "quote": "guarded overnight"},
+   "timing": [{"clause": "D6", "quote": "overnight"}]
+  },
+  {
+   "id": "n-D7-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "D7",
+    "quote": "Any damage is to be reported to the Owner within 12 hours of being found."
+   },
+   "action": {"clause": "D7", "quote": "reported to the Owner"},
+   "counterparties": [{"clause": "D7", "quote": "Owner"}],
+   "timing": [{"clause": "D7", "quote": "within 12 hours of being found"}]
+  },
+  {
+   "id": "n-D7-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "D7",
+    "quote": "Damage reported later than that is presumed to be the Hirer's fault."
+   },
+   "action": {"clause": "D7", "quote": "is presumed to be the Hirer's fault"},
+   "conditions": [{"clause": "D7", "quote": "Damage reported later than that"}]
+  },
+  {
+   "id": "n-D8-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "D8",
+    "quote": "The Owner is to send a technician to the Site within three hours of a call from the Hirer."
+   },
+   "bearer": {"clause": "D8", "quote": "Owner"},
+   "action": {"clause": "D8", "quote": "send a technician to the Site"},
+   "timing": [{"clause": "D8", "quote": "within three hours of a call from the Hirer"}]
+  },
+  {
+   "id": "n-E1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "E1",
+    "quote": "The Hirer must insure the Equipment for at least £140,000 for the whole of the Hire Period."
+   },
+   "bearer": {"clause": "E1", "quote": "Hirer"},
+   "action": {"clause": "E1", "quote": "insure the Equipment for at least £140,000"},
+   "timing": [{"clause": "E1", "quote": "for the whole of the Hire Period"}]
+  },
+  {
+   "id": "n-E2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "E2",
+    "quote": "If it does not, the Owner may take out that insurance and add the premium to the Hire Charge."
+   },
+   "bearer": {"clause": "E2", "quote": "Owner"},
+   "action": {"clause": "E2", "quote": "take out that insurance and add the premium to the Hire Charge"},
+   "conditions": [{"clause": "E2", "quote": "If it does not"}]
+  },
+  {
+   "id": "n-E3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "E3",
+    "quote": "The Hirer must pay for the repair or replacement of any Equipment that is lost or damaged during the Hire Period, fair wear and tear excepted."
+   },
+   "bearer": {"clause": "E3", "quote": "Hirer"},
+   "action": {"clause": "E3", "quote": "pay for the repair or replacement of any Equipment"},
+   "conditions": [{"clause": "E3", "quote": "that is lost or damaged during the Hire Period"}],
+   "exceptions": [{"clause": "E3", "quote": "fair wear and tear excepted"}]
+  },
+  {
+   "id": "n-E4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "E4",
+    "quote": "The Owner must hold public liability cover of at least £10,000,000."
+   },
+   "bearer": {"clause": "E4", "quote": "Owner"},
+   "action": {"clause": "E4", "quote": "hold public liability cover of at least £10,000,000"}
+  },
+  {
+   "id": "n-E5-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "E5",
+    "quote": "The Owner cannot be made to pay the Hirer more than £50,000 for all claims put together."
+   },
+   "bearer": {"clause": "E5", "quote": "Owner"},
+   "action": {
+    "clause": "E5",
+    "quote": "be made to pay the Hirer more than £50,000 for all claims put together"
+   },
+   "counterparties": [{"clause": "E5", "quote": "Hirer"}]
+  },
+  {
+   "id": "n-F1-1",
+   "kind": "permission",
+   "at": {"clause": "F1", "quote": "The Hirer may cancel the hire at any time before 1 June 2026."},
+   "bearer": {"clause": "F1", "quote": "Hirer"},
+   "action": {"clause": "F1", "quote": "cancel the hire"},
+   "timing": [{"clause": "F1", "quote": "at any time before 1 June 2026"}]
+  },
+  {
+   "id": "n-F1-2",
+   "kind": "obligation",
+   "at": {"clause": "F1", "quote": "If it does, it must pay half of the Hire Charge."},
+   "bearer": {"clause": "F1", "quote": "it", "in": "it must"},
+   "action": {"clause": "F1", "quote": "pay half of the Hire Charge"},
+   "conditions": [{"clause": "F1", "quote": "If it does"}]
+  },
+  {
+   "id": "n-F2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "F2",
+    "quote": "The Owner may take the Equipment away without notice if the Hirer is in serious breach of any of these terms."
+   },
+   "bearer": {"clause": "F2", "quote": "Owner"},
+   "action": {"clause": "F2", "quote": "take the Equipment away without notice"},
+   "conditions": [{"clause": "F2", "quote": "if the Hirer is in serious breach of any of these terms"}]
+  },
+  {
+   "id": "n-F3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "F3",
+    "quote": "The Hirer must clear its own belongings out of the marquee before the crew arrives to take it down"
+   },
+   "bearer": {"clause": "F3", "quote": "Hirer", "in": "Hirer must"},
+   "action": {"clause": "F3", "quote": "clear its own belongings out of the marquee"},
+   "timing": [{"clause": "F3", "quote": "before the crew arrives to take it down"}]
+  },
+  {
+   "id": "n-F3-2",
+   "kind": "permission",
+   "at": {"clause": "F3", "quote": "failing which the Owner may remove them at the Hirer's risk"},
+   "bearer": {"clause": "F3", "quote": "Owner"},
+   "action": {"clause": "F3", "quote": "remove them at the Hirer's risk"},
+   "conditions": [{"clause": "F3", "quote": "failing which"}]
+  },
+  {
+   "id": "n-F4-1",
+   "kind": "obligation",
+   "at": {"clause": "F4", "quote": "The Owner is to collect the Equipment by 21 July 2026."},
+   "bearer": {"clause": "F4", "quote": "Owner"},
+   "action": {"clause": "F4", "quote": "collect the Equipment"},
+   "timing": [{"clause": "F4", "quote": "by 21 July 2026"}]
+  },
+  {
+   "id": "n-F5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "F5",
+    "quote": "The Owner must pay the Hirer £200 towards the rent of the Site for each day after that date on which any of the Equipment is still there."
+   },
+   "bearer": {"clause": "F5", "quote": "Owner"},
+   "action": {
+    "clause": "F5",
+    "quote": "pay the Hirer £200 towards the rent of the Site for each day after that date on which any of the Equipment is still there"
+   },
+   "counterparties": [{"clause": "F5", "quote": "Hirer"}],
+   "conditions": [
+    {
+     "clause": "F5",
+     "quote": "for each day after that date on which any of the Equipment is still there"
+    }
+   ]
+  },
+  {
+   "id": "n-F6-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "F6",
+    "quote": "The Hirer is to have someone at the Site who can sign for the Equipment both when it arrives and when it leaves."
+   },
+   "bearer": {"clause": "F6", "quote": "Hirer"},
+   "action": {"clause": "F6", "quote": "have someone at the Site who can sign for the Equipment"},
+   "timing": [{"clause": "F6", "quote": "both when it arrives and when it leaves"}]
+  },
+  {
+   "id": "n-F7-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "F7",
+    "quote": "Neither side is to blame for a failure caused by extreme weather or by an order of a public authority."
+   },
+   "bearer": {"clause": "F7", "quote": "Neither side"},
+   "action": {"clause": "F7", "quote": "to blame for a failure"},
+   "conditions": [{"clause": "F7", "quote": "caused by extreme weather or by an order of a public authority"}]
+  },
+  {
+   "id": "n-G1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "G1",
+    "quote": "Neither side may pass this booking to anyone else unless the other agrees in writing."
+   },
+   "bearer": {"clause": "G1", "quote": "Neither side"},
+   "action": {"clause": "G1", "quote": "pass this booking to anyone else"},
+   "exceptions": [{"clause": "G1", "quote": "unless the other agrees in writing"}]
+  },
+  {
+   "id": "n-G2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "G2",
+    "quote": "Notices must be sent by email to the address that the other side last gave for that purpose."
+   },
+   "action": {
+    "clause": "G2",
+    "quote": "sent by email to the address that the other side last gave for that purpose"
+   }
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-A1-1",
+   "relation": "during",
+   "value": 8.0,
+   "unit": "day",
+   "date": "2026-07-14",
+   "at": {"clause": "A1", "quote": "the eight days beginning on 14 July 2026"},
+   "trigger": {"clause": "A1", "quote": "14 July 2026"}
+  },
+  {
+   "id": "d-B1-1",
+   "relation": "within",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "B1", "quote": "within seven days of signing these terms"},
+   "trigger": {"clause": "B1", "quote": "signing these terms"}
+  },
+  {
+   "id": "d-B2-1",
+   "relation": "at_least_before",
+   "value": 28.0,
+   "unit": "day",
+   "at": {"clause": "B2", "quote": "at least 28 days before the Hire Period begins"},
+   "trigger": {"clause": "B2", "quote": "the Hire Period begins"}
+  },
+  {
+   "id": "d-B5-1",
+   "relation": "by",
+   "date": "2026-07-10",
+   "at": {"clause": "B5", "quote": "by 10 July 2026"}
+  },
+  {
+   "id": "d-B5-2",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "B5", "quote": "within 14 days after the Hire Period ends"},
+   "trigger": {"clause": "B5", "quote": "the Hire Period ends"}
+  },
+  {
+   "id": "d-C1(a)-1",
+   "relation": "by",
+   "date": "2026-07-14",
+   "at": {"clause": "C1(a)", "quote": "by 14 July 2026"}
+  },
+  {
+   "id": "d-C4-1",
+   "relation": "by",
+   "date": "2026-07-16",
+   "at": {"clause": "C4", "quote": "by 16 July 2026"}
+  },
+  {
+   "id": "d-C5-1",
+   "relation": "on",
+   "date": "2026-07-17",
+   "at": {"clause": "C5", "quote": "at noon on 17 July 2026"}
+  },
+  {
+   "id": "d-C5-2",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "C5", "quote": "within five working days"}
+  },
+  {
+   "id": "d-C6-1",
+   "relation": "before",
+   "at": {"clause": "C6", "quote": "before the public are let in"},
+   "trigger": {"clause": "C6", "quote": "the public are let in"}
+  },
+  {
+   "id": "d-D5-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "hour",
+   "at": {"clause": "D5", "quote": "within one hour"}
+  },
+  {
+   "id": "d-D7-1",
+   "relation": "within",
+   "value": 12.0,
+   "unit": "hour",
+   "at": {"clause": "D7", "quote": "within 12 hours of being found"},
+   "trigger": {"clause": "D7", "quote": "being found"}
+  },
+  {
+   "id": "d-D8-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "hour",
+   "at": {"clause": "D8", "quote": "within three hours of a call from the Hirer"},
+   "trigger": {"clause": "D8", "quote": "a call from the Hirer"}
+  },
+  {
+   "id": "d-F1-1",
+   "relation": "before",
+   "date": "2026-06-01",
+   "at": {"clause": "F1", "quote": "before 1 June 2026"}
+  },
+  {
+   "id": "d-F3-1",
+   "relation": "before",
+   "at": {"clause": "F3", "quote": "before the crew arrives to take it down"},
+   "trigger": {"clause": "F3", "quote": "the crew arrives to take it down"}
+  },
+  {
+   "id": "d-F4-1",
+   "relation": "by",
+   "date": "2026-07-21",
+   "at": {"clause": "F4", "quote": "by 21 July 2026"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-A1-1",
+   "kind": "fixed",
+   "value": "18600",
+   "currency": "GBP",
+   "at": {"clause": "A1", "quote": "£18,600"}
+  },
+  {
+   "id": "a-B1-1",
+   "kind": "percent",
+   "value": "25",
+   "at": {"clause": "B1", "quote": "25% of the Hire Charge"},
+   "base": {"clause": "B1", "quote": "the Hire Charge"}
+  },
+  {
+   "id": "a-B5-1",
+   "kind": "fixed",
+   "value": "2500",
+   "currency": "GBP",
+   "at": {"clause": "B5", "quote": "£2,500"}
+  },
+  {
+   "id": "a-B6-1",
+   "kind": "rate",
+   "value": "8",
+   "per": "year",
+   "at": {"clause": "B6", "quote": "8% a year"}
+  },
+  {
+   "id": "a-C2-1",
+   "kind": "rate",
+   "value": "95",
+   "currency": "GBP",
+   "per": "hour",
+   "at": {"clause": "C2", "quote": "£95 for each hour"}
+  },
+  {
+   "id": "a-C4-1",
+   "kind": "rate",
+   "value": "300",
+   "currency": "GBP",
+   "per": "hour",
+   "at": {"clause": "C4", "quote": "£300"}
+  },
+  {
+   "id": "a-D4-1",
+   "kind": "fixed",
+   "value": "750",
+   "currency": "GBP",
+   "at": {"clause": "D4", "quote": "£750"}
+  },
+  {
+   "id": "a-E1-1",
+   "kind": "floor",
+   "value": "140000",
+   "currency": "GBP",
+   "at": {"clause": "E1", "quote": "at least £140,000"}
+  },
+  {
+   "id": "a-E4-1",
+   "kind": "floor",
+   "value": "10000000",
+   "currency": "GBP",
+   "at": {"clause": "E4", "quote": "at least £10,000,000"}
+  },
+  {
+   "id": "a-E5-1",
+   "kind": "cap",
+   "value": "50000",
+   "currency": "GBP",
+   "at": {"clause": "E5", "quote": "£50,000"}
+  },
+  {
+   "id": "a-F1-1",
+   "kind": "percent",
+   "value": "50",
+   "at": {"clause": "F1", "quote": "half of the Hire Charge"},
+   "base": {"clause": "F1", "quote": "the Hire Charge"}
+  },
+  {
+   "id": "a-F5-1",
+   "kind": "rate",
+   "value": "200",
+   "currency": "GBP",
+   "per": "day",
+   "at": {"clause": "F5", "quote": "£200"}
+  }
+ ]
+}

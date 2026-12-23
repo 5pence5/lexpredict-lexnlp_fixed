@@ -13,18 +13,12 @@ total=1
 -------------------------------------------------------------------------------
 Bei dir läuft, deine Verfassungsgerichtshof des Freistaates Sachsen rauchen Joints vor der Kamera. Amtsgerichte - arbeit nicht frei.
 -------------------------------------------------------------------------------
-total=2
+total=1
 0)coords=(21, 67)
 0)court_type=Verfassungsgericht
 0)jurisdiction=Sachsen
 0)name=Verfassungsgerichtshof des Freistaates Sachsen
 0)text=Verfassungsgerichtshof des Freistaates Sachsen
-
-1)coords=(99, 111)
-1)court_type=Amtsgerichte
-1)jurisdiction=
-1)name=Amtsgerichte
-1)text=Amtsgerichte
 
 
 
@@ -35,7 +29,7 @@ total=2
 0)coords=(5, 26)
 0)court_type=Amtsgerichte
 0)jurisdiction=Stuttgart
-0)name=Amtsgerichte
+0)name=Amtsgericht Stuttgart
 0)text=Amtsgericht Stuttgart
 
 1)coords=(94, 117)

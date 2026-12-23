@@ -1,0 +1,3866 @@
+{
+ "format": "1.0",
+ "id": "us-doj-lancaster-county",
+ "language": "en",
+ "title": "Settlement agreement with Lancaster County, Pennsylvania",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "test",
+ "group": "doj-lancaster-county",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/lancaster_pca/lancaster_sa.htm",
+ "url": "https://archive.ada.gov/lancaster_pca/lancaster_sa.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "1f34bf684f469167130c87ed6687c5c7483687ab664cad560c09c2bc746cf5f5",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "at": {
+    "start": 155,
+    "end": 2920,
+    "quote": "BACKGROUND\n\nSCOPE OF THE INVESTIGATION\n\n1. The United States Department of Justice (\"United States\") initiated this matter from two complaints filed against Lancaster County (\"County\"), specifically, the Lancaster County Courthouse (\"Courthouse\") and Lancaster County Magistrates' Offices (\"Magistrates' Offices\") under title II of the Americans with Disabilities Act of 1990 (\"ADA\"), 42 U.S.C. §§ 12131-12134, and the United States' implementing regulation, 28 C.F.R. Part 35.\n\n2. The combined complaints allege that the Courthouse and the Magistrates' Offices are not accessible to people with physical disabilities and that the court system failed to provide an assistive listening device for a person with a hearing disability during court proceedings.\n\n3. As part of its investigation, the United States surveyed the following facility, which – because construction or alterations commenced after January 26, 1992 – must comply with the ADA's new construction or alterations requirements:\n\nAltered portions of the Courthouse (50 North Duke Street, Lancaster, PA)\n\n4. The United States' investigation of program access covered the County's programs, services, and activities that operate in each of the Magistrate's Offices and portions of the Courthouse.\n\nJURISDICTION\n\n5. The ADA applies to Lancaster County because it is a \"public entity\" as defined by title II. 42 U.S.C. § 12131(1).\n\n6. The County is responsible for the operations in the Courthouse and Magistrates' Offices.\n\n7. Under the ADA, the County is required to ensure that communications with applicants, participants, including jury members, witnesses, and members of the public with disabilities are as effective as communications with others.\n\n8. The United States is authorized under 28 C.F.R. Part 35, Subpart F, to determine the compliance of the County with title II of the ADA and the United States' title II implementing regulation, to issue findings, and, where appropriate, to negotiate and secure voluntary compliance agreements. Furthermore, the United States Attorney General (\"Attorney General\") is authorized, under 42 U.S.C. § 12133, to bring a civil action enforcing title II of the ADA should the United States fail to secure voluntary compliance pursuant to Subpart F.\n\n9. The parties to this Agreement are the United States of America and Lancaster County.\n\n10. In order to avoid the burdens and expenses of an investigation and possible litigation, the parties enter into this Agreement.\n\n11. In consideration of, and consistent with, the terms of this Agreement, the Attorney General agrees to refrain from filing a civil suit in this matter regarding all matters contained within this Agreement, except as provided in the section entitled \"Implementation and Enforcement.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS",
+   "label": "SCOPE OF THE INVESTIGATION",
+   "parent": "cB",
+   "at": {
+    "start": 167,
+    "end": 1414,
+    "quote": "SCOPE OF THE INVESTIGATION\n\n1. The United States Department of Justice (\"United States\") initiated this matter from two complaints filed against Lancaster County (\"County\"), specifically, the Lancaster County Courthouse (\"Courthouse\") and Lancaster County Magistrates' Offices (\"Magistrates' Offices\") under title II of the Americans with Disabilities Act of 1990 (\"ADA\"), 42 U.S.C. §§ 12131-12134, and the United States' implementing regulation, 28 C.F.R. Part 35.\n\n2. The combined complaints allege that the Courthouse and the Magistrates' Offices are not accessible to people with physical disabilities and that the court system failed to provide an assistive listening device for a person with a hearing disability during court proceedings.\n\n3. As part of its investigation, the United States surveyed the following facility, which – because construction or alterations commenced after January 26, 1992 – must comply with the ADA's new construction or alterations requirements:\n\nAltered portions of the Courthouse (50 North Duke Street, Lancaster, PA)\n\n4. The United States' investigation of program access covered the County's programs, services, and activities that operate in each of the Magistrate's Offices and portions of the Courthouse."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cS",
+   "at": {
+    "start": 195,
+    "end": 632,
+    "quote": "1. The United States Department of Justice (\"United States\") initiated this matter from two complaints filed against Lancaster County (\"County\"), specifically, the Lancaster County Courthouse (\"Courthouse\") and Lancaster County Magistrates' Offices (\"Magistrates' Offices\") under title II of the Americans with Disabilities Act of 1990 (\"ADA\"), 42 U.S.C. §§ 12131-12134, and the United States' implementing regulation, 28 C.F.R. Part 35."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cS",
+   "at": {
+    "start": 634,
+    "end": 911,
+    "quote": "2. The combined complaints allege that the Courthouse and the Magistrates' Offices are not accessible to people with physical disabilities and that the court system failed to provide an assistive listening device for a person with a hearing disability during court proceedings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cS",
+   "at": {
+    "start": 913,
+    "end": 1222,
+    "quote": "3. As part of its investigation, the United States surveyed the following facility, which – because construction or alterations commenced after January 26, 1992 – must comply with the ADA's new construction or alterations requirements:\n\nAltered portions of the Courthouse (50 North Duke Street, Lancaster, PA)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cS",
+   "at": {
+    "start": 1224,
+    "end": 1414,
+    "quote": "4. The United States' investigation of program access covered the County's programs, services, and activities that operate in each of the Magistrate's Offices and portions of the Courthouse."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cJ",
+   "label": "JURISDICTION",
+   "parent": "cB",
+   "at": {
+    "start": 1416,
+    "end": 2920,
+    "quote": "JURISDICTION\n\n5. The ADA applies to Lancaster County because it is a \"public entity\" as defined by title II. 42 U.S.C. § 12131(1).\n\n6. The County is responsible for the operations in the Courthouse and Magistrates' Offices.\n\n7. Under the ADA, the County is required to ensure that communications with applicants, participants, including jury members, witnesses, and members of the public with disabilities are as effective as communications with others.\n\n8. The United States is authorized under 28 C.F.R. Part 35, Subpart F, to determine the compliance of the County with title II of the ADA and the United States' title II implementing regulation, to issue findings, and, where appropriate, to negotiate and secure voluntary compliance agreements. Furthermore, the United States Attorney General (\"Attorney General\") is authorized, under 42 U.S.C. § 12133, to bring a civil action enforcing title II of the ADA should the United States fail to secure voluntary compliance pursuant to Subpart F.\n\n9. The parties to this Agreement are the United States of America and Lancaster County.\n\n10. In order to avoid the burdens and expenses of an investigation and possible litigation, the parties enter into this Agreement.\n\n11. In consideration of, and consistent with, the terms of this Agreement, the Attorney General agrees to refrain from filing a civil suit in this matter regarding all matters contained within this Agreement, except as provided in the section entitled \"Implementation and Enforcement.\""
+   },
+   "note": "Printed without a level of its own; read as a second part of BACKGROUND beside SCOPE",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cJ",
+   "at": {
+    "start": 1430,
+    "end": 1546,
+    "quote": "5. The ADA applies to Lancaster County because it is a \"public entity\" as defined by title II. 42 U.S.C. § 12131(1)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cJ",
+   "at": {
+    "start": 1548,
+    "end": 1639,
+    "quote": "6. The County is responsible for the operations in the Courthouse and Magistrates' Offices."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cJ",
+   "at": {
+    "start": 1641,
+    "end": 1869,
+    "quote": "7. Under the ADA, the County is required to ensure that communications with applicants, participants, including jury members, witnesses, and members of the public with disabilities are as effective as communications with others."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cJ",
+   "at": {
+    "start": 1871,
+    "end": 2412,
+    "quote": "8. The United States is authorized under 28 C.F.R. Part 35, Subpart F, to determine the compliance of the County with title II of the ADA and the United States' title II implementing regulation, to issue findings, and, where appropriate, to negotiate and secure voluntary compliance agreements. Furthermore, the United States Attorney General (\"Attorney General\") is authorized, under 42 U.S.C. § 12133, to bring a civil action enforcing title II of the ADA should the United States fail to secure voluntary compliance pursuant to Subpart F."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cJ",
+   "at": {
+    "start": 2414,
+    "end": 2501,
+    "quote": "9. The parties to this Agreement are the United States of America and Lancaster County."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cJ",
+   "at": {
+    "start": 2503,
+    "end": 2633,
+    "quote": "10. In order to avoid the burdens and expenses of an investigation and possible litigation, the parties enter into this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cJ",
+   "at": {
+    "start": 2635,
+    "end": 2920,
+    "quote": "11. In consideration of, and consistent with, the terms of this Agreement, the Attorney General agrees to refrain from filing a civil suit in this matter regarding all matters contained within this Agreement, except as provided in the section entitled \"Implementation and Enforcement.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cR",
+   "label": "REMEDIAL ACTION",
+   "at": {
+    "start": 2922,
+    "end": 10254,
+    "quote": "REMEDIAL ACTION\n\nNOTIFICATION\n\n12. Within six months of the effective date of this Agreement, the County will adopt the attached Notice (Attachment A); distribute it to all agency heads; publish the Notice in a local newspaper of general circulation serving the County; post the Notice on its Internet Homepage; and post copies in conspicuous locations in its public buildings. It will refresh the posted copies, and update the contact information contained on the Notice, as necessary, for the life of this Agreement. Copies will also be provided to any person upon request.\n\n13. Within six months of the effective date of this Agreement, and on yearly anniversaries of this Agreement until it expires, the County will implement and report to the United States its written procedures for providing information for interested persons with disabilities concerning the existence and location of the County's accessible programs, services, and activities.\n\n14. Beginning six months from the effective date of this Agreement, when notifying people of hearings or other activities scheduled at any of the County's inaccessible Magistrates' Offices, the County will clearly state on the notification that the facility is not accessible to people using wheelchairs and will instruct the recipient on how to request an accessible site or other accommodation.\n\n15. Within six months of the effective date of this Agreement, the County will appoint or hire one or more ADA Coordinator(s). The ADA Coordinator(s) will coordinate the County's effort to comply with and carry out its responsibilities under the ADA, including any investigation of complaints communicated to it alleging its noncompliance with title II or alleging any actions that would be prohibited under title II. The County will make available to all interested individuals the name(s), office address(es), and telephone number(s) of the ADA Coordinator(s).\n\n16. Within six months of the effective date of this Agreement, the County will adopt the attached ADA Grievance Procedure (Attachment B), distribute it to all agency heads, and post copies of it in conspicuous locations in each of its public buildings. It will refresh the posted copies, and update the contact information contained on it, as necessary, for the life of the Agreement. Copies will also be provided to any person upon request.\n\n17. The Lancaster County Courthouse and Magistrates' Offices contain 33 courtrooms, each capable of seating between approximately 20 and 200 participants (including jurors, witnesses, judges, clerks, counsel, parties, and members of the public). In order to ensure effective communication with any participant with a hearing disability in the services, programs, or activities of the Lancaster County Courthouse and Magistrates' Offices, the County agrees to:\n\n18. a. Develop a policy about the provision of auxiliary aids and services;\n\nb. Purchase and make available a reasonable number of portable assistive listening systems for use at the Courthouse and each of the Magistrates' Offices;\n\nc. Have available at least two (2) receivers for the use of persons who are deaf or hard of hearing at the Courthouse and have at least two (2) receivers for use of persons who are deaf or hard of hearing for the Magistrates' Offices;\n\nd. Train appropriate court personnel in the set-up, use, and maintenance of the assistive listening system and its receivers; and\n\ne. Post a notice in the Court Clerk's office and in other conspicuous areas of the Courthouse lobby and each of the Magistrates' Offices notifying patrons of the availability of the listening system, and distribute the notice to all judges and appropriate staff of the Courthouse and Magistrates' Offices. The notice will include the following:\n\nf. i. Name, address, and telephone number of the person responsible for providing assistive listening devices,\n\nii. Procedures for requesting assistive listening devices, and\n\niii. Procedures regarding maintenance of the assistive listening system.\n\n19. The County agrees to complete the actions outlined above within 6 months of the effective date of this Agreement. Within 3 months of completing the actions outlined above, the County will send written confirmation of completion to the United States. The confirmation will include a description of the assistive listening equipment, a copy of the notice, and a list of the individuals trained in the use and maintenance of the equipment.\n\n20. The elements or features of the County's facilities that do not comply with the ADA Standards for Accessible Design (\"Standards\"), 28 C.F.R. pt. 36, App. A, including those listed in Attachments C and D, prevent persons with disabilities from fully and equally enjoying the County's services, programs, or activities and constitute discrimination on the basis of disability within the meaning of 42 U.S.C. § 12132 and 28 C.F.R. §§ 35.149 and 35.150.\n\n21. The County will comply with the cited provisions of the Standards when taking the actions required by this Agreement.\n\n22. Altered Facilities: In order to ensure that the spaces and elements in County facilities for which alterations commenced after January 26, 1992, are readily accessible to and usable by persons with disabilities, the County will take the actions listed in Attachment C.\n\n23. Program Access in Existing Facilities: In order to ensure that each of the County's programs, services, and activities operating at a facility that is the subject of this Agreement, when viewed in its entirety, is readily accessible to and usable by persons with mobility impairments, the County will take the actions listed in Attachment D.\n\n24. Within 60 days of the effective date of this agreement, the County will compensate the Complainant in this matter by sending a certified check in the amount of $1,000.00 to the Complainant at the address supplied by the United States. The County will provide the United States with a copy of the check.\n\n25. Beginning 12 months from the effective date of this Agreement, if a person with a disability is required to travel to a District Justice Office because the local Magistrates' Office is not accessible, the County will offer to reimburse the person with a disability for reasonable additional costs incurred due to the extended travel.\n\n26. Except as otherwise specified in this Agreement, at yearly anniversaries of the effective date of this Agreement until it expires, the County will submit written reports to the United States summarizing the actions the County has taken pursuant to this Agreement. Reports will include detailed photographs showing measurements, architectural plans, work orders, notices published in the newspaper, copies of adopted policies, and proof of efforts to secure funding/assistance for structural renovations or equipment.\n\n27. Throughout the life of this Agreement, consistent with 28 C.F.R. § 35.133(a), the County will maintain the accessibility of its programs, activities, services, facilities, and equipment, and will take whatever actions are necessary (such as routine testing of accessibility equipment and routine accessibility audits of its programs and facilities) to do so. This provision does not prohibit isolated or temporary interruptions in service or access due to maintenance or repairs. 28 C.F.R. § 35.133(b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN",
+   "label": "NOTIFICATION",
+   "parent": "cR",
+   "at": {
+    "start": 2939,
+    "end": 10254,
+    "quote": "NOTIFICATION\n\n12. Within six months of the effective date of this Agreement, the County will adopt the attached Notice (Attachment A); distribute it to all agency heads; publish the Notice in a local newspaper of general circulation serving the County; post the Notice on its Internet Homepage; and post copies in conspicuous locations in its public buildings. It will refresh the posted copies, and update the contact information contained on the Notice, as necessary, for the life of this Agreement. Copies will also be provided to any person upon request.\n\n13. Within six months of the effective date of this Agreement, and on yearly anniversaries of this Agreement until it expires, the County will implement and report to the United States its written procedures for providing information for interested persons with disabilities concerning the existence and location of the County's accessible programs, services, and activities.\n\n14. Beginning six months from the effective date of this Agreement, when notifying people of hearings or other activities scheduled at any of the County's inaccessible Magistrates' Offices, the County will clearly state on the notification that the facility is not accessible to people using wheelchairs and will instruct the recipient on how to request an accessible site or other accommodation.\n\n15. Within six months of the effective date of this Agreement, the County will appoint or hire one or more ADA Coordinator(s). The ADA Coordinator(s) will coordinate the County's effort to comply with and carry out its responsibilities under the ADA, including any investigation of complaints communicated to it alleging its noncompliance with title II or alleging any actions that would be prohibited under title II. The County will make available to all interested individuals the name(s), office address(es), and telephone number(s) of the ADA Coordinator(s).\n\n16. Within six months of the effective date of this Agreement, the County will adopt the attached ADA Grievance Procedure (Attachment B), distribute it to all agency heads, and post copies of it in conspicuous locations in each of its public buildings. It will refresh the posted copies, and update the contact information contained on it, as necessary, for the life of the Agreement. Copies will also be provided to any person upon request.\n\n17. The Lancaster County Courthouse and Magistrates' Offices contain 33 courtrooms, each capable of seating between approximately 20 and 200 participants (including jurors, witnesses, judges, clerks, counsel, parties, and members of the public). In order to ensure effective communication with any participant with a hearing disability in the services, programs, or activities of the Lancaster County Courthouse and Magistrates' Offices, the County agrees to:\n\n18. a. Develop a policy about the provision of auxiliary aids and services;\n\nb. Purchase and make available a reasonable number of portable assistive listening systems for use at the Courthouse and each of the Magistrates' Offices;\n\nc. Have available at least two (2) receivers for the use of persons who are deaf or hard of hearing at the Courthouse and have at least two (2) receivers for use of persons who are deaf or hard of hearing for the Magistrates' Offices;\n\nd. Train appropriate court personnel in the set-up, use, and maintenance of the assistive listening system and its receivers; and\n\ne. Post a notice in the Court Clerk's office and in other conspicuous areas of the Courthouse lobby and each of the Magistrates' Offices notifying patrons of the availability of the listening system, and distribute the notice to all judges and appropriate staff of the Courthouse and Magistrates' Offices. The notice will include the following:\n\nf. i. Name, address, and telephone number of the person responsible for providing assistive listening devices,\n\nii. Procedures for requesting assistive listening devices, and\n\niii. Procedures regarding maintenance of the assistive listening system.\n\n19. The County agrees to complete the actions outlined above within 6 months of the effective date of this Agreement. Within 3 months of completing the actions outlined above, the County will send written confirmation of completion to the United States. The confirmation will include a description of the assistive listening equipment, a copy of the notice, and a list of the individuals trained in the use and maintenance of the equipment.\n\n20. The elements or features of the County's facilities that do not comply with the ADA Standards for Accessible Design (\"Standards\"), 28 C.F.R. pt. 36, App. A, including those listed in Attachments C and D, prevent persons with disabilities from fully and equally enjoying the County's services, programs, or activities and constitute discrimination on the basis of disability within the meaning of 42 U.S.C. § 12132 and 28 C.F.R. §§ 35.149 and 35.150.\n\n21. The County will comply with the cited provisions of the Standards when taking the actions required by this Agreement.\n\n22. Altered Facilities: In order to ensure that the spaces and elements in County facilities for which alterations commenced after January 26, 1992, are readily accessible to and usable by persons with disabilities, the County will take the actions listed in Attachment C.\n\n23. Program Access in Existing Facilities: In order to ensure that each of the County's programs, services, and activities operating at a facility that is the subject of this Agreement, when viewed in its entirety, is readily accessible to and usable by persons with mobility impairments, the County will take the actions listed in Attachment D.\n\n24. Within 60 days of the effective date of this agreement, the County will compensate the Complainant in this matter by sending a certified check in the amount of $1,000.00 to the Complainant at the address supplied by the United States. The County will provide the United States with a copy of the check.\n\n25. Beginning 12 months from the effective date of this Agreement, if a person with a disability is required to travel to a District Justice Office because the local Magistrates' Office is not accessible, the County will offer to reimburse the person with a disability for reasonable additional costs incurred due to the extended travel.\n\n26. Except as otherwise specified in this Agreement, at yearly anniversaries of the effective date of this Agreement until it expires, the County will submit written reports to the United States summarizing the actions the County has taken pursuant to this Agreement. Reports will include detailed photographs showing measurements, architectural plans, work orders, notices published in the newspaper, copies of adopted policies, and proof of efforts to secure funding/assistance for structural renovations or equipment.\n\n27. Throughout the life of this Agreement, consistent with 28 C.F.R. § 35.133(a), the County will maintain the accessibility of its programs, activities, services, facilities, and equipment, and will take whatever actions are necessary (such as routine testing of accessibility equipment and routine accessibility audits of its programs and facilities) to do so. This provision does not prohibit isolated or temporary interruptions in service or access due to maintenance or repairs. 28 C.F.R. § 35.133(b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cN",
+   "at": {
+    "start": 2953,
+    "end": 3497,
+    "quote": "12. Within six months of the effective date of this Agreement, the County will adopt the attached Notice (Attachment A); distribute it to all agency heads; publish the Notice in a local newspaper of general circulation serving the County; post the Notice on its Internet Homepage; and post copies in conspicuous locations in its public buildings. It will refresh the posted copies, and update the contact information contained on the Notice, as necessary, for the life of this Agreement. Copies will also be provided to any person upon request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cN",
+   "at": {
+    "start": 3499,
+    "end": 3874,
+    "quote": "13. Within six months of the effective date of this Agreement, and on yearly anniversaries of this Agreement until it expires, the County will implement and report to the United States its written procedures for providing information for interested persons with disabilities concerning the existence and location of the County's accessible programs, services, and activities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cN",
+   "at": {
+    "start": 3876,
+    "end": 4272,
+    "quote": "14. Beginning six months from the effective date of this Agreement, when notifying people of hearings or other activities scheduled at any of the County's inaccessible Magistrates' Offices, the County will clearly state on the notification that the facility is not accessible to people using wheelchairs and will instruct the recipient on how to request an accessible site or other accommodation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cN",
+   "at": {
+    "start": 4274,
+    "end": 4836,
+    "quote": "15. Within six months of the effective date of this Agreement, the County will appoint or hire one or more ADA Coordinator(s). The ADA Coordinator(s) will coordinate the County's effort to comply with and carry out its responsibilities under the ADA, including any investigation of complaints communicated to it alleging its noncompliance with title II or alleging any actions that would be prohibited under title II. The County will make available to all interested individuals the name(s), office address(es), and telephone number(s) of the ADA Coordinator(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cN",
+   "at": {
+    "start": 4838,
+    "end": 5279,
+    "quote": "16. Within six months of the effective date of this Agreement, the County will adopt the attached ADA Grievance Procedure (Attachment B), distribute it to all agency heads, and post copies of it in conspicuous locations in each of its public buildings. It will refresh the posted copies, and update the contact information contained on it, as necessary, for the life of the Agreement. Copies will also be provided to any person upon request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cN",
+   "at": {
+    "start": 5281,
+    "end": 5740,
+    "quote": "17. The Lancaster County Courthouse and Magistrates' Offices contain 33 courtrooms, each capable of seating between approximately 20 and 200 participants (including jurors, witnesses, judges, clerks, counsel, parties, and members of the public). In order to ensure effective communication with any participant with a hearing disability in the services, programs, or activities of the Lancaster County Courthouse and Magistrates' Offices, the County agrees to:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cN",
+   "at": {
+    "start": 5742,
+    "end": 6936,
+    "quote": "18. a. Develop a policy about the provision of auxiliary aids and services;\n\nb. Purchase and make available a reasonable number of portable assistive listening systems for use at the Courthouse and each of the Magistrates' Offices;\n\nc. Have available at least two (2) receivers for the use of persons who are deaf or hard of hearing at the Courthouse and have at least two (2) receivers for use of persons who are deaf or hard of hearing for the Magistrates' Offices;\n\nd. Train appropriate court personnel in the set-up, use, and maintenance of the assistive listening system and its receivers; and\n\ne. Post a notice in the Court Clerk's office and in other conspicuous areas of the Courthouse lobby and each of the Magistrates' Offices notifying patrons of the availability of the listening system, and distribute the notice to all judges and appropriate staff of the Courthouse and Magistrates' Offices. The notice will include the following:\n\nf. i. Name, address, and telephone number of the person responsible for providing assistive listening devices,\n\nii. Procedures for requesting assistive listening devices, and\n\niii. Procedures regarding maintenance of the assistive listening system."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18a",
+   "label": "18.a",
+   "parent": "c18",
+   "at": {
+    "start": 5746,
+    "end": 5817,
+    "quote": "a. Develop a policy about the provision of auxiliary aids and services;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18b",
+   "label": "18.b",
+   "parent": "c18",
+   "at": {
+    "start": 5819,
+    "end": 5973,
+    "quote": "b. Purchase and make available a reasonable number of portable assistive listening systems for use at the Courthouse and each of the Magistrates' Offices;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18c",
+   "label": "18.c",
+   "parent": "c18",
+   "at": {
+    "start": 5975,
+    "end": 6209,
+    "quote": "c. Have available at least two (2) receivers for the use of persons who are deaf or hard of hearing at the Courthouse and have at least two (2) receivers for use of persons who are deaf or hard of hearing for the Magistrates' Offices;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18d",
+   "label": "18.d",
+   "parent": "c18",
+   "at": {
+    "start": 6211,
+    "end": 6340,
+    "quote": "d. Train appropriate court personnel in the set-up, use, and maintenance of the assistive listening system and its receivers; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18e",
+   "label": "18.e",
+   "parent": "c18",
+   "at": {
+    "start": 6342,
+    "end": 6686,
+    "quote": "e. Post a notice in the Court Clerk's office and in other conspicuous areas of the Courthouse lobby and each of the Magistrates' Offices notifying patrons of the availability of the listening system, and distribute the notice to all judges and appropriate staff of the Courthouse and Magistrates' Offices. The notice will include the following:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18f",
+   "label": "18.f",
+   "parent": "c18",
+   "at": {
+    "start": 6688,
+    "end": 6936,
+    "quote": "f. i. Name, address, and telephone number of the person responsible for providing assistive listening devices,\n\nii. Procedures for requesting assistive listening devices, and\n\niii. Procedures regarding maintenance of the assistive listening system."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18fi",
+   "label": "18.f.i",
+   "parent": "c18f",
+   "at": {
+    "start": 6691,
+    "end": 6798,
+    "quote": "i. Name, address, and telephone number of the person responsible for providing assistive listening devices,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18fii",
+   "label": "18.f.ii",
+   "parent": "c18f",
+   "at": {
+    "start": 6800,
+    "end": 6862,
+    "quote": "ii. Procedures for requesting assistive listening devices, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18fiii",
+   "label": "18.f.iii",
+   "parent": "c18f",
+   "at": {
+    "start": 6864,
+    "end": 6936,
+    "quote": "iii. Procedures regarding maintenance of the assistive listening system."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cN",
+   "at": {
+    "start": 6938,
+    "end": 7378,
+    "quote": "19. The County agrees to complete the actions outlined above within 6 months of the effective date of this Agreement. Within 3 months of completing the actions outlined above, the County will send written confirmation of completion to the United States. The confirmation will include a description of the assistive listening equipment, a copy of the notice, and a list of the individuals trained in the use and maintenance of the equipment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cN",
+   "at": {
+    "start": 7380,
+    "end": 7833,
+    "quote": "20. The elements or features of the County's facilities that do not comply with the ADA Standards for Accessible Design (\"Standards\"), 28 C.F.R. pt. 36, App. A, including those listed in Attachments C and D, prevent persons with disabilities from fully and equally enjoying the County's services, programs, or activities and constitute discrimination on the basis of disability within the meaning of 42 U.S.C. § 12132 and 28 C.F.R. §§ 35.149 and 35.150."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cN",
+   "at": {
+    "start": 7835,
+    "end": 7956,
+    "quote": "21. The County will comply with the cited provisions of the Standards when taking the actions required by this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Altered Facilities",
+   "parent": "cN",
+   "at": {
+    "start": 7958,
+    "end": 8230,
+    "quote": "22. Altered Facilities: In order to ensure that the spaces and elements in County facilities for which alterations commenced after January 26, 1992, are readily accessible to and usable by persons with disabilities, the County will take the actions listed in Attachment C."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Program Access in Existing Facilities",
+   "parent": "cN",
+   "at": {
+    "start": 8232,
+    "end": 8577,
+    "quote": "23. Program Access in Existing Facilities: In order to ensure that each of the County's programs, services, and activities operating at a facility that is the subject of this Agreement, when viewed in its entirety, is readily accessible to and usable by persons with mobility impairments, the County will take the actions listed in Attachment D."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cN",
+   "at": {
+    "start": 8579,
+    "end": 8885,
+    "quote": "24. Within 60 days of the effective date of this agreement, the County will compensate the Complainant in this matter by sending a certified check in the amount of $1,000.00 to the Complainant at the address supplied by the United States. The County will provide the United States with a copy of the check."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cN",
+   "at": {
+    "start": 8887,
+    "end": 9224,
+    "quote": "25. Beginning 12 months from the effective date of this Agreement, if a person with a disability is required to travel to a District Justice Office because the local Magistrates' Office is not accessible, the County will offer to reimburse the person with a disability for reasonable additional costs incurred due to the extended travel."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "parent": "cN",
+   "at": {
+    "start": 9226,
+    "end": 9746,
+    "quote": "26. Except as otherwise specified in this Agreement, at yearly anniversaries of the effective date of this Agreement until it expires, the County will submit written reports to the United States summarizing the actions the County has taken pursuant to this Agreement. Reports will include detailed photographs showing measurements, architectural plans, work orders, notices published in the newspaper, copies of adopted policies, and proof of efforts to secure funding/assistance for structural renovations or equipment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "parent": "cN",
+   "at": {
+    "start": 9748,
+    "end": 10254,
+    "quote": "27. Throughout the life of this Agreement, consistent with 28 C.F.R. § 35.133(a), the County will maintain the accessibility of its programs, activities, services, facilities, and equipment, and will take whatever actions are necessary (such as routine testing of accessibility equipment and routine accessibility audits of its programs and facilities) to do so. This provision does not prohibit isolated or temporary interruptions in service or access due to maintenance or repairs. 28 C.F.R. § 35.133(b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI",
+   "label": "IMPLEMENTATION AND ENFORCEMENT",
+   "at": {
+    "start": 10256,
+    "end": 13503,
+    "quote": "IMPLEMENTATION AND ENFORCEMENT\n\n27. If at any time the County desires to modify any portion of this Agreement because of changed conditions making performance impossible or impractical or for any other reason, it will promptly notify the United States in writing, setting forth the facts and circumstances thought to justify modification and the substance of the proposed modification. Until there is written Agreement by the United States to the proposed modification, the proposed modification will not take effect. These actions must receive the prior written approval of the United States, which approval will not be unreasonably withheld or delayed.\n\n28. The United States may review compliance with this Agreement at any time. If the United States believes that the County has failed to comply in a timely manner with any requirement of this Agreement without obtaining sufficient advance written agreement with the United States for a modification of the relevant terms, the United States will so notify the County in writing and it will attempt to resolve the issue or issues in good faith. If the United States is unable to reach a satisfactory resolution of the issue or issues raised within 30 days of the date it provides notice to the County, it may institute a civil action in federal district court to enforce the terms of this Agreement, or it may initiate appropriate steps to enforce title II.\n\n29. For purposes of the immediately preceding paragraph, it is a violation of this Agreement for the County to fail to comply in a timely manner with any of its requirements without obtaining sufficient advance written agreement with the United States for an extension of the relevant time frame imposed by the Agreement.\n\n30. Failure by the United States to enforce this entire Agreement or any provision thereof with regard to any deadline or any other provision herein will not be construed as a waiver of the United States' right to enforce other deadlines and provisions of this Agreement.\n\n31. A copy of this document or any information contained in it will be made available to any person by the County or the United States on request.\n\n32. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement (including its Attachments, which are hereby incorporated by reference), will be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or any other federal law. This Agreement does not affect the County's continuing responsibility to comply with all aspects of the ADA and section 504 of the Rehabilitation Act.\n\n33. This Agreement will remain in effect for three years or until the parties agree that all actions required by the Agreement have been completed, whichever is later.\n\n34. The person signing for the County represents that he or she is authorized to bind the County to this Agreement. The Department will actively monitor compliance with the agreement, which will remain in effect until the Department has confirmed that all required actions have been completed.\n\n|"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c27b",
+   "label": "27",
+   "parent": "cI",
+   "at": {
+    "start": 10288,
+    "end": 10910,
+    "quote": "27. If at any time the County desires to modify any portion of this Agreement because of changed conditions making performance impossible or impractical or for any other reason, it will promptly notify the United States in writing, setting forth the facts and circumstances thought to justify modification and the substance of the proposed modification. Until there is written Agreement by the United States to the proposed modification, the proposed modification will not take effect. These actions must receive the prior written approval of the United States, which approval will not be unreasonably withheld or delayed."
+   },
+   "note": "The number 27 is printed twice",
+   "found_by": "ab"
+  },
+  {
+   "id": "c28",
+   "label": "28",
+   "parent": "cI",
+   "at": {
+    "start": 10912,
+    "end": 11667,
+    "quote": "28. The United States may review compliance with this Agreement at any time. If the United States believes that the County has failed to comply in a timely manner with any requirement of this Agreement without obtaining sufficient advance written agreement with the United States for a modification of the relevant terms, the United States will so notify the County in writing and it will attempt to resolve the issue or issues in good faith. If the United States is unable to reach a satisfactory resolution of the issue or issues raised within 30 days of the date it provides notice to the County, it may institute a civil action in federal district court to enforce the terms of this Agreement, or it may initiate appropriate steps to enforce title II."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c29",
+   "label": "29",
+   "parent": "cI",
+   "at": {
+    "start": 11669,
+    "end": 11990,
+    "quote": "29. For purposes of the immediately preceding paragraph, it is a violation of this Agreement for the County to fail to comply in a timely manner with any of its requirements without obtaining sufficient advance written agreement with the United States for an extension of the relevant time frame imposed by the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c30",
+   "label": "30",
+   "parent": "cI",
+   "at": {
+    "start": 11992,
+    "end": 12263,
+    "quote": "30. Failure by the United States to enforce this entire Agreement or any provision thereof with regard to any deadline or any other provision herein will not be construed as a waiver of the United States' right to enforce other deadlines and provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c31",
+   "label": "31",
+   "parent": "cI",
+   "at": {
+    "start": 12265,
+    "end": 12411,
+    "quote": "31. A copy of this document or any information contained in it will be made available to any person by the County or the United States on request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c32",
+   "label": "32",
+   "parent": "cI",
+   "at": {
+    "start": 12413,
+    "end": 13036,
+    "quote": "32. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement (including its Attachments, which are hereby incorporated by reference), will be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or any other federal law. This Agreement does not affect the County's continuing responsibility to comply with all aspects of the ADA and section 504 of the Rehabilitation Act."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c33",
+   "label": "33",
+   "parent": "cI",
+   "at": {
+    "start": 13038,
+    "end": 13205,
+    "quote": "33. This Agreement will remain in effect for three years or until the parties agree that all actions required by the Agreement have been completed, whichever is later."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c34",
+   "label": "34",
+   "parent": "cI",
+   "at": {
+    "start": 13207,
+    "end": 13503,
+    "quote": "34. The person signing for the County represents that he or she is authorized to bind the County to this Agreement. The Department will actively monitor compliance with the agreement, which will remain in effect until the Department has confirmed that all required actions have been completed.\n\n|"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "role": "United States",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "United States",
+    "United States Department of Justice",
+    "U.S. Department of Justice",
+    "Department"
+   ],
+   "at": {
+    "start": 34,
+    "end": 58,
+    "quote": "UNITED STATES OF AMERICA"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 34,
+     "end": 58,
+     "quote": "UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 202,
+     "end": 237,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 240,
+     "end": 253,
+     "quote": "United States"
+    },
+    {
+     "start": 574,
+     "end": 587,
+     "quote": "United States"
+    },
+    {
+     "start": 950,
+     "end": 963,
+     "quote": "United States"
+    },
+    {
+     "start": 1231,
+     "end": 1244,
+     "quote": "United States"
+    },
+    {
+     "start": 1878,
+     "end": 1891,
+     "quote": "United States"
+    },
+    {
+     "start": 2017,
+     "end": 2030,
+     "quote": "United States"
+    },
+    {
+     "start": 2340,
+     "end": 2353,
+     "quote": "United States"
+    },
+    {
+     "start": 2455,
+     "end": 2479,
+     "quote": "United States of America"
+    },
+    {
+     "start": 3670,
+     "end": 3683,
+     "quote": "United States"
+    },
+    {
+     "start": 7177,
+     "end": 7190,
+     "quote": "United States"
+    },
+    {
+     "start": 8803,
+     "end": 8816,
+     "quote": "United States"
+    },
+    {
+     "start": 8846,
+     "end": 8859,
+     "quote": "United States"
+    },
+    {
+     "start": 9407,
+     "end": 9420,
+     "quote": "United States"
+    },
+    {
+     "start": 10494,
+     "end": 10507,
+     "quote": "United States"
+    },
+    {
+     "start": 10682,
+     "end": 10695,
+     "quote": "United States"
+    },
+    {
+     "start": 10835,
+     "end": 10848,
+     "quote": "United States"
+    },
+    {
+     "start": 10920,
+     "end": 10933,
+     "quote": "United States"
+    },
+    {
+     "start": 10996,
+     "end": 11009,
+     "quote": "United States"
+    },
+    {
+     "start": 11178,
+     "end": 11191,
+     "quote": "United States"
+    },
+    {
+     "start": 11238,
+     "end": 11251,
+     "quote": "United States"
+    },
+    {
+     "start": 11362,
+     "end": 11375,
+     "quote": "United States"
+    },
+    {
+     "start": 11907,
+     "end": 11920,
+     "quote": "United States"
+    },
+    {
+     "start": 12011,
+     "end": 12024,
+     "quote": "United States"
+    },
+    {
+     "start": 12182,
+     "end": 12195,
+     "quote": "United States"
+    },
+    {
+     "start": 12386,
+     "end": 12399,
+     "quote": "United States"
+    },
+    {
+     "start": 13327,
+     "end": 13337,
+     "quote": "Department"
+    },
+    {
+     "start": 13429,
+     "end": 13439,
+     "quote": "Department"
+    },
+    {
+     "start": 13543,
+     "end": 13556,
+     "quote": "United States"
+    },
+    {
+     "start": 14323,
+     "end": 14349,
+     "quote": "U.S. Department of Justice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Lancaster County, Pennsylvania",
+   "kind": "public_body",
+   "role": "County",
+   "aliases": [
+    "LANCASTER COUNTY, PENNSYLVANIA",
+    "Lancaster County",
+    "County",
+    "County of Lancaster"
+   ],
+   "at": {
+    "start": 65,
+    "end": 95,
+    "quote": "LANCASTER COUNTY, PENNSYLVANIA"
+   },
+   "not_in": [
+    "Lancaster County Courthouse",
+    "Lancaster County Magistrates' Offices"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 65,
+     "end": 95,
+     "quote": "LANCASTER COUNTY, PENNSYLVANIA"
+    },
+    {
+     "start": 312,
+     "end": 328,
+     "quote": "Lancaster County"
+    },
+    {
+     "start": 331,
+     "end": 337,
+     "quote": "County"
+    },
+    {
+     "start": 1290,
+     "end": 1296,
+     "quote": "County"
+    },
+    {
+     "start": 1452,
+     "end": 1468,
+     "quote": "Lancaster County"
+    },
+    {
+     "start": 1555,
+     "end": 1561,
+     "quote": "County"
+    },
+    {
+     "start": 1663,
+     "end": 1669,
+     "quote": "County"
+    },
+    {
+     "start": 1977,
+     "end": 1983,
+     "quote": "County"
+    },
+    {
+     "start": 2484,
+     "end": 2500,
+     "quote": "Lancaster County"
+    },
+    {
+     "start": 3020,
+     "end": 3026,
+     "quote": "County"
+    },
+    {
+     "start": 3184,
+     "end": 3190,
+     "quote": "County"
+    },
+    {
+     "start": 3630,
+     "end": 3636,
+     "quote": "County"
+    },
+    {
+     "start": 3819,
+     "end": 3825,
+     "quote": "County"
+    },
+    {
+     "start": 4022,
+     "end": 4028,
+     "quote": "County"
+    },
+    {
+     "start": 4070,
+     "end": 4076,
+     "quote": "County"
+    },
+    {
+     "start": 4341,
+     "end": 4347,
+     "quote": "County"
+    },
+    {
+     "start": 4444,
+     "end": 4450,
+     "quote": "County"
+    },
+    {
+     "start": 4696,
+     "end": 4702,
+     "quote": "County"
+    },
+    {
+     "start": 4905,
+     "end": 4911,
+     "quote": "County"
+    },
+    {
+     "start": 5723,
+     "end": 5729,
+     "quote": "County"
+    },
+    {
+     "start": 6946,
+     "end": 6952,
+     "quote": "County"
+    },
+    {
+     "start": 7118,
+     "end": 7124,
+     "quote": "County"
+    },
+    {
+     "start": 7416,
+     "end": 7422,
+     "quote": "County"
+    },
+    {
+     "start": 7658,
+     "end": 7664,
+     "quote": "County"
+    },
+    {
+     "start": 7843,
+     "end": 7849,
+     "quote": "County"
+    },
+    {
+     "start": 8033,
+     "end": 8039,
+     "quote": "County"
+    },
+    {
+     "start": 8178,
+     "end": 8184,
+     "quote": "County"
+    },
+    {
+     "start": 8311,
+     "end": 8317,
+     "quote": "County"
+    },
+    {
+     "start": 8525,
+     "end": 8531,
+     "quote": "County"
+    },
+    {
+     "start": 8643,
+     "end": 8649,
+     "quote": "County"
+    },
+    {
+     "start": 8822,
+     "end": 8828,
+     "quote": "County"
+    },
+    {
+     "start": 9096,
+     "end": 9102,
+     "quote": "County"
+    },
+    {
+     "start": 9365,
+     "end": 9371,
+     "quote": "County"
+    },
+    {
+     "start": 9449,
+     "end": 9455,
+     "quote": "County"
+    },
+    {
+     "start": 9834,
+     "end": 9840,
+     "quote": "County"
+    },
+    {
+     "start": 10311,
+     "end": 10317,
+     "quote": "County"
+    },
+    {
+     "start": 11028,
+     "end": 11034,
+     "quote": "County"
+    },
+    {
+     "start": 11271,
+     "end": 11277,
+     "quote": "County"
+    },
+    {
+     "start": 11504,
+     "end": 11510,
+     "quote": "County"
+    },
+    {
+     "start": 11770,
+     "end": 11776,
+     "quote": "County"
+    },
+    {
+     "start": 12372,
+     "end": 12378,
+     "quote": "County"
+    },
+    {
+     "start": 12921,
+     "end": 12927,
+     "quote": "County"
+    },
+    {
+     "start": 13238,
+     "end": 13244,
+     "quote": "County"
+    },
+    {
+     "start": 13297,
+     "end": 13303,
+     "quote": "County"
+    },
+    {
+     "start": 13512,
+     "end": 13531,
+     "quote": "County of Lancaster"
+    },
+    {
+     "start": 13710,
+     "end": 13726,
+     "quote": "Lancaster County"
+    },
+    {
+     "start": 13921,
+     "end": 13937,
+     "quote": "Lancaster County"
+    },
+    {
+     "start": 14165,
+     "end": 14171,
+     "quote": "County"
+    },
+    {
+     "start": 14238,
+     "end": 14244,
+     "quote": "County"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "United States Attorney General",
+   "kind": "public_body",
+   "role": "Attorney General",
+   "aliases": [
+    "Attorney General"
+   ],
+   "at": {
+    "start": 2183,
+    "end": 2213,
+    "quote": "United States Attorney General"
+   },
+   "not_in": [
+    "Assistant Attorney General"
+   ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed.",
+   "mentions": [
+    {
+     "start": 2183,
+     "end": 2213,
+     "quote": "United States Attorney General"
+    },
+    {
+     "start": 2216,
+     "end": 2232,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 2714,
+     "end": 2730,
+     "quote": "Attorney General"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "ADA Coordinator(s)",
+   "kind": "class",
+   "role": "ADA Coordinator(s)",
+   "at": {
+    "start": 4381,
+    "end": 4399,
+    "quote": "ADA Coordinator(s)"
+   },
+   "note": "Appointed or hired by the County",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4381,
+     "end": 4399,
+     "quote": "ADA Coordinator(s)"
+    },
+    {
+     "start": 4405,
+     "end": 4423,
+     "quote": "ADA Coordinator(s)"
+    },
+    {
+     "start": 4817,
+     "end": 4835,
+     "quote": "ADA Coordinator(s)"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Complainant",
+   "kind": "person",
+   "role": "Complainant",
+   "at": {
+    "start": 8670,
+    "end": 8681,
+    "quote": "Complainant"
+   },
+   "note": "Not named",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 8670,
+     "end": 8681,
+     "quote": "Complainant"
+    },
+    {
+     "start": 8760,
+     "end": 8771,
+     "quote": "Complainant"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 240,
+    "end": 253,
+    "quote": "United States"
+   },
+   "meaning": {
+    "start": 202,
+    "end": 237,
+    "quote": "United States Department of Justice"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 202,
+     "end": 215,
+     "quote": "United States"
+    },
+    {
+     "start": 240,
+     "end": 253,
+     "quote": "United States"
+    },
+    {
+     "start": 574,
+     "end": 587,
+     "quote": "United States"
+    },
+    {
+     "start": 950,
+     "end": 963,
+     "quote": "United States"
+    },
+    {
+     "start": 1231,
+     "end": 1244,
+     "quote": "United States"
+    },
+    {
+     "start": 1878,
+     "end": 1891,
+     "quote": "United States"
+    },
+    {
+     "start": 2017,
+     "end": 2030,
+     "quote": "United States"
+    },
+    {
+     "start": 2183,
+     "end": 2196,
+     "quote": "United States"
+    },
+    {
+     "start": 2340,
+     "end": 2353,
+     "quote": "United States"
+    },
+    {
+     "start": 2455,
+     "end": 2468,
+     "quote": "United States"
+    },
+    {
+     "start": 3670,
+     "end": 3683,
+     "quote": "United States"
+    },
+    {
+     "start": 7177,
+     "end": 7190,
+     "quote": "United States"
+    },
+    {
+     "start": 8803,
+     "end": 8816,
+     "quote": "United States"
+    },
+    {
+     "start": 8846,
+     "end": 8859,
+     "quote": "United States"
+    },
+    {
+     "start": 9407,
+     "end": 9420,
+     "quote": "United States"
+    },
+    {
+     "start": 10494,
+     "end": 10507,
+     "quote": "United States"
+    },
+    {
+     "start": 10682,
+     "end": 10695,
+     "quote": "United States"
+    },
+    {
+     "start": 10835,
+     "end": 10848,
+     "quote": "United States"
+    },
+    {
+     "start": 10920,
+     "end": 10933,
+     "quote": "United States"
+    },
+    {
+     "start": 10996,
+     "end": 11009,
+     "quote": "United States"
+    },
+    {
+     "start": 11178,
+     "end": 11191,
+     "quote": "United States"
+    },
+    {
+     "start": 11238,
+     "end": 11251,
+     "quote": "United States"
+    },
+    {
+     "start": 11362,
+     "end": 11375,
+     "quote": "United States"
+    },
+    {
+     "start": 11907,
+     "end": 11920,
+     "quote": "United States"
+    },
+    {
+     "start": 12011,
+     "end": 12024,
+     "quote": "United States"
+    },
+    {
+     "start": 12182,
+     "end": 12195,
+     "quote": "United States"
+    },
+    {
+     "start": 12386,
+     "end": 12399,
+     "quote": "United States"
+    },
+    {
+     "start": 13543,
+     "end": 13556,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 331,
+    "end": 337,
+    "quote": "County"
+   },
+   "meaning": {
+    "start": 312,
+    "end": 328,
+    "quote": "Lancaster County"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 322,
+     "end": 328,
+     "quote": "County"
+    },
+    {
+     "start": 331,
+     "end": 337,
+     "quote": "County"
+    },
+    {
+     "start": 369,
+     "end": 375,
+     "quote": "County"
+    },
+    {
+     "start": 416,
+     "end": 422,
+     "quote": "County"
+    },
+    {
+     "start": 1290,
+     "end": 1296,
+     "quote": "County"
+    },
+    {
+     "start": 1462,
+     "end": 1468,
+     "quote": "County"
+    },
+    {
+     "start": 1555,
+     "end": 1561,
+     "quote": "County"
+    },
+    {
+     "start": 1663,
+     "end": 1669,
+     "quote": "County"
+    },
+    {
+     "start": 1977,
+     "end": 1983,
+     "quote": "County"
+    },
+    {
+     "start": 2494,
+     "end": 2500,
+     "quote": "County"
+    },
+    {
+     "start": 3020,
+     "end": 3026,
+     "quote": "County"
+    },
+    {
+     "start": 3184,
+     "end": 3190,
+     "quote": "County"
+    },
+    {
+     "start": 3630,
+     "end": 3636,
+     "quote": "County"
+    },
+    {
+     "start": 3819,
+     "end": 3825,
+     "quote": "County"
+    },
+    {
+     "start": 4022,
+     "end": 4028,
+     "quote": "County"
+    },
+    {
+     "start": 4070,
+     "end": 4076,
+     "quote": "County"
+    },
+    {
+     "start": 4341,
+     "end": 4347,
+     "quote": "County"
+    },
+    {
+     "start": 4444,
+     "end": 4450,
+     "quote": "County"
+    },
+    {
+     "start": 4696,
+     "end": 4702,
+     "quote": "County"
+    },
+    {
+     "start": 4905,
+     "end": 4911,
+     "quote": "County"
+    },
+    {
+     "start": 5299,
+     "end": 5305,
+     "quote": "County"
+    },
+    {
+     "start": 5675,
+     "end": 5681,
+     "quote": "County"
+    },
+    {
+     "start": 5723,
+     "end": 5729,
+     "quote": "County"
+    },
+    {
+     "start": 6946,
+     "end": 6952,
+     "quote": "County"
+    },
+    {
+     "start": 7118,
+     "end": 7124,
+     "quote": "County"
+    },
+    {
+     "start": 7416,
+     "end": 7422,
+     "quote": "County"
+    },
+    {
+     "start": 7658,
+     "end": 7664,
+     "quote": "County"
+    },
+    {
+     "start": 7843,
+     "end": 7849,
+     "quote": "County"
+    },
+    {
+     "start": 8033,
+     "end": 8039,
+     "quote": "County"
+    },
+    {
+     "start": 8178,
+     "end": 8184,
+     "quote": "County"
+    },
+    {
+     "start": 8311,
+     "end": 8317,
+     "quote": "County"
+    },
+    {
+     "start": 8525,
+     "end": 8531,
+     "quote": "County"
+    },
+    {
+     "start": 8643,
+     "end": 8649,
+     "quote": "County"
+    },
+    {
+     "start": 8822,
+     "end": 8828,
+     "quote": "County"
+    },
+    {
+     "start": 9096,
+     "end": 9102,
+     "quote": "County"
+    },
+    {
+     "start": 9365,
+     "end": 9371,
+     "quote": "County"
+    },
+    {
+     "start": 9449,
+     "end": 9455,
+     "quote": "County"
+    },
+    {
+     "start": 9834,
+     "end": 9840,
+     "quote": "County"
+    },
+    {
+     "start": 10311,
+     "end": 10317,
+     "quote": "County"
+    },
+    {
+     "start": 11028,
+     "end": 11034,
+     "quote": "County"
+    },
+    {
+     "start": 11271,
+     "end": 11277,
+     "quote": "County"
+    },
+    {
+     "start": 11504,
+     "end": 11510,
+     "quote": "County"
+    },
+    {
+     "start": 11770,
+     "end": 11776,
+     "quote": "County"
+    },
+    {
+     "start": 12372,
+     "end": 12378,
+     "quote": "County"
+    },
+    {
+     "start": 12921,
+     "end": 12927,
+     "quote": "County"
+    },
+    {
+     "start": 13238,
+     "end": 13244,
+     "quote": "County"
+    },
+    {
+     "start": 13297,
+     "end": 13303,
+     "quote": "County"
+    },
+    {
+     "start": 13512,
+     "end": 13518,
+     "quote": "County"
+    },
+    {
+     "start": 13720,
+     "end": 13726,
+     "quote": "County"
+    },
+    {
+     "start": 13931,
+     "end": 13937,
+     "quote": "County"
+    },
+    {
+     "start": 14165,
+     "end": 14171,
+     "quote": "County"
+    },
+    {
+     "start": 14238,
+     "end": 14244,
+     "quote": "County"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 389,
+    "end": 399,
+    "quote": "Courthouse"
+   },
+   "meaning": {
+    "start": 355,
+    "end": 386,
+    "quote": "the Lancaster County Courthouse"
+   },
+   "uses": [
+    {
+     "start": 376,
+     "end": 386,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 389,
+     "end": 399,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 677,
+     "end": 687,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 1174,
+     "end": 1184,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 1403,
+     "end": 1413,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 1603,
+     "end": 1613,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 5306,
+     "end": 5316,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 5682,
+     "end": 5692,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 5925,
+     "end": 5935,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 6082,
+     "end": 6092,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 6425,
+     "end": 6435,
+     "quote": "Courthouse"
+    },
+    {
+     "start": 6611,
+     "end": 6621,
+     "quote": "Courthouse"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 446,
+    "end": 466,
+    "quote": "Magistrates' Offices"
+   },
+   "meaning": {
+    "start": 406,
+    "end": 443,
+    "quote": "Lancaster County Magistrates' Offices"
+   },
+   "uses": [
+    {
+     "start": 423,
+     "end": 443,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 446,
+     "end": 466,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 696,
+     "end": 716,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 1618,
+     "end": 1638,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 4044,
+     "end": 4064,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 5321,
+     "end": 5341,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 5697,
+     "end": 5717,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 5952,
+     "end": 5972,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 6188,
+     "end": 6208,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 6458,
+     "end": 6478,
+     "quote": "Magistrates' Offices"
+    },
+    {
+     "start": 6626,
+     "end": 6646,
+     "quote": "Magistrates' Offices"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 533,
+    "end": 536,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 487,
+    "end": 530,
+    "quote": "the Americans with Disabilities Act of 1990"
+   },
+   "uses": [
+    {
+     "start": 533,
+     "end": 536,
+     "quote": "ADA"
+    },
+    {
+     "start": 1097,
+     "end": 1100,
+     "quote": "ADA"
+    },
+    {
+     "start": 1437,
+     "end": 1440,
+     "quote": "ADA"
+    },
+    {
+     "start": 1654,
+     "end": 1657,
+     "quote": "ADA"
+    },
+    {
+     "start": 2005,
+     "end": 2008,
+     "quote": "ADA"
+    },
+    {
+     "start": 2325,
+     "end": 2328,
+     "quote": "ADA"
+    },
+    {
+     "start": 4381,
+     "end": 4384,
+     "quote": "ADA"
+    },
+    {
+     "start": 4405,
+     "end": 4408,
+     "quote": "ADA"
+    },
+    {
+     "start": 4520,
+     "end": 4523,
+     "quote": "ADA"
+    },
+    {
+     "start": 4817,
+     "end": 4820,
+     "quote": "ADA"
+    },
+    {
+     "start": 4936,
+     "end": 4939,
+     "quote": "ADA"
+    },
+    {
+     "start": 7464,
+     "end": 7467,
+     "quote": "ADA"
+    },
+    {
+     "start": 12856,
+     "end": 12859,
+     "quote": "ADA"
+    },
+    {
+     "start": 12990,
+     "end": 12993,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2216,
+    "end": 2232,
+    "quote": "Attorney General"
+   },
+   "meaning": {
+    "start": 2183,
+    "end": 2213,
+    "quote": "United States Attorney General"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 2197,
+     "end": 2213,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 2216,
+     "end": 2232,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 2714,
+     "end": 2730,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 13631,
+     "end": 13647,
+     "quote": "Attorney General"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 7502,
+    "end": 7511,
+    "quote": "Standards"
+   },
+   "meaning": {
+    "start": 7460,
+    "end": 7499,
+    "quote": "the ADA Standards for Accessible Design"
+   },
+   "uses": [
+    {
+     "start": 7468,
+     "end": 7477,
+     "quote": "Standards"
+    },
+    {
+     "start": 7502,
+     "end": 7511,
+     "quote": "Standards"
+    },
+    {
+     "start": 7895,
+     "end": 7904,
+     "quote": "Standards"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 2844,
+    "end": 2918,
+    "quote": "except as provided in the section entitled \"Implementation and Enforcement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3484,
+    "end": 3496,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3944,
+    "end": 4064,
+    "quote": "when notifying people of hearings or other activities scheduled at any of the County's inaccessible Magistrates' Offices"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 5266,
+    "end": 5278,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 7905,
+    "end": 7955,
+    "quote": "when taking the actions required by this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 8954,
+    "end": 9090,
+    "quote": "if a person with a disability is required to travel to a District Justice Office because the local Magistrates' Office is not accessible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 9230,
+    "end": 9277,
+    "quote": "Except as otherwise specified in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 10126,
+    "end": 10230,
+    "quote": "does not prohibit isolated or temporary interruptions in service or access due to maintenance or repairs"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 10292,
+    "end": 10464,
+    "quote": "If at any time the County desires to modify any portion of this Agreement because of changed conditions making performance impossible or impractical or for any other reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 10989,
+    "end": 11232,
+    "quote": "If the United States believes that the County has failed to comply in a timely manner with any requirement of this Agreement without obtaining sufficient advance written agreement with the United States for a modification of the relevant terms"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 11355,
+    "end": 11510,
+    "quote": "If the United States is unable to reach a satisfactory resolution of the issue or issues raised within 30 days of the date it provides notice to the County"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 12400,
+    "end": 12410,
+    "quote": "on request"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": {
+    "start": 1057,
+    "end": 1073,
+    "quote": "January 26, 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2964,
+    "end": 2974,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 3510,
+    "end": 3520,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 3890,
+    "end": 3900,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4285,
+    "end": 4295,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4849,
+    "end": 4859,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 7006,
+    "end": 7014,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 7063,
+    "end": 7071,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": {
+    "start": 8089,
+    "end": 8105,
+    "quote": "January 26, 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8590,
+    "end": 8597,
+    "quote": "60 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 8901,
+    "end": 8910,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11458,
+    "end": 11465,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 13083,
+    "end": 13094,
+    "quote": "three years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 14446,
+    "end": 14473,
+    "quote": "___________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2010-06-09",
+   "role": "signature",
+   "at": {
+    "start": 14532,
+    "end": 14544,
+    "quote": "June 9, 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2010-06-14",
+   "role": "other",
+   "at": {
+    "start": 14548,
+    "end": 14561,
+    "quote": "June 14, 2010"
+   },
+   "note": "Stands alone below the signature block with nothing to say what it dates",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2982,
+    "end": 3014,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 2957,
+    "end": 3014,
+    "quote": "Within six months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 3409,
+    "end": 3439,
+    "quote": "for the life of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3528,
+    "end": 3560,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 3503,
+    "end": 3560,
+    "quote": "Within six months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": {
+    "start": 3569,
+    "end": 3607,
+    "quote": "yearly anniversaries of this Agreement"
+   },
+   "at": {
+    "start": 3566,
+    "end": 3624,
+    "quote": "on yearly anniversaries of this Agreement until it expires"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 3910,
+    "end": 3942,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 3880,
+    "end": 3942,
+    "quote": "Beginning six months from the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4303,
+    "end": 4335,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 4278,
+    "end": 4335,
+    "quote": "Within six months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 4867,
+    "end": 4899,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 4842,
+    "end": 4899,
+    "quote": "Within six months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": {
+    "start": 5192,
+    "end": 5221,
+    "quote": "for the life of the Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 7022,
+    "end": 7054,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 6999,
+    "end": 7054,
+    "quote": "within 6 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 7075,
+    "end": 7112,
+    "quote": "completing the actions outlined above"
+   },
+   "at": {
+    "start": 7056,
+    "end": 7112,
+    "quote": "Within 3 months of completing the actions outlined above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 8605,
+    "end": 8637,
+    "quote": "effective date of this agreement"
+   },
+   "at": {
+    "start": 8583,
+    "end": 8637,
+    "quote": "Within 60 days of the effective date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 8920,
+    "end": 8952,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 8891,
+    "end": 8952,
+    "quote": "Beginning 12 months from the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "anchor": {
+    "start": 9282,
+    "end": 9342,
+    "quote": "yearly anniversaries of the effective date of this Agreement"
+   },
+   "at": {
+    "start": 9279,
+    "end": 9359,
+    "quote": "at yearly anniversaries of the effective date of this Agreement until it expires"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": {
+    "start": 9752,
+    "end": 9789,
+    "quote": "Throughout the life of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 10474,
+    "end": 10482,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 11473,
+    "end": 11510,
+    "quote": "date it provides notice to the County"
+   },
+   "at": {
+    "start": 11451,
+    "end": 11510,
+    "quote": "within 30 days of the date it provides notice to the County"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "1000.00",
+   "currency": "USD",
+   "role": "compensation",
+   "at": {
+    "start": 8743,
+    "end": 8752,
+    "quote": "$1,000.00"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2731,
+    "end": 2753,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 2754,
+    "end": 2842,
+    "quote": "filing a civil suit in this matter regarding all matters contained within this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3027,
+    "end": 3031,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3032,
+    "end": 3072,
+    "quote": "adopt the attached Notice (Attachment A)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3027,
+    "end": 3031,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3074,
+    "end": 3107,
+    "quote": "distribute it to all agency heads"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3027,
+    "end": 3031,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3109,
+    "end": 3190,
+    "quote": "publish the Notice in a local newspaper of general circulation serving the County"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3027,
+    "end": 3031,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3192,
+    "end": 3232,
+    "quote": "post the Notice on its Internet Homepage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3027,
+    "end": 3031,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3238,
+    "end": 3298,
+    "quote": "post copies in conspicuous locations in its public buildings"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3303,
+    "end": 3307,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3308,
+    "end": 3333,
+    "quote": "refresh the posted copies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3303,
+    "end": 3307,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3339,
+    "end": 3407,
+    "quote": "update the contact information contained on the Notice, as necessary"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3448,
+    "end": 3452,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3458,
+    "end": 3483,
+    "quote": "be provided to any person"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Passive; the County holds the copies. Performed to the public, owed to the United States",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3637,
+    "end": 3641,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3642,
+    "end": 3873,
+    "quote": "implement and report to the United States its written procedures for providing information for interested persons with disabilities concerning the existence and location of the County's accessible programs, services, and activities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "The duty to implement; the object is shared with 'report'",
+   "found_by": "a"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3637,
+    "end": 3641,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3656,
+    "end": 3873,
+    "quote": "report to the United States its written procedures for providing information for interested persons with disabilities concerning the existence and location of the County's accessible programs, services, and activities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4077,
+    "end": 4081,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4082,
+    "end": 4179,
+    "quote": "clearly state on the notification that the facility is not accessible to people using wheelchairs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4184,
+    "end": 4188,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4189,
+    "end": 4271,
+    "quote": "instruct the recipient on how to request an accessible site or other accommodation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4348,
+    "end": 4352,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4353,
+    "end": 4399,
+    "quote": "appoint or hire one or more ADA Coordinator(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4424,
+    "end": 4428,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4429,
+    "end": 4690,
+    "quote": "coordinate the County's effort to comply with and carry out its responsibilities under the ADA, including any investigation of complaints communicated to it alleging its noncompliance with title II or alleging any actions that would be prohibited under title II"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The coordinator is the County's own appointee",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4703,
+    "end": 4707,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4708,
+    "end": 4835,
+    "quote": "make available to all interested individuals the name(s), office address(es), and telephone number(s) of the ADA Coordinator(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4912,
+    "end": 4916,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4917,
+    "end": 4974,
+    "quote": "adopt the attached ADA Grievance Procedure (Attachment B)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4912,
+    "end": 4916,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4976,
+    "end": 5009,
+    "quote": "distribute it to all agency heads"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4912,
+    "end": 4916,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5015,
+    "end": 5089,
+    "quote": "post copies of it in conspicuous locations in each of its public buildings"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5094,
+    "end": 5098,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5099,
+    "end": 5124,
+    "quote": "refresh the posted copies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5094,
+    "end": 5098,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5130,
+    "end": 5190,
+    "quote": "update the contact information contained on it, as necessary"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5230,
+    "end": 5234,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5240,
+    "end": 5265,
+    "quote": "be provided to any person"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Passive; the County holds the copies. Performed to the public, owed to the United States",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5749,
+    "end": 5816,
+    "quote": "Develop a policy about the provision of auxiliary aids and services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5822,
+    "end": 5972,
+    "quote": "Purchase and make available a reasonable number of portable assistive listening systems for use at the Courthouse and each of the Magistrates' Offices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5978,
+    "end": 6092,
+    "quote": "Have available at least two (2) receivers for the use of persons who are deaf or hard of hearing at the Courthouse"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25b",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6097,
+    "end": 6208,
+    "quote": "have at least two (2) receivers for use of persons who are deaf or hard of hearing for the Magistrates' Offices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6214,
+    "end": 6335,
+    "quote": "Train appropriate court personnel in the set-up, use, and maintenance of the assistive listening system and its receivers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6345,
+    "end": 6540,
+    "quote": "Post a notice in the Court Clerk's office and in other conspicuous areas of the Courthouse lobby and each of the Magistrates' Offices notifying patrons of the availability of the listening system"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 5730,
+    "end": 5739,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6546,
+    "end": 6646,
+    "quote": "distribute the notice to all judges and appropriate staff of the Courthouse and Magistrates' Offices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 6659,
+    "end": 6663,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6664,
+    "end": 6935,
+    "quote": "include the following:\n\nf. i. Name, address, and telephone number of the person responsible for providing assistive listening devices,\n\nii. Procedures for requesting assistive listening devices, and\n\niii. Procedures regarding maintenance of the assistive listening system"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items i to iii list the notice's contents",
+   "found_by": "a"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 7125,
+    "end": 7129,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7130,
+    "end": 7190,
+    "quote": "send written confirmation of completion to the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 7209,
+    "end": 7213,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7214,
+    "end": 7377,
+    "quote": "include a description of the assistive listening equipment, a copy of the notice, and a list of the individuals trained in the use and maintenance of the equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 7850,
+    "end": 7854,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7855,
+    "end": 7904,
+    "quote": "comply with the cited provisions of the Standards"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8185,
+    "end": 8189,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8190,
+    "end": 8229,
+    "quote": "take the actions listed in Attachment C"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 8532,
+    "end": 8536,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8537,
+    "end": 8576,
+    "quote": "take the actions listed in Attachment D"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 8650,
+    "end": 8654,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8655,
+    "end": 8816,
+    "quote": "compensate the Complainant in this matter by sending a certified check in the amount of $1,000.00 to the Complainant at the address supplied by the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 8829,
+    "end": 8833,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8834,
+    "end": 8884,
+    "quote": "provide the United States with a copy of the check"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9103,
+    "end": 9107,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9108,
+    "end": 9223,
+    "quote": "offer to reimburse the person with a disability for reasonable additional costs incurred due to the extended travel"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Performed to members of the public, who are strangers to the contract; owed to the United States",
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 9372,
+    "end": 9376,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9377,
+    "end": 9492,
+    "quote": "submit written reports to the United States summarizing the actions the County has taken pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 9502,
+    "end": 9506,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9507,
+    "end": 9745,
+    "quote": "include detailed photographs showing measurements, architectural plans, work orders, notices published in the newspaper, copies of adopted policies, and proof of efforts to secure funding/assistance for structural renovations or equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 9841,
+    "end": 9845,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9846,
+    "end": 9937,
+    "quote": "maintain the accessibility of its programs, activities, services, facilities, and equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9943,
+    "end": 9947,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9948,
+    "end": 10109,
+    "quote": "take whatever actions are necessary (such as routine testing of accessibility equipment and routine accessibility audits of its programs and facilities) to do so"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 10469,
+    "end": 10473,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10483,
+    "end": 10640,
+    "quote": "notify the United States in writing, setting forth the facts and circumstances thought to justify modification and the substance of the proposed modification"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 10788,
+    "end": 10792,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10793,
+    "end": 10848,
+    "quote": "receive the prior written approval of the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Subject is 'These actions', read as the modifications the County wants",
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10865,
+    "end": 10873,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 10874,
+    "end": 10909,
+    "quote": "be unreasonably withheld or delayed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": {
+    "start": 10934,
+    "end": 10937,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10938,
+    "end": 10987,
+    "quote": "review compliance with this Agreement at any time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'At any time' is not a deadline, so it stays in the action",
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 11252,
+    "end": 11256,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11260,
+    "end": 11288,
+    "quote": "notify the County in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 11296,
+    "end": 11300,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11301,
+    "end": 11353,
+    "quote": "attempt to resolve the issue or issues in good faith"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": {
+    "start": 11515,
+    "end": 11518,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11519,
+    "end": 11608,
+    "quote": "institute a civil action in federal district court to enforce the terms of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": {
+    "start": 11616,
+    "end": 11619,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11620,
+    "end": 11666,
+    "quote": "initiate appropriate steps to enforce title II"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 12328,
+    "end": 12332,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12333,
+    "end": 12364,
+    "quote": "be made available to any person"
+   },
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "By the County or the United States",
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 13338,
+    "end": 13342,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13343,
+    "end": 13389,
+    "quote": "actively monitor compliance with the agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cI"
+   ],
+   "at": {
+    "start": 2870,
+    "end": 2918,
+    "quote": "section entitled \"Implementation and Enforcement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 3059,
+    "end": 3071,
+    "quote": "Attachment A"
+   },
+   "note": "Not in this text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 4961,
+    "end": 4973,
+    "quote": "Attachment B"
+   },
+   "note": "Not in this text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 7567,
+    "end": 7586,
+    "quote": "Attachments C and D"
+   },
+   "note": "Not in this text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 8217,
+    "end": 8229,
+    "quote": "Attachment C"
+   },
+   "note": "Not in this text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 8564,
+    "end": 8576,
+    "quote": "Attachment D"
+   },
+   "note": "Not in this text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c27"
+   ],
+   "at": {
+    "start": 10111,
+    "end": 10125,
+    "quote": "This provision"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c28"
+   ],
+   "at": {
+    "start": 11693,
+    "end": 11724,
+    "quote": "immediately preceding paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 12697,
+    "end": 12708,
+    "quote": "Attachments"
+   },
+   "note": "Not in this text",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n46",
+   "at": {
+    "start": 11024,
+    "end": 11113,
+    "quote": "the County has failed to comply in a timely manner with any requirement of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n47",
+   "at": {
+    "start": 11024,
+    "end": 11113,
+    "quote": "the County has failed to comply in a timely manner with any requirement of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n48",
+   "at": {
+    "start": 11024,
+    "end": 11113,
+    "quote": "the County has failed to comply in a timely manner with any requirement of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n49",
+   "at": {
+    "start": 11024,
+    "end": 11113,
+    "quote": "the County has failed to comply in a timely manner with any requirement of this Agreement"
+   },
+   "found_by": "a"
+  }
+ ]
+}

@@ -22,6 +22,7 @@ from collections.abc import Generator
 from importlib import import_module
 from typing import Any
 
+import dateparser
 from dateparser.search import search_dates
 
 from lexnlp.extract.all_locales.languages import Locale
@@ -62,6 +63,14 @@ class DateParser:
     BAD_FULL_RE = re.compile(r"\d+\W?|(?:\d+\.? )?die|so|\d+ und \d+|die in einem", re.I)
     BAD_PARTIAL_RE = re.compile("[%s]" % re.escape(re.sub("[.,-:]", "", string.punctuation)))
     TRAILING_WORD_RE = re.compile(r"(?<=\d)[\s,]+(?:am|an|ab|im|in|zu|so|die|y|o|a|e|de|en|em)$", re.I)
+    # "de 16 de julho de 2015", "10 Am 7. Dezember 2016": up to the preposition the text is not the date's own
+    LEADING_WORDS_RE = re.compile(
+        r"(?:(?:\d{1,3}\W?|de|y|e|a),?\s+)*?(?:em|de|do|da|no|na|a|e|en|del|el|al|y|am|vom|zum|den|dem|der)\s+"
+        r"(?=\d{1,2}(?:[/.\-]\d|\W{0,2}\s*(?:de\s+)?[^\W\d_]{3}))",
+        re.I,
+    )
+    # A piece of a longer number: "9-34.2016.7.09.0009"
+    INSIDE_NUMBER_RE = re.compile(r"\d[.\-/]$")
     DEFAULT_DATEPARSER_SETTINGS = {"PREFER_DAY_OF_MONTH": "first", "STRICT_PARSING": False}
 
     def __init__(
@@ -112,7 +121,16 @@ class DateParser:
             text = _LONG_DIGIT_RUN_RE.sub(lambda run: "x" * len(run.group()), text)
         with _DATEPARSER_SEARCH_LOCK:
             dates = search_dates(text, languages=[self.locale.language], settings=settings)
-        return dates or []
+        return [(source, date) for source, date in dates or [] if not self._is_relative(source, date)]
+
+    def _is_relative(self, source: str, date: datetime.datetime) -> bool:
+        """
+        dateparser counts "5 dias", "13d-3" and "10:30" from the current day or from the previous date
+        """
+        if date.microsecond:  # only the clock gives these
+            return True
+        settings = {"PARSERS": ["relative-time"]}
+        return dateparser.parse(source, languages=[self.locale.language], settings=settings) is not None
 
     def _new_session(self, text: str | None, locale: Locale | None) -> "DateParser":
         """
@@ -146,6 +164,13 @@ class DateParser:
         """
         match = self.TRAILING_WORD_RE.search(self.text, start, end)
         return match.start() if match else end
+
+    def trim_start(self, start: int, end: int) -> int:
+        """
+        :return: start of the date without the prepositions, and the number of another clause, in front of it
+        """
+        match = self.LEADING_WORDS_RE.match(self.text, start, end)
+        return match.end() if match else start
 
     def passed_general_check(self, date_str: str, _date):
         """
@@ -251,6 +276,10 @@ class DateParser:
 
             for match in re.finditer(re.escape(date_str), self.text):
                 location_start, location_end = match.span()
+                if self.text[location_start].isdigit() and self.INSIDE_NUMBER_RE.search(
+                    self.text[max(0, location_start - 2) : location_start]
+                ):
+                    continue
 
                 # skip overlapping entities
                 if any(1 for i, j in positions if location_start >= i and location_end <= j):
@@ -262,6 +291,7 @@ class DateParser:
                     continue
 
                 location_end = self.trim_end(location_start, location_end)
+                location_start = self.trim_start(location_start, location_end)
                 ant = DateAnnotation(
                     coords=(location_start, location_end),
                     date=date,
@@ -270,7 +300,7 @@ class DateParser:
                 )
                 yield ant
 
-    def get_date_list(self, text, locale):
+    def get_date_list(self, text: str, locale: Locale | None = None) -> list:
         return list(self.get_dates(text, locale))
 
     def get_date_annotation_list(

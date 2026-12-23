@@ -19,6 +19,8 @@ from typing import TYPE_CHECKING
 # third-party imports
 from numpy import fromiter, ndarray
 
+from lexnlp.ml.doc2vec import Doc2VecInference
+
 if TYPE_CHECKING:
     from gensim.models.doc2vec import Doc2Vec
 
@@ -66,36 +68,32 @@ class VectorizerKeywordSearch(Vectorizer):
 
 class VectorizerDoc2Vec(Vectorizer):
     """
-    Vectorizes an iterable of strings using a Gensim Doc2Vec language model.
+    Vectorizes an iterable of strings using a Doc2Vec language model trained with Gensim.
+
+    Gensim itself is not needed, unless its own model object is passed.
     """
 
-    def __init__(self, doc2vec: Doc2Vec | PathLike) -> None:
-        self.doc2vec: Doc2Vec = self._load_doc2vec(doc2vec)
+    def __init__(self, doc2vec: Doc2Vec | Doc2VecInference | PathLike) -> None:
+        self.doc2vec: Doc2Vec | Doc2VecInference = self._load_doc2vec(doc2vec)
 
     @staticmethod
-    def _load_doc2vec(doc2vec: Doc2Vec | PathLike) -> Doc2Vec:
+    def _load_doc2vec(doc2vec: Doc2Vec | Doc2VecInference | PathLike) -> Doc2Vec | Doc2VecInference:
         """
         Args:
-            doc2vec (Union[Doc2Vec, PathLike]):
-                An instantiated Gensim Doc2Vec language model, or a file path
-                to be passed to `Doc2Vec.load(...)`.
+            doc2vec:
+                A Doc2Vec language model, or the path of one saved with Gensim's `Doc2Vec.save(...)`.
 
         Returns:
-            An instantiated Gensim Doc2Vec language model.
+            A Doc2Vec language model that can infer vectors.
 
         Raises:
-            ValueError if a Gensim Doc2Vec language model cannot be returned.
+            ValueError if `doc2vec` is neither.
         """
-        # gensim publishes no build for Python 3.14 yet, so it is imported only
-        # where a Doc2Vec model is actually used.
-        from gensim.models.doc2vec import Doc2Vec
-
-        if isinstance(doc2vec, Doc2Vec):
+        if isinstance(doc2vec, PathLike):
+            return Doc2VecInference.load(doc2vec)
+        if hasattr(doc2vec, "infer_vector"):
             return doc2vec
-        elif isinstance(doc2vec, PathLike):
-            return Doc2Vec.load(doc2vec)
-        else:
-            raise ValueError
+        raise ValueError("doc2vec must be a Doc2Vec model or the path of one")
 
     def vectorize(self, tokens) -> ndarray:
         return self.doc2vec.infer_vector(doc_words=tokens)

@@ -18,6 +18,44 @@
     "offset_unit": {
       "const": "codepoint"
     },
+    "locale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "settings": {
+      "description": "How the result was made.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "extractors",
+        "overlaps",
+        "min_confidence"
+      ],
+      "properties": {
+        "extractors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overlaps": {
+          "enum": [
+            "longest",
+            "all"
+          ]
+        },
+        "min_confidence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
     "document": {
       "type": "object",
       "required": [

@@ -1,0 +1,2176 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "6|1. Definition",
+   "heading": "Definition of Words and Expressions used in your Letter of Offer"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "19|2. Pre-Payment",
+   "heading": "Pre-Payment Conditions"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "21|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "22|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "23|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "24|3. Payment of",
+   "heading": "Payment of Grant Aid"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "25|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "26|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "27|3.3",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "28|3.4",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "29|3.5",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": "31|3.6",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "at": "32|3.7",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "at": "33|3.8",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "at": "34|3.9",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "at": "35|3.10",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "at": "36|3.11",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "at": "37|3.12",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.13",
+   "label": "3.13",
+   "at": "38|3.13",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.14",
+   "label": "3.14",
+   "at": "42|3.14",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.15",
+   "label": "3.15",
+   "at": "43|3.15",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.16",
+   "label": "3.16",
+   "at": "44|3.16",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.17",
+   "label": "3.17",
+   "at": "45|3.17",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "46|4. General",
+   "heading": "General Conditions"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "48|4.1",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "49|4.2",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "50|4.3",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "51|4.4",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "52|4.5",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "at": "53|4.6",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "at": "54|4.7",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "at": "55|4.8",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.9",
+   "label": "4.9",
+   "at": "56|4.9",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.10",
+   "label": "4.10",
+   "at": "57|4.10",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.11",
+   "label": "4.11",
+   "at": "58|4.11",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.12",
+   "label": "4.12",
+   "at": "59|4.12",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.13",
+   "label": "4.13",
+   "at": "60|4.13",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.14",
+   "label": "4.14",
+   "at": "61|4.14",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.15",
+   "label": "4.15",
+   "at": "62|4.15",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "63|5. Disposal",
+   "heading": "Disposal of Assets"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "64|5.1",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "65|5.2",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "67|5.3",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "72|6. Repayment",
+   "heading": "Repayment of Financial assistance on Default"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "73|6.1",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "74|6.2",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "75|6.3",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "76|6.4",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "at": "77|6.5",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.6",
+   "label": "6.6",
+   "at": "78|6.6",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.7",
+   "label": "6.7",
+   "at": "80|6.7",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.8",
+   "label": "6.8",
+   "at": "81|6.8",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "82|7. Monitoring",
+   "heading": "Monitoring and Evaluation Requirements"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "83|7.1",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "at": "84|7.2",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "85|8. Equality",
+   "heading": "Equality Legislation"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "86|8.1",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "88|8.2",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "89|9. Fraud",
+   "heading": "Fraud"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "90|9.1",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "91|9.2",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "92|10. Data",
+   "heading": "Data Protection and Freedom of Information Issues"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "102|11. Other",
+   "heading": "Other Conditions"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": "103|11.1",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "at": "104|11.2",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "at": "106|11.3",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.4",
+   "label": "11.4",
+   "at": "107|11.4",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.5",
+   "label": "11.5",
+   "at": "108|11.5",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.6",
+   "label": "11.6",
+   "at": "109|11.6",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.7",
+   "label": "11.7",
+   "at": "110|11.7",
+   "parent": "c11"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "111|12. Withdrawal",
+   "heading": "Withdrawal of application"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": "112|12.1",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": "114|12.2",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.2(a)",
+   "label": "12.2(a)",
+   "at": "115|a) has",
+   "parent": "c12.2"
+  },
+  {
+   "id": "c12.2(b)",
+   "label": "12.2(b)",
+   "at": "116|b) has",
+   "parent": "c12.2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Department of Agriculture, Environment and Rural Affairs",
+   "kind": "public_body",
+   "at": "7|Department of Agriculture, Environment and Rural Affairs",
+   "aliases": [
+    "DAERA",
+    "Department"
+   ],
+   "not_in": [
+    "Government Department"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Applicant Organisation",
+   "kind": "company",
+   "at": "8|Applicant Organisation",
+   "aliases": [
+    "Applicant Organisations"
+   ],
+   "note": "The contract addresses the applicant as 'you'; may also be an individual (6.2, 6.5)."
+  },
+  {
+   "id": "p3",
+   "name": "Agent",
+   "kind": "company",
+   "at": "7|Agent",
+   "aliases": [
+    "Agent(s)"
+   ],
+   "note": "Unnamed delivery agent of DAERA; given inspection rights and indemnities."
+  }
+ ],
+ "definitions": [
+  {
+   "term": "7|Agent",
+   "meaning": "7|an organisation working on behalf of >> (DAERA) (NI)",
+   "party": "p3",
+   "id": "d1"
+  },
+  {
+   "term": "8|Applicant Organisation",
+   "meaning": "8|your organisation",
+   "party": "p2",
+   "id": "d2"
+  },
+  {
+   "term": "9|DAERA",
+   "meaning": "9|the Department of Agriculture, Environment and Rural Affairs (NI)",
+   "party": "p1",
+   "id": "d3"
+  },
+  {
+   "term": "10#1|Scheme",
+   "meaning": "10|the Rural Micro Capital Grant Scheme 2026/27 which >> Social Isolation Framework",
+   "id": "d4"
+  },
+  {
+   "term": "11|Grant Aid",
+   "meaning": "11|the Rural Micro Capital Grant Scheme 2026/27 financial assistance specified in your Letter of Offer",
+   "id": "d5"
+  },
+  {
+   "term": "12|Letter of Offer",
+   "meaning": "12|the letter which >> will be expended",
+   "id": "d6"
+  },
+  {
+   "term": "13|Asset",
+   "meaning": "13|any asset (item of financial value) >> under your Letter of Offer",
+   "id": "d7"
+  },
+  {
+   "term": "14#1|Eligible Expenditure",
+   "meaning": "14|the sums expended >> of your Letter of Offer",
+   "id": "d8"
+  },
+  {
+   "term": "15|Schedule of Eligible Expenditure",
+   "meaning": "15|the items approved >> of your Letter of Offer",
+   "id": "d9"
+  },
+  {
+   "term": "16#1|Project",
+   "meaning": "16|the Project as set out >> Scheme 2026/27",
+   "id": "d10"
+  },
+  {
+   "term": "17|Property",
+   "meaning": "17|all the buildings >> with the Project",
+   "id": "d11"
+  },
+  {
+   "term": "18|Irregularity",
+   "meaning": "18|any departure from >> and DAERA",
+   "id": "d12"
+  },
+  {
+   "term": "36|BACS",
+   "meaning": "36|Bankers Automated Clearing System",
+   "id": "d13"
+  },
+  {
+   "term": "83|beneficiaries",
+   "meaning": "83|people you estimate your project will contribute to improving the lives of",
+   "id": "d14"
+  }
+ ],
+ "conditions": [
+  {
+   "at": "20|until the Applicant Organisation has >> End of Project report",
+   "kind": "condition",
+   "id": "x1"
+  },
+  {
+   "at": "28|where an applicant is, for any reason, unable to follow procurement guidelines",
+   "kind": "condition",
+   "id": "x2"
+  },
+  {
+   "at": "28|if Rural Affairs TRPSI >> before the goods are purchased",
+   "kind": "condition",
+   "id": "x3"
+  },
+  {
+   "at": "29|should any Conflict of Interest >> delivery of the Project",
+   "kind": "condition",
+   "id": "x4"
+  },
+  {
+   "at": "33|Subject to compliance with the conditions of this Letter of Offer",
+   "kind": "condition",
+   "id": "x5"
+  },
+  {
+   "at": "39|Where a personal Debit/Credit card has been used for payment",
+   "kind": "condition",
+   "id": "x6"
+  },
+  {
+   "at": "42|If items are paid by using a Credit Union account",
+   "kind": "condition",
+   "id": "x7"
+  },
+  {
+   "at": "43|In the event that >> is not fully spent",
+   "kind": "condition",
+   "id": "x8"
+  },
+  {
+   "at": "44|Should such funding be suspended or terminated",
+   "kind": "condition",
+   "id": "x9"
+  },
+  {
+   "at": "49|without the prior written approval of DAERA",
+   "kind": "exception",
+   "id": "x10"
+  },
+  {
+   "at": "51|if you have received grant aid from another funder including DAERA",
+   "kind": "condition",
+   "id": "x11"
+  },
+  {
+   "at": "53|in the case of any dispute arising >> this Letter of Offer",
+   "kind": "condition",
+   "id": "x12"
+  },
+  {
+   "at": "59|if appropriate",
+   "kind": "condition",
+   "id": "x13"
+  },
+  {
+   "at": "64|If any Grant Aided assets >> last grant payment",
+   "kind": "condition",
+   "id": "x14"
+  },
+  {
+   "at": "73|the Applicant Organisation fails to comply >> written notice by DAERA",
+   "kind": "condition",
+   "note": "Any of 6.1 to 6.6.",
+   "id": "x15"
+  },
+  {
+   "at": "74|the Applicant Organisation passes >> becoming bankrupt",
+   "kind": "condition",
+   "id": "x16"
+  },
+  {
+   "at": "75|the Applicant Organisation is for any reason >> the Scheme",
+   "kind": "condition",
+   "id": "x17"
+  },
+  {
+   "at": "76|an administration order >> Applicant Organisation",
+   "kind": "condition",
+   "id": "x18"
+  },
+  {
+   "at": "77|the Applicant Organisation, being a Company >> (Northern Ireland) Order 1989;",
+   "kind": "condition",
+   "id": "x19"
+  },
+  {
+   "at": "78|any information given to DAERA >> of the application",
+   "kind": "condition",
+   "id": "x20"
+  },
+  {
+   "at": "81|In any application for Grant Aid >> their application",
+   "kind": "condition",
+   "id": "x21"
+  },
+  {
+   "at": "88|as required",
+   "kind": "condition",
+   "id": "x22"
+  },
+  {
+   "at": "90|if fraud or attempted fraud is suspected",
+   "kind": "condition",
+   "id": "x23"
+  },
+  {
+   "at": "103|without the prior written consent of DAERA",
+   "kind": "exception",
+   "id": "x24"
+  },
+  {
+   "at": "105|where reasonably feasible",
+   "kind": "condition",
+   "id": "x25"
+  },
+  {
+   "at": "112|unless Condition 12.2 below applies",
+   "kind": "exception",
+   "id": "x26"
+  },
+  {
+   "at": "115|has already been informed of an irregularity",
+   "kind": "condition",
+   "note": "Either a) or b), under 'where' in 12.2.",
+   "id": "x27"
+  },
+  {
+   "at": "116|has been given notice >> reveals irregularities",
+   "kind": "condition",
+   "id": "x28"
+  }
+ ],
+ "times": [
+  {
+   "at": "27|28 days",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "id": "t1"
+  },
+  {
+   "at": "31|26 November 2026",
+   "kind": "date",
+   "value": "2026-11-26",
+   "role": "deadline",
+   "id": "t2"
+  },
+  {
+   "at": "37|26 November 2026",
+   "kind": "date",
+   "value": "2026-11-26",
+   "role": "deadline",
+   "id": "t3"
+  },
+  {
+   "at": "54|two years",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "id": "t4"
+  },
+  {
+   "at": "55|six years",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "id": "t5"
+  },
+  {
+   "at": "64|two years",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "id": "t6"
+  },
+  {
+   "at": "66|2-year",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "id": "t7"
+  },
+  {
+   "at": "73|thirty days",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "id": "t8"
+  },
+  {
+   "at": "103|two years",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "id": "t9"
+  }
+ ],
+ "deadlines": [
+  {
+   "at": "31|by 26 November 2026",
+   "relation": "by",
+   "times": [
+    "t2"
+   ],
+   "id": "l1"
+  },
+  {
+   "at": "31|within this period",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "id": "l2"
+  },
+  {
+   "at": "34|following submission of >> completed and operational",
+   "relation": "after",
+   "anchor": "34|submission of an appropriately completed official Claim Form",
+   "id": "l3"
+  },
+  {
+   "at": "37|by 26 November 2026",
+   "relation": "by",
+   "times": [
+    "t3"
+   ],
+   "id": "l4"
+  },
+  {
+   "at": "45|immediately on receipt of a written demand from DAERA",
+   "relation": "on",
+   "anchor": "45|receipt of a written demand from DAERA",
+   "note": "Whichever of the two occurs first.",
+   "id": "l5"
+  },
+  {
+   "at": "45|immediately upon >> has been over-paid",
+   "relation": "on",
+   "anchor": "45|the Applicant Organisation becoming aware that the Grant Aid has been over-paid",
+   "id": "l6"
+  },
+  {
+   "at": "54|for two years after >> was made",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "anchor": "54|year in which the final payment of Grant Aid was made",
+   "id": "l7"
+  },
+  {
+   "at": "55|for six years after >> was made",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": "55|year in which the final payment of Grant Aid was made",
+   "id": "l8"
+  },
+  {
+   "at": "64|within the control period of two years >> last grant payment",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "64|the date of the last grant payment",
+   "id": "l9"
+  },
+  {
+   "at": "67|During this period",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "note": "The 2-year control period.",
+   "id": "l10"
+  },
+  {
+   "at": "73|for more than thirty days after written notice by DAERA",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "anchor": "73|written notice by DAERA",
+   "id": "l11"
+  },
+  {
+   "at": "79|forthwith on written demand by DAERA",
+   "relation": "on",
+   "anchor": "79|written demand by DAERA",
+   "id": "l12"
+  },
+  {
+   "at": "83|with the claim for Grant Aid",
+   "relation": "on",
+   "anchor": "83|claim for Grant Aid",
+   "id": "l13"
+  },
+  {
+   "at": "90|immediately",
+   "relation": "on",
+   "id": "l14"
+  },
+  {
+   "at": "103|within a period of two years >> was made",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "103|the date on which the last payment of Grant Aid was made",
+   "id": "l15"
+  }
+ ],
+ "amounts": [
+  {
+   "at": "25|50%",
+   "kind": "percent",
+   "value": "50",
+   "role": "minimum grant rate",
+   "base": "25|total eligible expenditure",
+   "id": "a1"
+  },
+  {
+   "at": "25|85%",
+   "kind": "percent",
+   "value": "85",
+   "role": "maximum grant rate",
+   "base": "25|total eligible expenditure",
+   "id": "a2"
+  },
+  {
+   "at": "25|£500",
+   "kind": "fixed",
+   "value": "500",
+   "currency": "GBP",
+   "role": "minimum eligible expenditure",
+   "id": "a3"
+  },
+  {
+   "at": "25|£2,500",
+   "kind": "fixed",
+   "value": "2500",
+   "currency": "GBP",
+   "role": "maximum eligible expenditure",
+   "id": "a4"
+  },
+  {
+   "at": "33|50%",
+   "kind": "percent",
+   "value": "50",
+   "role": "minimum grant rate",
+   "base": "33|total eligible expenditure",
+   "id": "a5"
+  },
+  {
+   "at": "33|85%",
+   "kind": "percent",
+   "value": "85",
+   "role": "maximum grant rate",
+   "base": "33|total eligible expenditure",
+   "id": "a6"
+  },
+  {
+   "at": "33|£500",
+   "kind": "fixed",
+   "value": "500",
+   "currency": "GBP",
+   "role": "minimum eligible expenditure",
+   "id": "a7"
+  },
+  {
+   "at": "33|£2,500",
+   "kind": "fixed",
+   "value": "2500",
+   "currency": "GBP",
+   "role": "maximum eligible expenditure",
+   "id": "a8"
+  },
+  {
+   "at": "64|proportionate to the value of the aided assets >> part of the control period",
+   "kind": "formula",
+   "role": "repayment",
+   "id": "a9"
+  },
+  {
+   "at": "66|the value of the asset affected; and >> 2-year control period",
+   "kind": "formula",
+   "role": "repayment",
+   "id": "a10"
+  },
+  {
+   "at": "79|the full amount of Grant Aid made to the Applicant Organisation hereunder",
+   "kind": "formula",
+   "role": "repayment",
+   "id": "a11"
+  }
+ ],
+ "norms": [
+  {
+   "type": "exemption",
+   "trigger": "20|shall be under no obligation",
+   "action": "20|make any payment of Grant Aid under your Letter of Offer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "id": "n1"
+  },
+  {
+   "type": "obligation",
+   "trigger": "25|agrees in principle to",
+   "action": "25|provide from 50% >> in your approved application",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "id": "n2"
+  },
+  {
+   "type": "obligation",
+   "trigger": "26|must",
+   "action": "26|be eligible to the Rural Micro >> (Northern Ireland) Order 1994",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n3"
+  },
+  {
+   "type": "obligation",
+   "trigger": "26|onus is on",
+   "action": "26|ensure that costs claimed are eligible and correct",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n4"
+  },
+  {
+   "type": "exemption",
+   "trigger": "27|Only",
+   "action": "27|eligible expenditure incurred by the Applicant Organisation after the project start date will be considered for Grant Aid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n5"
+  },
+  {
+   "type": "exemption",
+   "trigger": "27|shall",
+   "action": "27|be deemed ineligible for payment of grant aid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Covers items purchased before the Project Start Date.",
+   "id": "n6"
+  },
+  {
+   "type": "exemption",
+   "trigger": "28|can only",
+   "action": "28|be considered eligible",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "id": "n7"
+  },
+  {
+   "type": "obligation",
+   "trigger": "29|must",
+   "action": "29|inform DAERA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "id": "n8"
+  },
+  {
+   "type": "obligation",
+   "trigger": "30|onus to",
+   "action": "30|disclose any such Conflict of Interest, in writing, to DAERA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n9"
+  },
+  {
+   "type": "right",
+   "trigger": "30|may lead to",
+   "action": "30|withdrawal of this Letter of Offer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n10"
+  },
+  {
+   "type": "right",
+   "trigger": "30|may lead to",
+   "action": "30|recovery of any monies paid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n11"
+  },
+  {
+   "type": "obligation",
+   "trigger": "31#1|must",
+   "action": "31|complete your project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "id": "n12"
+  },
+  {
+   "type": "obligation",
+   "trigger": "31#1|must",
+   "action": "31|submit your grant claim",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "id": "n13"
+  },
+  {
+   "type": "obligation",
+   "trigger": "31#2|must",
+   "action": "31|have paid for all costs associated with your project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "id": "n14"
+  },
+  {
+   "type": "obligation",
+   "trigger": "31#2|must",
+   "action": "31|the items to which grant was allocated has been received by your organisation and is operational",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "id": "n15"
+  },
+  {
+   "type": "obligation",
+   "trigger": "32#2|will",
+   "action": "32|advise on whether an extension is approved and on the issuing of a Letter of Variation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n16"
+  },
+  {
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|make available to the Applicant Organisation >> £500 and £2,500",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "amounts": [
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "id": "n17"
+  },
+  {
+   "type": "obligation",
+   "trigger": "34|will",
+   "action": "34|be paid retrospectively",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "id": "n18"
+  },
+  {
+   "type": "obligation",
+   "trigger": "35|must",
+   "action": "35|be paid for by debit /credit card, electronic bank transaction, or cheque",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n19"
+  },
+  {
+   "type": "exemption",
+   "trigger": "35|will NOT",
+   "action": "35|be accepted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Cash expenditure.",
+   "id": "n20"
+  },
+  {
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|make all payments via >> bank account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n21"
+  },
+  {
+   "type": "right",
+   "trigger": "36|may",
+   "action": "36|use these account details for other legitimate purposes >> Act 2000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n22"
+  },
+  {
+   "type": "obligation",
+   "trigger": "37|must",
+   "action": "37|be submitted",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "id": "n23"
+  },
+  {
+   "type": "exemption",
+   "trigger": "37|shall be under no obligation",
+   "action": "37|make payment of Grant Aid in respect of any claim >> not yet operational",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n24"
+  },
+  {
+   "type": "obligation",
+   "trigger": "38|must",
+   "action": "38|provide original Bank or Building Society statement(s) with your claim >> bank account",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n25"
+  },
+  {
+   "type": "obligation",
+   "trigger": "39|should",
+   "action": "39|be supplied with the claim >> both bank accounts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "id": "n26"
+  },
+  {
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "40|include evidence of payment >> full traceability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n27"
+  },
+  {
+   "type": "right",
+   "trigger": "41|can",
+   "action": "41|be redacted",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n28"
+  },
+  {
+   "type": "obligation",
+   "trigger": "42|must",
+   "action": "42|be accompanied with a statement >> by BACS/cheque",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "id": "n29"
+  },
+  {
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|only be used for the purposes >> Annex 1 of your Letter of Offer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n30"
+  },
+  {
+   "type": "exemption",
+   "trigger": "43|will not",
+   "action": "43|be made available to the Project",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "id": "n31"
+  },
+  {
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|accordingly suspend or terminate payments to Applicant Organisations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "id": "n32"
+  },
+  {
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|be repaid by the Applicant Organisation to DAERA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "id": "n33"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "48|have procured all items >> comparable quotes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n34"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "47|shall",
+   "action": "49|make any alterations to the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "id": "n35"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "47|shall",
+   "action": "50|seek or make application >> this Letter of Offer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n36"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "51|must NOT",
+   "action": "51|duplicate funds claimed under that grant",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "id": "n37"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "52|maintain its records >> related to the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n38"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "53|accept that the decision of DAERA shall be final and binding",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "id": "n39"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "54|allow DAERA, its Agent(s) >> as they shall require",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "id": "n40"
+  },
+  {
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|ensure that all original vouchers >> kept safely",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "id": "n41"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "56|provide DAERA with such documents, information and papers >> from time-to-time request",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n42"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "56|afford DAERA, its servants or agents >> for audit purposes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n43"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "57|maintain in good condition >> with the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n44"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "58|fully insure and keep insured >> employer liability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n45"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "59|acknowledge the DAERA Rural Micro >> Scheme’s logos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "id": "n46"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "60|comply with all relevant UK and NI legislation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n47"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "61|indemnify DAERA and its Agent >> associated with the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "id": "n48"
+  },
+  {
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "62|indemnify DAERA and its Agent >> funds grant aided",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "id": "n49"
+  },
+  {
+   "type": "obligation",
+   "trigger": "64|must",
+   "action": "64|be repaid in full or in part to be determined by the Department",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [
+    "a9",
+    "a10"
+   ],
+   "id": "n50"
+  },
+  {
+   "type": "obligation",
+   "trigger": "68|must",
+   "action": "68|continue to be used for their approved purpose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "id": "n51"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "69|should not",
+   "action": "69|be sold",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "id": "n52"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "70|should not",
+   "action": "70|be leased",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "id": "n53"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "71|should not",
+   "action": "71|undergo a change of use",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "id": "n54"
+  },
+  {
+   "type": "exemption",
+   "trigger": "79|shall be under no obligation",
+   "action": "79|make any further payment(s) of Grant Aid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15",
+    "x16",
+    "x17",
+    "x18",
+    "x19",
+    "x20"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "id": "n55"
+  },
+  {
+   "type": "obligation",
+   "trigger": "79#2|shall",
+   "action": "79|repay to DAERA >> hereunder",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16",
+    "x17",
+    "x18",
+    "x19",
+    "x20"
+   ],
+   "deadlines": [
+    "l11",
+    "l12"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "id": "n56"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "81|will not",
+   "action": "81|be eligible to apply to any DAERA Schemes in future years",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "id": "n57"
+  },
+  {
+   "type": "obligation",
+   "trigger": "83|must",
+   "action": "83|be submitted",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "id": "n58"
+  },
+  {
+   "type": "right",
+   "trigger": "84|may result in",
+   "action": "84|non-payment of Grant Aid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n59"
+  },
+  {
+   "type": "obligation",
+   "trigger": "88|are also required to",
+   "action": "88|comply with the equality duties >> Act 1998",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n60"
+  },
+  {
+   "type": "obligation",
+   "trigger": "88|are also required to",
+   "action": "88|demonstrate to DAERA how these duties have been met",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "id": "n61"
+  },
+  {
+   "type": "obligation",
+   "trigger": "90|must",
+   "action": "90|inform DAERA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "id": "n62"
+  },
+  {
+   "type": "obligation",
+   "trigger": "94|will",
+   "action": "94|be processed principally for the purpose for which it has been provided",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n63"
+  },
+  {
+   "type": "right",
+   "trigger": "95|may",
+   "action": "95|also use it for other legitimate purposes >> HM Revenue & Customs).",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n64"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "103|shall not",
+   "action": "103|transfer any of its rights or obligations under this Letter of Offer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "id": "n65"
+  },
+  {
+   "type": "obligation",
+   "trigger": "104|must",
+   "action": "104|consult with DAERA about any publicity >> with the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n66"
+  },
+  {
+   "type": "right",
+   "trigger": "104|reserves the right",
+   "action": "104|publicise details of financial assistance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n67"
+  },
+  {
+   "type": "obligation",
+   "trigger": "105|should",
+   "action": "105|be included in any brochures >> with the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "id": "n68"
+  },
+  {
+   "type": "obligation",
+   "trigger": "107|shall",
+   "action": "107|comply with and, in the letting >> lifetime of the project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n69"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "108|shall",
+   "action": "108|be party political >> gender, or disability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n70"
+  },
+  {
+   "type": "obligation",
+   "trigger": "109|is required",
+   "action": "109|participate fully >> their Projects",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n71"
+  },
+  {
+   "type": "right",
+   "trigger": "110|may",
+   "action": "110|make available to other Departments / Agencies >> Act 2000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "id": "n72"
+  },
+  {
+   "type": "right",
+   "trigger": "112|can",
+   "action": "112|withdraw their application for financial assistance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "id": "n73"
+  },
+  {
+   "type": "obligation",
+   "trigger": "112#1|must",
+   "action": "112|be made in writing to DAERA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n74"
+  },
+  {
+   "type": "obligation",
+   "trigger": "113|must",
+   "action": "113|repay any financial assistance already paid by DAERA in respect of the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n75"
+  },
+  {
+   "type": "prohibition",
+   "trigger": "116|will not",
+   "action": "116|be authorised",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27",
+    "x28"
+   ],
+   "id": "n76"
+  }
+ ],
+ "references": [
+  {
+   "at": "14|Annex 1",
+   "relation": "refers_to",
+   "note": "Annex to the Letter of Offer, not attached.",
+   "id": "r1"
+  },
+  {
+   "at": "15|Annex 1",
+   "relation": "refers_to",
+   "note": "Annex to the Letter of Offer, not attached.",
+   "id": "r2"
+  },
+  {
+   "at": "43|Annex 1",
+   "relation": "refers_to",
+   "note": "Annex to the Letter of Offer, not attached.",
+   "id": "r3"
+  },
+  {
+   "at": "112|Condition 12.2",
+   "targets": [
+    "c12.2"
+   ],
+   "relation": "refers_to",
+   "id": "r4"
+  },
+  {
+   "at": "116|Condition 4.7",
+   "targets": [
+    "c4.7"
+   ],
+   "relation": "refers_to",
+   "id": "r5"
+  },
+  {
+   "at": "80|this paragraph",
+   "targets": [
+    "c6.7"
+   ],
+   "relation": "refers_to",
+   "id": "r6"
+  }
+ ],
+ "consequences": [
+  {
+   "at": "30|failure to do so",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n10",
+   "id": "q1"
+  },
+  {
+   "at": "30|failure to do so",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n11",
+   "id": "q2"
+  },
+  {
+   "at": "37|received after this date",
+   "scope": "duty",
+   "duty": "n23",
+   "norm": "n24",
+   "id": "q3"
+  },
+  {
+   "at": "37|which have not been received by your organisation and / or are not yet operational",
+   "scope": "duty",
+   "duty": "n15",
+   "norm": "n24",
+   "id": "q4"
+  },
+  {
+   "at": "64|If any Grant Aided assets are sold, leased or changed from the purpose intended",
+   "scope": "duty",
+   "duty": "n52",
+   "norm": "n50",
+   "id": "q5"
+  },
+  {
+   "at": "64|If any Grant Aided assets are sold, leased or changed from the purpose intended",
+   "scope": "duty",
+   "duty": "n53",
+   "norm": "n50",
+   "id": "q6"
+  },
+  {
+   "at": "64|If any Grant Aided assets are sold, leased or changed from the purpose intended",
+   "scope": "duty",
+   "duty": "n54",
+   "norm": "n50",
+   "id": "q7"
+  },
+  {
+   "at": "73|fails to comply with any of the terms and conditions contained in this Letter of Offer",
+   "scope": "agreement",
+   "norm": "n55",
+   "id": "q8"
+  },
+  {
+   "at": "73|fails to comply with any of the terms and conditions contained in this Letter of Offer",
+   "scope": "agreement",
+   "norm": "n56",
+   "id": "q9"
+  },
+  {
+   "at": "84|Failure to provide an End of Project Report",
+   "scope": "duty",
+   "duty": "n58",
+   "norm": "n59",
+   "id": "q10"
+  },
+  {
+   "at": "84|failure to demonstrate satisfactory completion of the project",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n59",
+   "id": "q11"
+  }
+ ]
+}

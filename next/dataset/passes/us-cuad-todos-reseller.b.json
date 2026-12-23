@@ -1,0 +1,3731 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "4|1. Grant of Rights",
+   "heading": "Grant of Rights"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "4|1.1 Subject",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "7|1.2 The",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "8|1.3 Subject",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "at": "10|1.4 Notwithstanding",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "11|2. Exclusivity",
+   "heading": "Exclusivity"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "11|2.1 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "12|2.2 If",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2(a)",
+   "label": "2.2(a)",
+   "at": "12|(a) cancel",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2(b)",
+   "label": "2.2(b)",
+   "at": "12|(b) terminate",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "13|3. Duties of Todos",
+   "heading": "Duties of Todos"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "13|3.1 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "14|3.2 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "16|3.3 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "16|3.4 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "17|3.5 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": "17|3.6 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "at": "20|3.7 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "at": "21|3.8 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "at": "21|3.9 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "at": "22|3.10 Todos",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "22|4. Duties of the Reseller",
+   "heading": "Duties of the Reseller"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "22|4.1 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "23|4.2 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "24|4.3 Except",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "25|4.4 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "27|4.5 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "at": "28|4.6 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "at": "29|4.7 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "at": "32|4.8 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.9",
+   "label": "4.9",
+   "at": "33|4.9 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.10",
+   "label": "4.10",
+   "at": "34|4.10 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.11",
+   "label": "4.11",
+   "at": "36|4.11 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.12",
+   "label": "4.12",
+   "at": "37|4.12 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.13",
+   "label": "4.13",
+   "at": "37|4.13 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.14",
+   "label": "4.14",
+   "at": "39|4.14 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.15",
+   "label": "4.15",
+   "at": "40|4.15 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "41|5. Ordering",
+   "heading": "Ordering, Pricing, and Payment Procedures"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "41|5.1 Non-Binding",
+   "parent": "c5",
+   "heading": "Non-Binding Forecasts"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "42|5.2 Orders.",
+   "parent": "c5",
+   "heading": "Orders"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "44|5.3 Product",
+   "parent": "c5",
+   "heading": "Product Price"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "48|5.4 Lead",
+   "parent": "c5",
+   "heading": "Lead Time"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "at": "49|5.5 Delivery.",
+   "parent": "c5",
+   "heading": "Delivery"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "at": "50|5.6 Todos",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "at": "51|5.7 Payment",
+   "parent": "c5",
+   "heading": "Payment for Products"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "at": "52|5.8 Taxes.",
+   "parent": "c5",
+   "heading": "Taxes"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "53|6. Reporting",
+   "heading": "Reporting and Audit Rights"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "53|6.1 Books",
+   "parent": "c6",
+   "heading": "Books and Records"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "54|6.2 Quarterly",
+   "parent": "c6",
+   "heading": "Quarterly Reports"
+  },
+  {
+   "id": "c6.2(a)",
+   "label": "6.2(a)",
+   "at": "54|(a) the quantities",
+   "parent": "c6.2"
+  },
+  {
+   "id": "c6.2(b)",
+   "label": "6.2(b)",
+   "at": "54|(b) the identity",
+   "parent": "c6.2"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "55|6.3 Audits.",
+   "parent": "c6",
+   "heading": "Audits"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "57|6.4 On-Site",
+   "parent": "c6",
+   "heading": "On-Site Inspections"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "at": "60|6.5 Medical",
+   "parent": "c6",
+   "heading": "Medical Device Reporting"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "61|7. Warranties",
+   "heading": "Warranties"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "61|7.1 Performance",
+   "parent": "c7",
+   "heading": "Performance Warranty"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "at": "62|7.2 Non-Infringement",
+   "parent": "c7",
+   "heading": "Non-Infringement"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "at": "64|7.3 EXCEPT",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "66|8. Insurance",
+   "heading": "Insurance"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "67|9. Intellectual Property",
+   "heading": "Intellectual Property"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "67|9.1 Reseller",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "68|9.2 Subject",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "at": "73|9.3 Reseller",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "at": "74|9.4 Reseller",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "75|10. Confidentiality",
+   "heading": "Confidentiality"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "75|10.1 Any",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": "77|10.2 The",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "at": "78|10.3 The",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.3(a)",
+   "label": "10.3(a)",
+   "at": "79|(a) such",
+   "parent": "c10.3"
+  },
+  {
+   "id": "c10.3(b)",
+   "label": "10.3(b)",
+   "at": "79|(b) such",
+   "parent": "c10.3"
+  },
+  {
+   "id": "c10.3(c)",
+   "label": "10.3(c)",
+   "at": "79|(c) such",
+   "parent": "c10.3"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "at": "80|10.4 The",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "at": "83|10.5 Each",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.6",
+   "label": "10.6",
+   "at": "85|10.6 The",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "86|11. Term and Termination",
+   "heading": "Term and Termination"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": "86|11.1 This",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "at": "89|11.2 Notwithstanding",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.2(a)",
+   "label": "11.2(a)",
+   "at": "90|(a) The other",
+   "parent": "c11.2"
+  },
+  {
+   "id": "c11.2(b)",
+   "label": "11.2(b)",
+   "at": "90|(b) For a period",
+   "parent": "c11.2"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "91|12. Limitation",
+   "heading": "Limitation of Liability"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": "91|12.1 IN",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": "94|12.2 Except",
+   "parent": "c12"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "95|13. Indemnification",
+   "heading": "Indemnification"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": "95|13.1 Todos's",
+   "parent": "c13",
+   "heading": "Todos's Duty to Indemnify"
+  },
+  {
+   "id": "c13.1(a)",
+   "label": "13.1(a)",
+   "at": "96|(a) use",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1(b)",
+   "label": "13.1(b)",
+   "at": "97|(b) modification",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1(c)",
+   "label": "13.1(c)",
+   "at": "97|(c) any third",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1(i)",
+   "label": "13.1(i)",
+   "at": "98|(i) procure",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1(ii)",
+   "label": "13.1(ii)",
+   "at": "99|(ii) replace",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1(iii)",
+   "label": "13.1(iii)",
+   "at": "99|(iii) terminate",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "at": "99|13.2 Reseller's",
+   "parent": "c13",
+   "heading": "Reseller's Duty to Indemnify"
+  },
+  {
+   "id": "c13.2(i)",
+   "label": "13.2(i)",
+   "at": "99|(i) that the Reseller's",
+   "parent": "c13.2"
+  },
+  {
+   "id": "c13.2(ii)",
+   "label": "13.2(ii)",
+   "at": "99|(ii) arising",
+   "parent": "c13.2"
+  },
+  {
+   "id": "c13.3",
+   "label": "13.3",
+   "at": "101|13.3 General",
+   "parent": "c13",
+   "heading": "General Indemnity"
+  },
+  {
+   "id": "c13.4",
+   "label": "13.4",
+   "at": "102|13.4 Conditions",
+   "parent": "c13",
+   "heading": "Conditions to Indemnification"
+  },
+  {
+   "id": "c13.4(i)",
+   "label": "13.4(i)",
+   "at": "102|(i) the indemnified",
+   "parent": "c13.4"
+  },
+  {
+   "id": "c13.4(ii)",
+   "label": "13.4(ii)",
+   "at": "103|(ii) the indemnified",
+   "parent": "c13.4"
+  },
+  {
+   "id": "c13.4(iii)",
+   "label": "13.4(iii)",
+   "at": "103|(iii) the indemnified",
+   "parent": "c13.4"
+  },
+  {
+   "id": "c13.5",
+   "label": "13.5",
+   "at": "104|13.5 Sole",
+   "parent": "c13",
+   "heading": "Sole and Exclusive Remedies"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "107|14. Relationship",
+   "heading": "Relationship of the Parties"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "110|15. Miscellaneous",
+   "heading": "Miscellaneous"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "at": "110|15.1 Entire",
+   "parent": "c15",
+   "heading": "Entire Agreement"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "at": "111|15.2 Amendments",
+   "parent": "c15",
+   "heading": "Amendments or Waiver"
+  },
+  {
+   "id": "c15.3",
+   "label": "15.3",
+   "at": "112|15.3 Severability",
+   "parent": "c15",
+   "heading": "Severability"
+  },
+  {
+   "id": "c15.4",
+   "label": "15.4",
+   "at": "113|15.4 No",
+   "parent": "c15",
+   "heading": "No Waiver"
+  },
+  {
+   "id": "c15.5",
+   "label": "15.5",
+   "at": "114|15.5 Assignment",
+   "parent": "c15",
+   "heading": "Assignment"
+  },
+  {
+   "id": "c15.6",
+   "label": "15.6",
+   "at": "115|15.6 Governing",
+   "parent": "c15",
+   "heading": "Governing Law"
+  },
+  {
+   "id": "c15.7",
+   "label": "15.7",
+   "at": "115|15.7 Arbitration",
+   "parent": "c15",
+   "heading": "Arbitration"
+  },
+  {
+   "id": "cExA",
+   "label": "Exhibit A",
+   "at": "122|EXHIBIT A",
+   "heading": "THE PRODUCTS"
+  },
+  {
+   "id": "cExB",
+   "label": "Exhibit B",
+   "at": "127|EXHIBIT B",
+   "heading": "THE LABORATORY"
+  },
+  {
+   "id": "cExC",
+   "label": "Exhibit C",
+   "at": "130|EXHIBIT C",
+   "heading": "COMMERCIALIZATION TIMETABLE"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Todos Medical Ltd.",
+   "kind": "company",
+   "role": "Todos",
+   "aliases": [
+    "Todos",
+    "TODOS",
+    "Company"
+   ],
+   "at": "1|Todos Medical Ltd.",
+   "note": "'the Company' in 1.1 is a slip for Todos."
+  },
+  {
+   "id": "p2",
+   "name": "Care G. B. Plus Ltd.",
+   "kind": "company",
+   "role": "Reseller",
+   "aliases": [
+    "Reseller"
+   ],
+   "at": "1|Care G. >> B. Plus Ltd."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|Agreement",
+   "meaning": "1|MARKETING AND RESELLER AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "1|Effective Date",
+   "meaning": "1|20t h day of December 2018"
+  },
+  {
+   "id": "d3",
+   "term": "1|Todos\")",
+   "meaning": "1|Todos Medical Ltd.",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "2|Reseller",
+   "meaning": "1|Care G. >> B. Plus Ltd.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "3#1|Products",
+   "meaning": "3|a proprietary blood screening test >> Exhibit A attached hereto"
+  },
+  {
+   "id": "d6",
+   "term": "3|Territory",
+   "meaning": "3|the State of Israel, including the territory of the Palestinian Authority"
+  },
+  {
+   "id": "d7",
+   "term": "3|Customers\"",
+   "meaning": "3|customers located in and taking delivery >> Palestinian Authority"
+  },
+  {
+   "id": "d8",
+   "term": "11|Annual Milestones",
+   "meaning": "11|the following milestones >> this Agreement is in effect"
+  },
+  {
+   "id": "d9",
+   "term": "25|Laboratory",
+   "meaning": "25|at least one laboratory in the Territory to support the assay protocol"
+  },
+  {
+   "id": "d10",
+   "term": "41#2|Forecasts",
+   "meaning": "41|a non-binding rolling weekly forecast >> upcoming six months"
+  },
+  {
+   "id": "d11",
+   "term": "44#2|Product Price",
+   "meaning": "44|a price between US$[ ] >> agreed upon by the Parties"
+  },
+  {
+   "id": "d12",
+   "term": "54|Quarterly Report",
+   "meaning": "54|a written report of >> during the preceding quarter"
+  },
+  {
+   "id": "d13",
+   "term": "68|Todos Marks",
+   "meaning": "68|the Todos name and Todos's trademarks >> logos and related symbols"
+  },
+  {
+   "id": "d14",
+   "term": "86|Initial Term",
+   "meaning": "86|a period of five (5) years >> Product issued to Todos"
+  },
+  {
+   "id": "d15",
+   "term": "95#3|Claim",
+   "meaning": "95|any claim or lawsuit by a third party"
+  },
+  {
+   "id": "d16",
+   "term": "95|Damages",
+   "meaning": "95|all costs, damages, losses >> attorneys' fees and costs)"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "8|other than through the Reseller"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "12|If the Reseller sells less than 50% of any year's Annual Milestone"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "12|provided that the Reseller does not cure >> 180-day notice period"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "24|Except for AMAR approval which is the responsibility of Todos"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "26|subject to the approval by Todos of each such laboratory"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "32|except as are expressly authorized in writing by Todos"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "43|unless the order contains terms that differ from the terms set forth in this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "49|provided that Reseller's order >> ten percent (10%)"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "56|If any such audit should disclose >> terms of this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "61|except for those components >> set forth on Exhibit A"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "70|except to the extent authorized in writing by Todos in advance"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "73|at the request and cost of Todos"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "77|except for those who have a need to know >> give effect to this Section 10"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "78|except insofar as: >> independently developed"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "80|without the prior written approval of the other party >> manner of publication"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "90|The other party materially breaches >> thereof to the other party"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "90|For a period of ninety (90) consecutive days >> ceases to carry on its business"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "94|Except with regard to a breach of confidentiality >> intellectual property rights"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "98|If Reseller's use of the Products >> such use may be enjoined"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "102|only if (i) the indemnified Party >> learning of or receiving the same"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "103|(ii) the indemnified Party provides >> settlement, if applicable, of any claim"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "103|(iii) the indemnified Party provides >> settle any claim"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "109|unless expressly authorized in writing to do so by Todos"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "111|except in a writing signed by authorized officers of both parties"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "114|without the prior written consent of Todos"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": "114|except for the assignment or transfer of rights >> affiliated company"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "116|in lack of such agreement as to the identity of the arbitrator"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "1|20t h day of December 2018",
+   "value": "2018-12-20"
+  },
+  {
+   "id": "tf1",
+   "kind": "date",
+   "role": "other",
+   "at": "9|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf2",
+   "kind": "date",
+   "role": "other",
+   "at": "19|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf3",
+   "kind": "date",
+   "role": "other",
+   "at": "31|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf4",
+   "kind": "date",
+   "role": "other",
+   "at": "47|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf5",
+   "kind": "date",
+   "role": "other",
+   "at": "59|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf6",
+   "kind": "date",
+   "role": "other",
+   "at": "72|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf7",
+   "kind": "date",
+   "role": "other",
+   "at": "82|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf8",
+   "kind": "date",
+   "role": "other",
+   "at": "93|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf9",
+   "kind": "date",
+   "role": "other",
+   "at": "106|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf10",
+   "kind": "date",
+   "role": "other",
+   "at": "118|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf11",
+   "kind": "date",
+   "role": "other",
+   "at": "121|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf12",
+   "kind": "date",
+   "role": "other",
+   "at": "126|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf13",
+   "kind": "date",
+   "role": "other",
+   "at": "129|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "tf14",
+   "kind": "date",
+   "role": "other",
+   "at": "133|3/28/2019",
+   "value": "2019-03-28"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "notice",
+   "at": "12|one hundred eighty (180) days",
+   "value": "180",
+   "unit": "day"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "notice",
+   "at": "12|180-day",
+   "value": "180",
+   "unit": "day"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "period",
+   "at": "41|six months",
+   "value": "6",
+   "unit": "month"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "period",
+   "at": "48|three (3) months",
+   "value": "3",
+   "unit": "month"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "period",
+   "at": "48|one month",
+   "value": "1",
+   "unit": "month"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "49|ninety (90) days",
+   "value": "90",
+   "unit": "day"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "50|one business day",
+   "value": "1",
+   "unit": "business_day"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "51|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "period",
+   "at": "53|three (3) years",
+   "value": "3",
+   "unit": "year"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "54|fifteen (15) days",
+   "value": "15",
+   "unit": "day"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "notice",
+   "at": "56|five (5) days",
+   "value": "5",
+   "unit": "day"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "role": "period",
+   "at": "61|one (1) year",
+   "value": "1",
+   "unit": "year"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "role": "term",
+   "at": "86|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "role": "renewal",
+   "at": "87|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "role": "renewal",
+   "at": "88|two (2) years",
+   "value": "2",
+   "unit": "year"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "role": "notice",
+   "at": "88|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "90|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "role": "period",
+   "at": "90|ninety (90) consecutive days",
+   "value": "90",
+   "unit": "day"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "role": "period",
+   "at": "94|twelve-month",
+   "value": "12",
+   "unit": "month"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "116|7 days",
+   "value": "7",
+   "unit": "day"
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "role": "signature",
+   "at": "119#1|20/12/2018",
+   "value": "2018-12-20"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "role": "signature",
+   "at": "119#2|20/12/2018",
+   "value": "2018-12-20"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "role": "deadline",
+   "at": "130|Q3 2019"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "role": "deadline",
+   "at": "131#1|Q3 2019"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "role": "deadline",
+   "at": "131#2|Q3 2019"
+  },
+  {
+   "id": "t27",
+   "kind": "date",
+   "role": "deadline",
+   "at": "132#1|Q4 2019"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "role": "deadline",
+   "at": "132#2|Q4 2019"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "at": "12|upon one hundred eighty (180) days prior written notice",
+   "times": [
+    "t2"
+   ]
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "21|with reasonable dispatch",
+   "times": []
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "at": "23|by the dates set forth in the Commercialization Timetable attached hereto as Exhibit C",
+   "times": []
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "at": "35|no less frequently than quarterly",
+   "times": []
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "35|promptly",
+   "times": []
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "41|On the first day of each calendar quarter",
+   "times": [],
+   "anchor": "41|each calendar quarter"
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "at": "45|At the end of each year this Agreement is in effect",
+   "times": [],
+   "anchor": "45|end of each year this Agreement is in effect"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "49|within ninety (90) days of Todos's acceptance of the applicable purchase order",
+   "times": [
+    "t7"
+   ],
+   "anchor": "49|Todos's acceptance of the applicable purchase order"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "50|within one business day of receiving the blood sample data",
+   "times": [
+    "t8"
+   ],
+   "anchor": "50|receiving the blood sample data"
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "at": "51|upon shipment of the ordered Products to the Reseller",
+   "times": [],
+   "anchor": "51|shipment of the ordered Products to the Reseller"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "51|by no later than thirty (30) days from the date of shipment",
+   "times": [
+    "t9"
+   ],
+   "anchor": "51|date of shipment"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "53|During the term and for a period of three (3) years following the termination or expiration of this Agreement",
+   "times": [
+    "t10"
+   ],
+   "anchor": "53|termination or expiration of this Agreement"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "54|Within fifteen (15) days of the end of each quarter",
+   "times": [
+    "t11"
+   ],
+   "anchor": "54|end of each quarter"
+  },
+  {
+   "id": "l14",
+   "relation": "at_least_before",
+   "at": "56|upon five (5) days prior written notice",
+   "times": [
+    "t12"
+   ]
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "at": "56|during normal business hours",
+   "times": []
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "56|promptly",
+   "times": []
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "at": "61|for a period of one (1) year from the date of delivery of each Product to the Reseller",
+   "times": [
+    "t13"
+   ],
+   "anchor": "61|date of delivery of each Product to the Reseller"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "73|immediately",
+   "times": []
+  },
+  {
+   "id": "l19",
+   "relation": "on",
+   "at": "74|immediately upon termination of the Agreement",
+   "times": [],
+   "anchor": "74|termination of the Agreement"
+  },
+  {
+   "id": "l20",
+   "relation": "at_least_before",
+   "at": "88|at least sixty (60) days prior to the expiration of the then-current term",
+   "times": [
+    "t17"
+   ],
+   "anchor": "88|expiration of the then-current term"
+  },
+  {
+   "id": "l21",
+   "relation": "after",
+   "at": "90|for thirty (30) days after the non-breaching party has given written notice thereof",
+   "times": [
+    "t18"
+   ],
+   "anchor": "90|the non-breaching party has given written notice thereof"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "at": "116|within 7 days of any notice given by any party to the other",
+   "times": [
+    "t21"
+   ],
+   "anchor": "116|any notice given by any party to the other"
+  },
+  {
+   "id": "l23",
+   "relation": "by",
+   "at": "130#1|Q3 2019",
+   "times": [
+    "t24"
+   ]
+  },
+  {
+   "id": "l24",
+   "relation": "by",
+   "at": "131#1|Q3 2019",
+   "times": [
+    "t25"
+   ]
+  },
+  {
+   "id": "l25",
+   "relation": "by",
+   "at": "131#2|Q3 2019",
+   "times": [
+    "t26"
+   ]
+  },
+  {
+   "id": "l26",
+   "relation": "by",
+   "at": "132#1|Q4 2019",
+   "times": [
+    "t27"
+   ]
+  },
+  {
+   "id": "l27",
+   "relation": "by",
+   "at": "132#2|Q4 2019",
+   "times": [
+    "t28"
+   ]
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "12#1|50%",
+   "role": "threshold",
+   "value": "50",
+   "base": "12|any year's Annual Milestone"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "12#2|50%",
+   "role": "threshold",
+   "value": "50",
+   "base": "12|the applicable year's Annual Milestone"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": "36|one percent (1%)",
+   "role": "minimum share",
+   "value": "1",
+   "base": "36|consumed tests"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "at": "44#1|US$[ ]",
+   "role": "price",
+   "currency": "USD"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "at": "44#2|US$[ ]",
+   "role": "price",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "at": "48|ten percent (10%)",
+   "role": "threshold",
+   "value": "10",
+   "base": "48|applicable Forecast"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "at": "49|ten percent (10%)",
+   "role": "threshold",
+   "value": "10",
+   "base": "49|applicable Forecast"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "at": "94|the amounts paid or payable >> interposition of the claim",
+   "role": "liability cap"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": "4|distribute and sell the Products to Customers in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "4#1|hereby grants"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "action": "4|sub-license or transfer its distribution rights >> affiliate of the Reseller",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "4#1|may"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "action": "5|include within this Agreement any additional products >> not currently included in Exhibit A",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "5#1|shall have a right of first refusal to"
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "action": "7|market, distribute, or sell the Products >> outside of the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "7#1|shall not"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "action": "8|market, distribute, or sell the Products >> in any manner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "8#1|shall not"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "action": "10|distribute the Products in the Territory >> clinical trials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "10#1|right to",
+   "note": "The only place Todos keeps this right despite 1.3."
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "action": "12|cancel the Reseller's exclusivity >> for the remainder of the term",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a1"
+   ],
+   "trigger": "12#1|may"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "action": "12|terminate the Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "trigger": "12#1|may"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "13|provide technical assistance and advice >> to be used in the Territory",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "13#1|shall"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "14|provide the Reseller, at no charge, with initial training >> cancer screening tests",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "14#1|shall"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "15|provide the Reseller with training relating to the handling >> sell the Products in the Territory",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "15#1|will"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "16|provide the Reseller, at no charge, with technical support relating to the use of the Products",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "16#1|shall"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "16|support the Reseller, at no charge >> efficacy of the Products",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "16#2|shall"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "17|obtaining AMAR approval from the Israeli Ministry of Health",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "17#1|is responsible for"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "17|comply with all relevant standards of quality assurance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "17#1|shall"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "17|ensure that the Products conform to all Israeli standards and certifications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "17#2|shall"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "20|appoint a relationship manager >> contemplated in this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "20#1|shall"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "21|be available for periodic meetings >> in connection with this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "21#1|shall"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "21|fulfill with reasonable dispatch all orders >> accepted by Todos",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [],
+   "trigger": "21#2|shall"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "22|refer to the Reseller all Product inquiries >> attention of Todos",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "22#1|shall"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "22|use all commercially reasonable efforts >> Customers in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "22#2|shall"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "22|on its own account, provide a trained and competent sales >> sale of the Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "22#3|shall"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "23|achieve the commercialization milestones",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [],
+   "trigger": "23#1|shall"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "23|preparing marketing materials >> to be used in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "23#1|shall be responsible for"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "24|be subject to the prior written approval of Todos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "24#1|shall",
+   "note": "All marketing materials; the Reseller prepares them."
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": "24|obtaining all necessary governmental >> sell the Products in Israel",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "24#1|shall be responsible for"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": "25|provide the Reseller with all required assistance >> licenses and permits",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "25#1|shall"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": "25|setting up at least one laboratory >> described in Exhibit B",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "25#1|shall be responsible for"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": "26|obtain the prior approval of Todos for all lab equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "26#1|shall"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "action": "26|contract with existing certified laboratories >> blood samples data",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "26#1|will"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": "27|providing post-sale support services to Customers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "27#1|shall be responsible for"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "27|on its own account, provide a trained and competent support team >> support of the Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "27#2|shall"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": "28|retain a medical doctor to assist with the provision of support services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "28#1|shall"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": "28|run a fifty (50) patient pilot trial >> support team",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "28#2|shall"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": "29|follow Todos's protocols >> blood samples to the laboratory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "29#1|shall"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "action": "32|in marketing, selling, and distributing >> concerning the Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "32#1|shall"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "action": "33|comply at all times with all applicable laws >> Products in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "33#1|shall"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": "34|appoint a relationship manager >> contemplated in this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "34#1|shall"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "35|meet with Todo",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [],
+   "trigger": "35#1|shall",
+   "note": "As printed; the Reseller's relationship manager is probably meant."
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": "35|provide a status report on the Reseller's commercialization efforts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [],
+   "trigger": "35#1|shall",
+   "note": "As printed; the Reseller's relationship manager is probably meant."
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": "35|bring to the notice of Todos any information >> requirements of Customers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [],
+   "trigger": "35#1|will"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": "36|provide Todos with feedback >> of each test",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a3"
+   ],
+   "trigger": "36#1|shall"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "action": "37|market, distribute, or sell any product that competes with Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "37#1|shall not"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "action": "37|provide services to any direct competitor of Todos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "37#1|shall not",
+   "note": "'nor provide services'."
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": "38|act as a pioneer in the sales department",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38#1|shall"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": "38|share with Todos all the sales experience >> worldwide sales",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38#2|shall"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "action": "39|enter into agreements with its subsidiaries >> Products in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "39#1|shall be entitled to"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": "41|provide Todos with a non-binding rolling weekly forecast >> (the \"Forecasts\")",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [],
+   "trigger": "41#1|will"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": "42|provide Todos with firm purchase orders for the Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "42#1|shall"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": "42|include the name and address of the Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "42#2|shall"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": "43|be provided",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "43#1|shall",
+   "note": "Acceptance of orders."
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "action": "44|purchase the Products from Todos >> US$[ ]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a4",
+    "a5"
+   ],
+   "trigger": "44#1|shall be entitled to"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "action": "45|discuss each party's costs and whether to revise the Product Price",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "45#1|will"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "action": "45|provide the Reseller with Products for clinical trials at no charge",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "45#1|shall"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "action": "49|ship ordered Products to the Reseller >> (Incoterms 2010)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "trigger": "49#1|shall"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "action": "50|provide the Reseller with the screening results >> sent to Todos",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [],
+   "trigger": "50#1|shall"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "action": "51|invoice the Reseller for all sums due for Products ordered",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": [],
+   "trigger": "51#1|shall"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": "51|pay such sums",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [],
+   "trigger": "51#2|shall"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "action": "52|be in New Israeli Shekels",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "52#1|shall",
+   "note": "All payments to Todos."
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "action": "52|paying all sales, use, excise >> sale or use of the Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "52#1|shall be responsible for"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "action": "53|maintain complete books of accounts >> consistently applied",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [],
+   "trigger": "53#1|shall"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "action": "54|provide Todos with a written report >> during the preceding quarter",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [],
+   "trigger": "54#1|shall"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "action": "55|have an inspection and audit >> acceptable to both parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "55#1|shall have the right to"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "action": "56|be upon five (5) days prior written notice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [],
+   "trigger": "56#1|shall",
+   "note": "The audit; Todos gives the notice."
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "action": "56|be conducted during normal business hours",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l15"
+   ],
+   "amounts": [],
+   "trigger": "56#2|shall"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "action": "56|reimburse Todos for the reasonable cost of the audit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "amounts": [],
+   "trigger": "56#4|shall"
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "action": "57|conduct periodic on-site inspections >> with Todos's protocols",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "57#1|shall have the right to"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "action": "60|provide Todos with reports of any adverse events >> 21 CFR 803",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "60#1|shall"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "action": "61#1|perform substantially in accordance with the Product's documentation and specifications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "amounts": [],
+   "trigger": "61#1|warrants"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "action": "61|be free from all defects in materials, manufacture, and workmanship",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "amounts": [],
+   "trigger": "61#1|warrants"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "action": "62|correct or repair any reported non-conformity >> conforms to this warranty",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "62#1|shall"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "action": "63|that the Reseller's exercise of the resale rights >> of any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "63#1|warrants"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "action": "66|carry appropriate and commercially reasonable amounts >> legally mandated insurance, if any",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "66#1|shall"
+  },
+  {
+   "id": "n74",
+   "type": "right",
+   "action": "68|use the Todos name and Todos's trademarks >> Products in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "68#1|hereby grants"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "action": "69|be subject to Todos's prior approval",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "69#1|shall",
+   "note": "The Reseller's use of the Todos Marks."
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "action": "69|use Todos's designated trademarks >> marketing materials and packaging",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "69#1|will"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "action": "69|market and sell the Products under the Todos brand name",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "69#2|shall"
+  },
+  {
+   "id": "n78",
+   "type": "prohibition",
+   "action": "70|register or take other action >> world by Todos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "70#1|will not"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "action": "73|bring to the attention of Todos any improper or wrongful use >> notice of Reseller",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l18"
+   ],
+   "amounts": [],
+   "trigger": "73#1|shall"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "action": "73|in the performance of its duties hereunder, use every effort >> interests of Todos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "73#1|will"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "action": "73|take all steps required by Todos to defend such rights",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "73#2|will"
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "action": "74|use the same in any other manner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "74#1|agrees not to"
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "action": "74|to discontinue all use thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l19"
+   ],
+   "amounts": [],
+   "trigger": "74#1|agrees"
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "action": "75|be maintained in confidence",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "75#2|shall",
+   "note": "Confidential information, by the receiving party."
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "action": "76|comply with all applicable health care privacy rules and regulations",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76#1|shall"
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "action": "76|maintain the confidentiality of all health care and patient information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76#1|shall"
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "action": "77|maintain in confidence and protect the secrecy >> the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "77#1|shall"
+  },
+  {
+   "id": "n88",
+   "type": "prohibition",
+   "action": "77|disclose, transfer, use in an unauthorized manner >> agents, or third parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "77#1|shall not"
+  },
+  {
+   "id": "n89",
+   "type": "prohibition",
+   "action": "78|disclose any of the other Party's confidential information >> disclosing party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "78#1|In no event shall"
+  },
+  {
+   "id": "n90",
+   "type": "obligation",
+   "action": "78|use the same degree of care >> no less than reasonable care)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "78#2|shall"
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "action": "78|take all reasonable care to ensure >> disclosed to third parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "78#3|shall"
+  },
+  {
+   "id": "n92",
+   "type": "prohibition",
+   "action": "80|make any announcement or issue any circular >> contemplated hereby",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "80#1|will not"
+  },
+  {
+   "id": "n93",
+   "type": "right",
+   "action": "84|be enforced by temporary and permanent injunctive relief >> posting bond",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "84#2|may"
+  },
+  {
+   "id": "n94",
+   "type": "right",
+   "action": "85|recovery of associated costs and expenses (including reasonable attorneys' fees)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "85#1|shall include",
+   "note": "What an injunction award includes."
+  },
+  {
+   "id": "n95",
+   "type": "right",
+   "action": "88|provides the other party with prior written notice of non-renewal",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l20"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n96",
+   "type": "right",
+   "action": "89|terminate this Agreement upon the occurrence of any of the following events",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [],
+   "trigger": "89#1|may",
+   "note": "On any of these events."
+  },
+  {
+   "id": "n97",
+   "type": "exemption",
+   "action": "89|to the other party for the proper exercise of such right",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "89#1|shall not be liable"
+  },
+  {
+   "id": "n98",
+   "type": "exemption",
+   "action": "91|BE LIABLE TO THE OTHER PARTY FOR ANY INCIDENTAL >> POSSIBILITY OF SUCH DAMAGES",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "91#1|IN NO EVENT SHALL"
+  },
+  {
+   "id": "n99",
+   "type": "exemption",
+   "action": "94|the amounts paid or payable >> interposition of the claim",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a8"
+   ],
+   "trigger": "94#1|shall be limited to"
+  },
+  {
+   "id": "n100",
+   "type": "obligation",
+   "action": "95#1|defend against any claim or lawsuit >> trade secret of a third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "95#1|shall"
+  },
+  {
+   "id": "n101",
+   "type": "obligation",
+   "action": "95|indemnify Reseller against all costs >> arising out of such Claim",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "95#1|will"
+  },
+  {
+   "id": "n102",
+   "type": "exemption",
+   "action": "96|indemnification obligation or other liability >> services, or materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "96#1|shall have no"
+  },
+  {
+   "id": "n103",
+   "type": "right",
+   "action": "98|procure for Reseller a license >> terms of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "98#2|may"
+  },
+  {
+   "id": "n104",
+   "type": "right",
+   "action": "99|replace or modify the allegedly infringing Products to avoid the infringement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "98#2|may"
+  },
+  {
+   "id": "n105",
+   "type": "right",
+   "action": "99|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "98#2|may"
+  },
+  {
+   "id": "n106",
+   "type": "obligation",
+   "action": "99|defend any Claim against Todos >> relating to the Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "99#1|agrees to"
+  },
+  {
+   "id": "n107",
+   "type": "obligation",
+   "action": "100|indemnify Todos >> arising out of such Claim",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "100#1|will"
+  },
+  {
+   "id": "n108",
+   "type": "obligation",
+   "action": "101|defend and indemnify the other party >> performing this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "101#1|shall"
+  },
+  {
+   "id": "n109",
+   "type": "prohibition",
+   "action": "108|bind the other or incur any obligation on the other's behalf",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "108#1|Neither party has the authority to"
+  },
+  {
+   "id": "n110",
+   "type": "prohibition",
+   "action": "109|enter into any contracts nor make any other commitments >> name of Todos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "109#1|shall not"
+  },
+  {
+   "id": "n111",
+   "type": "prohibition",
+   "action": "110|incur any liabilities, obligations, or commitments on behalf of Todos",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "110#1|shall not"
+  },
+  {
+   "id": "n112",
+   "type": "prohibition",
+   "action": "111|be amended or modified",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "111#1|may not"
+  },
+  {
+   "id": "n113",
+   "type": "prohibition",
+   "action": "114|be assigned, encumbered >> by the Reseller",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "114#1|shall not"
+  },
+  {
+   "id": "n114",
+   "type": "obligation",
+   "action": "116|be referred to and finally resolved by arbitration >> agreed upon by both parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "116#1|shall"
+  },
+  {
+   "id": "n115",
+   "type": "right",
+   "action": "116|to request that the head of the Tel-Aviv Bar Association appoint said arbitrator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "amounts": [],
+   "trigger": "116#1|shall be eligible"
+  },
+  {
+   "id": "n116",
+   "type": "obligation",
+   "action": "123|purchase these items",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "123#1|is responsible to",
+   "note": "Isolation Kit items not provided with the kit."
+  },
+  {
+   "id": "n117",
+   "type": "obligation",
+   "action": "124|purchase these items",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "124#1|is responsible to",
+   "note": "Analysis Kit items not provided with the kit."
+  },
+  {
+   "id": "n118",
+   "type": "obligation",
+   "action": "130|obtain AMAR approval",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l23"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n119",
+   "type": "obligation",
+   "action": "130|set-up a diagnostic Laboratory >> Instruction for Use",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l24"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n120",
+   "type": "obligation",
+   "action": "131|commence 30-50 Women Pilot Trial",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l25"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n121",
+   "type": "obligation",
+   "action": "131|commence commercial sales",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l26"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n122",
+   "type": "obligation",
+   "action": "132|provide kits and computer analysis of files",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l27"
+   ],
+   "amounts": []
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "3|Exhibit A",
+   "targets": [
+    "cExA"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "5|Exhibit A",
+   "targets": [
+    "cExA"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "7|This Section 1.2",
+   "targets": [
+    "c1.2"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "at": "8|Section 1.4",
+   "targets": [
+    "c1.4"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "23|Exhibit C",
+   "targets": [
+    "cExC"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "25|Exhibit B",
+   "targets": [
+    "cExB"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "61|Exhibit A",
+   "targets": [
+    "cExA"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "64|THIS SECTION 7",
+   "targets": [
+    "c7"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "77|this Section 10",
+   "targets": [
+    "c10"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "85|this Section 10",
+   "targets": [
+    "c10"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "86|this Section 11",
+   "targets": [
+    "c11"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "102|this Section 13",
+   "targets": [
+    "c13"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "104|THIS SECTION 13",
+   "targets": [
+    "c13"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "123|Item 7 (page 8)"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "124|Item 7 (page 8)"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "n66",
+   "at": "56|If any such audit should disclose >> Quarterly Reports",
+   "duty": "n62"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n66",
+   "at": "56|any resale of the Products by Reseller in contravention of the terms of this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n71",
+   "at": "62|any reported non-conformity or defect",
+   "duty": "n69"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "norm": "n71",
+   "at": "62|any reported non-conformity or defect",
+   "duty": "n70"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "norm": "n93",
+   "at": "84|actual or threatened unauthorized use, commercialization, or disclosure of such confidential information",
+   "clause": "c10"
+  },
+  {
+   "id": "q6",
+   "scope": "clause",
+   "norm": "n94",
+   "at": "84|actual or threatened unauthorized use, commercialization, or disclosure of such confidential information",
+   "clause": "c10"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n96",
+   "at": "90|The other party materially breaches >> thereof to the other party"
+  }
+ ],
+ "end": "119|IN WITNESS",
+ "notes": "Exhibit C's table is read as duties of the party each line names, with the target quarter as the deadline."
+}

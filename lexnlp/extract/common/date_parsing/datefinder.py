@@ -6,6 +6,7 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+import contextlib
 import copy
 import logging
 
@@ -200,8 +201,13 @@ class DateFinder:
     ## Characters that can be removed from ends of matched strings
     STRIP_CHARS = " \n\t:-.,_"
 
+    #: Longer runs of numbers and separators are tables, not dates, and take the parsers seconds to refuse.
+    MAX_DATE_LENGTH = 200
+
     def __init__(self, base_date=None):
         self.base_date = base_date
+        # What dateparser could not read, such as "3.5" or "Section 2.1". Asking again takes as long as the first time.
+        self._unreadable: set[str] = set()
 
     def tokenize_string(self, text: str) -> list[tuple[str, str, dict[str, list[str]]]]:
         last_index: int = 0
@@ -386,6 +392,9 @@ class DateFinder:
             yield returnables
 
     def parse_date_string(self, date_string: str, captures: dict[str, list], locale: Locale | None = None):
+        if len(date_string) > self.MAX_DATE_LENGTH:
+            return None
+
         # For well formatted string, we can already let dateparser parse them
         # otherwise self._find_and_replace method might corrupt them.
         was_raised_error = False
@@ -399,14 +408,17 @@ class DateFinder:
         has_real_locale = locale is not None and bool(locale.language)
 
         if not has_real_locale:
+            # Dateutil goes first: dateparser has issues with time when parsing something like `29MAY19 1350`,
+            # and takes a hundred times longer, because it tries every language it knows.
             try:
-                as_dt = dateparser.parse(date_string, settings=settings)
-                # Dateparser has issues with time when parsing something like `29MAY19 1350`
-                as_dateutil = parser.parse(date_string, default=self.base_date)
-                if as_dt != as_dateutil:
-                    as_dt = as_dateutil
+                return parser.parse(date_string, default=self.base_date)
             except (ValueError, OverflowError):
                 was_raised_error = True
+            if date_string not in self._unreadable:
+                with contextlib.suppress(ValueError, OverflowError):
+                    as_dt = dateparser.parse(date_string, settings=settings)
+                if as_dt is None:
+                    self._unreadable.add(date_string)
         else:
             try:
                 as_dt = dateparser.parse(date_string, settings=settings, locales=[locale.get_locale()])

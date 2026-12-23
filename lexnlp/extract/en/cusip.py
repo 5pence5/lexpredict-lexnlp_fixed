@@ -24,15 +24,26 @@ import regex as re
 
 from lexnlp.extract.common.annotations.cusip_annotation import CusipAnnotation
 
+# CINS codes, for issuers outside North America, begin with a letter other than I, O and Z.
+# Text taken from a PDF may lack the space after the code: "CUSIP No. 037833100Maturity Date".
+# Statements of ownership write the code in groups: "75525X 10 5".
 CUSIP_PTN = r"""
-(?<!\w)
+(?<!\w|\d[.,])
 (?P<code>
-    (?P<issuer_id>\d{2}[\dA-Z]{1}[\dA-Z]{2}[\dA-Z\@\#\*]{1})
+    (?P<issuer_id>(?:\d{2}[\dA-Z]|[A-HJ-NP-Y]\d{2})[\dA-Z]{2}[\dA-Z\@\#\*]{1})
+    (?P<split>[\ \u00A0\-\u2010-\u2013])?
     (?P<issue_id>[\dA-Z\@\#\*]{2})
+    (?(split)[\ \u00A0\-\u2010-\u2013]?)
     (?P<checksum>\d{1})
 )
-(?!\w)"""
+(?:(?P<glued>(?=[A-Z][a-z]{2}))|(?!\w|[.,]\d|\s?%))"""
 CUSIP_PTN_RE = re.compile(CUSIP_PTN, re.VERBOSE | re.DOTALL)
+
+# One in ten numbers of nine digits has a valid check digit, so digits alone and codes in groups are a CUSIP only if
+# the text says so, next to them or in the heading of a table.
+CUSIP_LABEL_RE = re.compile(r"CUSIPs?|\b(?:CINS|PPN)\b", re.IGNORECASE)
+MAX_LABEL_DISTANCE = 1000
+MAX_LABEL_DISTANCE_AFTER = 40
 
 INTERNAL_ISSUER_ID_PTN = r"""
 (?:\d{3}99[\dA-Z]|99\d{3}[\dA-Z])
@@ -90,7 +101,7 @@ def get_cusip_annotations(text: str) -> Generator[CusipAnnotation]:
     """
     for match in CUSIP_PTN_RE.finditer(text):
         capture = match.capturesdict()
-        code = "".join(capture["code"])
+        code = match["issuer_id"] + match["issue_id"] + match["checksum"]
         issuer_id = "".join(capture["issuer_id"])
         issue_id = "".join(capture["issue_id"])
         checksum = int(capture["checksum"][0])
@@ -98,6 +109,10 @@ def get_cusip_annotations(text: str) -> Generator[CusipAnnotation]:
 
         # validate CUSIP
         if not is_cusip_valid(code):
+            continue
+        if (code.isdigit() or match["split"] or match["glued"] is not None) and not _is_labelled(
+            text, *match.span("code")
+        ):
             continue
 
         tba = TBA_PTN_RE.fullmatch(code)
@@ -122,6 +137,11 @@ def get_cusip_annotations(text: str) -> Generator[CusipAnnotation]:
             ppn=ppn,
         )
         yield ant
+
+
+def _is_labelled(text: str, start: int, end: int) -> bool:
+    before = max(0, start - MAX_LABEL_DISTANCE)
+    return CUSIP_LABEL_RE.search(text, before, end + MAX_LABEL_DISTANCE_AFTER) is not None
 
 
 def get_cusip_annotation_list(text: str) -> list[CusipAnnotation]:

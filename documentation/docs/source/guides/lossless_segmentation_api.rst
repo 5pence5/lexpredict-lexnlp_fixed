@@ -75,6 +75,8 @@ and contextual nesting rules::
     )
 
 Select the statute profile only when the genre supports that assumption.
+The `contract` profile takes the clauses from `get_outline`: depth comes from the
+numbering, not from indentation, and unmarked text before the first clause has no parent.
 Neither profile covers every drafting style, and `level` is detected outline
 context rather than legal interpretation.
 
@@ -125,8 +127,9 @@ slice.  Uncovered characters remain `TEXT` or `SEPARATOR`.  A custom backend
 returning no spans supplies no semantic evidence, so LexNLP never fabricates a
 paragraph or sentence.
 
-If no sentence callback is supplied, the existing legal-tuned Punkt path is
-loaded lazily.  Missing declared model data raises normally rather than
+If no sentence callback is supplied, `get_sentence_span` is loaded lazily.
+Its identity is ``lexnlp.sentences.get_sentence_span:v2``.  Pass
+`legacy_sentence_segmenter` to rebuild a hierarchy made with v1.  Missing declared model data raises normally rather than
 silently selecting another algorithm.  Model-dependent callbacks should
 declare stable `sentence_backend_id`, `paragraph_backend_id` and
 `structural_backend_id` values.  Callable-derived IDs are convenient but are
@@ -333,7 +336,7 @@ Implemented boundary
   footnotes or cross-reference graphs.
 * Caller-supplied laminar `TABLE` spans are supported, but no Docling/PDF
   adapter is implemented.
-* NUPunkt, CharBoundary and Docling are benchmark candidates, not installed
+* CharBoundary and Docling are benchmark candidates, not installed
   backends or recommendations.
 * A multilingual sentence backend does not make the English structure profiles
   multilingual.

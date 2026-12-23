@@ -14,6 +14,8 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum, StrEnum
 
+from lexnlp.nlp.en.segments.outline import get_outline
+
 HIERARCHY_SCHEMA_VERSION = 1
 MAX_HIERARCHY_DEPTH = 128
 
@@ -38,6 +40,8 @@ class StructuralMode(StrEnum):
 class StructureProfile(StrEnum):
     CONSERVATIVE = "conservative"
     STATUTE = "statute"
+    #: Clauses as get_outline finds them: nesting from the numbering, also without line breaks
+    CONTRACT = "contract"
 
 
 type SegmentAttribute = tuple[str, str]
@@ -964,11 +968,32 @@ def _table_spans(
     return result
 
 
+def _contract_spans(text: str) -> list[StructuralSpan]:
+    spans = []
+    outline = get_outline(text)
+    attached = {(region.start, region.end) for region in outline.attachments}
+    # Items inside a sentence stay part of it
+    clauses = [clause for clause in outline.clauses if not clause.inline or clause.heading]
+    for clause in clauses:
+        if clause.marker is None or (clause.start, clause.end) in attached:
+            kind = SegmentKind.SECTION
+        else:
+            kind = SegmentKind.LIST_ITEM if clause.marker.endswith(")") else SegmentKind.CLAUSE
+        attributes = [("heading_end", str(clause.heading_end)), ("path", " > ".join(clause.path))]
+        if clause.marker is not None:
+            attributes.append(("number", clause.marker))
+        label = " ".join(text[clause.start : clause.heading_end].split())
+        spans.append(StructuralSpan(kind, clause.start, clause.end, label, clause.level, tuple(attributes)))
+    return spans
+
+
 def _builtin_structural_spans(
     text: str,
     profile: StructureProfile,
 ) -> tuple[StructuralSpan, ...]:
     lines = _split_lines(text)
+    if profile is StructureProfile.CONTRACT:
+        return tuple(sorted(_contract_spans(text), key=lambda span: (span.start, -span.end, span.kind.value)))
     table_blocks, table_lines = _delimited_blocks(lines)
     sections, heading_lines = _section_spans(
         text,
@@ -1157,7 +1182,7 @@ def _default_paragraph_spans(text: str) -> Iterator[ParagraphSpan]:
         yield cursor, len(text), text[cursor:]
 
 
-def _legacy_sentence_segmenter(text: str) -> Iterable[SentenceSpan]:
+def _default_sentence_segmenter(text: str) -> Iterable[SentenceSpan]:
     from lexnlp.nlp.en.segments.sentences import get_sentence_span
 
     return get_sentence_span(text)
@@ -1368,7 +1393,7 @@ def segment_document(
     validated = _validate_structural_spans(realised_spans, len(text))
     forest = _span_forest(validated)
     paragraph_backend = _default_paragraph_spans if paragraph_segmenter is None else paragraph_segmenter
-    sentence_backend = _legacy_sentence_segmenter if sentence_segmenter is None else sentence_segmenter
+    sentence_backend = _default_sentence_segmenter if sentence_segmenter is None else sentence_segmenter
     paragraph_id = _callable_id(
         paragraph_segmenter,
         paragraph_backend_id,
@@ -1378,7 +1403,7 @@ def segment_document(
     sentence_id = _callable_id(
         sentence_segmenter,
         sentence_backend_id,
-        "lexnlp.sentences.get_sentence_span:v1",
+        "lexnlp.sentences.get_sentence_span:v2",
         name="sentence_backend_id",
     )
     children = _build_children(

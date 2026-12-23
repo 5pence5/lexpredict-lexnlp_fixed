@@ -1,0 +1,3645 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-alco-agency",
+ "language": "en",
+ "title": "ALCOSTORESINC 12 14 2005-EX-10.26-AGENCY AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "agency",
+ "split": "dev",
+ "group": "cuad-alcostoresinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "0d8be99620d364c5dc920fdbce6ccdbdec070aa58db2e9550ad6432b29f7e731",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "Article I",
+   "heading": "GENERAL UNDERTAKING",
+   "at": {
+    "start": 1363,
+    "end": 3055,
+    "quote": "ARTICLE I  GENERAL UNDERTAKING\n\nSection 1.01 Appointment. Lessor hereby appoints the Company, and the Company hereby agrees to accept such appointment, as the agent of Lessor, without any fee for acting as such agent, pursuant to the terms and conditions of this Agreement, for the purpose of ordering and, subject to the conditions set forth in Section's 2.01 and 2.05 hereof, accepting Equipment on Lessor's behalf for leasing to the Company under the Lease from the respective supplier thereof (each a \"Supplier\" and collectively, the \"Suppliers\"). It is specifically agreed that all of the power and authority vested to the Company herein shall be subject to any modifications as may from time to time be made by Lessor.\n\nSection 1.02 Powers. Except as may be otherwise expressly provided in this Agreement, the Company is hereby granted the authority to act, and hereby agrees to act, on behalf of Lessor and in the name of Lessor, to the extent necessary to carry out its duties under this Agreement.\n\nSection 1.03 Master Lease. This Agreement is entered into in connection with and subject to the terms of the Lease and in the event of a conflict between the terms of this Agreement and the Lease, the Lease shall control. The Company and Lessor may from time to time hereafter enter into Equipment Schedules to the Lease, and it is the intent of the parties that this Agreement facilitate the leasing of Equipment under the Lease. EXCEPT AS PROVIDED IN ANY OTHER AGREEMENT, NOTHING IN THIS AGREEMENT SHALL BE OR SHALL BE DEEMED TO BE, A COMMITMENT ON THE PART OF EITHER THE COMPANY OR LESSOR TO EXECUTE OR OTHERWISE ENTER INTO ANY EQUIPMENT SCHEDULES AFTER THE DATE OF THIS AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.01",
+   "label": "1.01",
+   "heading": "Appointment",
+   "parent": "cI",
+   "at": {
+    "start": 1395,
+    "end": 2087,
+    "quote": "Section 1.01 Appointment. Lessor hereby appoints the Company, and the Company hereby agrees to accept such appointment, as the agent of Lessor, without any fee for acting as such agent, pursuant to the terms and conditions of this Agreement, for the purpose of ordering and, subject to the conditions set forth in Section's 2.01 and 2.05 hereof, accepting Equipment on Lessor's behalf for leasing to the Company under the Lease from the respective supplier thereof (each a \"Supplier\" and collectively, the \"Suppliers\"). It is specifically agreed that all of the power and authority vested to the Company herein shall be subject to any modifications as may from time to time be made by Lessor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.02",
+   "label": "1.02",
+   "heading": "Powers",
+   "parent": "cI",
+   "at": {
+    "start": 2089,
+    "end": 2369,
+    "quote": "Section 1.02 Powers. Except as may be otherwise expressly provided in this Agreement, the Company is hereby granted the authority to act, and hereby agrees to act, on behalf of Lessor and in the name of Lessor, to the extent necessary to carry out its duties under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.03",
+   "label": "1.03",
+   "heading": "Master Lease",
+   "parent": "cI",
+   "at": {
+    "start": 2371,
+    "end": 3055,
+    "quote": "Section 1.03 Master Lease. This Agreement is entered into in connection with and subject to the terms of the Lease and in the event of a conflict between the terms of this Agreement and the Lease, the Lease shall control. The Company and Lessor may from time to time hereafter enter into Equipment Schedules to the Lease, and it is the intent of the parties that this Agreement facilitate the leasing of Equipment under the Lease. EXCEPT AS PROVIDED IN ANY OTHER AGREEMENT, NOTHING IN THIS AGREEMENT SHALL BE OR SHALL BE DEEMED TO BE, A COMMITMENT ON THE PART OF EITHER THE COMPANY OR LESSOR TO EXECUTE OR OTHERWISE ENTER INTO ANY EQUIPMENT SCHEDULES AFTER THE DATE OF THIS AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII",
+   "label": "Article II",
+   "heading": "DUTIES OF AGENT",
+   "at": {
+    "start": 3057,
+    "end": 9114,
+    "quote": "ARTICLE II  DUTIES OF AGENT\n\nSection 2.01 Equipment Orders. Upon the written acknowledgment by the Company and Lessor of each jointly approved purchase agreement, purchase order or invoice (\"Purchase Order\"), the Company, pursuant to the agency granted to it by Lessor in Article I hereof, may order, receive, accept the Equipment to be leased in accordance with the Economic Terms (as hereafter defined and described).\n\nUpon and as of the date of acceptance of the Equipment by the Company and satisfaction of the conditions precedent provided for in the Lease: (a) Lessor shall be unconditionally obligated to purchase such Equipment pursuant to the terms of the applicable Purchase Order and to lease such Equipment to the Company pursuant to the terms and conditions of the Lease and the applicable completed Schedule; and (b) the Company shall be unconditionally obligated to lease such Equipment from Lessor pursuant to the terms and conditions of the Lease and the applicable completed Schedule. The leasing of Equipment pursuant to this Agreement shall be in accordance with the Economic Terms set forth in Section 2.05 hereof, and upon delivery of the Equipment from any Supplier shall be deemed to be leased pursuant to this Agreement and the Lease and be subject to all of the provisions of the Lease, including without limitation, the insurance and indemnity provisions of the Lease. Notwithstanding any provision to the contrary herein, the Company's ability to act as Lessor's agent hereunder, and to unconditionally obligate Lessor to purchase Equipment pursuant to such agency, shall be limited by the following: (i) the Company must disclose to all Suppliers that it is ordering the Equipment as agent for Lessor; (ii) all of the Equipment ordered and/or accepted hereunder must meet at least one of the general description categories contained in Section 2:05; (iii) the aggregate Purchase Price for all Equipment purchased in connection with any Schedule must be less than, or equal to, the Maximum Aggregate Capitalized Lessor's Cost specified in Section 2:05; (iv) the Equipment must be delivered to, and accepted by, the Company on or before the Last Delivery Date specified in Section 2:05; (v) the Purchase Price of each unit of Equipment must not be more than the then current Fair Market Value of such Equipment; (vi) each unit of Equipment must qualify for all the Tax Benefits described in the applicable Schedule in the hands of Lessor upon the Company's acceptance thereof from the Supplier and (vii) with respect to any documentation, technical or confidential business information and/or software relating to the Equipment (collectively, \"Software\"), the Purchase Order will grant Lessor a license to use the Software and will allow Lessor to grant a sublicense to the Company to use such Software pursuant to the Lease and will allow Lessor to grant a sublicense to a third party after a termination or the expiration of the Lease in the event the Company does not elect to exercise any purchase option that may be provided for in the Lease; and (viii) all conditions precedent set forth in the Lease, including the delivery and execution of the Schedule and the Certificate of Acceptance, must be completed by no later than the Last Basic Term Commencement Date specified in Section 2.05.\n\n\n\n\n\nThe Company additionally agrees that all Purchase Orders executed by the Company as Lessor's agent hereunder shall: (A) condition Lessor's obligation to pay for and purchase the Equipment on the Company's acceptance of such Equipment; (B) not permit passage of title or risk of loss for the Equipment earlier than such acceptance by the Company; (C) not permit the Supplier or any other person or entity to retain any security in, or lien on, any of the Equipment; and (D) otherwise be on terms and conditions acceptable to Lessor in its sole discretion.\n\nSection 2.02 Receipt of and Payment for Equipment. With respect to any Equipment ordered by the Company as agent for Lessor, the Company agrees to perform all obligations of the purchaser in the time and manner required by the applicable Purchase Order.\n\nSection 2.03 Payment of Purchase Price. On or before the Lease Commencement Date for any Schedule, the Company shall present to Lessor documentation (\"Purchase Documentation\"), in form and substance satisfactory to Lessor in its sole discretion, which (i) describes all units of Equipment ordered, received and accepted by the Company as agent for Lessor in connection with such Schedule, and (ii) if Company has paid any Supplier for any of the Equipment, includes evidence of the Purchase Price paid to Supplier for each such unit of Equipment and of passage of title thereto to Lessor. Upon the latter of (A) Lessor's receipt of the Purchase Documentation or (B) the satisfaction of all conditions precedent on or after the applicable Lease Commencement Date, Lessor shall pay the Supplier or reimburse the Company, as the case may be, for the aggregate Purchase Price for all Equipment purchased hereunder in connection with such schedule.\n\nSection 2.04 Books and Records. The Company shall maintain full and accurate books and records of all Equipment orders, receipts and All such books and records shall be maintained in a form acceptable to Lessor in its sole discretion. Such books and records shall be open for inspection and examination by Lessor and its respective representatives and/or accountants during the Company's normal business hours.\n\nSection 2.05 Economic Terms. The Company and the Lessor hereby agree that Schedules entered into pursuant to this Agency Agreement shall conform with the following \"Economic Terms\":\n\n1. Maximum Aggregate Capitalized Lessor's Cost:  $14,500,000.00\n\n2. Basic Term Lease Rate Factor:  To be mutually agreed upon by Company and Lessor\n\n3. Basic Term (No. of Months):  To be mutually agreed upon by Company and Lessor\n\n4. Equipment Type:  To be mutually agreed upon by Company and Lessor\n\n5. Agency Agreement Expiration Date and Last Delivery Date:  October 31, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01",
+   "label": "2.01",
+   "heading": "Equipment Orders",
+   "parent": "cII",
+   "at": {
+    "start": 3086,
+    "end": 6939,
+    "quote": "Section 2.01 Equipment Orders. Upon the written acknowledgment by the Company and Lessor of each jointly approved purchase agreement, purchase order or invoice (\"Purchase Order\"), the Company, pursuant to the agency granted to it by Lessor in Article I hereof, may order, receive, accept the Equipment to be leased in accordance with the Economic Terms (as hereafter defined and described).\n\nUpon and as of the date of acceptance of the Equipment by the Company and satisfaction of the conditions precedent provided for in the Lease: (a) Lessor shall be unconditionally obligated to purchase such Equipment pursuant to the terms of the applicable Purchase Order and to lease such Equipment to the Company pursuant to the terms and conditions of the Lease and the applicable completed Schedule; and (b) the Company shall be unconditionally obligated to lease such Equipment from Lessor pursuant to the terms and conditions of the Lease and the applicable completed Schedule. The leasing of Equipment pursuant to this Agreement shall be in accordance with the Economic Terms set forth in Section 2.05 hereof, and upon delivery of the Equipment from any Supplier shall be deemed to be leased pursuant to this Agreement and the Lease and be subject to all of the provisions of the Lease, including without limitation, the insurance and indemnity provisions of the Lease. Notwithstanding any provision to the contrary herein, the Company's ability to act as Lessor's agent hereunder, and to unconditionally obligate Lessor to purchase Equipment pursuant to such agency, shall be limited by the following: (i) the Company must disclose to all Suppliers that it is ordering the Equipment as agent for Lessor; (ii) all of the Equipment ordered and/or accepted hereunder must meet at least one of the general description categories contained in Section 2:05; (iii) the aggregate Purchase Price for all Equipment purchased in connection with any Schedule must be less than, or equal to, the Maximum Aggregate Capitalized Lessor's Cost specified in Section 2:05; (iv) the Equipment must be delivered to, and accepted by, the Company on or before the Last Delivery Date specified in Section 2:05; (v) the Purchase Price of each unit of Equipment must not be more than the then current Fair Market Value of such Equipment; (vi) each unit of Equipment must qualify for all the Tax Benefits described in the applicable Schedule in the hands of Lessor upon the Company's acceptance thereof from the Supplier and (vii) with respect to any documentation, technical or confidential business information and/or software relating to the Equipment (collectively, \"Software\"), the Purchase Order will grant Lessor a license to use the Software and will allow Lessor to grant a sublicense to the Company to use such Software pursuant to the Lease and will allow Lessor to grant a sublicense to a third party after a termination or the expiration of the Lease in the event the Company does not elect to exercise any purchase option that may be provided for in the Lease; and (viii) all conditions precedent set forth in the Lease, including the delivery and execution of the Schedule and the Certificate of Acceptance, must be completed by no later than the Last Basic Term Commencement Date specified in Section 2.05.\n\n\n\n\n\nThe Company additionally agrees that all Purchase Orders executed by the Company as Lessor's agent hereunder shall: (A) condition Lessor's obligation to pay for and purchase the Equipment on the Company's acceptance of such Equipment; (B) not permit passage of title or risk of loss for the Equipment earlier than such acceptance by the Company; (C) not permit the Supplier or any other person or entity to retain any security in, or lien on, any of the Equipment; and (D) otherwise be on terms and conditions acceptable to Lessor in its sole discretion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01a",
+   "label": "2.01(a)",
+   "parent": "c2.01",
+   "at": {
+    "start": 3620,
+    "end": 3883,
+    "quote": "(a) Lessor shall be unconditionally obligated to purchase such Equipment pursuant to the terms of the applicable Purchase Order and to lease such Equipment to the Company pursuant to the terms and conditions of the Lease and the applicable completed Schedule; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01b",
+   "label": "2.01(b)",
+   "parent": "c2.01",
+   "at": {
+    "start": 3884,
+    "end": 4685,
+    "quote": "(b) the Company shall be unconditionally obligated to lease such Equipment from Lessor pursuant to the terms and conditions of the Lease and the applicable completed Schedule. The leasing of Equipment pursuant to this Agreement shall be in accordance with the Economic Terms set forth in Section 2.05 hereof, and upon delivery of the Equipment from any Supplier shall be deemed to be leased pursuant to this Agreement and the Lease and be subject to all of the provisions of the Lease, including without limitation, the insurance and indemnity provisions of the Lease. Notwithstanding any provision to the contrary herein, the Company's ability to act as Lessor's agent hereunder, and to unconditionally obligate Lessor to purchase Equipment pursuant to such agency, shall be limited by the following:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01i",
+   "label": "2.01(i)",
+   "parent": "c2.01",
+   "at": {
+    "start": 4686,
+    "end": 4787,
+    "quote": "(i) the Company must disclose to all Suppliers that it is ordering the Equipment as agent for Lessor;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01ii",
+   "label": "2.01(ii)",
+   "parent": "c2.01",
+   "at": {
+    "start": 4788,
+    "end": 4935,
+    "quote": "(ii) all of the Equipment ordered and/or accepted hereunder must meet at least one of the general description categories contained in Section 2:05;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01iii",
+   "label": "2.01(iii)",
+   "parent": "c2.01",
+   "at": {
+    "start": 4936,
+    "end": 5137,
+    "quote": "(iii) the aggregate Purchase Price for all Equipment purchased in connection with any Schedule must be less than, or equal to, the Maximum Aggregate Capitalized Lessor's Cost specified in Section 2:05;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01iv",
+   "label": "2.01(iv)",
+   "parent": "c2.01",
+   "at": {
+    "start": 5138,
+    "end": 5270,
+    "quote": "(iv) the Equipment must be delivered to, and accepted by, the Company on or before the Last Delivery Date specified in Section 2:05;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01v",
+   "label": "2.01(v)",
+   "parent": "c2.01",
+   "at": {
+    "start": 5271,
+    "end": 5395,
+    "quote": "(v) the Purchase Price of each unit of Equipment must not be more than the then current Fair Market Value of such Equipment;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01vi",
+   "label": "2.01(vi)",
+   "parent": "c2.01",
+   "at": {
+    "start": 5396,
+    "end": 5581,
+    "quote": "(vi) each unit of Equipment must qualify for all the Tax Benefits described in the applicable Schedule in the hands of Lessor upon the Company's acceptance thereof from the Supplier and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01vii",
+   "label": "2.01(vii)",
+   "parent": "c2.01",
+   "at": {
+    "start": 5582,
+    "end": 6135,
+    "quote": "(vii) with respect to any documentation, technical or confidential business information and/or software relating to the Equipment (collectively, \"Software\"), the Purchase Order will grant Lessor a license to use the Software and will allow Lessor to grant a sublicense to the Company to use such Software pursuant to the Lease and will allow Lessor to grant a sublicense to a third party after a termination or the expiration of the Lease in the event the Company does not elect to exercise any purchase option that may be provided for in the Lease; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01viii",
+   "label": "2.01(viii)",
+   "parent": "c2.01",
+   "at": {
+    "start": 6136,
+    "end": 6500,
+    "quote": "(viii) all conditions precedent set forth in the Lease, including the delivery and execution of the Schedule and the Certificate of Acceptance, must be completed by no later than the Last Basic Term Commencement Date specified in Section 2.05.\n\n\n\n\n\nThe Company additionally agrees that all Purchase Orders executed by the Company as Lessor's agent hereunder shall:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01A",
+   "label": "2.01(A)",
+   "parent": "c2.01",
+   "at": {
+    "start": 6501,
+    "end": 6619,
+    "quote": "(A) condition Lessor's obligation to pay for and purchase the Equipment on the Company's acceptance of such Equipment;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01B",
+   "label": "2.01(B)",
+   "parent": "c2.01",
+   "at": {
+    "start": 6620,
+    "end": 6730,
+    "quote": "(B) not permit passage of title or risk of loss for the Equipment earlier than such acceptance by the Company;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01C",
+   "label": "2.01(C)",
+   "parent": "c2.01",
+   "at": {
+    "start": 6731,
+    "end": 6853,
+    "quote": "(C) not permit the Supplier or any other person or entity to retain any security in, or lien on, any of the Equipment; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.01D",
+   "label": "2.01(D)",
+   "parent": "c2.01",
+   "at": {
+    "start": 6854,
+    "end": 6939,
+    "quote": "(D) otherwise be on terms and conditions acceptable to Lessor in its sole discretion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.02",
+   "label": "2.02",
+   "heading": "Receipt of and Payment for Equipment",
+   "parent": "cII",
+   "at": {
+    "start": 6941,
+    "end": 7194,
+    "quote": "Section 2.02 Receipt of and Payment for Equipment. With respect to any Equipment ordered by the Company as agent for Lessor, the Company agrees to perform all obligations of the purchaser in the time and manner required by the applicable Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.03",
+   "label": "2.03",
+   "heading": "Payment of Purchase Price",
+   "parent": "cII",
+   "at": {
+    "start": 7196,
+    "end": 8139,
+    "quote": "Section 2.03 Payment of Purchase Price. On or before the Lease Commencement Date for any Schedule, the Company shall present to Lessor documentation (\"Purchase Documentation\"), in form and substance satisfactory to Lessor in its sole discretion, which (i) describes all units of Equipment ordered, received and accepted by the Company as agent for Lessor in connection with such Schedule, and (ii) if Company has paid any Supplier for any of the Equipment, includes evidence of the Purchase Price paid to Supplier for each such unit of Equipment and of passage of title thereto to Lessor. Upon the latter of (A) Lessor's receipt of the Purchase Documentation or (B) the satisfaction of all conditions precedent on or after the applicable Lease Commencement Date, Lessor shall pay the Supplier or reimburse the Company, as the case may be, for the aggregate Purchase Price for all Equipment purchased hereunder in connection with such schedule."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.03i",
+   "label": "2.03(i)",
+   "parent": "c2.03",
+   "at": {
+    "start": 7448,
+    "end": 7588,
+    "quote": "(i) describes all units of Equipment ordered, received and accepted by the Company as agent for Lessor in connection with such Schedule, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.03ii",
+   "label": "2.03(ii)",
+   "parent": "c2.03",
+   "at": {
+    "start": 7589,
+    "end": 7803,
+    "quote": "(ii) if Company has paid any Supplier for any of the Equipment, includes evidence of the Purchase Price paid to Supplier for each such unit of Equipment and of passage of title thereto to Lessor. Upon the latter of"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.03A",
+   "label": "2.03(A)",
+   "parent": "c2.03",
+   "at": {
+    "start": 7804,
+    "end": 7857,
+    "quote": "(A) Lessor's receipt of the Purchase Documentation or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.03B",
+   "label": "2.03(B)",
+   "parent": "c2.03",
+   "at": {
+    "start": 7858,
+    "end": 8139,
+    "quote": "(B) the satisfaction of all conditions precedent on or after the applicable Lease Commencement Date, Lessor shall pay the Supplier or reimburse the Company, as the case may be, for the aggregate Purchase Price for all Equipment purchased hereunder in connection with such schedule."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.04",
+   "label": "2.04",
+   "heading": "Books and Records",
+   "parent": "cII",
+   "at": {
+    "start": 8141,
+    "end": 8551,
+    "quote": "Section 2.04 Books and Records. The Company shall maintain full and accurate books and records of all Equipment orders, receipts and All such books and records shall be maintained in a form acceptable to Lessor in its sole discretion. Such books and records shall be open for inspection and examination by Lessor and its respective representatives and/or accountants during the Company's normal business hours."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.05",
+   "label": "2.05",
+   "heading": "Economic Terms",
+   "parent": "cII",
+   "at": {
+    "start": 8553,
+    "end": 9114,
+    "quote": "Section 2.05 Economic Terms. The Company and the Lessor hereby agree that Schedules entered into pursuant to this Agency Agreement shall conform with the following \"Economic Terms\":\n\n1. Maximum Aggregate Capitalized Lessor's Cost:  $14,500,000.00\n\n2. Basic Term Lease Rate Factor:  To be mutually agreed upon by Company and Lessor\n\n3. Basic Term (No. of Months):  To be mutually agreed upon by Company and Lessor\n\n4. Equipment Type:  To be mutually agreed upon by Company and Lessor\n\n5. Agency Agreement Expiration Date and Last Delivery Date:  October 31, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.05.1",
+   "label": "2.05.1",
+   "heading": "Maximum Aggregate Capitalized Lessor's Cost",
+   "parent": "c2.05",
+   "at": {
+    "start": 8736,
+    "end": 8799,
+    "quote": "1. Maximum Aggregate Capitalized Lessor's Cost:  $14,500,000.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.05.2",
+   "label": "2.05.2",
+   "heading": "Basic Term Lease Rate Factor",
+   "parent": "c2.05",
+   "at": {
+    "start": 8801,
+    "end": 8883,
+    "quote": "2. Basic Term Lease Rate Factor:  To be mutually agreed upon by Company and Lessor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.05.3",
+   "label": "2.05.3",
+   "heading": "Basic Term (No. of Months)",
+   "parent": "c2.05",
+   "at": {
+    "start": 8885,
+    "end": 8965,
+    "quote": "3. Basic Term (No. of Months):  To be mutually agreed upon by Company and Lessor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.05.4",
+   "label": "2.05.4",
+   "heading": "Equipment Type",
+   "parent": "c2.05",
+   "at": {
+    "start": 8967,
+    "end": 9035,
+    "quote": "4. Equipment Type:  To be mutually agreed upon by Company and Lessor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.05.5",
+   "label": "2.05.5",
+   "heading": "Agency Agreement Expiration Date and Last Delivery Date",
+   "parent": "c2.05",
+   "at": {
+    "start": 9037,
+    "end": 9114,
+    "quote": "5. Agency Agreement Expiration Date and Last Delivery Date:  October 31, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII",
+   "label": "Article III",
+   "heading": "TERMINATION",
+   "at": {
+    "start": 9116,
+    "end": 9923,
+    "quote": "ARTICLE III TERMINATION\n\nSection 3.01 Termination.\n\n(a) So long as no default exists and is continuing hereunder or under the Lease, either party may terminate this Agreement at any time upon ____________ (______30________) days written notice to the other party; provided however that such termination shall not act as a termination of any Equipment leased hereunder.\n\n(b) In the event the Company is in default hereunder or under the Lease, Lessor may elect to terminate this Agreement immediately, which shall be effective upon the receipt of written notice thereof by the Company.\n\n(c) Any termination under this Section 3.01 shall automatically result in the immediate revocation of all authority vested in the Company under this Agreement to order, accept or pay for any Equipment on behalf of Lessor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.01",
+   "label": "3.01",
+   "heading": "Termination",
+   "parent": "cIII",
+   "at": {
+    "start": 9141,
+    "end": 9923,
+    "quote": "Section 3.01 Termination.\n\n(a) So long as no default exists and is continuing hereunder or under the Lease, either party may terminate this Agreement at any time upon ____________ (______30________) days written notice to the other party; provided however that such termination shall not act as a termination of any Equipment leased hereunder.\n\n(b) In the event the Company is in default hereunder or under the Lease, Lessor may elect to terminate this Agreement immediately, which shall be effective upon the receipt of written notice thereof by the Company.\n\n(c) Any termination under this Section 3.01 shall automatically result in the immediate revocation of all authority vested in the Company under this Agreement to order, accept or pay for any Equipment on behalf of Lessor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.01a",
+   "label": "3.01(a)",
+   "parent": "c3.01",
+   "at": {
+    "start": 9168,
+    "end": 9484,
+    "quote": "(a) So long as no default exists and is continuing hereunder or under the Lease, either party may terminate this Agreement at any time upon ____________ (______30________) days written notice to the other party; provided however that such termination shall not act as a termination of any Equipment leased hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.01b",
+   "label": "3.01(b)",
+   "parent": "c3.01",
+   "at": {
+    "start": 9486,
+    "end": 9700,
+    "quote": "(b) In the event the Company is in default hereunder or under the Lease, Lessor may elect to terminate this Agreement immediately, which shall be effective upon the receipt of written notice thereof by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.01c",
+   "label": "3.01(c)",
+   "parent": "c3.01",
+   "at": {
+    "start": 9702,
+    "end": 9923,
+    "quote": "(c) Any termination under this Section 3.01 shall automatically result in the immediate revocation of all authority vested in the Company under this Agreement to order, accept or pay for any Equipment on behalf of Lessor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cInst",
+   "label": "AGENCY AGREEMENT INSTRUCTIONS BEFORE EQUIPMENT IS ORDERED",
+   "heading": "AGENCY AGREEMENT INSTRUCTIONS BEFORE EQUIPMENT IS ORDERED",
+   "at": {
+    "start": 10250,
+    "end": 11355,
+    "quote": "AGENCY AGREEMENT INSTRUCTIONS   BEFORE EQUIPMENT IS ORDERED:\n\n  •  When issuing a Purchase Order or Sales Agreement for Equipment in connection with the Agency Agreement, incorporate the following in the Purchase Order or Sales Agreement:\n\n  Duckwall-Alco Stores, Inc. is ordering the following equipment as Agent for:\n\n\n\n\n\n  General Electric Capital Corporation  311 North Bayshore Drive  Safety Harbor, FL 34695  Attn: Teresa Schafer\n\n• All invoices should indicate that General Electric Capital Corporation is the \"Sold to\" party at the above address, and that Duckwall-Alco Stores, Inc. is the \"Ship to\" party for delivery.\n\n• The invoices should be mailed directly to General Electric Capital Corporation. Also, all invoices should reference the appropriate Purchase Order/Sales Agreement Number.\n\nGeneral Electric Capital Corporation will also require a complete set of Lease documentation prior to funding. These documents may include a Schedule and a Certificate of Acceptance. The full terms and conditions of the lease contract are set forth in the Master Lease Agreement and Equipment Schedule."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "General Electric Capital Corporation",
+   "kind": "company",
+   "role": "Lessor",
+   "aliases": [
+    "Lessor",
+    "LESSOR"
+   ],
+   "at": {
+    "start": 102,
+    "end": 138,
+    "quote": "General Electric Capital Corporation"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 102,
+     "end": 138,
+     "quote": "General Electric Capital Corporation"
+    },
+    {
+     "start": 215,
+     "end": 221,
+     "quote": "Lessor"
+    },
+    {
+     "start": 440,
+     "end": 446,
+     "quote": "Lessor"
+    },
+    {
+     "start": 537,
+     "end": 543,
+     "quote": "Lessor"
+    },
+    {
+     "start": 985,
+     "end": 991,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1085,
+     "end": 1091,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1421,
+     "end": 1427,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1531,
+     "end": 1537,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1764,
+     "end": 1770,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2080,
+     "end": 2086,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2266,
+     "end": 2272,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2292,
+     "end": 2298,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2609,
+     "end": 2615,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2956,
+     "end": 2962,
+     "quote": "LESSOR"
+    },
+    {
+     "start": 3168,
+     "end": 3174,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3319,
+     "end": 3325,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3624,
+     "end": 3630,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3964,
+     "end": 3970,
+     "quote": "Lessor"
+    },
+    {
+     "start": 4539,
+     "end": 4545,
+     "quote": "Lessor"
+    },
+    {
+     "start": 4597,
+     "end": 4603,
+     "quote": "Lessor"
+    },
+    {
+     "start": 4780,
+     "end": 4786,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5097,
+     "end": 5103,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5515,
+     "end": 5521,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5770,
+     "end": 5776,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5822,
+     "end": 5828,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5924,
+     "end": 5930,
+     "quote": "Lessor"
+    },
+    {
+     "start": 6469,
+     "end": 6475,
+     "quote": "Lessor"
+    },
+    {
+     "start": 6515,
+     "end": 6521,
+     "quote": "Lessor"
+    },
+    {
+     "start": 6909,
+     "end": 6915,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7058,
+     "end": 7064,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7324,
+     "end": 7330,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7411,
+     "end": 7417,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7544,
+     "end": 7550,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7777,
+     "end": 7783,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7808,
+     "end": 7814,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7959,
+     "end": 7965,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8345,
+     "end": 8351,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8447,
+     "end": 8453,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8602,
+     "end": 8608,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8769,
+     "end": 8775,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8877,
+     "end": 8883,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8959,
+     "end": 8965,
+     "quote": "Lessor"
+    },
+    {
+     "start": 9029,
+     "end": 9035,
+     "quote": "Lessor"
+    },
+    {
+     "start": 9559,
+     "end": 9565,
+     "quote": "Lessor"
+    },
+    {
+     "start": 9916,
+     "end": 9922,
+     "quote": "Lessor"
+    },
+    {
+     "start": 10086,
+     "end": 10122,
+     "quote": "General Electric Capital Corporation"
+    },
+    {
+     "start": 10576,
+     "end": 10612,
+     "quote": "General Electric Capital Corporation"
+    },
+    {
+     "start": 10723,
+     "end": 10759,
+     "quote": "General Electric Capital Corporation"
+    },
+    {
+     "start": 10923,
+     "end": 10959,
+     "quote": "General Electric Capital Corporation"
+    },
+    {
+     "start": 11053,
+     "end": 11089,
+     "quote": "General Electric Capital Corporation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Duckwall-Alco Stores, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "COMPANY"
+   ],
+   "at": {
+    "start": 229,
+    "end": 255,
+    "quote": "Duckwall-Alco Stores, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 229,
+     "end": 255,
+     "quote": "Duckwall-Alco Stores, Inc."
+    },
+    {
+     "start": 284,
+     "end": 291,
+     "quote": "Company"
+    },
+    {
+     "start": 455,
+     "end": 462,
+     "quote": "Company"
+    },
+    {
+     "start": 614,
+     "end": 621,
+     "quote": "Company"
+    },
+    {
+     "start": 1015,
+     "end": 1022,
+     "quote": "Company"
+    },
+    {
+     "start": 1448,
+     "end": 1455,
+     "quote": "Company"
+    },
+    {
+     "start": 1465,
+     "end": 1472,
+     "quote": "Company"
+    },
+    {
+     "start": 1799,
+     "end": 1806,
+     "quote": "Company"
+    },
+    {
+     "start": 1991,
+     "end": 1998,
+     "quote": "Company"
+    },
+    {
+     "start": 2179,
+     "end": 2186,
+     "quote": "Company"
+    },
+    {
+     "start": 2597,
+     "end": 2604,
+     "quote": "Company"
+    },
+    {
+     "start": 2945,
+     "end": 2952,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 3156,
+     "end": 3163,
+     "quote": "Company"
+    },
+    {
+     "start": 3270,
+     "end": 3277,
+     "quote": "Company"
+    },
+    {
+     "start": 3540,
+     "end": 3547,
+     "quote": "Company"
+    },
+    {
+     "start": 3783,
+     "end": 3790,
+     "quote": "Company"
+    },
+    {
+     "start": 3892,
+     "end": 3899,
+     "quote": "Company"
+    },
+    {
+     "start": 4511,
+     "end": 4518,
+     "quote": "Company"
+    },
+    {
+     "start": 4694,
+     "end": 4701,
+     "quote": "Company"
+    },
+    {
+     "start": 5200,
+     "end": 5207,
+     "quote": "Company"
+    },
+    {
+     "start": 5531,
+     "end": 5538,
+     "quote": "Company"
+    },
+    {
+     "start": 5858,
+     "end": 5865,
+     "quote": "Company"
+    },
+    {
+     "start": 6038,
+     "end": 6045,
+     "quote": "Company"
+    },
+    {
+     "start": 6389,
+     "end": 6396,
+     "quote": "Company"
+    },
+    {
+     "start": 6458,
+     "end": 6465,
+     "quote": "Company"
+    },
+    {
+     "start": 6580,
+     "end": 6587,
+     "quote": "Company"
+    },
+    {
+     "start": 6722,
+     "end": 6729,
+     "quote": "Company"
+    },
+    {
+     "start": 7037,
+     "end": 7044,
+     "quote": "Company"
+    },
+    {
+     "start": 7070,
+     "end": 7077,
+     "quote": "Company"
+    },
+    {
+     "start": 7299,
+     "end": 7306,
+     "quote": "Company"
+    },
+    {
+     "start": 7523,
+     "end": 7530,
+     "quote": "Company"
+    },
+    {
+     "start": 7597,
+     "end": 7604,
+     "quote": "Company"
+    },
+    {
+     "start": 8006,
+     "end": 8013,
+     "quote": "Company"
+    },
+    {
+     "start": 8177,
+     "end": 8184,
+     "quote": "Company"
+    },
+    {
+     "start": 8519,
+     "end": 8526,
+     "quote": "Company"
+    },
+    {
+     "start": 8586,
+     "end": 8593,
+     "quote": "Company"
+    },
+    {
+     "start": 8865,
+     "end": 8872,
+     "quote": "Company"
+    },
+    {
+     "start": 8947,
+     "end": 8954,
+     "quote": "Company"
+    },
+    {
+     "start": 9017,
+     "end": 9024,
+     "quote": "Company"
+    },
+    {
+     "start": 9507,
+     "end": 9514,
+     "quote": "Company"
+    },
+    {
+     "start": 9692,
+     "end": 9699,
+     "quote": "Company"
+    },
+    {
+     "start": 9832,
+     "end": 9839,
+     "quote": "Company"
+    },
+    {
+     "start": 10123,
+     "end": 10149,
+     "quote": "Duckwall-Alco Stores, Inc."
+    },
+    {
+     "start": 10492,
+     "end": 10518,
+     "quote": "Duckwall-Alco Stores, Inc."
+    },
+    {
+     "start": 10814,
+     "end": 10840,
+     "quote": "Duckwall-Alco Stores, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Supplier",
+   "kind": "class",
+   "role": "Supplier",
+   "aliases": [
+    "Suppliers"
+   ],
+   "at": {
+    "start": 1869,
+    "end": 1877,
+    "quote": "Supplier"
+   },
+   "note": "Not a signatory. Defined label; the Lessor's payment and the Company's disclosure are owed to it.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1869,
+     "end": 1877,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1902,
+     "end": 1911,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 4237,
+     "end": 4245,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4723,
+     "end": 4732,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 5569,
+     "end": 5577,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6750,
+     "end": 6758,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7618,
+     "end": 7626,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7701,
+     "end": 7709,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7980,
+     "end": 7988,
+     "quote": "Supplier"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 81,
+    "end": 90,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 33,
+    "end": 54,
+    "quote": "THIS AGENCY AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 81,
+     "end": 90,
+     "quote": "Agreement"
+    },
+    {
+     "start": 496,
+     "end": 505,
+     "quote": "Agreement"
+    },
+    {
+     "start": 640,
+     "end": 649,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1626,
+     "end": 1635,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2164,
+     "end": 2173,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2359,
+     "end": 2368,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2403,
+     "end": 2412,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2543,
+     "end": 2552,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2739,
+     "end": 2748,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4102,
+     "end": 4111,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4292,
+     "end": 4301,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8674,
+     "end": 8683,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9281,
+     "end": 9290,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9594,
+     "end": 9603,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9851,
+     "end": 9860,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10042,
+     "end": 10051,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10356,
+     "end": 10365,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10410,
+     "end": 10419,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10478,
+     "end": 10487,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11034,
+     "end": 11043,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11322,
+     "end": 11331,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 215,
+    "end": 221,
+    "quote": "Lessor"
+   },
+   "meaning": {
+    "start": 102,
+    "end": 138,
+    "quote": "General Electric Capital Corporation"
+   },
+   "party": "p1",
+   "note": "Includes its successors and assigns.",
+   "uses": [
+    {
+     "start": 215,
+     "end": 221,
+     "quote": "Lessor"
+    },
+    {
+     "start": 440,
+     "end": 446,
+     "quote": "Lessor"
+    },
+    {
+     "start": 537,
+     "end": 543,
+     "quote": "Lessor"
+    },
+    {
+     "start": 985,
+     "end": 991,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1085,
+     "end": 1091,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1421,
+     "end": 1427,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1531,
+     "end": 1537,
+     "quote": "Lessor"
+    },
+    {
+     "start": 1764,
+     "end": 1770,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2080,
+     "end": 2086,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2266,
+     "end": 2272,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2292,
+     "end": 2298,
+     "quote": "Lessor"
+    },
+    {
+     "start": 2609,
+     "end": 2615,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3168,
+     "end": 3174,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3319,
+     "end": 3325,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3624,
+     "end": 3630,
+     "quote": "Lessor"
+    },
+    {
+     "start": 3964,
+     "end": 3970,
+     "quote": "Lessor"
+    },
+    {
+     "start": 4539,
+     "end": 4545,
+     "quote": "Lessor"
+    },
+    {
+     "start": 4597,
+     "end": 4603,
+     "quote": "Lessor"
+    },
+    {
+     "start": 4780,
+     "end": 4786,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5515,
+     "end": 5521,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5770,
+     "end": 5776,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5822,
+     "end": 5828,
+     "quote": "Lessor"
+    },
+    {
+     "start": 5924,
+     "end": 5930,
+     "quote": "Lessor"
+    },
+    {
+     "start": 6469,
+     "end": 6475,
+     "quote": "Lessor"
+    },
+    {
+     "start": 6515,
+     "end": 6521,
+     "quote": "Lessor"
+    },
+    {
+     "start": 6909,
+     "end": 6915,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7058,
+     "end": 7064,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7324,
+     "end": 7330,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7411,
+     "end": 7417,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7544,
+     "end": 7550,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7777,
+     "end": 7783,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7808,
+     "end": 7814,
+     "quote": "Lessor"
+    },
+    {
+     "start": 7959,
+     "end": 7965,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8345,
+     "end": 8351,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8447,
+     "end": 8453,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8602,
+     "end": 8608,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8877,
+     "end": 8883,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8959,
+     "end": 8965,
+     "quote": "Lessor"
+    },
+    {
+     "start": 9029,
+     "end": 9035,
+     "quote": "Lessor"
+    },
+    {
+     "start": 9559,
+     "end": 9565,
+     "quote": "Lessor"
+    },
+    {
+     "start": 9916,
+     "end": 9922,
+     "quote": "Lessor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 284,
+    "end": 291,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 229,
+    "end": 255,
+    "quote": "Duckwall-Alco Stores, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 284,
+     "end": 291,
+     "quote": "Company"
+    },
+    {
+     "start": 455,
+     "end": 462,
+     "quote": "Company"
+    },
+    {
+     "start": 614,
+     "end": 621,
+     "quote": "Company"
+    },
+    {
+     "start": 1015,
+     "end": 1022,
+     "quote": "Company"
+    },
+    {
+     "start": 1448,
+     "end": 1455,
+     "quote": "Company"
+    },
+    {
+     "start": 1465,
+     "end": 1472,
+     "quote": "Company"
+    },
+    {
+     "start": 1799,
+     "end": 1806,
+     "quote": "Company"
+    },
+    {
+     "start": 1991,
+     "end": 1998,
+     "quote": "Company"
+    },
+    {
+     "start": 2179,
+     "end": 2186,
+     "quote": "Company"
+    },
+    {
+     "start": 2597,
+     "end": 2604,
+     "quote": "Company"
+    },
+    {
+     "start": 3156,
+     "end": 3163,
+     "quote": "Company"
+    },
+    {
+     "start": 3270,
+     "end": 3277,
+     "quote": "Company"
+    },
+    {
+     "start": 3540,
+     "end": 3547,
+     "quote": "Company"
+    },
+    {
+     "start": 3783,
+     "end": 3790,
+     "quote": "Company"
+    },
+    {
+     "start": 3892,
+     "end": 3899,
+     "quote": "Company"
+    },
+    {
+     "start": 4511,
+     "end": 4518,
+     "quote": "Company"
+    },
+    {
+     "start": 4694,
+     "end": 4701,
+     "quote": "Company"
+    },
+    {
+     "start": 5200,
+     "end": 5207,
+     "quote": "Company"
+    },
+    {
+     "start": 5531,
+     "end": 5538,
+     "quote": "Company"
+    },
+    {
+     "start": 5858,
+     "end": 5865,
+     "quote": "Company"
+    },
+    {
+     "start": 6038,
+     "end": 6045,
+     "quote": "Company"
+    },
+    {
+     "start": 6389,
+     "end": 6396,
+     "quote": "Company"
+    },
+    {
+     "start": 6458,
+     "end": 6465,
+     "quote": "Company"
+    },
+    {
+     "start": 6580,
+     "end": 6587,
+     "quote": "Company"
+    },
+    {
+     "start": 6722,
+     "end": 6729,
+     "quote": "Company"
+    },
+    {
+     "start": 7037,
+     "end": 7044,
+     "quote": "Company"
+    },
+    {
+     "start": 7070,
+     "end": 7077,
+     "quote": "Company"
+    },
+    {
+     "start": 7299,
+     "end": 7306,
+     "quote": "Company"
+    },
+    {
+     "start": 7523,
+     "end": 7530,
+     "quote": "Company"
+    },
+    {
+     "start": 7597,
+     "end": 7604,
+     "quote": "Company"
+    },
+    {
+     "start": 8006,
+     "end": 8013,
+     "quote": "Company"
+    },
+    {
+     "start": 8177,
+     "end": 8184,
+     "quote": "Company"
+    },
+    {
+     "start": 8519,
+     "end": 8526,
+     "quote": "Company"
+    },
+    {
+     "start": 8586,
+     "end": 8593,
+     "quote": "Company"
+    },
+    {
+     "start": 8865,
+     "end": 8872,
+     "quote": "Company"
+    },
+    {
+     "start": 8947,
+     "end": 8954,
+     "quote": "Company"
+    },
+    {
+     "start": 9017,
+     "end": 9024,
+     "quote": "Company"
+    },
+    {
+     "start": 9507,
+     "end": 9514,
+     "quote": "Company"
+    },
+    {
+     "start": 9692,
+     "end": 9699,
+     "quote": "Company"
+    },
+    {
+     "start": 9832,
+     "end": 9839,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 490,
+    "end": 495,
+    "quote": "Lease"
+   },
+   "meaning": {
+    "start": 623,
+    "end": 709,
+    "quote": "the Master Lease Agreement and all Schedules entered into from time to time thereunder"
+   },
+   "uses": [
+    {
+     "start": 380,
+     "end": 385,
+     "quote": "Lease"
+    },
+    {
+     "start": 490,
+     "end": 495,
+     "quote": "Lease"
+    },
+    {
+     "start": 634,
+     "end": 639,
+     "quote": "Lease"
+    },
+    {
+     "start": 759,
+     "end": 764,
+     "quote": "Lease"
+    },
+    {
+     "start": 964,
+     "end": 969,
+     "quote": "Lease"
+    },
+    {
+     "start": 1817,
+     "end": 1822,
+     "quote": "Lease"
+    },
+    {
+     "start": 2391,
+     "end": 2396,
+     "quote": "Lease"
+    },
+    {
+     "start": 2480,
+     "end": 2485,
+     "quote": "Lease"
+    },
+    {
+     "start": 2561,
+     "end": 2566,
+     "quote": "Lease"
+    },
+    {
+     "start": 2572,
+     "end": 2577,
+     "quote": "Lease"
+    },
+    {
+     "start": 2686,
+     "end": 2691,
+     "quote": "Lease"
+    },
+    {
+     "start": 2795,
+     "end": 2800,
+     "quote": "Lease"
+    },
+    {
+     "start": 3613,
+     "end": 3618,
+     "quote": "Lease"
+    },
+    {
+     "start": 3835,
+     "end": 3840,
+     "quote": "Lease"
+    },
+    {
+     "start": 4015,
+     "end": 4020,
+     "quote": "Lease"
+    },
+    {
+     "start": 4310,
+     "end": 4315,
+     "quote": "Lease"
+    },
+    {
+     "start": 4363,
+     "end": 4368,
+     "quote": "Lease"
+    },
+    {
+     "start": 4446,
+     "end": 4451,
+     "quote": "Lease"
+    },
+    {
+     "start": 5903,
+     "end": 5908,
+     "quote": "Lease"
+    },
+    {
+     "start": 6015,
+     "end": 6020,
+     "quote": "Lease"
+    },
+    {
+     "start": 6125,
+     "end": 6130,
+     "quote": "Lease"
+    },
+    {
+     "start": 6185,
+     "end": 6190,
+     "quote": "Lease"
+    },
+    {
+     "start": 7253,
+     "end": 7258,
+     "quote": "Lease"
+    },
+    {
+     "start": 7934,
+     "end": 7939,
+     "quote": "Lease"
+    },
+    {
+     "start": 8815,
+     "end": 8820,
+     "quote": "Lease"
+    },
+    {
+     "start": 9242,
+     "end": 9247,
+     "quote": "Lease"
+    },
+    {
+     "start": 9552,
+     "end": 9557,
+     "quote": "Lease"
+    },
+    {
+     "start": 11126,
+     "end": 11131,
+     "quote": "Lease"
+    },
+    {
+     "start": 11316,
+     "end": 11321,
+     "quote": "Lease"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 852,
+    "end": 861,
+    "quote": "Equipment"
+   },
+   "meaning": {
+    "start": 771,
+    "end": 802,
+    "quote": "all equipment leased thereunder"
+   },
+   "uses": [
+    {
+     "start": 852,
+     "end": 861,
+     "quote": "Equipment"
+    },
+    {
+     "start": 1097,
+     "end": 1106,
+     "quote": "Equipment"
+    },
+    {
+     "start": 1751,
+     "end": 1760,
+     "quote": "Equipment"
+    },
+    {
+     "start": 2659,
+     "end": 2668,
+     "quote": "Equipment"
+    },
+    {
+     "start": 2775,
+     "end": 2784,
+     "quote": "Equipment"
+    },
+    {
+     "start": 3099,
+     "end": 3108,
+     "quote": "Equipment"
+    },
+    {
+     "start": 3378,
+     "end": 3387,
+     "quote": "Equipment"
+    },
+    {
+     "start": 3523,
+     "end": 3532,
+     "quote": "Equipment"
+    },
+    {
+     "start": 3683,
+     "end": 3692,
+     "quote": "Equipment"
+    },
+    {
+     "start": 3766,
+     "end": 3775,
+     "quote": "Equipment"
+    },
+    {
+     "start": 3949,
+     "end": 3958,
+     "quote": "Equipment"
+    },
+    {
+     "start": 4075,
+     "end": 4084,
+     "quote": "Equipment"
+    },
+    {
+     "start": 4218,
+     "end": 4227,
+     "quote": "Equipment"
+    },
+    {
+     "start": 4616,
+     "end": 4625,
+     "quote": "Equipment"
+    },
+    {
+     "start": 4757,
+     "end": 4766,
+     "quote": "Equipment"
+    },
+    {
+     "start": 4804,
+     "end": 4813,
+     "quote": "Equipment"
+    },
+    {
+     "start": 4979,
+     "end": 4988,
+     "quote": "Equipment"
+    },
+    {
+     "start": 5147,
+     "end": 5156,
+     "quote": "Equipment"
+    },
+    {
+     "start": 5310,
+     "end": 5319,
+     "quote": "Equipment"
+    },
+    {
+     "start": 5385,
+     "end": 5394,
+     "quote": "Equipment"
+    },
+    {
+     "start": 5414,
+     "end": 5423,
+     "quote": "Equipment"
+    },
+    {
+     "start": 5702,
+     "end": 5711,
+     "quote": "Equipment"
+    },
+    {
+     "start": 6563,
+     "end": 6572,
+     "quote": "Equipment"
+    },
+    {
+     "start": 6609,
+     "end": 6618,
+     "quote": "Equipment"
+    },
+    {
+     "start": 6676,
+     "end": 6685,
+     "quote": "Equipment"
+    },
+    {
+     "start": 6839,
+     "end": 6848,
+     "quote": "Equipment"
+    },
+    {
+     "start": 6981,
+     "end": 6990,
+     "quote": "Equipment"
+    },
+    {
+     "start": 7012,
+     "end": 7021,
+     "quote": "Equipment"
+    },
+    {
+     "start": 7475,
+     "end": 7484,
+     "quote": "Equipment"
+    },
+    {
+     "start": 7642,
+     "end": 7651,
+     "quote": "Equipment"
+    },
+    {
+     "start": 7732,
+     "end": 7741,
+     "quote": "Equipment"
+    },
+    {
+     "start": 8076,
+     "end": 8085,
+     "quote": "Equipment"
+    },
+    {
+     "start": 8243,
+     "end": 8252,
+     "quote": "Equipment"
+    },
+    {
+     "start": 8970,
+     "end": 8979,
+     "quote": "Equipment"
+    },
+    {
+     "start": 9457,
+     "end": 9466,
+     "quote": "Equipment"
+    },
+    {
+     "start": 9893,
+     "end": 9902,
+     "quote": "Equipment"
+    },
+    {
+     "start": 10370,
+     "end": 10379,
+     "quote": "Equipment"
+    },
+    {
+     "start": 11336,
+     "end": 11345,
+     "quote": "Equipment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1869,
+    "end": 1877,
+    "quote": "Supplier"
+   },
+   "meaning": {
+    "start": 1828,
+    "end": 1859,
+    "quote": "the respective supplier thereof"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 1869,
+     "end": 1877,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4237,
+     "end": 4245,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5569,
+     "end": 5577,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6750,
+     "end": 6758,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7618,
+     "end": 7626,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7701,
+     "end": 7709,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7980,
+     "end": 7988,
+     "quote": "Supplier"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1902,
+    "end": 1911,
+    "quote": "Suppliers"
+   },
+   "meaning": {
+    "start": 1828,
+    "end": 1859,
+    "quote": "the respective supplier thereof"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 1902,
+     "end": 1911,
+     "quote": "Suppliers"
+    },
+    {
+     "start": 4723,
+     "end": 4732,
+     "quote": "Suppliers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3248,
+    "end": 3262,
+    "quote": "Purchase Order"
+   },
+   "meaning": {
+    "start": 3183,
+    "end": 3245,
+    "quote": "jointly approved purchase agreement, purchase order or invoice"
+   },
+   "uses": [
+    {
+     "start": 3248,
+     "end": 3262,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 3733,
+     "end": 3747,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 5744,
+     "end": 5758,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 7179,
+     "end": 7193,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 10332,
+     "end": 10346,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 10454,
+     "end": 10468,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 11013,
+     "end": 11027,
+     "quote": "Purchase Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 5728,
+    "end": 5736,
+    "quote": "Software"
+   },
+   "meaning": {
+    "start": 5604,
+    "end": 5711,
+    "quote": "any documentation, technical or confidential business information and/or software relating to the Equipment"
+   },
+   "uses": [
+    {
+     "start": 5728,
+     "end": 5736,
+     "quote": "Software"
+    },
+    {
+     "start": 5798,
+     "end": 5806,
+     "quote": "Software"
+    },
+    {
+     "start": 5878,
+     "end": 5886,
+     "quote": "Software"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 7347,
+    "end": 7369,
+    "quote": "Purchase Documentation"
+   },
+   "meaning": {
+    "start": 7331,
+    "end": 7783,
+    "quote": "documentation (\"Purchase Documentation\"), in form and substance satisfactory to Lessor in its sole discretion, which (i) describes all units of Equipment ordered, received and accepted by the Company as agent for Lessor in connection with such Schedule, and (ii) if Company has paid any Supplier for any of the Equipment, includes evidence of the Purchase Price paid to Supplier for each such unit of Equipment and of passage of title thereto to Lessor"
+   },
+   "note": "The description follows the label, so the span runs over it.",
+   "uses": [
+    {
+     "start": 7347,
+     "end": 7369,
+     "quote": "Purchase Documentation"
+    },
+    {
+     "start": 7832,
+     "end": 7854,
+     "quote": "Purchase Documentation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 8718,
+    "end": 8732,
+    "quote": "Economic Terms"
+   },
+   "meaning": {
+    "start": 8736,
+    "end": 9114,
+    "quote": "1. Maximum Aggregate Capitalized Lessor's Cost:  $14,500,000.00\n\n2. Basic Term Lease Rate Factor:  To be mutually agreed upon by Company and Lessor\n\n3. Basic Term (No. of Months):  To be mutually agreed upon by Company and Lessor\n\n4. Equipment Type:  To be mutually agreed upon by Company and Lessor\n\n5. Agency Agreement Expiration Date and Last Delivery Date:  October 31, 2006"
+   },
+   "note": "The meaning is the list that follows.",
+   "uses": [
+    {
+     "start": 3424,
+     "end": 3438,
+     "quote": "Economic Terms"
+    },
+    {
+     "start": 4144,
+     "end": 4158,
+     "quote": "Economic Terms"
+    },
+    {
+     "start": 8566,
+     "end": 8580,
+     "quote": "Economic Terms"
+    },
+    {
+     "start": 8718,
+     "end": 8732,
+     "quote": "Economic Terms"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 8739,
+    "end": 8782,
+    "quote": "Maximum Aggregate Capitalized Lessor's Cost"
+   },
+   "meaning": {
+    "start": 8785,
+    "end": 8799,
+    "quote": "$14,500,000.00"
+   },
+   "note": "Defined by its entry in the Economic Terms.",
+   "uses": [
+    {
+     "start": 5067,
+     "end": 5110,
+     "quote": "Maximum Aggregate Capitalized Lessor's Cost"
+    },
+    {
+     "start": 8739,
+     "end": 8782,
+     "quote": "Maximum Aggregate Capitalized Lessor's Cost"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 9040,
+    "end": 9072,
+    "quote": "Agency Agreement Expiration Date"
+   },
+   "meaning": {
+    "start": 9098,
+    "end": 9114,
+    "quote": "October 31, 2006"
+   },
+   "note": "Defined by its entry in the Economic Terms.",
+   "uses": [
+    {
+     "start": 9040,
+     "end": 9072,
+     "quote": "Agency Agreement Expiration Date"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 9077,
+    "end": 9095,
+    "quote": "Last Delivery Date"
+   },
+   "meaning": {
+    "start": 9098,
+    "end": 9114,
+    "quote": "October 31, 2006"
+   },
+   "note": "Defined by its entry in the Economic Terms.",
+   "uses": [
+    {
+     "start": 5225,
+     "end": 5243,
+     "quote": "Last Delivery Date"
+    },
+    {
+     "start": 9077,
+     "end": 9095,
+     "quote": "Last Delivery Date"
+    }
+   ],
+   "found_by": "settling"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 2110,
+    "end": 2173,
+    "quote": "Except as may be otherwise expressly provided in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2802,
+    "end": 2843,
+    "quote": "EXCEPT AS PROVIDED IN ANY OTHER AGREEMENT"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3117,
+    "end": 3245,
+    "quote": "Upon the written acknowledgment by the Company and Lessor of each jointly approved purchase agreement, purchase order or invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3478,
+    "end": 3618,
+    "quote": "Upon and as of the date of acceptance of the Equipment by the Company and satisfaction of the conditions precedent provided for in the Lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6021,
+    "end": 6130,
+    "quote": "in the event the Company does not elect to exercise any purchase option that may be provided for in the Lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 9172,
+    "end": 9247,
+    "quote": "So long as no default exists and is continuing hereunder or under the Lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 9490,
+    "end": 9557,
+    "quote": "In the event the Company is in default hereunder or under the Lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 10317,
+    "end": 10419,
+    "quote": "When issuing a Purchase Order or Sales Agreement for Equipment in connection with the Agency Agreement"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2005-11-09",
+   "role": "agreement",
+   "at": {
+    "start": 62,
+    "end": 78,
+    "quote": "November 9, 2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2005-11-09",
+   "role": "other",
+   "at": {
+    "start": 512,
+    "end": 528,
+    "quote": "November 9, 2005"
+   },
+   "note": "Date of the Master Lease Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-10-31",
+   "role": "expiry",
+   "at": {
+    "start": 9098,
+    "end": 9114,
+    "quote": "October 31, 2006"
+   },
+   "note": "Also the Last Delivery Date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 9308,
+    "end": 9344,
+    "quote": "____________ (______30________) days"
+   },
+   "note": "The words are blank; only the figure is filled in.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "anchor": {
+    "start": 3028,
+    "end": 3054,
+    "quote": "THE DATE OF THIS AGREEMENT"
+   },
+   "at": {
+    "start": 3022,
+    "end": 3054,
+    "quote": "AFTER THE DATE OF THIS AGREEMENT"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 5225,
+    "end": 5243,
+    "quote": "Last Delivery Date"
+   },
+   "at": {
+    "start": 5208,
+    "end": 5269,
+    "quote": "on or before the Last Delivery Date specified in Section 2:05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "after",
+   "anchor": {
+    "start": 5976,
+    "end": 6020,
+    "quote": "a termination or the expiration of the Lease"
+   },
+   "at": {
+    "start": 5970,
+    "end": 6020,
+    "quote": "after a termination or the expiration of the Lease"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "anchor": {
+    "start": 6319,
+    "end": 6352,
+    "quote": "Last Basic Term Commencement Date"
+   },
+   "at": {
+    "start": 6298,
+    "end": 6378,
+    "quote": "by no later than the Last Basic Term Commencement Date specified in Section 2.05"
+   },
+   "note": "Section 2.05 gives no such date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "anchor": {
+    "start": 7253,
+    "end": 7293,
+    "quote": "Lease Commencement Date for any Schedule"
+   },
+   "at": {
+    "start": 7236,
+    "end": 7293,
+    "quote": "On or before the Lease Commencement Date for any Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 7790,
+    "end": 7957,
+    "quote": "the latter of (A) Lessor's receipt of the Purchase Documentation or (B) the satisfaction of all conditions precedent on or after the applicable Lease Commencement Date"
+   },
+   "at": {
+    "start": 7785,
+    "end": 7957,
+    "quote": "Upon the latter of (A) Lessor's receipt of the Purchase Documentation or (B) the satisfaction of all conditions precedent on or after the applicable Lease Commencement Date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": {
+    "start": 8515,
+    "end": 8550,
+    "quote": "the Company's normal business hours"
+   },
+   "at": {
+    "start": 8508,
+    "end": 8550,
+    "quote": "during the Company's normal business hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 9345,
+    "end": 9378,
+    "quote": "written notice to the other party"
+   },
+   "at": {
+    "start": 9303,
+    "end": 9378,
+    "quote": "upon ____________ (______30________) days written notice to the other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 9604,
+    "end": 9615,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "before",
+   "anchor": {
+    "start": 11155,
+    "end": 11162,
+    "quote": "funding"
+   },
+   "at": {
+    "start": 11146,
+    "end": 11162,
+    "quote": "prior to funding"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a2",
+   "kind": "cap",
+   "role": "price cap",
+   "at": {
+    "start": 5346,
+    "end": 5394,
+    "quote": "then current Fair Market Value of such Equipment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 8043,
+    "end": 8138,
+    "quote": "aggregate Purchase Price for all Equipment purchased hereunder in connection with such schedule"
+   },
+   "cap": "a1",
+   "found_by": "ab"
+  },
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "14500000",
+   "currency": "USD",
+   "role": "cost cap",
+   "at": {
+    "start": 8785,
+    "end": 8799,
+    "quote": "$14,500,000.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "role": "rent",
+   "at": {
+    "start": 8804,
+    "end": 8832,
+    "quote": "Basic Term Lease Rate Factor"
+   },
+   "note": "Figure left to be agreed.",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1480,
+    "end": 1489,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1490,
+    "end": 1537,
+    "quote": "accept such appointment, as the agent of Lessor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 2047,
+    "end": 2050,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2069,
+    "end": 2086,
+    "quote": "be made by Lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A right to modify the Company's powers, stated as a limit on them.",
+   "found_by": "b"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 2187,
+    "end": 2221,
+    "quote": "is hereby granted the authority to"
+   },
+   "action": {
+    "start": 2222,
+    "end": 2368,
+    "quote": "act, and hereby agrees to act, on behalf of Lessor and in the name of Lessor, to the extent necessary to carry out its duties under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "The object is shared with n4, so the span runs over the second verb.",
+   "found_by": "a"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2238,
+    "end": 2247,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2248,
+    "end": 2368,
+    "quote": "act, on behalf of Lessor and in the name of Lessor, to the extent necessary to carry out its duties under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": {
+    "start": 2845,
+    "end": 2918,
+    "quote": "NOTHING IN THIS AGREEMENT SHALL BE OR SHALL BE DEEMED TO BE, A COMMITMENT"
+   },
+   "action": {
+    "start": 2966,
+    "end": 3021,
+    "quote": "EXECUTE OR OTHERWISE ENTER INTO ANY EQUIPMENT SCHEDULES"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 3347,
+    "end": 3350,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3351,
+    "end": 3438,
+    "quote": "order, receive, accept the Equipment to be leased in accordance with the Economic Terms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3631,
+    "end": 3668,
+    "quote": "shall be unconditionally obligated to"
+   },
+   "action": {
+    "start": 3669,
+    "end": 3747,
+    "quote": "purchase such Equipment pursuant to the terms of the applicable Purchase Order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3631,
+    "end": 3668,
+    "quote": "shall be unconditionally obligated to"
+   },
+   "action": {
+    "start": 3755,
+    "end": 3878,
+    "quote": "lease such Equipment to the Company pursuant to the terms and conditions of the Lease and the applicable completed Schedule"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3900,
+    "end": 3937,
+    "quote": "shall be unconditionally obligated to"
+   },
+   "action": {
+    "start": 3938,
+    "end": 4058,
+    "quote": "lease such Equipment from Lessor pursuant to the terms and conditions of the Lease and the applicable completed Schedule"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4112,
+    "end": 4117,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4118,
+    "end": 4191,
+    "quote": "be in accordance with the Economic Terms set forth in Section 2.05 hereof"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4702,
+    "end": 4706,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4707,
+    "end": 4786,
+    "quote": "disclose to all Suppliers that it is ordering the Equipment as agent for Lessor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Performed to the Suppliers, for the Lessor's benefit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4848,
+    "end": 4852,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4853,
+    "end": 4934,
+    "quote": "meet at least one of the general description categories contained in Section 2:05"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5031,
+    "end": 5035,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5036,
+    "end": 5136,
+    "quote": "be less than, or equal to, the Maximum Aggregate Capitalized Lessor's Cost specified in Section 2:05"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5157,
+    "end": 5161,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5162,
+    "end": 5207,
+    "quote": "be delivered to, and accepted by, the Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5320,
+    "end": 5328,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 5329,
+    "end": 5394,
+    "quote": "be more than the then current Fair Market Value of such Equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5424,
+    "end": 5428,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5429,
+    "end": 5577,
+    "quote": "qualify for all the Tax Benefits described in the applicable Schedule in the hands of Lessor upon the Company's acceptance thereof from the Supplier"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5759,
+    "end": 5763,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5764,
+    "end": 5806,
+    "quote": "grant Lessor a license to use the Software"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5811,
+    "end": 5815,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5816,
+    "end": 5908,
+    "quote": "allow Lessor to grant a sublicense to the Company to use such Software pursuant to the Lease"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5913,
+    "end": 5917,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5918,
+    "end": 5969,
+    "quote": "allow Lessor to grant a sublicense to a third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6280,
+    "end": 6284,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6285,
+    "end": 6297,
+    "quote": "be completed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty. All conditions precedent set forth in the Lease.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6494,
+    "end": 6499,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6505,
+    "end": 6618,
+    "quote": "condition Lessor's obligation to pay for and purchase the Equipment on the Company's acceptance of such Equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6494,
+    "end": 6499,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6624,
+    "end": 6729,
+    "quote": "not permit passage of title or risk of loss for the Equipment earlier than such acceptance by the Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The 'not' stands apart from the shared trigger.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6494,
+    "end": 6499,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6735,
+    "end": 6848,
+    "quote": "not permit the Supplier or any other person or entity to retain any security in, or lien on, any of the Equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The 'not' stands apart from the shared trigger.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6494,
+    "end": 6499,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6868,
+    "end": 6938,
+    "quote": "be on terms and conditions acceptable to Lessor in its sole discretion"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7078,
+    "end": 7087,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7088,
+    "end": 7193,
+    "quote": "perform all obligations of the purchaser in the time and manner required by the applicable Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7307,
+    "end": 7312,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7313,
+    "end": 7783,
+    "quote": "present to Lessor documentation (\"Purchase Documentation\"), in form and substance satisfactory to Lessor in its sole discretion, which (i) describes all units of Equipment ordered, received and accepted by the Company as agent for Lessor in connection with such Schedule, and (ii) if Company has paid any Supplier for any of the Equipment, includes evidence of the Purchase Price paid to Supplier for each such unit of Equipment and of passage of title thereto to Lessor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7966,
+    "end": 7971,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7972,
+    "end": 8138,
+    "quote": "pay the Supplier or reimburse the Company, as the case may be, for the aggregate Purchase Price for all Equipment purchased hereunder in connection with such schedule"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8185,
+    "end": 8190,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8191,
+    "end": 8269,
+    "quote": "maintain full and accurate books and records of all Equipment orders, receipts"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Words are missing after 'receipts and'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8301,
+    "end": 8306,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8307,
+    "end": 8374,
+    "quote": "be maintained in a form acceptable to Lessor in its sole discretion"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 8399,
+    "end": 8404,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8405,
+    "end": 8507,
+    "quote": "be open for inspection and examination by Lessor and its respective representatives and/or accountants"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 8684,
+    "end": 8689,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8690,
+    "end": 8733,
+    "quote": "conform with the following \"Economic Terms\""
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a4"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on amounts: Rate Factor is \"To be mutually agreed\", a label without any stated sum / rate factor is \"to be mutually agreed\", no rate stated / Rate Factor is an Economic Term left open, but only a label with no figure or blank Should be: \"$14,500,000.00\" [31]"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 9262,
+    "end": 9265,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9266,
+    "end": 9290,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 9566,
+    "end": 9569,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9570,
+    "end": 9603,
+    "quote": "elect to terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": {
+    "start": 10421,
+    "end": 10487,
+    "quote": "incorporate the following in the Purchase Order or Sales Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "An instruction in the imperative, so no trigger word.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 10702,
+    "end": 10708,
+    "quote": "should"
+   },
+   "action": {
+    "start": 10709,
+    "end": 10876,
+    "quote": "indicate that General Electric Capital Corporation is the \"Sold to\" party at the above address, and that Duckwall-Alco Stores, Inc. is the \"Ship to\" party for delivery"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it.",
+   "found_by": "b",
+   "disputed": "Later readers split on bearers: instructions address the Company as agent; Supplier is not bound by them / the invoices are the Supplier's, so Supplier marks them Should be: Duckwall-Alco Stores, Inc."
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 10894,
+    "end": 10900,
+    "quote": "should"
+   },
+   "action": {
+    "start": 10901,
+    "end": 10959,
+    "quote": "be mailed directly to General Electric Capital Corporation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it.",
+   "found_by": "b",
+   "disputed": "Later readers split on bearers: instructions address the Company as agent; Supplier is not bound by them / Supplier issues and mails the invoices Should be: Duckwall-Alco Stores, Inc."
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10980,
+    "end": 10986,
+    "quote": "should"
+   },
+   "action": {
+    "start": 10987,
+    "end": 11050,
+    "quote": "reference the appropriate Purchase Order/Sales Agreement Number"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it.",
+   "found_by": "b"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 11090,
+    "end": 11107,
+    "quote": "will also require"
+   },
+   "action": {
+    "start": 11108,
+    "end": 11145,
+    "quote": "a complete set of Lease documentation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "Read as a duty on the Company to supply it; could be a right of the Lessor to demand it.",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: General Electric is the one who \"will also require\"; requirer holds the right LATER / \"General Electric Capital Corporation will also require\": its own right / Company must supply the documents; like \"expects X to\", obligation of X LATER Should be: General Electric Capital Corporation"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "c2.01",
+    "c2.05"
+   ],
+   "at": {
+    "start": 1709,
+    "end": 1732,
+    "quote": "Section's 2.01 and 2.05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cI"
+   ],
+   "at": {
+    "start": 3329,
+    "end": 3338,
+    "quote": "Article I"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": {
+    "start": 4172,
+    "end": 4184,
+    "quote": "Section 2.05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": {
+    "start": 4922,
+    "end": 4934,
+    "quote": "Section 2:05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": {
+    "start": 5124,
+    "end": 5136,
+    "quote": "Section 2:05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": {
+    "start": 5257,
+    "end": 5269,
+    "quote": "Section 2:05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": {
+    "start": 6366,
+    "end": 6378,
+    "quote": "Section 2.05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c3.01"
+   ],
+   "at": {
+    "start": 9733,
+    "end": 9745,
+    "quote": "Section 3.01"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n34",
+   "at": {
+    "start": 9490,
+    "end": 9557,
+    "quote": "In the event the Company is in default hereunder or under the Lease"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

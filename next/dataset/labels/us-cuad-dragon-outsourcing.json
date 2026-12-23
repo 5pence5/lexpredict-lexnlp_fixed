@@ -1,0 +1,2019 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-dragon-outsourcing",
+ "language": "en",
+ "title": "DRAGONSYSTEMSINC 01 08 1999-EX-10.17-OUTSOURCING AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "outsourcing",
+ "split": "test",
+ "group": "cuad-dragonsystemsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "8d8020e5c0bcaafac609fe53a2e7edbe2ecbf15541dc846ed25ac63ec822b37e",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "PURPOSE OF AGREEMENT",
+   "at": {
+    "start": 912,
+    "end": 1035,
+    "quote": "1.       PURPOSE OF AGREEMENT Formalize the agreements made regarding services and products between Dragon Systems and MMI."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "SERVICES",
+   "at": {
+    "start": 1037,
+    "end": 1562,
+    "quote": "2.       SERVICES MMI will produce products for Dragon Systems on a Turnkey basis. Initially, services will cover 3 products, as per the attached price sheets. However, this may be extended.\n\nSpecific services will be:\n\n- -        Receipt and Management of master materials\n\n- -        Supply base management\n\n- -        Production (both components & finished goods)\n\n- -        Delivery\n\n- -        Inventory Management\n\n- -        Financial Services\n\nQuality and Services Level Agreements will be based on mutual agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "DELIVERY",
+   "at": {
+    "start": 1564,
+    "end": 1857,
+    "quote": "3.       DELIVERY\n\nMMI shall deliver the Services in line with the agreed service levels to Dragon Systems.\n\n                                        2           Confidential Materials omitted and filed separately with the         Securities and Exchange Commission. Asterisks denote omissions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "ACCEPTANCE OF SERVICES",
+   "at": {
+    "start": 1859,
+    "end": 2145,
+    "quote": "4.       ACCEPTANCE OF SERVICES\n\nDragon Systems may reject the Services if they do not comply with the specification set out by Dragon \\s\\ JB. The Services are deemed to be accepted if MMI does not receive a notification within 60 days after delivery to Dragon Systems or its customers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "PAYMENT AND PRICING",
+   "at": {
+    "start": 2147,
+    "end": 3194,
+    "quote": "5.       PAYMENT AND PRICING\n\nDragon Systems will compensate MMI for all Services rendered in accordance with the rates specified in the Annex \"Prices.\" Unless otherwise agreed, prices shall exclude transport, insurance, VAT and Import duties (outside EC countries) to Dragon Systems' designated delivery address.\n\nFor all materials in stock, older than 90 days, MMI will charge Dragon Systems with an Inventory Carriage Charge of [**] of its value per month.\n\nMMI will invoice Dragon Systems based on actual shipments that have been performed.\n\nPayments will be due in US dollars within 30 days after delivery, or when agreed after delivery of installments or the receipt of invoice by Dragon Systems, which ever is later. MMI shall invoice Dragon Systems indicating the performed services in US$ with reference to this Agreement.\n\nDragon Systems shall be entitled to deduct from or set off against any sums which Dragon Systems may be liable to pay to MMI any amounts owed by MMI, its affiliated entities, subsidiaries or successors in interest."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "WARRANTY",
+   "at": {
+    "start": 3196,
+    "end": 3719,
+    "quote": "6.       WARRANTY\n\nMMI warrants providing the Services with due diligence and care in accordance\n\n\n\n\n\nwith the specifications set by Dragon Systems. Should MMI not supply the Services as agreed or should the Services become defective within 6 months from their delivery to Dragon Systems, Dragon Systems may at its option require MMI to complete or re-perform the Services within a reasonable period of time, rescind the contract or refuse payment of the compensation in part or in total, notwithstanding any damage claims."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "INDEMNITY",
+   "at": {
+    "start": 3721,
+    "end": 4022,
+    "quote": "7.       INDEMNITY\n\nMMI shall reimburse Dragon Systems and hold Dragon Systems harmless from any liabilities or obligations imposed upon Dragon Systems resulting directly or indirectly from MMI's or its employees or agents activities under this Agreement.\n\n                                    -2-    3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "LIABILITY",
+   "at": {
+    "start": 4023,
+    "end": 4311,
+    "quote": "8.       LIABILITY\n\nEither party shall be liable for failure or delay in performance of its duties under this Agreement except for reasons beyond such party's reasonable control. MMI shall not be liable for indirect or consequential damages unless caused by intention or gross negligence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "CONFIDENTIALITY",
+   "at": {
+    "start": 4313,
+    "end": 4983,
+    "quote": "9.       CONFIDENTIALITY\n\nBoth parties shall take reasonable precautions to preserve in strict confidence any confidential or proprietary information obtained by them, their agents or employees concerning the business, products, equipment or services of the other party, including without limitation, trade secrets. Such reasonable precautions shall include exercising precautionary measures designed to preserve the secrecy of such information and to prevent its disclosure to third parties, except following prior consent of the other party, with such precautions being at least equivalent to those taken by each party with respect to its own confidential information."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "PATENTS AND COPYRIGHT",
+   "at": {
+    "start": 4985,
+    "end": 5711,
+    "quote": "10.      PATENTS AND COPYRIGHT\n\nMMI warrants that the Services supplied to Dragon Systems will not infringe any third parties' intellectual property rights. MMI will defend and indemnity Dragon Systems against a claim that the Services supplied hereunder infringe a patent or copyright and will pay resulting costs and damages provided that Dragon Systems (i) promptly informs MMI in writing of the claim and (ii) gives MMI sole control of the defense and all related settlement negotiations. MMI will either procure the right for Dragon Systems to continue using the Services or replace or modify them so that they become non-infringing or accept return of the Services for a credit equal to the price paid by Dragon Systems."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10i",
+   "label": "10(i)",
+   "parent": "c10",
+   "at": {
+    "start": 5341,
+    "end": 5393,
+    "quote": "(i) promptly informs MMI in writing of the claim and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10ii",
+   "label": "10(ii)",
+   "parent": "c10",
+   "at": {
+    "start": 5394,
+    "end": 5711,
+    "quote": "(ii) gives MMI sole control of the defense and all related settlement negotiations. MMI will either procure the right for Dragon Systems to continue using the Services or replace or modify them so that they become non-infringing or accept return of the Services for a credit equal to the price paid by Dragon Systems."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "COPYRIGHT AND COPYRIGHT LICENSE",
+   "at": {
+    "start": 5713,
+    "end": 5925,
+    "quote": "11.      COPYRIGHT AND COPYRIGHT LICENSE\n\nDragon Systems hereby grants MMI the rights to copy in printed or electronic form the master materials according to the forecasted numbers given to MMI by Dragon Systems."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "TERM AND TERMINATION",
+   "at": {
+    "start": 5927,
+    "end": 6410,
+    "quote": "12.      TERM AND TERMINATION\n\nThis Agreement shall be valid for an indefinite period.\n\nBoth parties may terminate the Agreement with immediate effect\n\n- -        of either party breaches a material term of the Agreement\n\n- -        in case of a merger or change of key management or control\n\n- -        in case of bankruptcy or similar.\n\nDragon may terminate this agreement without cause by giving sixty (60) days written notice to MMI.\n\n                                    -3-    4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "GOVERNING LAW",
+   "at": {
+    "start": 6411,
+    "end": 6660,
+    "quote": "13.      GOVERNING LAW\n\nAny lawsuit relating to any matter arising under this Agreement may be initiated in a State or Federal Court located in the Commonwealth of Massachusetts or in any court in the Netherlands having jurisdiction over the matter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "INSURANCE",
+   "at": {
+    "start": 6662,
+    "end": 7033,
+    "quote": "14.      INSURANCE\n\nMMI shall at its own expense obtain and maintain with an insurer adequate insurance coverage in respect of any Dragon Systems property under the care, custody or control of MMI. MMI shall immediately notify Dragon Systems in writing of any theft, loss or damage to any Dragon Systems property and shall indemnify Dragon Systems in respect of the same."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "NaturallySpeaking",
+   "heading": "NaturallySpeaking",
+   "at": {
+    "start": 7414,
+    "end": 7783,
+    "quote": "NaturallySpeaking\n\n  Part Number              Description     1,000 units    2,500 units   5,000 units   10,000 units   25,000 units  50,000 units - ----------------------   -------------------  -------------  ------------  ------------  -------------  ------------  -------------\n\n                             [**]\n\n                                            -5-    6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "Dictate Power",
+   "heading": "Dictate Power",
+   "at": {
+    "start": 7809,
+    "end": 8192,
+    "quote": "Dictate Power\n\n  Part Number              Description     1,000 units    2,500 units   5,000 units   10,000 units   25,000 units  50,000 units - ----------------------   -------------------  -------------  ------------  ------------  -------------  ------------  -------------\n\n                                             [**]\n\n                                              -6-    7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC",
+   "label": "Dictate Classic",
+   "heading": "Dictate Classic",
+   "at": {
+    "start": 8219,
+    "end": 8599,
+    "quote": "Dictate Classic\n\n  Part Number              Description     1,000 units    2,500 units   5,000 units   10,000 units   25,000 units  50,000 units - ----------------------   -------------------  -------------  ------------  ------------  -------------  ------------  -------------\n\n                                             [**]\n\n                                              -7-"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "MODUS MEDIA INTERNATIONAL",
+   "kind": "company",
+   "role": "MMI",
+   "aliases": [
+    "MMI"
+   ],
+   "at": {
+    "start": 343,
+    "end": 368,
+    "quote": "MODUS MEDIA INTERNATIONAL"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 343,
+     "end": 368,
+     "quote": "MODUS MEDIA INTERNATIONAL"
+    },
+    {
+     "start": 562,
+     "end": 565,
+     "quote": "MMI"
+    },
+    {
+     "start": 1031,
+     "end": 1034,
+     "quote": "MMI"
+    },
+    {
+     "start": 1055,
+     "end": 1058,
+     "quote": "MMI"
+    },
+    {
+     "start": 1583,
+     "end": 1586,
+     "quote": "MMI"
+    },
+    {
+     "start": 2044,
+     "end": 2047,
+     "quote": "MMI"
+    },
+    {
+     "start": 2208,
+     "end": 2211,
+     "quote": "MMI"
+    },
+    {
+     "start": 2510,
+     "end": 2513,
+     "quote": "MMI"
+    },
+    {
+     "start": 2608,
+     "end": 2611,
+     "quote": "MMI"
+    },
+    {
+     "start": 2871,
+     "end": 2874,
+     "quote": "MMI"
+    },
+    {
+     "start": 3101,
+     "end": 3104,
+     "quote": "MMI"
+    },
+    {
+     "start": 3125,
+     "end": 3128,
+     "quote": "MMI"
+    },
+    {
+     "start": 3215,
+     "end": 3218,
+     "quote": "MMI"
+    },
+    {
+     "start": 3352,
+     "end": 3355,
+     "quote": "MMI"
+    },
+    {
+     "start": 3526,
+     "end": 3529,
+     "quote": "MMI"
+    },
+    {
+     "start": 3741,
+     "end": 3744,
+     "quote": "MMI"
+    },
+    {
+     "start": 3911,
+     "end": 3914,
+     "quote": "MMI"
+    },
+    {
+     "start": 4202,
+     "end": 4205,
+     "quote": "MMI"
+    },
+    {
+     "start": 5017,
+     "end": 5020,
+     "quote": "MMI"
+    },
+    {
+     "start": 5142,
+     "end": 5145,
+     "quote": "MMI"
+    },
+    {
+     "start": 5362,
+     "end": 5365,
+     "quote": "MMI"
+    },
+    {
+     "start": 5405,
+     "end": 5408,
+     "quote": "MMI"
+    },
+    {
+     "start": 5478,
+     "end": 5481,
+     "quote": "MMI"
+    },
+    {
+     "start": 5784,
+     "end": 5787,
+     "quote": "MMI"
+    },
+    {
+     "start": 5903,
+     "end": 5906,
+     "quote": "MMI"
+    },
+    {
+     "start": 6360,
+     "end": 6363,
+     "quote": "MMI"
+    },
+    {
+     "start": 6682,
+     "end": 6685,
+     "quote": "MMI"
+    },
+    {
+     "start": 6855,
+     "end": 6858,
+     "quote": "MMI"
+    },
+    {
+     "start": 6860,
+     "end": 6863,
+     "quote": "MMI"
+    },
+    {
+     "start": 7035,
+     "end": 7038,
+     "quote": "MMI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "DRAGON SYSTEMS, INC.",
+   "kind": "company",
+   "role": "DRAGON SYSTEMS",
+   "aliases": [
+    "DRAGON SYSTEMS",
+    "Dragon Systems",
+    "Dragon"
+   ],
+   "at": {
+    "start": 637,
+    "end": 657,
+    "quote": "DRAGON SYSTEMS, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 637,
+     "end": 657,
+     "quote": "DRAGON SYSTEMS, INC."
+    },
+    {
+     "start": 839,
+     "end": 853,
+     "quote": "DRAGON SYSTEMS"
+    },
+    {
+     "start": 1012,
+     "end": 1026,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 1085,
+     "end": 1099,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 1656,
+     "end": 1670,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 1892,
+     "end": 1906,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 1987,
+     "end": 1993,
+     "quote": "Dragon"
+    },
+    {
+     "start": 2113,
+     "end": 2127,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2177,
+     "end": 2191,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2416,
+     "end": 2430,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2526,
+     "end": 2540,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2625,
+     "end": 2639,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2834,
+     "end": 2848,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2889,
+     "end": 2903,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 2980,
+     "end": 2994,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3062,
+     "end": 3076,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3329,
+     "end": 3343,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3469,
+     "end": 3483,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3485,
+     "end": 3499,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3761,
+     "end": 3775,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3785,
+     "end": 3799,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 3858,
+     "end": 3872,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5060,
+     "end": 5074,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5172,
+     "end": 5186,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5326,
+     "end": 5340,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5516,
+     "end": 5530,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5696,
+     "end": 5710,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5755,
+     "end": 5769,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 5910,
+     "end": 5924,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 6266,
+     "end": 6272,
+     "quote": "Dragon"
+    },
+    {
+     "start": 6793,
+     "end": 6807,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 6889,
+     "end": 6903,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 6951,
+     "end": 6965,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 6995,
+     "end": 7009,
+     "quote": "Dragon Systems"
+    },
+    {
+     "start": 7177,
+     "end": 7197,
+     "quote": "DRAGON SYSTEMS, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 562,
+    "end": 565,
+    "quote": "MMI"
+   },
+   "meaning": {
+    "start": 343,
+    "end": 368,
+    "quote": "MODUS MEDIA INTERNATIONAL"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 562,
+     "end": 565,
+     "quote": "MMI"
+    },
+    {
+     "start": 1031,
+     "end": 1034,
+     "quote": "MMI"
+    },
+    {
+     "start": 1055,
+     "end": 1058,
+     "quote": "MMI"
+    },
+    {
+     "start": 1583,
+     "end": 1586,
+     "quote": "MMI"
+    },
+    {
+     "start": 2044,
+     "end": 2047,
+     "quote": "MMI"
+    },
+    {
+     "start": 2208,
+     "end": 2211,
+     "quote": "MMI"
+    },
+    {
+     "start": 2510,
+     "end": 2513,
+     "quote": "MMI"
+    },
+    {
+     "start": 2608,
+     "end": 2611,
+     "quote": "MMI"
+    },
+    {
+     "start": 2871,
+     "end": 2874,
+     "quote": "MMI"
+    },
+    {
+     "start": 3101,
+     "end": 3104,
+     "quote": "MMI"
+    },
+    {
+     "start": 3125,
+     "end": 3128,
+     "quote": "MMI"
+    },
+    {
+     "start": 3215,
+     "end": 3218,
+     "quote": "MMI"
+    },
+    {
+     "start": 3352,
+     "end": 3355,
+     "quote": "MMI"
+    },
+    {
+     "start": 3526,
+     "end": 3529,
+     "quote": "MMI"
+    },
+    {
+     "start": 3741,
+     "end": 3744,
+     "quote": "MMI"
+    },
+    {
+     "start": 3911,
+     "end": 3914,
+     "quote": "MMI"
+    },
+    {
+     "start": 4202,
+     "end": 4205,
+     "quote": "MMI"
+    },
+    {
+     "start": 5017,
+     "end": 5020,
+     "quote": "MMI"
+    },
+    {
+     "start": 5142,
+     "end": 5145,
+     "quote": "MMI"
+    },
+    {
+     "start": 5362,
+     "end": 5365,
+     "quote": "MMI"
+    },
+    {
+     "start": 5405,
+     "end": 5408,
+     "quote": "MMI"
+    },
+    {
+     "start": 5478,
+     "end": 5481,
+     "quote": "MMI"
+    },
+    {
+     "start": 5784,
+     "end": 5787,
+     "quote": "MMI"
+    },
+    {
+     "start": 5903,
+     "end": 5906,
+     "quote": "MMI"
+    },
+    {
+     "start": 6360,
+     "end": 6363,
+     "quote": "MMI"
+    },
+    {
+     "start": 6682,
+     "end": 6685,
+     "quote": "MMI"
+    },
+    {
+     "start": 6855,
+     "end": 6858,
+     "quote": "MMI"
+    },
+    {
+     "start": 6860,
+     "end": 6863,
+     "quote": "MMI"
+    },
+    {
+     "start": 7035,
+     "end": 7038,
+     "quote": "MMI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 839,
+    "end": 853,
+    "quote": "DRAGON SYSTEMS"
+   },
+   "meaning": {
+    "start": 637,
+    "end": 657,
+    "quote": "DRAGON SYSTEMS, INC."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 637,
+     "end": 651,
+     "quote": "DRAGON SYSTEMS"
+    },
+    {
+     "start": 839,
+     "end": 853,
+     "quote": "DRAGON SYSTEMS"
+    },
+    {
+     "start": 7177,
+     "end": 7191,
+     "quote": "DRAGON SYSTEMS"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1931,
+    "end": 1993,
+    "quote": "if they do not comply with the specification set out by Dragon"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3345,
+    "end": 3389,
+    "quote": "Should MMI not supply the Services as agreed"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3393,
+    "end": 3483,
+    "quote": "should the Services become defective within 6 months from their delivery to Dragon Systems"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 4143,
+    "end": 4200,
+    "quote": "except for reasons beyond such party's reasonable control"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 4264,
+    "end": 4310,
+    "quote": "unless caused by intention or gross negligence"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 4806,
+    "end": 4855,
+    "quote": "except following prior consent of the other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 5312,
+    "end": 5476,
+    "quote": "provided that Dragon Systems (i) promptly informs MMI in writing of the claim and (ii) gives MMI sole control of the defense and all related settlement negotiations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6090,
+    "end": 6147,
+    "quote": "of either party breaches a material term of the Agreement"
+   },
+   "note": "'of' is a slip for 'if'",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6160,
+    "end": 6218,
+    "quote": "in case of a merger or change of key management or control"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 6231,
+    "end": 6263,
+    "quote": "in case of bankruptcy or similar"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 895,
+    "end": 909,
+    "quote": "EFFECTIVE DATE"
+   },
+   "note": "Placeholder never filled in",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2087,
+    "end": 2094,
+    "quote": "60 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 2501,
+    "end": 2508,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2735,
+    "end": 2742,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3437,
+    "end": 3445,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6326,
+    "end": 6341,
+    "quote": "sixty (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1998-01-19",
+   "role": "signature",
+   "at": {
+    "start": 7163,
+    "end": 7175,
+    "quote": "19 Jan. 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1998-01-12",
+   "role": "signature",
+   "at": {
+    "start": 7323,
+    "end": 7335,
+    "quote": "12 Jan. 1998"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2101,
+    "end": 2144,
+    "quote": "delivery to Dragon Systems or its customers"
+   },
+   "at": {
+    "start": 2080,
+    "end": 2144,
+    "quote": "within 60 days after delivery to Dragon Systems or its customers"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 2749,
+    "end": 2869,
+    "quote": "delivery, or when agreed after delivery of installments or the receipt of invoice by Dragon Systems, which ever is later"
+   },
+   "at": {
+    "start": 2728,
+    "end": 2869,
+    "quote": "within 30 days after delivery, or when agreed after delivery of installments or the receipt of invoice by Dragon Systems, which ever is later"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 3451,
+    "end": 3483,
+    "quote": "their delivery to Dragon Systems"
+   },
+   "at": {
+    "start": 3430,
+    "end": 3483,
+    "quote": "within 6 months from their delivery to Dragon Systems"
+   },
+   "note": "Sits inside the condition on defects.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 3569,
+    "end": 3603,
+    "quote": "within a reasonable period of time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 5345,
+    "end": 5353,
+    "quote": "promptly"
+   },
+   "note": "Sits inside the condition on the indemnity.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 6056,
+    "end": 6077,
+    "quote": "with immediate effect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 6326,
+    "end": 6356,
+    "quote": "sixty (60) days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 6870,
+    "end": 6881,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "per": "month",
+   "base": {
+    "start": 2586,
+    "end": 2595,
+    "quote": "its value"
+   },
+   "role": "inventory charge",
+   "at": {
+    "start": 2578,
+    "end": 2605,
+    "quote": "[**] of its value per month"
+   },
+   "note": "Figure redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "credit",
+   "at": {
+    "start": 5662,
+    "end": 5710,
+    "quote": "credit equal to the price paid by Dragon Systems"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "per": "unit",
+   "role": "price",
+   "at": {
+    "start": 7725,
+    "end": 7729,
+    "quote": "[**]"
+   },
+   "note": "A whole price table, redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "per": "unit",
+   "role": "price",
+   "at": {
+    "start": 8132,
+    "end": 8136,
+    "quote": "[**]"
+   },
+   "note": "A whole price table, redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "per": "unit",
+   "role": "price",
+   "at": {
+    "start": 8544,
+    "end": 8548,
+    "quote": "[**]"
+   },
+   "note": "A whole price table, redacted",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1059,
+    "end": 1063,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1064,
+    "end": 1118,
+    "quote": "produce products for Dragon Systems on a Turnkey basis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1587,
+    "end": 1592,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1593,
+    "end": 1670,
+    "quote": "deliver the Services in line with the agreed service levels to Dragon Systems"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1907,
+    "end": 1910,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1911,
+    "end": 1930,
+    "quote": "reject the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The time limit comes from the deemed acceptance in the next sentence",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2192,
+    "end": 2196,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2197,
+    "end": 2297,
+    "quote": "compensate MMI for all Services rendered in accordance with the rates specified in the Annex \"Prices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 2514,
+    "end": 2518,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2519,
+    "end": 2605,
+    "quote": "charge Dragon Systems with an Inventory Carriage Charge of [**] of its value per month"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "'will charge' gives MMI a claim to the money, so a right",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2612,
+    "end": 2616,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2617,
+    "end": 2690,
+    "quote": "invoice Dragon Systems based on actual shipments that have been performed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Kept as an obligation because unit 28 requires MMI to invoice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2875,
+    "end": 2880,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2881,
+    "end": 2977,
+    "quote": "invoice Dragon Systems indicating the performed services in US$ with reference to this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 2995,
+    "end": 3015,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 3016,
+    "end": 3193,
+    "quote": "deduct from or set off against any sums which Dragon Systems may be liable to pay to MMI any amounts owed by MMI, its affiliated entities, subsidiaries or successors in interest"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3219,
+    "end": 3227,
+    "quote": "warrants"
+   },
+   "action": {
+    "start": 3228,
+    "end": 3343,
+    "quote": "providing the Services with due diligence and care in accordance\n\n\n\n\n\nwith the specifications set by Dragon Systems"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 3500,
+    "end": 3503,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3518,
+    "end": 3568,
+    "quote": "require MMI to complete or re-perform the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l3",
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 3500,
+    "end": 3503,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3605,
+    "end": 3625,
+    "quote": "rescind the contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 3500,
+    "end": 3503,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3629,
+    "end": 3683,
+    "quote": "refuse payment of the compensation in part or in total"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3745,
+    "end": 3750,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3751,
+    "end": 3975,
+    "quote": "reimburse Dragon Systems and hold Dragon Systems harmless from any liabilities or obligations imposed upon Dragon Systems resulting directly or indirectly from MMI's or its employees or agents activities under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4056,
+    "end": 4061,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4062,
+    "end": 4142,
+    "quote": "be liable for failure or delay in performance of its duties under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "exemption",
+   "trigger": {
+    "start": 4206,
+    "end": 4215,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4216,
+    "end": 4263,
+    "quote": "be liable for indirect or consequential damages"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4352,
+    "end": 4357,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4358,
+    "end": 4627,
+    "quote": "take reasonable precautions to preserve in strict confidence any confidential or proprietary information obtained by them, their agents or employees concerning the business, products, equipment or services of the other party, including without limitation, trade secrets"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4657,
+    "end": 4662,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4663,
+    "end": 4982,
+    "quote": "include exercising precautionary measures designed to preserve the secrecy of such information and to prevent its disclosure to third parties, except following prior consent of the other party, with such precautions being at least equivalent to those taken by each party with respect to its own confidential information"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5021,
+    "end": 5034,
+    "quote": "warrants that"
+   },
+   "action": {
+    "start": 5039,
+    "end": 5140,
+    "quote": "Services supplied to Dragon Systems will not infringe any third parties' intellectual property rights"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5146,
+    "end": 5150,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5151,
+    "end": 5270,
+    "quote": "defend and indemnity Dragon Systems against a claim that the Services supplied hereunder infringe a patent or copyright"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5275,
+    "end": 5279,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5280,
+    "end": 5311,
+    "quote": "pay resulting costs and damages"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5482,
+    "end": 5486,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5487,
+    "end": 5710,
+    "quote": "either procure the right for Dragon Systems to continue using the Services or replace or modify them so that they become non-infringing or accept return of the Services for a credit equal to the price paid by Dragon Systems"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 5777,
+    "end": 5801,
+    "quote": "grants MMI the rights to"
+   },
+   "action": {
+    "start": 5802,
+    "end": 5924,
+    "quote": "copy in printed or electronic form the master materials according to the forecasted numbers given to MMI by Dragon Systems"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 6028,
+    "end": 6031,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6032,
+    "end": 6055,
+    "quote": "terminate the Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 6273,
+    "end": 6276,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6277,
+    "end": 6315,
+    "quote": "terminate this agreement without cause"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6686,
+    "end": 6691,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6692,
+    "end": 6858,
+    "quote": "at its own expense obtain and maintain with an insurer adequate insurance coverage in respect of any Dragon Systems property under the care, custody or control of MMI"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 6864,
+    "end": 6869,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6882,
+    "end": 6974,
+    "quote": "notify Dragon Systems in writing of any theft, loss or damage to any Dragon Systems property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6979,
+    "end": 6984,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6985,
+    "end": 7032,
+    "quote": "indemnify Dragon Systems in respect of the same"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB",
+    "cC"
+   ],
+   "at": {
+    "start": 1174,
+    "end": 1195,
+    "quote": "attached price sheets"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB",
+    "cC"
+   ],
+   "at": {
+    "start": 2284,
+    "end": 2297,
+    "quote": "Annex \"Prices"
+   },
+   "note": "No annex has this title; the price sheets are the only match",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n3",
+   "at": {
+    "start": 1934,
+    "end": 1993,
+    "quote": "they do not comply with the specification set out by Dragon"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n10",
+   "at": {
+    "start": 3352,
+    "end": 3389,
+    "quote": "MMI not supply the Services as agreed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n11",
+   "at": {
+    "start": 3352,
+    "end": 3389,
+    "quote": "MMI not supply the Services as agreed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n12",
+   "at": {
+    "start": 3352,
+    "end": 3389,
+    "quote": "MMI not supply the Services as agreed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n10",
+   "at": {
+    "start": 3400,
+    "end": 3483,
+    "quote": "the Services become defective within 6 months from their delivery to Dragon Systems"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n11",
+   "at": {
+    "start": 3400,
+    "end": 3483,
+    "quote": "the Services become defective within 6 months from their delivery to Dragon Systems"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n12",
+   "at": {
+    "start": 3400,
+    "end": 3483,
+    "quote": "the Services become defective within 6 months from their delivery to Dragon Systems"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q11",
+   "scope": "agreement",
+   "norm": "n14",
+   "at": {
+    "start": 4076,
+    "end": 4142,
+    "quote": "failure or delay in performance of its duties under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n21",
+   "at": {
+    "start": 5212,
+    "end": 5270,
+    "quote": "Services supplied hereunder infringe a patent or copyright"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n19",
+   "at": {
+    "start": 5212,
+    "end": 5270,
+    "quote": "Services supplied hereunder infringe a patent or copyright"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n20",
+   "at": {
+    "start": 5212,
+    "end": 5270,
+    "quote": "Services supplied hereunder infringe a patent or copyright"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q12",
+   "scope": "agreement",
+   "norm": "n23",
+   "at": {
+    "start": 6093,
+    "end": 6147,
+    "quote": "either party breaches a material term of the Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

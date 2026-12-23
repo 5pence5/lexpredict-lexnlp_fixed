@@ -63,7 +63,7 @@ def test_unicode_lookalike_unit_match_is_skipped() -> None:
 def test_unicode_lookalike_dotted_capital_i_match_is_skipped() -> None:
     # U+0130 matches "i" case-insensitively, but lower() yields "i" + a
     # combining dot, which the case-sensitive lookup does not contain.
-    text = "Mİnute"
+    text = "3 Mİnuten"
     assert len(list(DeDurationParser.DURATION_PTN_RE.finditer(text))) == 1
     assert DeDurationParser.get_annotations(text) == []
 

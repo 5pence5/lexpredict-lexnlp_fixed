@@ -30,13 +30,17 @@ from lexnlp.extract.common.annotations.date_annotation import DateAnnotation
 from lexnlp.extract.common.date_parsing.datefinder import DateFinder
 from lexnlp.extract.common.dates import DateParser
 from lexnlp.extract.common.dates_classifier_model import build_date_model, get_date_features
-from lexnlp.extract.en.complete_dates import get_complete_dates, mask_spans
+from lexnlp.extract.en.date_grammar import DateMention, find_date_mentions
 from lexnlp.extract.en.date_model import DATE_MODEL_CHARS, MODEL_DATE, MODULE_PATH
 
 # Distance in characters to use to merge two date strings
 
 
 DATE_MERGE_WINDOW = 10
+
+# Scores of English dates by the parts which the text leaves out. They rank the kinds of mentions, and are
+# not probabilities: raise ``threshold`` above 0.7 to leave out the dates whose year is a guess.
+MENTION_SCORES: dict[tuple[str, ...], float] = {(): 1.0, ("day",): 0.9, ("year",): 0.7, ("day", "year"): 0.5}
 
 # Later years are parts of numbers
 MAX_YEAR = 2300
@@ -93,7 +97,8 @@ def get_raw_date_list(text, strict=False, base_date=None, return_source=False, l
 
 def get_raw_dates(text, strict=False, base_date=None, return_source=False, locale=None) -> Generator:
     """
-    Yield raw candidate dates found in the input text before classifier-based filtering.
+    Yield the dates of the text: by the grammar for English, or else the candidates of DateFinder before they are
+    filtered by the classifier.
 
     Parameters:
         text (str): Text to search for date-like substrings.
@@ -109,19 +114,25 @@ def get_raw_dates(text, strict=False, base_date=None, return_source=False, local
         locale = Locale(locale)
     elif locale is None:
         locale = Locale("")
-    if locale.language in ("", "en"):
-        complete_dates = list(get_complete_dates(text, day_first=locale.locale_code not in ("", "EN", "US")))
-        rest = mask_spans(text, [span for _, span in complete_dates])
-        dates = [*complete_dates, *_get_partial_dates(rest, strict, base_date, locale)]
-        dates.sort(key=lambda d: d[1])
+    if _is_english(locale):
+        dates = ((mention.date, mention.coords) for mention in _get_mentions(text, strict, base_date, locale))
     else:
-        dates = _get_partial_dates(text, strict, base_date, locale)
+        dates = _get_date_finder_dates(text, strict, base_date, locale)
     yield from dates if return_source else (date for date, _ in dates)
 
 
-def _get_partial_dates(text: str, strict: bool, base_date, locale: Locale) -> Generator:
+def _is_english(locale: Locale) -> bool:
+    return locale.language in ("", "en")
+
+
+def _get_mentions(text: str, strict: bool, base_date, locale: Locale) -> list[DateMention]:
+    day_first = locale.locale_code not in ("", "EN", "US")
+    return find_date_mentions(text, day_first=day_first, base_date=base_date, strict=strict)
+
+
+def _get_date_finder_dates(text: str, strict: bool, base_date, locale: Locale) -> Generator:
     """
-    Dates found by DateFinder: relative ones, dates with a time and dates without a day or a year.
+    Candidates of DateFinder, for the languages without a grammar of their own.
     :return: tuples of (date, (start_index, end_index))
     """
     # Setup base date
@@ -416,17 +427,27 @@ def get_date_annotations(
     :param strict: whether to return only complete or strict matches
     :param locale: locale string
     :param base_date: base date to use for implied or partial matches
-    :param threshold: probability threshold to use for false positive classifier
+    :param threshold: lowest score to report, see MENTION_SCORES; for other languages than English the probability
+        given by the false positive classifier
     :return:
     """
+    strict = bool(strict)
+    parsed_locale = Locale(locale or "")
+    if _is_english(parsed_locale):
+        for mention in _get_mentions(text, strict, base_date, parsed_locale):
+            score = MENTION_SCORES[mention.implied_parts]
+            if score >= threshold:
+                yield DateAnnotation(
+                    coords=mention.coords,
+                    text=text[slice(*mention.coords)],
+                    date=mention.date,
+                    score=score,
+                    implied_parts=mention.implied_parts,
+                    time_zone=mention.time_zone,
+                )
+        return
 
-    # Get raw dates
-    strict = strict if strict is not None else False
-    raw_date_results = get_raw_dates(
-        text, strict=strict, base_date=base_date, return_source=True, locale=Locale(locale)
-    )
-
-    for raw_date in raw_date_results:
+    for raw_date in _get_date_finder_dates(text, strict, base_date, parsed_locale):
         feature_row = get_date_features(text, raw_date[1][0], raw_date[1][1], characters=DATE_MODEL_CHARS)
         feature_list = len(feature_row) * [0.0]
         for i, col in enumerate(MODEL_DATE.columns):
@@ -811,7 +832,7 @@ def train_default_model(save=True):
     build_date_model(
         examples,
         output_path,
-        lambda date_str: get_raw_date_list(date_str, strict=False, return_source=True),
+        lambda date_str: list(_get_date_finder_dates(date_str, strict=False, base_date=None, locale=Locale(""))),
         characters=DATE_MODEL_CHARS,
     )
     if not save:

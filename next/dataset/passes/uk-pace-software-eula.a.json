@@ -1,0 +1,2314 @@
+{
+ "clauses": [
+  {
+   "id": "cN",
+   "label": "IMPORTANT NOTICE TO ALL USERS",
+   "heading": "IMPORTANT NOTICE TO ALL USERS",
+   "at": "7|IMPORTANT NOTICE TO ALL USERS"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": "11|1. DEFINITIONS"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GRANT AND SCOPE OF LICENCE",
+   "at": "14|2. GRANT AND SCOPE OF LICENCE"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "RESTRICTIONS",
+   "at": "27|3. RESTRICTIONS"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "SUPPORT SERVICES",
+   "at": "49|4. SUPPORT SERVICES"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "LICENCE FEE AND SUPPORT CHARGES",
+   "at": "61|5. LICENCE FEE AND SUPPORT CHARGES"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": "67|6. INTELLECTUAL PROPERTY RIGHTS"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "LIMITED WARRANTY",
+   "at": "73|7. LIMITED WARRANTY"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "LIMITATION OF LIABILITY",
+   "at": "81|8. LIMITATION OF LIABILITY"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "TERMINATION",
+   "at": "98|9. TERMINATION"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "COMMUNICATIONS BETWEEN US",
+   "at": "104|10. COMMUNICATIONS BETWEEN US"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "OTHER IMPORTANT TERMS",
+   "at": "108|11. OTHER IMPORTANT TERMS"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "15|2.1."
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "16|2.2."
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "parent": "c2.2",
+   "at": "17|2.2.1."
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "parent": "c2.2",
+   "at": "18|2.2.2."
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": "19|2.3."
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": "20|2.4."
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "parent": "c2",
+   "at": "21|2.5."
+  },
+  {
+   "id": "c2.5.1",
+   "label": "2.5.1",
+   "parent": "c2.5",
+   "at": "22|2.5.1."
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "parent": "c2",
+   "at": "26|2.6."
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "50|4.1."
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "51|4.2."
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": "52|4.3."
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": "53|4.4."
+  },
+  {
+   "id": "c4.4.1",
+   "label": "4.4.1",
+   "parent": "c4.4",
+   "at": "54|4.4.1."
+  },
+  {
+   "id": "c4.4.2",
+   "label": "4.4.2",
+   "parent": "c4.4",
+   "at": "55|4.4.2."
+  },
+  {
+   "id": "c4.4.3",
+   "label": "4.4.3",
+   "parent": "c4.4",
+   "at": "56|4.4.3."
+  },
+  {
+   "id": "c4.4.4",
+   "label": "4.4.4",
+   "parent": "c4.4",
+   "at": "57|4.4.4."
+  },
+  {
+   "id": "c4.4.5",
+   "label": "4.4.5",
+   "parent": "c4.4",
+   "at": "58|4.4.5."
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": "59|4.5."
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": "62|5.1."
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": "63|5.2."
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": "64|5.3."
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": "65|5.4."
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "parent": "c5",
+   "at": "66|5.5."
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": "68|6.1."
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": "69|6.2."
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": "70|6.3."
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": "72|6.4."
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": "74|7.1."
+  },
+  {
+   "id": "c7.1.1",
+   "label": "7.1.1",
+   "parent": "c7.1",
+   "at": "75|7.1.1."
+  },
+  {
+   "id": "c7.1.2",
+   "label": "7.1.2",
+   "parent": "c7.1",
+   "at": "76|7.1.2."
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": "77|7.2."
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": "78|7.3."
+  },
+  {
+   "id": "c7.3.1",
+   "label": "7.3.1",
+   "parent": "c7.3",
+   "at": "79|7.3.1."
+  },
+  {
+   "id": "c7.3.2",
+   "label": "7.3.2",
+   "parent": "c7.3",
+   "at": "80|7.3.2."
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": "82|8.1."
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": "83|8.2."
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": "84|8.3."
+  },
+  {
+   "id": "c8.3.1",
+   "label": "8.3.1",
+   "parent": "c8.3",
+   "at": "85|8.3.1."
+  },
+  {
+   "id": "c8.3.2",
+   "label": "8.3.2",
+   "parent": "c8.3",
+   "at": "86|8.3.2."
+  },
+  {
+   "id": "c8.3.3",
+   "label": "8.3.3",
+   "parent": "c8.3",
+   "at": "87|8.3.3."
+  },
+  {
+   "id": "c8.3.4",
+   "label": "8.3.4",
+   "parent": "c8.3",
+   "at": "88|8.3.4."
+  },
+  {
+   "id": "c8.3.5",
+   "label": "8.3.5",
+   "parent": "c8.3",
+   "at": "89|8.3.5."
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "parent": "c8",
+   "at": "90|8.4."
+  },
+  {
+   "id": "c8.5",
+   "label": "8.5",
+   "parent": "c8",
+   "at": "91|8.5."
+  },
+  {
+   "id": "c8.6",
+   "label": "8.6",
+   "parent": "c8",
+   "at": "92|8.6."
+  },
+  {
+   "id": "c8.6.1",
+   "label": "8.6.1",
+   "parent": "c8.6",
+   "at": "93|8.6.1."
+  },
+  {
+   "id": "c8.6.2",
+   "label": "8.6.2",
+   "parent": "c8.6",
+   "at": "94|8.6.2."
+  },
+  {
+   "id": "c8.6.3",
+   "label": "8.6.3",
+   "parent": "c8.6",
+   "at": "95|8.6.3."
+  },
+  {
+   "id": "c8.7",
+   "label": "8.7",
+   "parent": "c8",
+   "at": "96|8.7."
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": "99|9.1."
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": "100|9.2."
+  },
+  {
+   "id": "c9.2.1",
+   "label": "9.2.1",
+   "parent": "c9.2",
+   "at": "101|9.2.1."
+  },
+  {
+   "id": "c9.2.2",
+   "label": "9.2.2",
+   "parent": "c9.2",
+   "at": "102|9.2.2."
+  },
+  {
+   "id": "c9.2.3",
+   "label": "9.2.3",
+   "parent": "c9.2",
+   "at": "103|9.2.3."
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": "105|10.1."
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": "106|10.2."
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": "109|11.1."
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "parent": "c11",
+   "at": "110|11.2."
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "parent": "c11",
+   "at": "111|11.3."
+  },
+  {
+   "id": "c11.4",
+   "label": "11.4",
+   "parent": "c11",
+   "at": "112|11.4."
+  },
+  {
+   "id": "c11.5",
+   "label": "11.5",
+   "parent": "c11",
+   "at": "113|11.5."
+  },
+  {
+   "id": "c11.6",
+   "label": "11.6",
+   "parent": "c11",
+   "at": "115|11.6."
+  },
+  {
+   "id": "c11.7",
+   "label": "11.7",
+   "parent": "c11",
+   "at": "116|11.7."
+  },
+  {
+   "id": "c11.8",
+   "label": "11.8",
+   "parent": "c11",
+   "at": "119|11.8."
+  },
+  {
+   "id": "c11.9",
+   "label": "11.9",
+   "parent": "c11",
+   "at": "122|11.9."
+  },
+  {
+   "id": "c2.2.1b",
+   "label": "2.2.1 (alternative)",
+   "parent": "c2.5",
+   "at": "23|2.2.1.",
+   "note": "Misnumbered: sits under 2.5."
+  },
+  {
+   "id": "c2.2.2b",
+   "label": "2.2.2 (alternative)",
+   "parent": "c2.5",
+   "at": "24|2.2.2.",
+   "note": "Misnumbered: sits under 2.5."
+  },
+  {
+   "id": "c2.2.3b",
+   "label": "2.2.3",
+   "parent": "c2.5",
+   "at": "25|2.2.3.",
+   "note": "Misnumbered: sits under 2.5."
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": "28|(a)"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": "29|(b)"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": "30|(c)"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": "31|(d)"
+  },
+  {
+   "id": "c3e",
+   "label": "3(e)",
+   "parent": "c3",
+   "at": "35|(e)"
+  },
+  {
+   "id": "c3f",
+   "label": "3(f)",
+   "parent": "c3",
+   "at": "36|(f)"
+  },
+  {
+   "id": "c3g",
+   "label": "3(g)",
+   "parent": "c3",
+   "at": "37|(g)"
+  },
+  {
+   "id": "c3h",
+   "label": "3(h)",
+   "parent": "c3",
+   "at": "38|(h)"
+  },
+  {
+   "id": "c3i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": "39|(i)"
+  },
+  {
+   "id": "c3j",
+   "label": "3(j)",
+   "parent": "c3",
+   "at": "40|(j)"
+  },
+  {
+   "id": "c3k",
+   "label": "3(k)",
+   "parent": "c3",
+   "at": "45|(k)"
+  },
+  {
+   "id": "c3l",
+   "label": "3(l)",
+   "parent": "c3",
+   "at": "46|(l)"
+  },
+  {
+   "id": "c3m",
+   "label": "3(m)",
+   "parent": "c3",
+   "at": "47|(m)"
+  },
+  {
+   "id": "c3n",
+   "label": "3(n)",
+   "parent": "c3",
+   "at": "48|(n)"
+  },
+  {
+   "id": "c3di",
+   "label": "3(d)(i)",
+   "parent": "c3d",
+   "at": "32|(i)"
+  },
+  {
+   "id": "c3dii",
+   "label": "3(d)(ii)",
+   "parent": "c3d",
+   "at": "33|(ii)"
+  },
+  {
+   "id": "c3diii",
+   "label": "3(d)(iii)",
+   "parent": "c3d",
+   "at": "34|(iii)"
+  },
+  {
+   "id": "c3ji",
+   "label": "3(j)(i)",
+   "parent": "c3j",
+   "at": "41|(i) registers"
+  },
+  {
+   "id": "c3jii",
+   "label": "3(j)(ii)",
+   "parent": "c3j",
+   "at": "42|(ii) enters"
+  },
+  {
+   "id": "c3jiii1",
+   "label": "3(j)(ii)(i)",
+   "parent": "c3jii",
+   "at": "43|(i) the"
+  },
+  {
+   "id": "c3jiii2",
+   "label": "3(j)(ii)(ii)",
+   "parent": "c3jii",
+   "at": "43|(ii) the"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Licensee",
+   "kind": "other",
+   "at": "3|Licensee",
+   "role": "Licensee",
+   "note": "No name. Written as 'you'."
+  },
+  {
+   "id": "p2",
+   "name": "UK Health Security Agency",
+   "kind": "public_body",
+   "at": "3|UK Health Security Agency",
+   "role": "Licensor",
+   "aliases": [
+    "Licensor"
+   ],
+   "note": "Written as 'we' and 'us'."
+  },
+  {
+   "id": "p3",
+   "name": "Contractor",
+   "kind": "class",
+   "at": "22|persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf",
+   "role": "Contractor",
+   "note": "Not a signatory, but clause 3(j) sets out what it must and may do."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Licence",
+   "meaning": "3|This licence agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|Licensee",
+   "meaning": "3#1|you",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3#2|you",
+   "meaning": "3#1|you",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "3|Licensor",
+   "meaning": "3|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "3|us",
+   "meaning": "3|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d6",
+   "term": "3|we",
+   "meaning": "3|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d7",
+   "term": "4|Software",
+   "meaning": "4|PACE™ computer software and any data supplied with the software"
+  },
+  {
+   "id": "d8",
+   "term": "4|Technical Documentation",
+   "meaning": "4|Any printed materials and electronic documentation"
+  },
+  {
+   "id": "d9",
+   "term": "11|Business Day",
+   "meaning": "11|a day other than a Saturday >> open for business"
+  },
+  {
+   "id": "d10",
+   "term": "12#1|Licence",
+   "meaning": "12|this End User Licence Agreement"
+  },
+  {
+   "id": "d11",
+   "term": "12|Licence Fee",
+   "meaning": "12|the fee, as specified in the order form and as payable by you to us in accordance with condition 5"
+  },
+  {
+   "id": "d12",
+   "term": "13#1|PACE",
+   "meaning": "13|the software, an add-in within ESRI ArcGIS >> known as the PACE RUN SET"
+  },
+  {
+   "id": "d13",
+   "term": "13#2|PACE RUN SET",
+   "meaning": "13|a set of default data that can be used with PACE software, and is included as a part of PACE"
+  },
+  {
+   "id": "d14",
+   "term": "13|Support Services",
+   "meaning": "13|the services provided by us to you specified in condition 4"
+  },
+  {
+   "id": "d15",
+   "term": "22|Contractor",
+   "meaning": "22|persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf",
+   "party": "p3"
+  },
+  {
+   "id": "d16",
+   "term": "59#1|Additional Services",
+   "meaning": "59|any additional technical and/or scientific support related to applications of the Software during or after the initial one year period",
+   "note": "May also cover Support Services beyond the first year."
+  },
+  {
+   "id": "d17",
+   "term": "70|TPM",
+   "meaning": "70|technical protection measures"
+  },
+  {
+   "id": "d18",
+   "term": "76|Warranty Period",
+   "meaning": "76|a period of 180 days from the date of installation of the Software"
+  },
+  {
+   "id": "d19",
+   "term": "119|Force Majeure Event",
+   "meaning": "119|any cause or circumstance beyond our reasonable control"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "9|IF YOU DO NOT AGREE TO THE TERMS OF THIS LICENCE"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "16|If you have purchased"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "17|single user licence of the Software"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "18|multiple user licence of the Software"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "19|provided that we notify you"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "20|where there are more than the permitted users"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "23|provided you comply with the provisions in condition 3"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "26|If you are purchasing the Software on behalf of a third party user of the Software"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "27|Except as expressly set out in this Licence or as permitted by any local law"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "28|except where such copying is incidental >> operational security"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "29|except as permitted by this Licence"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "31|except to the extent that >> another software program"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "31|provided that the information obtained by you >> substantially similar to the Software"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "39|other than your employees or persons contracted by you to perform calculations in support of your work"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "39|without prior written consent from us"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "42|on termination of the agreement between you and the Contractor >> calculations"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "44|On being granted our written permission"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "59|If you require the Support Services beyond >> (Additional Services)"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "59|subject to an additional charge"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "62|Upon receipt of your order"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "63|upon payment of the License Fee by you"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "65|subject to an additional charge, payable in advance"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "78|does not apply: >> terms of this Licence"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "75|when properly used and on an operating system for which it was designed"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "77|If, within the Warranty Period, you notify us >> Technical Documentation"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "77|provided that you make available >> the defect or fault"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "99|if you commit a material or persistent breach >> requiring you to do so"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "100|Upon termination for any reason"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "103|in the case of destruction"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "105|If we have to contact you or give you notice in writing"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "111|if we agree in writing"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "114|If we do waive a default by you"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": "117|without our prior written consent"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": "119|if the delay or failure results >> (Force Majeure Event)"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": "119|provided the same arises without our fault or negligence"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": "120|if any Force Majeure Event continues >> three months"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2022-12-01",
+   "role": "agreement",
+   "at": "1|1 December 2022",
+   "note": "Date printed under the title."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "43|fourteen (14) days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "50|one calendar year"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "59|one-year"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "59|one year"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "period",
+   "at": "76|180 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "99|14 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other",
+   "at": "106|24 hours"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "other",
+   "at": "106|three days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "120|three months"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": "19|the payment of the Licence Fee by you",
+   "at": "19|prior to the payment of the Licence Fee by you"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": "36|installation",
+   "at": "36|prior to installation"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "43|the date of such termination",
+   "at": "43|within fourteen (14) days after the date of such termination"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "anchor": "45|receipt",
+   "at": "45|forthwith upon receipt"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "anchor": "50|initial delivery of the Software",
+   "at": "50|For a period of one calendar year after initial delivery of the Software"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "at": "62|in advance"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "at": "64|in advance"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "anchor": "76|the date of installation of the Software",
+   "at": "76|for a period of 180 days from the date of installation of the Software"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "at": "77|within the Warranty Period"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "99|immediately"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "99|the service of written notice requiring you to do so",
+   "at": "99|within 14 days after the service of written notice requiring you to do so"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "103#1|immediately"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "103#2|immediately"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "120|immediately"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "times": [
+    "t10"
+   ],
+   "at": "120|for a period of or exceeding three months"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "at": "91|a sum equal to the Licence Fee",
+   "role": "liability cap"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "5|licence",
+   "action": "5|use of the Software and Technical Documentation to you",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The grant, repeated in 2.1."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "9|MUST",
+   "action": "9|DISCONTINUE THE INSTALLATION PROCESS",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "10|should",
+   "action": "10|print a copy of this Licence for future reference",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "15|grants",
+   "action": "15|a non-exclusive, non-transferable licence to use the Software and the Technical Documentation on the terms of this Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "17|may",
+   "action": "17|install and use the Software for your internal business purposes only",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "note": "At most one user."
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "18|may",
+   "action": "18|install and use the Software for your internal business purposes only",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x4"
+   ],
+   "note": "At most three users."
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "19|permit only single users to the Licence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "20#1|shall",
+   "action": "20|request more than one Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "20#2|shall",
+   "action": "20|pay any additional Licence Fee as set out in the order form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "22|load, install and use the Software on a portable >> on your behalf",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "23|make up to 2 copies of the Software for back-up purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "24|receive and use any free supplementary software code >> from time to time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "25|use any Technical Documentation in support of the use permitted under condition 2.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "25|make up to 2 copies of the Technical Documentation as may be reasonably necessary for its lawful use",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|be bound by the terms and conditions set out in this Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Also binds the third party user, who is not a party here."
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "28|copy the Software or Technical Documentation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "29|rent, lease, sub-license (except as permitted by this Licence), loan, translate, merge, adapt, vary or modify the Software or Technical Documentation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x11"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "30|make alterations to, or modifications of, the whole or any part of the Software",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "30|permit the Software or any part of it to be combined with, or become incorporated in, any other programs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "31|disassemble, de-compile, reverse engineer or create derivative works >> do any such things",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x12",
+    "x13"
+   ],
+   "note": "Items (i) to (iii) are terms of the exception, so they are in the condition."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "35|keep all copies of the Software secure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "35|maintain accurate and up-to-date records of the number and locations of all copies of the Software",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "36|scan the Software for all viruses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "37|supervise and control use of the Software",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "37|ensure that the Software is used by your employees and representatives in accordance with the terms of this Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "38|include our copyright notice on all entire and partial copies of the Software in any medium",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "39|provide, or otherwise make available, the Software in any form >> support of your work",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x14",
+    "x15"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "41|registers with us and obtains our written permission to use the Software and Technical Documentation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Opening words in (j): 'to ensure that your Contractor'."
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "42|enters into an agreement with us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Opening words in (j): 'to ensure that your Contractor'."
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "43#1|shall",
+   "action": "43|return the Software and Technical Documentation to you",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "43#2|shall",
+   "action": "43|retain no copies of the Software and Technical Documentation",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "44|shall then be entitled to",
+   "action": "44|use the Software and Technical Documentation, but expressly and only in support of your work",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "45|replace the current version of the Software with the updated version",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "46|comply with all applicable technology control or export laws and regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": "27|undertake",
+   "action": "47|make create any software that is substantially similar in its expression to the Software",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "27|undertake",
+   "action": "48|only use the PACE Run Set as an input to the PACE Software and for no other purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "50|shall",
+   "action": "50|use reasonable endeavours to provide you with Support Services, limited to assistance >> additional cost to you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|provide a Help Desk accessed by emailing us at XXXXXXXXXXXXXXXXX",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "52|may",
+   "action": "52|determine that any support requested by you does not fall within the Support Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": "59|may",
+   "action": "59|provide such Additional Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18",
+    "x19"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "60#1|shall",
+   "action": "60|be embodied in an order",
+   "note": "Who places the order is not said."
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "62|will",
+   "action": "62|send you an invoice for the Licence Fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "62|is payable",
+   "action": "62|the Licence Fee, which is payable in advance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "63|will",
+   "action": "63|be dispatched to you as a digital download",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "64#2|shall",
+   "action": "64|be invoiced to",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "64|payable",
+   "action": "64|payable by, you in advance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "Charges for any Additional Service."
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": "65|may",
+   "action": "65|offer to provide the Support Services and/or Additional Services, on a renewable annual basis",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "66|shall",
+   "action": "66|be added to our invoice(s) at the appropriate rate",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Value added tax."
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": "71|must not",
+   "action": "71|attempt in any way to remove or circumvent any such TPM",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "71|must not",
+   "action": "71|apply, manufacture for sale, hire, import >> circumvention of such TPM",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "75|will",
+   "action": "75|perform substantially in accordance with the functions described in the Technical Documentation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24",
+    "x23"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "A warranty about the future."
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "74|warrant that",
+   "action": "76|the Technical Documentation correctly describes the operation of the Software in all material respects",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Labelled as a continuing duty because it runs for 180 days."
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "77#1|will",
+   "action": "77|either repair or replace the Software",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25",
+    "x26",
+    "x23"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "82|your responsibility to",
+   "action": "82|ensure that the facilities and functions of the Software as described in the Technical Documentation meet your requirements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": "83|agree not to",
+   "action": "83|use the Software or Technical Documentation for any re-sale purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "exemption",
+   "trigger": "84|shall not",
+   "action": "84|be liable to you, whether in contract >> indirect or consequential loss or damage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": "91|shall",
+   "action": "91|be limited to a sum equal to the Licence Fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "99|may",
+   "action": "99|terminate this Licence immediately by written notice to you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "102|must",
+   "action": "102|cease all activities authorised by this Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "103|must",
+   "action": "103|delete or remove the Software from all computer equipment in your possession",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "103|must",
+   "action": "103|destroy or return to us (at our option) all copies of the Software then in your possession, custody or control",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "103|must",
+   "action": "103|certify to us in writing or by e-mail that you have done so",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28",
+    "x29"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "105|will",
+   "action": "105|do so by e-mail to the address you provide to us in your order for the Software",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "109|will",
+   "action": "109|only use your personal information as set out in our privacy policy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": "110|may",
+   "action": "110|transfer our rights and obligations under this Licence to another organisation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "right",
+   "trigger": "111|may only",
+   "action": "111|transfer your rights or your obligations under this Licence to another person",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "114#1|will",
+   "action": "114|only do so in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x32"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "117#1|shall",
+   "action": "117|use the same solely in accordance with the provisions of this Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "prohibition",
+   "trigger": "117|shall not",
+   "action": "117|at any time during or after expiry or termination of this Licence >> to any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": "118|may",
+   "action": "118|grant permission for any disclosure required by a governmental agency having regulatory authority over you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "exemption",
+   "trigger": "119|shall not",
+   "action": "119|be liable to you for any delay in performing, or for failure to perform, our obligations under this Licence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x34",
+    "x35"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "right",
+   "trigger": "120|may",
+   "action": "120|terminate this Licence immediately by written notice to the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "deadlines": [
+    "l14",
+    "l15"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "121|shall",
+   "action": "121|use our reasonable endeavours to minimise the effects of any Force Majeure Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "122|agree to",
+   "action": "122|exclusive jurisdiction of the courts of England and Wales",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "8|CONDITION 8"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "12|condition 5"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "13|condition 4"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "23|condition 3"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "25|condition 2.2"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4.4"
+   ],
+   "at": "52|condition 4.4"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": "59|condition 4.1"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c8.3"
+   ],
+   "at": "91|condition 8.3"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n51",
+   "norm": "n53",
+   "at": "77|it fails to perform substantially in accordance with the Technical Documentation"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n58",
+   "at": "99|you commit a material or persistent breach of this Licence"
+  }
+ ],
+ "notes": "Standard terms written as 'you' (Licensee) and 'we'/'us' (Licensor). Clause numbers are printed wrongly in places: 2.2.1 to 2.2.3 appear again under 2.5, and 8.4 follows 8.3.5."
+}

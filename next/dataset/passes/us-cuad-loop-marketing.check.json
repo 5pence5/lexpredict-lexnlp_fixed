@@ -1,0 +1,29 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 198,
+ "not_shown": [
+  "a_1",
+  "d_31",
+  "d_35",
+  "d_51",
+  "d_59",
+  "d_64",
+  "d_9",
+  "n_16",
+  "n_37",
+  "n_38",
+  "r_12",
+  "r_13",
+  "r_21",
+  "r_28",
+  "r_3",
+  "x_4"
+ ],
+ "disputed": {
+  "l_5": {
+   "why": "Later readers split on relation: \"Promptly after\" is a limit counted from an event / \"Promptly after the date\": act follows that event",
+   "should": "within"
+  }
+ }
+}

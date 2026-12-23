@@ -1,0 +1,1458 @@
+{
+ "end": "74|IN WITNESS",
+ "notes": "The Agent acts for itself and for the Lenders. The Borrowers do not sign the body but sign the acknowledgment, which binds them.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Defined Terms",
+   "at": "11|1. Defined Terms"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Contributions to Capital",
+   "at": "14|2. Contributions to Capital"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Timing of Required Capital Contributions",
+   "at": "17|3. Timing of Required Capital Contributions"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Specific Performance and Liquidated Damages",
+   "at": "18|4. Specific Performance and Liquidated Damages"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Representations and Warranties",
+   "at": "25|5. Representations and Warranties"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Special Account",
+   "at": "30|6. Special Account"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Unconditional Obligations, Waivers of Defenses",
+   "at": "31|7. Unconditional Obligations, Waivers of Defenses"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Waivers",
+   "at": "35|8. Waivers"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Non-Reliance on Agent or Lenders",
+   "at": "37|9. Non-Reliance on Agent or Lenders"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Events of Default; Remedies",
+   "at": "39|10. Events of Default; Remedies"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Expenses",
+   "at": "45|11. Expenses"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Consideration and Reliance",
+   "at": "46|12. Consideration and Reliance"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Miscellaneous",
+   "at": "48|13. Miscellaneous"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "No Third Party Beneficiaries",
+   "at": "52|14. No Third Party Beneficiaries"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "GOVERNING LAW",
+   "at": "53|15. GOVERNING LAW"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "CONSENT TO JURISDICTION",
+   "at": "54|16. CONSENT TO JURISDICTION"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "WAIVER OF TRIAL BY JURY",
+   "at": "58|17. WAIVER OF TRIAL BY JURY"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Continuing Agreement; Reinstatement",
+   "at": "59|18. Continuing Agreement; Reinstatement"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Release of Agreement",
+   "at": "61|19. Release of Agreement"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Evidence of Minimum Liquidity",
+   "at": "69|20. Evidence of Minimum Liquidity"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Termination",
+   "at": "70|21. Termination"
+  },
+  {
+   "id": "c1_a",
+   "label": "1(a)",
+   "parent": "c1",
+   "at": "12|(a) one or more"
+  },
+  {
+   "id": "c1_b",
+   "label": "1(b)",
+   "parent": "c1",
+   "at": "12|(b) one or more"
+  },
+  {
+   "id": "c4_a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": "22|(a) an amount"
+  },
+  {
+   "id": "c4_b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": "22|(b) such lesser"
+  },
+  {
+   "id": "c4_a_i",
+   "label": "4(a)(i)",
+   "parent": "c4_a",
+   "at": "22|(i) the full"
+  },
+  {
+   "id": "c4_a_ii",
+   "label": "4(a)(ii)",
+   "parent": "c4_a",
+   "at": "22|(ii) the then"
+  },
+  {
+   "id": "c5_a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": "26|(a) The"
+  },
+  {
+   "id": "c5_b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": "28|(b) This"
+  },
+  {
+   "id": "c5_c",
+   "label": "5(c)",
+   "parent": "c5",
+   "at": "29|(c) No"
+  },
+  {
+   "id": "c7_a",
+   "label": "7(a)",
+   "parent": "c7",
+   "at": "32|(a) any lack"
+  },
+  {
+   "id": "c7_b",
+   "label": "7(b)",
+   "parent": "c7",
+   "at": "32|(b) any amendment"
+  },
+  {
+   "id": "c7_c",
+   "label": "7(c)",
+   "parent": "c7",
+   "at": "32|(c) any exercise"
+  },
+  {
+   "id": "c7_d",
+   "label": "7(d)",
+   "parent": "c7",
+   "at": "32|(d) any exchange"
+  },
+  {
+   "id": "c7_e",
+   "label": "7(e)",
+   "parent": "c7",
+   "at": "32|(e) the value"
+  },
+  {
+   "id": "c7_f",
+   "label": "7(f)",
+   "parent": "c7",
+   "at": "32|(f) the subordination"
+  },
+  {
+   "id": "c7_g",
+   "label": "7(g)",
+   "parent": "c7",
+   "at": "32|(g) any insolvency"
+  },
+  {
+   "id": "c7_h",
+   "label": "7(h)",
+   "parent": "c7",
+   "at": "32|(h) any"
+  },
+  {
+   "id": "c7_i",
+   "label": "7(i)",
+   "parent": "c7",
+   "at": "32|(i) any claim"
+  },
+  {
+   "id": "c7_j",
+   "label": "7(j)",
+   "parent": "c7",
+   "at": "32|(j) any failure"
+  },
+  {
+   "id": "c7_k",
+   "label": "7(k)",
+   "parent": "c7",
+   "at": "32|(k) any other"
+  },
+  {
+   "id": "c7_l",
+   "label": "7(l)",
+   "parent": "c7",
+   "at": "32|(l) any action"
+  },
+  {
+   "id": "c7_m",
+   "label": "7(m)",
+   "parent": "c7",
+   "at": "33|(m) any other"
+  },
+  {
+   "id": "c8_a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": "35|(a) any defense"
+  },
+  {
+   "id": "c8_b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": "35|(b) all statutes"
+  },
+  {
+   "id": "c8_c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": "35|(c) any right"
+  },
+  {
+   "id": "c8_d",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": "35|(d) any defense"
+  },
+  {
+   "id": "c8_e",
+   "label": "8(e)",
+   "parent": "c8",
+   "at": "35|(e) any defense"
+  },
+  {
+   "id": "c8_f",
+   "label": "8(f)",
+   "parent": "c8",
+   "at": "36|(f) any defense"
+  },
+  {
+   "id": "c8_g",
+   "label": "8(g)",
+   "parent": "c8",
+   "at": "36|(g) all presentments"
+  },
+  {
+   "id": "c8_h",
+   "label": "8(h)",
+   "parent": "c8",
+   "at": "36|(h) any defense"
+  },
+  {
+   "id": "c8_i",
+   "label": "8(i)",
+   "parent": "c8",
+   "at": "36|(i) any defense"
+  },
+  {
+   "id": "c8_e_i",
+   "label": "8(e)(i)",
+   "parent": "c8_e",
+   "at": "35|(i) any legal"
+  },
+  {
+   "id": "c8_e_ii",
+   "label": "8(e)(ii)",
+   "parent": "c8_e",
+   "at": "35|(ii) any release"
+  },
+  {
+   "id": "c8_e_iii",
+   "label": "8(e)(iii)",
+   "parent": "c8_e",
+   "at": "35|(iii) any rejection"
+  },
+  {
+   "id": "c9_a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": "37|(a) the"
+  },
+  {
+   "id": "c9_b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": "37|(b) the"
+  },
+  {
+   "id": "c9_c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": "37|(c) the"
+  },
+  {
+   "id": "c9_d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": "37|(d) the"
+  },
+  {
+   "id": "c10_a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": "39|(a) if"
+  },
+  {
+   "id": "c10_b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": "40|(b) if"
+  },
+  {
+   "id": "c10_c",
+   "label": "10(c)",
+   "parent": "c10",
+   "at": "40|(c) if"
+  },
+  {
+   "id": "c10_d",
+   "label": "10(d)",
+   "parent": "c10",
+   "at": "42|(d) if"
+  },
+  {
+   "id": "c10_e",
+   "label": "10(e)",
+   "parent": "c10",
+   "at": "42|(e) the"
+  },
+  {
+   "id": "c18_a",
+   "label": "18(a)",
+   "parent": "c18",
+   "at": "59|(a) all"
+  },
+  {
+   "id": "c18_b",
+   "label": "18(b)",
+   "parent": "c18",
+   "at": "59|(b) any"
+  },
+  {
+   "id": "c19_a",
+   "label": "19(a)",
+   "parent": "c19",
+   "at": "63|(a) Unaudited"
+  },
+  {
+   "id": "c19_b",
+   "label": "19(b)",
+   "parent": "c19",
+   "at": "65|(b) no"
+  },
+  {
+   "id": "c19_c",
+   "label": "19(c)",
+   "parent": "c19",
+   "at": "67|(c) the"
+  },
+  {
+   "id": "c21_i",
+   "label": "21(i)",
+   "parent": "c21",
+   "at": "70|(i) the"
+  },
+  {
+   "id": "c21_ii",
+   "label": "21(ii)",
+   "parent": "c21",
+   "at": "71|(ii) the"
+  },
+  {
+   "id": "c21_iii",
+   "label": "21(iii)",
+   "parent": "c21",
+   "at": "71|(iii) payment"
+  },
+  {
+   "id": "cAcknowledgment_of_Borrowers",
+   "label": "Acknowledgment of Borrowers",
+   "heading": "ACKNOWLEDGMENT OF BORROWERS",
+   "at": "85|ACKNOWLEDGMENT OF BORROWERS"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "THAYER EQUITY INVESTORS IV, L.P.",
+   "kind": "company",
+   "role": "Investor",
+   "aliases": [
+    "Investor",
+    "INVESTOR"
+   ],
+   "at": "3|THAYER EQUITY INVESTORS IV, L.P."
+  },
+  {
+   "id": "p2",
+   "name": "U.S. BANK NATIONAL ASSOCIATION",
+   "kind": "company",
+   "role": "Agent",
+   "aliases": [
+    "Agent",
+    "AGENT"
+   ],
+   "at": "3|U.S. >> BANK NATIONAL ASSOCIATION"
+  },
+  {
+   "id": "p3",
+   "name": "Lenders",
+   "kind": "class",
+   "role": "Lenders",
+   "aliases": [
+    "LENDERS",
+    "Lender"
+   ],
+   "at": "4|lending institutions from time to time party to the Financing Agreement",
+   "note": "Never named one by one."
+  },
+  {
+   "id": "p4",
+   "name": "SUNTRON CORPORATION",
+   "kind": "company",
+   "role": "Borrower",
+   "aliases": [
+    "Suntron Corporation"
+   ],
+   "at": "6|SUNTRON CORPORATION"
+  },
+  {
+   "id": "p5",
+   "name": "K*TEC OPERATING CORP.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": "6|K*TEC OPERATING CORP."
+  },
+  {
+   "id": "p6",
+   "name": "SUNTRON GCO, L.P.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": "6|SUNTRON GCO, L.P."
+  },
+  {
+   "id": "p7",
+   "name": "EFTC OPERATING CORP.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": "6|EFTC OPERATING CORP."
+  },
+  {
+   "id": "p8",
+   "name": "SUNTRON-IOWA, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": "6|SUNTRON-IOWA, INC."
+  },
+  {
+   "id": "p9",
+   "name": "CURRENT ELECTRONICS, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": "6|CURRENT ELECTRONICS, INC."
+  },
+  {
+   "id": "p10",
+   "name": "RM ELECTRONICS, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": "6|RM ELECTRONICS, INC."
+  },
+  {
+   "id": "p11",
+   "name": "SUNTRON-KANSAS, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "aliases": [
+    "SUNTRON -KANSAS, INC."
+   ],
+   "at": "6|SUNTRON-KANSAS, INC."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Agreement",
+   "meaning": "3|THIS MAINTENANCE AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "3|Investor",
+   "meaning": "3|THAYER EQUITY INVESTORS IV, L.P.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|Agent",
+   "meaning": "3|U.S. >> BANK NATIONAL ASSOCIATION",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "4|Lenders",
+   "meaning": "4|the lending institutions from time to time party to the Financing Agreement",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "6|Borrowers",
+   "meaning": "6|SUNTRON CORPORATION, a Delaware corporation, K*TEC >> SUNTRON-KANSAS, INC., a Delaware corporation"
+  },
+  {
+   "id": "d6",
+   "term": "6#2|Financing Agreement",
+   "meaning": "6|a certain Financing Agreement bearing event date herewith"
+  },
+  {
+   "id": "d7",
+   "term": "12#1|Required Capital Contributions",
+   "meaning": "12|some combination of >> during the term of this Agreement"
+  },
+  {
+   "id": "d8",
+   "term": "13|Qualified Subordinated Loan",
+   "meaning": "13|a loan or other financial accommodation (excluding >> cash or cash equivalents"
+  },
+  {
+   "id": "d9",
+   "term": "35#1|Insolvency Proceeding",
+   "meaning": "35|any bankruptcy or other voluntary or involuntary proceeding >> debtor creditor relationships"
+  },
+  {
+   "id": "d10",
+   "term": "39|Maintenance Event of Default",
+   "meaning": "39|Any one or more of the following events"
+  },
+  {
+   "id": "d11",
+   "term": "61|Release Request",
+   "meaning": "61|request that the Agent release this Agreement by providing the Agent with written notice of the same"
+  },
+  {
+   "id": "d12",
+   "term": "68|Release Date",
+   "meaning": "68|the date which is five (5) days after >> to the Borrowers in writing"
+  },
+  {
+   "id": "d13",
+   "term": "86|Borrowers",
+   "meaning": "86|SUNTRON CORPORATION, a Delaware corporation, K*TEC >> SUNTRON-KANSAS, INC., a Delaware corporation"
+  },
+  {
+   "id": "d14",
+   "term": "86#2|Agreement",
+   "meaning": "86|the foregoing Maintenance Agreement"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2006-03-28",
+   "role": "agreement",
+   "at": "3|28th day of March 2006"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2006-07-03",
+   "role": "other",
+   "at": "14|July 3, 2006"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-07-03",
+   "role": "other",
+   "at": "16|July 3, 2006"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "17|forty-five (45) days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "17|ninety (90) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": "39|five (5) days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "40|fifteen (15) days"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2007-03-31",
+   "role": "deadline",
+   "at": "61|March 31, 2007"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "4",
+   "unit": "quarter",
+   "role": "period",
+   "at": "63|four (4) >> consecutive Fiscal Quarters"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "4",
+   "unit": "quarter",
+   "role": "period",
+   "at": "64|four (4) consecutive Fiscal Quarters"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": "68|five (5) days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "17#1|the last day of each Fiscal Quarter",
+   "at": "17|within forty-five (45) days following the last day of each Fiscal Quarter"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "17|such fiscal year end",
+   "at": "17|ninety (90) days following such fiscal year end"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "times": [
+    "t6"
+   ],
+   "at": "39|continue for five (5) days"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "times": [
+    "t7"
+   ],
+   "at": "40|continue for fifteen (15) days"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "at": "61|at any time after March 31, 2007"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "times": [
+    "t11"
+   ],
+   "anchor": "62|the Release Date",
+   "at": "62|on or before the Release Date",
+   "note": "The Release Date is defined below by a 5 day period."
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "anchor": "69|Agent's request therefor",
+   "at": "69|promptly following Agent's request therefor"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "capital contribution",
+   "at": "12|$5,000,000"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "capital contribution",
+   "at": "14|an amount sufficient to cause >> as of the last day of each Fiscal Quarter"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "capital contribution",
+   "at": "15|$5,000,000"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "damages",
+   "at": "22|the lesser of (i) >> balance of the Obligations"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "minimum commitment",
+   "at": "42|$5,000,000 less the sum of >> during the term of this Agreement"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "minimum commitment",
+   "at": "42|$5,000,000"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "minimum commitment",
+   "at": "69|$5,000,000 less the sum of >> during the term of this Agreement"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "minimum commitment",
+   "at": "69|$5,000,000"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "70|$5,000,000"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "71|$5,000,000"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "16|if the Borrowers have fully complied >> as applicable)"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "17|unless the last day of such Fiscal Quarter is the same as the fiscal year end"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "18|if a Maintenance Event of Default >> continuing hereunder"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "22|upon the occurrence of an Maintenance Event of Default hereunder"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "24|Upon receipt by the Agent"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "24|if so applied"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "43|Upon the occurrence of any Maintenance Event of Default hereunder"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "40|if any warranty or statement made >> on the date made"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "42|if Investor shall, at any time, fail to have >> pursuant to Section 20 below"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "42|the Investor shall become insolvent >> by or against the Investor",
+   "note": "No opening word; the \"if\" is not repeated in item (e)."
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "45|on demand"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "57|IN THE EVENT ANY BORROWER >> CREATED BY THIS AGREEMENT"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "57|IF SUCH TRANSFER CANNOT BE ACCOMPLISHED UNDER APPLICABLE LAW"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "62|If such a request is made"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "62|provided that all of the following conditions have been satisfied"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "14|agrees to",
+   "action": "14|make, and the applicable >> as of the last day of each Fiscal Quarter",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "14|agree(s) to",
+   "action": "14|accept, Required Capital Contributions",
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "15|shall be limited to",
+   "action": "15|obligation to make Required Capital Contributions hereunder >> $5,000,000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "exemption",
+   "trigger": "16|in no event shall the Investor be obligated to",
+   "action": "16|make any Required Capital Contributions hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|be made",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "note": "The exception applies to the 45 day limit; 90 days then applies."
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "18|shall have the non-exclusive right to",
+   "action": "19|obtain specific performance >> Required Capital Contributions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "22|will be",
+   "action": "22|the full, agreed and liquidated damages >> hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "note": "Payment of the sum is assumed by the text, not ordered with a \"shall\"."
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "24#1|may",
+   "action": "24|be applied to the Obligations when and as due",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "24|may not",
+   "action": "24|be reborrowed by any Borrower under the Financing Agreement",
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be made by Investor via wire transfer directly into the Special Account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|continue to have, independent means of >> business of each Borrower",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "Inside a warranty, but a promise about the future."
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": "38|Neither the Agent nor the Lenders shall have any duty or responsibility to",
+   "action": "38|provide the Investor >> possession",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|exercise any of its rights and remedies >> at law or in equity",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "Any one of the events in 10(a) to (e)."
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "45|agrees to",
+   "action": "45|pay or reimburse (or cause >> in connection with enforcement of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "57|SHALL BE ENTITLED TO",
+   "action": "57|HAVE THE CASE TRANSFERRED TO ONE OF THE JURISDICTIONS AND VENUES ABOVE-DESCRIBED",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "Held by whichever of them did not start the action."
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "57|SHALL BE ENTITLED TO",
+   "action": "57|HAVE SUCH CASE DISMISSED WITHOUT PREJUDICE",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "note": "Held by whichever of them did not start the action."
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "61|may",
+   "action": "61|request that the Agent release this Agreement by providing the Agent with written notice of the same",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Not more than once in any fiscal quarter."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "62|agrees to",
+   "action": "62|release this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "69|agrees to",
+   "action": "69|deliver to the Agent >> during the term of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a7",
+    "a8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "87|agrees to",
+   "action": "87|be bound by the terms and provisions thereof",
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "87|agrees to",
+   "action": "87|accept all payments of >> provisions thereof",
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "87|agrees to",
+   "action": "87|do every other act and thing >> such terms and provisions",
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "12|Section 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "14|Section 2 of Schedule 10.28 to the Financing Agreement"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "16|Section 2 of Schedule 10.28 to the Financing Agreement"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "18|Section 10"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c20"
+   ],
+   "at": "42|Section 20"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "44|Section 4"
+  },
+  {
+   "id": "r7",
+   "relation": "subject_to",
+   "targets": [
+    "c19"
+   ],
+   "at": "59|Section 19"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": "63|Section 8.5 of the Financing Agreement"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "64|Section 8.7 of the Financing Agreement"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c19_a",
+    "c19_b"
+   ],
+   "at": "67|subsections (a) and (b)"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": "68|this Section 19"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": "71|Section 19"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n6",
+   "at": "39|the Investor shall fail to pay, when and as due, any Required Capital Contribution"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n6",
+   "at": "40|the Investor shall fail to perform any other of the Investor's obligations in this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n7",
+   "at": "39|the Investor shall fail to pay, when and as due, any Required Capital Contribution"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n7",
+   "at": "40|the Investor shall fail to perform any other of the Investor's obligations in this Agreement"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n13",
+   "at": "39|the Investor shall fail to pay, when and as due, any Required Capital Contribution"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n13",
+   "at": "40|the Investor shall fail to perform any other of the Investor's obligations in this Agreement"
+  }
+ ]
+}

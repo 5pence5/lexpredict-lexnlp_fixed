@@ -1,0 +1,493 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "7|1. Section"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "8|2. Other"
+  },
+  {
+   "id": "cAmendment_To_the_Development_Agreement",
+   "label": "Amendment To the Development Agreement",
+   "at": "20|Amendment To the Development",
+   "heading": "Amendment To the Development Agreement"
+  },
+  {
+   "id": "cAmendment_To_the_Development_Agreement.A",
+   "label": "Amendment To the Development Agreement.A",
+   "at": "21|A. Section",
+   "parent": "cAmendment_To_the_Development_Agreement"
+  },
+  {
+   "id": "cAmendment_To_the_Development_Agreement.B",
+   "label": "Amendment To the Development Agreement.B",
+   "at": "23|B. New Section",
+   "parent": "cAmendment_To_the_Development_Agreement"
+  },
+  {
+   "id": "c13.10",
+   "label": "13.10",
+   "at": "24|13.10",
+   "parent": "cAmendment_To_the_Development_Agreement.B"
+  },
+  {
+   "id": "cAmendment_To_the_Commercial_License",
+   "label": "Amendment To the Commercial License",
+   "at": "27|Amendment To the Commercial",
+   "heading": "Amendment To the Commercial License"
+  },
+  {
+   "id": "cAmendment_To_the_Commercial_License.A",
+   "label": "Amendment To the Commercial License.A",
+   "at": "28|A. Section",
+   "parent": "cAmendment_To_the_Commercial_License"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cargill, Incorporated",
+   "kind": "company",
+   "at": "2|Cargill, Incorporated",
+   "role": "Cargill",
+   "aliases": [
+    "Cargill",
+    "CARGILL, INCORPORATED"
+   ],
+   "not_in": [
+    "Cargill Confidential"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "BioAmber S.A.S.",
+   "kind": "company",
+   "at": "2|BioAmber S.A.S.",
+   "role": "BioAmber",
+   "aliases": [
+    "BioAmber",
+    "Bioamber",
+    "BIOAMBER S.A.S.",
+    "BIOAMBER, SAS"
+   ],
+   "not_in": [
+    "Bioamber licensee",
+    "Bioamber licensees"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|First Amendment",
+   "meaning": "2|the First Amendment"
+  },
+  {
+   "id": "d2",
+   "term": "2#2|Development Agreement",
+   "meaning": "2|the Development Agreement"
+  },
+  {
+   "id": "d3",
+   "term": "2#2|Cargill",
+   "meaning": "2|Cargill, Incorporated",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "2#2|BioAmber",
+   "meaning": "2|BioAmber S.A.S.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "12#2|Development Agreement",
+   "meaning": "12|a Development Agreement having an Effective Date of April 15 , 2010, as amended on July 5 , 2011"
+  },
+  {
+   "id": "d6",
+   "term": "13#2|Commercial License",
+   "meaning": "13|a Commercial License Agreement having an Effective Date of April 15, 2010"
+  },
+  {
+   "id": "d7",
+   "term": "14#1|BRI",
+   "meaning": "14|Biotechnology Research Institute"
+  },
+  {
+   "id": "d8",
+   "term": "14|BRI Project",
+   "meaning": "14|a research project being conducted >> from a methanol feedstock"
+  },
+  {
+   "id": "d9",
+   "term": "16#1|MCC-17",
+   "meaning": "16|a Corynebacteria biocatalyst"
+  },
+  {
+   "id": "d10",
+   "term": "16#2|MCC",
+   "meaning": "16|Mitsubishi Chemical Corporation"
+  },
+  {
+   "id": "d11",
+   "term": "17|Sarnia Plant",
+   "meaning": "17|a succinic acid production facility located at Sarnia >> per year"
+  },
+  {
+   "id": "d12",
+   "term": "18|Scale-up and Production Project",
+   "meaning": "18|these scale-up projects"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "24|subject to Bioamber hereby agreeing to convert >> (and/or salts thereof)"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2010-04-15",
+   "role": "other",
+   "at": "2|April 15, 2010"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2011-07-05",
+   "role": "effective",
+   "at": "3|July 5, 2011"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2011-07-05",
+   "role": "period",
+   "at": "7|July 5, 2011"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2011-09-30",
+   "role": "period",
+   "at": "7|September 30, 2011"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2011-07-14",
+   "role": "signature",
+   "at": "10|7/14/11"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2011-07-18",
+   "role": "signature",
+   "at": "10|7/18/11"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2010-04-15",
+   "role": "other",
+   "at": "12|April 15 , 2010"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2011-07-05",
+   "role": "other",
+   "at": "12|July 5 , 2011"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2010-04-15",
+   "role": "other",
+   "at": "13|April 15, 2010"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "22|thirty (30) days"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2011-10-19",
+   "role": "signature",
+   "at": "35|10/19/2011"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2011-10-15",
+   "role": "signature",
+   "at": "38|October 15, 2011"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t3",
+    "t4"
+   ],
+   "at": "7|during the period of July 5, 2011, through September 30, 2011"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": "21|the Methylotroph (or re-engineered Methylotroph) demonstrates the ability",
+   "at": "21|up until the Methylotroph >> (or salts thereof)"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "22|the Methylotroph (or re-engineered Methylotroph) demonstrating such production levels",
+   "at": "22|Within thirty (30) days of the Methylotroph (or re-engineered Methylotroph) demonstrating such production levels of succinic acid"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "5|agree to",
+   "action": "5|the terms and conditions of this First Amendment",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "7|allow",
+   "action": "7|to apply [***] during >> unamended Section 2.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "21|fund the BRI Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|cease any further funding and/or other support for the BRI Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "23|will",
+   "action": "23|require that any unexpended funds >> other than the BRI Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|conduct the Scale-up and Production Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "24|agreeing to",
+   "action": "24|convert the demonstration-scale Pomacle >> (and/or salts thereof)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "25#1|will",
+   "action": "25|be carried out according to the provisions of Section 5.9 of the Commercial License",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "26#1|will",
+   "action": "26|put in place agreements >> as described above",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "29#1|shall",
+   "action": "29|use best efforts to obtain regulatory approvals >> and/or salts thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "29#2|shall",
+   "action": "29|use best efforts to scale up the CB1 Strain and fermentation protocols utilizing the CB1 Strain",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "7#1|Section 2.2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "7#2|Section 2.2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "7#3|Section 2.2"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "21|Section 13.9"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "21|the Section"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "23|Section 13.10"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": "24|section 13.9"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": "25|Section 5.9"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "25|item (iv) above"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": "28|Section 5.9"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": "28|the Section"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": "30|Section 5.9"
+  }
+ ],
+ "consequences": [],
+ "end": "33|CARGILL, INCORPORATED",
+ "notes": "Two instruments in one file. Unit 30 'Nothing in these amendments will reduce ...' is not labelled as a norm: the duty it preserves is in the Commercial License."
+}

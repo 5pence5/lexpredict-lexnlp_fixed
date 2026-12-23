@@ -1,0 +1,11 @@
+{
+ "dev": [],
+ "holdout": [
+  "distribution_ie",
+  "contractor_au",
+  "franchise_us",
+  "warehousing_ca",
+  "joint_dev_uk",
+  "event_hire_uk"
+ ]
+}

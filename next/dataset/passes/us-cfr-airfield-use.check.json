@@ -1,0 +1,20 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 117,
+ "not_shown": [
+  "d7",
+  "l3",
+  "n14",
+  "n45",
+  "n49",
+  "t7",
+  "t8"
+ ],
+ "disputed": {
+  "p1": {
+   "why": "\"Government\" also appears in \"Government aircraft\", \"official Government business\" and \"Government mission\", which are not mentions of the Secretary.",
+   "should": "drop Government"
+  }
+ }
+}

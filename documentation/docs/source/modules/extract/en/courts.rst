@@ -61,3 +61,24 @@ Example ::
     alias= ('E.D. Va.', None, False, None)
     entity= (70, 'Southern District of New York', 0, [('Southern District of New York', None, False, None), ('S.D.N.Y.', None, False, None)])
     alias= ('S.D.N.Y.', None, False, None)
+
+
+Identifying courts
+------------------
+Each annotation of :func:`get_court_annotations` has the attributes ``court_id``, ``citation``, ``start_date``,
+``end_date``, ``is_ambiguous`` and ``candidate_ids``. ``get_courts(text, with_ids=True)`` adds them to the dictionaries.
+The ids are those of CourtListener and the ``courts-db`` package. Courts which these lack have ids that start with
+``lexnlp:``. If a text fits several courts, ``court_id`` is empty and ``candidate_ids`` has all of them.
+
+.. autofunction:: resolve_court
+.. autofunction:: get_court_by_id
+
+Example ::
+
+    >>> from lexnlp.extract.en.courts import resolve_court
+    >>> resolve_court("Bankr. D. Del.").court_id
+    'deb'
+    >>> resolve_court("Tex. App.—Houston").status
+    'ambiguous'
+    >>> resolve_court("Court of Appeals of the District of Columbia", year=1920).court_id
+    'cadc'

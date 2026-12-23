@@ -9,7 +9,7 @@ and other material.
     * A sentence parser that is aware of common legal abbreviations like LLC. or F.3d.
     * Pre-trained segmentation models for legal concepts such as pages or sections.
 * Pre-trained word embedding and topic models, broadly and for specific practice areas
-* Pre-trained classifiers for document type and clause type
+* Pre-trained classifiers that tell whether a document is a contract, and which type
 * Broad range of fact extraction, such as:
     * Monetary amounts, non-monetary amounts, percentages, ratios
     * Conditional statements and constraints, like "less than" or "later than"
@@ -53,7 +53,7 @@ cd /path/to/LexNLP
 uv python install 3.13
 uv venv --python 3.13 .venv
 uv pip install --python .venv/bin/python -e ".[dev,test]"
-./.venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model
+./.venv/bin/python scripts/bootstrap_assets.py --nltk
 ```
 
 ## Optional dependency extras
@@ -65,6 +65,7 @@ uv pip install --python .venv/bin/python -e ".[dev,test]"
 | `[docs]` | `sphinx`, `sphinx-rtd-theme` | Building the documentation (the CI build treats warnings as fatal) |
 | `[hub]` | `huggingface_hub>=0.25` | `lexnlp.ml.catalog.hub` HF Hub mirror downloads |
 | `[ner]` | `spacy>=3.7` | Optional spaCy backend for `lexnlp.extract.ner` (default backend is NLTK; see below) |
+| `[gliner]` | `gliner2[local]>=2.2` | Optional GLiNER2.5 model for organisations and people, `lexnlp.extract.ner.gliner_backend` (see below) |
 | `[tika]` | `tika>=2.6.0` | Apache Tika document-parsing helpers |
 | `[stanford]` | _(empty)_ | Hooks for callers that ship their own Stanford CoreNLP jars |
 
@@ -154,14 +155,15 @@ Both are wired into CI. See `documentation/docs/source/guides/lossless_segmentat
 for the full API and `development/segmentation_v2_design.rst` for the design notes.
 
 ## New in this branch: `lexnlp.extract.batch`
-Concurrent and Arrow-native extraction helpers that exercise the Python 3.13 feature set declared in `pyproject.toml`:
+Extract from many documents at once, on every CPU core, with one result per document:
 
 ```python
 from lexnlp.extract.batch import extract_batch, annotations_to_dataframe, find_fuzzy_dates
 from lexnlp.extract.en.amounts import get_amount_annotations
 
-# Concurrent batch extraction via ``asyncio.TaskGroup``:
-results = extract_batch(get_amount_annotations, docs, max_workers=8)
+# One document's failure is recorded in its own result and does not stop the others.
+if __name__ == "__main__":  # needed because this starts new processes
+    results = extract_batch(get_amount_annotations, docs, executor="process")
 
 # Convert any iterable of annotations to a PyArrow-backed pandas DataFrame:
 df = annotations_to_dataframe(ann for r in results for ann in r.annotations)
@@ -169,6 +171,11 @@ df = annotations_to_dataframe(ann for r in results for ann in r.annotations)
 # Fuzzy ISO-date matcher built on the ``regex`` 2024+ engine:
 matches = list(find_fuzzy_dates("Shipped 2O24-01-15", max_edits=1))
 ```
+
+Starting the processes takes a few seconds, so use `executor="process"` for work that
+takes longer than that. The default runs in one background thread. Raising `max_workers`
+for threads makes LexNLP's own extractors slower, because they compete for one core; it
+only helps an extractor that waits, for example on a network service.
 
 See `MODERNIZATION_ROADMAP.md` §4.0 for the full design.
 
@@ -198,6 +205,43 @@ The default NLTK backend needs four corpora downloaded once via
 `nltk.download(...)`: `punkt_tab`, `averaged_perceptron_tagger_eng`,
 `maxent_ne_chunker_tab`, `words`. See `MODERNIZATION_ROADMAP.md` §2.0.2
 for why NLTK is the default and how the spaCy substitution shipped.
+
+### People, addresses and places
+
+These need no model and no download. The name and place lists (0.6 MB, from
+Wikidata and GeoNames) come with the package.
+
+```python
+from lexnlp.extract.en.addresses.addresses import get_address_annotations
+from lexnlp.extract.en.entities.nltk_maxent import get_person_annotations, get_place_annotations
+
+for person in get_person_annotations(text):
+    print(person.coords, person.title, person.name)
+for address in get_address_annotations(text):  # US, Canada, UK, Ireland, Australia and Europe
+    print(address.coords, address.street, address.city, address.region, address.postcode, address.country_code)
+for place in get_place_annotations(text):
+    print(place.coords, place.name, place.kind, place.country, place.role)
+```
+
+`role` tells what the contract uses a place for: `governing_law`,
+`incorporation`, `address`, `court` or `other`. `get_persons`, `get_addresses`
+and `get_geopolitical` return the same finds as plain text.
+
+### Names of any party with GLiNER
+
+The company rules need a legal form ("Inc.", "GmbH"). With the `[gliner]`
+extra, a small Apache-2.0 model adds universities, public bodies and
+people, each with its position and score:
+
+```python
+from lexnlp.extract.ner.gliner_backend import extract_names
+
+for name in extract_names(text):
+    print(name.start, name.end, name.text, name.label, name.backend, name.score)
+```
+
+The extra installs PyTorch, and the first call downloads about 300 MB of
+weights. Set `LEXNLP_GLINER_MODEL` to use another model or a local folder.
 
 ## Migrated bundled artifacts: `.pickle` → `.skops`
 

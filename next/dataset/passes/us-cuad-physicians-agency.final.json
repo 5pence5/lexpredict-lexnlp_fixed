@@ -1,0 +1,2480 @@
+{
+ "clauses": [
+  {
+   "id": "c_A",
+   "label": "A",
+   "heading": "AUTHORITY OF AGENCY",
+   "at": "3|A. AUTHORITY"
+  },
+  {
+   "id": "c_A_1",
+   "label": "A.1",
+   "parent": "c_A",
+   "at": "5|1. Solicit"
+  },
+  {
+   "id": "c_A_2",
+   "label": "A.2",
+   "parent": "c_A",
+   "at": "6|2. Produce"
+  },
+  {
+   "id": "c_A_3",
+   "label": "A.3",
+   "parent": "c_A",
+   "at": "7|3. Provide"
+  },
+  {
+   "id": "c_A_4",
+   "label": "A.4",
+   "parent": "c_A",
+   "at": "10|4. To"
+  },
+  {
+   "id": "c_A_5",
+   "label": "A.5",
+   "parent": "c_A",
+   "at": "11|5. In"
+  },
+  {
+   "id": "c_A_6",
+   "label": "A.6",
+   "parent": "c_A",
+   "at": "14|6. Designated"
+  },
+  {
+   "id": "c_A_7",
+   "label": "A.7",
+   "parent": "c_A",
+   "at": "15|7. MICOA"
+  },
+  {
+   "id": "c_A_8",
+   "label": "A.8",
+   "parent": "c_A",
+   "at": "16|8. Agency"
+  },
+  {
+   "id": "c_A_3_a",
+   "label": "A.3.a",
+   "parent": "c_A_3",
+   "at": "8|a. MICOA"
+  },
+  {
+   "id": "c_A_3_b",
+   "label": "A.3.b",
+   "parent": "c_A_3",
+   "at": "9|b. The"
+  },
+  {
+   "id": "c_B",
+   "label": "B",
+   "heading": "MICOA BILLED POLICIES",
+   "at": "19|B. MICOA"
+  },
+  {
+   "id": "c_B_1",
+   "label": "B.1",
+   "parent": "c_B",
+   "at": "21|1. The"
+  },
+  {
+   "id": "c_B_2",
+   "label": "B.2",
+   "parent": "c_B",
+   "at": "23|2. Commissions"
+  },
+  {
+   "id": "c_B_3",
+   "label": "B.3",
+   "parent": "c_B",
+   "at": "24|3. Except"
+  },
+  {
+   "id": "c_B_4",
+   "label": "B.4",
+   "parent": "c_B",
+   "at": "27|4. If"
+  },
+  {
+   "id": "c_B_5",
+   "label": "B.5",
+   "parent": "c_B",
+   "at": "28|5. The"
+  },
+  {
+   "id": "c_C",
+   "label": "C",
+   "heading": "POLICY CANCELLATION",
+   "at": "29|C. POLICY"
+  },
+  {
+   "id": "c_D",
+   "label": "D",
+   "heading": "EXPIRATIONS",
+   "at": "31|D. EXPIRATIONS"
+  },
+  {
+   "id": "c_D_1",
+   "label": "D.1",
+   "parent": "c_D",
+   "at": "32|1. In"
+  },
+  {
+   "id": "c_D_2",
+   "label": "D.2",
+   "parent": "c_D",
+   "at": "35|2. If"
+  },
+  {
+   "id": "c_E",
+   "label": "E",
+   "heading": "AGENCY'S ERRORS AND OMISSION, AND FIDELITY & ELECTRONIC CRIME INSURANCE",
+   "at": "37|E. AGENCY'S"
+  },
+  {
+   "id": "c_F",
+   "label": "F",
+   "heading": "TERMINATION OF AGREEMENT",
+   "at": "40|F. TERMINATION"
+  },
+  {
+   "id": "c_F_1",
+   "label": "F.1",
+   "parent": "c_F",
+   "at": "41|1. This"
+  },
+  {
+   "id": "c_F_1_a",
+   "label": "F.1.a",
+   "parent": "c_F_1",
+   "at": "42|a. Automatically"
+  },
+  {
+   "id": "c_F_1_b",
+   "label": "F.1.b",
+   "parent": "c_F_1",
+   "at": "43|b. Immediately"
+  },
+  {
+   "id": "c_F_2",
+   "label": "F.2",
+   "parent": "c_F",
+   "at": "44|2. This"
+  },
+  {
+   "id": "c_F_3",
+   "label": "F.3",
+   "parent": "c_F",
+   "at": "45|3. If"
+  },
+  {
+   "id": "c_F_4",
+   "label": "F.4",
+   "parent": "c_F",
+   "at": "47|4. All"
+  },
+  {
+   "id": "c_G",
+   "label": "G",
+   "heading": "INDEMNIFICATION",
+   "at": "48|G. INDEMNIFICATION"
+  },
+  {
+   "id": "c_G_1",
+   "label": "G.1",
+   "parent": "c_G",
+   "at": "51|1. MICOA"
+  },
+  {
+   "id": "c_G_2",
+   "label": "G.2",
+   "parent": "c_G",
+   "at": "52|2. Agency"
+  },
+  {
+   "id": "c_G_3",
+   "label": "G.3",
+   "parent": "c_G",
+   "at": "53|3. The"
+  },
+  {
+   "id": "c_G_4",
+   "label": "G.4",
+   "parent": "c_G",
+   "at": "56|4. Neither"
+  },
+  {
+   "id": "c_H",
+   "label": "H",
+   "heading": "POTENTIAL OPPORTUNITIES",
+   "at": "57|H. POTENTIAL"
+  },
+  {
+   "id": "c_H_1",
+   "label": "H.1",
+   "heading": "Other Programs",
+   "parent": "c_H",
+   "at": "58|1. Other"
+  },
+  {
+   "id": "c_H_2",
+   "label": "H.2",
+   "heading": "Territory",
+   "parent": "c_H",
+   "at": "60|2. Territory"
+  },
+  {
+   "id": "c_I",
+   "label": "I",
+   "heading": "MISCELLANEOUS",
+   "at": "61|I. MISCELLANEOUS"
+  },
+  {
+   "id": "c_I_1",
+   "label": "I.1",
+   "heading": "Amendment",
+   "parent": "c_I",
+   "at": "62|1. Amendment"
+  },
+  {
+   "id": "c_I_2",
+   "label": "I.2",
+   "heading": "Non Waiver",
+   "parent": "c_I",
+   "at": "63|2. Non"
+  },
+  {
+   "id": "c_I_3",
+   "label": "I.3",
+   "heading": "Integrated Agreement",
+   "parent": "c_I",
+   "at": "65|3. Integrated"
+  },
+  {
+   "id": "c_I_4",
+   "label": "I.4",
+   "heading": "Independent Contractor",
+   "parent": "c_I",
+   "at": "66|4."
+  },
+  {
+   "id": "c_I_5",
+   "label": "I.5",
+   "heading": "Applicable Law",
+   "parent": "c_I",
+   "at": "67|5. Applicable"
+  },
+  {
+   "id": "c_I_6",
+   "label": "I.6",
+   "heading": "Counterparts",
+   "parent": "c_I",
+   "at": "68|6. Counterparts"
+  },
+  {
+   "id": "c_I_7",
+   "label": "I.7",
+   "heading": "Authority",
+   "parent": "c_I",
+   "at": "70|7. Authority"
+  },
+  {
+   "id": "c_I_8",
+   "label": "I.8",
+   "heading": "Assignment",
+   "parent": "c_I",
+   "at": "71|8. Assignment"
+  },
+  {
+   "id": "c_I_9",
+   "label": "I.9",
+   "heading": "Resolution of Disputes",
+   "parent": "c_I",
+   "at": "72|9. Resolution"
+  },
+  {
+   "id": "c_I_10",
+   "label": "I.10",
+   "heading": "Year 2000 Compliance",
+   "parent": "c_I",
+   "at": "80|10. Year"
+  },
+  {
+   "id": "c_I_9_a",
+   "label": "I.9.a",
+   "parent": "c_I_9",
+   "at": "73|a. There"
+  },
+  {
+   "id": "c_I_9_b",
+   "label": "I.9.b",
+   "parent": "c_I_9",
+   "at": "75|b. The"
+  },
+  {
+   "id": "c_I_9_c",
+   "label": "I.9.c",
+   "parent": "c_I_9",
+   "at": "76|c. Neither"
+  },
+  {
+   "id": "c_I_9_d",
+   "label": "I.9.d",
+   "parent": "c_I_9",
+   "at": "78|d. The"
+  },
+  {
+   "id": "c_I_9_e",
+   "label": "I.9.e",
+   "parent": "c_I_9",
+   "at": "79|e. Either"
+  },
+  {
+   "id": "c_Exhibit_A",
+   "label": "Exhibit A",
+   "heading": "AGENCY AGREEMENT SCHEDULE OF COMMISSIONS AND WRITTEN PREMIUM",
+   "at": "89|EXHIBIT A"
+  },
+  {
+   "id": "c_Nevada_Department_Project_Memorandum",
+   "label": "Nevada Department Project Memorandum",
+   "heading": "NEVADA DEPARTMENT PROJECT MEMORANDUM",
+   "at": "98|NEVADA DEPARTMENT PROJECT MEMORANDUM"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Mutual Insurance Corporation of America",
+   "kind": "company",
+   "role": "MICOA",
+   "aliases": [
+    "MICOA",
+    "MUTUAL INSURANCE CORPORATION OF AMERICA"
+   ],
+   "not_in": [
+    "MICOA AGENCY AGREEMENT"
+   ],
+   "at": "2|Mutual Insurance Corporation of America",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Stratton, Cheeseman & Walsh-Nevada, Inc.",
+   "kind": "company",
+   "role": "Agency",
+   "aliases": [
+    "Agency",
+    "AGENCY",
+    "Agent",
+    "SCW-Nevada, Inc."
+   ],
+   "not_in": [
+    "MICOA AGENCY AGREEMENT",
+    "AGENCY AGREEMENT",
+    "Agency Agreement",
+    "services of an Agency",
+    "independent insurance Agency"
+   ],
+   "at": "2|Stratton, Cheeseman & Walsh-Nevada, Inc.",
+   "note": "'Agent' in A.6 and A.8 is a slip for 'Agency'",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Stratton, Cheeseman & Walsh, Inc.",
+   "kind": "company",
+   "role": "SC&W",
+   "aliases": [
+    "SC&W",
+    "STRATTON, CHEESEMAN & WALSH, INC."
+   ],
+   "at": "97|Stratton, Cheeseman & Walsh, Inc.",
+   "note": "Parent of the Agency, party to the Project Memorandum",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|MICOA",
+   "meaning": "2|Mutual Insurance Corporation of America",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "2|Agency",
+   "meaning": "2|Stratton, Cheeseman & Walsh-Nevada, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "2|Parties",
+   "meaning": "2|Mutual Insurance >> (\"Agency\")"
+  },
+  {
+   "id": "d4",
+   "term": "100#1|SC&W",
+   "meaning": "100|Stratton, Cheeseman & Walsh, Inc.",
+   "party": "p3"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "6|without specific authority from MICOA"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "9|without the approval of MICOA"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "10|when the Agency receives notice of the commencement of any related legal action"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "12|without the written consent of MICOA"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "13|if a particular risk has been submitted to MICOA and MICOA has declined that risk"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "14|upon request from MICOA"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "15|provided that all such expenditures >> in advance"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "16|subject to MICOA's prior written approval >> each proposed subagency"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "24|Except as provided in Section D"
+  },
+  {
+   "id": "x35",
+   "kind": "exception",
+   "at": "24|unless authorized by the Agency"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "26|When the Agency grants such authorization"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "26|provided an appropriate agreement is in place with MICOA"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "27|If this agreement is terminated"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "27|at the Agency's request"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "30|when requested in writing by the insured"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "30|except for those MICOA is not otherwise permitted to cancel"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "32|In the event this Agreement is terminated for any reason"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": "35|If Agency enters into a subagency agreement >> business produced by the subagency"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": "39|doing so on a regular and current basis shall be a precondition to all of Agency's rights under this Agreement",
+   "note": "Applies to all of the Agency's rights; linked to the commission it names"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": "44|subject to any automatic renewal or extension for one year as required by law"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "44|if not otherwise contrary to applicable law or this Agreement"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "45|If the Agency is delinquent >> monies due MICOA"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "47|upon demand"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "51|except to the extent the Agency has caused, compounded, or contributed to such error"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "52|except to the extent MICOA has caused, compounded, or contributed to such error"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "53|upon receiving notice of the commencement of any action related to such liabilities"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "55|If MICOA assumes the defense of any such action"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "55|absent MICOA's advance approval of such expenses"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "56|except at its own risk and expense"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": "56|without the prior written consent of the other"
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": "60|subject to successful negotiation of appropriate agreements separate from this agreement"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "71|upon written notice to Agency"
+  },
+  {
+   "id": "x28",
+   "kind": "exception",
+   "at": "71|without the written permission of MICOA or its successors or assigns"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "72|In the event of any dispute arising out of this Agreement"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "74|If the two arbitrators cannot agree on the selection of a third"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "79|where permitted by the law of Nevada"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "101|Subject to compliance with a detailed budget developed by SC&W and MICOA"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": "117|unless doing so would be impractical"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": "117|in which case"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": 90,
+   "unit": "day",
+   "role": "notice",
+   "at": "17|90 days"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": 30,
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "23|30 business days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": 12,
+   "unit": "month",
+   "role": "period",
+   "at": "33|12 full months"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": "34|60 calendar days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": "34|two-year"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "renewal",
+   "at": "44|one year"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": 120,
+   "unit": "day",
+   "role": "notice",
+   "at": "44|one hundred twenty (120) days"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1999-12-31",
+   "role": "other",
+   "at": "80|December 31, 1999"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1999-05-25",
+   "role": "effective",
+   "at": "82|25th day of May, 1999",
+   "note": "Also the signature date"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "1999-10-01",
+   "role": "effective",
+   "at": "94|10/1/99"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "1999-04-07",
+   "role": "other",
+   "at": "94|4/7/99"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "term",
+   "at": "94|10 years",
+   "note": "Longest the decrease lasts"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "1999-04-07",
+   "role": "agreement",
+   "at": "96|April 7, 1999"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "deadline",
+   "at": "100|July 1999",
+   "note": "No day given"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": "101|two years"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "period",
+   "at": "107|first full year"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "period",
+   "at": "107|second year",
+   "note": "The second year of development, one year long"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "1997-10-01",
+   "role": "effective",
+   "at": "107|October 1, 1997"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": "109#1|two years"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "1999-10-01",
+   "role": "effective",
+   "at": "109|October 1, 1999"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": "109#2|two years"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": "111|two-year"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "term",
+   "at": "111|ten years"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "deadline",
+   "at": "112|ten years"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "value": "1999-04-30",
+   "role": "deadline",
+   "at": "116|April 30, 1999"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "value": "1999-03-25",
+   "role": "deadline",
+   "at": "118|March 25, 1999"
+  },
+  {
+   "id": "t27",
+   "kind": "date",
+   "value": "1999-05-01",
+   "role": "deadline",
+   "at": "118|May 1, 1999"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "value": "1999-06-01",
+   "role": "deadline",
+   "at": "118|June 1, 1999"
+  },
+  {
+   "id": "t29",
+   "kind": "date",
+   "value": "1999-10-01",
+   "role": "deadline",
+   "at": "118|October 1, 1999"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "period",
+   "at": "120|one year"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "5|immediately",
+   "note": "No set time"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "10|promptly",
+   "note": "No set time"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": "17|upon at least 90 days notice"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "18|immediately",
+   "note": "No set time"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "23|the month in which such premiums are received and recorded by MICOA",
+   "at": "23|within 30 business days of the month in which such premiums are received and recorded by MICOA"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "34#1|the termination date",
+   "at": "34|within 60 calendar days after the termination date"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": "34#2|the termination date",
+   "at": "34|for a two-year period following the termination date"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "at": "43|Immediately"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "at": "44|at least one hundred twenty (120) days advance written notice"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "46|immediately",
+   "note": "No set time"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "times": [
+    "t15"
+   ],
+   "at": "101|During the first two years of developing the Nevada distribution system"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "times": [
+    "t16"
+   ],
+   "at": "107|for the first full year of development"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t17"
+   ],
+   "at": "107|for the second year"
+  },
+  {
+   "id": "l13",
+   "relation": "after",
+   "times": [
+    "t19",
+    "t20"
+   ],
+   "at": "109|After the first two years (i.e. after October 1, 1999)"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": "111|for so long as necessary to repay amounts reimbursed by MICOA during the two-year period of development",
+   "times": [
+    "t22"
+   ]
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "times": [
+    "t23"
+   ],
+   "at": "111|for a period of greater than ten years"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "times": [
+    "t24"
+   ],
+   "at": "112|at the end of ten years"
+  },
+  {
+   "id": "l17",
+   "relation": "by",
+   "times": [
+    "t25"
+   ],
+   "at": "116|by April 30, 1999"
+  },
+  {
+   "id": "l18",
+   "relation": "by",
+   "times": [
+    "t26"
+   ],
+   "at": "118|by March 25, 1999"
+  },
+  {
+   "id": "l19",
+   "relation": "by",
+   "times": [
+    "t27"
+   ],
+   "at": "118|by May 1, 1999"
+  },
+  {
+   "id": "l20",
+   "relation": "by",
+   "times": [
+    "t28"
+   ],
+   "at": "118|by June 1, 1999"
+  },
+  {
+   "id": "l21",
+   "relation": "by",
+   "times": [
+    "t29"
+   ],
+   "at": "118|by October 1, 1999"
+  },
+  {
+   "id": "l22",
+   "relation": "during",
+   "times": [
+    "t30"
+   ],
+   "anchor": "120|it is providing such services for MICOA",
+   "at": "120|while it is providing such services for MICOA or for a period of one year thereafter"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "12",
+   "base": "91#1|the annual premium",
+   "role": "commission",
+   "at": "91#1|12%",
+   "note": "New Business Policies"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "12",
+   "base": "91#2|the annual premium",
+   "role": "commission",
+   "at": "91#2|12%",
+   "note": "Renewal Policies"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "1",
+   "role": "commission",
+   "at": "93|1%"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "0.5",
+   "role": "discount",
+   "at": "94|.5%",
+   "note": "A decrease in the commission"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "10000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "94|$10MM"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "price",
+   "at": "33|two times Agency's commissions >> preceding the termination date"
+  },
+  {
+   "id": "a7",
+   "kind": "floor",
+   "value": "1000000",
+   "currency": "USD",
+   "per": "incident",
+   "role": "insurance",
+   "at": "38|$1,000,000"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "20",
+   "base": "103|your total personal benefits and salary",
+   "role": "expenses",
+   "at": "103|20%"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "100",
+   "base": "103|your personal travel expenses incurred with respect to the Nevada office",
+   "role": "expenses",
+   "at": "103|100%"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "100",
+   "base": "107|The above costs",
+   "role": "expenses",
+   "at": "107|100%"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "50",
+   "base": "107|The above costs",
+   "role": "expenses",
+   "at": "107|50%"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "0.5",
+   "base": "109|commissions due SC&W",
+   "role": "discount",
+   "at": "109|0.5%",
+   "note": "A reduction in the commission"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "10000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "111|$10.0 million"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "value": "50",
+   "base": "113|Nevada rent expenses",
+   "role": "share",
+   "at": "113|50/50"
+  },
+  {
+   "id": "a15",
+   "kind": "percent",
+   "value": "12",
+   "role": "commission",
+   "at": "115|12%"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "role": "share",
+   "at": "118#1|one-third",
+   "note": "A fraction, so no value"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "role": "share",
+   "at": "118#2|one-third",
+   "note": "A fraction, so no value"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "role": "share",
+   "at": "118#3|one-third",
+   "note": "A fraction, so no value"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "4|is authorized to",
+   "action": "5|Solicit within the State of Nevada >> from time to time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "4|is authorized to",
+   "action": "6|Produce and deliver certificates of insurance and written binders in accordance with MICOA underwriting requirements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "6|is not authorized to",
+   "action": "6|accept or bind any risk or to otherwise obligate MICOA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "4|is authorized to",
+   "action": "7|Provide all usual and customary services of an Agency on all policies placed with MICOA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": "8|will not be responsible for",
+   "action": "8|Agency expenses including >> expenses whatsoever",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "9|will not",
+   "action": "9|undertake or initiate advertising of any nature in connection with business or policies related to MICOA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "10|report all claims and losses of which the Agency has knowledge",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Printed under 'is authorized to', but worded as a duty"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": "10|properly notify MICOA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Printed under 'is authorized to', but worded as a duty"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "10|shall refrain from",
+   "action": "10|admitting or denying liability >> claim or lawsuit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "12|agrees not to",
+   "action": "12|sell any competing professional liability products in Nevada",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "13#1|may",
+   "action": "13|search appropriate markets for placement of that risk",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "13#2|may",
+   "action": "13|place that risk with another insurance company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "14|will be expected to",
+   "action": "14|participate in MICOA's Nevada Market Managers Group activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "Done by the Agency's representatives"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "14|will be expected to",
+   "action": "14|attend all scheduled meetings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "Done by the Agency's representatives"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "15|will",
+   "action": "15|share on a project basis >> related to Nevada sales",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "16|may",
+   "action": "16|solicit subagencies for appointment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "17#1|shall",
+   "action": "17|stipulate that MICOA >> service to insureds",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "17|may",
+   "action": "17|terminate the subagency at any time without cause",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "A term each subagency appointment must contain; the subagency is not a party"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "18|shall also be required to",
+   "action": "18|submit all proposals immediately and directly to MICOA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "Subagencies are not parties; taken as something the Agency must require of them"
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|be subject to provisions outlined in MICOA's written requirements and forms as they may be implemented by MICOA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Who processes is not named; taken as the Agency"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|be paid to the Agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "note": "Subject to MICOA's deduction of return commissions. Commission rates from Exhibit A",
+   "conditions": [
+    "x37"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "24|shall not",
+   "action": "24|use its records of business >> products or services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x35"
+   ],
+   "note": "Also covers MICOA's affiliates"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|be paid the applicable commission on such sales",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|provide the Agency with a list >> expiration dates",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "28#1|shall",
+   "action": "28|appear on all policies, premium notices, and cancellation notices to policyholders",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "28#2|shall",
+   "action": "28|be provided by MICOA to the Agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|be honored by MICOA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "32#1|agrees to",
+   "action": "32|purchase from Agency >> pursuant to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "32#2|agrees to",
+   "action": "32|sell to MICOA Agency's >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "34|will not",
+   "action": "34|directly or indirectly sell >> termination of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "exemption",
+   "trigger": "35#1|will not",
+   "action": "35|include the purchase of those subagency expirations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "exemption",
+   "trigger": "35#2|will not",
+   "action": "35|include the commissions paid for such business produced by the subagency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "38|will",
+   "action": "38|maintain valid errors >> through an insurer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|contain terms and limits of coverage >> its employees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "39#1|shall",
+   "action": "39|provide MICOA a copy of each policy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Made a precondition to the Agency's rights, including commissions"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": "43|gives detailed written notice to the other of alleged gross and willful misconduct, fraud or material misrepresentation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The agreement ends immediately on the notice",
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "action": "44|giving at least one hundred twenty (120) days advance written notice to the other",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x38",
+    "x17"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "46|may",
+   "action": "46|by written notice to the Agency immediately terminate, suspend or modify any of the provisions of this agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The failed duty to account and pay is not set out as a duty anywhere, so no consequence is recorded"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "46|shall not",
+   "action": "46|be taken by MICOA over minor differences between the records of the Agency and MICOA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "47#2|shall",
+   "action": "47|be returned to MICOA or its representative",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|indemnify and hold Agency harmless against any MICOA act or omission",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "52|shall",
+   "action": "52|indemnify and hold Agency harmless against any act or omission of the Agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "note": "Printed 'hold Agency harmless'; plainly meant to be MICOA"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "53|properly notify one another",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "54|shall be entitled to",
+   "action": "54|participate in any such action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "54|shall be entitled to",
+   "action": "54|in consultation with Agency and its carrier to assume the defense of any such action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "exemption",
+   "trigger": "55|shall not be liable to",
+   "action": "55|the Agency for any legal or other expenses subsequently incurred on the Agency's behalf",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": "56|shall",
+   "action": "56|voluntarily assume any liability",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "note": "'Neither' is printed away from 'shall'"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": "56|shall",
+   "action": "56|make any payment",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "note": "'Neither' is printed away from 'shall'"
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": "56|shall",
+   "action": "56|incur any expense",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "note": "'Neither' is printed away from 'shall'"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "60|agree to",
+   "action": "60|consider, subject to >> beyond Nevada",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x39"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "71#1|may",
+   "action": "71|assign this Agreement to its parent, affiliate, or subsidiary corporations who are licensed insurers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "71|may not",
+   "action": "71#2|assign this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "72|agree to",
+   "action": "72|submit such dispute to arbitration",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "73#1|shall",
+   "action": "73|be three arbitrators",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The size of the panel"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "73#2|shall",
+   "action": "73|be selected by the Agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "73#3|shall",
+   "action": "73|be selected by MICOA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "73#4|shall",
+   "action": "73|be selected by those two arbitrators",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on the two arbitrators, who are not a party"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "74|shall",
+   "action": "74|be requested to appoint the third arbitrator",
+   "conditions": [
+    "x30"
+   ],
+   "note": "Who makes the request is not said"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": "76|shall be entitled to",
+   "action": "76|punitive and/or exemplary damages",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Protects whichever party would have to pay; 'neither' is printed away"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "78#1|shall",
+   "action": "78|be conducted in accordance with >> American Arbitration Association",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "78#2|shall",
+   "action": "78|pay the cost of their arbitrator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "78#2|shall",
+   "action": "78|share equally in the expense of the third arbitrator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "79|may",
+   "action": "79|enter judgment upon the arbitrators' award",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "80|must",
+   "action": "80|at times assure that >> regression data based functions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'at times' is probably 'at all times'"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "81|must",
+   "action": "81|yield date-related functionalities >> four digit year field",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "93|will",
+   "action": "93|receive a 1% commission rate for all lines of business stated above",
+   "bearers": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Owed to appointed agents who are not parties"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "107|are to",
+   "action": "107|be designated and itemized in the preapproved budget",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "note": "Budget is developed by both; SC&W claims the costs"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "107|are to",
+   "action": "107|reimbursed by MICOA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "amounts": [
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "conditions": [
+    "x32"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "108|are the sole responsibility of",
+   "action": "108|All other costs attributable to the normal operation of the Nevada insurance agency site",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "109|will",
+   "action": "109|be borne by SC&W",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "109#1|shall",
+   "action": "109|be repaid",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ],
+   "note": "Repaid through lower commissions or by offset"
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": "111|in no event will",
+   "action": "111|repayment be collected for a period of greater than ten years",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "112|shall",
+   "action": "112|be forgiven by MICOA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "113|will",
+   "action": "113|be shared on a 50/50 basis between MICOA and SC&W",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "amounts": [
+    "a14"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "115#1|will",
+   "action": "115|be paid for both new and renewal physicians liability business",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a15"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "116|should",
+   "action": "116|be finalized",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": "117|may",
+   "action": "117|pay future payments advanced pursuant to this letter on a monthly basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "117|will",
+   "action": "117|be arranged",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "note": "'In which case' means where monthly payment is impractical. Who arranges is not named; taken as the payer"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "118|will",
+   "action": "118|be paid as follows",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l18",
+    "l19",
+    "l20"
+   ],
+   "amounts": [
+    "a16",
+    "a17",
+    "a18"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "118|to be",
+   "action": "118#2|paid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "note": "All other amounts owed under the memorandum"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "119|will include",
+   "action": "119|assisting MICOA with market assessment, distribution, and sales integration into Nevada",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "trigger": "119|agrees not to",
+   "action": "119|serve in a strategic marketing capacity for another insurer in Nevada",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c_Exhibit_A"
+   ],
+   "at": "5|Exhibit A"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c_Exhibit_A"
+   ],
+   "at": "11|Commission Schedule",
+   "note": "Taken to be the schedule in Exhibit A"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c_Exhibit_A"
+   ],
+   "at": "20|Exhibit A"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c_D"
+   ],
+   "at": "24|Section D"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c_D_1"
+   ],
+   "at": "35|subparagraph 1"
+  }
+ ],
+ "consequences": [],
+ "end": "82|Signed and effective",
+ "notes": "The file holds the Agency Agreement, its Exhibit A and a separate letter agreement (Project Memorandum) of 7 April 1999 between MICOA and SC&W. 'You' and 'your' in the letter mean Terrence Walsh of SC&W."
+}

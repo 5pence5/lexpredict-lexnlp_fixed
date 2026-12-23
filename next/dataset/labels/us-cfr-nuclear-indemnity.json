@@ -1,0 +1,3563 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-nuclear-indemnity",
+ "language": "en",
+ "title": "Form of indemnity agreement with nonprofit educational institutions, 10 CFR 140.95",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "indemnity",
+ "split": "test",
+ "group": "cfr-nuclear-indemnity",
+ "publisher": "US Nuclear Regulatory Commission (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title10-vol2/xml/CFR-2026-title10-vol2-part140.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "ef6dd0dd5e4c06142e7d64894a69895297673d957b32b571a8410969f0d8c15c",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "Article I",
+   "at": {
+    "start": 418,
+    "end": 5540,
+    "quote": "Article I\n\nAs used in this agreement,\n\n1. Nuclear reactor, byproduct material, person, source material, special nuclear material, and precautionary evacuation shall have the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission.\n\n2. (a) Nuclear incident means any occurrence including an extraordinary nuclear occurrence or series of occurrences at the location or in the course of transportation causing bodily injury, sickness, disease, or death, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of the radioactive material.\n\n(b) Any occurrence including an extraordinary nuclear occurrence or series of occurrences causing bodily injury, sickness, disease or death, or loss of or damage to property, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of\n\ni. The radioactive material discharged or dispersed from the location over a period of days, weeks, months or longer and also arising out of such properties of other material defined as the radioactive material in any other agreement or agreements entered into by the Commission under subsection 170(c) or (k) of the Act and so discharged or dispersed from the location as defined in any such other agreement; or\n\nii. The radioactive material in the course of transportation and also arising out of such properties of other material defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act as the radioactive material and which is in the course of transportation shall be deemed to be a common occurrence. A common occurrence shall be deemed to constitute a single nuclear incident.\n\n3. Extraordinary nuclear occurrence means an event which the Commission has determined to be an extraordinary nuclear occurrence as defined in the Atomic Energy Act of 1954, as amended.\n\n4. In the course of transportation means in the course of transportation within the United States, or in the course of transportation outside the United States and any other nation, and moving from one person licensed by the Commission to another person licensed by the Commission, including handling or temporary storage incidental thereto, of the radioactive material to the location or from the location provided that:\n\n(a) With respect to transportation of the radioactive material to the location, such transportation is not by predetermination to be interrupted by the removal of the material from the transporting conveyance for any purpose other than the continuation of such transportation to the location or temporary storage incidental thereto;\n\n(b) The transportation of the radioactive material from the location shall be deemed to end when the radioactive material is removed from the transporting conveyance for any purpose other than the continuation of transportation or temporary storage incidental thereto;\n\n(c) In the course of transportation as used in this agreement shall not include transportation of the radioactive material to the location if the material is also in the course of transportation from any other location as defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act.\n\n5. Person indemnified means the licensee and any other person who may be liable for public liability.\n\n6. Public liability means are legal liability arising out of or resulting from a nuclear incident or precautionary evacuation (including all reasonable additional costs incurred by a State, or a political subdivision of a State, in the course of responding to a nuclear incident or precautionary evacuation), except (1) claims under State or Federal Workmen's Compensation Act of employees of persons indemnified who are employed (a) at the location or, if the nuclear incident occurs in the course of transportation of the radioactive material, or the transporting vehicle, and (b) in connection with the licensee's possession, use, or transfer of the radioactive material; (2) claims arising out of an act of war; and (3) claims for loss of, or damage to, or loss of use of (a) property which is located at the location and used in connection with the licensee's possession, use, or transfer of the radioactive material, and (b) if the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle, containers used in such transportation, and the radioactive material.\n\n7. The location means the location described in Item 3 of the Attachment hereto.\n\n8. The radioactive material means source, special nuclear, and byproduct material which (1) is used or to be used in, or is irradiated or to be irradiated by, the nuclear reactor or reactors subject to the license or licenses designated in the Attachment hereto, or (2) which is produced as the result of operation of said reactor(s).\n\n9. United States when used in a geographical sense includes Puerto Rico and all territories and possessions of the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.1",
+   "label": "I.1",
+   "parent": "cI",
+   "at": {
+    "start": 457,
+    "end": 703,
+    "quote": "1. Nuclear reactor, byproduct material, person, source material, special nuclear material, and precautionary evacuation shall have the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.2",
+   "label": "I.2",
+   "parent": "cI",
+   "at": {
+    "start": 705,
+    "end": 2220,
+    "quote": "2. (a) Nuclear incident means any occurrence including an extraordinary nuclear occurrence or series of occurrences at the location or in the course of transportation causing bodily injury, sickness, disease, or death, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of the radioactive material.\n\n(b) Any occurrence including an extraordinary nuclear occurrence or series of occurrences causing bodily injury, sickness, disease or death, or loss of or damage to property, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of\n\ni. The radioactive material discharged or dispersed from the location over a period of days, weeks, months or longer and also arising out of such properties of other material defined as the radioactive material in any other agreement or agreements entered into by the Commission under subsection 170(c) or (k) of the Act and so discharged or dispersed from the location as defined in any such other agreement; or\n\nii. The radioactive material in the course of transportation and also arising out of such properties of other material defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act as the radioactive material and which is in the course of transportation shall be deemed to be a common occurrence. A common occurrence shall be deemed to constitute a single nuclear incident."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.2a",
+   "label": "I.2(a)",
+   "parent": "cI.2",
+   "at": {
+    "start": 708,
+    "end": 1078,
+    "quote": "(a) Nuclear incident means any occurrence including an extraordinary nuclear occurrence or series of occurrences at the location or in the course of transportation causing bodily injury, sickness, disease, or death, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of the radioactive material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.2b",
+   "label": "I.2(b)",
+   "parent": "cI.2",
+   "at": {
+    "start": 1080,
+    "end": 2220,
+    "quote": "(b) Any occurrence including an extraordinary nuclear occurrence or series of occurrences causing bodily injury, sickness, disease or death, or loss of or damage to property, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of\n\ni. The radioactive material discharged or dispersed from the location over a period of days, weeks, months or longer and also arising out of such properties of other material defined as the radioactive material in any other agreement or agreements entered into by the Commission under subsection 170(c) or (k) of the Act and so discharged or dispersed from the location as defined in any such other agreement; or\n\nii. The radioactive material in the course of transportation and also arising out of such properties of other material defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act as the radioactive material and which is in the course of transportation shall be deemed to be a common occurrence. A common occurrence shall be deemed to constitute a single nuclear incident."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.2bi",
+   "label": "I.2(b)(i)",
+   "parent": "cI.2b",
+   "at": {
+    "start": 1385,
+    "end": 1797,
+    "quote": "i. The radioactive material discharged or dispersed from the location over a period of days, weeks, months or longer and also arising out of such properties of other material defined as the radioactive material in any other agreement or agreements entered into by the Commission under subsection 170(c) or (k) of the Act and so discharged or dispersed from the location as defined in any such other agreement; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.2bii",
+   "label": "I.2(b)(ii)",
+   "parent": "cI.2b",
+   "at": {
+    "start": 1799,
+    "end": 2220,
+    "quote": "ii. The radioactive material in the course of transportation and also arising out of such properties of other material defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act as the radioactive material and which is in the course of transportation shall be deemed to be a common occurrence. A common occurrence shall be deemed to constitute a single nuclear incident."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.3",
+   "label": "I.3",
+   "parent": "cI",
+   "at": {
+    "start": 2222,
+    "end": 2407,
+    "quote": "3. Extraordinary nuclear occurrence means an event which the Commission has determined to be an extraordinary nuclear occurrence as defined in the Atomic Energy Act of 1954, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.4",
+   "label": "I.4",
+   "parent": "cI",
+   "at": {
+    "start": 2409,
+    "end": 3768,
+    "quote": "4. In the course of transportation means in the course of transportation within the United States, or in the course of transportation outside the United States and any other nation, and moving from one person licensed by the Commission to another person licensed by the Commission, including handling or temporary storage incidental thereto, of the radioactive material to the location or from the location provided that:\n\n(a) With respect to transportation of the radioactive material to the location, such transportation is not by predetermination to be interrupted by the removal of the material from the transporting conveyance for any purpose other than the continuation of such transportation to the location or temporary storage incidental thereto;\n\n(b) The transportation of the radioactive material from the location shall be deemed to end when the radioactive material is removed from the transporting conveyance for any purpose other than the continuation of transportation or temporary storage incidental thereto;\n\n(c) In the course of transportation as used in this agreement shall not include transportation of the radioactive material to the location if the material is also in the course of transportation from any other location as defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.4a",
+   "label": "I.4(a)",
+   "parent": "cI.4",
+   "at": {
+    "start": 2832,
+    "end": 3164,
+    "quote": "(a) With respect to transportation of the radioactive material to the location, such transportation is not by predetermination to be interrupted by the removal of the material from the transporting conveyance for any purpose other than the continuation of such transportation to the location or temporary storage incidental thereto;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.4b",
+   "label": "I.4(b)",
+   "parent": "cI.4",
+   "at": {
+    "start": 3166,
+    "end": 3434,
+    "quote": "(b) The transportation of the radioactive material from the location shall be deemed to end when the radioactive material is removed from the transporting conveyance for any purpose other than the continuation of transportation or temporary storage incidental thereto;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.4c",
+   "label": "I.4(c)",
+   "parent": "cI.4",
+   "at": {
+    "start": 3436,
+    "end": 3768,
+    "quote": "(c) In the course of transportation as used in this agreement shall not include transportation of the radioactive material to the location if the material is also in the course of transportation from any other location as defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.5",
+   "label": "I.5",
+   "parent": "cI",
+   "at": {
+    "start": 3770,
+    "end": 3871,
+    "quote": "5. Person indemnified means the licensee and any other person who may be liable for public liability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.6",
+   "label": "I.6",
+   "parent": "cI",
+   "at": {
+    "start": 3873,
+    "end": 4991,
+    "quote": "6. Public liability means are legal liability arising out of or resulting from a nuclear incident or precautionary evacuation (including all reasonable additional costs incurred by a State, or a political subdivision of a State, in the course of responding to a nuclear incident or precautionary evacuation), except (1) claims under State or Federal Workmen's Compensation Act of employees of persons indemnified who are employed (a) at the location or, if the nuclear incident occurs in the course of transportation of the radioactive material, or the transporting vehicle, and (b) in connection with the licensee's possession, use, or transfer of the radioactive material; (2) claims arising out of an act of war; and (3) claims for loss of, or damage to, or loss of use of (a) property which is located at the location and used in connection with the licensee's possession, use, or transfer of the radioactive material, and (b) if the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle, containers used in such transportation, and the radioactive material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.61",
+   "label": "I.6(1)",
+   "parent": "cI.6",
+   "at": {
+    "start": 4189,
+    "end": 4547,
+    "quote": "(1) claims under State or Federal Workmen's Compensation Act of employees of persons indemnified who are employed (a) at the location or, if the nuclear incident occurs in the course of transportation of the radioactive material, or the transporting vehicle, and (b) in connection with the licensee's possession, use, or transfer of the radioactive material;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.61a",
+   "label": "I.6(1)(a)",
+   "parent": "cI.61",
+   "at": {
+    "start": 4303,
+    "end": 4451,
+    "quote": "(a) at the location or, if the nuclear incident occurs in the course of transportation of the radioactive material, or the transporting vehicle, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.61b",
+   "label": "I.6(1)(b)",
+   "parent": "cI.61",
+   "at": {
+    "start": 4452,
+    "end": 4547,
+    "quote": "(b) in connection with the licensee's possession, use, or transfer of the radioactive material;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.62",
+   "label": "I.6(2)",
+   "parent": "cI.6",
+   "at": {
+    "start": 4548,
+    "end": 4592,
+    "quote": "(2) claims arising out of an act of war; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.63",
+   "label": "I.6(3)",
+   "parent": "cI.6",
+   "at": {
+    "start": 4593,
+    "end": 4991,
+    "quote": "(3) claims for loss of, or damage to, or loss of use of (a) property which is located at the location and used in connection with the licensee's possession, use, or transfer of the radioactive material, and (b) if the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle, containers used in such transportation, and the radioactive material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.63a",
+   "label": "I.6(3)(a)",
+   "parent": "cI.63",
+   "at": {
+    "start": 4649,
+    "end": 4799,
+    "quote": "(a) property which is located at the location and used in connection with the licensee's possession, use, or transfer of the radioactive material, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.63b",
+   "label": "I.6(3)(b)",
+   "parent": "cI.63",
+   "at": {
+    "start": 4800,
+    "end": 4991,
+    "quote": "(b) if the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle, containers used in such transportation, and the radioactive material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.7",
+   "label": "I.7",
+   "parent": "cI",
+   "at": {
+    "start": 4993,
+    "end": 5073,
+    "quote": "7. The location means the location described in Item 3 of the Attachment hereto."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.8",
+   "label": "I.8",
+   "parent": "cI",
+   "at": {
+    "start": 5075,
+    "end": 5409,
+    "quote": "8. The radioactive material means source, special nuclear, and byproduct material which (1) is used or to be used in, or is irradiated or to be irradiated by, the nuclear reactor or reactors subject to the license or licenses designated in the Attachment hereto, or (2) which is produced as the result of operation of said reactor(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.81",
+   "label": "I.8(1)",
+   "parent": "cI.8",
+   "at": {
+    "start": 5163,
+    "end": 5340,
+    "quote": "(1) is used or to be used in, or is irradiated or to be irradiated by, the nuclear reactor or reactors subject to the license or licenses designated in the Attachment hereto, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.82",
+   "label": "I.8(2)",
+   "parent": "cI.8",
+   "at": {
+    "start": 5341,
+    "end": 5409,
+    "quote": "(2) which is produced as the result of operation of said reactor(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.9",
+   "label": "I.9",
+   "parent": "cI",
+   "at": {
+    "start": 5411,
+    "end": 5540,
+    "quote": "9. United States when used in a geographical sense includes Puerto Rico and all territories and possessions of the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII",
+   "label": "Article II",
+   "at": {
+    "start": 5542,
+    "end": 9359,
+    "quote": "Article II\n\n1. Any obligations of the licensee under subsection 53e(8) of the Act to indemnify the United States and the Commission from public liability shall not in the aggregate exceed $250,000 with respect to any nuclear incident.\n\n2. With respect to any extraordinary nuclear occurrence to which this agreement applies, the Commission, and the licensee on behalf of itself and other persons indemnified, insofar as their interests appear, each agree to waive:\n\n(a) Any issue or defense as to the conduct of the claimant or fault of persons indemnified, including, but not limited to\n\n(1) Negligence;\n\n(2) Contributory negligence;\n\n(3) Assumption of the risk;\n\n(4) Unforeseeable intervening causes, whether involving the conduct of a third person or an act of God.\n\nAs used herein, conduct of the claimant includes conduct of persons through whom the claimant derives his cause of action;\n\n(b) Any issue or defense as to charitable or governmental immunity:\n\n(c) Any issue or defense based on any statute of limitations if suit is instituted within 3 years from the date on which the claimant first knew, or reasonably could have known, of his injury or damage and the cause thereof.\n\nThe waiver of any such issue or defense shall be effective regardless of whether such issue or defense may otherwise be deemed jurisdictional or relating to an element in the cause of action. The waivers shall be judicially enforceable in accordance with their terms by the claimant against the person indemnified.\n\n3. The waivers set forth in paragraph 2 of this article:\n\n(a) Shall not preclude a defense based upon a failure to take reasonable steps to mitigate damages;\n\n(b) Shall not apply to injury or damage to a claimant or to a claimant's property which is intentionally sustained by the claimant or which results from a nuclear incident intentionally and wrongfully caused by the claimant;\n\n(c) Shall not apply to injury to a claimant who is employed at the site of and in connection with the activity where the extraordinary nuclear occurrence takes place if benefits therefor are either payable or required to be provided under any workmen's compensation or occupational disease law: Provided, however, That with respect to an extraordinary nuclear occurrence occurring at the facility, a claimant who is employed at the facility in connection with the construction of a nuclear reactor with respect to which no operating license has been issued by the Nuclear Regulatory Commission shall not be considered as employed in connection with the activity where the extraordinary nuclear occurrence takes place if:\n\n(1) The claimant is employed exclusively in connection with the construction of a nuclear reactor, including all related equipment and installations at the facility, and\n\n(2) No operating license has been issued by the NRC with respect to the nuclear reactor, and\n\n(3) The claimant is not employed in connection with the possession, storage, use, or transfer of nuclear material at the facility;\n\n(d) Shall not apply to any claim for punitive or exemplary damages, provided, with respect to any claim for wrongful death under any State law which provides for damages only punitive in nature, this exclusion does not apply to the extent that the claimant has sustained actual damages, measured by the pecuniary injuries resulting from such death but not to exceed the maximum amount otherwise recoverable under such law;\n\n(e) Shall be effective only with respect to those obligations set forth in this agreement;\n\n(f) Shall not apply to, or prejudice the prosecution or defense of, any claim or portion of claim which is not within the protection afforded under (1) the limit of liability provisions under subsection 170(e) of the Atomic Energy Act of 1954, as amended, and (b) the terms of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.1",
+   "label": "II.1",
+   "parent": "cII",
+   "at": {
+    "start": 5554,
+    "end": 5776,
+    "quote": "1. Any obligations of the licensee under subsection 53e(8) of the Act to indemnify the United States and the Commission from public liability shall not in the aggregate exceed $250,000 with respect to any nuclear incident."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2",
+   "label": "II.2",
+   "parent": "cII",
+   "at": {
+    "start": 5778,
+    "end": 7045,
+    "quote": "2. With respect to any extraordinary nuclear occurrence to which this agreement applies, the Commission, and the licensee on behalf of itself and other persons indemnified, insofar as their interests appear, each agree to waive:\n\n(a) Any issue or defense as to the conduct of the claimant or fault of persons indemnified, including, but not limited to\n\n(1) Negligence;\n\n(2) Contributory negligence;\n\n(3) Assumption of the risk;\n\n(4) Unforeseeable intervening causes, whether involving the conduct of a third person or an act of God.\n\nAs used herein, conduct of the claimant includes conduct of persons through whom the claimant derives his cause of action;\n\n(b) Any issue or defense as to charitable or governmental immunity:\n\n(c) Any issue or defense based on any statute of limitations if suit is instituted within 3 years from the date on which the claimant first knew, or reasonably could have known, of his injury or damage and the cause thereof.\n\nThe waiver of any such issue or defense shall be effective regardless of whether such issue or defense may otherwise be deemed jurisdictional or relating to an element in the cause of action. The waivers shall be judicially enforceable in accordance with their terms by the claimant against the person indemnified."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2a",
+   "label": "II.2(a)",
+   "parent": "cII.2",
+   "at": {
+    "start": 6008,
+    "end": 6434,
+    "quote": "(a) Any issue or defense as to the conduct of the claimant or fault of persons indemnified, including, but not limited to\n\n(1) Negligence;\n\n(2) Contributory negligence;\n\n(3) Assumption of the risk;\n\n(4) Unforeseeable intervening causes, whether involving the conduct of a third person or an act of God.\n\nAs used herein, conduct of the claimant includes conduct of persons through whom the claimant derives his cause of action;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2a1",
+   "label": "II.2(a)(1)",
+   "parent": "cII.2a",
+   "at": {
+    "start": 6131,
+    "end": 6146,
+    "quote": "(1) Negligence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2a2",
+   "label": "II.2(a)(2)",
+   "parent": "cII.2a",
+   "at": {
+    "start": 6148,
+    "end": 6176,
+    "quote": "(2) Contributory negligence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2a3",
+   "label": "II.2(a)(3)",
+   "parent": "cII.2a",
+   "at": {
+    "start": 6178,
+    "end": 6205,
+    "quote": "(3) Assumption of the risk;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2a4",
+   "label": "II.2(a)(4)",
+   "parent": "cII.2a",
+   "at": {
+    "start": 6207,
+    "end": 6434,
+    "quote": "(4) Unforeseeable intervening causes, whether involving the conduct of a third person or an act of God.\n\nAs used herein, conduct of the claimant includes conduct of persons through whom the claimant derives his cause of action;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2b",
+   "label": "II.2(b)",
+   "parent": "cII.2",
+   "at": {
+    "start": 6436,
+    "end": 6503,
+    "quote": "(b) Any issue or defense as to charitable or governmental immunity:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.2c",
+   "label": "II.2(c)",
+   "parent": "cII.2",
+   "at": {
+    "start": 6505,
+    "end": 7045,
+    "quote": "(c) Any issue or defense based on any statute of limitations if suit is instituted within 3 years from the date on which the claimant first knew, or reasonably could have known, of his injury or damage and the cause thereof.\n\nThe waiver of any such issue or defense shall be effective regardless of whether such issue or defense may otherwise be deemed jurisdictional or relating to an element in the cause of action. The waivers shall be judicially enforceable in accordance with their terms by the claimant against the person indemnified."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3",
+   "label": "II.3",
+   "parent": "cII",
+   "at": {
+    "start": 7047,
+    "end": 9359,
+    "quote": "3. The waivers set forth in paragraph 2 of this article:\n\n(a) Shall not preclude a defense based upon a failure to take reasonable steps to mitigate damages;\n\n(b) Shall not apply to injury or damage to a claimant or to a claimant's property which is intentionally sustained by the claimant or which results from a nuclear incident intentionally and wrongfully caused by the claimant;\n\n(c) Shall not apply to injury to a claimant who is employed at the site of and in connection with the activity where the extraordinary nuclear occurrence takes place if benefits therefor are either payable or required to be provided under any workmen's compensation or occupational disease law: Provided, however, That with respect to an extraordinary nuclear occurrence occurring at the facility, a claimant who is employed at the facility in connection with the construction of a nuclear reactor with respect to which no operating license has been issued by the Nuclear Regulatory Commission shall not be considered as employed in connection with the activity where the extraordinary nuclear occurrence takes place if:\n\n(1) The claimant is employed exclusively in connection with the construction of a nuclear reactor, including all related equipment and installations at the facility, and\n\n(2) No operating license has been issued by the NRC with respect to the nuclear reactor, and\n\n(3) The claimant is not employed in connection with the possession, storage, use, or transfer of nuclear material at the facility;\n\n(d) Shall not apply to any claim for punitive or exemplary damages, provided, with respect to any claim for wrongful death under any State law which provides for damages only punitive in nature, this exclusion does not apply to the extent that the claimant has sustained actual damages, measured by the pecuniary injuries resulting from such death but not to exceed the maximum amount otherwise recoverable under such law;\n\n(e) Shall be effective only with respect to those obligations set forth in this agreement;\n\n(f) Shall not apply to, or prejudice the prosecution or defense of, any claim or portion of claim which is not within the protection afforded under (1) the limit of liability provisions under subsection 170(e) of the Atomic Energy Act of 1954, as amended, and (b) the terms of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3a",
+   "label": "II.3(a)",
+   "parent": "cII.3",
+   "at": {
+    "start": 7105,
+    "end": 7204,
+    "quote": "(a) Shall not preclude a defense based upon a failure to take reasonable steps to mitigate damages;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3b",
+   "label": "II.3(b)",
+   "parent": "cII.3",
+   "at": {
+    "start": 7206,
+    "end": 7430,
+    "quote": "(b) Shall not apply to injury or damage to a claimant or to a claimant's property which is intentionally sustained by the claimant or which results from a nuclear incident intentionally and wrongfully caused by the claimant;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3c",
+   "label": "II.3(c)",
+   "parent": "cII.3",
+   "at": {
+    "start": 7432,
+    "end": 8549,
+    "quote": "(c) Shall not apply to injury to a claimant who is employed at the site of and in connection with the activity where the extraordinary nuclear occurrence takes place if benefits therefor are either payable or required to be provided under any workmen's compensation or occupational disease law: Provided, however, That with respect to an extraordinary nuclear occurrence occurring at the facility, a claimant who is employed at the facility in connection with the construction of a nuclear reactor with respect to which no operating license has been issued by the Nuclear Regulatory Commission shall not be considered as employed in connection with the activity where the extraordinary nuclear occurrence takes place if:\n\n(1) The claimant is employed exclusively in connection with the construction of a nuclear reactor, including all related equipment and installations at the facility, and\n\n(2) No operating license has been issued by the NRC with respect to the nuclear reactor, and\n\n(3) The claimant is not employed in connection with the possession, storage, use, or transfer of nuclear material at the facility;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3c1",
+   "label": "II.3(c)(1)",
+   "parent": "cII.3c",
+   "at": {
+    "start": 8154,
+    "end": 8323,
+    "quote": "(1) The claimant is employed exclusively in connection with the construction of a nuclear reactor, including all related equipment and installations at the facility, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3c2",
+   "label": "II.3(c)(2)",
+   "parent": "cII.3c",
+   "at": {
+    "start": 8325,
+    "end": 8417,
+    "quote": "(2) No operating license has been issued by the NRC with respect to the nuclear reactor, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3c3",
+   "label": "II.3(c)(3)",
+   "parent": "cII.3c",
+   "at": {
+    "start": 8419,
+    "end": 8549,
+    "quote": "(3) The claimant is not employed in connection with the possession, storage, use, or transfer of nuclear material at the facility;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3d",
+   "label": "II.3(d)",
+   "parent": "cII.3",
+   "at": {
+    "start": 8551,
+    "end": 8973,
+    "quote": "(d) Shall not apply to any claim for punitive or exemplary damages, provided, with respect to any claim for wrongful death under any State law which provides for damages only punitive in nature, this exclusion does not apply to the extent that the claimant has sustained actual damages, measured by the pecuniary injuries resulting from such death but not to exceed the maximum amount otherwise recoverable under such law;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3e",
+   "label": "II.3(e)",
+   "parent": "cII.3",
+   "at": {
+    "start": 8975,
+    "end": 9065,
+    "quote": "(e) Shall be effective only with respect to those obligations set forth in this agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3f",
+   "label": "II.3(f)",
+   "parent": "cII.3",
+   "at": {
+    "start": 9067,
+    "end": 9359,
+    "quote": "(f) Shall not apply to, or prejudice the prosecution or defense of, any claim or portion of claim which is not within the protection afforded under (1) the limit of liability provisions under subsection 170(e) of the Atomic Energy Act of 1954, as amended, and (b) the terms of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3f1",
+   "label": "II.3(f)(1)",
+   "parent": "cII.3f",
+   "at": {
+    "start": 9215,
+    "end": 9326,
+    "quote": "(1) the limit of liability provisions under subsection 170(e) of the Atomic Energy Act of 1954, as amended, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cII.3fb",
+   "label": "II.3(f)(b)",
+   "parent": "cII.3f",
+   "at": {
+    "start": 9327,
+    "end": 9359,
+    "quote": "(b) the terms of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII",
+   "label": "Article III",
+   "at": {
+    "start": 9361,
+    "end": 12838,
+    "quote": "Article III\n\n1. The Commission undertakes and agrees to indemnify and hold harmless the licensee and other persons indemnified, as their interest may appear, from public liability.\n\n2. With respect to damage caused by a nuclear incident to property of any person legally liable for the nuclear incident, the Commission agrees to pay to such person those sums which such person would have been obligated to pay if such property had belonged to another; provided, that the obligation of the Commission under this paragraph 2 does not apply with respect to:\n\n(a) Property which is located at the location and used in connection with the licensee's possession, use or transfer of the radioactive material;\n\n(b) Property damage due to the neglect of the person indemnified to use all reasonable means to save and preserve the property after knowledge of a nuclear incident;\n\n(c) If the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle and containers used in such transportation;\n\n(d) The radioactive material.\n\n3. [Reserved]\n\n4. (a) The obligations of the Commission under this agreement shall apply only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed $250,000.\n\n(b) With respect to a common occurrence, the obligations of the Commission under this agreement shall apply only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed whichever of the following is lower: (1) The sum of the amounts of financial protection established under all applicable agreements; or (2) an amount equal to the sum of $200,000,000 and the amount available as secondary financial protection. As used in this Article applicable agreements means each agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act in which agreement the nuclear incident is defined as a common occurrence.\n\n5. The obligations of the Commission under this agreement shall apply only with respect to nuclear incidents occurring during the term of this agreement.\n\n6. The obligations of the Commission under this and all other agreements and contracts to which the Commission is a party shall not with respect to any nuclear incident, in the aggregate exceed which ever of the following is the lower: (a) $500,000,000 or (b) with respect to a common occurrence, $560,000,000 less the sum of the amounts of financial protection established under all applicable agreements.\n\n7. If the licensee is immune from public liability because it is a state agency, the Commission shall make payments under the agreement in the same manner and to the same extent as the Commission would be required to do if the licensee were not such a state agency.\n\n8. The obligations of the Commission under this agreement, except to the licensee for damage to property of the licensee, shall not be affected by any failure on the part of the licensee to fulfill its obligations under this agreement. Bankruptcy or insolvency of the licensee or any other person indemnified or of the estate of the licensee or any other person indemnified shall not relieve the Commission of any of its obligations hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.1",
+   "label": "III.1",
+   "parent": "cIII",
+   "at": {
+    "start": 9374,
+    "end": 9541,
+    "quote": "1. The Commission undertakes and agrees to indemnify and hold harmless the licensee and other persons indemnified, as their interest may appear, from public liability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.2",
+   "label": "III.2",
+   "parent": "cIII",
+   "at": {
+    "start": 9543,
+    "end": 10426,
+    "quote": "2. With respect to damage caused by a nuclear incident to property of any person legally liable for the nuclear incident, the Commission agrees to pay to such person those sums which such person would have been obligated to pay if such property had belonged to another; provided, that the obligation of the Commission under this paragraph 2 does not apply with respect to:\n\n(a) Property which is located at the location and used in connection with the licensee's possession, use or transfer of the radioactive material;\n\n(b) Property damage due to the neglect of the person indemnified to use all reasonable means to save and preserve the property after knowledge of a nuclear incident;\n\n(c) If the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle and containers used in such transportation;\n\n(d) The radioactive material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.2a",
+   "label": "III.2(a)",
+   "parent": "cIII.2",
+   "at": {
+    "start": 9917,
+    "end": 10062,
+    "quote": "(a) Property which is located at the location and used in connection with the licensee's possession, use or transfer of the radioactive material;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.2b",
+   "label": "III.2(b)",
+   "parent": "cIII.2",
+   "at": {
+    "start": 10064,
+    "end": 10229,
+    "quote": "(b) Property damage due to the neglect of the person indemnified to use all reasonable means to save and preserve the property after knowledge of a nuclear incident;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.2c",
+   "label": "III.2(c)",
+   "parent": "cIII.2",
+   "at": {
+    "start": 10231,
+    "end": 10395,
+    "quote": "(c) If the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle and containers used in such transportation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.2d",
+   "label": "III.2(d)",
+   "parent": "cIII.2",
+   "at": {
+    "start": 10397,
+    "end": 10426,
+    "quote": "(d) The radioactive material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.3",
+   "label": "III.3",
+   "parent": "cIII",
+   "at": {
+    "start": 10428,
+    "end": 10441,
+    "quote": "3. [Reserved]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.4",
+   "label": "III.4",
+   "parent": "cIII",
+   "at": {
+    "start": 10443,
+    "end": 11563,
+    "quote": "4. (a) The obligations of the Commission under this agreement shall apply only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed $250,000.\n\n(b) With respect to a common occurrence, the obligations of the Commission under this agreement shall apply only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed whichever of the following is lower: (1) The sum of the amounts of financial protection established under all applicable agreements; or (2) an amount equal to the sum of $200,000,000 and the amount available as secondary financial protection. As used in this Article applicable agreements means each agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act in which agreement the nuclear incident is defined as a common occurrence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.4a",
+   "label": "III.4(a)",
+   "parent": "cIII.4",
+   "at": {
+    "start": 10446,
+    "end": 10758,
+    "quote": "(a) The obligations of the Commission under this agreement shall apply only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed $250,000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.4b",
+   "label": "III.4(b)",
+   "parent": "cIII.4",
+   "at": {
+    "start": 10760,
+    "end": 11563,
+    "quote": "(b) With respect to a common occurrence, the obligations of the Commission under this agreement shall apply only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed whichever of the following is lower: (1) The sum of the amounts of financial protection established under all applicable agreements; or (2) an amount equal to the sum of $200,000,000 and the amount available as secondary financial protection. As used in this Article applicable agreements means each agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act in which agreement the nuclear incident is defined as a common occurrence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.4b1",
+   "label": "III.4(b)(1)",
+   "parent": "cIII.4b",
+   "at": {
+    "start": 11137,
+    "end": 11235,
+    "quote": "(1) The sum of the amounts of financial protection established under all applicable agreements; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.4b2",
+   "label": "III.4(b)(2)",
+   "parent": "cIII.4b",
+   "at": {
+    "start": 11236,
+    "end": 11563,
+    "quote": "(2) an amount equal to the sum of $200,000,000 and the amount available as secondary financial protection. As used in this Article applicable agreements means each agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act in which agreement the nuclear incident is defined as a common occurrence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.5",
+   "label": "III.5",
+   "parent": "cIII",
+   "at": {
+    "start": 11565,
+    "end": 11718,
+    "quote": "5. The obligations of the Commission under this agreement shall apply only with respect to nuclear incidents occurring during the term of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.6",
+   "label": "III.6",
+   "parent": "cIII",
+   "at": {
+    "start": 11720,
+    "end": 12126,
+    "quote": "6. The obligations of the Commission under this and all other agreements and contracts to which the Commission is a party shall not with respect to any nuclear incident, in the aggregate exceed which ever of the following is the lower: (a) $500,000,000 or (b) with respect to a common occurrence, $560,000,000 less the sum of the amounts of financial protection established under all applicable agreements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.6a",
+   "label": "III.6(a)",
+   "parent": "cIII.6",
+   "at": {
+    "start": 11956,
+    "end": 11975,
+    "quote": "(a) $500,000,000 or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.6b",
+   "label": "III.6(b)",
+   "parent": "cIII.6",
+   "at": {
+    "start": 11976,
+    "end": 12126,
+    "quote": "(b) with respect to a common occurrence, $560,000,000 less the sum of the amounts of financial protection established under all applicable agreements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.7",
+   "label": "III.7",
+   "parent": "cIII",
+   "at": {
+    "start": 12128,
+    "end": 12393,
+    "quote": "7. If the licensee is immune from public liability because it is a state agency, the Commission shall make payments under the agreement in the same manner and to the same extent as the Commission would be required to do if the licensee were not such a state agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII.8",
+   "label": "III.8",
+   "parent": "cIII",
+   "at": {
+    "start": 12395,
+    "end": 12838,
+    "quote": "8. The obligations of the Commission under this agreement, except to the licensee for damage to property of the licensee, shall not be affected by any failure on the part of the licensee to fulfill its obligations under this agreement. Bankruptcy or insolvency of the licensee or any other person indemnified or of the estate of the licensee or any other person indemnified shall not relieve the Commission of any of its obligations hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIV",
+   "label": "Article IV",
+   "at": {
+    "start": 12840,
+    "end": 14120,
+    "quote": "Article IV\n\n1. When the Commission determines that the United States will probably be required to make indemnity payments under the provisions of this agreement, the Commission shall have the right to collaborate with the licensee and other persons indemnified in the settlement and defense of any claim including such legal costs of the licensee as are approved by the Commission and shall have the right (a) to require the prior approval of the Commission for the settlement or payment of any claim or action asserted against the licensee or other person indemnified for public liability or damage to property of persons legally liable for the nuclear incident which claim or action the licensee or the Commission may be required to indemnify under this agreement; and (b) to appear through the Attorney General of the United States on behalf of the licensee or other person indemnified, take charge of such action or defend any such action. If the settlement or defense of any such action or claim is undertaken by the Commission, the licensee shall furnish all reasonable assistance in effecting a settlement or asserting a defense.\n\n2. Neither this agreement nor any interest therein nor claim thereunder may be assigned or transferred without the approval of the Commission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIV.1",
+   "label": "IV.1",
+   "parent": "cIV",
+   "at": {
+    "start": 12852,
+    "end": 13976,
+    "quote": "1. When the Commission determines that the United States will probably be required to make indemnity payments under the provisions of this agreement, the Commission shall have the right to collaborate with the licensee and other persons indemnified in the settlement and defense of any claim including such legal costs of the licensee as are approved by the Commission and shall have the right (a) to require the prior approval of the Commission for the settlement or payment of any claim or action asserted against the licensee or other person indemnified for public liability or damage to property of persons legally liable for the nuclear incident which claim or action the licensee or the Commission may be required to indemnify under this agreement; and (b) to appear through the Attorney General of the United States on behalf of the licensee or other person indemnified, take charge of such action or defend any such action. If the settlement or defense of any such action or claim is undertaken by the Commission, the licensee shall furnish all reasonable assistance in effecting a settlement or asserting a defense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIV.1a",
+   "label": "IV.1(a)",
+   "parent": "cIV.1",
+   "at": {
+    "start": 13246,
+    "end": 13610,
+    "quote": "(a) to require the prior approval of the Commission for the settlement or payment of any claim or action asserted against the licensee or other person indemnified for public liability or damage to property of persons legally liable for the nuclear incident which claim or action the licensee or the Commission may be required to indemnify under this agreement; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIV.1b",
+   "label": "IV.1(b)",
+   "parent": "cIV.1",
+   "at": {
+    "start": 13611,
+    "end": 13976,
+    "quote": "(b) to appear through the Attorney General of the United States on behalf of the licensee or other person indemnified, take charge of such action or defend any such action. If the settlement or defense of any such action or claim is undertaken by the Commission, the licensee shall furnish all reasonable assistance in effecting a settlement or asserting a defense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIV.2",
+   "label": "IV.2",
+   "parent": "cIV",
+   "at": {
+    "start": 13978,
+    "end": 14120,
+    "quote": "2. Neither this agreement nor any interest therein nor claim thereunder may be assigned or transferred without the approval of the Commission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cV",
+   "label": "Article V",
+   "at": {
+    "start": 14122,
+    "end": 14374,
+    "quote": "Article V\n\nThe parties agree that they will enter into appropriate amendments of this agreement to the extent that such amendments are required pursuant to the Atomic Energy Act of 1954, as amended, or licenses, regulations or orders of the Commission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cVI",
+   "label": "Article VI",
+   "at": {
+    "start": 14376,
+    "end": 14532,
+    "quote": "Article VI\n\nThe licensee agrees to pay to the Commission such fees as are established by the Commission pursuant to regulations or orders of the Commission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII",
+   "label": "Article VII",
+   "at": {
+    "start": 14534,
+    "end": 15428,
+    "quote": "Article VII\n\nThe term of this agreement shall commence as of the date and time specified in Item 4 of the Attachment and shall terminate at the time of expiration of that license specified in Item 2 of the Attachment, which is the last to expire; provided that, except as may otherwise be provided in applicable regulations or orders of the Commission, the term of this agreement shall not terminate until all the radioactive material has been removed from the location and transportation of the radioactive material from the location has ended as defined in subparagraph 4(b), Article I. Termination of the term of this agreement shall not affect any obligation of the licensee or any obligation of the Commission under this agreement with respect to any nuclear incident occurring during the term of this agreement.\n\nUnited States Nuclear Regulatory Commission\n\nIndemnity Agreement No. E-____"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAt",
+   "label": "Attachment",
+   "at": {
+    "start": 15430,
+    "end": 15780,
+    "quote": "attachment\n\nItem 1—Licensee __________________________\n\nAddress __________________________\n\nItem 2—License number or numbers ______\n\nItem 3—Location __________________________\n\nItem 4—The indemnity agreement designated above, of which this Attachment is a part, is effective as of ______ m., on the ______________ day of ____________________, 19____."
+   },
+   "note": "The two title lines above it (units 73 and 74) belong with the Attachment",
+   "found_by": "a"
+  },
+  {
+   "id": "cAt1",
+   "label": "Attachment Item 1",
+   "heading": "Licensee",
+   "parent": "cAt",
+   "at": {
+    "start": 15442,
+    "end": 15520,
+    "quote": "Item 1—Licensee __________________________\n\nAddress __________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAt2",
+   "label": "Attachment Item 2",
+   "heading": "License number or numbers",
+   "parent": "cAt",
+   "at": {
+    "start": 15522,
+    "end": 15561,
+    "quote": "Item 2—License number or numbers ______"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAt3",
+   "label": "Attachment Item 3",
+   "heading": "Location",
+   "parent": "cAt",
+   "at": {
+    "start": 15563,
+    "end": 15605,
+    "quote": "Item 3—Location __________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAt4",
+   "label": "Attachment Item 4",
+   "parent": "cAt",
+   "at": {
+    "start": 15607,
+    "end": 15780,
+    "quote": "Item 4—The indemnity agreement designated above, of which this Attachment is a part, is effective as of ______ m., on the ______________ day of ____________________, 19____."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "licensee",
+   "kind": "company",
+   "role": "licensee",
+   "aliases": [
+    "Licensee"
+   ],
+   "at": {
+    "start": 195,
+    "end": 203,
+    "quote": "licensee"
+   },
+   "note": "Name is blank; the form is for nonprofit educational institutions",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 195,
+     "end": 203,
+     "quote": "licensee"
+    },
+    {
+     "start": 3802,
+     "end": 3810,
+     "quote": "licensee"
+    },
+    {
+     "start": 4479,
+     "end": 4487,
+     "quote": "licensee"
+    },
+    {
+     "start": 4727,
+     "end": 4735,
+     "quote": "licensee"
+    },
+    {
+     "start": 5580,
+     "end": 5588,
+     "quote": "licensee"
+    },
+    {
+     "start": 5891,
+     "end": 5899,
+     "quote": "licensee"
+    },
+    {
+     "start": 9449,
+     "end": 9457,
+     "quote": "licensee"
+    },
+    {
+     "start": 9995,
+     "end": 10003,
+     "quote": "licensee"
+    },
+    {
+     "start": 12138,
+     "end": 12146,
+     "quote": "licensee"
+    },
+    {
+     "start": 12355,
+     "end": 12363,
+     "quote": "licensee"
+    },
+    {
+     "start": 12468,
+     "end": 12476,
+     "quote": "licensee"
+    },
+    {
+     "start": 12507,
+     "end": 12515,
+     "quote": "licensee"
+    },
+    {
+     "start": 12573,
+     "end": 12581,
+     "quote": "licensee"
+    },
+    {
+     "start": 12663,
+     "end": 12671,
+     "quote": "licensee"
+    },
+    {
+     "start": 12728,
+     "end": 12736,
+     "quote": "licensee"
+    },
+    {
+     "start": 13062,
+     "end": 13070,
+     "quote": "licensee"
+    },
+    {
+     "start": 13178,
+     "end": 13186,
+     "quote": "licensee"
+    },
+    {
+     "start": 13372,
+     "end": 13380,
+     "quote": "licensee"
+    },
+    {
+     "start": 13529,
+     "end": 13537,
+     "quote": "licensee"
+    },
+    {
+     "start": 13692,
+     "end": 13700,
+     "quote": "licensee"
+    },
+    {
+     "start": 13878,
+     "end": 13886,
+     "quote": "licensee"
+    },
+    {
+     "start": 14392,
+     "end": 14400,
+     "quote": "licensee"
+    },
+    {
+     "start": 15204,
+     "end": 15212,
+     "quote": "licensee"
+    },
+    {
+     "start": 15449,
+     "end": 15457,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15949,
+     "end": 15957,
+     "quote": "licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "United States Nuclear Regulatory Commission",
+   "kind": "public_body",
+   "role": "Commission",
+   "aliases": [
+    "Commission",
+    "Nuclear Regulatory Commission",
+    "NRC"
+   ],
+   "at": {
+    "start": 214,
+    "end": 257,
+    "quote": "United States Nuclear Regulatory Commission"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 214,
+     "end": 257,
+     "quote": "United States Nuclear Regulatory Commission"
+    },
+    {
+     "start": 290,
+     "end": 300,
+     "quote": "Commission"
+    },
+    {
+     "start": 692,
+     "end": 702,
+     "quote": "Commission"
+    },
+    {
+     "start": 1653,
+     "end": 1663,
+     "quote": "Commission"
+    },
+    {
+     "start": 1969,
+     "end": 1979,
+     "quote": "Commission"
+    },
+    {
+     "start": 2283,
+     "end": 2293,
+     "quote": "Commission"
+    },
+    {
+     "start": 2634,
+     "end": 2644,
+     "quote": "Commission"
+    },
+    {
+     "start": 2679,
+     "end": 2689,
+     "quote": "Commission"
+    },
+    {
+     "start": 3709,
+     "end": 3719,
+     "quote": "Commission"
+    },
+    {
+     "start": 5663,
+     "end": 5673,
+     "quote": "Commission"
+    },
+    {
+     "start": 5871,
+     "end": 5881,
+     "quote": "Commission"
+    },
+    {
+     "start": 7996,
+     "end": 8025,
+     "quote": "Nuclear Regulatory Commission"
+    },
+    {
+     "start": 8373,
+     "end": 8376,
+     "quote": "NRC"
+    },
+    {
+     "start": 9381,
+     "end": 9391,
+     "quote": "Commission"
+    },
+    {
+     "start": 9669,
+     "end": 9679,
+     "quote": "Commission"
+    },
+    {
+     "start": 9850,
+     "end": 9860,
+     "quote": "Commission"
+    },
+    {
+     "start": 10473,
+     "end": 10483,
+     "quote": "Commission"
+    },
+    {
+     "start": 10824,
+     "end": 10834,
+     "quote": "Commission"
+    },
+    {
+     "start": 11430,
+     "end": 11440,
+     "quote": "Commission"
+    },
+    {
+     "start": 11591,
+     "end": 11601,
+     "quote": "Commission"
+    },
+    {
+     "start": 11746,
+     "end": 11756,
+     "quote": "Commission"
+    },
+    {
+     "start": 11820,
+     "end": 11830,
+     "quote": "Commission"
+    },
+    {
+     "start": 12213,
+     "end": 12223,
+     "quote": "Commission"
+    },
+    {
+     "start": 12313,
+     "end": 12323,
+     "quote": "Commission"
+    },
+    {
+     "start": 12421,
+     "end": 12431,
+     "quote": "Commission"
+    },
+    {
+     "start": 12791,
+     "end": 12801,
+     "quote": "Commission"
+    },
+    {
+     "start": 12864,
+     "end": 12874,
+     "quote": "Commission"
+    },
+    {
+     "start": 13006,
+     "end": 13016,
+     "quote": "Commission"
+    },
+    {
+     "start": 13210,
+     "end": 13220,
+     "quote": "Commission"
+    },
+    {
+     "start": 13287,
+     "end": 13297,
+     "quote": "Commission"
+    },
+    {
+     "start": 13545,
+     "end": 13555,
+     "quote": "Commission"
+    },
+    {
+     "start": 13862,
+     "end": 13872,
+     "quote": "Commission"
+    },
+    {
+     "start": 14109,
+     "end": 14119,
+     "quote": "Commission"
+    },
+    {
+     "start": 14363,
+     "end": 14373,
+     "quote": "Commission"
+    },
+    {
+     "start": 14422,
+     "end": 14432,
+     "quote": "Commission"
+    },
+    {
+     "start": 14469,
+     "end": 14479,
+     "quote": "Commission"
+    },
+    {
+     "start": 14521,
+     "end": 14531,
+     "quote": "Commission"
+    },
+    {
+     "start": 14875,
+     "end": 14885,
+     "quote": "Commission"
+    },
+    {
+     "start": 15238,
+     "end": 15248,
+     "quote": "Commission"
+    },
+    {
+     "start": 15353,
+     "end": 15396,
+     "quote": "United States Nuclear Regulatory Commission"
+    },
+    {
+     "start": 15790,
+     "end": 15833,
+     "quote": "United States Nuclear Regulatory Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Person indemnified",
+   "kind": "class",
+   "role": "Person indemnified",
+   "aliases": [
+    "person indemnified",
+    "persons indemnified"
+   ],
+   "at": {
+    "start": 3773,
+    "end": 3791,
+    "quote": "Person indemnified"
+   },
+   "note": "Defined to include the licensee; used here for the others",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3773,
+     "end": 3791,
+     "quote": "Person indemnified"
+    },
+    {
+     "start": 4266,
+     "end": 4285,
+     "quote": "persons indemnified"
+    },
+    {
+     "start": 5930,
+     "end": 5949,
+     "quote": "persons indemnified"
+    },
+    {
+     "start": 6079,
+     "end": 6098,
+     "quote": "persons indemnified"
+    },
+    {
+     "start": 7026,
+     "end": 7044,
+     "quote": "person indemnified"
+    },
+    {
+     "start": 9468,
+     "end": 9487,
+     "quote": "persons indemnified"
+    },
+    {
+     "start": 10110,
+     "end": 10128,
+     "quote": "person indemnified"
+    },
+    {
+     "start": 12685,
+     "end": 12703,
+     "quote": "person indemnified"
+    },
+    {
+     "start": 12750,
+     "end": 12768,
+     "quote": "person indemnified"
+    },
+    {
+     "start": 13081,
+     "end": 13100,
+     "quote": "persons indemnified"
+    },
+    {
+     "start": 13390,
+     "end": 13408,
+     "quote": "person indemnified"
+    },
+    {
+     "start": 13710,
+     "end": 13728,
+     "quote": "person indemnified"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "United States",
+   "kind": "public_body",
+   "at": {
+    "start": 5641,
+    "end": 5654,
+    "quote": "United States"
+   },
+   "not_in": [
+    "within the United States",
+    "outside the United States",
+    "United States when used in a geographical sense",
+    "possessions of the United States",
+    "Attorney General of the United States"
+   ],
+   "note": "Named as someone the licensee must indemnify, under the capped obligation in II.1",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 5641,
+     "end": 5654,
+     "quote": "United States"
+    },
+    {
+     "start": 12895,
+     "end": 12908,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "p4",
+   "name": "claimant",
+   "kind": "class",
+   "role": "claimant",
+   "at": {
+    "start": 6058,
+    "end": 6066,
+    "quote": "claimant"
+   },
+   "note": "The waivers in Article II are enforceable by the claimant",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 6058,
+     "end": 6066,
+     "quote": "claimant"
+    },
+    {
+     "start": 6343,
+     "end": 6351,
+     "quote": "claimant"
+    },
+    {
+     "start": 6397,
+     "end": 6405,
+     "quote": "claimant"
+    },
+    {
+     "start": 6630,
+     "end": 6638,
+     "quote": "claimant"
+    },
+    {
+     "start": 7005,
+     "end": 7013,
+     "quote": "claimant"
+    },
+    {
+     "start": 7251,
+     "end": 7259,
+     "quote": "claimant"
+    },
+    {
+     "start": 7268,
+     "end": 7276,
+     "quote": "claimant"
+    },
+    {
+     "start": 7328,
+     "end": 7336,
+     "quote": "claimant"
+    },
+    {
+     "start": 7421,
+     "end": 7429,
+     "quote": "claimant"
+    },
+    {
+     "start": 7467,
+     "end": 7475,
+     "quote": "claimant"
+    },
+    {
+     "start": 7832,
+     "end": 7840,
+     "quote": "claimant"
+    },
+    {
+     "start": 8162,
+     "end": 8170,
+     "quote": "claimant"
+    },
+    {
+     "start": 8427,
+     "end": 8435,
+     "quote": "claimant"
+    },
+    {
+     "start": 8799,
+     "end": 8807,
+     "quote": "claimant"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d0",
+   "term": {
+    "start": 195,
+    "end": 203,
+    "quote": "licensee"
+   },
+   "meaning": {
+    "start": 154,
+    "end": 162,
+    "quote": "________"
+   },
+   "party": "p1",
+   "note": "The name is blank",
+   "uses": [
+    {
+     "start": 195,
+     "end": 203,
+     "quote": "licensee"
+    },
+    {
+     "start": 3802,
+     "end": 3810,
+     "quote": "licensee"
+    },
+    {
+     "start": 4479,
+     "end": 4487,
+     "quote": "licensee"
+    },
+    {
+     "start": 4727,
+     "end": 4735,
+     "quote": "licensee"
+    },
+    {
+     "start": 5580,
+     "end": 5588,
+     "quote": "licensee"
+    },
+    {
+     "start": 5891,
+     "end": 5899,
+     "quote": "licensee"
+    },
+    {
+     "start": 9449,
+     "end": 9457,
+     "quote": "licensee"
+    },
+    {
+     "start": 9995,
+     "end": 10003,
+     "quote": "licensee"
+    },
+    {
+     "start": 12138,
+     "end": 12146,
+     "quote": "licensee"
+    },
+    {
+     "start": 12355,
+     "end": 12363,
+     "quote": "licensee"
+    },
+    {
+     "start": 12468,
+     "end": 12476,
+     "quote": "licensee"
+    },
+    {
+     "start": 12507,
+     "end": 12515,
+     "quote": "licensee"
+    },
+    {
+     "start": 12573,
+     "end": 12581,
+     "quote": "licensee"
+    },
+    {
+     "start": 12663,
+     "end": 12671,
+     "quote": "licensee"
+    },
+    {
+     "start": 12728,
+     "end": 12736,
+     "quote": "licensee"
+    },
+    {
+     "start": 13062,
+     "end": 13070,
+     "quote": "licensee"
+    },
+    {
+     "start": 13178,
+     "end": 13186,
+     "quote": "licensee"
+    },
+    {
+     "start": 13372,
+     "end": 13380,
+     "quote": "licensee"
+    },
+    {
+     "start": 13529,
+     "end": 13537,
+     "quote": "licensee"
+    },
+    {
+     "start": 13692,
+     "end": 13700,
+     "quote": "licensee"
+    },
+    {
+     "start": 13878,
+     "end": 13886,
+     "quote": "licensee"
+    },
+    {
+     "start": 14392,
+     "end": 14400,
+     "quote": "licensee"
+    },
+    {
+     "start": 15204,
+     "end": 15212,
+     "quote": "licensee"
+    },
+    {
+     "start": 15949,
+     "end": 15957,
+     "quote": "licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d1",
+   "term": {
+    "start": 290,
+    "end": 300,
+    "quote": "Commission"
+   },
+   "meaning": {
+    "start": 214,
+    "end": 257,
+    "quote": "United States Nuclear Regulatory Commission"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 247,
+     "end": 257,
+     "quote": "Commission"
+    },
+    {
+     "start": 290,
+     "end": 300,
+     "quote": "Commission"
+    },
+    {
+     "start": 692,
+     "end": 702,
+     "quote": "Commission"
+    },
+    {
+     "start": 1653,
+     "end": 1663,
+     "quote": "Commission"
+    },
+    {
+     "start": 1969,
+     "end": 1979,
+     "quote": "Commission"
+    },
+    {
+     "start": 2283,
+     "end": 2293,
+     "quote": "Commission"
+    },
+    {
+     "start": 2634,
+     "end": 2644,
+     "quote": "Commission"
+    },
+    {
+     "start": 2679,
+     "end": 2689,
+     "quote": "Commission"
+    },
+    {
+     "start": 3709,
+     "end": 3719,
+     "quote": "Commission"
+    },
+    {
+     "start": 5663,
+     "end": 5673,
+     "quote": "Commission"
+    },
+    {
+     "start": 5871,
+     "end": 5881,
+     "quote": "Commission"
+    },
+    {
+     "start": 8015,
+     "end": 8025,
+     "quote": "Commission"
+    },
+    {
+     "start": 9381,
+     "end": 9391,
+     "quote": "Commission"
+    },
+    {
+     "start": 9669,
+     "end": 9679,
+     "quote": "Commission"
+    },
+    {
+     "start": 9850,
+     "end": 9860,
+     "quote": "Commission"
+    },
+    {
+     "start": 10473,
+     "end": 10483,
+     "quote": "Commission"
+    },
+    {
+     "start": 10824,
+     "end": 10834,
+     "quote": "Commission"
+    },
+    {
+     "start": 11430,
+     "end": 11440,
+     "quote": "Commission"
+    },
+    {
+     "start": 11591,
+     "end": 11601,
+     "quote": "Commission"
+    },
+    {
+     "start": 11746,
+     "end": 11756,
+     "quote": "Commission"
+    },
+    {
+     "start": 11820,
+     "end": 11830,
+     "quote": "Commission"
+    },
+    {
+     "start": 12213,
+     "end": 12223,
+     "quote": "Commission"
+    },
+    {
+     "start": 12313,
+     "end": 12323,
+     "quote": "Commission"
+    },
+    {
+     "start": 12421,
+     "end": 12431,
+     "quote": "Commission"
+    },
+    {
+     "start": 12791,
+     "end": 12801,
+     "quote": "Commission"
+    },
+    {
+     "start": 12864,
+     "end": 12874,
+     "quote": "Commission"
+    },
+    {
+     "start": 13006,
+     "end": 13016,
+     "quote": "Commission"
+    },
+    {
+     "start": 13210,
+     "end": 13220,
+     "quote": "Commission"
+    },
+    {
+     "start": 13287,
+     "end": 13297,
+     "quote": "Commission"
+    },
+    {
+     "start": 13545,
+     "end": 13555,
+     "quote": "Commission"
+    },
+    {
+     "start": 13862,
+     "end": 13872,
+     "quote": "Commission"
+    },
+    {
+     "start": 14109,
+     "end": 14119,
+     "quote": "Commission"
+    },
+    {
+     "start": 14363,
+     "end": 14373,
+     "quote": "Commission"
+    },
+    {
+     "start": 14422,
+     "end": 14432,
+     "quote": "Commission"
+    },
+    {
+     "start": 14469,
+     "end": 14479,
+     "quote": "Commission"
+    },
+    {
+     "start": 14521,
+     "end": 14531,
+     "quote": "Commission"
+    },
+    {
+     "start": 14875,
+     "end": 14885,
+     "quote": "Commission"
+    },
+    {
+     "start": 15238,
+     "end": 15248,
+     "quote": "Commission"
+    },
+    {
+     "start": 15386,
+     "end": 15396,
+     "quote": "Commission"
+    },
+    {
+     "start": 15823,
+     "end": 15833,
+     "quote": "Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 410,
+    "end": 413,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 336,
+    "end": 377,
+    "quote": "the Atomic Energy Act of 1954, as amended"
+   },
+   "uses": [
+    {
+     "start": 354,
+     "end": 357,
+     "quote": "Act"
+    },
+    {
+     "start": 410,
+     "end": 413,
+     "quote": "Act"
+    },
+    {
+     "start": 633,
+     "end": 636,
+     "quote": "Act"
+    },
+    {
+     "start": 1702,
+     "end": 1705,
+     "quote": "Act"
+    },
+    {
+     "start": 2024,
+     "end": 2027,
+     "quote": "Act"
+    },
+    {
+     "start": 2383,
+     "end": 2386,
+     "quote": "Act"
+    },
+    {
+     "start": 3764,
+     "end": 3767,
+     "quote": "Act"
+    },
+    {
+     "start": 4246,
+     "end": 4249,
+     "quote": "Act"
+    },
+    {
+     "start": 5620,
+     "end": 5623,
+     "quote": "Act"
+    },
+    {
+     "start": 9298,
+     "end": 9301,
+     "quote": "Act"
+    },
+    {
+     "start": 11485,
+     "end": 11488,
+     "quote": "Act"
+    },
+    {
+     "start": 14296,
+     "end": 14299,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 460,
+    "end": 475,
+    "quote": "Nuclear reactor"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 702,
+    "quote": "the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission"
+   },
+   "uses": [
+    {
+     "start": 460,
+     "end": 475,
+     "quote": "Nuclear reactor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 477,
+    "end": 495,
+    "quote": "byproduct material"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 702,
+    "quote": "the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission"
+   },
+   "uses": [
+    {
+     "start": 477,
+     "end": 495,
+     "quote": "byproduct material"
+    },
+    {
+     "start": 5138,
+     "end": 5156,
+     "quote": "byproduct material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 497,
+    "end": 503,
+    "quote": "person"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 702,
+    "quote": "the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission"
+   },
+   "uses": [
+    {
+     "start": 497,
+     "end": 503,
+     "quote": "person"
+    },
+    {
+     "start": 2611,
+     "end": 2617,
+     "quote": "person"
+    },
+    {
+     "start": 2656,
+     "end": 2662,
+     "quote": "person"
+    },
+    {
+     "start": 3825,
+     "end": 3831,
+     "quote": "person"
+    },
+    {
+     "start": 6286,
+     "end": 6292,
+     "quote": "person"
+    },
+    {
+     "start": 7026,
+     "end": 7032,
+     "quote": "person"
+    },
+    {
+     "start": 9617,
+     "end": 9623,
+     "quote": "person"
+    },
+    {
+     "start": 9702,
+     "end": 9708,
+     "quote": "person"
+    },
+    {
+     "start": 9731,
+     "end": 9737,
+     "quote": "person"
+    },
+    {
+     "start": 10110,
+     "end": 10116,
+     "quote": "person"
+    },
+    {
+     "start": 12685,
+     "end": 12691,
+     "quote": "person"
+    },
+    {
+     "start": 12750,
+     "end": 12756,
+     "quote": "person"
+    },
+    {
+     "start": 13390,
+     "end": 13396,
+     "quote": "person"
+    },
+    {
+     "start": 13710,
+     "end": 13716,
+     "quote": "person"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 505,
+    "end": 520,
+    "quote": "source material"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 702,
+    "quote": "the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission"
+   },
+   "uses": [
+    {
+     "start": 505,
+     "end": 520,
+     "quote": "source material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 522,
+    "end": 546,
+    "quote": "special nuclear material"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 702,
+    "quote": "the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission"
+   },
+   "uses": [
+    {
+     "start": 522,
+     "end": 546,
+     "quote": "special nuclear material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 552,
+    "end": 576,
+    "quote": "precautionary evacuation"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 702,
+    "quote": "the meanings given them in the Atomic Energy Act of 1954, as amended, and the regulations issued by the Commission"
+   },
+   "uses": [
+    {
+     "start": 552,
+     "end": 576,
+     "quote": "precautionary evacuation"
+    },
+    {
+     "start": 3974,
+     "end": 3998,
+     "quote": "precautionary evacuation"
+    },
+    {
+     "start": 4155,
+     "end": 4179,
+     "quote": "precautionary evacuation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 712,
+    "end": 728,
+    "quote": "Nuclear incident"
+   },
+   "meaning": {
+    "start": 735,
+    "end": 1077,
+    "quote": "any occurrence including an extraordinary nuclear occurrence or series of occurrences at the location or in the course of transportation causing bodily injury, sickness, disease, or death, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of the radioactive material"
+   },
+   "uses": [
+    {
+     "start": 712,
+     "end": 728,
+     "quote": "Nuclear incident"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2125,
+    "end": 2142,
+    "quote": "common occurrence"
+   },
+   "meaning": {
+    "start": 1084,
+    "end": 2100,
+    "quote": "Any occurrence including an extraordinary nuclear occurrence or series of occurrences causing bodily injury, sickness, disease or death, or loss of or damage to property, or loss of use of property, arising out of or resulting from the radioactive, toxic, explosive, or other hazardous properties of\n\ni. The radioactive material discharged or dispersed from the location over a period of days, weeks, months or longer and also arising out of such properties of other material defined as the radioactive material in any other agreement or agreements entered into by the Commission under subsection 170(c) or (k) of the Act and so discharged or dispersed from the location as defined in any such other agreement; or\n\nii. The radioactive material in the course of transportation and also arising out of such properties of other material defined in any other agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act as the radioactive material and which is in the course of transportation"
+   },
+   "uses": [
+    {
+     "start": 2125,
+     "end": 2142,
+     "quote": "common occurrence"
+    },
+    {
+     "start": 2146,
+     "end": 2163,
+     "quote": "common occurrence"
+    },
+    {
+     "start": 10782,
+     "end": 10799,
+     "quote": "common occurrence"
+    },
+    {
+     "start": 11545,
+     "end": 11562,
+     "quote": "common occurrence"
+    },
+    {
+     "start": 11998,
+     "end": 12015,
+     "quote": "common occurrence"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2225,
+    "end": 2257,
+    "quote": "Extraordinary nuclear occurrence"
+   },
+   "meaning": {
+    "start": 2264,
+    "end": 2406,
+    "quote": "an event which the Commission has determined to be an extraordinary nuclear occurrence as defined in the Atomic Energy Act of 1954, as amended"
+   },
+   "uses": [
+    {
+     "start": 2225,
+     "end": 2257,
+     "quote": "Extraordinary nuclear occurrence"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2412,
+    "end": 2443,
+    "quote": "In the course of transportation"
+   },
+   "meaning": {
+    "start": 2450,
+    "end": 2815,
+    "quote": "in the course of transportation within the United States, or in the course of transportation outside the United States and any other nation, and moving from one person licensed by the Commission to another person licensed by the Commission, including handling or temporary storage incidental thereto, of the radioactive material to the location or from the location"
+   },
+   "note": "Limited by the proviso in (a) to (c)",
+   "uses": [
+    {
+     "start": 2412,
+     "end": 2443,
+     "quote": "In the course of transportation"
+    },
+    {
+     "start": 3440,
+     "end": 3471,
+     "quote": "In the course of transportation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3773,
+    "end": 3791,
+    "quote": "Person indemnified"
+   },
+   "meaning": {
+    "start": 3798,
+    "end": 3870,
+    "quote": "the licensee and any other person who may be liable for public liability"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 3773,
+     "end": 3791,
+     "quote": "Person indemnified"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 3876,
+    "end": 3892,
+    "quote": "Public liability"
+   },
+   "meaning": {
+    "start": 3903,
+    "end": 4990,
+    "quote": "legal liability arising out of or resulting from a nuclear incident or precautionary evacuation (including all reasonable additional costs incurred by a State, or a political subdivision of a State, in the course of responding to a nuclear incident or precautionary evacuation), except (1) claims under State or Federal Workmen's Compensation Act of employees of persons indemnified who are employed (a) at the location or, if the nuclear incident occurs in the course of transportation of the radioactive material, or the transporting vehicle, and (b) in connection with the licensee's possession, use, or transfer of the radioactive material; (2) claims arising out of an act of war; and (3) claims for loss of, or damage to, or loss of use of (a) property which is located at the location and used in connection with the licensee's possession, use, or transfer of the radioactive material, and (b) if the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle, containers used in such transportation, and the radioactive material"
+   },
+   "uses": [
+    {
+     "start": 3876,
+     "end": 3892,
+     "quote": "Public liability"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 5000,
+    "end": 5008,
+    "quote": "location"
+   },
+   "meaning": {
+    "start": 5015,
+    "end": 5072,
+    "quote": "the location described in Item 3 of the Attachment hereto"
+   },
+   "uses": [
+    {
+     "start": 828,
+     "end": 836,
+     "quote": "location"
+    },
+    {
+     "start": 1446,
+     "end": 1454,
+     "quote": "location"
+    },
+    {
+     "start": 1746,
+     "end": 1754,
+     "quote": "location"
+    },
+    {
+     "start": 2786,
+     "end": 2794,
+     "quote": "location"
+    },
+    {
+     "start": 2807,
+     "end": 2815,
+     "quote": "location"
+    },
+    {
+     "start": 2902,
+     "end": 2910,
+     "quote": "location"
+    },
+    {
+     "start": 3115,
+     "end": 3123,
+     "quote": "location"
+    },
+    {
+     "start": 3226,
+     "end": 3234,
+     "quote": "location"
+    },
+    {
+     "start": 3566,
+     "end": 3574,
+     "quote": "location"
+    },
+    {
+     "start": 3646,
+     "end": 3654,
+     "quote": "location"
+    },
+    {
+     "start": 4314,
+     "end": 4322,
+     "quote": "location"
+    },
+    {
+     "start": 4686,
+     "end": 4694,
+     "quote": "location"
+    },
+    {
+     "start": 5000,
+     "end": 5008,
+     "quote": "location"
+    },
+    {
+     "start": 5019,
+     "end": 5027,
+     "quote": "location"
+    },
+    {
+     "start": 9954,
+     "end": 9962,
+     "quote": "location"
+    },
+    {
+     "start": 14995,
+     "end": 15003,
+     "quote": "location"
+    },
+    {
+     "start": 15060,
+     "end": 15068,
+     "quote": "location"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 5082,
+    "end": 5102,
+    "quote": "radioactive material"
+   },
+   "meaning": {
+    "start": 5109,
+    "end": 5408,
+    "quote": "source, special nuclear, and byproduct material which (1) is used or to be used in, or is irradiated or to be irradiated by, the nuclear reactor or reactors subject to the license or licenses designated in the Attachment hereto, or (2) which is produced as the result of operation of said reactor(s)"
+   },
+   "uses": [
+    {
+     "start": 1057,
+     "end": 1077,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 1392,
+     "end": 1412,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 1575,
+     "end": 1595,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 1807,
+     "end": 1827,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 2035,
+     "end": 2055,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 2758,
+     "end": 2778,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 2874,
+     "end": 2894,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 3196,
+     "end": 3216,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 3267,
+     "end": 3287,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 3538,
+     "end": 3558,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 4397,
+     "end": 4417,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 4526,
+     "end": 4546,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 4774,
+     "end": 4794,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 4874,
+     "end": 4894,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 4970,
+     "end": 4990,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 5082,
+     "end": 5102,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 10041,
+     "end": 10061,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 10305,
+     "end": 10325,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 10405,
+     "end": 10425,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 14948,
+     "end": 14968,
+     "quote": "radioactive material"
+    },
+    {
+     "start": 15030,
+     "end": 15050,
+     "quote": "radioactive material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 5414,
+    "end": 5427,
+    "quote": "United States"
+   },
+   "meaning": {
+    "start": 5471,
+    "end": 5539,
+    "quote": "Puerto Rico and all territories and possessions of the United States"
+   },
+   "uses": [
+    {
+     "start": 214,
+     "end": 227,
+     "quote": "United States"
+    },
+    {
+     "start": 2493,
+     "end": 2506,
+     "quote": "United States"
+    },
+    {
+     "start": 2555,
+     "end": 2568,
+     "quote": "United States"
+    },
+    {
+     "start": 5414,
+     "end": 5427,
+     "quote": "United States"
+    },
+    {
+     "start": 5526,
+     "end": 5539,
+     "quote": "United States"
+    },
+    {
+     "start": 5641,
+     "end": 5654,
+     "quote": "United States"
+    },
+    {
+     "start": 12895,
+     "end": 12908,
+     "quote": "United States"
+    },
+    {
+     "start": 13661,
+     "end": 13674,
+     "quote": "United States"
+    },
+    {
+     "start": 15353,
+     "end": 15366,
+     "quote": "United States"
+    },
+    {
+     "start": 15790,
+     "end": 15803,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 6328,
+    "end": 6351,
+    "quote": "conduct of the claimant"
+   },
+   "meaning": {
+    "start": 6361,
+    "end": 6433,
+    "quote": "conduct of persons through whom the claimant derives his cause of action"
+   },
+   "uses": [
+    {
+     "start": 6043,
+     "end": 6066,
+     "quote": "conduct of the claimant"
+    },
+    {
+     "start": 6328,
+     "end": 6351,
+     "quote": "conduct of the claimant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 11367,
+    "end": 11388,
+    "quote": "applicable agreements"
+   },
+   "meaning": {
+    "start": 11395,
+    "end": 11562,
+    "quote": "each agreement entered into by the Commission pursuant to subsection 170(c) or (k) of the Act in which agreement the nuclear incident is defined as a common occurrence"
+   },
+   "uses": [
+    {
+     "start": 11210,
+     "end": 11231,
+     "quote": "applicable agreements"
+    },
+    {
+     "start": 11367,
+     "end": 11388,
+     "quote": "applicable agreements"
+    },
+    {
+     "start": 12104,
+     "end": 12125,
+     "quote": "applicable agreements"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 6566,
+    "end": 6728,
+    "quote": "if suit is instituted within 3 years from the date on which the claimant first knew, or reasonably could have known, of his injury or damage and the cause thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 7109,
+    "end": 7203,
+    "quote": "Shall not preclude a defense based upon a failure to take reasonable steps to mitigate damages"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 7210,
+    "end": 7429,
+    "quote": "Shall not apply to injury or damage to a claimant or to a claimant's property which is intentionally sustained by the claimant or which results from a nuclear incident intentionally and wrongfully caused by the claimant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 7436,
+    "end": 7725,
+    "quote": "Shall not apply to injury to a claimant who is employed at the site of and in connection with the activity where the extraordinary nuclear occurrence takes place if benefits therefor are either payable or required to be provided under any workmen's compensation or occupational disease law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 8555,
+    "end": 8617,
+    "quote": "Shall not apply to any claim for punitive or exemplary damages"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 8979,
+    "end": 9064,
+    "quote": "Shall be effective only with respect to those obligations set forth in this agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 9071,
+    "end": 9358,
+    "quote": "Shall not apply to, or prejudice the prosecution or defense of, any claim or portion of claim which is not within the protection afforded under (1) the limit of liability provisions under subsection 170(e) of the Atomic Energy Act of 1954, as amended, and (b) the terms of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 9813,
+    "end": 10425,
+    "quote": "provided, that the obligation of the Commission under this paragraph 2 does not apply with respect to:\n\n(a) Property which is located at the location and used in connection with the licensee's possession, use or transfer of the radioactive material;\n\n(b) Property damage due to the neglect of the person indemnified to use all reasonable means to save and preserve the property after knowledge of a nuclear incident;\n\n(c) If the nuclear incident occurs in the course of transportation of the radioactive material, the transporting vehicle and containers used in such transportation;\n\n(d) The radioactive material"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 10517,
+    "end": 10757,
+    "quote": "only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed $250,000"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 10868,
+    "end": 11341,
+    "quote": "only with respect to such public liability and such damage to property of persons legally liable for the nuclear incident (other than such property described in the proviso to paragraph 2 of this Article) as in the aggregate exceed whichever of the following is lower: (1) The sum of the amounts of financial protection established under all applicable agreements; or (2) an amount equal to the sum of $200,000,000 and the amount available as secondary financial protection"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11635,
+    "end": 11717,
+    "quote": "only with respect to nuclear incidents occurring during the term of this agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12131,
+    "end": 12207,
+    "quote": "If the licensee is immune from public liability because it is a state agency"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 12855,
+    "end": 13000,
+    "quote": "When the Commission determines that the United States will probably be required to make indemnity payments under the provisions of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 13784,
+    "end": 13872,
+    "quote": "If the settlement or defense of any such action or claim is undertaken by the Commission"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 14081,
+    "end": 14119,
+    "quote": "without the approval of the Commission"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 14218,
+    "end": 14373,
+    "quote": "to the extent that such amendments are required pursuant to the Atomic Energy Act of 1954, as amended, or licenses, regulations or orders of the Commission"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 6595,
+    "end": 6602,
+    "quote": "3 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 15729,
+    "end": 15779,
+    "quote": "______________ day of ____________________, 19____"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 15987,
+    "end": 16031,
+    "quote": "____________ day of ________________, 19____"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 6608,
+    "end": 6728,
+    "quote": "the date on which the claimant first knew, or reasonably could have known, of his injury or damage and the cause thereof"
+   },
+   "at": {
+    "start": 6588,
+    "end": 6728,
+    "quote": "within 3 years from the date on which the claimant first knew, or reasonably could have known, of his injury or damage and the cause thereof"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "250000",
+   "currency": "USD",
+   "role": "liability cap",
+   "at": {
+    "start": 5730,
+    "end": 5738,
+    "quote": "$250,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "cap",
+   "role": "damages cap",
+   "at": {
+    "start": 8917,
+    "end": 8972,
+    "quote": "the maximum amount otherwise recoverable under such law"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "indemnity payment",
+   "at": {
+    "start": 9709,
+    "end": 9811,
+    "quote": "those sums which such person would have been obligated to pay if such property had belonged to another"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "250000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 10749,
+    "end": 10757,
+    "quote": "$250,000"
+   },
+   "note": "The Commission pays only what is above this",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "threshold",
+   "at": {
+    "start": 11141,
+    "end": 11231,
+    "quote": "The sum of the amounts of financial protection established under all applicable agreements"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "threshold",
+   "at": {
+    "start": 11259,
+    "end": 11341,
+    "quote": "the sum of $200,000,000 and the amount available as secondary financial protection"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "200000000",
+   "currency": "USD",
+   "role": "threshold component",
+   "at": {
+    "start": 11270,
+    "end": 11282,
+    "quote": "$200,000,000"
+   },
+   "note": "Part of a5",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "cap",
+   "value": "500000000",
+   "currency": "USD",
+   "role": "liability cap",
+   "at": {
+    "start": 11960,
+    "end": 11972,
+    "quote": "$500,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "560000000",
+   "currency": "USD",
+   "role": "cap component",
+   "at": {
+    "start": 12017,
+    "end": 12029,
+    "quote": "$560,000,000"
+   },
+   "note": "Part of a8",
+   "found_by": "a"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 12017,
+    "end": 12125,
+    "quote": "$560,000,000 less the sum of the amounts of financial protection established under all applicable agreements"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "role": "fee",
+   "at": {
+    "start": 14433,
+    "end": 14531,
+    "quote": "such fees as are established by the Commission pursuant to regulations or orders of the Commission"
+   },
+   "found_by": "b"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "exemption",
+   "trigger": {
+    "start": 5696,
+    "end": 5705,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5706,
+    "end": 5775,
+    "quote": "in the aggregate exceed $250,000 with respect to any nuclear incident"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5",
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 5991,
+    "end": 5999,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 6012,
+    "end": 6309,
+    "quote": "Any issue or defense as to the conduct of the claimant or fault of persons indemnified, including, but not limited to\n\n(1) Negligence;\n\n(2) Contributory negligence;\n\n(3) Assumption of the risk;\n\n(4) Unforeseeable intervening causes, whether involving the conduct of a third person or an act of God"
+   },
+   "bearers": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x16"
+   ],
+   "note": "The verb \"waive\" is in the lead-in. The licensee agrees on behalf of the other persons indemnified",
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 5991,
+    "end": 5999,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 6440,
+    "end": 6502,
+    "quote": "Any issue or defense as to charitable or governmental immunity"
+   },
+   "bearers": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x16"
+   ],
+   "note": "The verb \"waive\" is in the lead-in",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 5991,
+    "end": 5999,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 6509,
+    "end": 6565,
+    "quote": "Any issue or defense based on any statute of limitations"
+   },
+   "bearers": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x16"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The verb \"waive\" is in the lead-in",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 6935,
+    "end": 6966,
+    "quote": "shall be judicially enforceable"
+   },
+   "action": {
+    "start": 6967,
+    "end": 7044,
+    "quote": "in accordance with their terms by the claimant against the person indemnified"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "note": "The waivers are what the claimant may enforce",
+   "found_by": "b"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 9392,
+    "end": 9416,
+    "quote": "undertakes and agrees to"
+   },
+   "action": {
+    "start": 9417,
+    "end": 9540,
+    "quote": "indemnify and hold harmless the licensee and other persons indemnified, as their interest may appear, from public liability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 9680,
+    "end": 9689,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9690,
+    "end": 9811,
+    "quote": "pay to such person those sums which such person would have been obligated to pay if such property had belonged to another"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9",
+    "x10"
+   ],
+   "amounts": [
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9"
+   ],
+   "note": "Owed to \"any person legally liable for the nuclear incident\", which falls within person indemnified",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": {
+    "start": 11842,
+    "end": 11851,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11852,
+    "end": 12125,
+    "quote": "with respect to any nuclear incident, in the aggregate exceed which ever of the following is the lower: (a) $500,000,000 or (b) with respect to a common occurrence, $560,000,000 less the sum of the amounts of financial protection established under all applicable agreements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "amounts": [
+    "a7",
+    "a8",
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 12224,
+    "end": 12229,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12230,
+    "end": 12392,
+    "quote": "make payments under the agreement in the same manner and to the same extent as the Commission would be required to do if the licensee were not such a state agency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 13017,
+    "end": 13040,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 13041,
+    "end": 13220,
+    "quote": "collaborate with the licensee and other persons indemnified in the settlement and defense of any claim including such legal costs of the licensee as are approved by the Commission"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 13225,
+    "end": 13245,
+    "quote": "shall have the right"
+   },
+   "action": {
+    "start": 13253,
+    "end": 13605,
+    "quote": "require the prior approval of the Commission for the settlement or payment of any claim or action asserted against the licensee or other person indemnified for public liability or damage to property of persons legally liable for the nuclear incident which claim or action the licensee or the Commission may be required to indemnify under this agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 13225,
+    "end": 13245,
+    "quote": "shall have the right"
+   },
+   "action": {
+    "start": 13618,
+    "end": 13782,
+    "quote": "appear through the Attorney General of the United States on behalf of the licensee or other person indemnified, take charge of such action or defend any such action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 13887,
+    "end": 13892,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13893,
+    "end": 13975,
+    "quote": "furnish all reasonable assistance in effecting a settlement or asserting a defense"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14050,
+    "end": 14053,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14054,
+    "end": 14080,
+    "quote": "be assigned or transferred"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "No bearer is named; the Commission is the one whose approval is needed",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 14161,
+    "end": 14165,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14166,
+    "end": 14217,
+    "quote": "enter into appropriate amendments of this agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 14401,
+    "end": 14410,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 14411,
+    "end": 14531,
+    "quote": "pay to the Commission such fees as are established by the Commission pursuant to regulations or orders of the Commission"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAt3"
+   ],
+   "at": {
+    "start": 5041,
+    "end": 5065,
+    "quote": "Item 3 of the Attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cAt"
+   ],
+   "at": {
+    "start": 5315,
+    "end": 5329,
+    "quote": "the Attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cII.2"
+   ],
+   "at": {
+    "start": 7075,
+    "end": 7102,
+    "quote": "paragraph 2 of this article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.2"
+   ],
+   "at": {
+    "start": 9867,
+    "end": 9883,
+    "quote": "this paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.2"
+   ],
+   "at": {
+    "start": 10693,
+    "end": 10720,
+    "quote": "paragraph 2 of this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.2"
+   ],
+   "at": {
+    "start": 11044,
+    "end": 11071,
+    "quote": "paragraph 2 of this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cIII"
+   ],
+   "at": {
+    "start": 11354,
+    "end": 11366,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cAt4"
+   ],
+   "at": {
+    "start": 14626,
+    "end": 14650,
+    "quote": "Item 4 of the Attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cAt2"
+   ],
+   "at": {
+    "start": 14726,
+    "end": 14750,
+    "quote": "Item 2 of the Attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cI.4b"
+   ],
+   "at": {
+    "start": 15093,
+    "end": 15121,
+    "quote": "subparagraph 4(b), Article I"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cAt"
+   ],
+   "at": {
+    "start": 15665,
+    "end": 15680,
+    "quote": "this Attachment"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

@@ -133,6 +133,17 @@ class Planner:
         """Return the exact extraction kinds covered by a requested kind."""
         return [known for known in self.by_kind if kind_matches(kind, known)]
 
+    def check_names(self, kinds: Collection[str], plugin_ids: Collection[str]) -> None:
+        """Raise when a kind or a plug-in id is not known at all."""
+        ids = [spec.id for spec in self.all_specs]
+        for plugin_id in sorted(plugin_ids):
+            if plugin_id not in ids:
+                raise UnknownExtractorError(_unknown("extractor", plugin_id, ids))
+        known = [*self.by_kind, *self.relation_kinds]
+        for kind in kinds:
+            if not any(kind_matches(kind, name) for name in known):
+                raise UnknownKindError(_unknown("kind", kind, known))
+
     def plan(
         self, locale: str, kinds: Collection[str] | None, only: Collection[str] | None
     ) -> Plan:
@@ -255,11 +266,9 @@ class _Planning:
     # Arguments
 
     def _check_names(self) -> None:
+        self.p.check_names(self.kinds or (), self.only or ())
         for plugin_id in sorted(self.only or ()):
-            spec = self.p.extractors.get(plugin_id) or self.p.linkers.get(plugin_id)
-            if spec is None:
-                known = [s.id for s in self.p.all_specs]
-                raise UnknownExtractorError(_unknown("extractor", plugin_id, known))
+            spec = self.p.extractors.get(plugin_id) or self.p.linkers[plugin_id]
             if _best_locale(self.chain, spec.locales) is None:
                 raise UnsupportedLocaleError(
                     f"{plugin_id} does not support locale {self.locale!r}; "
@@ -268,11 +277,6 @@ class _Planning:
             if (missing := self._missing(spec)) is not None:
                 raise UnsupportedLocaleError(
                     f"{spec.id} needs {missing}, which is not available for locale {self.locale!r}"
-                )
-        for kind in self.kinds or ():
-            if not self.p.expand(kind) and not self._relations_like(kind):
-                raise UnknownKindError(
-                    _unknown("kind", kind, [*self.p.by_kind, *self.p.relation_kinds])
                 )
 
     def _relations_like(self, kind: str) -> list[str]:
@@ -380,6 +384,12 @@ class _Planning:
             for spec in self.p.all_specs:
                 if _best_locale(self.chain, spec.locales) is not None:
                     self._missing(spec)
+            spoken = [s for s in self.p.all_specs if set(s.locales) != {ANY_LANGUAGE}]
+            if spoken and not any(self._locale(s) != ANY_LANGUAGE for s in spoken):
+                # An empty result would look as if there were nothing to find.
+                self.issues[""] = Issue(
+                    "language_not_covered", f"no extractor for the language of {self.locale!r}"
+                )
         return tuple(self.issues[plugin_id] for plugin_id in sorted(self.issues))
 
     def _locale(self, spec: ExtractorSpec | LinkerSpec) -> str:

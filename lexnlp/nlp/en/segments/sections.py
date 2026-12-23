@@ -26,7 +26,7 @@ from typing import Any, ClassVar
 import pandas
 import regex as re
 
-from lexnlp.ml.model_io import load_bundled_model
+from lexnlp.ml.model_io import lazy_bundled_model
 from lexnlp.nlp.en.segments.heading_heuristics import HeadingHeuristics
 
 # Project imports
@@ -41,7 +41,7 @@ MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
 
 class SectionSegmenterModel:
-    SECTION_SEGMENTER_MODEL = load_bundled_model(os.path.join(MODULE_PATH, "./section_segmenter.pickle"))
+    SECTION_SEGMENTER_MODEL = lazy_bundled_model(os.path.join(MODULE_PATH, "./section_segmenter.pickle"))
     FEATURE_NAMES: ClassVar[list[str]] = []
 
 
@@ -262,7 +262,7 @@ def get_sections(text, window_pre=3, window_post=3, score_threshold=0.5) -> Gene
 
 
 SECTION_TITLE_PTN = r"""
-\s*
+\s{0,200}+  # limited, or a run of blank lines is read again from each of them
 (
     (?i:(?:appendix|part|section|article|(?:sub)?title|EXHIBIT|SCHEDULE)\s+)?
     (?-i:\d+(?:\.\d+)?

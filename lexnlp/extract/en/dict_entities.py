@@ -155,6 +155,7 @@ class DictionaryEntry:
                     name=row["name"],
                     priority=int(row["priority"]) if row["priority"] else 0,
                     name_is_alias=True,
+                    category=row.get("category") or "",
                 )
 
         with open(aliases_fn, encoding="utf8") as f:
@@ -351,7 +352,7 @@ def normalize_text_with_map(
 
     resulted = ""
     src_index, first_token = 0, True
-    for tok, s, _e in entity_positions:
+    for tok, s, e in entity_positions:
         if first_token or spaces_on_start_end:
             resulted += " "
         first_token = False
@@ -363,11 +364,12 @@ def normalize_text_with_map(
             if spaces_after_dots and c == "." and c_index > 0:
                 resulted += " "
             resulted += c
-            src_dest_map.append(len(resulted) - 1)
+            # a token may be longer than its source: the tokenizer writes a straight quote as two characters
+            if src_index < e or e <= s:
+                src_dest_map.append(len(resulted) - 1)
+                src_index += 1
             if spaces_after_dots and c == "." and c_index < len(tok) - 1:
                 resulted += " "
-
-            src_index += 1
 
     if spaces_on_start_end:
         resulted += " "

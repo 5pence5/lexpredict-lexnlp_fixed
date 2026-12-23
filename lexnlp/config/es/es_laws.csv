@@ -1,0 +1,163 @@
+Name,Abbreviations,Country,Ambiguous Abbreviations
+Constitución Española,,Spain,CE
+Constitución Política de los Estados Unidos Mexicanos,CPEUM,Mexico,
+Constitución Política de Colombia,,Colombia,
+Constitución Política del Perú,,Peru,
+Constitución Política de la República de Chile,,Chile,
+Constitución de la Nación Argentina,,Argentina,
+Constitución Nacional,,,CN
+Constitución Política,,,
+Constitución Federal,,,
+Código Civil,,,CC;C.C.;Cc;C.c.;CCiv
+Código Penal,,,CP;C.P.
+Código de Comercio,,,CCom;C.Com.;CCo;C.Co.
+Código Civil Federal,CCF,Mexico,
+Código Penal Federal,CPF,Mexico,
+Código Civil y Comercial de la Nación,CCyCN;CCCN,Argentina,CCyC
+Código Civil y Comercial,,Argentina,
+Código Civil de Cataluña,CCCat,Spain,
+Código Penal Militar,,,
+Código Fiscal de la Federación,CFF,Mexico,
+Código Fiscal,,,
+Código Nacional de Procedimientos Penales,CNPP,Mexico,
+Código Nacional de Procedimientos Civiles y Familiares,CNPCF,Mexico,
+Código Federal de Procedimientos Civiles,CFPC,Mexico,
+Código de Procedimientos Civiles,,,CPC
+Código de Procedimiento Civil,,,CPC
+Código Procesal Civil,,,CPC
+Código Procesal Civil y Comercial de la Nación,CPCCN,Argentina,
+Código Procesal Civil y Comercial,,,CPCC
+Código Procesal Penal de la Nación,CPPN,Argentina,
+Código Procesal Penal,,,CPP
+Código Procesal Constitucional,,,
+Código General del Proceso,,,CGP
+Código Sustantivo del Trabajo,CST,Colombia,
+Código Procesal del Trabajo y de la Seguridad Social,CPTSS,Colombia,
+Código de Procedimiento Administrativo y de lo Contencioso Administrativo,CPACA,Colombia,
+Código de Procedimiento Penal,,,CPP
+Código del Trabajo,,,CT
+Código de Trabajo,,,CT
+Código Orgánico de Tribunales,COT,Chile,
+Código Tributario,,,
+Código Aduanero,,,
+Código de Aguas,,,
+Código de Minería,,,
+Código de Familia,,,
+Código de la Niñez y la Adolescencia,,,
+Código de los Niños y Adolescentes,,Peru,
+Código de Protección y Defensa del Consumidor,,Peru,
+Código Sanitario,,,
+Código Urbano,,,
+Código Alimentario Español,,Spain,
+Código Técnico de la Edificación,,Spain,CTE
+Código Aeronáutico,,Argentina,
+Código Electoral,,,
+Código Militar de Justicia,,,
+Código de Justicia Militar,,,
+Estatuto de los Trabajadores,TRLET;LET,Spain,ET;E.T.
+Estatuto Básico del Empleado Público,EBEP;TREBEP,Spain,
+Estatuto Tributario,,Colombia,ET;E.T.
+Estatuto Orgánico del Sistema Financiero,EOSF,Colombia,
+Ley de Enjuiciamiento Civil,LEC;LECiv;L.E.C.;LECivil,Spain,
+Ley de Enjuiciamiento Criminal,LECrim;LECr;L.E.Crim.;LECRIM,Spain,
+Ley Orgánica del Poder Judicial,LOPJ;L.O.P.J.,,
+Ley Orgánica del Tribunal Constitucional,LOTC,,
+Ley de Sociedades de Capital,LSC;TRLSC,Spain,
+Ley de Sociedades Anónimas,LSA,,
+Ley de Sociedades de Responsabilidad Limitada,LSRL,,
+Ley de Arrendamientos Urbanos,LAU,Spain,
+Ley de Arrendamientos Rústicos,LAR,Spain,
+Ley de Propiedad Horizontal,LPH,,
+Ley de Propiedad Intelectual,TRLPI,,LPI
+Ley de Patentes,,,LP
+Ley de Marcas,,,LM
+Ley de Competencia Desleal,LCD,,
+Ley de Defensa de la Competencia,LDC,,
+Ley de Condiciones Generales de la Contratación,LCGC,Spain,
+Ley General para la Defensa de los Consumidores y Usuarios,LGDCU;TRLGDCU;TRLCU,Spain,
+Ley de Consumidores y Usuarios,,,
+Ley de Contrato de Seguro,LCS,Spain,
+Ley de Contrato de Trabajo,LCT,Argentina,
+Ley de Concursos y Quiebras,LCQ,Argentina,
+Ley General de Sociedades,,,LGS
+Ley de Contratos del Sector Público,LCSP;TRLCSP,Spain,
+Ley de Contratos del Estado,,,
+Ley de Ordenación de la Edificación,LOE,Spain,
+Ley de Crédito al Consumo,,,LCC
+Ley de Navegación Marítima,LNM,Spain,
+Ley de Arbitraje,,,LA
+Ley de Mediación,,,
+Ley de Jurisdicción Voluntaria,LJV,Spain,
+Ley Concursal,TRLC,Spain,LC
+Ley Hipotecaria,,Spain,LH
+Ley Cambiaria y del Cheque,LCCH,Spain,
+Ley del Mercado de Valores,LMV,,
+Ley del Suelo,,,
+Ley de Expropiación Forzosa,LEF,Spain,
+Ley General Tributaria,LGT,Spain,
+Ley General Presupuestaria,LGP,Spain,
+Ley General de Subvenciones,LGS,Spain,
+Ley General de la Seguridad Social,LGSS;TRLGSS,Spain,
+Ley General de Publicidad,,,LGP
+Ley de Procedimiento Administrativo Común de las Administraciones Públicas,LPACAP;LPAC,Spain,
+Ley de Procedimiento Administrativo Común,,Spain,
+Ley de Régimen Jurídico del Sector Público,LRJSP,Spain,
+Ley de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común,LRJPAC;LRJAP;LRJ-PAC,Spain,
+Ley reguladora de la Jurisdicción Contencioso-Administrativa,LJCA;LRJCA,Spain,
+Ley de la Jurisdicción Contencioso-Administrativa,,Spain,
+Ley reguladora de la Jurisdicción Social,LRJS,Spain,
+Ley Reguladora de las Bases del Régimen Local,LRBRL;LBRL,Spain,
+Ley reguladora de las Haciendas Locales,TRLRHL,Spain,LHL
+Ley de Procedimiento Laboral,LPL,Spain,
+Ley de Prevención de Riesgos Laborales,LPRL,Spain,
+Ley de Infracciones y Sanciones en el Orden Social,LISOS,Spain,
+Ley de Servicios de la Sociedad de la Información y de Comercio Electrónico,LSSI;LSSICE,Spain,
+Ley Orgánica de Protección de Datos Personales y garantía de los derechos digitales,LOPDGDD,Spain,
+Ley Orgánica de Protección de Datos de Carácter Personal,LOPD,Spain,
+Ley Orgánica de Protección de Datos,,Spain,
+Ley Orgánica del Régimen Electoral General,LOREG,Spain,
+Ley Orgánica General Penitenciaria,LOGP,Spain,
+Ley del Impuesto sobre el Valor Añadido,,Spain,LIVA
+Ley del Impuesto sobre Sociedades,,Spain,LIS
+Ley del Impuesto sobre la Renta de las Personas Físicas,LIRPF,Spain,
+Ley del Impuesto sobre Sucesiones y Donaciones,LISD,Spain,
+Reglamento Hipotecario,,Spain,RH
+Reglamento del Registro Mercantil,RRM,Spain,
+Reglamento Notarial,,Spain,
+Reglamento General de Protección de Datos,RGPD,European Union,
+Reglamento General sobre la Protección de Datos,,European Union,
+Ley del Impuesto sobre la Renta,LISR,,LIR
+Ley del Impuesto al Valor Agregado,,,LIVA
+Ley Federal del Trabajo,LFT,Mexico,
+Ley Federal de Procedimiento Contencioso Administrativo,LFPCA,Mexico,
+Ley Federal de Procedimiento Administrativo,LFPA,Mexico,
+Ley Federal de Protección al Consumidor,LFPC,Mexico,
+Ley Federal de Protección de Datos Personales en Posesión de los Particulares,LFPDPPP,Mexico,
+Ley Federal de Protección a la Propiedad Industrial,LFPPI,Mexico,
+Ley Federal de Competencia Económica,LFCE,Mexico,
+Ley Federal del Derecho de Autor,LFDA,Mexico,
+Ley General de Sociedades Mercantiles,LGSM,Mexico,
+Ley General de Títulos y Operaciones de Crédito,LGTOC,Mexico,
+Ley de Instituciones de Crédito,LIC,Mexico,
+Ley de Concursos Mercantiles,,Mexico,LCM
+Ley de Amparo,,Mexico,
+Ley del Seguro Social,LSS,Mexico,
+"Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público",LAASSP,Mexico,
+Ley de Obras Públicas y Servicios Relacionados con las Mismas,LOPSRM,Mexico,
+Ley Orgánica del Poder Judicial de la Federación,LOPJF,Mexico,
+Ley Orgánica de la Administración Pública Federal,LOAPF,Mexico,
+Ley Orgánica del Banco de México,,Mexico,
+Ley Nacional de Procedimientos Administrativos,LNPA,Argentina,
+Ley de Defensa del Consumidor,LDC,Argentina,
+Ley del Procedimiento Administrativo General,LPAG,Peru,
+Convenio Europeo de Derechos Humanos,CEDH,,
+Convenio Europeo para la Protección de los Derechos Humanos y de las Libertades Fundamentales,,,
+Convención Americana sobre Derechos Humanos,CADH,,
+Carta de los Derechos Fundamentales de la Unión Europea,CDFUE,European Union,
+Tratado de Funcionamiento de la Unión Europea,TFUE,European Union,
+Tratado de la Unión Europea,,European Union,TUE
+Tratado Constitutivo de la Comunidad Europea,TCE,European Union,
+Ley de Instituciones de Seguros y de Fianzas,LISF,Mexico,
+Ley de Aguas,,,
+Ley de Costas,,,
+Ley de Minas,,,

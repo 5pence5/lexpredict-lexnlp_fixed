@@ -1,0 +1,52 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 304,
+ "not_shown": [
+  "l19",
+  "l3",
+  "n104",
+  "n108",
+  "n120",
+  "n14",
+  "n42",
+  "n44",
+  "n49",
+  "n6",
+  "n73",
+  "n75",
+  "n76",
+  "p5",
+  "q5",
+  "q9",
+  "r15",
+  "r17",
+  "r6",
+  "t21",
+  "t22",
+  "x23",
+  "x35"
+ ],
+ "disputed": {
+  "n108": {
+   "why": "Later readers split on real: \"may agree to\" and \"by mutual agreement\" are not norms LATER / Appointing an arbitrator is an act the parties are permitted to do.",
+   "should": "no"
+  },
+  "n13": {
+   "why": "Later readers split on bearers: passive \"shall be validated\"; nobody named and contract doesn't make the actor plain / Passive \"These data shall be validated\"; no actor made plain. / Article II is \"Undertaking of the Company\"; the reporting duties are the Company's",
+   "should": "(none)"
+  },
+  "n14": {
+   "why": "Later readers split on bearers: passive; data balanced \"against Company reports\", actor not named or plain / Passive; \"against Company reports\" does not plainly say who compares. / Article II is \"Undertaking of the Company\"; the reporting duties are the Company's",
+   "should": "(none)"
+  },
+  "n70": {
+   "why": "Later readers split on bearers: Company draws the funds [90], [95], so it controls timing and amount / No actor named; Company draws, FEMA establishes, so not plain.",
+   "should": "Company"
+  },
+  "q9": {
+   "why": "Later readers split on real: \"fails to carry out its obligations under this Arrangement\"; \"In such event\" Company will transfer / Trigger is inability caused by insurance department order, not any breach.",
+   "should": "yes"
+  }
+ }
+}

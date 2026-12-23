@@ -1,0 +1,1478 @@
+{
+ "clauses": [
+  {
+   "id": "c_1",
+   "label": "1",
+   "heading": "First Offer for Development Opportunities",
+   "at": "17|1. First Offer"
+  },
+  {
+   "id": "c_1_a",
+   "label": "1(a)",
+   "parent": "c_1",
+   "at": "21|(a) if the"
+  },
+  {
+   "id": "c_1_b",
+   "label": "1(b)",
+   "parent": "c_1",
+   "at": "22|(b) if the"
+  },
+  {
+   "id": "c_2",
+   "label": "2",
+   "heading": "Introduction to Other Opportunities",
+   "at": "24|2. Introduction"
+  },
+  {
+   "id": "c_3",
+   "label": "3",
+   "heading": "Notices",
+   "at": "26|3. Notices"
+  },
+  {
+   "id": "c_4",
+   "label": "4",
+   "heading": "Choice of Law",
+   "at": "34|4. Choice"
+  },
+  {
+   "id": "c_5",
+   "label": "5",
+   "heading": "Dispute Resolution",
+   "at": "35|5. Dispute"
+  },
+  {
+   "id": "c_5_a",
+   "label": "5(a)",
+   "parent": "c_5",
+   "at": "36|(a) All"
+  },
+  {
+   "id": "c_5_b",
+   "label": "5(b)",
+   "parent": "c_5",
+   "at": "38|(b) The"
+  },
+  {
+   "id": "c_5_b_i",
+   "label": "5(b)(i)",
+   "parent": "c_5_b",
+   "at": "39|(i) one"
+  },
+  {
+   "id": "c_5_b_ii",
+   "label": "5(b)(ii)",
+   "parent": "c_5_b",
+   "at": "40|(ii) three"
+  },
+  {
+   "id": "c_5_b_1",
+   "label": "5(b)(1)",
+   "parent": "c_5_b",
+   "at": "41|(1) shall"
+  },
+  {
+   "id": "c_5_b_2",
+   "label": "5(b)(2)",
+   "parent": "c_5_b",
+   "at": "41|(2) shall"
+  },
+  {
+   "id": "c_5_b_3",
+   "label": "5(b)(3)",
+   "parent": "c_5_b",
+   "at": "41|(3) shall"
+  },
+  {
+   "id": "c_5_c",
+   "label": "5(c)",
+   "parent": "c_5",
+   "at": "42|(c) The"
+  },
+  {
+   "id": "c_5_d",
+   "label": "5(d)",
+   "parent": "c_5",
+   "at": "43|(d) The"
+  },
+  {
+   "id": "c_5_e",
+   "label": "5(e)",
+   "parent": "c_5",
+   "at": "44|(e) The"
+  },
+  {
+   "id": "c_5_f",
+   "label": "5(f)",
+   "parent": "c_5",
+   "at": "46|(f) An"
+  },
+  {
+   "id": "c_5_g",
+   "label": "5(g)",
+   "parent": "c_5",
+   "at": "48|(g) The"
+  },
+  {
+   "id": "c_5_h",
+   "label": "5(h)",
+   "parent": "c_5",
+   "at": "50|(h) Any"
+  },
+  {
+   "id": "c_5_i",
+   "label": "5(i)",
+   "parent": "c_5",
+   "at": "52|(i) Any"
+  },
+  {
+   "id": "c_5_j",
+   "label": "5(j)",
+   "parent": "c_5",
+   "at": "53|(j) The"
+  },
+  {
+   "id": "c_5_k",
+   "label": "5(k)",
+   "parent": "c_5",
+   "at": "56|(k) Except"
+  },
+  {
+   "id": "c_6",
+   "label": "6",
+   "heading": "Entire Agreement",
+   "at": "59|6. Entire"
+  },
+  {
+   "id": "c_7",
+   "label": "7",
+   "heading": "Representations and Warranties",
+   "at": "61|7. Representations"
+  },
+  {
+   "id": "c_7_a",
+   "label": "7(a)",
+   "parent": "c_7",
+   "at": "61|(a) violate"
+  },
+  {
+   "id": "c_7_b",
+   "label": "7(b)",
+   "parent": "c_7",
+   "at": "62|(b) cause"
+  },
+  {
+   "id": "c_7_c",
+   "label": "7(c)",
+   "parent": "c_7",
+   "at": "62|(c) require"
+  },
+  {
+   "id": "c_8",
+   "label": "8",
+   "heading": "Amendment",
+   "at": "64|8. Amendment"
+  },
+  {
+   "id": "c_9",
+   "label": "9",
+   "heading": "Waiver",
+   "at": "65|9. Waiver"
+  },
+  {
+   "id": "c_10",
+   "label": "10",
+   "heading": "Binding Effect",
+   "at": "68|10. Binding"
+  },
+  {
+   "id": "c_11",
+   "label": "11",
+   "heading": "Severability",
+   "at": "69|11. Severability"
+  },
+  {
+   "id": "c_12",
+   "label": "12",
+   "heading": "Language and Counterparts",
+   "at": "71|12. Language"
+  },
+  {
+   "id": "c_13",
+   "label": "13",
+   "heading": "No Representation Regarding Forecasts",
+   "at": "72|13. No"
+  },
+  {
+   "id": "c_14",
+   "label": "14",
+   "heading": "Waiver of Non-compensatory Damages",
+   "at": "73|14. Waiver"
+  },
+  {
+   "id": "c_15",
+   "label": "15",
+   "heading": "Corrupt Practices",
+   "at": "75|15. Corrupt"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Hyatt Franchising Latin America, L.L.C.",
+   "kind": "company",
+   "role": "Hyatt",
+   "aliases": [
+    "Hyatt",
+    "HYATT FRANCHISING LATIN AMERICA, L.L.C.",
+    "Hyatt Franchising Latin America"
+   ],
+   "not_in": [
+    "Hyatt Ziva",
+    "Hyatt Zilara",
+    "Hyatt All-Inclusive Resort",
+    "Hyatt All-Inclusive Resorts",
+    "Hyatt Hotels Corporation",
+    "Hyatt Center"
+   ],
+   "at": "4|Hyatt Franchising Latin America, L.L.C.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Playa Hotels & Resorts, B.V.",
+   "kind": "company",
+   "role": "Playa",
+   "aliases": [
+    "Playa",
+    "PLAYA HOTELS & RESORTS B.V.",
+    "Playa Hotels & Resorts"
+   ],
+   "not_in": [
+    "Playa Management USA LLC",
+    "Playa Hall JamaicanResort Limited",
+    "Playa Cabos Baja"
+   ],
+   "at": "5|Playa Hotels & Resorts, B.V.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|Agreement",
+   "meaning": "4|THIS STRATEGIC ALLIANCE AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "4|Effective Date",
+   "meaning": "4|December 14, 2016"
+  },
+  {
+   "id": "d3",
+   "term": "5#1|Hyatt",
+   "meaning": "4|Hyatt Franchising Latin America, L.L.C.",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "5#2|Playa",
+   "meaning": "5|Playa Hotels & Resorts, B.V.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "6|Party",
+   "meaning": "6|Hyatt and Playa"
+  },
+  {
+   "id": "d6",
+   "term": "6|Parties",
+   "meaning": "6|Hyatt and Playa"
+  },
+  {
+   "id": "d7",
+   "term": "8#2|Master Development Agreement",
+   "meaning": "8|that certain Master Development Agreement dated as of August 9, 2013"
+  },
+  {
+   "id": "d8",
+   "term": "8|Hyatt All-Inclusive Resorts",
+   "meaning": "8|all-inclusive resorts under either >> owned by Hyatt or its affiliates"
+  },
+  {
+   "id": "d9",
+   "term": "8|Market Area",
+   "meaning": "8|the countries of Mexico >> as of the Effective Date"
+  },
+  {
+   "id": "d10",
+   "term": "9|Existing Franchise Agreements",
+   "meaning": "9|the following franchise agreements"
+  },
+  {
+   "id": "d11",
+   "term": "17|Development Term",
+   "meaning": "17|the period beginning on the Effective Date and ending on December 31, 2018"
+  },
+  {
+   "id": "d12",
+   "term": "17#1|Offering Party",
+   "meaning": "17|each Party",
+   "note": "Either party, depending on who has the opportunity"
+  },
+  {
+   "id": "d13",
+   "term": "17|Receiving Party",
+   "meaning": "17|the other Party"
+  },
+  {
+   "id": "d14",
+   "term": "17|Development Property",
+   "meaning": "17|real property in the Market Area"
+  },
+  {
+   "id": "d15",
+   "term": "17|Development Opportunity",
+   "meaning": "17|any proposed offer or arrangement >> would operate"
+  },
+  {
+   "id": "d16",
+   "term": "18|Offer Notice",
+   "meaning": "18|written notice to the Receiving Party >> evaluate the Development Opportunity"
+  },
+  {
+   "id": "d17",
+   "term": "36#2|Rules",
+   "meaning": "36|the Rules of Arbitration of the International Chamber of Commerce"
+  },
+  {
+   "id": "d18",
+   "term": "56|Dispute Information",
+   "meaning": "56|the existence, content, or results of any arbitration or amicable settlement under this Section 5"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "18|If the Offering Party is required >> pursuant to this Section 1"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "20|If the Receiving Party and exercises its right of first offer hereunder",
+   "note": "A word seems to be lost after 'Receiving Party'"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "21|if the Receiving Party is Playa"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "21|provided that Hyatt's affiliate acquires >> delivery of the Offer Notice"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "22|if the Receiving Party is Hyatt"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "22|provided that Playa's affiliate acquires >> delivery of the Offer Notice"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "23|If the Receiving Party declines >> any Development Opportunity",
+   "note": "any of these"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "23|fails to notify >> period described above",
+   "note": "any of these"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "23|if Hyatt's affiliate or Playa's >> (60)-day period described above",
+   "note": "any of these"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "24|If a third party (who >> Resort in the Market Area"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "24|if that third party has not then >> that Hyatt All-Inclusive Resort"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "25|if a third party (who >> Market Area for that third party"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "25|if that third party has not then >> resort would operate"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "36|failing such amicable settlement"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "39|in the event the aggregate damages >> counter-claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000)"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "40|in the event the aggregate damages >> counterclaimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000)"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "46|unless consolidation would prejudice the rights of any Party"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "46|if the arbitration proceedings raise common questions of law or fact"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "50|In the event that monetary damages are awarded"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "54|If a Party prevails on some, but not all, of its claims"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "56|Except as may be required by law"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": "56|without the prior written consent of both Parties"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "57|without the prior consent of the other Party"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "64|except by an instrument in writing executed and delivered by both Parties"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "69|If any provision of this Agreement shall be determined to be void, illegal, or unenforceable under the law"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-12-14",
+   "role": "agreement",
+   "at": "4|December 14, 2016",
+   "note": "Also the Effective Date"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": "8|August 9, 2013"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": "10|August 9, 2013"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": "10|January 31, 2014"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": "11|August 9, 2013"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": "11|January 31, 2014"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": "12|August 9, 2013"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": "12|January 31, 2014"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": "13|August 9, 2013"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": "13|January 31, 2014"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": "14|August 9, 2013"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": "14|January 31, 2014"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2018-12-31",
+   "role": "expiry",
+   "at": "17|December 31, 2018"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": 10,
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "19|ten (10) business days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": "21|sixty (60) days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": "22|sixty (60) days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": 10,
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "23|ten (10) business-day"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": "23|sixty (60)-day"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": 2,
+   "unit": "business_day",
+   "role": "other",
+   "at": "26|two business days",
+   "note": "When a notice takes effect"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": 15,
+   "unit": "day",
+   "role": "deadline",
+   "at": "36|fifteen (15) days"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "other",
+   "at": "41|ten (10) years",
+   "note": "Experience required"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t13"
+   ],
+   "anchor": "17#1|Effective Date",
+   "at": "17|During the period beginning on the Effective Date and ending on December 31, 2018"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "19|receiving the Offer Notice",
+   "at": "19|ten (10) business days after receiving the Offer Notice"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": "21|delivery of the Offer Notice",
+   "at": "21|within sixty (60) days after delivery of the Offer Notice"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": "22|delivery of the Offer Notice",
+   "at": "22|within sixty (60) days after delivery of the Offer Notice"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "at": "23|within the ten (10) business-day period described above"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "at": "23|within the sixty (60)-day period described above"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "24|during the Development Term"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "25|during the Development Term"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "anchor": "36|the date of written notice by either Party of the existence of such dispute",
+   "at": "36|within fifteen (15) days from the date of written notice by either Party of the existence of such dispute"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "39#1|Five Hundred Thousand US Dollars (US$500,000)"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "39#2|Five Hundred Thousand US Dollars (US$500,000)"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "40#1|Five Hundred Thousand US Dollars (US$500,000)"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "40#2|Five Hundred Thousand US Dollars (US$500,000)"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "per": "year",
+   "role": "interest",
+   "at": "51|appropriate rate of interest, compounded annually"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "interest",
+   "at": "51|the prime commercial lending rate >> date of the award",
+   "note": "The least the rate may be"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "17|agrees to",
+   "action": "17|provide to the other Party >> would operate",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "18|deliver written notice >> evaluate the Development Opportunity",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "19|will have",
+   "action": "19|notify the Offering Party whether >> that Development Opportunity",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|negotiate in good faith >> own the Development Property)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "note": "Hyatt's side is its affiliate",
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|negotiate in good faith >> Resort on the Development Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "23|may",
+   "action": "23|acquire, develop and/or operate (and/or >> without any restriction under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "24|agrees to",
+   "action": "24|provide notice to Playa",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "24|agrees to",
+   "action": "24|introduce Playa to that third party >> for that third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "25|agrees to",
+   "action": "25|provide notice to Hyatt",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "25|agrees to",
+   "action": "25|introduce Hyatt to that third party >> as a Hyatt All-Inclusive Resort",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "26#1|shall",
+   "action": "26|be in writing in the English language",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "36#1|shall",
+   "action": "36|to the extent possible be settled amicably by negotiation between the Parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "36#2|shall",
+   "action": "36|be finally settled by arbitration >> Chamber of Commerce",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "39|one arbitrator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "note": "Shared words 'consist of' are in the unit above"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "40|three arbitrators",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "note": "Shared words 'consist of' are in the unit above"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "41#1|shall",
+   "action": "41|have no fewer than ten (10) years' experience in the international hotel business",
+   "note": "Falls on the arbitrators, who are not a party",
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "41#2|shall",
+   "action": "41|be licensed to practice law in the United States",
+   "note": "Falls on the arbitrators, who are not a party",
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "41|shall not",
+   "action": "41|be a person, or an affiliate >> their respective affiliates",
+   "note": "Falls on the arbitrators, who are not a party",
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|be New York, New York (USA)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed place of arbitration"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|be English",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed language of arbitration"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "44|shall have the power to",
+   "action": "44|grant any remedy or relief >> interim and/or final",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on the arbitrators, who are not a party"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "45|retains the right to",
+   "action": "45|seek interim measures from a judicial or other governmental authority",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "46|may",
+   "action": "46|consolidate an arbitration hereunder >> Playa (or its affiliate)",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "note": "Falls on the arbitrators, who are not a party"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|be entered in any court of competent jurisdiction",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "49|may not",
+   "action": "49|award damages in excess >> waiver in this Agreement",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on the arbitrators, who are not a party"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "50#1|shall",
+   "action": "50|be payable in U.S. Dollars",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on whichever party loses"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "50#2|shall",
+   "action": "50|include interest from the date of default to the date of payment of the award in full",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "amounts": [
+    "a5",
+    "a6"
+   ],
+   "note": "Falls on the arbitrators in making the award"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "51#1|shall",
+   "action": "51|fix an appropriate rate of interest >> date of the award",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "amounts": [
+    "a5",
+    "a6"
+   ],
+   "note": "Falls on the arbitrators, who are not a party"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "53|shall be entitled to",
+   "action": "53|recover from the losing Party >> provisions of this Section 5)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Held by whichever party prevails"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "54|shall be entitled to",
+   "action": "54|recover an equitable amount >> determined by the arbitrator(s)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "56#2|may",
+   "action": "56|disclose the existence >> under this Section 5",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x21",
+    "x22"
+   ],
+   "note": "Also covers representatives, witnesses and arbitrators; 'neither' is printed away from 'may'"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|ensure that the Dispute Information is not disclosed to the press or to any other third person or entity",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "58|shall",
+   "action": "58|coordinate with one another >> regarding the Dispute Information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "60|may",
+   "action": "60|rely on any alleged >> not contained in this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'No' is printed away from 'may'"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "64|shall not",
+   "action": "64|be supplemented or amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "70|obligated to",
+   "action": "70|replace the void, illegal or unenforceable provision with a valid >> void, illegal, or unenforceable provision",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "75|shall",
+   "action": "75#1|make >> activities in relation thereto",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'Neither' is printed away from 'shall'"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "76|shall",
+   "action": "76|bribe or offer to bribe >> authority of any jurisdiction",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'Neither' is printed away from 'shall'"
+  },
+  {
+   "id": "n200",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|designate",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c_1"
+   ],
+   "at": "18|this Section 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c_4"
+   ],
+   "at": "34|this Section 4"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c_5"
+   ],
+   "at": "53|this Section 5"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c_5"
+   ],
+   "at": "55|this Section 5"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c_5"
+   ],
+   "at": "56|this Section 5"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c_5_j"
+   ],
+   "at": "55|this Subsection"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c_14"
+   ],
+   "at": "74|this Section 14"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n13",
+   "at": "36|failing such amicable settlement"
+  }
+ ],
+ "end": "77|IN WITNESS"
+}

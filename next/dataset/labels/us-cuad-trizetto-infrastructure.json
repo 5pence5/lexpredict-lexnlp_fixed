@@ -1,0 +1,4430 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-trizetto-infrastructure",
+ "language": "en",
+ "title": "TRIZETTOGROUPINC 08 18 1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "infrastructure services",
+ "split": "dev",
+ "group": "cuad-trizettogroupinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "36724bd21fa87d101e0450b60f9265c5510d285cfb893f6a72fbe06ed765764b",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cANNUAL_FEE",
+   "label": "ANNUAL FEE",
+   "heading": "ANNUAL FEE",
+   "at": {
+    "start": 782,
+    "end": 1588,
+    "quote": "ANNUAL FEE.    [ ] Technical Support     Hours Maximum: [*]; If                    Retainer $[*]         support extends beyond [*] hours,                                          Support will be charged at [*] per                                          hour.\n\n[*].\n\nMEDICAL MANAGER, MIDWEST, INC., hereinafter referred to as \"MMMW\", hereby agrees to provide service with respect to the technical infrastructure and MTS, INC., hereinafter referred to as \"Customer\", agrees to accept such service, subject to the following terms and conditions:\n\nTHE ATTACHED TERMS AND CONDITIONS ARE PART OF THIS AGREEMENT. THIS AGREEMENT IS THE SOLE AND EXCLUSIVE AGREEMENT BETWEEN THE PARTIES RELATING TO SERVICES FOR THE ABOVE ITEMS. THE \"Customer\" HAS READ THIS AGREEMENT, UNDERSTANDS IT AND AGREES TO BE BOUND BY IT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cTERMS_AND_CONDITIONS",
+   "label": "TERMS AND CONDITIONS",
+   "heading": "TERMS AND CONDITIONS",
+   "at": {
+    "start": 1617,
+    "end": 17365,
+    "quote": "TERMS AND CONDITIONS\n\n1. TECHNICAL INFRASTRUCTURE\n\n      (a)      Technical Infrastructure Maintenance Agreement covers                   applicable items that make up the underlying technical                   infrastructure that is required to run an application. This                   would include items such as hardware, operating system,                   network connections, etc.\n\n      (b)      Maintenance refers to the services involved in maintenance of                   equipment already purchased.\n\n      (c)      This Agreement shall be effective on the date of signed                   acceptance (\"Effective Date\") by MMMW.\n\n      (d)      Renewal agreement shall be effective on the \"Effective Date\"                   if it is signed and returned to MMMW by the \"Effective Date.\"\n\n      (e)      Renewal agreement not signed and received by MMMW by the                   \"Effective Date\" will suspend all coverage of technical                   infrastructure support between the \"Effective Date\" and the                   actual date of receival of the renewal technical                   infrastructure maintenance agreement. Services provided                   between these two dates are billable.\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.\n\n2 2.  TERM\n\n (a)   MMMW provided Customer with an all inclusive warranty for a period of           12 months commencing on the date of installation to include system           purchased by Customer from MMMW. Upon expiration of that 12 months,           MMMW affords the Customer the opportunity of a continuation of support           on an annual basis as follows: The Initial Term of this Technical           Infrastructure Maintenance Agreement is twelve months, commencing on           the Effective Date. The support agreement will be subject to prior           inspection and acceptance of the hardware for service and to the           Customer's payment of any charges for the inspection and/or the           pre-agreement servicing and repair of the hardware, such estimates to           be approved in advance by Customer.\n\n (b)   MMMW shall make two options of hardware support available to Customer:\n\n       TECHNICAL SUPPORT RETAINER is a Support Plan that allows the Customer\n\n\n\n\n\n       to pay a Retainer that provides technical Related Support by qualified           Support Analysts and Field Technicians. This Support Plan covers a 12           Month period, with a Maximum Cap of hours for that period. If the Cap           of Hours is met before the end of the 12 Month period, Customer may           choose to purchase an additional Retainer Support Plan at the same           rates. This Support Plan is to include all necessary labor in a repair           situation, but Customer is to incur the cost of components to replace           broken or faulty equipment. Customer is to incur reasonable cost of           travel time/expenses of MMMW personal. MMMW accepts the responsibility           for payment of shipping and handling costs of the components. Customer           is to incur the cost for any swap equipment. Fee for swap equipment is           a flat-rate, one time fee as follows (not applicable from the central           site): terminal $[*], color terminal $[*], [*] printer $[*], [*]           printer $[*], personal computer $[*]. Cluiterports $[*], muxes  $[*],           multiport boards $[*], power supplies $[*], and [*] printers $[*] are           subject to availability. All other equipment is subject to           availability. Phone calls to the MMMW Support Department or Technical           Department related to Technical Issues are also charged against your           Technical Support Retainer in 15 minute increments. Example: If your           office places a call to the MMMW Support Desk to receive help for a           non-functioning printer, our Support Analyst will track and log the           length of the call to deduct from the total of your available           Technical Support Retainer.\n\n (c)   If customer elects to not accept the Technical Support Retainer           Contract, MMMW will make available to Customer support on their           Technical Infrastructure in the following manner. MMMW will take           Customer Technical related calls and process through MMMW Support           Department. The Customers issue will then be queued and handled as           soon as possible directly behind contracted Technical Supported           clients. Customer is to be billed an Hourly rate of $[*] per hour on           all Technical Related Issues, unless notified otherwise by MMMW.           Customer is to incur the cost of swap equipment. Swap equipment is           subject to availability. Customer is to incur the cost of travel           time/expenses of MMMW Personal.\n\n (d)   Customer, upon thirty days prior written notice, may cancel this           Agreement at the end of the Initial Term and thereafter on each           anniversary of the end of the Initial Term. MMMW may cancel this           Agreement if the Customer does not remit payment according to the           terms of MMMW's invoice.\n\n (e)   The term of this Agreement consists of the Initial Term and any           continuations.\n\n (f)   Equipment under Warranty: A Manufacturer's Warranty accompanies most           items, pleas refer to the Warranty for specific coverage. Copies of           Warranty will be provided to Customer. Where applicable, Customer is           to incur the cost for labor, travel time/expenses of MMMW personnel,           swap equipment rental fees, and Phone Support from the MMMW Support           Desk.\n\n3.  SERVICE\n\n (a)   MMMW will provide on-call service for the Technical Infrastructure           during the term of this Agreement from 7:00am to 5:00pm CST, with a           guaranteed response time of 3 hours with a goal of on site within 2           hours. Support to include 7X24 hour pager support for emergency           services. After the customer has 30 locations, MMMW will locate           technical personnel in the current geography. If a system is not able           to be on-line after hours, on-site help will be made available.\n\n (b)   The Customer shall provide a suitable environment for the Technical           Infrastructure in accordance with MMMW specifications of non-humid           environment, between the temperature range of 60 degrees F and 80           degrees F.\n\n (c)   MMMW may elect to: repair a failing hardware with new or serviceable           used parts; or exchange the hardware with a hardware that is new or           used but in good working order, cleaned, lubricated, adjusted and           tested.\n\n (d)   Replaced parts and hardware become MMMW's property or at clients           discretion.\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.    3          (e)      All programs (excluding any MMMW supplied), data, storage                   media not requiring service, parts, options, attachments or                   alterations not provided by MMMW shall be removed before                   hardware is submitted to MMMW for service. The Customer agrees                   that if any such material is not removed, it will be deemed to                   have been discarded by the Customer and shall not be liability                   of MMMW.\n\n      (f)      The Customer is responsible to implement appropriate                   safeguards to protect and/or recreate the Customer's data,                   should it be destroyed through hardware malfunction or                   otherwise (see exclusions 4b).\n\n      (g)      On Call Service Selection:                   At the time this Agreement is agreed to by the Customer, the                   Customer will have notified MMMW of the location(s) of the                   hardware. MMMW shall not be required to furnish On Call\n\n\n\n\n\n               service at any other location. The Customer shall notify MMMW                   of any change in location and MMMW may elect not to provide On                   Call service at the changed location.\n\n                        i)       The Customer shall provide full, free,                                     timely and safe access to the hardware for                                     MMMW to provide the service.\n\n                        ii)      MMMW may elect to exchange or repair the                                     hardware requiring remedial service during                                     MMMW's normal service hours at the hardware                                     location. MMMW may use a MMMW selected                                     independent contractor for exchange service.                                     MMMW accepts responsibility for all work                                     performed.\n\n4. EXCLUSIONS\n\n      (a)      There could be an increase in service time caused by accident,                   misuse, disaster, abuse, alterations, attachments, parts,                   options, or repairs not provided by MMMW, failure to provide a                   suitable operating environment, relocation of the equipment by                   non-Medical Manager, Midwest, Inc. personnel, or use of the                   hardware for purposes other than intended.\n\n      (b)      Service does not include repair or replacement of normally                   dispensable items such as diskettes, tapes, printer ribbons,                   cartridges, toners, etc.\n\n5. CHARGES\n\n      (a)      Charges will be invoiced and are payable within thirty (30)                   days after the date of the invoice. All charges are subject to                   change by MMMW for the forthcoming period capped at the CPI                   annually, on thirty days written notice. MMMW reserves the                   right to apply [*] finance charges.\n\n      (b)      If MMMW notifies the Customer of any increase in charges in                   accordance with paragraph (a) above, the Customer may cancel                   the forthcoming service by advising MMMW in writing within                   thirty (30) days after notification of the change. If MMMW is                   not so advised, it is conclusively presumed that the Customer                   has accepted such change.\n\n      (c)      The charges do not include applicable taxes. Any applicable                   taxes or amounts in lieu thereof and interest thereon paid or                   payable by MMMW, shall be borne by the Customer.\n\n6. NON-DISCLOSURE\n\n      While this Agreement is in effect and thereafter, the Customer shall          keep confidential and protect from disclosure to others any materials          designated as containing information confidential or proprietary to          MMMW and/or its licensor. On the ending or cancellation of this          Agreement any proprietary information shall be destroyed or returned to          MMMW.\n\n7. SAFETY CHANGES\n\n      If MMMW determines that changes in safety are required for the          Technical Infrastructure, MMMW has the right to install them and to          select the method of installation.\n\n8. WARRANTY\n\n      (a)      MMMW warrants that the Technical Infrastructure remains in                   satisfactory operating condition provided it is:\n\n               1) continuously subject to MMMW's inspection and acceptance of                   the hardware for service; and\n\n               2) subject to normal use and conditions. MMMW's sole and                   exclusive obligation under this warranty shall be at its                   option to repair or exchange any hardware not in satisfactory                   operating condition. Said obligation shall be subject to the                   conditions and charges of Section 3, 4 and 5 and the prompt                   submission of (or notification to MMMW of the problem) the                   hardware to MMMW for service.\n\n      (b)      EXCEPT AS EXPRESSLY STATED IN THIS AGREEMENT, THERE ARE NO                   WARRANTIES, EXPRESS OR\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.\n\n4                   IMPLIED, BY OPERATI0N OF LAW OR OTHERWISE. MMMW DISCLAIMS ANY                   IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR PARTICULAR                   PURPOSE.\n\n      (c)      MMMW's warranties extend only to the Customer and may not be                   changed except by an instrument in writing as provided in                   Section 11(g).\n\n\n\n\n\n9. LIMITATION OF LIABILITY\n\n      (a)      MMMW's entire liability and the Customer's sole and exclusive                   remedy for claims related to or arising out of this Agreement                   for any cause and regardless of the form of action, whether in                   contract or tort, including negligence and strict liability,                   shall be the remedies set forth in Section 8, provided that if                   MMMW fails after repeated attempts to perform those remedies,                   MMMW's entire liability shall be the Customer's actual, direct                   damages such as would be provided in a court of law, not to                   exceed the charge for service for the item that caused the                   damages.\n\n      (b)      MMMW shall NOT be liable for INCIDENTAL or CONSEQUENTIAL                   DAMAGES, even if MMMW has been advised, knew or should have                   known of the possibility of such damages.\n\n      (c)      SOME STATES HAVE LAWS REQUIRING WARRANTY AND LIABILITY RIGHTS                   DIFFERENT FROM THOSE STATED IN THIS AGREEMENT. IN SUCH STATES,                   THE MINIMUM REQUIRED WARRANTY AND LIABILITY TERMS WILL APPLY.\n\n10. GENERAL PROVISIONS\n\n      (a)      MMMW is not responsible for failure to provide services due to                   cases beyond its reasonable control.\n\n      (b)      The Customer is solely responsible for the acquisition, use                   and results of any products or services not provided by MMMW,                   not withstanding any MMMW recommendation of or referral to                   such products or services.\n\n      (c)      The Customer shall not assign or transfer its rights or                   obligations under this Agreement except with MMMW's prior                   written consent; any prohibited assignment or transfer shall                   be void.\n\n      (d)      This Agreement shall be interpreted in accordance with the                   laws of the State of Indiana.\n\n      (e)      No action, regardless of form, related to, or arising out of                   this Agreement may be brought by either party more than two                   (2) years after the cause of action has arisen.\n\n      (f)      The customer represents that the Customer is either the owner                   of the hardware, or if not, that the Customer has the                   authority from the owner to include the hardware under this                   Agreement. Also, the Customer warrants that no liens, security                   interest or encumbrances upon the hardware exist, or will                   exist when the hardware is submitted to MMMW for services, or                   if any encumbrance does exist, that the holder thereof has                   consented to this agreement and the service.\n\n      (g)      This Agreement may not be changed, released or discharged                   except by a written agreement entered into by duly authorized                   representatives of the parties."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "TECHNICAL INFRASTRUCTURE",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 1639,
+    "end": 2946,
+    "quote": "1. TECHNICAL INFRASTRUCTURE\n\n      (a)      Technical Infrastructure Maintenance Agreement covers                   applicable items that make up the underlying technical                   infrastructure that is required to run an application. This                   would include items such as hardware, operating system,                   network connections, etc.\n\n      (b)      Maintenance refers to the services involved in maintenance of                   equipment already purchased.\n\n      (c)      This Agreement shall be effective on the date of signed                   acceptance (\"Effective Date\") by MMMW.\n\n      (d)      Renewal agreement shall be effective on the \"Effective Date\"                   if it is signed and returned to MMMW by the \"Effective Date.\"\n\n      (e)      Renewal agreement not signed and received by MMMW by the                   \"Effective Date\" will suspend all coverage of technical                   infrastructure support between the \"Effective Date\" and the                   actual date of receival of the renewal technical                   infrastructure maintenance agreement. Services provided                   between these two dates are billable.\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.\n\n2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(a)",
+   "label": "1(a)",
+   "parent": "c1",
+   "at": {
+    "start": 1674,
+    "end": 2005,
+    "quote": "(a)      Technical Infrastructure Maintenance Agreement covers                   applicable items that make up the underlying technical                   infrastructure that is required to run an application. This                   would include items such as hardware, operating system,                   network connections, etc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)",
+   "label": "1(b)",
+   "parent": "c1",
+   "at": {
+    "start": 2013,
+    "end": 2130,
+    "quote": "(b)      Maintenance refers to the services involved in maintenance of                   equipment already purchased."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)",
+   "label": "1(c)",
+   "parent": "c1",
+   "at": {
+    "start": 2138,
+    "end": 2259,
+    "quote": "(c)      This Agreement shall be effective on the date of signed                   acceptance (\"Effective Date\") by MMMW."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)",
+   "label": "1(d)",
+   "parent": "c1",
+   "at": {
+    "start": 2267,
+    "end": 2416,
+    "quote": "(d)      Renewal agreement shall be effective on the \"Effective Date\"                   if it is signed and returned to MMMW by the \"Effective Date.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)",
+   "label": "1(e)",
+   "parent": "c1",
+   "at": {
+    "start": 2424,
+    "end": 2946,
+    "quote": "(e)      Renewal agreement not signed and received by MMMW by the                   \"Effective Date\" will suspend all coverage of technical                   infrastructure support between the \"Effective Date\" and the                   actual date of receival of the renewal technical                   infrastructure maintenance agreement. Services provided                   between these two dates are billable.\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.\n\n2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "TERM",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 2947,
+    "end": 7334,
+    "quote": "2.  TERM\n\n (a)   MMMW provided Customer with an all inclusive warranty for a period of           12 months commencing on the date of installation to include system           purchased by Customer from MMMW. Upon expiration of that 12 months,           MMMW affords the Customer the opportunity of a continuation of support           on an annual basis as follows: The Initial Term of this Technical           Infrastructure Maintenance Agreement is twelve months, commencing on           the Effective Date. The support agreement will be subject to prior           inspection and acceptance of the hardware for service and to the           Customer's payment of any charges for the inspection and/or the           pre-agreement servicing and repair of the hardware, such estimates to           be approved in advance by Customer.\n\n (b)   MMMW shall make two options of hardware support available to Customer:\n\n       TECHNICAL SUPPORT RETAINER is a Support Plan that allows the Customer\n\n\n\n\n\n       to pay a Retainer that provides technical Related Support by qualified           Support Analysts and Field Technicians. This Support Plan covers a 12           Month period, with a Maximum Cap of hours for that period. If the Cap           of Hours is met before the end of the 12 Month period, Customer may           choose to purchase an additional Retainer Support Plan at the same           rates. This Support Plan is to include all necessary labor in a repair           situation, but Customer is to incur the cost of components to replace           broken or faulty equipment. Customer is to incur reasonable cost of           travel time/expenses of MMMW personal. MMMW accepts the responsibility           for payment of shipping and handling costs of the components. Customer           is to incur the cost for any swap equipment. Fee for swap equipment is           a flat-rate, one time fee as follows (not applicable from the central           site): terminal $[*], color terminal $[*], [*] printer $[*], [*]           printer $[*], personal computer $[*]. Cluiterports $[*], muxes  $[*],           multiport boards $[*], power supplies $[*], and [*] printers $[*] are           subject to availability. All other equipment is subject to           availability. Phone calls to the MMMW Support Department or Technical           Department related to Technical Issues are also charged against your           Technical Support Retainer in 15 minute increments. Example: If your           office places a call to the MMMW Support Desk to receive help for a           non-functioning printer, our Support Analyst will track and log the           length of the call to deduct from the total of your available           Technical Support Retainer.\n\n (c)   If customer elects to not accept the Technical Support Retainer           Contract, MMMW will make available to Customer support on their           Technical Infrastructure in the following manner. MMMW will take           Customer Technical related calls and process through MMMW Support           Department. The Customers issue will then be queued and handled as           soon as possible directly behind contracted Technical Supported           clients. Customer is to be billed an Hourly rate of $[*] per hour on           all Technical Related Issues, unless notified otherwise by MMMW.           Customer is to incur the cost of swap equipment. Swap equipment is           subject to availability. Customer is to incur the cost of travel           time/expenses of MMMW Personal.\n\n (d)   Customer, upon thirty days prior written notice, may cancel this           Agreement at the end of the Initial Term and thereafter on each           anniversary of the end of the Initial Term. MMMW may cancel this           Agreement if the Customer does not remit payment according to the           terms of MMMW's invoice.\n\n (e)   The term of this Agreement consists of the Initial Term and any           continuations.\n\n (f)   Equipment under Warranty: A Manufacturer's Warranty accompanies most           items, pleas refer to the Warranty for specific coverage. Copies of           Warranty will be provided to Customer. Where applicable, Customer is           to incur the cost for labor, travel time/expenses of MMMW personnel,           swap equipment rental fees, and Phone Support from the MMMW Support           Desk."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(a)",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 2958,
+    "end": 3776,
+    "quote": "(a)   MMMW provided Customer with an all inclusive warranty for a period of           12 months commencing on the date of installation to include system           purchased by Customer from MMMW. Upon expiration of that 12 months,           MMMW affords the Customer the opportunity of a continuation of support           on an annual basis as follows: The Initial Term of this Technical           Infrastructure Maintenance Agreement is twelve months, commencing on           the Effective Date. The support agreement will be subject to prior           inspection and acceptance of the hardware for service and to the           Customer's payment of any charges for the inspection and/or the           pre-agreement servicing and repair of the hardware, such estimates to           be approved in advance by Customer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(b)",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 3779,
+    "end": 5701,
+    "quote": "(b)   MMMW shall make two options of hardware support available to Customer:\n\n       TECHNICAL SUPPORT RETAINER is a Support Plan that allows the Customer\n\n\n\n\n\n       to pay a Retainer that provides technical Related Support by qualified           Support Analysts and Field Technicians. This Support Plan covers a 12           Month period, with a Maximum Cap of hours for that period. If the Cap           of Hours is met before the end of the 12 Month period, Customer may           choose to purchase an additional Retainer Support Plan at the same           rates. This Support Plan is to include all necessary labor in a repair           situation, but Customer is to incur the cost of components to replace           broken or faulty equipment. Customer is to incur reasonable cost of           travel time/expenses of MMMW personal. MMMW accepts the responsibility           for payment of shipping and handling costs of the components. Customer           is to incur the cost for any swap equipment. Fee for swap equipment is           a flat-rate, one time fee as follows (not applicable from the central           site): terminal $[*], color terminal $[*], [*] printer $[*], [*]           printer $[*], personal computer $[*]. Cluiterports $[*], muxes  $[*],           multiport boards $[*], power supplies $[*], and [*] printers $[*] are           subject to availability. All other equipment is subject to           availability. Phone calls to the MMMW Support Department or Technical           Department related to Technical Issues are also charged against your           Technical Support Retainer in 15 minute increments. Example: If your           office places a call to the MMMW Support Desk to receive help for a           non-functioning printer, our Support Analyst will track and log the           length of the call to deduct from the total of your available           Technical Support Retainer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)",
+   "label": "2(c)",
+   "parent": "c2",
+   "at": {
+    "start": 5704,
+    "end": 6497,
+    "quote": "(c)   If customer elects to not accept the Technical Support Retainer           Contract, MMMW will make available to Customer support on their           Technical Infrastructure in the following manner. MMMW will take           Customer Technical related calls and process through MMMW Support           Department. The Customers issue will then be queued and handled as           soon as possible directly behind contracted Technical Supported           clients. Customer is to be billed an Hourly rate of $[*] per hour on           all Technical Related Issues, unless notified otherwise by MMMW.           Customer is to incur the cost of swap equipment. Swap equipment is           subject to availability. Customer is to incur the cost of travel           time/expenses of MMMW Personal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(d)",
+   "label": "2(d)",
+   "parent": "c2",
+   "at": {
+    "start": 6500,
+    "end": 6830,
+    "quote": "(d)   Customer, upon thirty days prior written notice, may cancel this           Agreement at the end of the Initial Term and thereafter on each           anniversary of the end of the Initial Term. MMMW may cancel this           Agreement if the Customer does not remit payment according to the           terms of MMMW's invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(e)",
+   "label": "2(e)",
+   "parent": "c2",
+   "at": {
+    "start": 6833,
+    "end": 6927,
+    "quote": "(e)   The term of this Agreement consists of the Initial Term and any           continuations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(f)",
+   "label": "2(f)",
+   "heading": "Equipment under Warranty",
+   "parent": "c2",
+   "at": {
+    "start": 6930,
+    "end": 7334,
+    "quote": "(f)   Equipment under Warranty: A Manufacturer's Warranty accompanies most           items, pleas refer to the Warranty for specific coverage. Copies of           Warranty will be provided to Customer. Where applicable, Customer is           to incur the cost for labor, travel time/expenses of MMMW personnel,           swap equipment rental fees, and Phone Support from the MMMW Support           Desk."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "SERVICE",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 7336,
+    "end": 10574,
+    "quote": "3.  SERVICE\n\n (a)   MMMW will provide on-call service for the Technical Infrastructure           during the term of this Agreement from 7:00am to 5:00pm CST, with a           guaranteed response time of 3 hours with a goal of on site within 2           hours. Support to include 7X24 hour pager support for emergency           services. After the customer has 30 locations, MMMW will locate           technical personnel in the current geography. If a system is not able           to be on-line after hours, on-site help will be made available.\n\n (b)   The Customer shall provide a suitable environment for the Technical           Infrastructure in accordance with MMMW specifications of non-humid           environment, between the temperature range of 60 degrees F and 80           degrees F.\n\n (c)   MMMW may elect to: repair a failing hardware with new or serviceable           used parts; or exchange the hardware with a hardware that is new or           used but in good working order, cleaned, lubricated, adjusted and           tested.\n\n (d)   Replaced parts and hardware become MMMW's property or at clients           discretion.\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.    3          (e)      All programs (excluding any MMMW supplied), data, storage                   media not requiring service, parts, options, attachments or                   alterations not provided by MMMW shall be removed before                   hardware is submitted to MMMW for service. The Customer agrees                   that if any such material is not removed, it will be deemed to                   have been discarded by the Customer and shall not be liability                   of MMMW.\n\n      (f)      The Customer is responsible to implement appropriate                   safeguards to protect and/or recreate the Customer's data,                   should it be destroyed through hardware malfunction or                   otherwise (see exclusions 4b).\n\n      (g)      On Call Service Selection:                   At the time this Agreement is agreed to by the Customer, the                   Customer will have notified MMMW of the location(s) of the                   hardware. MMMW shall not be required to furnish On Call\n\n\n\n\n\n               service at any other location. The Customer shall notify MMMW                   of any change in location and MMMW may elect not to provide On                   Call service at the changed location.\n\n                        i)       The Customer shall provide full, free,                                     timely and safe access to the hardware for                                     MMMW to provide the service.\n\n                        ii)      MMMW may elect to exchange or repair the                                     hardware requiring remedial service during                                     MMMW's normal service hours at the hardware                                     location. MMMW may use a MMMW selected                                     independent contractor for exchange service.                                     MMMW accepts responsibility for all work                                     performed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(a)",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": {
+    "start": 7350,
+    "end": 7880,
+    "quote": "(a)   MMMW will provide on-call service for the Technical Infrastructure           during the term of this Agreement from 7:00am to 5:00pm CST, with a           guaranteed response time of 3 hours with a goal of on site within 2           hours. Support to include 7X24 hour pager support for emergency           services. After the customer has 30 locations, MMMW will locate           technical personnel in the current geography. If a system is not able           to be on-line after hours, on-site help will be made available."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(b)",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": {
+    "start": 7883,
+    "end": 8130,
+    "quote": "(b)   The Customer shall provide a suitable environment for the Technical           Infrastructure in accordance with MMMW specifications of non-humid           environment, between the temperature range of 60 degrees F and 80           degrees F."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(c)",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": {
+    "start": 8133,
+    "end": 8379,
+    "quote": "(c)   MMMW may elect to: repair a failing hardware with new or serviceable           used parts; or exchange the hardware with a hardware that is new or           used but in good working order, cleaned, lubricated, adjusted and           tested."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(d)",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": {
+    "start": 8382,
+    "end": 8584,
+    "quote": "(d)   Replaced parts and hardware become MMMW's property or at clients           discretion.\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.    3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(e)",
+   "label": "3(e)",
+   "parent": "c3",
+   "at": {
+    "start": 8594,
+    "end": 9083,
+    "quote": "(e)      All programs (excluding any MMMW supplied), data, storage                   media not requiring service, parts, options, attachments or                   alterations not provided by MMMW shall be removed before                   hardware is submitted to MMMW for service. The Customer agrees                   that if any such material is not removed, it will be deemed to                   have been discarded by the Customer and shall not be liability                   of MMMW."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(f)",
+   "label": "3(f)",
+   "parent": "c3",
+   "at": {
+    "start": 9091,
+    "end": 9351,
+    "quote": "(f)      The Customer is responsible to implement appropriate                   safeguards to protect and/or recreate the Customer's data,                   should it be destroyed through hardware malfunction or                   otherwise (see exclusions 4b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(g)",
+   "label": "3(g)",
+   "heading": "On Call Service Selection",
+   "parent": "c3",
+   "at": {
+    "start": 9359,
+    "end": 10574,
+    "quote": "(g)      On Call Service Selection:                   At the time this Agreement is agreed to by the Customer, the                   Customer will have notified MMMW of the location(s) of the                   hardware. MMMW shall not be required to furnish On Call\n\n\n\n\n\n               service at any other location. The Customer shall notify MMMW                   of any change in location and MMMW may elect not to provide On                   Call service at the changed location.\n\n                        i)       The Customer shall provide full, free,                                     timely and safe access to the hardware for                                     MMMW to provide the service.\n\n                        ii)      MMMW may elect to exchange or repair the                                     hardware requiring remedial service during                                     MMMW's normal service hours at the hardware                                     location. MMMW may use a MMMW selected                                     independent contractor for exchange service.                                     MMMW accepts responsibility for all work                                     performed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(g)(i)",
+   "label": "3(g)(i)",
+   "parent": "c3(g)",
+   "at": {
+    "start": 9869,
+    "end": 10060,
+    "quote": "i)       The Customer shall provide full, free,                                     timely and safe access to the hardware for                                     MMMW to provide the service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3(g)(ii)",
+   "label": "3(g)(ii)",
+   "parent": "c3(g)",
+   "at": {
+    "start": 10086,
+    "end": 10574,
+    "quote": "ii)      MMMW may elect to exchange or repair the                                     hardware requiring remedial service during                                     MMMW's normal service hours at the hardware                                     location. MMMW may use a MMMW selected                                     independent contractor for exchange service.                                     MMMW accepts responsibility for all work                                     performed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "EXCLUSIONS",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 10576,
+    "end": 11242,
+    "quote": "4. EXCLUSIONS\n\n      (a)      There could be an increase in service time caused by accident,                   misuse, disaster, abuse, alterations, attachments, parts,                   options, or repairs not provided by MMMW, failure to provide a                   suitable operating environment, relocation of the equipment by                   non-Medical Manager, Midwest, Inc. personnel, or use of the                   hardware for purposes other than intended.\n\n      (b)      Service does not include repair or replacement of normally                   dispensable items such as diskettes, tapes, printer ribbons,                   cartridges, toners, etc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4(a)",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 10597,
+    "end": 11045,
+    "quote": "(a)      There could be an increase in service time caused by accident,                   misuse, disaster, abuse, alterations, attachments, parts,                   options, or repairs not provided by MMMW, failure to provide a                   suitable operating environment, relocation of the equipment by                   non-Medical Manager, Midwest, Inc. personnel, or use of the                   hardware for purposes other than intended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4(b)",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 11053,
+    "end": 11242,
+    "quote": "(b)      Service does not include repair or replacement of normally                   dispensable items such as diskettes, tapes, printer ribbons,                   cartridges, toners, etc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "CHARGES",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 11244,
+    "end": 12279,
+    "quote": "5. CHARGES\n\n      (a)      Charges will be invoiced and are payable within thirty (30)                   days after the date of the invoice. All charges are subject to                   change by MMMW for the forthcoming period capped at the CPI                   annually, on thirty days written notice. MMMW reserves the                   right to apply [*] finance charges.\n\n      (b)      If MMMW notifies the Customer of any increase in charges in                   accordance with paragraph (a) above, the Customer may cancel                   the forthcoming service by advising MMMW in writing within                   thirty (30) days after notification of the change. If MMMW is                   not so advised, it is conclusively presumed that the Customer                   has accepted such change.\n\n      (c)      The charges do not include applicable taxes. Any applicable                   taxes or amounts in lieu thereof and interest thereon paid or                   payable by MMMW, shall be borne by the Customer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5(a)",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 11262,
+    "end": 11620,
+    "quote": "(a)      Charges will be invoiced and are payable within thirty (30)                   days after the date of the invoice. All charges are subject to                   change by MMMW for the forthcoming period capped at the CPI                   annually, on thirty days written notice. MMMW reserves the                   right to apply [*] finance charges."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5(b)",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 11628,
+    "end": 12056,
+    "quote": "(b)      If MMMW notifies the Customer of any increase in charges in                   accordance with paragraph (a) above, the Customer may cancel                   the forthcoming service by advising MMMW in writing within                   thirty (30) days after notification of the change. If MMMW is                   not so advised, it is conclusively presumed that the Customer                   has accepted such change."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5(c)",
+   "label": "5(c)",
+   "parent": "c5",
+   "at": {
+    "start": 12064,
+    "end": 12279,
+    "quote": "(c)      The charges do not include applicable taxes. Any applicable                   taxes or amounts in lieu thereof and interest thereon paid or                   payable by MMMW, shall be borne by the Customer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "NON-DISCLOSURE",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 12281,
+    "end": 12699,
+    "quote": "6. NON-DISCLOSURE\n\n      While this Agreement is in effect and thereafter, the Customer shall          keep confidential and protect from disclosure to others any materials          designated as containing information confidential or proprietary to          MMMW and/or its licensor. On the ending or cancellation of this          Agreement any proprietary information shall be destroyed or returned to          MMMW."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "SAFETY CHANGES",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 12701,
+    "end": 12909,
+    "quote": "7. SAFETY CHANGES\n\n      If MMMW determines that changes in safety are required for the          Technical Infrastructure, MMMW has the right to install them and to          select the method of installation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "WARRANTY",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 12911,
+    "end": 14298,
+    "quote": "8. WARRANTY\n\n      (a)      MMMW warrants that the Technical Infrastructure remains in                   satisfactory operating condition provided it is:\n\n               1) continuously subject to MMMW's inspection and acceptance of                   the hardware for service; and\n\n               2) subject to normal use and conditions. MMMW's sole and                   exclusive obligation under this warranty shall be at its                   option to repair or exchange any hardware not in satisfactory                   operating condition. Said obligation shall be subject to the                   conditions and charges of Section 3, 4 and 5 and the prompt                   submission of (or notification to MMMW of the problem) the                   hardware to MMMW for service.\n\n      (b)      EXCEPT AS EXPRESSLY STATED IN THIS AGREEMENT, THERE ARE NO                   WARRANTIES, EXPRESS OR\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.\n\n4                   IMPLIED, BY OPERATI0N OF LAW OR OTHERWISE. MMMW DISCLAIMS ANY                   IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR PARTICULAR                   PURPOSE.\n\n      (c)      MMMW's warranties extend only to the Customer and may not be                   changed except by an instrument in writing as provided in                   Section 11(g)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 12930,
+    "end": 13701,
+    "quote": "(a)      MMMW warrants that the Technical Infrastructure remains in                   satisfactory operating condition provided it is:\n\n               1) continuously subject to MMMW's inspection and acceptance of                   the hardware for service; and\n\n               2) subject to normal use and conditions. MMMW's sole and                   exclusive obligation under this warranty shall be at its                   option to repair or exchange any hardware not in satisfactory                   operating condition. Said obligation shall be subject to the                   conditions and charges of Section 3, 4 and 5 and the prompt                   submission of (or notification to MMMW of the problem) the                   hardware to MMMW for service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(a)(1)",
+   "label": "8(a)(1)",
+   "parent": "c8(a)",
+   "at": {
+    "start": 13081,
+    "end": 13191,
+    "quote": "1) continuously subject to MMMW's inspection and acceptance of                   the hardware for service; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(a)(2)",
+   "label": "8(a)(2)",
+   "parent": "c8(a)",
+   "at": {
+    "start": 13208,
+    "end": 13701,
+    "quote": "2) subject to normal use and conditions. MMMW's sole and                   exclusive obligation under this warranty shall be at its                   option to repair or exchange any hardware not in satisfactory                   operating condition. Said obligation shall be subject to the                   conditions and charges of Section 3, 4 and 5 and the prompt                   submission of (or notification to MMMW of the problem) the                   hardware to MMMW for service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 13709,
+    "end": 14112,
+    "quote": "(b)      EXCEPT AS EXPRESSLY STATED IN THIS AGREEMENT, THERE ARE NO                   WARRANTIES, EXPRESS OR\n\n[*] Confidential portions omitted and filed separately with the Securities and     Exchange Commission.\n\n4                   IMPLIED, BY OPERATI0N OF LAW OR OTHERWISE. MMMW DISCLAIMS ANY                   IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR PARTICULAR                   PURPOSE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(c)",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 14120,
+    "end": 14298,
+    "quote": "(c)      MMMW's warranties extend only to the Customer and may not be                   changed except by an instrument in writing as provided in                   Section 11(g)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "LIMITATION OF LIABILITY",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 14304,
+    "end": 15522,
+    "quote": "9. LIMITATION OF LIABILITY\n\n      (a)      MMMW's entire liability and the Customer's sole and exclusive                   remedy for claims related to or arising out of this Agreement                   for any cause and regardless of the form of action, whether in                   contract or tort, including negligence and strict liability,                   shall be the remedies set forth in Section 8, provided that if                   MMMW fails after repeated attempts to perform those remedies,                   MMMW's entire liability shall be the Customer's actual, direct                   damages such as would be provided in a court of law, not to                   exceed the charge for service for the item that caused the                   damages.\n\n      (b)      MMMW shall NOT be liable for INCIDENTAL or CONSEQUENTIAL                   DAMAGES, even if MMMW has been advised, knew or should have                   known of the possibility of such damages.\n\n      (c)      SOME STATES HAVE LAWS REQUIRING WARRANTY AND LIABILITY RIGHTS                   DIFFERENT FROM THOSE STATED IN THIS AGREEMENT. IN SUCH STATES,                   THE MINIMUM REQUIRED WARRANTY AND LIABILITY TERMS WILL APPLY."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9(a)",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": {
+    "start": 14338,
+    "end": 15072,
+    "quote": "(a)      MMMW's entire liability and the Customer's sole and exclusive                   remedy for claims related to or arising out of this Agreement                   for any cause and regardless of the form of action, whether in                   contract or tort, including negligence and strict liability,                   shall be the remedies set forth in Section 8, provided that if                   MMMW fails after repeated attempts to perform those remedies,                   MMMW's entire liability shall be the Customer's actual, direct                   damages such as would be provided in a court of law, not to                   exceed the charge for service for the item that caused the                   damages."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9(b)",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": {
+    "start": 15080,
+    "end": 15283,
+    "quote": "(b)      MMMW shall NOT be liable for INCIDENTAL or CONSEQUENTIAL                   DAMAGES, even if MMMW has been advised, knew or should have                   known of the possibility of such damages."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9(c)",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": {
+    "start": 15291,
+    "end": 15522,
+    "quote": "(c)      SOME STATES HAVE LAWS REQUIRING WARRANTY AND LIABILITY RIGHTS                   DIFFERENT FROM THOSE STATED IN THIS AGREEMENT. IN SUCH STATES,                   THE MINIMUM REQUIRED WARRANTY AND LIABILITY TERMS WILL APPLY."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "GENERAL PROVISIONS",
+   "parent": "cTERMS_AND_CONDITIONS",
+   "at": {
+    "start": 15524,
+    "end": 17365,
+    "quote": "10. GENERAL PROVISIONS\n\n      (a)      MMMW is not responsible for failure to provide services due to                   cases beyond its reasonable control.\n\n      (b)      The Customer is solely responsible for the acquisition, use                   and results of any products or services not provided by MMMW,                   not withstanding any MMMW recommendation of or referral to                   such products or services.\n\n      (c)      The Customer shall not assign or transfer its rights or                   obligations under this Agreement except with MMMW's prior                   written consent; any prohibited assignment or transfer shall                   be void.\n\n      (d)      This Agreement shall be interpreted in accordance with the                   laws of the State of Indiana.\n\n      (e)      No action, regardless of form, related to, or arising out of                   this Agreement may be brought by either party more than two                   (2) years after the cause of action has arisen.\n\n      (f)      The customer represents that the Customer is either the owner                   of the hardware, or if not, that the Customer has the                   authority from the owner to include the hardware under this                   Agreement. Also, the Customer warrants that no liens, security                   interest or encumbrances upon the hardware exist, or will                   exist when the hardware is submitted to MMMW for services, or                   if any encumbrance does exist, that the holder thereof has                   consented to this agreement and the service.\n\n      (g)      This Agreement may not be changed, released or discharged                   except by a written agreement entered into by duly authorized                   representatives of the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(a)",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": {
+    "start": 15554,
+    "end": 15680,
+    "quote": "(a)      MMMW is not responsible for failure to provide services due to                   cases beyond its reasonable control."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(b)",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": {
+    "start": 15688,
+    "end": 15958,
+    "quote": "(b)      The Customer is solely responsible for the acquisition, use                   and results of any products or services not provided by MMMW,                   not withstanding any MMMW recommendation of or referral to                   such products or services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(c)",
+   "label": "10(c)",
+   "parent": "c10",
+   "at": {
+    "start": 15966,
+    "end": 16212,
+    "quote": "(c)      The Customer shall not assign or transfer its rights or                   obligations under this Agreement except with MMMW's prior                   written consent; any prohibited assignment or transfer shall                   be void."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(d)",
+   "label": "10(d)",
+   "parent": "c10",
+   "at": {
+    "start": 16220,
+    "end": 16335,
+    "quote": "(d)      This Agreement shall be interpreted in accordance with the                   laws of the State of Indiana."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(e)",
+   "label": "10(e)",
+   "parent": "c10",
+   "at": {
+    "start": 16343,
+    "end": 16556,
+    "quote": "(e)      No action, regardless of form, related to, or arising out of                   this Agreement may be brought by either party more than two                   (2) years after the cause of action has arisen."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(f)",
+   "label": "10(f)",
+   "parent": "c10",
+   "at": {
+    "start": 16564,
+    "end": 17161,
+    "quote": "(f)      The customer represents that the Customer is either the owner                   of the hardware, or if not, that the Customer has the                   authority from the owner to include the hardware under this                   Agreement. Also, the Customer warrants that no liens, security                   interest or encumbrances upon the hardware exist, or will                   exist when the hardware is submitted to MMMW for services, or                   if any encumbrance does exist, that the holder thereof has                   consented to this agreement and the service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10(g)",
+   "label": "10(g)",
+   "parent": "c10",
+   "at": {
+    "start": 17169,
+    "end": 17365,
+    "quote": "(g)      This Agreement may not be changed, released or discharged                   except by a written agreement entered into by duly authorized                   representatives of the parties."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "MEDICAL MANAGER MIDWEST, INC.",
+   "kind": "company",
+   "role": "MMMW",
+   "aliases": [
+    "MEDICAL MANAGER, MIDWEST, INC.",
+    "Medical Manager, Midwest, Inc.",
+    "MMMW"
+   ],
+   "at": {
+    "start": 358,
+    "end": 387,
+    "quote": "MEDICAL MANAGER MIDWEST, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 358,
+     "end": 387,
+     "quote": "MEDICAL MANAGER MIDWEST, INC."
+    },
+    {
+     "start": 1051,
+     "end": 1081,
+     "quote": "MEDICAL MANAGER, MIDWEST, INC."
+    },
+    {
+     "start": 1111,
+     "end": 1115,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2254,
+     "end": 2258,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2387,
+     "end": 2391,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2478,
+     "end": 2482,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2964,
+     "end": 2968,
+     "quote": "MMMW"
+    },
+    {
+     "start": 3148,
+     "end": 3152,
+     "quote": "MMMW"
+    },
+    {
+     "start": 3199,
+     "end": 3203,
+     "quote": "MMMW"
+    },
+    {
+     "start": 3785,
+     "end": 3789,
+     "quote": "MMMW"
+    },
+    {
+     "start": 4605,
+     "end": 4609,
+     "quote": "MMMW"
+    },
+    {
+     "start": 4620,
+     "end": 4624,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5241,
+     "end": 5245,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5474,
+     "end": 5478,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5794,
+     "end": 5798,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5908,
+     "end": 5912,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5986,
+     "end": 5990,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6298,
+     "end": 6302,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6483,
+     "end": 6487,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6699,
+     "end": 6703,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6815,
+     "end": 6819,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7225,
+     "end": 7229,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7306,
+     "end": 7310,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7356,
+     "end": 7360,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7710,
+     "end": 7714,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8001,
+     "end": 8005,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8139,
+     "end": 8143,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8423,
+     "end": 8427,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8631,
+     "end": 8635,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8785,
+     "end": 8789,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8857,
+     "end": 8861,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9078,
+     "end": 9082,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9520,
+     "end": 9524,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9579,
+     "end": 9583,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9702,
+     "end": 9706,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9755,
+     "end": 9759,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10032,
+     "end": 10036,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10095,
+     "end": 10099,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10251,
+     "end": 10255,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10341,
+     "end": 10345,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10356,
+     "end": 10360,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10487,
+     "end": 10491,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10799,
+     "end": 10803,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10929,
+     "end": 10959,
+     "quote": "Medical Manager, Midwest, Inc."
+    },
+    {
+     "start": 11440,
+     "end": 11444,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11549,
+     "end": 11553,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11640,
+     "end": 11644,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11830,
+     "end": 11834,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11925,
+     "end": 11929,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12242,
+     "end": 12246,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12540,
+     "end": 12544,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12694,
+     "end": 12698,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12729,
+     "end": 12733,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12824,
+     "end": 12828,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12939,
+     "end": 12943,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13108,
+     "end": 13112,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13249,
+     "end": 13253,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13629,
+     "end": 13633,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13684,
+     "end": 13688,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13987,
+     "end": 13991,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14129,
+     "end": 14133,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14347,
+     "end": 14351,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14748,
+     "end": 14752,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14828,
+     "end": 14832,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15089,
+     "end": 15093,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15181,
+     "end": 15185,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15563,
+     "end": 15567,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15831,
+     "end": 15835,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15876,
+     "end": 15880,
+     "quote": "MMMW"
+    },
+    {
+     "start": 16094,
+     "end": 16098,
+     "quote": "MMMW"
+    },
+    {
+     "start": 17000,
+     "end": 17004,
+     "quote": "MMMW"
+    },
+    {
+     "start": 17367,
+     "end": 17371,
+     "quote": "MMMW"
+    },
+    {
+     "start": 17490,
+     "end": 17520,
+     "quote": "MEDICAL MANAGER, MIDWEST, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "MTS, INC.",
+   "kind": "company",
+   "role": "Customer",
+   "aliases": [
+    "Customer",
+    "customer",
+    "Customers"
+   ],
+   "not_in": [
+    "Customer Name"
+   ],
+   "at": {
+    "start": 614,
+    "end": 623,
+    "quote": "MTS, INC."
+   },
+   "note": "Also addressed as 'you' in 2(b)",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 614,
+     "end": 623,
+     "quote": "MTS, INC."
+    },
+    {
+     "start": 1200,
+     "end": 1209,
+     "quote": "MTS, INC."
+    },
+    {
+     "start": 1239,
+     "end": 1247,
+     "quote": "Customer"
+    },
+    {
+     "start": 1509,
+     "end": 1517,
+     "quote": "Customer"
+    },
+    {
+     "start": 2978,
+     "end": 2986,
+     "quote": "Customer"
+    },
+    {
+     "start": 3134,
+     "end": 3142,
+     "quote": "Customer"
+    },
+    {
+     "start": 3216,
+     "end": 3224,
+     "quote": "Customer"
+    },
+    {
+     "start": 3587,
+     "end": 3595,
+     "quote": "Customer"
+    },
+    {
+     "start": 3767,
+     "end": 3775,
+     "quote": "Customer"
+    },
+    {
+     "start": 3846,
+     "end": 3854,
+     "quote": "Customer"
+    },
+    {
+     "start": 3925,
+     "end": 3933,
+     "quote": "Customer"
+    },
+    {
+     "start": 4242,
+     "end": 4250,
+     "quote": "Customer"
+    },
+    {
+     "start": 4438,
+     "end": 4446,
+     "quote": "Customer"
+    },
+    {
+     "start": 4531,
+     "end": 4539,
+     "quote": "Customer"
+    },
+    {
+     "start": 4724,
+     "end": 4732,
+     "quote": "Customer"
+    },
+    {
+     "start": 5713,
+     "end": 5721,
+     "quote": "customer"
+    },
+    {
+     "start": 5822,
+     "end": 5830,
+     "quote": "Customer"
+    },
+    {
+     "start": 5933,
+     "end": 5941,
+     "quote": "Customer"
+    },
+    {
+     "start": 6025,
+     "end": 6034,
+     "quote": "Customers"
+    },
+    {
+     "start": 6169,
+     "end": 6177,
+     "quote": "Customer"
+    },
+    {
+     "start": 6314,
+     "end": 6322,
+     "quote": "Customer"
+    },
+    {
+     "start": 6416,
+     "end": 6424,
+     "quote": "Customer"
+    },
+    {
+     "start": 6506,
+     "end": 6514,
+     "quote": "Customer"
+    },
+    {
+     "start": 6747,
+     "end": 6755,
+     "quote": "Customer"
+    },
+    {
+     "start": 7122,
+     "end": 7130,
+     "quote": "Customer"
+    },
+    {
+     "start": 7150,
+     "end": 7158,
+     "quote": "Customer"
+    },
+    {
+     "start": 7683,
+     "end": 7691,
+     "quote": "customer"
+    },
+    {
+     "start": 7893,
+     "end": 7901,
+     "quote": "Customer"
+    },
+    {
+     "start": 8879,
+     "end": 8887,
+     "quote": "Customer"
+    },
+    {
+     "start": 9021,
+     "end": 9029,
+     "quote": "Customer"
+    },
+    {
+     "start": 9104,
+     "end": 9112,
+     "quote": "Customer"
+    },
+    {
+     "start": 9213,
+     "end": 9221,
+     "quote": "Customer"
+    },
+    {
+     "start": 9460,
+     "end": 9468,
+     "quote": "Customer"
+    },
+    {
+     "start": 9492,
+     "end": 9500,
+     "quote": "Customer"
+    },
+    {
+     "start": 9680,
+     "end": 9688,
+     "quote": "Customer"
+    },
+    {
+     "start": 9882,
+     "end": 9890,
+     "quote": "Customer"
+    },
+    {
+     "start": 11658,
+     "end": 11666,
+     "quote": "Customer"
+    },
+    {
+     "start": 11756,
+     "end": 11764,
+     "quote": "Customer"
+    },
+    {
+     "start": 12004,
+     "end": 12012,
+     "quote": "Customer"
+    },
+    {
+     "start": 12270,
+     "end": 12278,
+     "quote": "Customer"
+    },
+    {
+     "start": 12360,
+     "end": 12368,
+     "quote": "Customer"
+    },
+    {
+     "start": 14166,
+     "end": 14174,
+     "quote": "Customer"
+    },
+    {
+     "start": 14379,
+     "end": 14387,
+     "quote": "Customer"
+    },
+    {
+     "start": 14865,
+     "end": 14873,
+     "quote": "Customer"
+    },
+    {
+     "start": 15701,
+     "end": 15709,
+     "quote": "Customer"
+    },
+    {
+     "start": 15979,
+     "end": 15987,
+     "quote": "Customer"
+    },
+    {
+     "start": 16577,
+     "end": 16585,
+     "quote": "customer"
+    },
+    {
+     "start": 16606,
+     "end": 16614,
+     "quote": "Customer"
+    },
+    {
+     "start": 16690,
+     "end": 16698,
+     "quote": "Customer"
+    },
+    {
+     "start": 16824,
+     "end": 16832,
+     "quote": "Customer"
+    },
+    {
+     "start": 17376,
+     "end": 17384,
+     "quote": "Customer"
+    },
+    {
+     "start": 17450,
+     "end": 17459,
+     "quote": "MTS, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 1111,
+    "end": 1115,
+    "quote": "MMMW"
+   },
+   "meaning": {
+    "start": 1051,
+    "end": 1081,
+    "quote": "MEDICAL MANAGER, MIDWEST, INC."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 1111,
+     "end": 1115,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2254,
+     "end": 2258,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2387,
+     "end": 2391,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2478,
+     "end": 2482,
+     "quote": "MMMW"
+    },
+    {
+     "start": 2964,
+     "end": 2968,
+     "quote": "MMMW"
+    },
+    {
+     "start": 3148,
+     "end": 3152,
+     "quote": "MMMW"
+    },
+    {
+     "start": 3199,
+     "end": 3203,
+     "quote": "MMMW"
+    },
+    {
+     "start": 3785,
+     "end": 3789,
+     "quote": "MMMW"
+    },
+    {
+     "start": 4605,
+     "end": 4609,
+     "quote": "MMMW"
+    },
+    {
+     "start": 4620,
+     "end": 4624,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5241,
+     "end": 5245,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5474,
+     "end": 5478,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5794,
+     "end": 5798,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5908,
+     "end": 5912,
+     "quote": "MMMW"
+    },
+    {
+     "start": 5986,
+     "end": 5990,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6298,
+     "end": 6302,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6483,
+     "end": 6487,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6699,
+     "end": 6703,
+     "quote": "MMMW"
+    },
+    {
+     "start": 6815,
+     "end": 6819,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7225,
+     "end": 7229,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7306,
+     "end": 7310,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7356,
+     "end": 7360,
+     "quote": "MMMW"
+    },
+    {
+     "start": 7710,
+     "end": 7714,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8001,
+     "end": 8005,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8139,
+     "end": 8143,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8423,
+     "end": 8427,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8631,
+     "end": 8635,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8785,
+     "end": 8789,
+     "quote": "MMMW"
+    },
+    {
+     "start": 8857,
+     "end": 8861,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9078,
+     "end": 9082,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9520,
+     "end": 9524,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9579,
+     "end": 9583,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9702,
+     "end": 9706,
+     "quote": "MMMW"
+    },
+    {
+     "start": 9755,
+     "end": 9759,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10032,
+     "end": 10036,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10095,
+     "end": 10099,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10251,
+     "end": 10255,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10341,
+     "end": 10345,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10356,
+     "end": 10360,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10487,
+     "end": 10491,
+     "quote": "MMMW"
+    },
+    {
+     "start": 10799,
+     "end": 10803,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11440,
+     "end": 11444,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11549,
+     "end": 11553,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11640,
+     "end": 11644,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11830,
+     "end": 11834,
+     "quote": "MMMW"
+    },
+    {
+     "start": 11925,
+     "end": 11929,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12242,
+     "end": 12246,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12540,
+     "end": 12544,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12694,
+     "end": 12698,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12729,
+     "end": 12733,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12824,
+     "end": 12828,
+     "quote": "MMMW"
+    },
+    {
+     "start": 12939,
+     "end": 12943,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13108,
+     "end": 13112,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13249,
+     "end": 13253,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13629,
+     "end": 13633,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13684,
+     "end": 13688,
+     "quote": "MMMW"
+    },
+    {
+     "start": 13987,
+     "end": 13991,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14129,
+     "end": 14133,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14347,
+     "end": 14351,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14748,
+     "end": 14752,
+     "quote": "MMMW"
+    },
+    {
+     "start": 14828,
+     "end": 14832,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15089,
+     "end": 15093,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15181,
+     "end": 15185,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15563,
+     "end": 15567,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15831,
+     "end": 15835,
+     "quote": "MMMW"
+    },
+    {
+     "start": 15876,
+     "end": 15880,
+     "quote": "MMMW"
+    },
+    {
+     "start": 16094,
+     "end": 16098,
+     "quote": "MMMW"
+    },
+    {
+     "start": 17000,
+     "end": 17004,
+     "quote": "MMMW"
+    },
+    {
+     "start": 17367,
+     "end": 17371,
+     "quote": "MMMW"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 1239,
+    "end": 1247,
+    "quote": "Customer"
+   },
+   "meaning": {
+    "start": 1200,
+    "end": 1209,
+    "quote": "MTS, INC."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 582,
+     "end": 590,
+     "quote": "Customer"
+    },
+    {
+     "start": 1239,
+     "end": 1247,
+     "quote": "Customer"
+    },
+    {
+     "start": 1509,
+     "end": 1517,
+     "quote": "Customer"
+    },
+    {
+     "start": 2978,
+     "end": 2986,
+     "quote": "Customer"
+    },
+    {
+     "start": 3134,
+     "end": 3142,
+     "quote": "Customer"
+    },
+    {
+     "start": 3216,
+     "end": 3224,
+     "quote": "Customer"
+    },
+    {
+     "start": 3587,
+     "end": 3595,
+     "quote": "Customer"
+    },
+    {
+     "start": 3767,
+     "end": 3775,
+     "quote": "Customer"
+    },
+    {
+     "start": 3846,
+     "end": 3854,
+     "quote": "Customer"
+    },
+    {
+     "start": 3925,
+     "end": 3933,
+     "quote": "Customer"
+    },
+    {
+     "start": 4242,
+     "end": 4250,
+     "quote": "Customer"
+    },
+    {
+     "start": 4438,
+     "end": 4446,
+     "quote": "Customer"
+    },
+    {
+     "start": 4531,
+     "end": 4539,
+     "quote": "Customer"
+    },
+    {
+     "start": 4724,
+     "end": 4732,
+     "quote": "Customer"
+    },
+    {
+     "start": 5822,
+     "end": 5830,
+     "quote": "Customer"
+    },
+    {
+     "start": 5933,
+     "end": 5941,
+     "quote": "Customer"
+    },
+    {
+     "start": 6169,
+     "end": 6177,
+     "quote": "Customer"
+    },
+    {
+     "start": 6314,
+     "end": 6322,
+     "quote": "Customer"
+    },
+    {
+     "start": 6416,
+     "end": 6424,
+     "quote": "Customer"
+    },
+    {
+     "start": 6506,
+     "end": 6514,
+     "quote": "Customer"
+    },
+    {
+     "start": 6747,
+     "end": 6755,
+     "quote": "Customer"
+    },
+    {
+     "start": 7122,
+     "end": 7130,
+     "quote": "Customer"
+    },
+    {
+     "start": 7150,
+     "end": 7158,
+     "quote": "Customer"
+    },
+    {
+     "start": 7893,
+     "end": 7901,
+     "quote": "Customer"
+    },
+    {
+     "start": 8879,
+     "end": 8887,
+     "quote": "Customer"
+    },
+    {
+     "start": 9021,
+     "end": 9029,
+     "quote": "Customer"
+    },
+    {
+     "start": 9104,
+     "end": 9112,
+     "quote": "Customer"
+    },
+    {
+     "start": 9213,
+     "end": 9221,
+     "quote": "Customer"
+    },
+    {
+     "start": 9460,
+     "end": 9468,
+     "quote": "Customer"
+    },
+    {
+     "start": 9492,
+     "end": 9500,
+     "quote": "Customer"
+    },
+    {
+     "start": 9680,
+     "end": 9688,
+     "quote": "Customer"
+    },
+    {
+     "start": 9882,
+     "end": 9890,
+     "quote": "Customer"
+    },
+    {
+     "start": 11658,
+     "end": 11666,
+     "quote": "Customer"
+    },
+    {
+     "start": 11756,
+     "end": 11764,
+     "quote": "Customer"
+    },
+    {
+     "start": 12004,
+     "end": 12012,
+     "quote": "Customer"
+    },
+    {
+     "start": 12270,
+     "end": 12278,
+     "quote": "Customer"
+    },
+    {
+     "start": 12360,
+     "end": 12368,
+     "quote": "Customer"
+    },
+    {
+     "start": 14166,
+     "end": 14174,
+     "quote": "Customer"
+    },
+    {
+     "start": 14379,
+     "end": 14387,
+     "quote": "Customer"
+    },
+    {
+     "start": 14865,
+     "end": 14873,
+     "quote": "Customer"
+    },
+    {
+     "start": 15701,
+     "end": 15709,
+     "quote": "Customer"
+    },
+    {
+     "start": 15979,
+     "end": 15987,
+     "quote": "Customer"
+    },
+    {
+     "start": 16606,
+     "end": 16614,
+     "quote": "Customer"
+    },
+    {
+     "start": 16690,
+     "end": 16698,
+     "quote": "Customer"
+    },
+    {
+     "start": 16824,
+     "end": 16832,
+     "quote": "Customer"
+    },
+    {
+     "start": 17376,
+     "end": 17384,
+     "quote": "Customer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 2022,
+    "end": 2033,
+    "quote": "Maintenance"
+   },
+   "meaning": {
+    "start": 2044,
+    "end": 2129,
+    "quote": "the services involved in maintenance of                   equipment already purchased"
+   },
+   "uses": [
+    {
+     "start": 1708,
+     "end": 1719,
+     "quote": "Maintenance"
+    },
+    {
+     "start": 2022,
+     "end": 2033,
+     "quote": "Maintenance"
+    },
+    {
+     "start": 3371,
+     "end": 3382,
+     "quote": "Maintenance"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 2234,
+    "end": 2248,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 2184,
+    "end": 2231,
+    "quote": "the date of signed                   acceptance"
+   },
+   "uses": [
+    {
+     "start": 2234,
+     "end": 2248,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2321,
+     "end": 2335,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2400,
+     "end": 2414,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2509,
+     "end": 2523,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2618,
+     "end": 2632,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 3439,
+     "end": 3453,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 3315,
+    "end": 3327,
+    "quote": "Initial Term"
+   },
+   "meaning": {
+    "start": 3396,
+    "end": 3453,
+    "quote": "twelve months, commencing on           the Effective Date"
+   },
+   "uses": [
+    {
+     "start": 3315,
+     "end": 3327,
+     "quote": "Initial Term"
+    },
+    {
+     "start": 6609,
+     "end": 6621,
+     "quote": "Initial Term"
+    },
+    {
+     "start": 6685,
+     "end": 6697,
+     "quote": "Initial Term"
+    },
+    {
+     "start": 6882,
+     "end": 6894,
+     "quote": "Initial Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 3864,
+    "end": 3890,
+    "quote": "TECHNICAL SUPPORT RETAINER"
+   },
+   "meaning": {
+    "start": 3894,
+    "end": 4065,
+    "quote": "a Support Plan that allows the Customer\n\n\n\n\n\n       to pay a Retainer that provides technical Related Support by qualified           Support Analysts and Field Technicians"
+   },
+   "uses": [
+    {
+     "start": 3864,
+     "end": 3890,
+     "quote": "TECHNICAL SUPPORT RETAINER"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 6843,
+    "end": 6847,
+    "quote": "term"
+   },
+   "meaning": {
+    "start": 6878,
+    "end": 6926,
+    "quote": "the Initial Term and any           continuations"
+   },
+   "uses": [
+    {
+     "start": 6843,
+     "end": 6847,
+     "quote": "term"
+    },
+    {
+     "start": 7444,
+     "end": 7448,
+     "quote": "term"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 843,
+    "end": 919,
+    "quote": "If                    Retainer $[*]         support extends beyond [*] hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3154,
+    "end": 3187,
+    "quote": "Upon expiration of that 12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 3485,
+    "end": 3711,
+    "quote": "subject to prior           inspection and acceptance of the hardware for service and to the           Customer's payment of any charges for the inspection and/or the           pre-agreement servicing and repair of the hardware"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4166,
+    "end": 4240,
+    "quote": "If the Cap           of Hours is met before the end of the 12 Month period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 4862,
+    "end": 4908,
+    "quote": "not applicable from the central           site"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5710,
+    "end": 5792,
+    "quote": "If customer elects to not accept the Technical Support Retainer           Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 6269,
+    "end": 6302,
+    "quote": "unless notified otherwise by MMMW"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6740,
+    "end": 6829,
+    "quote": "if the Customer does not remit payment according to the           terms of MMMW's invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 7132,
+    "end": 7148,
+    "quote": "Where applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 7673,
+    "end": 7708,
+    "quote": "After the customer has 30 locations"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7783,
+    "end": 7842,
+    "quote": "If a system is not able           to be on-line after hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8918,
+    "end": 8953,
+    "quote": "if any such material is not removed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 11637,
+    "end": 11750,
+    "quote": "If MMMW notifies the Customer of any increase in charges in                   accordance with paragraph (a) above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 12566,
+    "end": 12622,
+    "quote": "On the ending or cancellation of this          Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 12726,
+    "end": 12822,
+    "quote": "If MMMW determines that changes in safety are required for the          Technical Infrastructure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 13049,
+    "end": 13247,
+    "quote": "provided it is:\n\n               1) continuously subject to MMMW's inspection and acceptance of                   the hardware for service; and\n\n               2) subject to normal use and conditions"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 13484,
+    "end": 13700,
+    "quote": "subject to the                   conditions and charges of Section 3, 4 and 5 and the prompt                   submission of (or notification to MMMW of the problem) the                   hardware to MMMW for service"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 14216,
+    "end": 14297,
+    "quote": "except by an instrument in writing as provided in                   Section 11(g)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 14713,
+    "end": 14808,
+    "quote": "provided that if                   MMMW fails after repeated attempts to perform those remedies"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": {
+    "start": 16082,
+    "end": 16140,
+    "quote": "except with MMMW's prior                   written consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 17040,
+    "end": 17160,
+    "quote": "if any encumbrance does exist, that the holder thereof has                   consented to this agreement and the service"
+   },
+   "found_by": "b",
+   "disputed": "Later readers split on kind: works as \"unless the holder has consented\", cutting back the no-liens warranty / Opens with \"if\"; if labelled at all, it is a condition. Should be: exception"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 17254,
+    "end": 17364,
+    "quote": "except by a written agreement entered into by duly authorized                   representatives of the parties"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1998-03-01",
+   "role": "agreement",
+   "at": {
+    "start": 228,
+    "end": 241,
+    "quote": "March 1, 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "kind": "duration",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 910,
+    "end": 919,
+    "quote": "[*] hours"
+   },
+   "note": "redacted number of support hours",
+   "id": "tnew3",
+   "found_by": "settling"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3044,
+    "end": 3053,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3178,
+    "end": 3187,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 3396,
+    "end": 3409,
+    "quote": "twelve months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 4094,
+    "end": 4112,
+    "quote": "12           Month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 4225,
+    "end": 4233,
+    "quote": "12 Month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 5397,
+    "end": 5406,
+    "quote": "15 minute"
+   },
+   "note": "Minutes are not a listed unit",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6521,
+    "end": 6532,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "3",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 7539,
+    "end": 7546,
+    "quote": "3 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "2",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 7577,
+    "end": 7594,
+    "quote": "2           hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11319,
+    "end": 11353,
+    "quote": "thirty (30)                   days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 11521,
+    "end": 11532,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11871,
+    "end": 11887,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "deadline",
+   "at": {
+    "start": 16487,
+    "end": 16518,
+    "quote": "two                   (2) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1998-03-04",
+   "role": "signature",
+   "at": {
+    "start": 17664,
+    "end": 17677,
+    "quote": "March 4, 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1998-03-05",
+   "role": "signature",
+   "at": {
+    "start": 17704,
+    "end": 17710,
+    "quote": "3-5-98"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 6073,
+    "end": 6102,
+    "quote": "as           soon as possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 6516,
+    "end": 6553,
+    "quote": "upon thirty days prior written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": {
+    "start": 6591,
+    "end": 6697,
+    "quote": "at the end of the Initial Term and thereafter on each           anniversary of the end of the Initial Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "at": {
+    "start": 7433,
+    "end": 7466,
+    "quote": "during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 7522,
+    "end": 7546,
+    "quote": "response time of 3 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "at": {
+    "start": 7570,
+    "end": 7594,
+    "quote": "within 2           hours"
+   },
+   "note": "A goal only",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "anchor": {
+    "start": 8832,
+    "end": 8873,
+    "quote": "hardware is submitted to MMMW for service"
+   },
+   "at": {
+    "start": 8807,
+    "end": 8873,
+    "quote": "before                   hardware is submitted to MMMW for service"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "anchor": {
+    "start": 9425,
+    "end": 9468,
+    "quote": "this Agreement is agreed to by the Customer"
+   },
+   "at": {
+    "start": 9413,
+    "end": 9468,
+    "quote": "At the time this Agreement is agreed to by the Customer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 10208,
+    "end": 10278,
+    "quote": "during                                     MMMW's normal service hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 11364,
+    "end": 11383,
+    "quote": "date of the invoice"
+   },
+   "at": {
+    "start": 11312,
+    "end": 11383,
+    "quote": "within thirty (30)                   days after the date of the invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t14"
+   ],
+   "at": {
+    "start": 11518,
+    "end": 11547,
+    "quote": "on thirty days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": {
+    "start": 11894,
+    "end": 11920,
+    "quote": "notification of the change"
+   },
+   "at": {
+    "start": 11846,
+    "end": 11920,
+    "quote": "within                   thirty (30) days after notification of the change"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "during",
+   "at": {
+    "start": 12306,
+    "end": 12354,
+    "quote": "While this Agreement is in effect and thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 13570,
+    "end": 13605,
+    "quote": "prompt                   submission"
+   },
+   "note": "Part of the condition x16",
+   "found_by": "b"
+  },
+  {
+   "id": "l14",
+   "relation": "after",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 16529,
+    "end": 16555,
+    "quote": "cause of action has arisen"
+   },
+   "at": {
+    "start": 16477,
+    "end": 16555,
+    "quote": "more than two                   (2) years after the cause of action has arisen"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "retainer",
+   "at": {
+    "start": 874,
+    "end": 878,
+    "quote": "$[*]"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "role": "hourly rate",
+   "at": {
+    "start": 989,
+    "end": 1042,
+    "quote": "[*] per                                          hour"
+   },
+   "per": "hour",
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "swap fee",
+   "at": {
+    "start": 4911,
+    "end": 5124,
+    "quote": "terminal $[*], color terminal $[*], [*] printer $[*], [*]           printer $[*], personal computer $[*]. Cluiterports $[*], muxes  $[*],           multiport boards $[*], power supplies $[*], and [*] printers $[*]"
+   },
+   "currency": "USD",
+   "note": "Redacted price list, taken as one amount",
+   "found_by": "b"
+  },
+  {
+   "id": "a13",
+   "kind": "rate",
+   "role": "hourly rate",
+   "at": {
+    "start": 6212,
+    "end": 6225,
+    "quote": "$[*] per hour"
+   },
+   "per": "hour",
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "cap",
+   "role": "increase cap",
+   "at": {
+    "start": 11486,
+    "end": 11516,
+    "quote": "CPI                   annually"
+   },
+   "per": "year",
+   "found_by": "b"
+  },
+  {
+   "id": "a15",
+   "kind": "rate",
+   "role": "finance charge",
+   "at": {
+    "start": 11600,
+    "end": 11603,
+    "quote": "[*]"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "a16",
+   "kind": "cap",
+   "role": "liability cap",
+   "at": {
+    "start": 14998,
+    "end": 15071,
+    "quote": "charge for service for the item that caused the                   damages"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 970,
+    "end": 974,
+    "quote": "will"
+   },
+   "action": {
+    "start": 975,
+    "end": 1042,
+    "quote": "be charged at [*] per                                          hour"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1125,
+    "end": 1134,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1135,
+    "end": 1195,
+    "quote": "provide service with respect to the technical infrastructure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1250,
+    "end": 1259,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1260,
+    "end": 1279,
+    "quote": "accept such service"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 1563,
+    "end": 1572,
+    "quote": "AGREES TO"
+   },
+   "action": {
+    "start": 1573,
+    "end": 1587,
+    "quote": "BE BOUND BY IT"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "nnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2825,
+    "end": 2828,
+    "quote": "are"
+   },
+   "action": {
+    "start": 2829,
+    "end": 2837,
+    "quote": "billable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 3204,
+    "end": 3243,
+    "quote": "affords the Customer the opportunity of"
+   },
+   "action": {
+    "start": 3244,
+    "end": 3298,
+    "quote": "a continuation of support           on an annual basis"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": {
+    "start": 3728,
+    "end": 3743,
+    "quote": "to           be"
+   },
+   "action": {
+    "start": 3744,
+    "end": 3775,
+    "quote": "approved in advance by Customer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Customer approves the estimates",
+   "found_by": "b"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3790,
+    "end": 3795,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3796,
+    "end": 3854,
+    "quote": "make two options of hardware support available to Customer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 4251,
+    "end": 4254,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4265,
+    "end": 4347,
+    "quote": "choose to purchase an additional Retainer Support Plan at the same           rates"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4367,
+    "end": 4372,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 4373,
+    "end": 4432,
+    "quote": "include all necessary labor in a repair           situation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4447,
+    "end": 4452,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 4453,
+    "end": 4529,
+    "quote": "incur the cost of components to replace           broken or faulty equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4540,
+    "end": 4545,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 4546,
+    "end": 4618,
+    "quote": "incur reasonable cost of           travel time/expenses of MMMW personal"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4625,
+    "end": 4665,
+    "quote": "accepts the responsibility           for"
+   },
+   "action": {
+    "start": 4666,
+    "end": 4722,
+    "quote": "payment of shipping and handling costs of the components"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4743,
+    "end": 4748,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 4749,
+    "end": 4786,
+    "quote": "incur the cost for any swap equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 5327,
+    "end": 5330,
+    "quote": "are"
+   },
+   "action": {
+    "start": 5336,
+    "end": 5417,
+    "quote": "charged against your           Technical Support Retainer in 15 minute increments"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: charged to the customer's retainer; \"will be charged\" binds the one who pays LATER / Charges against Customer's retainer are the payer's burden. LATER / MMMW logs the call and deducts it from the retainer, per [35] Should be: MTS, INC."
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5799,
+    "end": 5803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5804,
+    "end": 5906,
+    "quote": "make available to Customer support on their           Technical Infrastructure in the following manner"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5913,
+    "end": 5917,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5918,
+    "end": 6019,
+    "quote": "take           Customer Technical related calls and process through MMMW Support           Department"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 6041,
+    "end": 6045,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6051,
+    "end": 6167,
+    "quote": "be queued and handled as           soon as possible directly behind contracted Technical Supported           clients"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6178,
+    "end": 6183,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 6184,
+    "end": 6267,
+    "quote": "be billed an Hourly rate of $[*] per hour on           all Technical Related Issues"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "amounts": [
+    "a13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6323,
+    "end": 6328,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 6329,
+    "end": 6361,
+    "quote": "incur the cost of swap equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6425,
+    "end": 6430,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 6431,
+    "end": 6496,
+    "quote": "incur the cost of travel           time/expenses of MMMW Personal"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 6555,
+    "end": 6558,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6559,
+    "end": 6590,
+    "quote": "cancel this           Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 6704,
+    "end": 6707,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6708,
+    "end": 6739,
+    "quote": "cancel this           Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7102,
+    "end": 7106,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7107,
+    "end": 7130,
+    "quote": "be provided to Customer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7159,
+    "end": 7174,
+    "quote": "is           to"
+   },
+   "action": {
+    "start": 7175,
+    "end": 7333,
+    "quote": "incur the cost for labor, travel time/expenses of MMMW personnel,           swap equipment rental fees, and Phone Support from the MMMW Support           Desk"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7361,
+    "end": 7365,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7366,
+    "end": 7492,
+    "quote": "provide on-call service for the Technical Infrastructure           during the term of this Agreement from 7:00am to 5:00pm CST"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4",
+    "l5",
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7604,
+    "end": 7606,
+    "quote": "to"
+   },
+   "action": {
+    "start": 7607,
+    "end": 7671,
+    "quote": "include 7X24 hour pager support for emergency           services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7715,
+    "end": 7719,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7720,
+    "end": 7781,
+    "quote": "locate           technical personnel in the current geography"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7857,
+    "end": 7861,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7862,
+    "end": 7879,
+    "quote": "be made available"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7902,
+    "end": 7907,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7908,
+    "end": 8129,
+    "quote": "provide a suitable environment for the Technical           Infrastructure in accordance with MMMW specifications of non-humid           environment, between the temperature range of 60 degrees F and 80           degrees F"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 8144,
+    "end": 8147,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8148,
+    "end": 8378,
+    "quote": "elect to: repair a failing hardware with new or serviceable           used parts; or exchange the hardware with a hardware that is new or           used but in good working order, cleaned, lubricated, adjusted and           tested"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8790,
+    "end": 8795,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8796,
+    "end": 8806,
+    "quote": "be removed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": {
+    "start": 9034,
+    "end": 9043,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9044,
+    "end": 9082,
+    "quote": "be liability                   of MMMW"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 9113,
+    "end": 9130,
+    "quote": "is responsible to"
+   },
+   "action": {
+    "start": 9131,
+    "end": 9228,
+    "quote": "implement appropriate                   safeguards to protect and/or recreate the Customer's data"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 9501,
+    "end": 9505,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9506,
+    "end": 9577,
+    "quote": "have notified MMMW of the location(s) of the                   hardware"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "exemption",
+   "trigger": {
+    "start": 9584,
+    "end": 9608,
+    "quote": "shall not be required to"
+   },
+   "action": {
+    "start": 9609,
+    "end": 9674,
+    "quote": "furnish On Call\n\n\n\n\n\n               service at any other location"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 9689,
+    "end": 9694,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9695,
+    "end": 9750,
+    "quote": "notify MMMW                   of any change in location"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 9760,
+    "end": 9763,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9764,
+    "end": 9842,
+    "quote": "elect not to provide On                   Call service at the changed location"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9891,
+    "end": 9896,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9897,
+    "end": 10059,
+    "quote": "provide full, free,                                     timely and safe access to the hardware for                                     MMMW to provide the service"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 10100,
+    "end": 10103,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10104,
+    "end": 10339,
+    "quote": "elect to exchange or repair the                                     hardware requiring remedial service during                                     MMMW's normal service hours at the hardware                                     location"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 10346,
+    "end": 10349,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10350,
+    "end": 10449,
+    "quote": "use a MMMW selected                                     independent contractor for exchange service"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10492,
+    "end": 10518,
+    "quote": "accepts responsibility for"
+   },
+   "action": {
+    "start": 10519,
+    "end": 10573,
+    "quote": "all work                                     performed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": {
+    "start": 11279,
+    "end": 11283,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11284,
+    "end": 11295,
+    "quote": "be invoiced"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 11300,
+    "end": 11303,
+    "quote": "are"
+   },
+   "action": {
+    "start": 11304,
+    "end": 11311,
+    "quote": "payable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": {
+    "start": 11397,
+    "end": 11411,
+    "quote": "are subject to"
+   },
+   "action": {
+    "start": 11430,
+    "end": 11471,
+    "quote": "change by MMMW for the forthcoming period"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": {
+    "start": 11554,
+    "end": 11593,
+    "quote": "reserves the                   right to"
+   },
+   "action": {
+    "start": 11594,
+    "end": 11619,
+    "quote": "apply [*] finance charges"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": {
+    "start": 11765,
+    "end": 11768,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11769,
+    "end": 11845,
+    "quote": "cancel                   the forthcoming service by advising MMMW in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 12248,
+    "end": 12253,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12254,
+    "end": 12278,
+    "quote": "be borne by the Customer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 12369,
+    "end": 12374,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12384,
+    "end": 12564,
+    "quote": "keep confidential and protect from disclosure to others any materials          designated as containing information confidential or proprietary to          MMMW and/or its licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 12651,
+    "end": 12656,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12657,
+    "end": 12698,
+    "quote": "be destroyed or returned to          MMMW"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": {
+    "start": 12829,
+    "end": 12845,
+    "quote": "has the right to"
+   },
+   "action": {
+    "start": 12846,
+    "end": 12858,
+    "quote": "install them"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": {
+    "start": 12829,
+    "end": 12845,
+    "quote": "has the right to"
+   },
+   "action": {
+    "start": 12875,
+    "end": 12908,
+    "quote": "select the method of installation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 12944,
+    "end": 12957,
+    "quote": "warrants that"
+   },
+   "action": {
+    "start": 12958,
+    "end": 13048,
+    "quote": "the Technical Infrastructure remains in                   satisfactory operating condition"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 13324,
+    "end": 13329,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13330,
+    "end": 13457,
+    "quote": "be at its                   option to repair or exchange any hardware not in satisfactory                   operating condition"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14179,
+    "end": 14186,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 14187,
+    "end": 14215,
+    "quote": "be                   changed"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "exemption",
+   "trigger": {
+    "start": 14667,
+    "end": 14672,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14673,
+    "end": 14711,
+    "quote": "be the remedies set forth in Section 8"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "exemption",
+   "trigger": {
+    "start": 14852,
+    "end": 14857,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14858,
+    "end": 15071,
+    "quote": "be the Customer's actual, direct                   damages such as would be provided in a court of law, not to                   exceed the charge for service for the item that caused the                   damages"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "amounts": [
+    "a16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "exemption",
+   "trigger": {
+    "start": 15094,
+    "end": 15103,
+    "quote": "shall NOT"
+   },
+   "action": {
+    "start": 15104,
+    "end": 15171,
+    "quote": "be liable for INCIDENTAL or CONSEQUENTIAL                   DAMAGES"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 15568,
+    "end": 15590,
+    "quote": "is not responsible for"
+   },
+   "action": {
+    "start": 15591,
+    "end": 15679,
+    "quote": "failure to provide services due to                   cases beyond its reasonable control"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 15710,
+    "end": 15735,
+    "quote": "is solely responsible for"
+   },
+   "action": {
+    "start": 15736,
+    "end": 15835,
+    "quote": "the acquisition, use                   and results of any products or services not provided by MMMW"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15988,
+    "end": 15997,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15998,
+    "end": 16081,
+    "quote": "assign or transfer its rights or                   obligations under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16446,
+    "end": 16449,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16450,
+    "end": 16476,
+    "quote": "be brought by either party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "note": "The negative is in 'No action'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 16833,
+    "end": 16846,
+    "quote": "warrants that"
+   },
+   "action": {
+    "start": 16847,
+    "end": 17017,
+    "quote": "no liens, security                   interest or encumbrances upon the hardware exist, or will                   exist when the hardware is submitted to MMMW for services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Part present fact, part promise ('will exist')",
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on conditions: existing encumbrance with holder's consent relieves the no-liens warranty / \"or if any encumbrance\" is an alternative limb of the warranty itself. Should be: \"if any encumbrance does exist, that the holder thereof has consented to this agreement and the service\" [90]"
+  },
+  {
+   "id": "n62",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17193,
+    "end": 17200,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 17201,
+    "end": 17235,
+    "quote": "be changed, released or discharged"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 17396,
+    "end": 17404,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 17405,
+    "end": 17447,
+    "quote": "the terms and conditions of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "id": "nnew2",
+   "found_by": "settling"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cTERMS_AND_CONDITIONS"
+   ],
+   "at": {
+    "start": 1329,
+    "end": 1362,
+    "quote": "THE ATTACHED TERMS AND CONDITIONS"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4(b)"
+   ],
+   "at": {
+    "start": 9336,
+    "end": 9349,
+    "quote": "exclusions 4b"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5(a)"
+   ],
+   "at": {
+    "start": 11731,
+    "end": 11744,
+    "quote": "paragraph (a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "at": {
+    "start": 13543,
+    "end": 13561,
+    "quote": "Section 3, 4 and 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 14284,
+    "end": 14297,
+    "quote": "Section 11(g)"
+   },
+   "note": "There is no Section 11; 10(g) seems meant",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 14702,
+    "end": 14711,
+    "quote": "Section 8"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n42",
+   "norm": "n21",
+   "at": {
+    "start": 6740,
+    "end": 6829,
+    "quote": "if the Customer does not remit payment according to the           terms of MMMW's invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n31",
+   "at": {
+    "start": 8918,
+    "end": 8953,
+    "quote": "if any such material is not removed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n51",
+   "norm": "n52",
+   "at": {
+    "start": 13391,
+    "end": 13457,
+    "quote": "hardware not in satisfactory                   operating condition"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n52",
+   "norm": "n55",
+   "at": {
+    "start": 14727,
+    "end": 14808,
+    "quote": "if                   MMMW fails after repeated attempts to perform those remedies"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

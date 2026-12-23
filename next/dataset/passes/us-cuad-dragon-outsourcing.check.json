@@ -1,0 +1,12 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 76,
+ "not_shown": [
+  "n2",
+  "n26",
+  "q1",
+  "t5"
+ ],
+ "disputed": {}
+}

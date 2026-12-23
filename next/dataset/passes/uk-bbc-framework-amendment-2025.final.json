@@ -1,0 +1,1985 @@
+{
+ "end": "114|17. IN WITNESS",
+ "notes": "An amending deed. The BACKGROUND bullets are recitals. New wording is labelled as children of the amending clause, with the number printed on it (new paragraph (5) put in by clause 4 is 4(5)). Ofcom is not a signatory but is given duties by name. The BBC Board is part of the BBC. The heading of the signature block is printed as 17 and is not treated as a clause.",
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "INTRODUCTION",
+   "at": "12|INTRODUCTION"
+  },
+  {
+   "id": "cA",
+   "label": "AMENDMENTS TO THE 2016 AGREEMENT",
+   "at": "18|AMENDMENTS TO THE 2016 AGREEMENT"
+  },
+  {
+   "id": "cP",
+   "label": "Public Online Material and Complaints",
+   "parent": "cA",
+   "at": "22|Public Online Material and Complaints"
+  },
+  {
+   "id": "cC",
+   "label": "Competition assessments",
+   "parent": "cA",
+   "at": "79|Competition assessments"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Status of this Agreement and commencement",
+   "parent": "cI",
+   "at": "13|1. Status of this Agreement"
+  },
+  {
+   "id": "c1.1",
+   "label": "1(1)",
+   "parent": "c1",
+   "at": "14|(1) This is a Framework"
+  },
+  {
+   "id": "c1.2",
+   "label": "1(2)",
+   "parent": "c1",
+   "at": "15|(2) The 2016 Agreement"
+  },
+  {
+   "id": "c1.3",
+   "label": "1(3)",
+   "parent": "c1",
+   "at": "16|(3) References in"
+  },
+  {
+   "id": "c1.4",
+   "label": "1(4)",
+   "parent": "c1",
+   "at": "17|(4) The provisions of"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Amendments",
+   "parent": "cA",
+   "at": "19|2. Amendments"
+  },
+  {
+   "id": "c2.1",
+   "label": "2(1)",
+   "parent": "c2",
+   "at": "20|(1) Subject to"
+  },
+  {
+   "id": "c2.2",
+   "label": "2(2)",
+   "parent": "c2",
+   "at": "21|(2) The matters"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Procedures for handling complaints",
+   "parent": "cP",
+   "at": "23|3. Procedures for handling"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Consideration of complaints by Ofcom",
+   "parent": "cP",
+   "at": "24|4. Consideration of complaints"
+  },
+  {
+   "id": "n57.5",
+   "label": "4(5)",
+   "parent": "c4",
+   "at": "25|(5) Ofcom must review"
+  },
+  {
+   "id": "n57.5a",
+   "label": "4(5)(a)",
+   "parent": "n57.5",
+   "at": "26|(a) have been"
+  },
+  {
+   "id": "n57.5b",
+   "label": "4(5)(b)",
+   "parent": "n57.5",
+   "at": "27|(b) have not been"
+  },
+  {
+   "id": "n57.6",
+   "label": "4(6)",
+   "parent": "c4",
+   "at": "28|(6) In making"
+  },
+  {
+   "id": "n57.6a",
+   "label": "4(6)(a)",
+   "parent": "n57.6",
+   "at": "29|(a) subject to"
+  },
+  {
+   "id": "n57.6ai",
+   "label": "4(6)(a)(i)",
+   "parent": "n57.6a",
+   "at": "30|(i) the complaint"
+  },
+  {
+   "id": "n57.6aii",
+   "label": "4(6)(a)(ii)",
+   "parent": "n57.6a",
+   "at": "31|(ii) the UK"
+  },
+  {
+   "id": "n57.6b",
+   "label": "4(6)(b)",
+   "parent": "n57.6",
+   "at": "32|(b) in determining"
+  },
+  {
+   "id": "n57.7",
+   "label": "4(7)",
+   "parent": "c4",
+   "at": "33|(7) Ofcom may"
+  },
+  {
+   "id": "n57.8",
+   "label": "4(8)",
+   "parent": "c4",
+   "at": "34|(8) In this"
+  },
+  {
+   "id": "n57.8a",
+   "label": "4(8)(a)",
+   "parent": "n57.8",
+   "at": "35|(a) the"
+  },
+  {
+   "id": "n57.8b",
+   "label": "4(8)(b)",
+   "parent": "n57.8",
+   "at": "36|(b) “UK"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Specified requirements",
+   "parent": "cP",
+   "at": "37|5. Specified requirements"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Online material",
+   "parent": "cP",
+   "at": "38|6. Online material"
+  },
+  {
+   "id": "n60.4",
+   "label": "6(4)",
+   "parent": "c6",
+   "at": "38|(4) This clause"
+  },
+  {
+   "id": "n60.4a",
+   "label": "6(4)(a)",
+   "parent": "n60.4",
+   "at": "39|(a) cease"
+  },
+  {
+   "id": "n60.4b",
+   "label": "6(4)(b)",
+   "parent": "n60.4",
+   "at": "40|(b) continue"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Standards in UK Public Online Material",
+   "parent": "cP",
+   "at": "41|7. Standards in UK"
+  },
+  {
+   "id": "n3A",
+   "label": "3A",
+   "heading": "Standards in UK Public Online Material",
+   "parent": "c7",
+   "at": "42|3A. Standards in"
+  },
+  {
+   "id": "n3A.1",
+   "label": "3A(1)",
+   "parent": "n3A",
+   "at": "43|(1) The BBC"
+  },
+  {
+   "id": "n3A.2",
+   "label": "3A(2)",
+   "parent": "n3A",
+   "at": "44|(2) It shall"
+  },
+  {
+   "id": "n3A.3",
+   "label": "3A(3)",
+   "parent": "n3A",
+   "at": "45|(3) Those"
+  },
+  {
+   "id": "n3A.4",
+   "label": "3A(4)",
+   "parent": "n3A",
+   "at": "46|(4) In setting"
+  },
+  {
+   "id": "n3A.5",
+   "label": "3A(5)",
+   "parent": "n3A",
+   "at": "49|(5) In providing"
+  },
+  {
+   "id": "n3A.6",
+   "label": "3A(6)",
+   "parent": "n3A",
+   "at": "50|(6) When setting"
+  },
+  {
+   "id": "n3A.7",
+   "label": "3A(7)",
+   "parent": "n3A",
+   "at": "57|(7) Ofcom shall"
+  },
+  {
+   "id": "n3A.8",
+   "label": "3A(8)",
+   "parent": "n3A",
+   "at": "58|(8) The BBC"
+  },
+  {
+   "id": "n3A.9",
+   "label": "3A(9)",
+   "parent": "n3A",
+   "at": "59|(9) In this"
+  },
+  {
+   "id": "n3A.10",
+   "label": "3A(10)",
+   "parent": "n3A",
+   "at": "65|(10) UK Public"
+  },
+  {
+   "id": "n3A.11",
+   "label": "3A(11)",
+   "parent": "n3A",
+   "at": "73|(11) In paragraph"
+  },
+  {
+   "id": "n3A.4.a",
+   "label": "3A(4)(a)",
+   "parent": "n3A.4",
+   "at": "47|(a) each"
+  },
+  {
+   "id": "n3A.4.b",
+   "label": "3A(4)(b)",
+   "parent": "n3A.4",
+   "at": "48|(b) the objective"
+  },
+  {
+   "id": "n3A.6.a",
+   "label": "3A(6)(a)",
+   "parent": "n3A.6",
+   "at": "51|(a) consult"
+  },
+  {
+   "id": "n3A.6.b",
+   "label": "3A(6)(b)",
+   "parent": "n3A.6",
+   "at": "52|(b) prepare"
+  },
+  {
+   "id": "n3A.6.c",
+   "label": "3A(6)(c)",
+   "parent": "n3A.6",
+   "at": "53|(c) consult"
+  },
+  {
+   "id": "n3A.6.d",
+   "label": "3A(6)(d)",
+   "parent": "n3A.6",
+   "at": "54|(d) set"
+  },
+  {
+   "id": "n3A.6.e",
+   "label": "3A(6)(e)",
+   "parent": "n3A.6",
+   "at": "55|(e) publish"
+  },
+  {
+   "id": "n3A.6.f",
+   "label": "3A(6)(f)",
+   "parent": "n3A.6",
+   "at": "56|(f) send"
+  },
+  {
+   "id": "n3A.9.a",
+   "label": "3A(9)(a)",
+   "parent": "n3A.9",
+   "at": "60|(a) BBC news"
+  },
+  {
+   "id": "n3A.9.b",
+   "label": "3A(9)(b)",
+   "parent": "n3A.9",
+   "at": "61|(b) BBC apps"
+  },
+  {
+   "id": "n3A.9.c",
+   "label": "3A(9)(c)",
+   "parent": "n3A.9",
+   "at": "62|(c) any BBC"
+  },
+  {
+   "id": "n3A.9.d",
+   "label": "3A(9)(d)",
+   "parent": "n3A.9",
+   "at": "63|(d) BBC educational"
+  },
+  {
+   "id": "n3A.10.a",
+   "label": "3A(10)(a)",
+   "parent": "n3A.10",
+   "at": "66|(a) is provided"
+  },
+  {
+   "id": "n3A.10.b",
+   "label": "3A(10)(b)",
+   "parent": "n3A.10",
+   "at": "69|(b) consists"
+  },
+  {
+   "id": "n3A.10.c",
+   "label": "3A(10)(c)",
+   "parent": "n3A.10",
+   "at": "70|(c) is posted"
+  },
+  {
+   "id": "n3A.10.d",
+   "label": "3A(10)(d)",
+   "parent": "n3A.10",
+   "at": "71|(d) is user"
+  },
+  {
+   "id": "n3A.10.e",
+   "label": "3A(10)(e)",
+   "parent": "n3A.10",
+   "at": "72|(e) is provided"
+  },
+  {
+   "id": "n3A.10.a.i",
+   "label": "3A(10)(a)(i)",
+   "parent": "n3A.10.a",
+   "at": "67|(i) as part"
+  },
+  {
+   "id": "n3A.10.a.ii",
+   "label": "3A(10)(a)(ii)",
+   "parent": "n3A.10.a",
+   "at": "68|(ii) in an"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Editorial guidelines",
+   "parent": "cP",
+   "at": "74|8. Editorial guidelines"
+  },
+  {
+   "id": "n2.1B",
+   "label": "8(1B)",
+   "parent": "c8",
+   "at": "75|(1B) As part"
+  },
+  {
+   "id": "n2.1B.a",
+   "label": "8(1B)(a)",
+   "parent": "n2.1B",
+   "at": "76|(a) monitor"
+  },
+  {
+   "id": "n2.1B.b",
+   "label": "8(1B)(b)",
+   "parent": "n2.1B",
+   "at": "77|(b) assess"
+  },
+  {
+   "id": "n2.1B.c",
+   "label": "8(1B)(c)",
+   "parent": "n2.1B",
+   "at": "78|(c) ensure"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "UK Public services",
+   "parent": "cC",
+   "at": "80|9. UK Public services"
+  },
+  {
+   "id": "n7.7",
+   "label": "9(7)",
+   "parent": "c9",
+   "at": "81|(7) For the purposes"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Material changes",
+   "parent": "cC",
+   "at": "82|10. Material changes"
+  },
+  {
+   "id": "c10.1",
+   "label": "10(1)",
+   "parent": "c10",
+   "at": "83|(1) Clause 9"
+  },
+  {
+   "id": "c10.2",
+   "label": "10(2)",
+   "parent": "c10",
+   "at": "84|(2) In paragraph"
+  },
+  {
+   "id": "c10.3",
+   "label": "10(3)",
+   "parent": "c10",
+   "at": "86|(3) In paragraph"
+  },
+  {
+   "id": "c10.4",
+   "label": "10(4)",
+   "parent": "c10",
+   "at": "89|(4) In paragraph"
+  },
+  {
+   "id": "c10.5",
+   "label": "10(5)",
+   "parent": "c10",
+   "at": "90|(5) In paragraph"
+  },
+  {
+   "id": "c10.3.a",
+   "label": "10(3)(a)",
+   "parent": "c10.3",
+   "at": "87|(a) after"
+  },
+  {
+   "id": "c10.3.b",
+   "label": "10(3)(b)",
+   "parent": "c10.3",
+   "at": "88|(b) omit"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Competition assessment",
+   "parent": "cC",
+   "at": "91|11. Competition assessment"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Determination by Ofcom",
+   "parent": "cC",
+   "at": "92|12. Determination by Ofcom"
+  },
+  {
+   "id": "c12.1",
+   "label": "12(1)",
+   "parent": "c12",
+   "at": "93|(1) Clause 11"
+  },
+  {
+   "id": "c12.2",
+   "label": "12(2)",
+   "parent": "c12",
+   "at": "94|(2) In paragraph"
+  },
+  {
+   "id": "c12.3",
+   "label": "12(3)",
+   "parent": "c12",
+   "at": "95|(3) In paragraph"
+  },
+  {
+   "id": "n11.2a",
+   "label": "12(3)(a)",
+   "parent": "c12.3",
+   "at": "95|(a) under paragraph"
+  },
+  {
+   "id": "n11.2b",
+   "label": "12(3)(b)",
+   "parent": "c12.3",
+   "at": "96|(b) under paragraph"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Material changes (non-service activities)",
+   "parent": "cC",
+   "at": "97|13. Material changes"
+  },
+  {
+   "id": "c13.1",
+   "label": "13(1)",
+   "parent": "c13",
+   "at": "98|(1) Clause 18"
+  },
+  {
+   "id": "c13.2",
+   "label": "13(2)",
+   "parent": "c13",
+   "at": "99|(2) In paragraph"
+  },
+  {
+   "id": "c13.3",
+   "label": "13(3)",
+   "parent": "c13",
+   "at": "101|(3) In paragraph"
+  },
+  {
+   "id": "c13.4",
+   "label": "13(4)",
+   "parent": "c13",
+   "at": "104|(4) In paragraph"
+  },
+  {
+   "id": "c13.5",
+   "label": "13(5)",
+   "parent": "c13",
+   "at": "105|(5) In paragraph"
+  },
+  {
+   "id": "c13.3.a",
+   "label": "13(3)(a)",
+   "parent": "c13.3",
+   "at": "102|(a) after"
+  },
+  {
+   "id": "c13.3.b",
+   "label": "13(3)(b)",
+   "parent": "c13.3",
+   "at": "103|(b) omit"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Competition assessment",
+   "parent": "cC",
+   "at": "106|14. Competition assessment"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Determination by Ofcom",
+   "parent": "cC",
+   "at": "107|15. Determination by Ofcom"
+  },
+  {
+   "id": "c15.1",
+   "label": "15(1)",
+   "parent": "c15",
+   "at": "108|(1) Clause 20"
+  },
+  {
+   "id": "c15.2",
+   "label": "15(2)",
+   "parent": "c15",
+   "at": "109|(2) In paragraph"
+  },
+  {
+   "id": "c15.3",
+   "label": "15(3)",
+   "parent": "c15",
+   "at": "110|(3) In paragraph"
+  },
+  {
+   "id": "n20.2a",
+   "label": "15(3)(a)",
+   "parent": "c15.3",
+   "at": "110|(a) under paragraph"
+  },
+  {
+   "id": "n20.2c",
+   "label": "15(3)(c)",
+   "parent": "c15.3",
+   "at": "111|(c) under paragraph",
+   "note": "Printed (c), probably a slip for (b)."
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Coming into force of amendments made by clauses 10 to 15",
+   "parent": "cC",
+   "at": "112|16. Coming into force"
+  },
+  {
+   "id": "c16.1",
+   "label": "16(1)",
+   "parent": "c16",
+   "at": "113|(1) The amendments"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "His Majesty’s Secretary of State for Culture, Media and Sport",
+    "Secretary of State for Culture, Media and Sport",
+    "SECRETARY OF STATE"
+   ],
+   "at": "3|HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "BRITISH BROADCASTING CORPORATION",
+   "kind": "public_body",
+   "role": "BBC",
+   "aliases": [
+    "BBC",
+    "British Broadcasting Corporation",
+    "BBC Board",
+    "Board"
+   ],
+   "not_in": [
+    "BBC iPlayer",
+    "BBC Sounds"
+   ],
+   "at": "4|BRITISH BROADCASTING CORPORATION",
+   "standing": "contracting",
+   "note": "The Board is the BBC's own board."
+  },
+  {
+   "id": "p3",
+   "name": "Ofcom",
+   "kind": "public_body",
+   "at": "10#1|Ofcom",
+   "note": "Not a signatory; the new wording gives it duties by name.",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Secretary of State",
+   "meaning": "3|HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "4|BBC",
+   "meaning": "4|THE BRITISH BROADCASTING CORPORATION",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "5|2016 Agreement",
+   "meaning": "5|an agreement"
+  },
+  {
+   "id": "d4",
+   "term": "5#2|Charter",
+   "meaning": "5|the Royal Charter granted to the BBC and published as Cm 9365 in December 2016"
+  },
+  {
+   "id": "d5",
+   "term": "14|2016 Agreement",
+   "meaning": "14|the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016"
+  },
+  {
+   "id": "d6",
+   "term": "16|Amended 2016 Agreement",
+   "meaning": "16|the 2016 Agreement as amended as described in paragraph (2)"
+  },
+  {
+   "id": "d7",
+   "term": "21#1|enabling measures",
+   "meaning": "21|the making of any notification >> in order to enable their implementation"
+  },
+  {
+   "id": "d8",
+   "term": "35|commencement date",
+   "meaning": "35|the date on which Ofcom publishes >> UK Public Online Material"
+  },
+  {
+   "id": "d9",
+   "term": "36|UK Public Online Material",
+   "meaning": "36|has the meaning given in paragraph 3A(9) of Schedule 3"
+  },
+  {
+   "id": "d10",
+   "term": "44|applicable standards objectives",
+   "meaning": "44|the standards objectives contained in section 319(2)(a) >> of the Communications Act 2003"
+  },
+  {
+   "id": "d11",
+   "term": "59|UK Public Online Material",
+   "meaning": "59|content provided as part of the UK Public Services >> BBC educational and learning resources",
+   "note": "Paragraph 3A(10) lists what is left out."
+  },
+  {
+   "id": "d12",
+   "term": "64#1|content",
+   "meaning": "64|written text and still or moving images >> content consisting of sound only",
+   "note": "Only an 'includes' definition; nothing else defines the word."
+  },
+  {
+   "id": "d13",
+   "term": "73|BBC social media account",
+   "meaning": "73|an account on any social media platform >> operated by the BBC as a BBC account"
+  },
+  {
+   "id": "d14",
+   "term": "81|material change",
+   "meaning": "81|any change to the UK Public Services which may have a significant adverse impact on fair and effective competition"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "29|unless >> after the commencement date",
+   "note": "Both (i) and (ii) must be met."
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "32|if they consider it appropriate to do so"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "33|in exceptional circumstances"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "49|so far as Ofcom determine >> that Online Material"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "50|When setting such standards"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "57|if it appears to them appropriate"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2025-12-16",
+   "role": "agreement",
+   "at": "1|16 December 2025"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": "5|7 November 2016"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "5#1|December 2016"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": "14|7 November 2016"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": "14|December 2016"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "other",
+   "at": "5#2|December 2016"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "other",
+   "at": "7|26 May 2022"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "other",
+   "at": "7#2|May 2022"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "other",
+   "at": "15|26 May 2022"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "other",
+   "at": "15#2|May 2022"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "other",
+   "at": "8|January 2024"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "30|30 working days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "33|30 working days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "84|six months"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "87|six months"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "88|six months"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "99|six months"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "102|six months"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "103|six months"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "effective",
+   "at": "113|six months"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "30|the date when the UK Public Online Material was first posted",
+   "at": "30|within 30 working days >> was first posted"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "33|the date when the UK Public Online Material was first posted",
+   "at": "33|within 30 working days >> was first posted",
+   "note": "A time limit inside the description of the complaint, so it links to no norm."
+  },
+  {
+   "id": "l200",
+   "relation": "within",
+   "at": "27|annually",
+   "note": "How often it is due."
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "21#1|will",
+   "action": "21|seek to secure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Object shared: the enabling measures."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "21#2|will",
+   "action": "21|support the securing of, the enabling measures",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "25|must",
+   "action": "25|review a representative sample >> under clause 57(1)",
+   "bearers": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "25|must",
+   "action": "27|report annually on the outcome of their review",
+   "bearers": [
+    "p3"
+   ],
+   "deadlines": [
+    "l200"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|consider the relevant complaints against >> of Schedule 3",
+   "bearers": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "28|must",
+   "action": "28|make provision that",
+   "bearers": [
+    "p3"
+   ],
+   "note": "What the provision must say follows in (a) and (b), labelled as norms of their own."
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "29|must not",
+   "action": "29|accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|take into account material posted before that date",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|intervene to handle and resolve a complaint >> was first posted",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|include provisions designed to secure appropriate standards in the content of UK Public Online Material",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "44|shall be the duty of",
+   "action": "44|set, and from time to time >> of the Communications Act 2003",
+   "bearers": [
+    "p3"
+   ],
+   "note": "First of two duties: to set the standards."
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "44|shall be the duty of",
+   "action": "44|review and revise, such standards for UK Public Online Material",
+   "bearers": [
+    "p3"
+   ],
+   "note": "Second of two duties: to review and revise."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "45|must",
+   "action": "45|be contained (or referred to) in one or more codes",
+   "bearers": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|have regard, in particular, to >> appears to them to be appropriate",
+   "bearers": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "49|must",
+   "action": "49|observe the Fairness Code in force under section 107 of the Broadcasting Act 1996",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "51|consult the BBC about the standards Ofcom propose",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order."
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "52|prepare and publish a draft of the proposed code",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "53|consult the BBC and any other person Ofcom consider appropriate about the proposed code",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "54|set the standards for the provision >> in the light of such consultation",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "55|publish the code containing >> as they consider appropriate",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "56|send copies to the Secretary of State and to the BBC",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|keep under review",
+   "bearers": [
+    "p3"
+   ],
+   "note": "Object shared: any code published under this paragraph."
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|revise any code published under this paragraph",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "58|must",
+   "action": "58|observe the standards set by Ofcom >> under paragraph (6)(e) above",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "75#1|must",
+   "action": "75|oversee the BBC complaints framework >> about editorial standards",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC."
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "75#2|must",
+   "action": "76|monitor the operation of the framework",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC."
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "75#2|must",
+   "action": "77|assess its effectiveness >> set under sub-paragraph (1)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC."
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "75#2|must",
+   "action": "78|ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC."
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "85|must",
+   "action": "85|publish its reasoning for a decision or determination made under this clause",
+   "bearers": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "100|must",
+   "action": "100|publish its reasoning for a decision or determination made under this clause",
+   "bearers": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "113|shall",
+   "action": "113|be assessed by the BBC and Ofcom >> without the amendments made by this Agreement",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "note": "Covers changes for which a public interest test assessment began before the date the amendments come into force."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.2"
+   ],
+   "at": "16|paragraph (2)"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c16"
+   ],
+   "at": "17|clause 16"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "20|paragraph (2)"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "at": "20|clauses 3 to 16"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "23|clause 56 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "23|paragraph (2)"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": "23|paragraph 3"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "n3A"
+   ],
+   "at": "23|paragraph 3A"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "24|clause 57 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": "24|paragraph (4)"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": "26|clause 56(2) and (4)"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": "27|clause 57(1)"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": "27|paragraphs 3(1) and (2)"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.2"
+   ],
+   "at": "27|paragraph 3A(2) of Schedule 3"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": "28|this clause",
+   "note": "Clause 57 of the agreement being amended."
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "external": true,
+   "at": "28|clause 57(4)"
+  },
+  {
+   "id": "r17",
+   "relation": "subject_to",
+   "targets": [
+    "n57.7"
+   ],
+   "at": "29|paragraph (7)"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "external": true,
+   "at": "34|this clause"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": "34|clause 60"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": "35|this clause"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.9"
+   ],
+   "at": "36|paragraph 3A(9) of Schedule 3"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": "37|clause 59 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "external": true,
+   "at": "37|paragraph (c)"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.1"
+   ],
+   "at": "37|paragraph 3A(1)"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "external": true,
+   "at": "38|clause 60 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "external": true,
+   "at": "38|paragraph (3)"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "external": true,
+   "at": "38|This clause"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "external": true,
+   "at": "41|Schedule 3 to the Amended 2016 Agreement"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "external": true,
+   "at": "41|paragraph 3"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "external": true,
+   "at": "43|paragraph 2(1)"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "n3A"
+   ],
+   "at": "57|this paragraph"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.3",
+    "n3A.4",
+    "n3A.5",
+    "n3A.6"
+   ],
+   "at": "57|Paragraphs (3) to (6)"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.6.e"
+   ],
+   "at": "58|paragraph (6)(e)"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "n3A"
+   ],
+   "at": "59|this paragraph"
+  },
+  {
+   "id": "r35",
+   "relation": "subject_to",
+   "targets": [
+    "n3A.10"
+   ],
+   "at": "59|paragraph (10)"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.9.c"
+   ],
+   "at": "73|paragraph (9)(c)"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "external": true,
+   "at": "74|paragraph 2 of Schedule 3 to the Amended 2016 Agreement"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "external": true,
+   "at": "74|sub-paragraph (1A)"
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "external": true,
+   "at": "75|sub-paragraph (1)"
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "external": true,
+   "at": "75|article 56 of the Charter"
+  },
+  {
+   "id": "r41",
+   "relation": "refers_to",
+   "external": true,
+   "at": "77|sub-paragraph (1)"
+  },
+  {
+   "id": "r42",
+   "relation": "refers_to",
+   "external": true,
+   "at": "78|article 56(3) of the Charter"
+  },
+  {
+   "id": "r43",
+   "relation": "refers_to",
+   "external": true,
+   "at": "80|clause 7 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r44",
+   "relation": "refers_to",
+   "external": true,
+   "at": "80|paragraph (7)"
+  },
+  {
+   "id": "r45",
+   "relation": "refers_to",
+   "external": true,
+   "at": "81|this clause"
+  },
+  {
+   "id": "r46",
+   "relation": "refers_to",
+   "external": true,
+   "at": "83|Clause 9 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r47",
+   "relation": "refers_to",
+   "external": true,
+   "at": "84|paragraph (1)"
+  },
+  {
+   "id": "r48",
+   "relation": "refers_to",
+   "external": true,
+   "at": "84#1|clause 10"
+  },
+  {
+   "id": "r49",
+   "relation": "refers_to",
+   "external": true,
+   "at": "84|clause 10(3)(a) to (d)"
+  },
+  {
+   "id": "r50",
+   "relation": "refers_to",
+   "external": true,
+   "at": "85|this clause"
+  },
+  {
+   "id": "r51",
+   "relation": "refers_to",
+   "external": true,
+   "at": "86|paragraph (2)"
+  },
+  {
+   "id": "r52",
+   "relation": "refers_to",
+   "external": true,
+   "at": "87#1|clause 10"
+  },
+  {
+   "id": "r53",
+   "relation": "refers_to",
+   "external": true,
+   "at": "87|clause 10(3)(a) to (d)"
+  },
+  {
+   "id": "r54",
+   "relation": "refers_to",
+   "external": true,
+   "at": "88|Clause 10"
+  },
+  {
+   "id": "r55",
+   "relation": "refers_to",
+   "external": true,
+   "at": "88|clause 10(3)(a) to (d)"
+  },
+  {
+   "id": "r56",
+   "relation": "refers_to",
+   "external": true,
+   "at": "89|paragraph (3)"
+  },
+  {
+   "id": "r57",
+   "relation": "refers_to",
+   "external": true,
+   "at": "90|paragraph (4)"
+  },
+  {
+   "id": "r58",
+   "relation": "refers_to",
+   "external": true,
+   "at": "90|paragraph (2) or (3)"
+  },
+  {
+   "id": "r59",
+   "relation": "refers_to",
+   "external": true,
+   "at": "91|Clause 10 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r60",
+   "relation": "refers_to",
+   "external": true,
+   "at": "91|paragraph (2)"
+  },
+  {
+   "id": "r61",
+   "relation": "refers_to",
+   "external": true,
+   "at": "91|clause 9(2)"
+  },
+  {
+   "id": "r62",
+   "relation": "refers_to",
+   "external": true,
+   "at": "91|clause 9(1)"
+  },
+  {
+   "id": "r63",
+   "relation": "refers_to",
+   "external": true,
+   "at": "93|Clause 11 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r64",
+   "relation": "refers_to",
+   "external": true,
+   "at": "94|paragraph (1)"
+  },
+  {
+   "id": "r65",
+   "relation": "refers_to",
+   "external": true,
+   "at": "95|paragraph (2)"
+  },
+  {
+   "id": "r66",
+   "relation": "refers_to",
+   "external": true,
+   "at": "95|paragraph (1)(c) or (d)"
+  },
+  {
+   "id": "r67",
+   "relation": "refers_to",
+   "external": true,
+   "at": "95|clause 10"
+  },
+  {
+   "id": "r68",
+   "relation": "refers_to",
+   "external": true,
+   "at": "95#2|paragraph (1)(c)"
+  },
+  {
+   "id": "r69",
+   "relation": "refers_to",
+   "external": true,
+   "at": "96|paragraph (1)(d)"
+  },
+  {
+   "id": "r70",
+   "relation": "refers_to",
+   "external": true,
+   "at": "96|clause 10"
+  },
+  {
+   "id": "r71",
+   "relation": "refers_to",
+   "external": true,
+   "at": "98|Clause 18 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r72",
+   "relation": "refers_to",
+   "external": true,
+   "at": "99|paragraph (1)"
+  },
+  {
+   "id": "r73",
+   "relation": "refers_to",
+   "external": true,
+   "at": "99#1|clause 19"
+  },
+  {
+   "id": "r74",
+   "relation": "refers_to",
+   "external": true,
+   "at": "99|clause 19(3)(a) to (d)"
+  },
+  {
+   "id": "r75",
+   "relation": "refers_to",
+   "external": true,
+   "at": "100|this clause"
+  },
+  {
+   "id": "r76",
+   "relation": "refers_to",
+   "external": true,
+   "at": "101|paragraph (2)"
+  },
+  {
+   "id": "r77",
+   "relation": "refers_to",
+   "external": true,
+   "at": "102#1|clause 19"
+  },
+  {
+   "id": "r78",
+   "relation": "refers_to",
+   "external": true,
+   "at": "102|clause 19(3)(a) to (d)"
+  },
+  {
+   "id": "r79",
+   "relation": "refers_to",
+   "external": true,
+   "at": "103|clause 19"
+  },
+  {
+   "id": "r80",
+   "relation": "refers_to",
+   "external": true,
+   "at": "103|clauses 19(3)(a) to (d)"
+  },
+  {
+   "id": "r81",
+   "relation": "refers_to",
+   "external": true,
+   "at": "104|paragraph (3)"
+  },
+  {
+   "id": "r82",
+   "relation": "refers_to",
+   "external": true,
+   "at": "105|paragraph (4)"
+  },
+  {
+   "id": "r83",
+   "relation": "refers_to",
+   "external": true,
+   "at": "105|paragraph (2) or (3)"
+  },
+  {
+   "id": "r84",
+   "relation": "refers_to",
+   "external": true,
+   "at": "106|clause 19 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r85",
+   "relation": "refers_to",
+   "external": true,
+   "at": "106|paragraph (2)"
+  },
+  {
+   "id": "r86",
+   "relation": "refers_to",
+   "external": true,
+   "at": "106|clause 18(2)"
+  },
+  {
+   "id": "r87",
+   "relation": "refers_to",
+   "external": true,
+   "at": "106|clause 18(1)"
+  },
+  {
+   "id": "r88",
+   "relation": "refers_to",
+   "external": true,
+   "at": "108|Clause 20 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r89",
+   "relation": "refers_to",
+   "external": true,
+   "at": "109|paragraph (1)"
+  },
+  {
+   "id": "r90",
+   "relation": "refers_to",
+   "external": true,
+   "at": "110|paragraph (2)"
+  },
+  {
+   "id": "r91",
+   "relation": "refers_to",
+   "external": true,
+   "at": "110|paragraph (1)(c) or (d)"
+  },
+  {
+   "id": "r92",
+   "relation": "refers_to",
+   "external": true,
+   "at": "110|clause 19"
+  },
+  {
+   "id": "r93",
+   "relation": "refers_to",
+   "external": true,
+   "at": "110|paragraph(1)(c)"
+  },
+  {
+   "id": "r94",
+   "relation": "refers_to",
+   "external": true,
+   "at": "111|paragraph (1)(d)"
+  },
+  {
+   "id": "r95",
+   "relation": "refers_to",
+   "external": true,
+   "at": "111|clause 19"
+  },
+  {
+   "id": "r96",
+   "relation": "refers_to",
+   "external": true,
+   "at": "113|clause 8 of the Amended 2016 Agreement"
+  },
+  {
+   "id": "r97",
+   "relation": "refers_to",
+   "targets": [
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "at": "112|clauses 10 to 15"
+  },
+  {
+   "id": "r98",
+   "relation": "refers_to",
+   "targets": [
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "at": "113|clauses 10 to 15"
+  }
+ ],
+ "consequences": []
+}

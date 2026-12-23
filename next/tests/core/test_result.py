@@ -14,6 +14,7 @@ from lexnext import (
     Link,
     MoneyValue,
     Part,
+    RunSettings,
     Span,
     extract,
 )
@@ -80,3 +81,14 @@ def test_sequence(result):
     assert result[:1] == (result[0],)
     assert result.within(5, 8) == (result[1],)
     assert "abcde" not in repr(result) + repr(result.document)
+
+
+def test_a_result_says_how_it_was_made(result):
+    assert result.settings == RunSettings(("t.a",), "longest", None)
+    data = json.loads(result.to_json())
+    assert ExtractionResult.from_dict(data, result.document).settings == result.settings
+    del data["settings"]  # as saved before the field existed
+    assert ExtractionResult.from_dict(data, result.document).settings is None
+    plugins = engine(Fake(spec("t.a", "a", relations={"to"}), everything))
+    made = extract(result.document, locale="en", engine=plugins, overlaps="all")
+    assert made.settings == RunSettings(("t.a",), "all")

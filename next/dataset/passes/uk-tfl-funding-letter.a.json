@@ -1,0 +1,963 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "6|1. London"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "7|2. HMG"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "9|3. HMG"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "10|4. This"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "11|5. The"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "15|6. HMG"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "18|7. Following"
+  },
+  {
+   "id": "cSettlementdeliveryandGovernance",
+   "label": "Settlement delivery and Governance",
+   "at": "20|Settlement delivery and Governance"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cSettlementdeliveryandGovernance",
+   "at": "21|8. Throughout"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cSettlementdeliveryandGovernance",
+   "at": "22|9. To support"
+  },
+  {
+   "id": "cOthermatters",
+   "label": "Other matters",
+   "at": "24|Other matters"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cOthermatters",
+   "at": "25|10. The"
+  },
+  {
+   "id": "c10.a",
+   "label": "10.a",
+   "heading": "Euston",
+   "parent": "c10",
+   "at": "26|a. Euston"
+  },
+  {
+   "id": "c10.b",
+   "label": "10.b",
+   "heading": "London Boroughs",
+   "parent": "c10",
+   "at": "28|b. London"
+  },
+  {
+   "id": "c10.c",
+   "label": "10.c",
+   "heading": "DLR Thamesmead",
+   "parent": "c10",
+   "at": "30|c. DLR"
+  },
+  {
+   "id": "cMonitoringandEvaluation",
+   "label": "Monitoring and Evaluation",
+   "at": "30|Monitoring and Evaluation"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cMonitoringandEvaluation",
+   "at": "31|11. Governance"
+  },
+  {
+   "id": "cPublicSectorEqualityDuty",
+   "label": "Public Sector Equality Duty",
+   "at": "32|Public Sector"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cPublicSectorEqualityDuty",
+   "at": "33|12. TfL"
+  },
+  {
+   "id": "cConclusion",
+   "label": "Conclusion",
+   "at": "33|Conclusion"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cConclusion",
+   "at": "34|13. This"
+  },
+  {
+   "id": "cAnnexA",
+   "label": "Annex A",
+   "heading": "Funding Profile and Payment Schedule",
+   "at": "37|Annex A"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "HM Government",
+   "kind": "public_body",
+   "role": "HMG",
+   "aliases": [
+    "HMG",
+    "Government"
+   ],
+   "at": "6|HM Government",
+   "note": "'We' and 'us' in clause 10"
+  },
+  {
+   "id": "p2",
+   "name": "Department for Transport",
+   "kind": "public_body",
+   "aliases": [
+    "DfT",
+    "Department"
+   ],
+   "at": "18|DfT",
+   "note": "Full name not printed; the text uses DfT and 'the Department'. The Secretary of State signs for it"
+  },
+  {
+   "id": "p3",
+   "name": "Transport for London",
+   "kind": "public_body",
+   "role": "TfL",
+   "aliases": [
+    "TfL"
+   ],
+   "at": "5|Transport for London"
+  },
+  {
+   "id": "p4",
+   "name": "Mayor of London",
+   "kind": "public_body",
+   "aliases": [
+    "Sir Sadiq Khan"
+   ],
+   "at": "5|Mayor of London",
+   "note": "Addressee, written as 'you'"
+  },
+  {
+   "id": "p5",
+   "name": "independent body",
+   "kind": "other",
+   "at": "22#1|independent body",
+   "note": "Not yet chosen: 'such as the Office of Rail and Road'"
+  },
+  {
+   "id": "p6",
+   "name": "Greater London Authority",
+   "kind": "public_body",
+   "not_in": [
+    "Greater London Authority Act 1999"
+   ],
+   "at": "30|Greater London Authority",
+   "note": "Only named as a body HMG will work with"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6#1|TfL",
+   "meaning": "6|Transport for London",
+   "party": "p3"
+  },
+  {
+   "id": "d2",
+   "term": "6|HMG",
+   "meaning": "6|HM Government",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "10|SR Period",
+   "meaning": "10|FY26/27 to FY29/30 inclusive"
+  },
+  {
+   "id": "d4",
+   "term": "28|LIP",
+   "meaning": "28|Local Implementation Plan"
+  },
+  {
+   "id": "d5",
+   "term": "31#1|M&E",
+   "meaning": "31|monitoring and evaluation"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "12|unless specific access is agreed"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "13|unless agreed by exception"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "at": "5|19 June 2025",
+   "kind": "date",
+   "value": "2025-06-19",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "at": "6|October 2024",
+   "kind": "date",
+   "role": "other"
+  },
+  {
+   "id": "t3",
+   "at": "19|14 June 2024",
+   "kind": "date",
+   "value": "2024-06-14",
+   "role": "other"
+  },
+  {
+   "id": "t4",
+   "at": "38|23/04/26",
+   "kind": "date",
+   "value": "2026-04-23",
+   "role": "deadline"
+  },
+  {
+   "id": "t5",
+   "at": "38|24/09/26",
+   "kind": "date",
+   "value": "2026-09-24",
+   "role": "deadline"
+  },
+  {
+   "id": "t6",
+   "at": "38|22/04/27",
+   "kind": "date",
+   "value": "2027-04-22",
+   "role": "deadline"
+  },
+  {
+   "id": "t7",
+   "at": "38|23/09/27",
+   "kind": "date",
+   "value": "2027-09-23",
+   "role": "deadline"
+  },
+  {
+   "id": "t8",
+   "at": "38|20/04/28",
+   "kind": "date",
+   "value": "2028-04-20",
+   "role": "deadline"
+  },
+  {
+   "id": "t9",
+   "at": "38|21/09/28",
+   "kind": "date",
+   "value": "2028-09-21",
+   "role": "deadline"
+  },
+  {
+   "id": "t10",
+   "at": "38|19/04/29",
+   "kind": "date",
+   "value": "2029-04-19",
+   "role": "deadline"
+  },
+  {
+   "id": "t11",
+   "at": "38|20/09/29",
+   "kind": "date",
+   "value": "2029-09-20",
+   "role": "deadline"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "18|over the SR Period"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": "38|23/04/26",
+   "times": [
+    "t4"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": "38|24/09/26",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "38|22/04/27",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "at": "38|23/09/27",
+   "times": [
+    "t7"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "38|20/04/28",
+   "times": [
+    "t8"
+   ]
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "at": "38|21/09/28",
+   "times": [
+    "t9"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "at": "38|19/04/29",
+   "times": [
+    "t10"
+   ]
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "at": "38|20/09/29",
+   "times": [
+    "t11"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": "21|Throughout this multi-year settlement"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": "25|over the course of the SR period"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "29|for the period of the settlement"
+  },
+  {
+   "id": "l13",
+   "relation": "by",
+   "at": "30|by autumn 2025"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "at": "6|£485m",
+   "kind": "fixed",
+   "value": "485000000",
+   "currency": "GBP",
+   "role": "past funding"
+  },
+  {
+   "id": "a2",
+   "at": "17|RPI+1",
+   "kind": "formula",
+   "role": "fares increase",
+   "note": "An assumption, not a duty"
+  },
+  {
+   "id": "a3",
+   "at": "18|£2,167m",
+   "kind": "fixed",
+   "value": "2167000000",
+   "currency": "GBP",
+   "role": "grant"
+  },
+  {
+   "id": "a4",
+   "at": "38#1|414",
+   "kind": "fixed",
+   "value": "414000000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a5",
+   "at": "38#2|414",
+   "kind": "fixed",
+   "value": "414000000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a6",
+   "at": "38|828",
+   "kind": "fixed",
+   "value": "828000000",
+   "currency": "GBP",
+   "role": "annual total",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a7",
+   "at": "38#1|230.5",
+   "kind": "fixed",
+   "value": "230500000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a8",
+   "at": "38#2|230.5",
+   "kind": "fixed",
+   "value": "230500000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a9",
+   "at": "38|461",
+   "kind": "fixed",
+   "value": "461000000",
+   "currency": "GBP",
+   "role": "annual total",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a10",
+   "at": "38#1|225",
+   "kind": "fixed",
+   "value": "225000000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a11",
+   "at": "38#2|225",
+   "kind": "fixed",
+   "value": "225000000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a12",
+   "at": "38|450",
+   "kind": "fixed",
+   "value": "450000000",
+   "currency": "GBP",
+   "role": "annual total",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a13",
+   "at": "38#1|214",
+   "kind": "fixed",
+   "value": "214000000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a14",
+   "at": "38#2|214",
+   "kind": "fixed",
+   "value": "214000000",
+   "currency": "GBP",
+   "role": "instalment",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a15",
+   "at": "38|428",
+   "kind": "fixed",
+   "value": "428000000",
+   "currency": "GBP",
+   "role": "annual total",
+   "note": "Table is in £m"
+  },
+  {
+   "id": "a16",
+   "at": "38|2167",
+   "kind": "fixed",
+   "value": "2167000000",
+   "currency": "GBP",
+   "role": "total",
+   "note": "Table is in £m"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8|is committed to",
+   "action": "8|collaborating with you and TfL to unlock investment in critical transport infrastructure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4",
+    "p3"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "9|expects TfL to",
+   "action": "9|strengthen this by growing its operating surplus whilst managing its operating and capital related risks",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "12|does not expect",
+   "action": "12|have access to any further funds",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Printed as an expectation; read as freeing the Department from paying more"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "13|must",
+   "action": "13|be met locally",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive: 'locally' is read as TfL"
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": "13|no",
+   "action": "13|be provided in this SR Period to support TfL’s capital programme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "'No additional HMG funding is expected to be provided'"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "15|must",
+   "action": "15|continuing to show financial prudence",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'Must be combined with TfL continuing to'"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "15|must",
+   "action": "15|generating additional revenue wherever appropriate",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'Must be combined with TfL continuing to'"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "16|expects you and TfL to",
+   "action": "16|use TfL’s business management and financial planning, and TfL’s savings and efficiencies programmes to generate additional revenue to support TfL’s capital programme",
+   "bearers": [
+    "p4",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "16|expects you and TfL to",
+   "action": "16|consider local policy levers as needed",
+   "bearers": [
+    "p4",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "17|expects TfL",
+   "action": "17|produce, and deliver against, a new capital efficiencies plan",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "17|expects TfL",
+   "action": "17|pursue all opportunities to make operating efficiencies and savings",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "18|will",
+   "action": "18|provide £2,167m over the SR Period to TfL",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l8",
+    "l9"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16"
+   ],
+   "note": "Clause 7 also says this is paid in instalments as set out in Annex A; the table is linked here"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "21|will",
+   "action": "21|work transparently and collaboratively with HMG to monitor settlement delivery, value for money and support for the Government’s missions >> access opportunity",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "22#1|will",
+   "action": "22|assess and oversee delivery of the settlement",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "22#2|will",
+   "action": "22|report its findings in an annual report to be reviewed by the Department’s Investment Committee",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "22#3|will",
+   "action": "22|provide a 6-monthly interim update on delivery and spend of the settlement",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "23|shall not",
+   "action": "23|override TfL’s existing statutory framework and governance, including its Board as well as its Independent Investment Programme Advisory Group",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "24#1|will",
+   "action": "24|continue to take place bi-annually to review progress",
+   "note": "The text does not say who must hold the Oversight Group"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "24#2|will",
+   "action": "24|continue to be invited to TfL’s Board and relevant Committees",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive: invitations to TfL's own Board are read as TfL's"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "25|expects TfL to",
+   "action": "25|contribute towards the delivery of the following projects",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "27|expects TfL and other partners to",
+   "action": "27|work with us on the delivery model and funding options for local transport works",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as an expectation; read as an obligation. 'Other partners' are not named"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "27|expects TfL and other partners to",
+   "action": "27|continue to work through the trade-offs and compromises needed to enable a successful outcome",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as an expectation; read as an obligation. 'Other partners' are not named"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "29|expects TfL to",
+   "action": "29|continue supporting London Boroughs in their delivery of appropriate schemes to improve local transport outcomes across London through the LIP process",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "29|expects TfL to",
+   "action": "29|look to maximise the amount of funding available through this process",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Printed as an expectation; read as an obligation"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|continue to work closely with the Greater London Authority and TfL so they can finalise a full business case and funding plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6",
+    "p3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "The date is for finalising the business case. A season has no date record"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "31|will be supported by",
+   "action": "31|conducting appropriate monitoring and evaluation (M&E)",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "31|should",
+   "action": "31|ensure that M&E activities monitor against TfL’s key outcomes >> wherever possible",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "33|should",
+   "action": "33|consider how best to design its programmes to make sure that environmental impacts are considered as well as benefits for all transport users",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnexA"
+   ],
+   "at": "18|Annex A"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnexA"
+   ],
+   "at": "19|Annex A"
+  }
+ ],
+ "consequences": [],
+ "end": "35|Yours sincerely",
+ "notes": "A settlement letter from the Secretary of State to the Mayor of London, written as 'you' (the Mayor). Annex A follows the signature."
+}

@@ -41,8 +41,12 @@ This document is a quick-start guide for coding agents working in this repositor
 
 Optional sub-packages (light up via the matching extras in `pyproject.toml`):
 
+- `lexnlp/extract/en/entities/person_names.py`, `lexnlp/extract/en/places.py` and
+  `lexnlp/extract/en/addresses/postal_addresses.py` — rule-based finders behind
+  `get_persons`, `get_geopolitical` and `get_addresses`; their lists are in
+  `lexnlp/extract/common/gazetteer/` (rebuild with `scripts/build_gazetteer.py`)
 - `lexnlp/extract/ner/` — hybrid NER fallback (NLTK by default; spaCy
-  via `[ner]`)
+  via `[ner]`); `gliner_backend.py` adds GLiNER2.5 via `[gliner]`
 - `lexnlp/ml/catalog/hub.py` — HF Hub mirror via `[hub]`
 - `lexnlp/utils/pandas_config.py` — PyArrow-backed `read_csv_arrow`
   via `[arrow]`
@@ -76,8 +80,12 @@ uv pip install --python .venv/bin/python -e ".[dev,test]"
 Use the bootstrap script for deterministic setup:
 
 ```bash
-./.venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model --contract-type-model
+./.venv/bin/python scripts/bootstrap_assets.py --nltk
 ```
+
+The contract models ship inside the package. `--contract-model` and
+`--contract-type-model` fetch or build the older ones, which are only needed to
+compare against them.
 
 Advanced: redirect model downloads to a different GitHub repository:
 
@@ -165,6 +173,14 @@ LEXNLP_USE_STANFORD=true \
   lexnlp/extract/en/entities/tests/test_stanford_ner.py
 ```
 
+3. Fuzzing, after changing an extractor, a segmenter or a pattern (about eight minutes on four cores):
+```bash
+./.venv/bin/python scripts/fuzz_extractors.py                      # everything, as in CI
+./.venv/bin/python scripts/fuzz_extractors.py --match en.amounts   # one module
+```
+
+New public functions that take a text are fuzzed without being registered anywhere.
+
 When Stanford assets are installed and enabled, both phases must pass (0 failures) for a **100% pass** result.
 
 Note: a single monolithic `LEXNLP_USE_STANFORD=true` run can occasionally hang in non-Stanford modules on this machine, so prefer the two-phase approach.
@@ -178,17 +194,11 @@ Note: a single monolithic `LEXNLP_USE_STANFORD=true` run can occasionally hang i
 # packaging content sanity
 python3 ci/check_dist_contents.py
 
-# contract model quality gate (baseline metrics)
-./.venv/bin/python scripts/model_quality_gate.py \
-  --baseline-tag pipeline/is-contract/0.1 \
-  --candidate-tag pipeline/is-contract/0.1 \
-  --baseline-metrics-json test_data/model_quality/is_contract_baseline_metrics.json
+# score the contract models on held-out documents (tune on dev, confirm on test)
+./.venv/bin/python scripts/contract_benchmark.py --split dev
 
-# contract-type model quality gate (baseline metrics)
-./.venv/bin/python scripts/contract_type_quality_gate.py \
-  --baseline-tag pipeline/contract-type/0.2-runtime \
-  --candidate-tag pipeline/contract-type/0.2-runtime \
-  --baseline-metrics-json test_data/model_quality/contract_type_baseline_metrics.json
+# retrain the contract models that ship in the package
+./.venv/bin/python scripts/train_bundled_contract_models.py
 
 # build a runtime-compatible contract-type model artifact
 ./.venv/bin/python scripts/train_contract_type_model.py \
@@ -230,7 +240,6 @@ python3 ci/check_dist_contents.py
 - Targeted tests for changed modules pass.
 - Full base run (`pytest lexnlp`) passes.
 - If Stanford assets are enabled, Stanford-only suite with `LEXNLP_USE_STANFORD=true` passes.
-- Contract model quality gate passes against `test_data/model_quality/is_contract_baseline_metrics.json`.
-- Contract-type smoke flow works (`scripts/bootstrap_assets.py --contract-type-model` + predictor instantiation).
+- Contract model changes pass `scripts/contract_benchmark.py --split test --floors test_data/model_quality/held_out/floors.json`.
 - No `skip`/`skipif`/`xfail` policy bypasses were introduced.
 - Document any required asset downloads (NLTK, pipeline models, Stanford, Tika) in PR notes.

@@ -1,0 +1,342 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "8|1. The"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. The"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "10|3. The"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "11|4. In order"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "12|5. Clauses"
+  },
+  {
+   "id": "ca1",
+   "label": "Appendix 1",
+   "at": "14|APPENDIX 1"
+  },
+  {
+   "id": "ca1a",
+   "label": "Appendix 1(a)",
+   "at": "15|(a) Trade Unions",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca1b",
+   "label": "Appendix 1(b)",
+   "at": "20|(b) Trade Union",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca1c",
+   "label": "Appendix 1(c)",
+   "at": "22|(c) Trade Unions",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca1d",
+   "label": "Appendix 1(d)",
+   "at": "27|(d) Trade Union",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca1e",
+   "label": "Appendix 1(e)",
+   "at": "29|(e) Trade Unions",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca2",
+   "label": "Appendix 2",
+   "at": "33|APPENDIX 2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "The Electricity Council",
+   "kind": "public_body",
+   "role": "Council",
+   "aliases": [
+    "ELECTRICITY COUNCIL",
+    "Electricity Council",
+    "Council"
+   ],
+   "not_in": [
+    "National Joint Industrial Council",
+    "National Joint Council"
+   ],
+   "at": "2|ELECTRICITY COUNCIL"
+  },
+  {
+   "id": "p2",
+   "name": "The North of Scotland Hydro-Electric Board",
+   "kind": "public_body",
+   "aliases": [
+    "NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD",
+    "North of Scotland Hydro-Electric Board"
+   ],
+   "at": "2|NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+  },
+  {
+   "id": "p3",
+   "name": "The South of Scotland Electricity Board",
+   "kind": "public_body",
+   "aliases": [
+    "SOUTH OF SCOTLAND ELECTRICITY BOARD",
+    "South of Scotland Electricity Board"
+   ],
+   "at": "2|SOUTH OF SCOTLAND ELECTRICITY BOARD"
+  },
+  {
+   "id": "p4",
+   "name": "Electricity Boards",
+   "kind": "class",
+   "aliases": [
+    "Electricity Board"
+   ],
+   "not_in": [
+    "Electricity Board employees",
+    "Area Electricity Board",
+    "Area Electricity Boards",
+    "South of Scotland Electricity Board",
+    "SOUTH OF SCOTLAND ELECTRICITY BOARD",
+    "Central Electricity Generating Board",
+    "London Electricity Board",
+    "South Eastern Electricity Board",
+    "Southern Electricity Board",
+    "South Western Electricity Board",
+    "Eastern Electricity Board",
+    "East Midlands Electricity Board",
+    "Midlands Electricity Board",
+    "South Wales Electricity Board",
+    "Merseyside and North Wales Electricity Board",
+    "Yorkshire Electricity Board",
+    "North Eastern Electricity Board",
+    "North Western Electricity Board"
+   ],
+   "at": "4#1|Electricity Board",
+   "note": "the collective that bears the duties; covers the boards listed in Appendix 2"
+  },
+  {
+   "id": "p5",
+   "name": "Unions",
+   "kind": "class",
+   "role": "Unions",
+   "aliases": [
+    "TRADE UNIONS",
+    "Unions"
+   ],
+   "at": "2|TRADE UNIONS",
+   "note": "the unions listed in Appendix 1 act together"
+  },
+  {
+   "id": "p6",
+   "name": "Electricity Board employees",
+   "kind": "class",
+   "aliases": [
+    "employees",
+    "employee"
+   ],
+   "at": "7|Electricity Board employees"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#1|Council",
+   "meaning": "2|THE ELECTRICITY COUNCIL",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "2|Employers",
+   "meaning": "2|THE ELECTRICITY COUNCIL >> SOUTH OF SCOTLAND ELECTRICITY BOARD"
+  },
+  {
+   "id": "d3",
+   "term": "2|Unions",
+   "meaning": "2|the TRADE UNIONS whose names are set out in the Appendix 1 to this Agreement",
+   "party": "p5"
+  },
+  {
+   "id": "d4",
+   "term": "4#1|Electricity Board",
+   "meaning": "4|the Council, the North of Scotland >> include their predecessors",
+   "party": "p4"
+  }
+ ],
+ "conditions": [],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1970-01-20",
+   "role": "agreement",
+   "at": "2|Twentieth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1969-12-18",
+   "role": "other",
+   "at": "6|eighteenth day of December One thousand nine hundred and sixty-nine"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1970-01-14",
+   "role": "other",
+   "at": "6|fourteenth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1970-01-13",
+   "role": "other",
+   "at": "6|thirteenth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1969-12-16",
+   "role": "other",
+   "at": "6|sixteenth day of December One thousand nine hundred and sixty-nine"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1969-12-19",
+   "role": "other",
+   "at": "6|nineteenth day of December One thousand nine hundred and sixty-nine"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8#1|shall",
+   "action": "8|apply to the First Secretary of State >> to which this Agreement applies",
+   "bearers": [
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "9|shall have a right to",
+   "action": "9|payments on the termination >> any statutory modification thereof",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "10|are willing to",
+   "action": "10|submit to such a tribunal >> Part I of the Redundancy Payments Act 1965",
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "note": "'willing to submit' read as agreement to submit"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "11#2|shall",
+   "action": "11|be incorporated into each individual contract of employment >> will incorporate by reference",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "note": "passive; the employer incorporates it"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "ca1"
+   ],
+   "at": "2|Appendix 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "ca2"
+   ],
+   "at": "4|Appendix 2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "ca1"
+   ],
+   "at": "6|Appendix 1 hereto"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|this clause"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|this paragraph"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "at": "12|Clauses 2 to 4"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "12|Clause 1"
+  }
+ ],
+ "consequences": [],
+ "end": "13|AS WITNESS",
+ "notes": "Central Electricity Generating Board and Area Boards act only through the Council and the 'Electricity Boards' class. First Secretary of State is a stranger to the agreement. Continuity-of-employment deeming in clause 2 not labelled as a norm."
+}

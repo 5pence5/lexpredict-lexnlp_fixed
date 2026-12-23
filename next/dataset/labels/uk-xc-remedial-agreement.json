@@ -1,0 +1,2253 @@
+{
+ "format": "1.0",
+ "id": "uk-xc-remedial-agreement",
+ "language": "en",
+ "title": "XC Trains remedial agreement",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "remedial agreement",
+ "split": "test",
+ "group": "dft-rail",
+ "publisher": "Department for Transport",
+ "page": "https://www.gov.uk/government/publications/xc-trains-limited-2023-rail-contract",
+ "url": "https://assets.publishing.service.gov.uk/media/67814e979b205eeb6cede4b6/xc-trains-limited-remedial-agreement-letter-9-august-2024.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "366bee124eb5b371a2574202f8913d06c2574e6e7d26aa72446902b90d0cb0ed",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 779,
+    "end": 909,
+    "quote": "1. Words and expressions defined in the Rail Contract have the same meaning when used herein unless the context otherwise implies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 911,
+    "end": 1181,
+    "quote": "2. This Remedial Agreement (the \"Remedial Agreement\") is supplemental to and shall be read and construed together with the Rail Contract and where there is any conflict between this Remedial Agreement and the Rail Contract, this Remedial Agreement shall take precedence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "hB",
+   "label": "Background",
+   "heading": "Background",
+   "at": {
+    "start": 1183,
+    "end": 3286,
+    "quote": "Background\n\n3. The Secretary of State and the Operator entered into the Rail Contract under which the Secretary of State, in line with its statutory duties, appointed the Operator to run certain Rail Services.\n\n4. On 26 July 2024, the Secretary of State issued a Remedial Plan Notice outlining that the Operator notified the Secretary of State on 3 July 2024 that it is likely to fall below the Breach Performance Level and Default Performance Level relating to the Enforcement TOC on Self Cancellations Benchmark during one or more of the following Reporting Periods 2505, 2506, 2507 and 2508, if this were to occur it would constitute a contravention of the Rail Contract pursuant to paragraph 8.2 of Chapter 4.4 of the Rail Contract (\"Benchmark Contravention\").\n\n5. On 2 August 2024 the Operator submitted a remedial plan (the “Remedial Plan”) (as set out in Annex 1) in respect of the Benchmark Contravention and in accordance with paragraph 4 of Chapter 9.4.3 of the Rail Contract, for the purpose of securing and facilitating compliance with the Remedial Plan Notice that sets out all appropriate actions and tasks required for completion of the obligation.\n\n6. The Secretary of State is satisfied that the Remedial Plan submitted by the Operator to the Secretary of State which is annexed in Annex 1 to this letter satisfies the matters referred to in paragraph 4.2(a) to (d) of Chapter 9.4.3 of the Rail Contract.\n\n7. The Parties wish to enter into this Remedial Agreement in respect of the implementation of the following agreed measures and their associated timescales proposed within the Remedial Plan for the purpose of ensuring that the Operator's performance against the TOC On Self Cancellations Enforcement Benchmark (the “Applicable Benchmark”) will be better than the Breach Performance Level relating to the Applicable Benchmark.\n\n8. The Operator shall use all reasonable endeavours to reinstate passenger services, where this can be achieved effectively and reliably, before 10 November 2024, subject to maintaining the delivery of the outputs required under this Remedial Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1195,
+    "end": 1392,
+    "quote": "3. The Secretary of State and the Operator entered into the Rail Contract under which the Secretary of State, in line with its statutory duties, appointed the Operator to run certain Rail Services."
+   },
+   "parent": "hB",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1394,
+    "end": 1947,
+    "quote": "4. On 26 July 2024, the Secretary of State issued a Remedial Plan Notice outlining that the Operator notified the Secretary of State on 3 July 2024 that it is likely to fall below the Breach Performance Level and Default Performance Level relating to the Enforcement TOC on Self Cancellations Benchmark during one or more of the following Reporting Periods 2505, 2506, 2507 and 2508, if this were to occur it would constitute a contravention of the Rail Contract pursuant to paragraph 8.2 of Chapter 4.4 of the Rail Contract (\"Benchmark Contravention\")."
+   },
+   "parent": "hB",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 1949,
+    "end": 2346,
+    "quote": "5. On 2 August 2024 the Operator submitted a remedial plan (the “Remedial Plan”) (as set out in Annex 1) in respect of the Benchmark Contravention and in accordance with paragraph 4 of Chapter 9.4.3 of the Rail Contract, for the purpose of securing and facilitating compliance with the Remedial Plan Notice that sets out all appropriate actions and tasks required for completion of the obligation."
+   },
+   "parent": "hB",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 2348,
+    "end": 2604,
+    "quote": "6. The Secretary of State is satisfied that the Remedial Plan submitted by the Operator to the Secretary of State which is annexed in Annex 1 to this letter satisfies the matters referred to in paragraph 4.2(a) to (d) of Chapter 9.4.3 of the Rail Contract."
+   },
+   "parent": "hB",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 2606,
+    "end": 3031,
+    "quote": "7. The Parties wish to enter into this Remedial Agreement in respect of the implementation of the following agreed measures and their associated timescales proposed within the Remedial Plan for the purpose of ensuring that the Operator's performance against the TOC On Self Cancellations Enforcement Benchmark (the “Applicable Benchmark”) will be better than the Breach Performance Level relating to the Applicable Benchmark."
+   },
+   "parent": "hB",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 3033,
+    "end": 3286,
+    "quote": "8. The Operator shall use all reasonable endeavours to reinstate passenger services, where this can be achieved effectively and reliably, before 10 November 2024, subject to maintaining the delivery of the outputs required under this Remedial Agreement."
+   },
+   "parent": "hB",
+   "found_by": "ab"
+  },
+  {
+   "id": "hT",
+   "label": "Commencement and Term",
+   "heading": "Commencement and Term",
+   "at": {
+    "start": 3288,
+    "end": 3952,
+    "quote": "Commencement and Term\n\n9. This Remedial Agreement shall take effect and be binding upon each of the Parties immediately from the date of its signing and shall expire on [REDACTED 4] (being the [REDACTED 5]) or, if earlier, the date of actual termination or expiry of the Rail Contract (such period being the “Remedial Term”). In addition to the Operator's other obligations under the Rail Contract, during the Remedial Term the Operator shall hold at least one review meeting in each Reporting Period in order to monitor progress of the Remedial Plan. The final meeting between the Parties in relation to the Remedial Plan shall be held no later than [REDACTED 6]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 3311,
+    "end": 3952,
+    "quote": "9. This Remedial Agreement shall take effect and be binding upon each of the Parties immediately from the date of its signing and shall expire on [REDACTED 4] (being the [REDACTED 5]) or, if earlier, the date of actual termination or expiry of the Rail Contract (such period being the “Remedial Term”). In addition to the Operator's other obligations under the Rail Contract, during the Remedial Term the Operator shall hold at least one review meeting in each Reporting Period in order to monitor progress of the Remedial Plan. The final meeting between the Parties in relation to the Remedial Plan shall be held no later than [REDACTED 6]."
+   },
+   "parent": "hT",
+   "found_by": "ab"
+  },
+  {
+   "id": "hR",
+   "label": "Remedial Commitments",
+   "heading": "Remedial Commitments",
+   "at": {
+    "start": 3954,
+    "end": 7371,
+    "quote": "Remedial Commitments\n\n10. The Parties acknowledge and agree that:\n\na. the Operator is bound by its obligation under paragraph 5 of Chapter 9.4.3 of the Rail Contract in relation to this Remedial Agreement.The Operator shall ensure the sucessful completion of the Remedial Plan and successful delivery of the commitments set out in Annex 1 of this Remedial Agreement (the \"Remedial Commitments\") and shall submit to the Secretary of State for approval, valid and acceptable evidence of its compliance with the Remedial Plan and delivery of the Remedial Commitments by no later than the end of the Remedial Term.\n\nb. the Operator acknowledges that it has not been authorised to incur any additional expenditure in relation to delivering the Remedial Commitments and the Remedial Plan;\n\nc. this Remedial Agreement has been entered into with the overarching objectives of ensuring the Operator’s performance against the Applicable Benchmark will be better than the applicable Breach Performance Levels and delivering the necessary associated cultural and organisational changes to ensure those performance improvements are embedded and sustained;\n\nd. the Operator shall provide within the periodic reports (the form of which shall be agreed with the Secretary of State), that it produces pursuant to paragraph 5.1 of Chapter 1.1 of the Rail Contract, periodic updates on the Operator’s progress in delivering the Remedial Commitments;\n\ne. the Operator shall provide any information reasonably requested by the Secretary of State from time to time in relation to it's delivery of any part of the Remedial Plan and/or Remedial Commitments, including but not limited to: crowding impact assessments, train formation capacity plan, fleet resilience and alternative road transport;\n\nf. where a Remedial Commitment or element of the Remedial Plan involves providing, implementing or installing something the provisions of paragraph 4.5 of Chapter 7.7 of the Rail Contract (Continuation of Availability) shall apply to the same mutatis mutandis;\n\ng. for the duration of the Remedial Term any costs that are incurred in implementing and/or complying with this Remedial Agreement (including any costs incurred in preparing the Remedial Plan and entering into this Remedial Agreement) shall be borne by the Operator as a Disallowable Cost;\n\nh. [REDACTED 7] and\n\ni. the Operator's obligations pursuant to this clause 10 shall survive the termination or expiry of this Remedial Agreement.\n\n11. [REDACTED 8]\n\n12. The Parties acknowledge and agree that the Operator's obligations under paragraph 10.a are subject to meeting the following benchmarks in relation to absence and retirement within each period (\"Headcount Benchmarks\"):\n\n[REDACTED 9]\n\nForecast Train Driver Retirements 2505 2506 2507 2508 2509 2510 2511 2512 2513 Total [REDACTED 10]\n\nIf the Headcount Benchmarks are not met within each period, then the Parties shall act reasonably and in good faith to agree such amendments to this Remedial Agreement, the Remedial Plan and the Remedial Commitments as are necessary to reflect the failure to meet the Headcount Benchmarks.\n\n13. As specified in the SoS's grant of consent (dated 26 July 2024) to the operation of an alternative Timetable (\"Resilience Timetable\"):\n\na. [REDACTED 11]\n\nb. [REDACTED 12]\n\nin each case, during the period in which the Passenger Services are operated in accordance with the Resilience Timetable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 3976,
+    "end": 6426,
+    "quote": "10. The Parties acknowledge and agree that:\n\na. the Operator is bound by its obligation under paragraph 5 of Chapter 9.4.3 of the Rail Contract in relation to this Remedial Agreement.The Operator shall ensure the sucessful completion of the Remedial Plan and successful delivery of the commitments set out in Annex 1 of this Remedial Agreement (the \"Remedial Commitments\") and shall submit to the Secretary of State for approval, valid and acceptable evidence of its compliance with the Remedial Plan and delivery of the Remedial Commitments by no later than the end of the Remedial Term.\n\nb. the Operator acknowledges that it has not been authorised to incur any additional expenditure in relation to delivering the Remedial Commitments and the Remedial Plan;\n\nc. this Remedial Agreement has been entered into with the overarching objectives of ensuring the Operator’s performance against the Applicable Benchmark will be better than the applicable Breach Performance Levels and delivering the necessary associated cultural and organisational changes to ensure those performance improvements are embedded and sustained;\n\nd. the Operator shall provide within the periodic reports (the form of which shall be agreed with the Secretary of State), that it produces pursuant to paragraph 5.1 of Chapter 1.1 of the Rail Contract, periodic updates on the Operator’s progress in delivering the Remedial Commitments;\n\ne. the Operator shall provide any information reasonably requested by the Secretary of State from time to time in relation to it's delivery of any part of the Remedial Plan and/or Remedial Commitments, including but not limited to: crowding impact assessments, train formation capacity plan, fleet resilience and alternative road transport;\n\nf. where a Remedial Commitment or element of the Remedial Plan involves providing, implementing or installing something the provisions of paragraph 4.5 of Chapter 7.7 of the Rail Contract (Continuation of Availability) shall apply to the same mutatis mutandis;\n\ng. for the duration of the Remedial Term any costs that are incurred in implementing and/or complying with this Remedial Agreement (including any costs incurred in preparing the Remedial Plan and entering into this Remedial Agreement) shall be borne by the Operator as a Disallowable Cost;\n\nh. [REDACTED 7] and\n\ni. the Operator's obligations pursuant to this clause 10 shall survive the termination or expiry of this Remedial Agreement."
+   },
+   "parent": "hR",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10a",
+   "label": "10.a",
+   "at": {
+    "start": 4021,
+    "end": 4564,
+    "quote": "a. the Operator is bound by its obligation under paragraph 5 of Chapter 9.4.3 of the Rail Contract in relation to this Remedial Agreement.The Operator shall ensure the sucessful completion of the Remedial Plan and successful delivery of the commitments set out in Annex 1 of this Remedial Agreement (the \"Remedial Commitments\") and shall submit to the Secretary of State for approval, valid and acceptable evidence of its compliance with the Remedial Plan and delivery of the Remedial Commitments by no later than the end of the Remedial Term."
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10b",
+   "label": "10.b",
+   "at": {
+    "start": 4566,
+    "end": 4736,
+    "quote": "b. the Operator acknowledges that it has not been authorised to incur any additional expenditure in relation to delivering the Remedial Commitments and the Remedial Plan;"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10c",
+   "label": "10.c",
+   "at": {
+    "start": 4738,
+    "end": 5096,
+    "quote": "c. this Remedial Agreement has been entered into with the overarching objectives of ensuring the Operator’s performance against the Applicable Benchmark will be better than the applicable Breach Performance Levels and delivering the necessary associated cultural and organisational changes to ensure those performance improvements are embedded and sustained;"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10d",
+   "label": "10.d",
+   "at": {
+    "start": 5098,
+    "end": 5384,
+    "quote": "d. the Operator shall provide within the periodic reports (the form of which shall be agreed with the Secretary of State), that it produces pursuant to paragraph 5.1 of Chapter 1.1 of the Rail Contract, periodic updates on the Operator’s progress in delivering the Remedial Commitments;"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10e",
+   "label": "10.e",
+   "at": {
+    "start": 5386,
+    "end": 5726,
+    "quote": "e. the Operator shall provide any information reasonably requested by the Secretary of State from time to time in relation to it's delivery of any part of the Remedial Plan and/or Remedial Commitments, including but not limited to: crowding impact assessments, train formation capacity plan, fleet resilience and alternative road transport;"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10f",
+   "label": "10.f",
+   "at": {
+    "start": 5728,
+    "end": 5988,
+    "quote": "f. where a Remedial Commitment or element of the Remedial Plan involves providing, implementing or installing something the provisions of paragraph 4.5 of Chapter 7.7 of the Rail Contract (Continuation of Availability) shall apply to the same mutatis mutandis;"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10g",
+   "label": "10.g",
+   "at": {
+    "start": 5990,
+    "end": 6279,
+    "quote": "g. for the duration of the Remedial Term any costs that are incurred in implementing and/or complying with this Remedial Agreement (including any costs incurred in preparing the Remedial Plan and entering into this Remedial Agreement) shall be borne by the Operator as a Disallowable Cost;"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10h",
+   "label": "10.h",
+   "at": {
+    "start": 6281,
+    "end": 6300,
+    "quote": "h. [REDACTED 7] and"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10i",
+   "label": "10.i",
+   "at": {
+    "start": 6302,
+    "end": 6426,
+    "quote": "i. the Operator's obligations pursuant to this clause 10 shall survive the termination or expiry of this Remedial Agreement."
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 6428,
+    "end": 6444,
+    "quote": "11. [REDACTED 8]"
+   },
+   "parent": "hR",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 6446,
+    "end": 7072,
+    "quote": "12. The Parties acknowledge and agree that the Operator's obligations under paragraph 10.a are subject to meeting the following benchmarks in relation to absence and retirement within each period (\"Headcount Benchmarks\"):\n\n[REDACTED 9]\n\nForecast Train Driver Retirements 2505 2506 2507 2508 2509 2510 2511 2512 2513 Total [REDACTED 10]\n\nIf the Headcount Benchmarks are not met within each period, then the Parties shall act reasonably and in good faith to agree such amendments to this Remedial Agreement, the Remedial Plan and the Remedial Commitments as are necessary to reflect the failure to meet the Headcount Benchmarks."
+   },
+   "parent": "hR",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 7074,
+    "end": 7371,
+    "quote": "13. As specified in the SoS's grant of consent (dated 26 July 2024) to the operation of an alternative Timetable (\"Resilience Timetable\"):\n\na. [REDACTED 11]\n\nb. [REDACTED 12]\n\nin each case, during the period in which the Passenger Services are operated in accordance with the Resilience Timetable."
+   },
+   "parent": "hR",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13a",
+   "label": "13.a",
+   "at": {
+    "start": 7214,
+    "end": 7230,
+    "quote": "a. [REDACTED 11]"
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13b",
+   "label": "13.b",
+   "at": {
+    "start": 7232,
+    "end": 7371,
+    "quote": "b. [REDACTED 12]\n\nin each case, during the period in which the Passenger Services are operated in accordance with the Resilience Timetable."
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "hI",
+   "label": "Implementation of the Remedial Agreement",
+   "heading": "Implementation of the Remedial Agreement",
+   "at": {
+    "start": 7373,
+    "end": 7432,
+    "quote": "Implementation of the Remedial Agreement\n\n14. [REDACTED 13]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 7415,
+    "end": 7432,
+    "quote": "14. [REDACTED 13]"
+   },
+   "parent": "hI",
+   "found_by": "ab"
+  },
+  {
+   "id": "hE",
+   "label": "Entire Agreement",
+   "heading": "Entire Agreement",
+   "at": {
+    "start": 7434,
+    "end": 7736,
+    "quote": "Entire Agreement\n\n15. This Remedial Agreement contains all the terms which the Parties have agreed in relation to the subject matter of this Remedial Agreement and supersedes any prior written or oral agreements, representations or understandings between the Parties in relation to such subject matter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 7452,
+    "end": 7736,
+    "quote": "15. This Remedial Agreement contains all the terms which the Parties have agreed in relation to the subject matter of this Remedial Agreement and supersedes any prior written or oral agreements, representations or understandings between the Parties in relation to such subject matter."
+   },
+   "parent": "hE",
+   "found_by": "ab"
+  },
+  {
+   "id": "hC",
+   "label": "Counterparts",
+   "heading": "Counterparts",
+   "at": {
+    "start": 7738,
+    "end": 7905,
+    "quote": "Counterparts\n\n16. This Remedial Agreement may be executed in any number of counterparts, all of which when taken together shall constitute one and the same instrument."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": {
+    "start": 7752,
+    "end": 7905,
+    "quote": "16. This Remedial Agreement may be executed in any number of counterparts, all of which when taken together shall constitute one and the same instrument."
+   },
+   "parent": "hC",
+   "found_by": "ab"
+  },
+  {
+   "id": "hG",
+   "label": "Governing Law and Jurisdiction",
+   "heading": "Governing Law and Jurisdiction",
+   "at": {
+    "start": 7907,
+    "end": 8324,
+    "quote": "Governing Law and Jurisdiction\n\n17. This Remedial Agreement and any non-contractual obligations arising out of or in connection with it shall be governed by the law of England and Wales.\n\n18. The courts of England and Wales have exclusive jurisdiction to determine any dispute arising out of or in connection with this Remedial Agreement, including (without limitation) in relation to any non-contractual obligations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": {
+    "start": 7939,
+    "end": 8093,
+    "quote": "17. This Remedial Agreement and any non-contractual obligations arising out of or in connection with it shall be governed by the law of England and Wales."
+   },
+   "parent": "hG",
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": {
+    "start": 8095,
+    "end": 8324,
+    "quote": "18. The courts of England and Wales have exclusive jurisdiction to determine any dispute arising out of or in connection with this Remedial Agreement, including (without limitation) in relation to any non-contractual obligations."
+   },
+   "parent": "hG",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Annex 1",
+   "heading": "REMEDIAL COMMITMENTS",
+   "at": {
+    "start": 8855,
+    "end": 10599,
+    "quote": "ANNEX 1 – REMEDIAL COMMITMENTS\n\n1. The Operator shall, by no later than 10 November 2024:\n\n(a) [REDACTED 16]\n\n(b) [REDACTED 17]\n\n[REDACTED 18]\n\n2. [REDACTED 19]\n\n3. Subject to paragraph 3(b), the Operator shall, by no later than the relevant date specified in the table below, achieve the outcomes for both 'Qualified FTE to Establishment +/-' and 'Productive FTE to Establishment +/-', as set out in the table below, in order to demonstrate an improvement in operational resilience and performance:\n\n[REDACTED 20]\n\n(b) [REDACTED 21]\n\n(c) In complying with its obligations under this commitment 3, the Operator [REDACTED 22] and will keep the Secretary of State informed on the recruitment process throughout the Remedial Term.\n\n4. The Operator shall, for the duration of the Resilience Timetable, not exceed the following projection of TOC on self cancellations:\n\n[REDACTED 23]\n\nFor the avoidance of doubt, all operational performance levels and benchmarks as set out within the Rail Contract including, where applicable, their breach and default levels, shall remain applicable throughout the Remedial Term.\n\n5. The Operator shall, up until 9 November 2024, operate the Resilience Timetable (as consented to by the SoS on 26 July 2024 in accordance with its terms.\n\ndocument - this is because the Secretary of State has decided to exclude the text in accordance with the provisions within the Freedom of Information Act 2000 document - this is because the Secretary of State has decided to exclude the text in accordance with the provisions within the Freedom of Information Act 2000 document - this is because the Secretary of State has decided to exclude the text in accordance with the provisions within the Freedom of Information Act 2000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "Annex 1, paragraph 1",
+   "at": {
+    "start": 8887,
+    "end": 8997,
+    "quote": "1. The Operator shall, by no later than 10 November 2024:\n\n(a) [REDACTED 16]\n\n(b) [REDACTED 17]\n\n[REDACTED 18]"
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1a",
+   "label": "Annex 1, paragraph 1(a)",
+   "at": {
+    "start": 8946,
+    "end": 8963,
+    "quote": "(a) [REDACTED 16]"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1b",
+   "label": "Annex 1, paragraph 1(b)",
+   "at": {
+    "start": 8965,
+    "end": 8997,
+    "quote": "(b) [REDACTED 17]\n\n[REDACTED 18]"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2",
+   "label": "Annex 1, paragraph 2",
+   "at": {
+    "start": 8999,
+    "end": 9015,
+    "quote": "2. [REDACTED 19]"
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA3",
+   "label": "Annex 1, paragraph 3",
+   "at": {
+    "start": 9017,
+    "end": 9582,
+    "quote": "3. Subject to paragraph 3(b), the Operator shall, by no later than the relevant date specified in the table below, achieve the outcomes for both 'Qualified FTE to Establishment +/-' and 'Productive FTE to Establishment +/-', as set out in the table below, in order to demonstrate an improvement in operational resilience and performance:\n\n[REDACTED 20]\n\n(b) [REDACTED 21]\n\n(c) In complying with its obligations under this commitment 3, the Operator [REDACTED 22] and will keep the Secretary of State informed on the recruitment process throughout the Remedial Term."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA3b",
+   "label": "Annex 1, paragraph 3(b)",
+   "at": {
+    "start": 9371,
+    "end": 9388,
+    "quote": "(b) [REDACTED 21]"
+   },
+   "parent": "cA3",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA3c",
+   "label": "Annex 1, paragraph 3(c)",
+   "at": {
+    "start": 9390,
+    "end": 9582,
+    "quote": "(c) In complying with its obligations under this commitment 3, the Operator [REDACTED 22] and will keep the Secretary of State informed on the recruitment process throughout the Remedial Term."
+   },
+   "parent": "cA3",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA4",
+   "label": "Annex 1, paragraph 4",
+   "at": {
+    "start": 9584,
+    "end": 9964,
+    "quote": "4. The Operator shall, for the duration of the Resilience Timetable, not exceed the following projection of TOC on self cancellations:\n\n[REDACTED 23]\n\nFor the avoidance of doubt, all operational performance levels and benchmarks as set out within the Rail Contract including, where applicable, their breach and default levels, shall remain applicable throughout the Remedial Term."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA5",
+   "label": "Annex 1, paragraph 5",
+   "at": {
+    "start": 9966,
+    "end": 10599,
+    "quote": "5. The Operator shall, up until 9 November 2024, operate the Resilience Timetable (as consented to by the SoS on 26 July 2024 in accordance with its terms.\n\ndocument - this is because the Secretary of State has decided to exclude the text in accordance with the provisions within the Freedom of Information Act 2000 document - this is because the Secretary of State has decided to exclude the text in accordance with the provisions within the Freedom of Information Act 2000 document - this is because the Secretary of State has decided to exclude the text in accordance with the provisions within the Freedom of Information Act 2000"
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Transport",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "SECRETARY OF STATE FOR TRANSPORT",
+    "Secretary of State",
+    "SECRETARY OF STATE",
+    "SoS"
+   ],
+   "at": {
+    "start": 582,
+    "end": 614,
+    "quote": "SECRETARY OF STATE FOR TRANSPORT"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 582,
+     "end": 614,
+     "quote": "SECRETARY OF STATE FOR TRANSPORT"
+    },
+    {
+     "start": 621,
+     "end": 639,
+     "quote": "SECRETARY OF STATE"
+    },
+    {
+     "start": 1202,
+     "end": 1220,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1285,
+     "end": 1303,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1418,
+     "end": 1436,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1508,
+     "end": 1526,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2355,
+     "end": 2373,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2443,
+     "end": 2461,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4373,
+     "end": 4391,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5200,
+     "end": 5218,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5460,
+     "end": 5478,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 7098,
+     "end": 7101,
+     "quote": "SoS"
+    },
+    {
+     "start": 8504,
+     "end": 8536,
+     "quote": "Secretary of State for Transport"
+    },
+    {
+     "start": 9498,
+     "end": 9516,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 10072,
+     "end": 10075,
+     "quote": "SoS"
+    },
+    {
+     "start": 10154,
+     "end": 10172,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 10313,
+     "end": 10331,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 10472,
+     "end": 10490,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "XC Trains Limited",
+   "kind": "company",
+   "role": "Operator",
+   "aliases": [
+    "XC TRAINS LIMITED",
+    "Operator",
+    "OPERATOR"
+   ],
+   "at": {
+    "start": 646,
+    "end": 663,
+    "quote": "XC TRAINS LIMITED"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 166,
+     "end": 183,
+     "quote": "XC Trains Limited"
+    },
+    {
+     "start": 646,
+     "end": 663,
+     "quote": "XC TRAINS LIMITED"
+    },
+    {
+     "start": 670,
+     "end": 678,
+     "quote": "OPERATOR"
+    },
+    {
+     "start": 1229,
+     "end": 1237,
+     "quote": "Operator"
+    },
+    {
+     "start": 1354,
+     "end": 1362,
+     "quote": "Operator"
+    },
+    {
+     "start": 1486,
+     "end": 1494,
+     "quote": "Operator"
+    },
+    {
+     "start": 1973,
+     "end": 1981,
+     "quote": "Operator"
+    },
+    {
+     "start": 2427,
+     "end": 2435,
+     "quote": "Operator"
+    },
+    {
+     "start": 2833,
+     "end": 2841,
+     "quote": "Operator"
+    },
+    {
+     "start": 3040,
+     "end": 3048,
+     "quote": "Operator"
+    },
+    {
+     "start": 3633,
+     "end": 3641,
+     "quote": "Operator"
+    },
+    {
+     "start": 3716,
+     "end": 3724,
+     "quote": "Operator"
+    },
+    {
+     "start": 4028,
+     "end": 4036,
+     "quote": "Operator"
+    },
+    {
+     "start": 4163,
+     "end": 4171,
+     "quote": "Operator"
+    },
+    {
+     "start": 4573,
+     "end": 4581,
+     "quote": "Operator"
+    },
+    {
+     "start": 4835,
+     "end": 4843,
+     "quote": "Operator"
+    },
+    {
+     "start": 5105,
+     "end": 5113,
+     "quote": "Operator"
+    },
+    {
+     "start": 5325,
+     "end": 5333,
+     "quote": "Operator"
+    },
+    {
+     "start": 5393,
+     "end": 5401,
+     "quote": "Operator"
+    },
+    {
+     "start": 6247,
+     "end": 6255,
+     "quote": "Operator"
+    },
+    {
+     "start": 6309,
+     "end": 6317,
+     "quote": "Operator"
+    },
+    {
+     "start": 6493,
+     "end": 6501,
+     "quote": "Operator"
+    },
+    {
+     "start": 8735,
+     "end": 8752,
+     "quote": "XC Trains Limited"
+    },
+    {
+     "start": 8894,
+     "end": 8902,
+     "quote": "Operator"
+    },
+    {
+     "start": 9051,
+     "end": 9059,
+     "quote": "Operator"
+    },
+    {
+     "start": 9457,
+     "end": 9465,
+     "quote": "Operator"
+    },
+    {
+     "start": 9591,
+     "end": 9599,
+     "quote": "Operator"
+    },
+    {
+     "start": 9973,
+     "end": 9981,
+     "quote": "Operator"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 554,
+    "end": 567,
+    "quote": "RAIL CONTRACT"
+   },
+   "meaning": {
+    "start": 484,
+    "end": 547,
+    "quote": "THE NATIONAL RAIL CONTRACT ENTERED INTO DATED 19 SEPTEMBER 2023"
+   },
+   "uses": [
+    {
+     "start": 497,
+     "end": 510,
+     "quote": "RAIL CONTRACT"
+    },
+    {
+     "start": 554,
+     "end": 567,
+     "quote": "RAIL CONTRACT"
+    },
+    {
+     "start": 764,
+     "end": 777,
+     "quote": "RAIL CONTRACT"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 621,
+    "end": 639,
+    "quote": "SECRETARY OF STATE"
+   },
+   "meaning": {
+    "start": 582,
+    "end": 614,
+    "quote": "SECRETARY OF STATE FOR TRANSPORT"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 582,
+     "end": 600,
+     "quote": "SECRETARY OF STATE"
+    },
+    {
+     "start": 621,
+     "end": 639,
+     "quote": "SECRETARY OF STATE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 670,
+    "end": 678,
+    "quote": "OPERATOR"
+   },
+   "meaning": {
+    "start": 646,
+    "end": 663,
+    "quote": "XC TRAINS LIMITED"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 670,
+     "end": 678,
+     "quote": "OPERATOR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 687,
+    "end": 694,
+    "quote": "PARTIES"
+   },
+   "meaning": {
+    "start": 578,
+    "end": 663,
+    "quote": "THE SECRETARY OF STATE FOR TRANSPORT (THE “SECRETARY OF STATE”) AND XC TRAINS LIMITED"
+   },
+   "uses": [
+    {
+     "start": 687,
+     "end": 694,
+     "quote": "PARTIES"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 944,
+    "end": 962,
+    "quote": "Remedial Agreement"
+   },
+   "meaning": {
+    "start": 914,
+    "end": 937,
+    "quote": "This Remedial Agreement"
+   },
+   "uses": [
+    {
+     "start": 919,
+     "end": 937,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 944,
+     "end": 962,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 1093,
+     "end": 1111,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 1140,
+     "end": 1158,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 2645,
+     "end": 2663,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 3267,
+     "end": 3285,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 3319,
+     "end": 3337,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 4140,
+     "end": 4158,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 4301,
+     "end": 4319,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 4746,
+     "end": 4764,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 6102,
+     "end": 6120,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 6205,
+     "end": 6223,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 6407,
+     "end": 6425,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 6932,
+     "end": 6950,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 7395,
+     "end": 7413,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 7461,
+     "end": 7479,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 7575,
+     "end": 7593,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 7761,
+     "end": 7779,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 7948,
+     "end": 7966,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 8226,
+     "end": 8244,
+     "quote": "Remedial Agreement"
+    },
+    {
+     "start": 8375,
+     "end": 8393,
+     "quote": "Remedial Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1921,
+    "end": 1944,
+    "quote": "Benchmark Contravention"
+   },
+   "meaning": {
+    "start": 1820,
+    "end": 1918,
+    "quote": "a contravention of the Rail Contract pursuant to paragraph 8.2 of Chapter 4.4 of the Rail Contract"
+   },
+   "uses": [
+    {
+     "start": 1921,
+     "end": 1944,
+     "quote": "Benchmark Contravention"
+    },
+    {
+     "start": 2072,
+     "end": 2095,
+     "quote": "Benchmark Contravention"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2014,
+    "end": 2027,
+    "quote": "Remedial Plan"
+   },
+   "meaning": {
+    "start": 1992,
+    "end": 2007,
+    "quote": "a remedial plan"
+   },
+   "note": "\"(as set out in Annex 1)\" follows the label.",
+   "uses": [
+    {
+     "start": 1446,
+     "end": 1459,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 2014,
+     "end": 2027,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 2235,
+     "end": 2248,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 2396,
+     "end": 2409,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 2782,
+     "end": 2795,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 3825,
+     "end": 3838,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 3897,
+     "end": 3910,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 4217,
+     "end": 4230,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 4463,
+     "end": 4476,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 4722,
+     "end": 4735,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 5545,
+     "end": 5558,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 5777,
+     "end": 5790,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 6168,
+     "end": 6181,
+     "quote": "Remedial Plan"
+    },
+    {
+     "start": 6956,
+     "end": 6969,
+     "quote": "Remedial Plan"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 2922,
+    "end": 2942,
+    "quote": "Applicable Benchmark"
+   },
+   "meaning": {
+    "start": 2864,
+    "end": 2915,
+    "quote": "the TOC On Self Cancellations Enforcement Benchmark"
+   },
+   "uses": [
+    {
+     "start": 2922,
+     "end": 2942,
+     "quote": "Applicable Benchmark"
+    },
+    {
+     "start": 3010,
+     "end": 3030,
+     "quote": "Applicable Benchmark"
+    },
+    {
+     "start": 4870,
+     "end": 4890,
+     "quote": "Applicable Benchmark"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3597,
+    "end": 3610,
+    "quote": "Remedial Term"
+   },
+   "meaning": {
+    "start": 3408,
+    "end": 3572,
+    "quote": "from the date of its signing and shall expire on [REDACTED 4] (being the [REDACTED 5]) or, if earlier, the date of actual termination or expiry of the Rail Contract"
+   },
+   "note": "\"such period\" points back to these words.",
+   "uses": [
+    {
+     "start": 3597,
+     "end": 3610,
+     "quote": "Remedial Term"
+    },
+    {
+     "start": 3698,
+     "end": 3711,
+     "quote": "Remedial Term"
+    },
+    {
+     "start": 4550,
+     "end": 4563,
+     "quote": "Remedial Term"
+    },
+    {
+     "start": 6017,
+     "end": 6030,
+     "quote": "Remedial Term"
+    },
+    {
+     "start": 9568,
+     "end": 9581,
+     "quote": "Remedial Term"
+    },
+    {
+     "start": 9950,
+     "end": 9963,
+     "quote": "Remedial Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 4326,
+    "end": 4346,
+    "quote": "Remedial Commitments"
+   },
+   "meaning": {
+    "start": 4258,
+    "end": 4319,
+    "quote": "the commitments set out in Annex 1 of this Remedial Agreement"
+   },
+   "uses": [
+    {
+     "start": 3954,
+     "end": 3974,
+     "quote": "Remedial Commitments"
+    },
+    {
+     "start": 4326,
+     "end": 4346,
+     "quote": "Remedial Commitments"
+    },
+    {
+     "start": 4497,
+     "end": 4517,
+     "quote": "Remedial Commitments"
+    },
+    {
+     "start": 4693,
+     "end": 4713,
+     "quote": "Remedial Commitments"
+    },
+    {
+     "start": 5363,
+     "end": 5383,
+     "quote": "Remedial Commitments"
+    },
+    {
+     "start": 5566,
+     "end": 5586,
+     "quote": "Remedial Commitments"
+    },
+    {
+     "start": 6978,
+     "end": 6998,
+     "quote": "Remedial Commitments"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 6644,
+    "end": 6664,
+    "quote": "Headcount Benchmarks"
+   },
+   "meaning": {
+    "start": 6560,
+    "end": 6641,
+    "quote": "the following benchmarks in relation to absence and retirement within each period"
+   },
+   "uses": [
+    {
+     "start": 6644,
+     "end": 6664,
+     "quote": "Headcount Benchmarks"
+    },
+    {
+     "start": 6790,
+     "end": 6810,
+     "quote": "Headcount Benchmarks"
+    },
+    {
+     "start": 7051,
+     "end": 7071,
+     "quote": "Headcount Benchmarks"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 7189,
+    "end": 7209,
+    "quote": "Resilience Timetable"
+   },
+   "meaning": {
+    "start": 7162,
+    "end": 7186,
+    "quote": "an alternative Timetable"
+   },
+   "uses": [
+    {
+     "start": 7189,
+     "end": 7209,
+     "quote": "Resilience Timetable"
+    },
+    {
+     "start": 7350,
+     "end": 7370,
+     "quote": "Resilience Timetable"
+    },
+    {
+     "start": 9631,
+     "end": 9651,
+     "quote": "Resilience Timetable"
+    },
+    {
+     "start": 10027,
+     "end": 10047,
+     "quote": "Resilience Timetable"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3118,
+    "end": 3169,
+    "quote": "where this can be achieved effectively and reliably"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3196,
+    "end": 3285,
+    "quote": "subject to maintaining the delivery of the outputs required under this Remedial Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 6541,
+    "end": 6641,
+    "quote": "subject to meeting the following benchmarks in relation to absence and retirement within each period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6783,
+    "end": 6841,
+    "quote": "If the Headcount Benchmarks are not met within each period"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 328,
+    "end": 341,
+    "quote": "9 August 2024"
+   },
+   "value": "2024-08-09",
+   "note": "Date of the letter.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 530,
+    "end": 547,
+    "quote": "19 SEPTEMBER 2023"
+   },
+   "value": "2023-09-19",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1400,
+    "end": 1412,
+    "quote": "26 July 2024"
+   },
+   "value": "2024-07-26",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1530,
+    "end": 1541,
+    "quote": "3 July 2024"
+   },
+   "value": "2024-07-03",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1955,
+    "end": 1968,
+    "quote": "2 August 2024"
+   },
+   "value": "2024-08-02",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 3178,
+    "end": 3194,
+    "quote": "10 November 2024"
+   },
+   "value": "2024-11-10",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 3457,
+    "end": 3469,
+    "quote": "[REDACTED 4]"
+   },
+   "note": "Redacted.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 3939,
+    "end": 3951,
+    "quote": "[REDACTED 6]"
+   },
+   "note": "Redacted.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 7128,
+    "end": 7140,
+    "quote": "26 July 2024"
+   },
+   "value": "2024-07-26",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 8676,
+    "end": 8689,
+    "quote": "9 August 2024"
+   },
+   "value": "2024-08-09",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 8840,
+    "end": 8853,
+    "quote": "9 August 2024"
+   },
+   "value": "2024-08-09",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 8927,
+    "end": 8943,
+    "quote": "10 November 2024"
+   },
+   "value": "2024-11-10",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 9998,
+    "end": 10013,
+    "quote": "9 November 2024"
+   },
+   "value": "2024-11-09",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 10079,
+    "end": 10091,
+    "quote": "26 July 2024"
+   },
+   "value": "2024-07-26",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": {
+    "start": 3171,
+    "end": 3194,
+    "quote": "before 10 November 2024"
+   },
+   "times": [
+    "t6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 3687,
+    "end": 3711,
+    "quote": "during the Remedial Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 3764,
+    "end": 3788,
+    "quote": "in each Reporting Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "at": {
+    "start": 3925,
+    "end": 3951,
+    "quote": "no later than [REDACTED 6]"
+   },
+   "times": [
+    "t8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "at": {
+    "start": 4518,
+    "end": 4563,
+    "quote": "by no later than the end of the Remedial Term"
+   },
+   "anchor": {
+    "start": 4539,
+    "end": 4563,
+    "quote": "end of the Remedial Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": {
+    "start": 5993,
+    "end": 6030,
+    "quote": "for the duration of the Remedial Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "at": {
+    "start": 8910,
+    "end": 8943,
+    "quote": "by no later than 10 November 2024"
+   },
+   "times": [
+    "t12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "at": {
+    "start": 9067,
+    "end": 9130,
+    "quote": "by no later than the relevant date specified in the table below"
+   },
+   "note": "The table is redacted.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 9553,
+    "end": 9581,
+    "quote": "throughout the Remedial Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": {
+    "start": 9607,
+    "end": 9651,
+    "quote": "for the duration of the Resilience Timetable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "until",
+   "at": {
+    "start": 9989,
+    "end": 10013,
+    "quote": "up until 9 November 2024"
+   },
+   "times": [
+    "t13"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3049,
+    "end": 3054,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3055,
+    "end": 3116,
+    "quote": "use all reasonable endeavours to reinstate passenger services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3725,
+    "end": 3730,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3731,
+    "end": 3838,
+    "quote": "hold at least one review meeting in each Reporting Period in order to monitor progress of the Remedial Plan"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3911,
+    "end": 3916,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3917,
+    "end": 3924,
+    "quote": "be held"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "The final meeting between the Parties.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 4172,
+    "end": 4177,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4178,
+    "end": 4319,
+    "quote": "ensure the sucessful completion of the Remedial Plan and successful delivery of the commitments set out in Annex 1 of this Remedial Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Clause 12 makes the duties in 10.a subject to the Headcount Benchmarks.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 4353,
+    "end": 4358,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4359,
+    "end": 4517,
+    "quote": "submit to the Secretary of State for approval, valid and acceptable evidence of its compliance with the Remedial Plan and delivery of the Remedial Commitments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Clause 12 makes the duties in 10.a subject to the Headcount Benchmarks.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 5114,
+    "end": 5119,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5120,
+    "end": 5383,
+    "quote": "provide within the periodic reports (the form of which shall be agreed with the Secretary of State), that it produces pursuant to paragraph 5.1 of Chapter 1.1 of the Rail Contract, periodic updates on the Operator’s progress in delivering the Remedial Commitments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 5402,
+    "end": 5407,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5408,
+    "end": 5586,
+    "quote": "provide any information reasonably requested by the Secretary of State from time to time in relation to it's delivery of any part of the Remedial Plan and/or Remedial Commitments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 6225,
+    "end": 6230,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6231,
+    "end": 6278,
+    "quote": "be borne by the Operator as a Disallowable Cost"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Costs of implementing and complying with the Remedial Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 6860,
+    "end": 6865,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6866,
+    "end": 7071,
+    "quote": "act reasonably and in good faith to agree such amendments to this Remedial Agreement, the Remedial Plan and the Remedial Commitments as are necessary to reflect the failure to meet the Headcount Benchmarks"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 8131,
+    "end": 8135,
+    "quote": "have"
+   },
+   "action": {
+    "start": 8136,
+    "end": 8244,
+    "quote": "exclusive jurisdiction to determine any dispute arising out of or in connection with this Remedial Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "An agreed exclusive place for disputes.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 8903,
+    "end": 8908,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8950,
+    "end": 8963,
+    "quote": "[REDACTED 16]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "The act is redacted.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 8903,
+    "end": 8908,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8969,
+    "end": 8982,
+    "quote": "[REDACTED 17]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "The act is redacted.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 9060,
+    "end": 9065,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9132,
+    "end": 9353,
+    "quote": "achieve the outcomes for both 'Qualified FTE to Establishment +/-' and 'Productive FTE to Establishment +/-', as set out in the table below, in order to demonstrate an improvement in operational resilience and performance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 9484,
+    "end": 9488,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9489,
+    "end": 9552,
+    "quote": "keep the Secretary of State informed on the recruitment process"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9600,
+    "end": 9605,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9657,
+    "end": 9717,
+    "quote": "exceed the following projection of TOC on self cancellations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "The deadline splits \"shall\" from \"not\". The figures are redacted.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 9982,
+    "end": 9987,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10015,
+    "end": 10120,
+    "quote": "operate the Resilience Timetable (as consented to by the SoS on 26 July 2024 in accordance with its terms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "The bracket is never closed.",
+   "found_by": "a"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 728,
+    "end": 756,
+    "quote": "PARAGRAPH 5 OF CHAPTER 9.4.3"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1869,
+    "end": 1897,
+    "quote": "paragraph 8.2 of Chapter 4.4"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 2045,
+    "end": 2052,
+    "quote": "Annex 1"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 2119,
+    "end": 2147,
+    "quote": "paragraph 4 of Chapter 9.4.3"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 2482,
+    "end": 2489,
+    "quote": "Annex 1"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 2542,
+    "end": 2582,
+    "quote": "paragraph 4.2(a) to (d) of Chapter 9.4.3"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 4070,
+    "end": 4098,
+    "quote": "paragraph 5 of Chapter 9.4.3"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 4285,
+    "end": 4292,
+    "quote": "Annex 1"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": {
+    "start": 5250,
+    "end": 5278,
+    "quote": "paragraph 5.1 of Chapter 1.1"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 5866,
+    "end": 5894,
+    "quote": "paragraph 4.5 of Chapter 7.7"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 6344,
+    "end": 6358,
+    "quote": "this clause 10"
+   },
+   "targets": [
+    "c10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 6522,
+    "end": 6536,
+    "quote": "paragraph 10.a"
+   },
+   "targets": [
+    "c10a"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "subject_to",
+   "at": {
+    "start": 9031,
+    "end": 9045,
+    "quote": "paragraph 3(b)"
+   },
+   "targets": [
+    "cA3b"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 9434,
+    "end": 9451,
+    "quote": "this commitment 3"
+   },
+   "targets": [
+    "cA3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

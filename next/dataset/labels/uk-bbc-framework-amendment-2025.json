@@ -1,0 +1,4773 @@
+{
+ "format": "1.0",
+ "id": "uk-bbc-framework-amendment-2025",
+ "language": "en",
+ "title": "Agreement between the Culture Secretary and the BBC further amending the 2016 Framework Agreement (CP 1460)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "amendment",
+ "split": "dev",
+ "group": "bbc-amendment",
+ "publisher": "Department for Culture, Media and Sport",
+ "page": "https://www.gov.uk/government/publications/bbc-charter-and-framework-agreement",
+ "url": "https://assets.publishing.service.gov.uk/media/693af0ce6a12691d48491e75/E03442021_CP_1460_Updates_to_the_BBC_Frameworks_Agreement_Web_Accessible.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "bdadec39893e3804e1f50974922ae7c79cba2235c2ad00b9c82b8cc15b25e9db",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "INTRODUCTION",
+   "at": {
+    "start": 1810,
+    "end": 2456,
+    "quote": "INTRODUCTION\n\n1. Status of this Agreement and commencement\n\n(1) This is a Framework Agreement made for the purposes of the Charter and amends the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016 (“the 2016 Agreement”).\n\n(2) The 2016 Agreement was amended by a Framework Agreement made by deed on 26 May 2022 and published in May 2022 as CP 682.\n\n(3) References in this Framework Agreement to the “Amended 2016 Agreement” are to the 2016 Agreement as amended as described in paragraph (2).\n\n(4) The provisions of this Framework Agreement will take effect on the date it is made, except as specified in clause 16."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Status of this Agreement and commencement",
+   "parent": "cI",
+   "at": {
+    "start": 1824,
+    "end": 2456,
+    "quote": "1. Status of this Agreement and commencement\n\n(1) This is a Framework Agreement made for the purposes of the Charter and amends the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016 (“the 2016 Agreement”).\n\n(2) The 2016 Agreement was amended by a Framework Agreement made by deed on 26 May 2022 and published in May 2022 as CP 682.\n\n(3) References in this Framework Agreement to the “Amended 2016 Agreement” are to the 2016 Agreement as amended as described in paragraph (2).\n\n(4) The provisions of this Framework Agreement will take effect on the date it is made, except as specified in clause 16."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1(1)",
+   "parent": "c1",
+   "at": {
+    "start": 1870,
+    "end": 2063,
+    "quote": "(1) This is a Framework Agreement made for the purposes of the Charter and amends the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016 (“the 2016 Agreement”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1(2)",
+   "parent": "c1",
+   "at": {
+    "start": 2065,
+    "end": 2189,
+    "quote": "(2) The 2016 Agreement was amended by a Framework Agreement made by deed on 26 May 2022 and published in May 2022 as CP 682."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1(3)",
+   "parent": "c1",
+   "at": {
+    "start": 2191,
+    "end": 2333,
+    "quote": "(3) References in this Framework Agreement to the “Amended 2016 Agreement” are to the 2016 Agreement as amended as described in paragraph (2)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1(4)",
+   "parent": "c1",
+   "at": {
+    "start": 2335,
+    "end": 2456,
+    "quote": "(4) The provisions of this Framework Agreement will take effect on the date it is made, except as specified in clause 16."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "AMENDMENTS TO THE 2016 AGREEMENT",
+   "at": {
+    "start": 2458,
+    "end": 16137,
+    "quote": "AMENDMENTS TO THE 2016 AGREEMENT\n\n2. Amendments\n\n(1) Subject to paragraph (2), the Amended 2016 Agreement is amended in accordance with clauses 3 to 16 of this Agreement.\n\n(2) The matters set out in this Agreement are subject to the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation (the “enabling measures”); and the Secretary of State will seek to secure, and the BBC will support the securing of, the enabling measures.\n\nPublic Online Material and Complaints\n\n3. Procedures for handling complaints In clause 56 of the Amended 2016 Agreement, in paragraph (2), after “paragraph 3” insert “or paragraph 3A”.\n\n4. Consideration of complaints by Ofcom In clause 57 of the Amended 2016 Agreement, after paragraph (4) insert—\n\n“(5) Ofcom must review a representative sample of all relevant complaints that—\n\n(a) have been resolved by the BBC under the procedures established under clause 56(2) and (4); and\n\n(b) have not been referred to Ofcom under clause 57(1), and report annually on the outcome of their review. Ofcom’s review will consider the relevant complaints against whether the BBC has observed the content standards referred to in paragraphs 3(1) and (2) and the standards set under paragraph 3A(2) of Schedule 3.\n\n(6) In making provision under this clause for the handling and resolution of complaints about UK Public Online Material, Ofcom must (in addition to the matters set out in clause 57(4)) make provision that—\n\n(a) subject to paragraph (7), Ofcom must not accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material unless—\n\n(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and\n\n(ii) the UK Public Online Material was posted after the commencement date, and\n\n(b) in determining a complaint made about UK Public Online Material posted after the commencement date Ofcom may take into account material posted before that date, if they consider it appropriate to do so.\n\n(7) Ofcom may, in exceptional circumstances, intervene to handle and resolve a complaint which was not initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted.\n\n(8) In this clause and clause 60 (Online material)—\n\n(a) the “commencement date” is the date on which Ofcom publishes the first procedure (or procedures) under this clause which makes provision for the handling and resolution of complaints about UK Public Online Material, and\n\n(b) “UK Public Online Material” has the meaning given in paragraph 3A(9) of Schedule 3.”.\n\n5. Specified requirements In clause 59 of the Amended 2016 Agreement, in paragraph (c), after “(editorial guidelines) and” insert “paragraph 3A(1) (standards in UK Public Online Material),”.\n\n6. Online material In clause 60 of the Amended 2016 Agreement, after paragraph (3) insert– “(4) This clause shall—\n\n(a) cease to have effect in relation to UK Public Online Material posted after the commencement date, but\n\n(b) continue to have effect in relation to such Material posted before that date, although provisions about time limits for making complaints set out in relevant complaints procedures will continue to apply.”.\n\n7. Standards in UK Public Online Material In Schedule 3 to the Amended 2016 Agreement, after paragraph 3 insert–\n\n“3A. Standards in UK Public Online Material\n\n(1) The BBC’s plans and guidelines under paragraph 2(1) (plans and guidelines designed to secure appropriate standards in the content of the UK Public Services) shall include provisions designed to secure appropriate standards in the content of UK Public Online Material.\n\n(2) It shall be the duty of Ofcom to set, and from time to time to review and revise, such standards for UK Public Online Material as appear to them best calculated to secure the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003 (“the applicable standards objectives”).\n\n(3) Those standards must be contained (or referred to) in one or more codes.\n\n(4) In setting such standards, Ofcom must have regard, in particular, to—\n\n(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and\n\n(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate.\n\n(5) In providing the UK Public Online Material, the BBC must observe the Fairness Code in force under section 107 of the Broadcasting Act 1996, so far as Ofcom determine the standards are relevant to the provision of that Online Material.\n\n(6) When setting such standards, Ofcom must take the following steps (in the following order)—\n\n(a) consult the BBC about the standards Ofcom propose;\n\n(b) prepare and publish a draft of the proposed code;\n\n(c) consult the BBC and any other person Ofcom consider appropriate about the proposed code;\n\n(d) set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation;\n\n(e) publish the code containing (or referring to) those standards in such manner as they consider appropriate;\n\n(f) send copies to the Secretary of State and to the BBC.\n\n(7) Ofcom shall keep under review and (if it appears to them appropriate) revise any code published under this paragraph. Paragraphs (3) to (6) apply to a proposal by Ofcom to revise such a code as they apply when Ofcom initially set the standards in question.\n\n(8) The BBC must observe the standards set by Ofcom in relation to UK Public Online Material posted from the date on which they are published under paragraph (6)(e) above.\n\n(9) In this paragraph (but subject to paragraph (10)), “UK Public Online Material” means content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources;\n\nand references to “content” include written text and still or moving images, with or without sound, and content consisting of sound only.\n\n(10) UK Public Online Material does not include any content to the extent that it—\n\n(a) is provided by the BBC—\n\n(i) as part of the World Service; or\n\n(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);\n\n(b) consists of BBC corporate materials, including reports published by the BBC, speeches or statements by individuals working for the BBC and internal publications;\n\n(c) is posted on a BBC message board or comments page;\n\n(d) is user-generated and interactive content which is not directly linked to a UK Public service;\n\n(e) is provided by any person other than the BBC as a dissociable section of a service provided by the BBC.\n\n(11) In paragraph (9)(c), “BBC social media account” means an account on any social media platform that relates to any BBC programme, service or genre and is branded and operated by the BBC as a BBC account (and, accordingly, does not include the personal social media accounts of any individual working for the BBC).”.\n\n8. Editorial guidelines In paragraph 2 of Schedule 3 to the Amended 2016 Agreement, after sub-paragraph (1A) insert–\n\n“(1B) As part of their broader duty under sub-paragraph (1), the Board must oversee the BBC complaints framework (see article 56 of the Charter) in its handling of complaints about editorial standards, and in particular must—\n\n(a) monitor the operation of the framework;\n\n(b) assess its effectiveness in responding to complaints and helping maintain compliance with guidelines set under sub-paragraph (1); and\n\n(c) ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter.”.\n\nCompetition assessments\n\n9. UK Public services In clause 7 of the Amended 2016 Agreement, for the existing paragraph (7) substitute—\n\n“(7) For the purposes of this clause, a material change means any change to the UK Public Services which may have a significant adverse impact on fair and effective competition.”.\n\n10. Material changes\n\n(1) Clause 9 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 10; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”.\n\n(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under Clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”.\n\n(4) In paragraph (3), after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”.\n\n(5) In paragraph (4) for “notified” substitute “made a notification to” and for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”.\n\n11. Competition assessment In Clause 10 of the Amended 2016 Agreement, in paragraph (2), for “clause 9(2)” substitute “clause 9(1)”.\n\n12. Determination by Ofcom\n\n(1) Clause 11 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1) after “material change” insert “and that an additional assessment is required”.\n\n(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 10” and insert as two sub-paragraphs– “(a) under paragraph (1)(c) following consultation on the proposed modifications or conditions,\n\n(b) under paragraph (1)(d) following a competition assessment under clause 10”.\n\n13. Material changes (non-service activities)\n\n(1) Clause 18 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 19; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”.\n\n(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clauses 19(3)(a) to (d)”.\n\n(4) In paragraph (3) after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”.\n\n(5) In paragraph (4) for “notified” substitute “made a notification to”; for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”.\n\n14. Competition assessment In clause 19 of the Amended 2016 Agreement, in paragraph (2), for “clause 18(2)” substitute “clause 18(1)”.\n\n15. Determination by Ofcom\n\n(1) Clause 20 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change”, insert “and that an additional assessment is required”.\n\n(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 19” and insert as two sub-paragraphs– “(a) under paragraph(1)(c) following consultation on the proposed modifications or conditions,\n\n(c) under paragraph (1)(d) following a competition assessment under clause 19”.\n\n16. Coming into force of amendments made by clauses 10 to 15\n\n(1) The amendments made by clauses 10 to 15 come into force at the end of the period of six months beginning with the date on which this Framework Agreement is made; and accordingly, changes in respect of which the BBC has begun a public interest test assessment under clause 8 of the Amended 2016 Agreement before that date shall be assessed by the BBC and Ofcom according to the provisions of the Amended 2016 Agreement, without the amendments made by this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Amendments",
+   "parent": "cA",
+   "at": {
+    "start": 2492,
+    "end": 3028,
+    "quote": "2. Amendments\n\n(1) Subject to paragraph (2), the Amended 2016 Agreement is amended in accordance with clauses 3 to 16 of this Agreement.\n\n(2) The matters set out in this Agreement are subject to the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation (the “enabling measures”); and the Secretary of State will seek to secure, and the BBC will support the securing of, the enabling measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2(1)",
+   "parent": "c2",
+   "at": {
+    "start": 2507,
+    "end": 2628,
+    "quote": "(1) Subject to paragraph (2), the Amended 2016 Agreement is amended in accordance with clauses 3 to 16 of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2(2)",
+   "parent": "c2",
+   "at": {
+    "start": 2630,
+    "end": 3028,
+    "quote": "(2) The matters set out in this Agreement are subject to the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation (the “enabling measures”); and the Secretary of State will seek to secure, and the BBC will support the securing of, the enabling measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP",
+   "label": "Public Online Material and Complaints",
+   "parent": "cA",
+   "at": {
+    "start": 3030,
+    "end": 11151,
+    "quote": "Public Online Material and Complaints\n\n3. Procedures for handling complaints In clause 56 of the Amended 2016 Agreement, in paragraph (2), after “paragraph 3” insert “or paragraph 3A”.\n\n4. Consideration of complaints by Ofcom In clause 57 of the Amended 2016 Agreement, after paragraph (4) insert—\n\n“(5) Ofcom must review a representative sample of all relevant complaints that—\n\n(a) have been resolved by the BBC under the procedures established under clause 56(2) and (4); and\n\n(b) have not been referred to Ofcom under clause 57(1), and report annually on the outcome of their review. Ofcom’s review will consider the relevant complaints against whether the BBC has observed the content standards referred to in paragraphs 3(1) and (2) and the standards set under paragraph 3A(2) of Schedule 3.\n\n(6) In making provision under this clause for the handling and resolution of complaints about UK Public Online Material, Ofcom must (in addition to the matters set out in clause 57(4)) make provision that—\n\n(a) subject to paragraph (7), Ofcom must not accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material unless—\n\n(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and\n\n(ii) the UK Public Online Material was posted after the commencement date, and\n\n(b) in determining a complaint made about UK Public Online Material posted after the commencement date Ofcom may take into account material posted before that date, if they consider it appropriate to do so.\n\n(7) Ofcom may, in exceptional circumstances, intervene to handle and resolve a complaint which was not initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted.\n\n(8) In this clause and clause 60 (Online material)—\n\n(a) the “commencement date” is the date on which Ofcom publishes the first procedure (or procedures) under this clause which makes provision for the handling and resolution of complaints about UK Public Online Material, and\n\n(b) “UK Public Online Material” has the meaning given in paragraph 3A(9) of Schedule 3.”.\n\n5. Specified requirements In clause 59 of the Amended 2016 Agreement, in paragraph (c), after “(editorial guidelines) and” insert “paragraph 3A(1) (standards in UK Public Online Material),”.\n\n6. Online material In clause 60 of the Amended 2016 Agreement, after paragraph (3) insert– “(4) This clause shall—\n\n(a) cease to have effect in relation to UK Public Online Material posted after the commencement date, but\n\n(b) continue to have effect in relation to such Material posted before that date, although provisions about time limits for making complaints set out in relevant complaints procedures will continue to apply.”.\n\n7. Standards in UK Public Online Material In Schedule 3 to the Amended 2016 Agreement, after paragraph 3 insert–\n\n“3A. Standards in UK Public Online Material\n\n(1) The BBC’s plans and guidelines under paragraph 2(1) (plans and guidelines designed to secure appropriate standards in the content of the UK Public Services) shall include provisions designed to secure appropriate standards in the content of UK Public Online Material.\n\n(2) It shall be the duty of Ofcom to set, and from time to time to review and revise, such standards for UK Public Online Material as appear to them best calculated to secure the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003 (“the applicable standards objectives”).\n\n(3) Those standards must be contained (or referred to) in one or more codes.\n\n(4) In setting such standards, Ofcom must have regard, in particular, to—\n\n(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and\n\n(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate.\n\n(5) In providing the UK Public Online Material, the BBC must observe the Fairness Code in force under section 107 of the Broadcasting Act 1996, so far as Ofcom determine the standards are relevant to the provision of that Online Material.\n\n(6) When setting such standards, Ofcom must take the following steps (in the following order)—\n\n(a) consult the BBC about the standards Ofcom propose;\n\n(b) prepare and publish a draft of the proposed code;\n\n(c) consult the BBC and any other person Ofcom consider appropriate about the proposed code;\n\n(d) set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation;\n\n(e) publish the code containing (or referring to) those standards in such manner as they consider appropriate;\n\n(f) send copies to the Secretary of State and to the BBC.\n\n(7) Ofcom shall keep under review and (if it appears to them appropriate) revise any code published under this paragraph. Paragraphs (3) to (6) apply to a proposal by Ofcom to revise such a code as they apply when Ofcom initially set the standards in question.\n\n(8) The BBC must observe the standards set by Ofcom in relation to UK Public Online Material posted from the date on which they are published under paragraph (6)(e) above.\n\n(9) In this paragraph (but subject to paragraph (10)), “UK Public Online Material” means content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources;\n\nand references to “content” include written text and still or moving images, with or without sound, and content consisting of sound only.\n\n(10) UK Public Online Material does not include any content to the extent that it—\n\n(a) is provided by the BBC—\n\n(i) as part of the World Service; or\n\n(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);\n\n(b) consists of BBC corporate materials, including reports published by the BBC, speeches or statements by individuals working for the BBC and internal publications;\n\n(c) is posted on a BBC message board or comments page;\n\n(d) is user-generated and interactive content which is not directly linked to a UK Public service;\n\n(e) is provided by any person other than the BBC as a dissociable section of a service provided by the BBC.\n\n(11) In paragraph (9)(c), “BBC social media account” means an account on any social media platform that relates to any BBC programme, service or genre and is branded and operated by the BBC as a BBC account (and, accordingly, does not include the personal social media accounts of any individual working for the BBC).”.\n\n8. Editorial guidelines In paragraph 2 of Schedule 3 to the Amended 2016 Agreement, after sub-paragraph (1A) insert–\n\n“(1B) As part of their broader duty under sub-paragraph (1), the Board must oversee the BBC complaints framework (see article 56 of the Charter) in its handling of complaints about editorial standards, and in particular must—\n\n(a) monitor the operation of the framework;\n\n(b) assess its effectiveness in responding to complaints and helping maintain compliance with guidelines set under sub-paragraph (1); and\n\n(c) ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Procedures for handling complaints",
+   "parent": "cP",
+   "at": {
+    "start": 3069,
+    "end": 3214,
+    "quote": "3. Procedures for handling complaints In clause 56 of the Amended 2016 Agreement, in paragraph (2), after “paragraph 3” insert “or paragraph 3A”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Consideration of complaints by Ofcom",
+   "parent": "cP",
+   "at": {
+    "start": 3216,
+    "end": 5202,
+    "quote": "4. Consideration of complaints by Ofcom In clause 57 of the Amended 2016 Agreement, after paragraph (4) insert—\n\n“(5) Ofcom must review a representative sample of all relevant complaints that—\n\n(a) have been resolved by the BBC under the procedures established under clause 56(2) and (4); and\n\n(b) have not been referred to Ofcom under clause 57(1), and report annually on the outcome of their review. Ofcom’s review will consider the relevant complaints against whether the BBC has observed the content standards referred to in paragraphs 3(1) and (2) and the standards set under paragraph 3A(2) of Schedule 3.\n\n(6) In making provision under this clause for the handling and resolution of complaints about UK Public Online Material, Ofcom must (in addition to the matters set out in clause 57(4)) make provision that—\n\n(a) subject to paragraph (7), Ofcom must not accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material unless—\n\n(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and\n\n(ii) the UK Public Online Material was posted after the commencement date, and\n\n(b) in determining a complaint made about UK Public Online Material posted after the commencement date Ofcom may take into account material posted before that date, if they consider it appropriate to do so.\n\n(7) Ofcom may, in exceptional circumstances, intervene to handle and resolve a complaint which was not initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted.\n\n(8) In this clause and clause 60 (Online material)—\n\n(a) the “commencement date” is the date on which Ofcom publishes the first procedure (or procedures) under this clause which makes provision for the handling and resolution of complaints about UK Public Online Material, and\n\n(b) “UK Public Online Material” has the meaning given in paragraph 3A(9) of Schedule 3.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.5",
+   "label": "4(5)",
+   "parent": "c4",
+   "at": {
+    "start": 3330,
+    "end": 3827,
+    "quote": "(5) Ofcom must review a representative sample of all relevant complaints that—\n\n(a) have been resolved by the BBC under the procedures established under clause 56(2) and (4); and\n\n(b) have not been referred to Ofcom under clause 57(1), and report annually on the outcome of their review. Ofcom’s review will consider the relevant complaints against whether the BBC has observed the content standards referred to in paragraphs 3(1) and (2) and the standards set under paragraph 3A(2) of Schedule 3."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.5a",
+   "label": "4(5)(a)",
+   "parent": "n57.5",
+   "at": {
+    "start": 3410,
+    "end": 3508,
+    "quote": "(a) have been resolved by the BBC under the procedures established under clause 56(2) and (4); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.5b",
+   "label": "4(5)(b)",
+   "parent": "n57.5",
+   "at": {
+    "start": 3510,
+    "end": 3827,
+    "quote": "(b) have not been referred to Ofcom under clause 57(1), and report annually on the outcome of their review. Ofcom’s review will consider the relevant complaints against whether the BBC has observed the content standards referred to in paragraphs 3(1) and (2) and the standards set under paragraph 3A(2) of Schedule 3."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.6",
+   "label": "4(6)",
+   "parent": "c4",
+   "at": {
+    "start": 3829,
+    "end": 4615,
+    "quote": "(6) In making provision under this clause for the handling and resolution of complaints about UK Public Online Material, Ofcom must (in addition to the matters set out in clause 57(4)) make provision that—\n\n(a) subject to paragraph (7), Ofcom must not accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material unless—\n\n(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and\n\n(ii) the UK Public Online Material was posted after the commencement date, and\n\n(b) in determining a complaint made about UK Public Online Material posted after the commencement date Ofcom may take into account material posted before that date, if they consider it appropriate to do so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.6a",
+   "label": "4(6)(a)",
+   "parent": "n57.6",
+   "at": {
+    "start": 4036,
+    "end": 4407,
+    "quote": "(a) subject to paragraph (7), Ofcom must not accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material unless—\n\n(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and\n\n(ii) the UK Public Online Material was posted after the commencement date, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.6ai",
+   "label": "4(6)(a)(i)",
+   "parent": "n57.6a",
+   "at": {
+    "start": 4188,
+    "end": 4327,
+    "quote": "(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.6aii",
+   "label": "4(6)(a)(ii)",
+   "parent": "n57.6a",
+   "at": {
+    "start": 4329,
+    "end": 4407,
+    "quote": "(ii) the UK Public Online Material was posted after the commencement date, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.6b",
+   "label": "4(6)(b)",
+   "parent": "n57.6",
+   "at": {
+    "start": 4409,
+    "end": 4615,
+    "quote": "(b) in determining a complaint made about UK Public Online Material posted after the commencement date Ofcom may take into account material posted before that date, if they consider it appropriate to do so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.7",
+   "label": "4(7)",
+   "parent": "c4",
+   "at": {
+    "start": 4617,
+    "end": 4833,
+    "quote": "(7) Ofcom may, in exceptional circumstances, intervene to handle and resolve a complaint which was not initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.8",
+   "label": "4(8)",
+   "parent": "c4",
+   "at": {
+    "start": 4835,
+    "end": 5202,
+    "quote": "(8) In this clause and clause 60 (Online material)—\n\n(a) the “commencement date” is the date on which Ofcom publishes the first procedure (or procedures) under this clause which makes provision for the handling and resolution of complaints about UK Public Online Material, and\n\n(b) “UK Public Online Material” has the meaning given in paragraph 3A(9) of Schedule 3.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.8a",
+   "label": "4(8)(a)",
+   "parent": "n57.8",
+   "at": {
+    "start": 4888,
+    "end": 5111,
+    "quote": "(a) the “commencement date” is the date on which Ofcom publishes the first procedure (or procedures) under this clause which makes provision for the handling and resolution of complaints about UK Public Online Material, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n57.8b",
+   "label": "4(8)(b)",
+   "parent": "n57.8",
+   "at": {
+    "start": 5113,
+    "end": 5202,
+    "quote": "(b) “UK Public Online Material” has the meaning given in paragraph 3A(9) of Schedule 3.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Specified requirements",
+   "parent": "cP",
+   "at": {
+    "start": 5204,
+    "end": 5394,
+    "quote": "5. Specified requirements In clause 59 of the Amended 2016 Agreement, in paragraph (c), after “(editorial guidelines) and” insert “paragraph 3A(1) (standards in UK Public Online Material),”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Online material",
+   "parent": "cP",
+   "at": {
+    "start": 5396,
+    "end": 5828,
+    "quote": "6. Online material In clause 60 of the Amended 2016 Agreement, after paragraph (3) insert– “(4) This clause shall—\n\n(a) cease to have effect in relation to UK Public Online Material posted after the commencement date, but\n\n(b) continue to have effect in relation to such Material posted before that date, although provisions about time limits for making complaints set out in relevant complaints procedures will continue to apply.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n60.4",
+   "label": "6(4)",
+   "parent": "c6",
+   "at": {
+    "start": 5488,
+    "end": 5828,
+    "quote": "(4) This clause shall—\n\n(a) cease to have effect in relation to UK Public Online Material posted after the commencement date, but\n\n(b) continue to have effect in relation to such Material posted before that date, although provisions about time limits for making complaints set out in relevant complaints procedures will continue to apply.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n60.4a",
+   "label": "6(4)(a)",
+   "parent": "n60.4",
+   "at": {
+    "start": 5512,
+    "end": 5617,
+    "quote": "(a) cease to have effect in relation to UK Public Online Material posted after the commencement date, but"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n60.4b",
+   "label": "6(4)(b)",
+   "parent": "n60.4",
+   "at": {
+    "start": 5619,
+    "end": 5828,
+    "quote": "(b) continue to have effect in relation to such Material posted before that date, although provisions about time limits for making complaints set out in relevant complaints procedures will continue to apply.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Standards in UK Public Online Material",
+   "parent": "cP",
+   "at": {
+    "start": 5830,
+    "end": 10511,
+    "quote": "7. Standards in UK Public Online Material In Schedule 3 to the Amended 2016 Agreement, after paragraph 3 insert–\n\n“3A. Standards in UK Public Online Material\n\n(1) The BBC’s plans and guidelines under paragraph 2(1) (plans and guidelines designed to secure appropriate standards in the content of the UK Public Services) shall include provisions designed to secure appropriate standards in the content of UK Public Online Material.\n\n(2) It shall be the duty of Ofcom to set, and from time to time to review and revise, such standards for UK Public Online Material as appear to them best calculated to secure the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003 (“the applicable standards objectives”).\n\n(3) Those standards must be contained (or referred to) in one or more codes.\n\n(4) In setting such standards, Ofcom must have regard, in particular, to—\n\n(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and\n\n(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate.\n\n(5) In providing the UK Public Online Material, the BBC must observe the Fairness Code in force under section 107 of the Broadcasting Act 1996, so far as Ofcom determine the standards are relevant to the provision of that Online Material.\n\n(6) When setting such standards, Ofcom must take the following steps (in the following order)—\n\n(a) consult the BBC about the standards Ofcom propose;\n\n(b) prepare and publish a draft of the proposed code;\n\n(c) consult the BBC and any other person Ofcom consider appropriate about the proposed code;\n\n(d) set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation;\n\n(e) publish the code containing (or referring to) those standards in such manner as they consider appropriate;\n\n(f) send copies to the Secretary of State and to the BBC.\n\n(7) Ofcom shall keep under review and (if it appears to them appropriate) revise any code published under this paragraph. Paragraphs (3) to (6) apply to a proposal by Ofcom to revise such a code as they apply when Ofcom initially set the standards in question.\n\n(8) The BBC must observe the standards set by Ofcom in relation to UK Public Online Material posted from the date on which they are published under paragraph (6)(e) above.\n\n(9) In this paragraph (but subject to paragraph (10)), “UK Public Online Material” means content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources;\n\nand references to “content” include written text and still or moving images, with or without sound, and content consisting of sound only.\n\n(10) UK Public Online Material does not include any content to the extent that it—\n\n(a) is provided by the BBC—\n\n(i) as part of the World Service; or\n\n(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);\n\n(b) consists of BBC corporate materials, including reports published by the BBC, speeches or statements by individuals working for the BBC and internal publications;\n\n(c) is posted on a BBC message board or comments page;\n\n(d) is user-generated and interactive content which is not directly linked to a UK Public service;\n\n(e) is provided by any person other than the BBC as a dissociable section of a service provided by the BBC.\n\n(11) In paragraph (9)(c), “BBC social media account” means an account on any social media platform that relates to any BBC programme, service or genre and is branded and operated by the BBC as a BBC account (and, accordingly, does not include the personal social media accounts of any individual working for the BBC).”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A",
+   "label": "3A",
+   "heading": "Standards in UK Public Online Material",
+   "parent": "c7",
+   "at": {
+    "start": 5945,
+    "end": 10511,
+    "quote": "3A. Standards in UK Public Online Material\n\n(1) The BBC’s plans and guidelines under paragraph 2(1) (plans and guidelines designed to secure appropriate standards in the content of the UK Public Services) shall include provisions designed to secure appropriate standards in the content of UK Public Online Material.\n\n(2) It shall be the duty of Ofcom to set, and from time to time to review and revise, such standards for UK Public Online Material as appear to them best calculated to secure the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003 (“the applicable standards objectives”).\n\n(3) Those standards must be contained (or referred to) in one or more codes.\n\n(4) In setting such standards, Ofcom must have regard, in particular, to—\n\n(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and\n\n(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate.\n\n(5) In providing the UK Public Online Material, the BBC must observe the Fairness Code in force under section 107 of the Broadcasting Act 1996, so far as Ofcom determine the standards are relevant to the provision of that Online Material.\n\n(6) When setting such standards, Ofcom must take the following steps (in the following order)—\n\n(a) consult the BBC about the standards Ofcom propose;\n\n(b) prepare and publish a draft of the proposed code;\n\n(c) consult the BBC and any other person Ofcom consider appropriate about the proposed code;\n\n(d) set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation;\n\n(e) publish the code containing (or referring to) those standards in such manner as they consider appropriate;\n\n(f) send copies to the Secretary of State and to the BBC.\n\n(7) Ofcom shall keep under review and (if it appears to them appropriate) revise any code published under this paragraph. Paragraphs (3) to (6) apply to a proposal by Ofcom to revise such a code as they apply when Ofcom initially set the standards in question.\n\n(8) The BBC must observe the standards set by Ofcom in relation to UK Public Online Material posted from the date on which they are published under paragraph (6)(e) above.\n\n(9) In this paragraph (but subject to paragraph (10)), “UK Public Online Material” means content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources;\n\nand references to “content” include written text and still or moving images, with or without sound, and content consisting of sound only.\n\n(10) UK Public Online Material does not include any content to the extent that it—\n\n(a) is provided by the BBC—\n\n(i) as part of the World Service; or\n\n(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);\n\n(b) consists of BBC corporate materials, including reports published by the BBC, speeches or statements by individuals working for the BBC and internal publications;\n\n(c) is posted on a BBC message board or comments page;\n\n(d) is user-generated and interactive content which is not directly linked to a UK Public service;\n\n(e) is provided by any person other than the BBC as a dissociable section of a service provided by the BBC.\n\n(11) In paragraph (9)(c), “BBC social media account” means an account on any social media platform that relates to any BBC programme, service or genre and is branded and operated by the BBC as a BBC account (and, accordingly, does not include the personal social media accounts of any individual working for the BBC).”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.1",
+   "label": "3A(1)",
+   "parent": "n3A",
+   "at": {
+    "start": 5989,
+    "end": 6260,
+    "quote": "(1) The BBC’s plans and guidelines under paragraph 2(1) (plans and guidelines designed to secure appropriate standards in the content of the UK Public Services) shall include provisions designed to secure appropriate standards in the content of UK Public Online Material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.2",
+   "label": "3A(2)",
+   "parent": "n3A",
+   "at": {
+    "start": 6262,
+    "end": 6654,
+    "quote": "(2) It shall be the duty of Ofcom to set, and from time to time to review and revise, such standards for UK Public Online Material as appear to them best calculated to secure the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003 (“the applicable standards objectives”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.3",
+   "label": "3A(3)",
+   "parent": "n3A",
+   "at": {
+    "start": 6656,
+    "end": 6732,
+    "quote": "(3) Those standards must be contained (or referred to) in one or more codes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.4",
+   "label": "3A(4)",
+   "parent": "n3A",
+   "at": {
+    "start": 6734,
+    "end": 7380,
+    "quote": "(4) In setting such standards, Ofcom must have regard, in particular, to—\n\n(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and\n\n(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.4.a",
+   "label": "3A(4)(a)",
+   "parent": "n3A.4",
+   "at": {
+    "start": 6809,
+    "end": 7160,
+    "quote": "(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.4.b",
+   "label": "3A(4)(b)",
+   "parent": "n3A.4",
+   "at": {
+    "start": 7162,
+    "end": 7380,
+    "quote": "(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.5",
+   "label": "3A(5)",
+   "parent": "n3A",
+   "at": {
+    "start": 7382,
+    "end": 7620,
+    "quote": "(5) In providing the UK Public Online Material, the BBC must observe the Fairness Code in force under section 107 of the Broadcasting Act 1996, so far as Ofcom determine the standards are relevant to the provision of that Online Material."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6",
+   "label": "3A(6)",
+   "parent": "n3A",
+   "at": {
+    "start": 7622,
+    "end": 8288,
+    "quote": "(6) When setting such standards, Ofcom must take the following steps (in the following order)—\n\n(a) consult the BBC about the standards Ofcom propose;\n\n(b) prepare and publish a draft of the proposed code;\n\n(c) consult the BBC and any other person Ofcom consider appropriate about the proposed code;\n\n(d) set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation;\n\n(e) publish the code containing (or referring to) those standards in such manner as they consider appropriate;\n\n(f) send copies to the Secretary of State and to the BBC."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6.a",
+   "label": "3A(6)(a)",
+   "parent": "n3A.6",
+   "at": {
+    "start": 7718,
+    "end": 7772,
+    "quote": "(a) consult the BBC about the standards Ofcom propose;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6.b",
+   "label": "3A(6)(b)",
+   "parent": "n3A.6",
+   "at": {
+    "start": 7774,
+    "end": 7827,
+    "quote": "(b) prepare and publish a draft of the proposed code;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6.c",
+   "label": "3A(6)(c)",
+   "parent": "n3A.6",
+   "at": {
+    "start": 7829,
+    "end": 7921,
+    "quote": "(c) consult the BBC and any other person Ofcom consider appropriate about the proposed code;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6.d",
+   "label": "3A(6)(d)",
+   "parent": "n3A.6",
+   "at": {
+    "start": 7923,
+    "end": 8117,
+    "quote": "(d) set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6.e",
+   "label": "3A(6)(e)",
+   "parent": "n3A.6",
+   "at": {
+    "start": 8119,
+    "end": 8229,
+    "quote": "(e) publish the code containing (or referring to) those standards in such manner as they consider appropriate;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.6.f",
+   "label": "3A(6)(f)",
+   "parent": "n3A.6",
+   "at": {
+    "start": 8231,
+    "end": 8288,
+    "quote": "(f) send copies to the Secretary of State and to the BBC."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.7",
+   "label": "3A(7)",
+   "parent": "n3A",
+   "at": {
+    "start": 8290,
+    "end": 8550,
+    "quote": "(7) Ofcom shall keep under review and (if it appears to them appropriate) revise any code published under this paragraph. Paragraphs (3) to (6) apply to a proposal by Ofcom to revise such a code as they apply when Ofcom initially set the standards in question."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.8",
+   "label": "3A(8)",
+   "parent": "n3A",
+   "at": {
+    "start": 8552,
+    "end": 8723,
+    "quote": "(8) The BBC must observe the standards set by Ofcom in relation to UK Public Online Material posted from the date on which they are published under paragraph (6)(e) above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.9",
+   "label": "3A(9)",
+   "parent": "n3A",
+   "at": {
+    "start": 8725,
+    "end": 9527,
+    "quote": "(9) In this paragraph (but subject to paragraph (10)), “UK Public Online Material” means content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources;\n\nand references to “content” include written text and still or moving images, with or without sound, and content consisting of sound only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.9.a",
+   "label": "3A(9)(a)",
+   "parent": "n3A.9",
+   "at": {
+    "start": 9054,
+    "end": 9087,
+    "quote": "(a) BBC news and sports websites;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.9.b",
+   "label": "3A(9)(b)",
+   "parent": "n3A.9",
+   "at": {
+    "start": 9089,
+    "end": 9146,
+    "quote": "(b) BBC apps on a smartphone, television or other device;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.9.c",
+   "label": "3A(9)(c)",
+   "parent": "n3A.9",
+   "at": {
+    "start": 9148,
+    "end": 9343,
+    "quote": "(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.9.d",
+   "label": "3A(9)(d)",
+   "parent": "n3A.9",
+   "at": {
+    "start": 9345,
+    "end": 9527,
+    "quote": "(d) BBC educational and learning resources;\n\nand references to “content” include written text and still or moving images, with or without sound, and content consisting of sound only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10",
+   "label": "3A(10)",
+   "parent": "n3A",
+   "at": {
+    "start": 9529,
+    "end": 10190,
+    "quote": "(10) UK Public Online Material does not include any content to the extent that it—\n\n(a) is provided by the BBC—\n\n(i) as part of the World Service; or\n\n(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);\n\n(b) consists of BBC corporate materials, including reports published by the BBC, speeches or statements by individuals working for the BBC and internal publications;\n\n(c) is posted on a BBC message board or comments page;\n\n(d) is user-generated and interactive content which is not directly linked to a UK Public service;\n\n(e) is provided by any person other than the BBC as a dissociable section of a service provided by the BBC."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.a",
+   "label": "3A(10)(a)",
+   "parent": "n3A.10",
+   "at": {
+    "start": 9613,
+    "end": 9758,
+    "quote": "(a) is provided by the BBC—\n\n(i) as part of the World Service; or\n\n(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.a.i",
+   "label": "3A(10)(a)(i)",
+   "parent": "n3A.10.a",
+   "at": {
+    "start": 9642,
+    "end": 9678,
+    "quote": "(i) as part of the World Service; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.a.ii",
+   "label": "3A(10)(a)(ii)",
+   "parent": "n3A.10.a",
+   "at": {
+    "start": 9680,
+    "end": 9758,
+    "quote": "(ii) in an on-demand programme service (including BBC iPlayer and BBC Sounds);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.b",
+   "label": "3A(10)(b)",
+   "parent": "n3A.10",
+   "at": {
+    "start": 9760,
+    "end": 9925,
+    "quote": "(b) consists of BBC corporate materials, including reports published by the BBC, speeches or statements by individuals working for the BBC and internal publications;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.c",
+   "label": "3A(10)(c)",
+   "parent": "n3A.10",
+   "at": {
+    "start": 9927,
+    "end": 9981,
+    "quote": "(c) is posted on a BBC message board or comments page;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.d",
+   "label": "3A(10)(d)",
+   "parent": "n3A.10",
+   "at": {
+    "start": 9983,
+    "end": 10081,
+    "quote": "(d) is user-generated and interactive content which is not directly linked to a UK Public service;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.10.e",
+   "label": "3A(10)(e)",
+   "parent": "n3A.10",
+   "at": {
+    "start": 10083,
+    "end": 10190,
+    "quote": "(e) is provided by any person other than the BBC as a dissociable section of a service provided by the BBC."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3A.11",
+   "label": "3A(11)",
+   "parent": "n3A",
+   "at": {
+    "start": 10192,
+    "end": 10511,
+    "quote": "(11) In paragraph (9)(c), “BBC social media account” means an account on any social media platform that relates to any BBC programme, service or genre and is branded and operated by the BBC as a BBC account (and, accordingly, does not include the personal social media accounts of any individual working for the BBC).”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Editorial guidelines",
+   "parent": "cP",
+   "at": {
+    "start": 10513,
+    "end": 11151,
+    "quote": "8. Editorial guidelines In paragraph 2 of Schedule 3 to the Amended 2016 Agreement, after sub-paragraph (1A) insert–\n\n“(1B) As part of their broader duty under sub-paragraph (1), the Board must oversee the BBC complaints framework (see article 56 of the Charter) in its handling of complaints about editorial standards, and in particular must—\n\n(a) monitor the operation of the framework;\n\n(b) assess its effectiveness in responding to complaints and helping maintain compliance with guidelines set under sub-paragraph (1); and\n\n(c) ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n2.1B",
+   "label": "8(1B)",
+   "parent": "c8",
+   "at": {
+    "start": 10632,
+    "end": 11151,
+    "quote": "(1B) As part of their broader duty under sub-paragraph (1), the Board must oversee the BBC complaints framework (see article 56 of the Charter) in its handling of complaints about editorial standards, and in particular must—\n\n(a) monitor the operation of the framework;\n\n(b) assess its effectiveness in responding to complaints and helping maintain compliance with guidelines set under sub-paragraph (1); and\n\n(c) ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n2.1B.a",
+   "label": "8(1B)(a)",
+   "parent": "n2.1B",
+   "at": {
+    "start": 10858,
+    "end": 10901,
+    "quote": "(a) monitor the operation of the framework;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n2.1B.b",
+   "label": "8(1B)(b)",
+   "parent": "n2.1B",
+   "at": {
+    "start": 10903,
+    "end": 11040,
+    "quote": "(b) assess its effectiveness in responding to complaints and helping maintain compliance with guidelines set under sub-paragraph (1); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n2.1B.c",
+   "label": "8(1B)(c)",
+   "parent": "n2.1B",
+   "at": {
+    "start": 11042,
+    "end": 11151,
+    "quote": "(c) ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC",
+   "label": "Competition assessments",
+   "parent": "cA",
+   "at": {
+    "start": 11153,
+    "end": 16137,
+    "quote": "Competition assessments\n\n9. UK Public services In clause 7 of the Amended 2016 Agreement, for the existing paragraph (7) substitute—\n\n“(7) For the purposes of this clause, a material change means any change to the UK Public Services which may have a significant adverse impact on fair and effective competition.”.\n\n10. Material changes\n\n(1) Clause 9 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 10; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”.\n\n(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under Clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”.\n\n(4) In paragraph (3), after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”.\n\n(5) In paragraph (4) for “notified” substitute “made a notification to” and for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”.\n\n11. Competition assessment In Clause 10 of the Amended 2016 Agreement, in paragraph (2), for “clause 9(2)” substitute “clause 9(1)”.\n\n12. Determination by Ofcom\n\n(1) Clause 11 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1) after “material change” insert “and that an additional assessment is required”.\n\n(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 10” and insert as two sub-paragraphs– “(a) under paragraph (1)(c) following consultation on the proposed modifications or conditions,\n\n(b) under paragraph (1)(d) following a competition assessment under clause 10”.\n\n13. Material changes (non-service activities)\n\n(1) Clause 18 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 19; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”.\n\n(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clauses 19(3)(a) to (d)”.\n\n(4) In paragraph (3) after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”.\n\n(5) In paragraph (4) for “notified” substitute “made a notification to”; for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”.\n\n14. Competition assessment In clause 19 of the Amended 2016 Agreement, in paragraph (2), for “clause 18(2)” substitute “clause 18(1)”.\n\n15. Determination by Ofcom\n\n(1) Clause 20 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change”, insert “and that an additional assessment is required”.\n\n(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 19” and insert as two sub-paragraphs– “(a) under paragraph(1)(c) following consultation on the proposed modifications or conditions,\n\n(c) under paragraph (1)(d) following a competition assessment under clause 19”.\n\n16. Coming into force of amendments made by clauses 10 to 15\n\n(1) The amendments made by clauses 10 to 15 come into force at the end of the period of six months beginning with the date on which this Framework Agreement is made; and accordingly, changes in respect of which the BBC has begun a public interest test assessment under clause 8 of the Amended 2016 Agreement before that date shall be assessed by the BBC and Ofcom according to the provisions of the Amended 2016 Agreement, without the amendments made by this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "UK Public services",
+   "parent": "cC",
+   "at": {
+    "start": 11178,
+    "end": 11466,
+    "quote": "9. UK Public services In clause 7 of the Amended 2016 Agreement, for the existing paragraph (7) substitute—\n\n“(7) For the purposes of this clause, a material change means any change to the UK Public Services which may have a significant adverse impact on fair and effective competition.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n7.7",
+   "label": "9(7)",
+   "parent": "c9",
+   "at": {
+    "start": 11288,
+    "end": 11466,
+    "quote": "(7) For the purposes of this clause, a material change means any change to the UK Public Services which may have a significant adverse impact on fair and effective competition.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Material changes",
+   "parent": "cC",
+   "at": {
+    "start": 11468,
+    "end": 12868,
+    "quote": "10. Material changes\n\n(1) Clause 9 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 10; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”.\n\n(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under Clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”.\n\n(4) In paragraph (3), after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”.\n\n(5) In paragraph (4) for “notified” substitute “made a notification to” and for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10(1)",
+   "parent": "c10",
+   "at": {
+    "start": 11490,
+    "end": 11555,
+    "quote": "(1) Clause 9 of the Amended 2016 Agreement is amended as follows."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10(2)",
+   "parent": "c10",
+   "at": {
+    "start": 11557,
+    "end": 12057,
+    "quote": "(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 10; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10(3)",
+   "parent": "c10",
+   "at": {
+    "start": 12059,
+    "end": 12481,
+    "quote": "(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under Clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3.a",
+   "label": "10(3)(a)",
+   "parent": "c10.3",
+   "at": {
+    "start": 12082,
+    "end": 12306,
+    "quote": "(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3.b",
+   "label": "10(3)(b)",
+   "parent": "c10.3",
+   "at": {
+    "start": 12308,
+    "end": 12481,
+    "quote": "(b) omit “having carried out a competition assessment under Clause 10 or a shorter (less than six months) assessment which considers the elements of clause 10(3)(a) to (d)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.4",
+   "label": "10(4)",
+   "parent": "c10",
+   "at": {
+    "start": 12483,
+    "end": 12669,
+    "quote": "(4) In paragraph (3), after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5",
+   "label": "10(5)",
+   "parent": "c10",
+   "at": {
+    "start": 12671,
+    "end": 12868,
+    "quote": "(5) In paragraph (4) for “notified” substitute “made a notification to” and for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Competition assessment",
+   "parent": "cC",
+   "at": {
+    "start": 12870,
+    "end": 13002,
+    "quote": "11. Competition assessment In Clause 10 of the Amended 2016 Agreement, in paragraph (2), for “clause 9(2)” substitute “clause 9(1)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Determination by Ofcom",
+   "parent": "cC",
+   "at": {
+    "start": 13004,
+    "end": 13522,
+    "quote": "12. Determination by Ofcom\n\n(1) Clause 11 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1) after “material change” insert “and that an additional assessment is required”.\n\n(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 10” and insert as two sub-paragraphs– “(a) under paragraph (1)(c) following consultation on the proposed modifications or conditions,\n\n(b) under paragraph (1)(d) following a competition assessment under clause 10”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12(1)",
+   "parent": "c12",
+   "at": {
+    "start": 13032,
+    "end": 13098,
+    "quote": "(1) Clause 11 of the Amended 2016 Agreement is amended as follows."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12(2)",
+   "parent": "c12",
+   "at": {
+    "start": 13100,
+    "end": 13200,
+    "quote": "(2) In paragraph (1) after “material change” insert “and that an additional assessment is required”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.3",
+   "label": "12(3)",
+   "parent": "c12",
+   "at": {
+    "start": 13202,
+    "end": 13522,
+    "quote": "(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 10” and insert as two sub-paragraphs– “(a) under paragraph (1)(c) following consultation on the proposed modifications or conditions,\n\n(b) under paragraph (1)(d) following a competition assessment under clause 10”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n11.2a",
+   "label": "12(3)(a)",
+   "parent": "c12.3",
+   "at": {
+    "start": 13347,
+    "end": 13441,
+    "quote": "(a) under paragraph (1)(c) following consultation on the proposed modifications or conditions,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n11.2b",
+   "label": "12(3)(b)",
+   "parent": "c12.3",
+   "at": {
+    "start": 13443,
+    "end": 13522,
+    "quote": "(b) under paragraph (1)(d) following a competition assessment under clause 10”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Material changes (non-service activities)",
+   "parent": "cC",
+   "at": {
+    "start": 13524,
+    "end": 14947,
+    "quote": "13. Material changes (non-service activities)\n\n(1) Clause 18 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 19; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”.\n\n(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clauses 19(3)(a) to (d)”.\n\n(4) In paragraph (3) after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”.\n\n(5) In paragraph (4) for “notified” substitute “made a notification to”; for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13(1)",
+   "parent": "c13",
+   "at": {
+    "start": 13571,
+    "end": 13637,
+    "quote": "(1) Clause 18 of the Amended 2016 Agreement is amended as follows."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.2",
+   "label": "13(2)",
+   "parent": "c13",
+   "at": {
+    "start": 13639,
+    "end": 14139,
+    "quote": "(2) In paragraph (1), after “material change” insert “and, if so: decide that it is appropriate to carry out a competition assessment under clause 19; decide that it is appropriate to carry out a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d); or make a determination that the BBC may carry out the proposed change because no additional assessment is required. Ofcom must publish its reasoning for a decision or determination made under this clause”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.3",
+   "label": "13(3)",
+   "parent": "c13",
+   "at": {
+    "start": 14141,
+    "end": 14564,
+    "quote": "(3) In paragraph (2)—\n\n(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d)”; and\n\n(b) omit “having carried out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clauses 19(3)(a) to (d)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.3.a",
+   "label": "13(3)(a)",
+   "parent": "c13.3",
+   "at": {
+    "start": 14164,
+    "end": 14388,
+    "quote": "(a) after “material change” insert “and that it is appropriate to carry out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clause 19(3)(a) to (d)”; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.3.b",
+   "label": "13(3)(b)",
+   "parent": "c13.3",
+   "at": {
+    "start": 14390,
+    "end": 14564,
+    "quote": "(b) omit “having carried out a competition assessment under clause 19 or a shorter (less than six months) assessment which considers the elements of clauses 19(3)(a) to (d)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.4",
+   "label": "13(4)",
+   "parent": "c13",
+   "at": {
+    "start": 14566,
+    "end": 14751,
+    "quote": "(4) In paragraph (3) after “material change” insert “or that they have made a determination that the BBC may carry out the proposed change because no additional assessment is required”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.5",
+   "label": "13(5)",
+   "parent": "c13",
+   "at": {
+    "start": 14753,
+    "end": 14947,
+    "quote": "(5) In paragraph (4) for “notified” substitute “made a notification to”; for “as to whether it considers the proposed change is a material change” substitute “under either paragraph (2) or (3)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Competition assessment",
+   "parent": "cC",
+   "at": {
+    "start": 14949,
+    "end": 15083,
+    "quote": "14. Competition assessment In clause 19 of the Amended 2016 Agreement, in paragraph (2), for “clause 18(2)” substitute “clause 18(1)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Determination by Ofcom",
+   "parent": "cC",
+   "at": {
+    "start": 15085,
+    "end": 15604,
+    "quote": "15. Determination by Ofcom\n\n(1) Clause 20 of the Amended 2016 Agreement is amended as follows.\n\n(2) In paragraph (1), after “material change”, insert “and that an additional assessment is required”.\n\n(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 19” and insert as two sub-paragraphs– “(a) under paragraph(1)(c) following consultation on the proposed modifications or conditions,\n\n(c) under paragraph (1)(d) following a competition assessment under clause 19”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.1",
+   "label": "15(1)",
+   "parent": "c15",
+   "at": {
+    "start": 15113,
+    "end": 15179,
+    "quote": "(1) Clause 20 of the Amended 2016 Agreement is amended as follows."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.2",
+   "label": "15(2)",
+   "parent": "c15",
+   "at": {
+    "start": 15181,
+    "end": 15283,
+    "quote": "(2) In paragraph (1), after “material change”, insert “and that an additional assessment is required”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.3",
+   "label": "15(3)",
+   "parent": "c15",
+   "at": {
+    "start": 15285,
+    "end": 15604,
+    "quote": "(3) In paragraph (2), omit “under paragraph (1)(c) or (d) following a competition assessment under clause 19” and insert as two sub-paragraphs– “(a) under paragraph(1)(c) following consultation on the proposed modifications or conditions,\n\n(c) under paragraph (1)(d) following a competition assessment under clause 19”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n20.2a",
+   "label": "15(3)(a)",
+   "parent": "c15.3",
+   "at": {
+    "start": 15430,
+    "end": 15523,
+    "quote": "(a) under paragraph(1)(c) following consultation on the proposed modifications or conditions,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n20.2c",
+   "label": "15(3)(c)",
+   "parent": "c15.3",
+   "at": {
+    "start": 15525,
+    "end": 15604,
+    "quote": "(c) under paragraph (1)(d) following a competition assessment under clause 19”."
+   },
+   "note": "Printed (c), probably a slip for (b).",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Coming into force of amendments made by clauses 10 to 15",
+   "parent": "cC",
+   "at": {
+    "start": 15606,
+    "end": 16137,
+    "quote": "16. Coming into force of amendments made by clauses 10 to 15\n\n(1) The amendments made by clauses 10 to 15 come into force at the end of the period of six months beginning with the date on which this Framework Agreement is made; and accordingly, changes in respect of which the BBC has begun a public interest test assessment under clause 8 of the Amended 2016 Agreement before that date shall be assessed by the BBC and Ofcom according to the provisions of the Amended 2016 Agreement, without the amendments made by this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1",
+   "label": "16(1)",
+   "parent": "c16",
+   "at": {
+    "start": 15668,
+    "end": 16137,
+    "quote": "(1) The amendments made by clauses 10 to 15 come into force at the end of the period of six months beginning with the date on which this Framework Agreement is made; and accordingly, changes in respect of which the BBC has begun a public interest test assessment under clause 8 of the Amended 2016 Agreement before that date shall be assessed by the BBC and Ofcom according to the provisions of the Amended 2016 Agreement, without the amendments made by this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "His Majesty’s Secretary of State for Culture, Media and Sport",
+    "Secretary of State for Culture, Media and Sport",
+    "SECRETARY OF STATE"
+   ],
+   "at": {
+    "start": 176,
+    "end": 237,
+    "quote": "HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 21,
+     "end": 82,
+     "quote": "His Majesty’s Secretary of State for Culture, Media and Sport"
+    },
+    {
+     "start": 176,
+     "end": 237,
+     "quote": "HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT"
+    },
+    {
+     "start": 244,
+     "end": 262,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 493,
+     "end": 511,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 916,
+     "end": 934,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1743,
+     "end": 1761,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2924,
+     "end": 2942,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 8254,
+     "end": 8272,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16167,
+     "end": 16185,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16373,
+     "end": 16391,
+     "quote": "SECRETARY OF STATE"
+    },
+    {
+     "start": 16503,
+     "end": 16521,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "BRITISH BROADCASTING CORPORATION",
+   "kind": "public_body",
+   "role": "BBC",
+   "aliases": [
+    "BBC",
+    "British Broadcasting Corporation",
+    "BBC Board",
+    "Board"
+   ],
+   "not_in": [
+    "BBC iPlayer",
+    "BBC Sounds"
+   ],
+   "at": {
+    "start": 277,
+    "end": 309,
+    "quote": "BRITISH BROADCASTING CORPORATION"
+   },
+   "standing": "contracting",
+   "note": "The Board is the BBC's own board.",
+   "mentions": [
+    {
+     "start": 91,
+     "end": 123,
+     "quote": "British Broadcasting Corporation"
+    },
+    {
+     "start": 277,
+     "end": 309,
+     "quote": "BRITISH BROADCASTING CORPORATION"
+    },
+    {
+     "start": 392,
+     "end": 395,
+     "quote": "BBC"
+    },
+    {
+     "start": 520,
+     "end": 523,
+     "quote": "BBC"
+    },
+    {
+     "start": 657,
+     "end": 660,
+     "quote": "BBC"
+    },
+    {
+     "start": 943,
+     "end": 946,
+     "quote": "BBC"
+    },
+    {
+     "start": 1204,
+     "end": 1207,
+     "quote": "BBC"
+    },
+    {
+     "start": 1369,
+     "end": 1378,
+     "quote": "BBC Board"
+    },
+    {
+     "start": 1511,
+     "end": 1514,
+     "quote": "BBC"
+    },
+    {
+     "start": 1662,
+     "end": 1665,
+     "quote": "BBC"
+    },
+    {
+     "start": 1770,
+     "end": 1773,
+     "quote": "BBC"
+    },
+    {
+     "start": 2972,
+     "end": 2975,
+     "quote": "BBC"
+    },
+    {
+     "start": 3440,
+     "end": 3443,
+     "quote": "BBC"
+    },
+    {
+     "start": 3691,
+     "end": 3694,
+     "quote": "BBC"
+    },
+    {
+     "start": 4232,
+     "end": 4235,
+     "quote": "BBC"
+    },
+    {
+     "start": 4742,
+     "end": 4745,
+     "quote": "BBC"
+    },
+    {
+     "start": 5997,
+     "end": 6000,
+     "quote": "BBC"
+    },
+    {
+     "start": 7434,
+     "end": 7437,
+     "quote": "BBC"
+    },
+    {
+     "start": 7734,
+     "end": 7737,
+     "quote": "BBC"
+    },
+    {
+     "start": 7845,
+     "end": 7848,
+     "quote": "BBC"
+    },
+    {
+     "start": 8284,
+     "end": 8287,
+     "quote": "BBC"
+    },
+    {
+     "start": 8560,
+     "end": 8563,
+     "quote": "BBC"
+    },
+    {
+     "start": 8872,
+     "end": 8875,
+     "quote": "BBC"
+    },
+    {
+     "start": 8951,
+     "end": 8954,
+     "quote": "BBC"
+    },
+    {
+     "start": 9058,
+     "end": 9061,
+     "quote": "BBC"
+    },
+    {
+     "start": 9093,
+     "end": 9096,
+     "quote": "BBC"
+    },
+    {
+     "start": 9156,
+     "end": 9159,
+     "quote": "BBC"
+    },
+    {
+     "start": 9205,
+     "end": 9208,
+     "quote": "BBC"
+    },
+    {
+     "start": 9335,
+     "end": 9338,
+     "quote": "BBC"
+    },
+    {
+     "start": 9349,
+     "end": 9352,
+     "quote": "BBC"
+    },
+    {
+     "start": 9636,
+     "end": 9639,
+     "quote": "BBC"
+    },
+    {
+     "start": 9776,
+     "end": 9779,
+     "quote": "BBC"
+    },
+    {
+     "start": 9836,
+     "end": 9839,
+     "quote": "BBC"
+    },
+    {
+     "start": 9895,
+     "end": 9898,
+     "quote": "BBC"
+    },
+    {
+     "start": 9946,
+     "end": 9949,
+     "quote": "BBC"
+    },
+    {
+     "start": 10128,
+     "end": 10131,
+     "quote": "BBC"
+    },
+    {
+     "start": 10186,
+     "end": 10189,
+     "quote": "BBC"
+    },
+    {
+     "start": 10219,
+     "end": 10222,
+     "quote": "BBC"
+    },
+    {
+     "start": 10311,
+     "end": 10314,
+     "quote": "BBC"
+    },
+    {
+     "start": 10378,
+     "end": 10381,
+     "quote": "BBC"
+    },
+    {
+     "start": 10387,
+     "end": 10390,
+     "quote": "BBC"
+    },
+    {
+     "start": 10504,
+     "end": 10507,
+     "quote": "BBC"
+    },
+    {
+     "start": 10696,
+     "end": 10701,
+     "quote": "Board"
+    },
+    {
+     "start": 10719,
+     "end": 10722,
+     "quote": "BBC"
+    },
+    {
+     "start": 11884,
+     "end": 11887,
+     "quote": "BBC"
+    },
+    {
+     "start": 12585,
+     "end": 12588,
+     "quote": "BBC"
+    },
+    {
+     "start": 13966,
+     "end": 13969,
+     "quote": "BBC"
+    },
+    {
+     "start": 14667,
+     "end": 14670,
+     "quote": "BBC"
+    },
+    {
+     "start": 15883,
+     "end": 15886,
+     "quote": "BBC"
+    },
+    {
+     "start": 16018,
+     "end": 16021,
+     "quote": "BBC"
+    },
+    {
+     "start": 16258,
+     "end": 16261,
+     "quote": "BBC"
+    },
+    {
+     "start": 16601,
+     "end": 16633,
+     "quote": "BRITISH BROADCASTING CORPORATION"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Ofcom",
+   "kind": "public_body",
+   "at": {
+    "start": 1428,
+    "end": 1433,
+    "quote": "Ofcom"
+   },
+   "note": "Not a signatory; the new wording gives it duties by name.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1428,
+     "end": 1433,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 1447,
+     "end": 1452,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 3250,
+     "end": 3255,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 3334,
+     "end": 3339,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 3540,
+     "end": 3545,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 3618,
+     "end": 3623,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 3950,
+     "end": 3955,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 4066,
+     "end": 4071,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 4512,
+     "end": 4517,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 4621,
+     "end": 4626,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 4937,
+     "end": 4942,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 6290,
+     "end": 6295,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 6765,
+     "end": 6770,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 7536,
+     "end": 7541,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 7655,
+     "end": 7660,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 7758,
+     "end": 7763,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 7870,
+     "end": 7875,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 8056,
+     "end": 8061,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 8294,
+     "end": 8299,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 8457,
+     "end": 8462,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 8504,
+     "end": 8509,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 8598,
+     "end": 8603,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 11968,
+     "end": 11973,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 13025,
+     "end": 13030,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 14050,
+     "end": 14055,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 15106,
+     "end": 15111,
+     "quote": "Ofcom"
+    },
+    {
+     "start": 16026,
+     "end": 16031,
+     "quote": "Ofcom"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 244,
+    "end": 262,
+    "quote": "Secretary of State"
+   },
+   "meaning": {
+    "start": 176,
+    "end": 237,
+    "quote": "HIS MAJESTY’S SECRETARY OF STATE FOR CULTURE, MEDIA AND SPORT"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 35,
+     "end": 53,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 244,
+     "end": 262,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 493,
+     "end": 511,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 916,
+     "end": 934,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1743,
+     "end": 1761,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2924,
+     "end": 2942,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 8254,
+     "end": 8272,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16167,
+     "end": 16185,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16503,
+     "end": 16521,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 392,
+    "end": 395,
+    "quote": "BBC"
+   },
+   "meaning": {
+    "start": 273,
+    "end": 309,
+    "quote": "THE BRITISH BROADCASTING CORPORATION"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 392,
+     "end": 395,
+     "quote": "BBC"
+    },
+    {
+     "start": 520,
+     "end": 523,
+     "quote": "BBC"
+    },
+    {
+     "start": 657,
+     "end": 660,
+     "quote": "BBC"
+    },
+    {
+     "start": 943,
+     "end": 946,
+     "quote": "BBC"
+    },
+    {
+     "start": 1204,
+     "end": 1207,
+     "quote": "BBC"
+    },
+    {
+     "start": 1369,
+     "end": 1372,
+     "quote": "BBC"
+    },
+    {
+     "start": 1511,
+     "end": 1514,
+     "quote": "BBC"
+    },
+    {
+     "start": 1662,
+     "end": 1665,
+     "quote": "BBC"
+    },
+    {
+     "start": 1770,
+     "end": 1773,
+     "quote": "BBC"
+    },
+    {
+     "start": 2972,
+     "end": 2975,
+     "quote": "BBC"
+    },
+    {
+     "start": 3440,
+     "end": 3443,
+     "quote": "BBC"
+    },
+    {
+     "start": 3691,
+     "end": 3694,
+     "quote": "BBC"
+    },
+    {
+     "start": 4232,
+     "end": 4235,
+     "quote": "BBC"
+    },
+    {
+     "start": 4742,
+     "end": 4745,
+     "quote": "BBC"
+    },
+    {
+     "start": 5997,
+     "end": 6000,
+     "quote": "BBC"
+    },
+    {
+     "start": 7434,
+     "end": 7437,
+     "quote": "BBC"
+    },
+    {
+     "start": 7734,
+     "end": 7737,
+     "quote": "BBC"
+    },
+    {
+     "start": 7845,
+     "end": 7848,
+     "quote": "BBC"
+    },
+    {
+     "start": 8284,
+     "end": 8287,
+     "quote": "BBC"
+    },
+    {
+     "start": 8560,
+     "end": 8563,
+     "quote": "BBC"
+    },
+    {
+     "start": 8872,
+     "end": 8875,
+     "quote": "BBC"
+    },
+    {
+     "start": 8951,
+     "end": 8954,
+     "quote": "BBC"
+    },
+    {
+     "start": 9058,
+     "end": 9061,
+     "quote": "BBC"
+    },
+    {
+     "start": 9093,
+     "end": 9096,
+     "quote": "BBC"
+    },
+    {
+     "start": 9335,
+     "end": 9338,
+     "quote": "BBC"
+    },
+    {
+     "start": 9349,
+     "end": 9352,
+     "quote": "BBC"
+    },
+    {
+     "start": 9636,
+     "end": 9639,
+     "quote": "BBC"
+    },
+    {
+     "start": 9730,
+     "end": 9733,
+     "quote": "BBC"
+    },
+    {
+     "start": 9746,
+     "end": 9749,
+     "quote": "BBC"
+    },
+    {
+     "start": 9776,
+     "end": 9779,
+     "quote": "BBC"
+    },
+    {
+     "start": 9836,
+     "end": 9839,
+     "quote": "BBC"
+    },
+    {
+     "start": 9895,
+     "end": 9898,
+     "quote": "BBC"
+    },
+    {
+     "start": 9946,
+     "end": 9949,
+     "quote": "BBC"
+    },
+    {
+     "start": 10128,
+     "end": 10131,
+     "quote": "BBC"
+    },
+    {
+     "start": 10186,
+     "end": 10189,
+     "quote": "BBC"
+    },
+    {
+     "start": 10311,
+     "end": 10314,
+     "quote": "BBC"
+    },
+    {
+     "start": 10378,
+     "end": 10381,
+     "quote": "BBC"
+    },
+    {
+     "start": 10387,
+     "end": 10390,
+     "quote": "BBC"
+    },
+    {
+     "start": 10504,
+     "end": 10507,
+     "quote": "BBC"
+    },
+    {
+     "start": 10719,
+     "end": 10722,
+     "quote": "BBC"
+    },
+    {
+     "start": 11884,
+     "end": 11887,
+     "quote": "BBC"
+    },
+    {
+     "start": 12585,
+     "end": 12588,
+     "quote": "BBC"
+    },
+    {
+     "start": 13966,
+     "end": 13969,
+     "quote": "BBC"
+    },
+    {
+     "start": 14667,
+     "end": 14670,
+     "quote": "BBC"
+    },
+    {
+     "start": 15883,
+     "end": 15886,
+     "quote": "BBC"
+    },
+    {
+     "start": 16018,
+     "end": 16021,
+     "quote": "BBC"
+    },
+    {
+     "start": 16258,
+     "end": 16261,
+     "quote": "BBC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 556,
+    "end": 570,
+    "quote": "2016 Agreement"
+   },
+   "meaning": {
+    "start": 537,
+    "end": 549,
+    "quote": "an agreement"
+   },
+   "uses": [
+    {
+     "start": 556,
+     "end": 570,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 727,
+     "end": 741,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 792,
+     "end": 806,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 984,
+     "end": 998,
+     "quote": "2016 Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 709,
+    "end": 716,
+    "quote": "Charter"
+   },
+   "meaning": {
+    "start": 624,
+    "end": 702,
+    "quote": "the Royal Charter granted to the BBC and published as Cm 9365 in December 2016"
+   },
+   "uses": [
+    {
+     "start": 634,
+     "end": 641,
+     "quote": "Charter"
+    },
+    {
+     "start": 709,
+     "end": 716,
+     "quote": "Charter"
+    },
+    {
+     "start": 776,
+     "end": 783,
+     "quote": "Charter"
+    },
+    {
+     "start": 1227,
+     "end": 1234,
+     "quote": "Charter"
+    },
+    {
+     "start": 1933,
+     "end": 1940,
+     "quote": "Charter"
+    },
+    {
+     "start": 10767,
+     "end": 10774,
+     "quote": "Charter"
+    },
+    {
+     "start": 11141,
+     "end": 11148,
+     "quote": "Charter"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2046,
+    "end": 2060,
+    "quote": "2016 Agreement"
+   },
+   "meaning": {
+    "start": 1952,
+    "end": 2039,
+    "quote": "the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016"
+   },
+   "uses": [
+    {
+     "start": 2046,
+     "end": 2060,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 2073,
+     "end": 2087,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 2277,
+     "end": 2291,
+     "quote": "2016 Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2242,
+    "end": 2264,
+    "quote": "Amended 2016 Agreement"
+   },
+   "meaning": {
+    "start": 2273,
+    "end": 2332,
+    "quote": "the 2016 Agreement as amended as described in paragraph (2)"
+   },
+   "uses": [
+    {
+     "start": 2242,
+     "end": 2264,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 2541,
+     "end": 2563,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 3127,
+     "end": 3149,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 3276,
+     "end": 3298,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 5250,
+     "end": 5272,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 5435,
+     "end": 5457,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 5893,
+     "end": 5915,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 10573,
+     "end": 10595,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 11219,
+     "end": 11241,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 11510,
+     "end": 11532,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 12917,
+     "end": 12939,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 13053,
+     "end": 13075,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 13592,
+     "end": 13614,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 14996,
+     "end": 15018,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 15134,
+     "end": 15156,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 15953,
+     "end": 15975,
+     "quote": "Amended 2016 Agreement"
+    },
+    {
+     "start": 16067,
+     "end": 16089,
+     "quote": "Amended 2016 Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2895,
+    "end": 2912,
+    "quote": "enabling measures"
+   },
+   "meaning": {
+    "start": 2687,
+    "end": 2888,
+    "quote": "the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation"
+   },
+   "uses": [
+    {
+     "start": 2895,
+     "end": 2912,
+     "quote": "enabling measures"
+    },
+    {
+     "start": 3010,
+     "end": 3027,
+     "quote": "enabling measures"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4897,
+    "end": 4914,
+    "quote": "commencement date"
+   },
+   "meaning": {
+    "start": 4919,
+    "end": 5106,
+    "quote": "the date on which Ofcom publishes the first procedure (or procedures) under this clause which makes provision for the handling and resolution of complaints about UK Public Online Material"
+   },
+   "uses": [
+    {
+     "start": 4385,
+     "end": 4402,
+     "quote": "commencement date"
+    },
+    {
+     "start": 4494,
+     "end": 4511,
+     "quote": "commencement date"
+    },
+    {
+     "start": 4897,
+     "end": 4914,
+     "quote": "commencement date"
+    },
+    {
+     "start": 5595,
+     "end": 5612,
+     "quote": "commencement date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 5118,
+    "end": 5143,
+    "quote": "UK Public Online Material"
+   },
+   "meaning": {
+    "start": 5145,
+    "end": 5199,
+    "quote": "has the meaning given in paragraph 3A(9) of Schedule 3"
+   },
+   "uses": [
+    {
+     "start": 3923,
+     "end": 3948,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 4153,
+     "end": 4178,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 4280,
+     "end": 4305,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 4338,
+     "end": 4363,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 4451,
+     "end": 4476,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 4790,
+     "end": 4815,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 5081,
+     "end": 5106,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 5118,
+     "end": 5143,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 5365,
+     "end": 5390,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 5552,
+     "end": 5577,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 5846,
+     "end": 5871,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 5962,
+     "end": 5987,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 6234,
+     "end": 6259,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 6367,
+     "end": 6392,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 7130,
+     "end": 7155,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 7222,
+     "end": 7247,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 7403,
+     "end": 7428,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 7970,
+     "end": 7995,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 8619,
+     "end": 8644,
+     "quote": "UK Public Online Material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 6620,
+    "end": 6651,
+    "quote": "applicable standards objectives"
+   },
+   "meaning": {
+    "start": 6437,
+    "end": 6613,
+    "quote": "the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003"
+   },
+   "uses": [
+    {
+     "start": 6620,
+     "end": 6651,
+     "quote": "applicable standards objectives"
+    },
+    {
+     "start": 7083,
+     "end": 7114,
+     "quote": "applicable standards objectives"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 8781,
+    "end": 8806,
+    "quote": "UK Public Online Material"
+   },
+   "meaning": {
+    "start": 8814,
+    "end": 9387,
+    "quote": "content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources"
+   },
+   "note": "Paragraph 3A(10) lists what is left out.",
+   "uses": [
+    {
+     "start": 8781,
+     "end": 8806,
+     "quote": "UK Public Online Material"
+    },
+    {
+     "start": 9534,
+     "end": 9559,
+     "quote": "UK Public Online Material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 9409,
+    "end": 9416,
+    "quote": "content"
+   },
+   "meaning": {
+    "start": 9426,
+    "end": 9526,
+    "quote": "written text and still or moving images, with or without sound, and content consisting of sound only"
+   },
+   "note": "Only an 'includes' definition; nothing else defines the word.",
+   "uses": [
+    {
+     "start": 3712,
+     "end": 3719,
+     "quote": "content"
+    },
+    {
+     "start": 6115,
+     "end": 6122,
+     "quote": "content"
+    },
+    {
+     "start": 6223,
+     "end": 6230,
+     "quote": "content"
+    },
+    {
+     "start": 8814,
+     "end": 8821,
+     "quote": "content"
+    },
+    {
+     "start": 8963,
+     "end": 8970,
+     "quote": "content"
+    },
+    {
+     "start": 9032,
+     "end": 9039,
+     "quote": "content"
+    },
+    {
+     "start": 9237,
+     "end": 9244,
+     "quote": "content"
+    },
+    {
+     "start": 9409,
+     "end": 9416,
+     "quote": "content"
+    },
+    {
+     "start": 9494,
+     "end": 9501,
+     "quote": "content"
+    },
+    {
+     "start": 9581,
+     "end": 9588,
+     "quote": "content"
+    },
+    {
+     "start": 10021,
+     "end": 10028,
+     "quote": "content"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 10219,
+    "end": 10243,
+    "quote": "BBC social media account"
+   },
+   "meaning": {
+    "start": 10251,
+    "end": 10398,
+    "quote": "an account on any social media platform that relates to any BBC programme, service or genre and is branded and operated by the BBC as a BBC account"
+   },
+   "uses": [
+    {
+     "start": 9156,
+     "end": 9180,
+     "quote": "BBC social media account"
+    },
+    {
+     "start": 9205,
+     "end": 9229,
+     "quote": "BBC social media account"
+    },
+    {
+     "start": 10219,
+     "end": 10243,
+     "quote": "BBC social media account"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 11327,
+    "end": 11342,
+    "quote": "material change"
+   },
+   "meaning": {
+    "start": 11349,
+    "end": 11463,
+    "quote": "any change to the UK Public Services which may have a significant adverse impact on fair and effective competition"
+   },
+   "uses": [
+    {
+     "start": 11327,
+     "end": 11342,
+     "quote": "material change"
+    },
+    {
+     "start": 11586,
+     "end": 11601,
+     "quote": "material change"
+    },
+    {
+     "start": 12093,
+     "end": 12108,
+     "quote": "material change"
+    },
+    {
+     "start": 12512,
+     "end": 12527,
+     "quote": "material change"
+    },
+    {
+     "start": 12804,
+     "end": 12819,
+     "quote": "material change"
+    },
+    {
+     "start": 13128,
+     "end": 13143,
+     "quote": "material change"
+    },
+    {
+     "start": 13668,
+     "end": 13683,
+     "quote": "material change"
+    },
+    {
+     "start": 14175,
+     "end": 14190,
+     "quote": "material change"
+    },
+    {
+     "start": 14594,
+     "end": 14609,
+     "quote": "material change"
+    },
+    {
+     "start": 14883,
+     "end": 14898,
+     "quote": "material change"
+    },
+    {
+     "start": 15210,
+     "end": 15225,
+     "quote": "material change"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 4179,
+    "end": 4402,
+    "quote": "unless—\n\n(i) the complaint was initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted, and\n\n(ii) the UK Public Online Material was posted after the commencement date"
+   },
+   "note": "Both (i) and (ii) must be met.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4574,
+    "end": 4614,
+    "quote": "if they consider it appropriate to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4632,
+    "end": 4660,
+    "quote": "in exceptional circumstances"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 7526,
+    "end": 7619,
+    "quote": "so far as Ofcom determine the standards are relevant to the provision of that Online Material"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 7626,
+    "end": 7653,
+    "quote": "When setting such standards"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 8329,
+    "end": 8362,
+    "quote": "if it appears to them appropriate"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2025-12-16",
+   "role": "agreement",
+   "at": {
+    "start": 145,
+    "end": 161,
+    "quote": "16 December 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": {
+    "start": 430,
+    "end": 445,
+    "quote": "7 November 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 463,
+    "end": 476,
+    "quote": "December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 689,
+    "end": 702,
+    "quote": "December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "other",
+   "at": {
+    "start": 860,
+    "end": 871,
+    "quote": "26 May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 889,
+    "end": 897,
+    "quote": "May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1070,
+    "end": 1082,
+    "quote": "January 2024"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": {
+    "start": 1982,
+    "end": 1997,
+    "quote": "7 November 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 2026,
+    "end": 2039,
+    "quote": "December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "other",
+   "at": {
+    "start": 2141,
+    "end": 2152,
+    "quote": "26 May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 2170,
+    "end": 2178,
+    "quote": "May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 4243,
+    "end": 4258,
+    "quote": "30 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 4753,
+    "end": 4768,
+    "quote": "30 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 11772,
+    "end": 11782,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 12223,
+    "end": 12233,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 12402,
+    "end": 12412,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 13854,
+    "end": 13864,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 14305,
+    "end": 14315,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 14484,
+    "end": 14494,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "effective",
+   "at": {
+    "start": 15756,
+    "end": 15766,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l200",
+   "relation": "within",
+   "at": {
+    "start": 3577,
+    "end": 3585,
+    "quote": "annually"
+   },
+   "note": "How often it is due.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 4262,
+    "end": 4322,
+    "quote": "the date when the UK Public Online Material was first posted"
+   },
+   "at": {
+    "start": 4236,
+    "end": 4322,
+    "quote": "within 30 working days of the date when the UK Public Online Material was first posted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 4772,
+    "end": 4832,
+    "quote": "the date when the UK Public Online Material was first posted"
+   },
+   "at": {
+    "start": 4746,
+    "end": 4832,
+    "quote": "within 30 working days of the date when the UK Public Online Material was first posted"
+   },
+   "note": "A time limit inside the description of the complaint, so it links to no norm.",
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2943,
+    "end": 2947,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2948,
+    "end": 2962,
+    "quote": "seek to secure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Object shared: the enabling measures.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2976,
+    "end": 2980,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2981,
+    "end": 3027,
+    "quote": "support the securing of, the enabling measures"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3340,
+    "end": 3344,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3345,
+    "end": 3564,
+    "quote": "review a representative sample of all relevant complaints that—\n\n(a) have been resolved by the BBC under the procedures established under clause 56(2) and (4); and\n\n(b) have not been referred to Ofcom under clause 57(1)"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3340,
+    "end": 3344,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3570,
+    "end": 3616,
+    "quote": "report annually on the outcome of their review"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "deadlines": [
+    "l200"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3633,
+    "end": 3637,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3638,
+    "end": 3826,
+    "quote": "consider the relevant complaints against whether the BBC has observed the content standards referred to in paragraphs 3(1) and (2) and the standards set under paragraph 3A(2) of Schedule 3"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3956,
+    "end": 3960,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4014,
+    "end": 4033,
+    "quote": "make provision that"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "note": "What the provision must say follows in (a) and (b), labelled as norms of their own.",
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4072,
+    "end": 4080,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 4081,
+    "end": 4178,
+    "quote": "accept a complaint referred to them, or intervene in a complaint, about UK Public Online Material"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: protects the BBC, which must get the complaint first / Ofcom's restriction on complaints is owed to no plain party Should be: BRITISH BROADCASTING CORPORATION"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 4518,
+    "end": 4521,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4522,
+    "end": 4572,
+    "quote": "take into account material posted before that date"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: power used in complaints against the BBC, about BBC material / Ofcom's discretion is held against no plain party Should be: BRITISH BROADCASTING CORPORATION"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 4627,
+    "end": 4630,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4662,
+    "end": 4832,
+    "quote": "intervene to handle and resolve a complaint which was not initially made to the BBC within 30 working days of the date when the UK Public Online Material was first posted"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: intervention is in complaints against the BBC, so held against it / Ofcom's power to intervene names no one it is held against Should be: BRITISH BROADCASTING CORPORATION"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 6150,
+    "end": 6155,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6156,
+    "end": 6259,
+    "quote": "include provisions designed to secure appropriate standards in the content of UK Public Online Material"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 6269,
+    "end": 6289,
+    "quote": "shall be the duty of"
+   },
+   "action": {
+    "start": 6299,
+    "end": 6613,
+    "quote": "set, and from time to time to review and revise, such standards for UK Public Online Material as appear to them best calculated to secure the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "note": "First of two duties: to set the standards.",
+   "found_by": "a"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 6269,
+    "end": 6289,
+    "quote": "shall be the duty of"
+   },
+   "action": {
+    "start": 6329,
+    "end": 6392,
+    "quote": "review and revise, such standards for UK Public Online Material"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "note": "Second of two duties: to review and revise.",
+   "found_by": "a",
+   "disputed": "n11's action already covers 'from time to time to review and revise', so this repeats it. Should be: narrow n11 to 'set' or drop n12"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6676,
+    "end": 6680,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6681,
+    "end": 6731,
+    "quote": "be contained (or referred to) in one or more codes"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 6771,
+    "end": 6775,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6776,
+    "end": 7379,
+    "quote": "have regard, in particular, to—\n\n(a) each of the matters contained in sections 319(4) of the Communications Act 2003 and the requirements contained in section 320 of that Act (with such adaptations as appear appropriate), to such extent as those matters appear to them to be relevant to the securing of the applicable standards objectives in relation to UK Public Online Material, and\n\n(b) the objective that the standards it sets in relation to UK Public Online Material should be consistent with those set for broadcast television and radio services to such extent as appears to them to be appropriate"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 7438,
+    "end": 7442,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7443,
+    "end": 7524,
+    "quote": "observe the Fairness Code in force under section 107 of the Broadcasting Act 1996"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7722,
+    "end": 7771,
+    "quote": "consult the BBC about the standards Ofcom propose"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7778,
+    "end": 7826,
+    "quote": "prepare and publish a draft of the proposed code"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7833,
+    "end": 7920,
+    "quote": "consult the BBC and any other person Ofcom consider appropriate about the proposed code"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7927,
+    "end": 8116,
+    "quote": "set the standards for the provision of the UK Public Online Material, either in the terms proposed or with such modifications as Ofcom consider appropriate in the light of such consultation"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8123,
+    "end": 8228,
+    "quote": "publish the code containing (or referring to) those standards in such manner as they consider appropriate"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8235,
+    "end": 8287,
+    "quote": "send copies to the Secretary of State and to the BBC"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A step to be taken in the printed order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 8300,
+    "end": 8305,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8306,
+    "end": 8323,
+    "quote": "keep under review"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "note": "Object shared: any code published under this paragraph.",
+   "found_by": "a"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 8300,
+    "end": 8305,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8364,
+    "end": 8410,
+    "quote": "revise any code published under this paragraph"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8564,
+    "end": 8568,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8569,
+    "end": 8722,
+    "quote": "observe the standards set by Ofcom in relation to UK Public Online Material posted from the date on which they are published under paragraph (6)(e) above"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 10702,
+    "end": 10706,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10707,
+    "end": 10831,
+    "quote": "oversee the BBC complaints framework (see article 56 of the Charter) in its handling of complaints about editorial standards"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 10851,
+    "end": 10855,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10862,
+    "end": 10900,
+    "quote": "monitor the operation of the framework"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 10851,
+    "end": 10855,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10907,
+    "end": 11035,
+    "quote": "assess its effectiveness in responding to complaints and helping maintain compliance with guidelines set under sub-paragraph (1)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 10851,
+    "end": 10855,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11046,
+    "end": 11148,
+    "quote": "ensure the framework at all times complies fully with the requirements of article 56(3) of the Charter"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Board is the BBC's own board, so the duty is given to the BBC.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 11974,
+    "end": 11978,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11979,
+    "end": 12055,
+    "quote": "publish its reasoning for a decision or determination made under this clause"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 14056,
+    "end": 14060,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14061,
+    "end": 14137,
+    "quote": "publish its reasoning for a decision or determination made under this clause"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 15993,
+    "end": 15998,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15999,
+    "end": 16136,
+    "quote": "be assessed by the BBC and Ofcom according to the provisions of the Amended 2016 Agreement, without the amendments made by this Agreement"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "note": "Covers changes for which a public interest test assessment began before the date the amendments come into force.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.2"
+   ],
+   "at": {
+    "start": 2319,
+    "end": 2332,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c16"
+   ],
+   "at": {
+    "start": 2446,
+    "end": 2455,
+    "quote": "clause 16"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": {
+    "start": 2522,
+    "end": 2535,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "at": {
+    "start": 2594,
+    "end": 2609,
+    "quote": "clauses 3 to 16"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3110,
+    "end": 3149,
+    "quote": "clause 56 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3154,
+    "end": 3167,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3176,
+    "end": 3187,
+    "quote": "paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "n3A"
+   ],
+   "at": {
+    "start": 3200,
+    "end": 3212,
+    "quote": "paragraph 3A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3259,
+    "end": 3298,
+    "quote": "clause 57 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3306,
+    "end": 3319,
+    "quote": "paragraph (4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3483,
+    "end": 3503,
+    "quote": "clause 56(2) and (4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3552,
+    "end": 3564,
+    "quote": "clause 57(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3745,
+    "end": 3768,
+    "quote": "paragraphs 3(1) and (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.2"
+   ],
+   "at": {
+    "start": 3797,
+    "end": 3826,
+    "quote": "paragraph 3A(2) of Schedule 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3859,
+    "end": 3870,
+    "quote": "this clause"
+   },
+   "note": "Clause 57 of the agreement being amended.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4000,
+    "end": 4012,
+    "quote": "clause 57(4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "subject_to",
+   "targets": [
+    "n57.7"
+   ],
+   "at": {
+    "start": 4051,
+    "end": 4064,
+    "quote": "paragraph (7)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4842,
+    "end": 4853,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4858,
+    "end": 4867,
+    "quote": "clause 60"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4995,
+    "end": 5006,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.9"
+   ],
+   "at": {
+    "start": 5170,
+    "end": 5199,
+    "quote": "paragraph 3A(9) of Schedule 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5233,
+    "end": 5272,
+    "quote": "clause 59 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5277,
+    "end": 5290,
+    "quote": "paragraph (c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.1"
+   ],
+   "at": {
+    "start": 5335,
+    "end": 5350,
+    "quote": "paragraph 3A(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5418,
+    "end": 5457,
+    "quote": "clause 60 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5465,
+    "end": 5478,
+    "quote": "paragraph (3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5492,
+    "end": 5503,
+    "quote": "This clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5875,
+    "end": 5915,
+    "quote": "Schedule 3 to the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5923,
+    "end": 5934,
+    "quote": "paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6030,
+    "end": 6044,
+    "quote": "paragraph 2(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "n3A"
+   ],
+   "at": {
+    "start": 8396,
+    "end": 8410,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.3",
+    "n3A.4",
+    "n3A.5",
+    "n3A.6"
+   ],
+   "at": {
+    "start": 8412,
+    "end": 8433,
+    "quote": "Paragraphs (3) to (6)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.6.e"
+   ],
+   "at": {
+    "start": 8700,
+    "end": 8716,
+    "quote": "paragraph (6)(e)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "n3A"
+   ],
+   "at": {
+    "start": 8732,
+    "end": 8746,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r35",
+   "relation": "subject_to",
+   "targets": [
+    "n3A.10"
+   ],
+   "at": {
+    "start": 8763,
+    "end": 8777,
+    "quote": "paragraph (10)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "n3A.9.c"
+   ],
+   "at": {
+    "start": 10200,
+    "end": 10216,
+    "quote": "paragraph (9)(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10540,
+    "end": 10595,
+    "quote": "paragraph 2 of Schedule 3 to the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10603,
+    "end": 10621,
+    "quote": "sub-paragraph (1A)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10673,
+    "end": 10690,
+    "quote": "sub-paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10749,
+    "end": 10774,
+    "quote": "article 56 of the Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r41",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11018,
+    "end": 11035,
+    "quote": "sub-paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r42",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11120,
+    "end": 11148,
+    "quote": "article 56(3) of the Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r43",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11203,
+    "end": 11241,
+    "quote": "clause 7 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r44",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11260,
+    "end": 11273,
+    "quote": "paragraph (7)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r45",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11312,
+    "end": 11323,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r46",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11494,
+    "end": 11532,
+    "quote": "Clause 9 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r47",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11564,
+    "end": 11577,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r48",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11697,
+    "end": 11706,
+    "quote": "clause 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r49",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11827,
+    "end": 11849,
+    "quote": "clause 10(3)(a) to (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r50",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12044,
+    "end": 12055,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r51",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12066,
+    "end": 12079,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r52",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12189,
+    "end": 12198,
+    "quote": "clause 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r53",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12278,
+    "end": 12300,
+    "quote": "clause 10(3)(a) to (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r54",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12368,
+    "end": 12377,
+    "quote": "Clause 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r55",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12457,
+    "end": 12479,
+    "quote": "clause 10(3)(a) to (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r56",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12490,
+    "end": 12503,
+    "quote": "paragraph (3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r57",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12678,
+    "end": 12691,
+    "quote": "paragraph (4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r58",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12846,
+    "end": 12866,
+    "quote": "paragraph (2) or (3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r59",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12900,
+    "end": 12939,
+    "quote": "Clause 10 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r60",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12944,
+    "end": 12957,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r61",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12964,
+    "end": 12975,
+    "quote": "clause 9(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r62",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12989,
+    "end": 13000,
+    "quote": "clause 9(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r63",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13036,
+    "end": 13075,
+    "quote": "Clause 11 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r64",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13107,
+    "end": 13120,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r65",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13209,
+    "end": 13222,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r66",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13236,
+    "end": 13259,
+    "quote": "paragraph (1)(c) or (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r67",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13301,
+    "end": 13310,
+    "quote": "clause 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r68",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13357,
+    "end": 13373,
+    "quote": "paragraph (1)(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r69",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13453,
+    "end": 13469,
+    "quote": "paragraph (1)(d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r70",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13511,
+    "end": 13520,
+    "quote": "clause 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r71",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13575,
+    "end": 13614,
+    "quote": "Clause 18 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r72",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13646,
+    "end": 13659,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r73",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13779,
+    "end": 13788,
+    "quote": "clause 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r74",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13909,
+    "end": 13931,
+    "quote": "clause 19(3)(a) to (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r75",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14126,
+    "end": 14137,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r76",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14148,
+    "end": 14161,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r77",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14271,
+    "end": 14280,
+    "quote": "clause 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r78",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14360,
+    "end": 14382,
+    "quote": "clause 19(3)(a) to (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r79",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14450,
+    "end": 14459,
+    "quote": "clause 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r80",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14539,
+    "end": 14562,
+    "quote": "clauses 19(3)(a) to (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r81",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14573,
+    "end": 14586,
+    "quote": "paragraph (3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r82",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14760,
+    "end": 14773,
+    "quote": "paragraph (4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r83",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14925,
+    "end": 14945,
+    "quote": "paragraph (2) or (3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r84",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14979,
+    "end": 15018,
+    "quote": "clause 19 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r85",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15023,
+    "end": 15036,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r86",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15043,
+    "end": 15055,
+    "quote": "clause 18(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r87",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15069,
+    "end": 15081,
+    "quote": "clause 18(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r88",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15117,
+    "end": 15156,
+    "quote": "Clause 20 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r89",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15188,
+    "end": 15201,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r90",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15292,
+    "end": 15305,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r91",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15319,
+    "end": 15342,
+    "quote": "paragraph (1)(c) or (d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r92",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15384,
+    "end": 15393,
+    "quote": "clause 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r93",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15440,
+    "end": 15455,
+    "quote": "paragraph(1)(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r94",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15535,
+    "end": 15551,
+    "quote": "paragraph (1)(d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r95",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15593,
+    "end": 15602,
+    "quote": "clause 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r97",
+   "relation": "refers_to",
+   "targets": [
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "at": {
+    "start": 15650,
+    "end": 15666,
+    "quote": "clauses 10 to 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r98",
+   "relation": "refers_to",
+   "targets": [
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "at": {
+    "start": 15695,
+    "end": 15711,
+    "quote": "clauses 10 to 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r96",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15937,
+    "end": 15975,
+    "quote": "clause 8 of the Amended 2016 Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

@@ -8,6 +8,7 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+import functools
 import types
 from collections.abc import Callable
 from typing import Any
@@ -26,6 +27,7 @@ def safe_failure(func):
         callable: A decorator/wrapper that applies the described failure-suppression behavior.
     """
 
+    @functools.wraps(func)
     def decorator(*args, **kwargs):
         raise_exc = not kwargs.pop("safe_failure", True)
         try:
@@ -56,6 +58,7 @@ def handle_invalid_text(
     """
 
     def decorator(function):
+        @functools.wraps(function)
         def wrapper(text, *args, **kwargs):
             if failure_condition(text):
                 return return_value

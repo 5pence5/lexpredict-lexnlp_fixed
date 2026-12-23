@@ -1,0 +1,1456 @@
+{
+ "contract": "saas_msa",
+ "title": "Master Subscription Agreement",
+ "date": "2025-05-15",
+ "clauses": [
+  {
+   "id": "c-ARTICLE-1",
+   "label": "ARTICLE 1",
+   "heading": "DEFINITIONS",
+   "parent": null,
+   "starts": "ARTICLE 1. DEFINITIONS",
+   "ends": "Data held by Vendor."
+  },
+  {
+   "id": "c-1.1",
+   "label": "1.1",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.1 “Customer Data”",
+   "ends": "loads into the Platform."
+  },
+  {
+   "id": "c-1.2",
+   "label": "1.2",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.2 “Documentation” means",
+   "ends": "guides for the Platform."
+  },
+  {
+   "id": "c-1.3",
+   "label": "1.3",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.3 “Fees” means",
+   "ends": "adjusted under Section 4.5."
+  },
+  {
+   "id": "c-1.4",
+   "label": "1.4",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.4 “Indemnified Party”",
+   "ends": "that must defend it."
+  },
+  {
+   "id": "c-1.5",
+   "label": "1.5",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.5 “Net Terms”",
+   "ends": "from the invoice date."
+  },
+  {
+   "id": "c-1.6",
+   "label": "1.6",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.6 “Platform” means",
+   "ends": "dispatch and load-tracking software."
+  },
+  {
+   "id": "c-1.7",
+   "label": "1.7",
+   "heading": "",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.7 “Security Incident”",
+   "ends": "Data held by Vendor."
+  },
+  {
+   "id": "c-ARTICLE-2",
+   "label": "ARTICLE 2",
+   "heading": "ACCESS TO THE PLATFORM",
+   "parent": null,
+   "starts": "ARTICLE 2. ACCESS",
+   "ends": "credential has been compromised."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "Access Right",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.1 Access Right.",
+   "ends": "during the Subscription Term."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "Restrictions",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.2 Restrictions. Customer",
+   "ends": "than the published interface."
+  },
+  {
+   "id": "c-2.2(a)",
+   "label": "2.2(a)",
+   "heading": "",
+   "parent": "c-2.2",
+   "starts": "(a) resell or",
+   "ends": "to a third party;"
+  },
+  {
+   "id": "c-2.2(b)",
+   "label": "2.2(b)",
+   "heading": "",
+   "parent": "c-2.2",
+   "starts": "(b) test the",
+   "ends": "Vendor’s written approval; or"
+  },
+  {
+   "id": "c-2.2(c)",
+   "label": "2.2(c)",
+   "heading": "",
+   "parent": "c-2.2",
+   "starts": "(c) extract data",
+   "ends": "than the published interface."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "Credentials",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.3 Credentials. Customer",
+   "ends": "credential has been compromised."
+  },
+  {
+   "id": "c-ARTICLE-3",
+   "label": "ARTICLE 3",
+   "heading": "SERVICE LEVELS AND SUPPORT",
+   "parent": null,
+   "starts": "ARTICLE 3. SERVICE",
+   "ends": "ten (10) days’ notice."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "Availability",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.1 Availability. Vendor",
+   "ends": "month, excluding planned maintenance."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "Planned Maintenance",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.2 Planned Maintenance.",
+   "ends": "business days in advance."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "Support",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.3 Support. Vendor",
+   "ends": "two (2) business days."
+  },
+  {
+   "id": "c-3.4",
+   "label": "3.4",
+   "heading": "Service Credits",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.4 Service Credits.",
+   "ends": "the credit is lost."
+  },
+  {
+   "id": "c-3.5",
+   "label": "3.5",
+   "heading": "Repeated Failure",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.5 Repeated Failure.",
+   "ends": "ten (10) days’ notice."
+  },
+  {
+   "id": "c-ARTICLE-4",
+   "label": "ARTICLE 4",
+   "heading": "FEES AND PAYMENT",
+   "parent": null,
+   "starts": "ARTICLE 4. FEES",
+   "ends": "for the full amount."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "Invoicing",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.1 Invoicing. Vendor",
+   "ends": "day of each month."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "Payment",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.2 Payment. Customer",
+   "ends": "within the Net Terms."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "Late Payment",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.3 Late Payment.",
+   "ends": "per month until paid."
+  },
+  {
+   "id": "c-4.4",
+   "label": "4.4",
+   "heading": "Suspension",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.4 Suspension. If",
+   "ends": "access to the Platform."
+  },
+  {
+   "id": "c-4.5",
+   "label": "4.5",
+   "heading": "Increases",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.5 Increases. Vendor",
+   "ends": "(60) days’ prior notice."
+  },
+  {
+   "id": "c-4.6",
+   "label": "4.6",
+   "heading": "Affiliate Usage",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.6 Affiliate Usage.",
+   "ends": "for the full amount."
+  },
+  {
+   "id": "c-ARTICLE-5",
+   "label": "ARTICLE 5",
+   "heading": "DATA AND SECURITY",
+   "parent": null,
+   "starts": "ARTICLE 5. DATA",
+   "ends": "outside the United States."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "Safeguards",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.1 Safeguards. Vendor",
+   "ends": "storage and in transit."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "Incident Notice",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.2 Incident Notice.",
+   "ends": "each day of delay."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "Export",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.3 Export. On",
+   "ends": "and then erase it."
+  },
+  {
+   "id": "c-5.4",
+   "label": "5.4",
+   "heading": "Location",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.4 Location. Customer",
+   "ends": "outside the United States."
+  },
+  {
+   "id": "c-ARTICLE-6",
+   "label": "ARTICLE 6",
+   "heading": "CONFIDENTIALITY",
+   "parent": null,
+   "starts": "ARTICLE 6. CONFIDENTIALITY",
+   "ends": "a court requires it."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "Duty",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.1 Duty. Each",
+   "ends": "it outside this Agreement."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "Compelled Disclosure",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.2 Compelled Disclosure.",
+   "ends": "a court requires it."
+  },
+  {
+   "id": "c-ARTICLE-7",
+   "label": "ARTICLE 7",
+   "heading": "WARRANTY",
+   "parent": null,
+   "starts": "ARTICLE 7. WARRANTY",
+   "ends": "WARRANTY OF ANY KIND."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "Performance Warranty",
+   "parent": "c-ARTICLE-7",
+   "starts": "7.1 Performance Warranty.",
+   "ends": "described in the Documentation."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "Remedy",
+   "parent": "c-ARTICLE-7",
+   "starts": "7.2 Remedy. If",
+   "ends": "for the affected period."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "Disclaimer",
+   "parent": "c-ARTICLE-7",
+   "starts": "7.3 Disclaimer. EXCEPT",
+   "ends": "WARRANTY OF ANY KIND."
+  },
+  {
+   "id": "c-ARTICLE-8",
+   "label": "ARTICLE 8",
+   "heading": "INDEMNIFICATION",
+   "parent": null,
+   "starts": "ARTICLE 8. INDEMNIFICATION",
+   "ends": "harmed by the delay."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "By Vendor",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.1 By Vendor.",
+   "ends": "an intellectual property right."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "By Customer",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.2 By Customer.",
+   "ends": "breach of Section 2.2."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "Procedure",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.3 Procedure. The",
+   "ends": "harmed by the delay."
+  },
+  {
+   "id": "c-ARTICLE-9",
+   "label": "ARTICLE 9",
+   "heading": "LIMITATION OF LIABILITY",
+   "parent": null,
+   "starts": "ARTICLE 9. LIMITATION",
+   "ends": "will not exceed $1,500,000."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "Cap",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.1 Cap. Subject",
+   "ends": "months before the event."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "Excluded Damages",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.2 Excluded Damages.",
+   "ends": "indirect or consequential damages."
+  },
+  {
+   "id": "c-9.3",
+   "label": "9.3",
+   "heading": "Exceptions",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.3 Exceptions. Sections",
+   "ends": "will not exceed $1,500,000."
+  },
+  {
+   "id": "c-ARTICLE-10",
+   "label": "ARTICLE 10",
+   "heading": "TERM AND TERMINATION",
+   "parent": null,
+   "starts": "ARTICLE 10. TERM",
+   "ends": "within twenty (20) days."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "Term",
+   "parent": "c-ARTICLE-10",
+   "starts": "10.1 Term. This",
+   "ends": "the current period ends."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "Termination for Cause",
+   "parent": "c-ARTICLE-10",
+   "starts": "10.2 Termination for",
+   "ends": "days of written notice."
+  },
+  {
+   "id": "c-10.3",
+   "label": "10.3",
+   "heading": "Termination for Misuse",
+   "parent": "c-ARTICLE-10",
+   "starts": "10.3 Termination for",
+   "ends": "Customer violates Section 2.2(a)."
+  },
+  {
+   "id": "c-10.4",
+   "label": "10.4",
+   "heading": "Refund",
+   "parent": "c-ARTICLE-10",
+   "starts": "10.4 Refund. If",
+   "ends": "within twenty (20) days."
+  },
+  {
+   "id": "c-ARTICLE-11",
+   "label": "ARTICLE 11",
+   "heading": "GENERAL",
+   "parent": null,
+   "starts": "ARTICLE 11. GENERAL",
+   "ends": "Minnesota govern this Agreement."
+  },
+  {
+   "id": "c-11.1",
+   "label": "11.1",
+   "heading": "Assignment",
+   "parent": "c-ARTICLE-11",
+   "starts": "11.1 Assignment. No",
+   "ends": "all of its business."
+  },
+  {
+   "id": "c-11.2",
+   "label": "11.2",
+   "heading": "Publicity",
+   "parent": "c-ARTICLE-11",
+   "starts": "11.2 Publicity. Vendor",
+   "ends": "in its customer list."
+  },
+  {
+   "id": "c-11.3",
+   "label": "11.3",
+   "heading": "Governing Law",
+   "parent": "c-ARTICLE-11",
+   "starts": "11.3 Governing Law.",
+   "ends": "Minnesota govern this Agreement."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Larkspur Cloud, Inc.",
+   "aliases": ["Vendor", "Larkspur"],
+   "forms": ["Larkspur Cloud, Inc.", "Vendor", "Larkspur"],
+   "count": 31,
+   "at": {
+    "clause": null,
+    "quote": "Larkspur Cloud, Inc., a Delaware corporation (“Vendor” or “Larkspur”)"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Tamarack Freight Lines, Inc.",
+   "aliases": ["Customer"],
+   "forms": ["Tamarack Freight Lines, Inc.", "Customer"],
+   "count": 25,
+   "at": {"clause": null, "quote": "Tamarack Freight Lines, Inc., a Minnesota corporation (“Customer”)"}
+  },
+  {
+   "id": "p3",
+   "name": "Tamarack Freight Brokerage, LLC",
+   "aliases": ["Affiliate User"],
+   "forms": ["Tamarack Freight Brokerage, LLC", "Affiliate User"],
+   "count": 7,
+   "at": {
+    "clause": null,
+    "quote": "Tamarack Freight Brokerage, LLC, a Minnesota limited liability company (“Affiliate User”)"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Agreement",
+   "forms": ["Agreement"],
+   "count": 9,
+   "at": {
+    "clause": null,
+    "quote": "This Master Subscription Agreement (the “Agreement”) is effective as of May 15, 2025 (the “Effective Date”)"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Effective Date",
+   "forms": ["Effective Date"],
+   "count": 1,
+   "at": {"clause": null, "quote": "May 15, 2025 (the “Effective Date”)"}
+  },
+  {
+   "id": "t3",
+   "term": "Vendor",
+   "forms": ["Vendor"],
+   "count": 28,
+   "at": {
+    "clause": null,
+    "quote": "Larkspur Cloud, Inc., a Delaware corporation (“Vendor” or “Larkspur”)"
+   }
+  },
+  {
+   "id": "t4",
+   "term": "Customer",
+   "forms": ["Customer"],
+   "count": 23,
+   "at": {"clause": null, "quote": "Tamarack Freight Lines, Inc., a Minnesota corporation (“Customer”)"}
+  },
+  {
+   "id": "t5",
+   "term": "Affiliate User",
+   "forms": ["Affiliate User"],
+   "count": 5,
+   "at": {
+    "clause": null,
+    "quote": "Tamarack Freight Brokerage, LLC, a Minnesota limited liability company (“Affiliate User”)"
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Customer Data",
+   "forms": ["Customer Data"],
+   "count": 4,
+   "at": {
+    "clause": "1.1",
+    "quote": "“Customer Data” means all data that Customer or Affiliate User loads into the Platform."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Documentation",
+   "forms": ["Documentation"],
+   "count": 1,
+   "at": {"clause": "1.2", "quote": "“Documentation” means the online user guides for the Platform."}
+  },
+  {
+   "id": "t8",
+   "term": "Fees",
+   "forms": ["Fees"],
+   "count": 10,
+   "at": {
+    "clause": "1.3",
+    "quote": "“Fees” means the subscription fees of $9,600 per month, as adjusted under Section 4.5."
+   }
+  },
+  {
+   "id": "t9",
+   "term": "Indemnified Party",
+   "forms": ["Indemnified Party"],
+   "count": 1,
+   "at": {
+    "clause": "1.4",
+    "quote": "“Indemnified Party” means the party entitled to be defended under Article 8"
+   }
+  },
+  {
+   "id": "t10",
+   "term": "Indemnifying Party",
+   "forms": ["Indemnifying Party"],
+   "count": 2,
+   "at": {"clause": "1.4", "quote": "“Indemnifying Party” means the party that must defend it."}
+  },
+  {
+   "id": "t11",
+   "term": "Net Terms",
+   "forms": ["Net Terms"],
+   "count": 1,
+   "at": {"clause": "1.5", "quote": "“Net Terms” means thirty (30) days from the invoice date."}
+  },
+  {
+   "id": "t12",
+   "term": "Platform",
+   "forms": ["Platform"],
+   "count": 11,
+   "at": {
+    "clause": "1.6",
+    "quote": "“Platform” means Vendor’s hosted dispatch and load-tracking software."
+   }
+  },
+  {
+   "id": "t13",
+   "term": "Security Incident",
+   "forms": ["Security Incident"],
+   "count": 1,
+   "at": {
+    "clause": "1.7",
+    "quote": "“Security Incident” means unauthorized access to Customer Data held by Vendor."
+   }
+  },
+  {
+   "id": "t14",
+   "term": "Subscription Term",
+   "forms": ["Subscription Term"],
+   "count": 1,
+   "at": {
+    "clause": "10.1",
+    "quote": "This Agreement runs for twenty-four (24) months from the Effective Date and renews for successive periods of twelve (12) months (together, the “Subscription Term”)"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["4.5"],
+   "relation": "refers_to",
+   "at": {"clause": "1.3", "quote": "Section 4.5"}
+  },
+  {
+   "id": "r2",
+   "targets": ["ARTICLE 8"],
+   "relation": "refers_to",
+   "at": {"clause": "1.4", "quote": "Article 8"}
+  },
+  {
+   "id": "r3",
+   "targets": ["3.1"],
+   "relation": "breach_of",
+   "at": {"clause": "3.4", "quote": "Section 3.1"}
+  },
+  {
+   "id": "r4",
+   "targets": ["6.1"],
+   "relation": "notwithstanding",
+   "at": {"clause": "6.2", "quote": "Notwithstanding Section 6.1"}
+  },
+  {
+   "id": "r5",
+   "targets": ["2.2"],
+   "relation": "breach_of",
+   "at": {"clause": "8.2", "quote": "Section 2.2"}
+  },
+  {
+   "id": "r6",
+   "targets": ["9.3"],
+   "relation": "subject_to",
+   "at": {"clause": "9.1", "quote": "Subject to Section 9.3"}
+  },
+  {
+   "id": "r7",
+   "targets": ["9.3"],
+   "relation": "subject_to",
+   "at": {"clause": "9.2", "quote": "Subject to Section 9.3"}
+  },
+  {
+   "id": "r8",
+   "targets": ["9.1", "9.2"],
+   "relation": "refers_to",
+   "at": {"clause": "9.3", "quote": "Sections 9.1 and 9.2"}
+  },
+  {
+   "id": "r9",
+   "targets": ["ARTICLE 8"],
+   "relation": "refers_to",
+   "at": {"clause": "9.3", "quote": "Article 8"}
+  },
+  {
+   "id": "r10",
+   "targets": ["5.1"],
+   "relation": "breach_of",
+   "at": {"clause": "9.3", "quote": "Section 5.1", "in": "Section 5.1."}
+  },
+  {
+   "id": "r11",
+   "targets": ["5.1"],
+   "relation": "breach_of",
+   "at": {"clause": "9.3", "quote": "Section 5.1", "in": "Section 5.1 will"}
+  },
+  {
+   "id": "r12",
+   "targets": ["2.2(a)"],
+   "relation": "breach_of",
+   "at": {"clause": "10.3", "quote": "Section 2.2(a)"}
+  },
+  {
+   "id": "r13",
+   "targets": ["3.5", "10.2"],
+   "relation": "refers_to",
+   "at": {"clause": "10.4", "quote": "Section 3.5 or 10.2"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "2.1",
+    "quote": "Customer and Affiliate User may use the Platform for their own business operations during the Subscription Term."
+   },
+   "bearer": {"clause": "2.1", "quote": "Customer and Affiliate User"},
+   "action": {"clause": "2.1", "quote": "use the Platform for their own business operations"},
+   "timing": [{"clause": "2.1", "quote": "during the Subscription Term"}]
+  },
+  {
+   "id": "n-2.2(a)-1",
+   "kind": "prohibition",
+   "at": {"clause": "2.2(a)", "quote": "resell or rent the Platform to a third party"},
+   "bearer": {"clause": "2.2", "quote": "Customer"},
+   "action": {"clause": "2.2(a)", "quote": "resell or rent the Platform to a third party"}
+  },
+  {
+   "id": "n-2.2(b)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.2(b)",
+    "quote": "test the Platform for vulnerabilities without Vendor’s written approval"
+   },
+   "bearer": {"clause": "2.2", "quote": "Customer"},
+   "action": {"clause": "2.2(b)", "quote": "test the Platform for vulnerabilities"},
+   "exceptions": [{"clause": "2.2(b)", "quote": "without Vendor’s written approval"}]
+  },
+  {
+   "id": "n-2.2(c)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.2(c)",
+    "quote": "extract data from the Platform by automated means other than the published interface"
+   },
+   "bearer": {"clause": "2.2", "quote": "Customer"},
+   "action": {
+    "clause": "2.2(c)",
+    "quote": "extract data from the Platform by automated means other than the published interface"
+   }
+  },
+  {
+   "id": "n-2.3-1",
+   "kind": "obligation",
+   "at": {"clause": "2.3", "quote": "Customer shall keep login credentials secure"},
+   "bearer": {"clause": "2.3", "quote": "Customer"},
+   "action": {"clause": "2.3", "quote": "keep login credentials secure"}
+  },
+  {
+   "id": "n-2.3-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.3",
+    "quote": "shall tell Vendor within twenty-four (24) hours of learning that a credential has been compromised"
+   },
+   "bearer": {"clause": "2.3", "quote": "Customer"},
+   "action": {"clause": "2.3", "quote": "tell Vendor"},
+   "counterparties": [{"clause": "2.3", "quote": "Vendor"}],
+   "timing": [
+    {
+     "clause": "2.3",
+     "quote": "within twenty-four (24) hours of learning that a credential has been compromised"
+    }
+   ]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "Vendor shall keep the Platform available for at least 99.5% of each calendar month, excluding planned maintenance."
+   },
+   "bearer": {"clause": "3.1", "quote": "Vendor"},
+   "action": {
+    "clause": "3.1",
+    "quote": "keep the Platform available for at least 99.5% of each calendar month"
+   },
+   "exceptions": [{"clause": "3.1", "quote": "excluding planned maintenance"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "Vendor shall announce planned maintenance at least five (5) business days in advance."
+   },
+   "bearer": {"clause": "3.2", "quote": "Vendor"},
+   "action": {"clause": "3.2", "quote": "announce planned maintenance"},
+   "timing": [{"clause": "3.2", "quote": "at least five (5) business days in advance"}]
+  },
+  {
+   "id": "n-3.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.3",
+    "quote": "Vendor shall respond to a critical support ticket within one (1) hour"
+   },
+   "bearer": {"clause": "3.3", "quote": "Vendor"},
+   "action": {"clause": "3.3", "quote": "respond to a critical support ticket"},
+   "timing": [{"clause": "3.3", "quote": "within one (1) hour"}]
+  },
+  {
+   "id": "n-3.3-2",
+   "kind": "obligation",
+   "at": {"clause": "3.3", "quote": "to every other ticket within two (2) business days"},
+   "bearer": {"clause": "3.3", "quote": "Vendor"},
+   "action": {"clause": "3.3", "quote": "to every other ticket"},
+   "timing": [{"clause": "3.3", "quote": "within two (2) business days"}]
+  },
+  {
+   "id": "n-3.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "If Vendor misses the availability commitment in Section 3.1, Vendor shall credit Customer with five percent (5%) of the monthly Fees for each full hour of excess downtime."
+   },
+   "bearer": {"clause": "3.4", "quote": "Vendor", "in": "Vendor shall"},
+   "action": {
+    "clause": "3.4",
+    "quote": "credit Customer with five percent (5%) of the monthly Fees for each full hour of excess downtime"
+   },
+   "counterparties": [{"clause": "3.4", "quote": "Customer", "in": "Customer with"}],
+   "conditions": [{"clause": "3.4", "quote": "If Vendor misses the availability commitment in Section 3.1"}]
+  },
+  {
+   "id": "n-3.4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "Customer must request the credit in writing within thirty (30) days after the end of the month concerned"
+   },
+   "bearer": {"clause": "3.4", "quote": "Customer", "in": "Customer must"},
+   "action": {"clause": "3.4", "quote": "request the credit in writing"},
+   "timing": [{"clause": "3.4", "quote": "within thirty (30) days after the end of the month concerned"}]
+  },
+  {
+   "id": "n-3.4-3",
+   "kind": "obligation",
+   "at": {"clause": "3.4", "quote": "if it does not, the credit is lost"},
+   "action": {"clause": "3.4", "quote": "the credit is lost"},
+   "conditions": [{"clause": "3.4", "quote": "if it does not"}]
+  },
+  {
+   "id": "n-3.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "3.5",
+    "quote": "If availability falls below ninety-five percent (95%) in any two consecutive months, Customer may terminate this Agreement on ten (10) days’ notice."
+   },
+   "bearer": {"clause": "3.5", "quote": "Customer"},
+   "action": {"clause": "3.5", "quote": "terminate this Agreement on ten (10) days’ notice"},
+   "conditions": [
+    {
+     "clause": "3.5",
+     "quote": "If availability falls below ninety-five percent (95%) in any two consecutive months"
+    }
+   ],
+   "timing": [{"clause": "3.5", "quote": "ten (10) days’ notice"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "Vendor will invoice Customer for the Fees on the first day of each month."
+   },
+   "bearer": {"clause": "4.1", "quote": "Vendor"},
+   "action": {"clause": "4.1", "quote": "invoice Customer for the Fees"},
+   "counterparties": [{"clause": "4.1", "quote": "Customer"}],
+   "timing": [{"clause": "4.1", "quote": "on the first day of each month"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {"clause": "4.2", "quote": "Customer shall pay the Fees within the Net Terms."},
+   "bearer": {"clause": "4.2", "quote": "Customer"},
+   "action": {"clause": "4.2", "quote": "pay the Fees"},
+   "timing": [{"clause": "4.2", "quote": "within the Net Terms"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "obligation",
+   "at": {"clause": "4.3", "quote": "Past-due Fees accrue a charge of 1% per month until paid."},
+   "action": {"clause": "4.3", "quote": "Past-due Fees accrue a charge of 1% per month"},
+   "timing": [{"clause": "4.3", "quote": "until paid"}]
+  },
+  {
+   "id": "n-4.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.4",
+    "quote": "If Fees remain unpaid fifteen (15) days after Vendor sends a reminder, Vendor may suspend access to the Platform."
+   },
+   "bearer": {"clause": "4.4", "quote": "Vendor", "in": "Vendor may"},
+   "action": {"clause": "4.4", "quote": "suspend access to the Platform"},
+   "conditions": [
+    {
+     "clause": "4.4",
+     "quote": "If Fees remain unpaid fifteen (15) days after Vendor sends a reminder"
+    }
+   ]
+  },
+  {
+   "id": "n-4.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.5",
+    "quote": "Vendor may increase the Fees at each renewal by not more than four percent (4%) by giving Customer sixty (60) days’ prior notice."
+   },
+   "bearer": {"clause": "4.5", "quote": "Vendor"},
+   "action": {
+    "clause": "4.5",
+    "quote": "increase the Fees at each renewal by not more than four percent (4%)"
+   },
+   "conditions": [{"clause": "4.5", "quote": "by giving Customer sixty (60) days’ prior notice"}],
+   "timing": [{"clause": "4.5", "quote": "sixty (60) days’ prior notice"}]
+  },
+  {
+   "id": "n-4.6-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.6",
+    "quote": "Affiliate User shall reimburse Customer for its share of the Fees within ten (10) days of Customer’s request."
+   },
+   "bearer": {"clause": "4.6", "quote": "Affiliate User", "in": "Affiliate User shall"},
+   "action": {"clause": "4.6", "quote": "reimburse Customer for its share of the Fees"},
+   "counterparties": [{"clause": "4.6", "quote": "Customer", "in": "Customer for"}],
+   "timing": [{"clause": "4.6", "quote": "within ten (10) days of Customer’s request"}]
+  },
+  {
+   "id": "n-4.6-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.6",
+    "quote": "If Affiliate User does not, Customer remains liable to Vendor for the full amount."
+   },
+   "bearer": {"clause": "4.6", "quote": "Customer", "in": "Customer remains"},
+   "action": {"clause": "4.6", "quote": "remains liable to Vendor for the full amount"},
+   "counterparties": [{"clause": "4.6", "quote": "Vendor"}],
+   "conditions": [{"clause": "4.6", "quote": "If Affiliate User does not"}]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {"clause": "5.1", "quote": "Vendor shall encrypt Customer Data in storage and in transit."},
+   "bearer": {"clause": "5.1", "quote": "Vendor"},
+   "action": {"clause": "5.1", "quote": "encrypt Customer Data in storage and in transit"}
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "Vendor shall notify Customer of a Security Incident within seventy-two (72) hours after confirming it"
+   },
+   "bearer": {"clause": "5.2", "quote": "Vendor", "in": "Notice. Vendor"},
+   "action": {"clause": "5.2", "quote": "notify Customer of a Security Incident"},
+   "counterparties": [{"clause": "5.2", "quote": "Customer", "in": "Customer of"}],
+   "timing": [{"clause": "5.2", "quote": "within seventy-two (72) hours after confirming it"}]
+  },
+  {
+   "id": "n-5.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "shall provide a root-cause report within fifteen (15) business days"
+   },
+   "bearer": {"clause": "5.2", "quote": "Vendor", "in": "Notice. Vendor"},
+   "action": {"clause": "5.2", "quote": "provide a root-cause report"},
+   "timing": [{"clause": "5.2", "quote": "within fifteen (15) business days"}]
+  },
+  {
+   "id": "n-5.2-3",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "If the notice is late, Vendor shall pay Customer $2,500 for each day of delay."
+   },
+   "bearer": {"clause": "5.2", "quote": "Vendor", "in": "late, Vendor"},
+   "action": {"clause": "5.2", "quote": "pay Customer $2,500 for each day of delay"},
+   "counterparties": [{"clause": "5.2", "quote": "Customer", "in": "Customer $2,500"}],
+   "conditions": [{"clause": "5.2", "quote": "If the notice is late"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "On expiration or termination, Vendor shall make Customer Data available for download for forty-five (45) days"
+   },
+   "bearer": {"clause": "5.3", "quote": "Vendor"},
+   "action": {"clause": "5.3", "quote": "make Customer Data available for download"},
+   "timing": [
+    {"clause": "5.3", "quote": "On expiration or termination"},
+    {"clause": "5.3", "quote": "for forty-five (45) days"}
+   ]
+  },
+  {
+   "id": "n-5.3-2",
+   "kind": "obligation",
+   "at": {"clause": "5.3", "quote": "then erase it"},
+   "bearer": {"clause": "5.3", "quote": "Vendor"},
+   "action": {"clause": "5.3", "quote": "then erase it"}
+  },
+  {
+   "id": "n-5.4-1",
+   "kind": "prohibition",
+   "at": {"clause": "5.4", "quote": "Customer Data shall not be stored outside the United States."},
+   "action": {"clause": "5.4", "quote": "stored outside the United States"}
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1",
+    "quote": "Each party shall protect the other parties’ non-public information with reasonable care"
+   },
+   "bearer": {"clause": "6.1", "quote": "Each party"},
+   "action": {
+    "clause": "6.1",
+    "quote": "protect the other parties’ non-public information with reasonable care"
+   }
+  },
+  {
+   "id": "n-6.1-2",
+   "kind": "prohibition",
+   "at": {"clause": "6.1", "quote": "shall not use it outside this Agreement"},
+   "bearer": {"clause": "6.1", "quote": "Each party"},
+   "action": {"clause": "6.1", "quote": "use it outside this Agreement"}
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6.2",
+    "quote": "a party may disclose information to the extent a court requires it"
+   },
+   "bearer": {"clause": "6.2", "quote": "a party"},
+   "action": {"clause": "6.2", "quote": "disclose information"},
+   "conditions": [{"clause": "6.2", "quote": "to the extent a court requires it"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "Vendor warrants that the Platform will perform substantially as described in the Documentation."
+   },
+   "bearer": {"clause": "7.1", "quote": "Vendor"},
+   "action": {
+    "clause": "7.1",
+    "quote": "warrants that the Platform will perform substantially as described in the Documentation"
+   }
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.2",
+    "quote": "If the Platform does not perform as warranted, Vendor shall correct the problem within thirty (30) days of Customer’s report"
+   },
+   "bearer": {"clause": "7.2", "quote": "Vendor"},
+   "action": {"clause": "7.2", "quote": "correct the problem"},
+   "conditions": [{"clause": "7.2", "quote": "If the Platform does not perform as warranted"}],
+   "timing": [{"clause": "7.2", "quote": "within thirty (30) days of Customer’s report"}]
+  },
+  {
+   "id": "n-7.2-2",
+   "kind": "obligation",
+   "at": {"clause": "7.2", "quote": "if it cannot, refund the Fees paid for the affected period"},
+   "bearer": {"clause": "7.2", "quote": "Vendor"},
+   "action": {"clause": "7.2", "quote": "refund the Fees paid for the affected period"},
+   "conditions": [{"clause": "7.2", "quote": "if it cannot"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.1",
+    "quote": "Vendor shall defend and indemnify Customer against third-party claims that the Platform infringes an intellectual property right."
+   },
+   "bearer": {"clause": "8.1", "quote": "Vendor", "in": "Vendor shall"},
+   "action": {"clause": "8.1", "quote": "defend and indemnify Customer against third-party claims"},
+   "counterparties": [{"clause": "8.1", "quote": "Customer"}],
+   "conditions": [{"clause": "8.1", "quote": "that the Platform infringes an intellectual property right"}]
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.2",
+    "quote": "Customer shall defend and indemnify Vendor against third-party claims arising from a breach of Section 2.2."
+   },
+   "bearer": {"clause": "8.2", "quote": "Customer", "in": "Customer shall"},
+   "action": {"clause": "8.2", "quote": "defend and indemnify Vendor against third-party claims"},
+   "counterparties": [{"clause": "8.2", "quote": "Vendor"}],
+   "conditions": [{"clause": "8.2", "quote": "arising from a breach of Section 2.2"}]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.3",
+    "quote": "The Indemnified Party shall give the Indemnifying Party prompt written notice of a claim."
+   },
+   "bearer": {"clause": "8.3", "quote": "Indemnified Party"},
+   "action": {"clause": "8.3", "quote": "give the Indemnifying Party prompt written notice of a claim"},
+   "counterparties": [{"clause": "8.3", "quote": "Indemnifying Party", "in": "Indemnifying Party prompt"}]
+  },
+  {
+   "id": "n-8.3-2",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.3",
+    "quote": "A failure to do so relieves the Indemnifying Party of its duty to the extent that it is harmed by the delay."
+   },
+   "bearer": {"clause": "8.3", "quote": "Indemnifying Party", "in": "Indemnifying Party of"},
+   "action": {"clause": "8.3", "quote": "relieves the Indemnifying Party of its duty"},
+   "conditions": [
+    {"clause": "8.3", "quote": "A failure to do so"},
+    {"clause": "8.3", "quote": "to the extent that it is harmed by the delay"}
+   ]
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "9.1",
+    "quote": "no party’s aggregate liability under this Agreement will exceed one hundred percent (100%) of the Fees paid in the twelve (12) months before the event"
+   },
+   "bearer": {"clause": "9.1", "quote": "no party"},
+   "action": {
+    "clause": "9.1",
+    "quote": "exceed one hundred percent (100%) of the Fees paid in the twelve (12) months before the event"
+   }
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "exemption",
+   "at": {"clause": "9.2", "quote": "no party will be liable for indirect or consequential damages"},
+   "bearer": {"clause": "9.2", "quote": "no party"},
+   "action": {"clause": "9.2", "quote": "liable for indirect or consequential damages"}
+  },
+  {
+   "id": "n-9.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "9.3",
+    "quote": "Vendor’s liability for breach of Section 5.1 will not exceed $1,500,000."
+   },
+   "bearer": {"clause": "9.3", "quote": "Vendor"},
+   "action": {"clause": "9.3", "quote": "exceed $1,500,000"},
+   "conditions": [
+    {
+     "clause": "9.3",
+     "quote": "for breach of Section 5.1",
+     "in": "for breach of Section 5.1 will"
+    }
+   ]
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.1",
+    "quote": "Customer or Vendor may prevent a renewal by giving notice at least ninety (90) days before the current period ends."
+   },
+   "bearer": {"clause": "10.1", "quote": "Customer or Vendor"},
+   "action": {
+    "clause": "10.1",
+    "quote": "prevent a renewal by giving notice at least ninety (90) days before the current period ends"
+   },
+   "timing": [{"clause": "10.1", "quote": "at least ninety (90) days before the current period ends"}]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.2",
+    "quote": "Customer or Vendor may terminate this Agreement if the other materially breaches it and fails to cure within thirty (30) days of written notice."
+   },
+   "bearer": {"clause": "10.2", "quote": "Customer or Vendor"},
+   "action": {"clause": "10.2", "quote": "terminate this Agreement"},
+   "conditions": [
+    {
+     "clause": "10.2",
+     "quote": "if the other materially breaches it and fails to cure within thirty (30) days of written notice"
+    }
+   ]
+  },
+  {
+   "id": "n-10.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.3",
+    "quote": "Vendor may terminate this Agreement immediately if Customer violates Section 2.2(a)."
+   },
+   "bearer": {"clause": "10.3", "quote": "Vendor"},
+   "action": {"clause": "10.3", "quote": "terminate this Agreement immediately"},
+   "conditions": [{"clause": "10.3", "quote": "if Customer violates Section 2.2(a)"}]
+  },
+  {
+   "id": "n-10.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.4",
+    "quote": "If Customer terminates under Section 3.5 or 10.2, Vendor shall refund prepaid Fees for the unused period within twenty (20) days."
+   },
+   "bearer": {"clause": "10.4", "quote": "Vendor"},
+   "action": {"clause": "10.4", "quote": "refund prepaid Fees for the unused period"},
+   "conditions": [{"clause": "10.4", "quote": "If Customer terminates under Section 3.5 or 10.2"}],
+   "timing": [{"clause": "10.4", "quote": "within twenty (20) days"}]
+  },
+  {
+   "id": "n-11.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "11.1",
+    "quote": "No party may assign this Agreement without the consent of the others, except to a buyer of all of its business."
+   },
+   "bearer": {"clause": "11.1", "quote": "No party"},
+   "action": {"clause": "11.1", "quote": "assign this Agreement"},
+   "exceptions": [
+    {"clause": "11.1", "quote": "without the consent of the others"},
+    {"clause": "11.1", "quote": "except to a buyer of all of its business"}
+   ]
+  },
+  {
+   "id": "n-11.2-1",
+   "kind": "permission",
+   "at": {"clause": "11.2", "quote": "Vendor may use Customer’s name and logo in its customer list."},
+   "bearer": {"clause": "11.2", "quote": "Vendor"},
+   "action": {"clause": "11.2", "quote": "use Customer’s name and logo in its customer list"}
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-intro-1",
+   "relation": "on",
+   "date": "2025-05-15",
+   "at": {"clause": null, "quote": "May 15, 2025"}
+  },
+  {
+   "id": "d-1.5-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "1.5", "quote": "thirty (30) days from the invoice date"},
+   "trigger": {"clause": "1.5", "quote": "the invoice date"}
+  },
+  {
+   "id": "d-2.3-1",
+   "relation": "within",
+   "value": 24.0,
+   "unit": "hour",
+   "at": {
+    "clause": "2.3",
+    "quote": "within twenty-four (24) hours of learning that a credential has been compromised"
+   },
+   "trigger": {"clause": "2.3", "quote": "learning that a credential has been compromised"}
+  },
+  {
+   "id": "d-3.2-1",
+   "relation": "at_least_before",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "3.2", "quote": "at least five (5) business days in advance"}
+  },
+  {
+   "id": "d-3.3-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "hour",
+   "at": {"clause": "3.3", "quote": "within one (1) hour"}
+  },
+  {
+   "id": "d-3.3-2",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "business_day",
+   "at": {"clause": "3.3", "quote": "within two (2) business days"}
+  },
+  {
+   "id": "d-3.4-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "3.4", "quote": "within thirty (30) days after the end of the month concerned"},
+   "trigger": {"clause": "3.4", "quote": "the end of the month concerned"}
+  },
+  {
+   "id": "d-3.5-1",
+   "relation": "at_least_before",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "3.5", "quote": "ten (10) days’ notice"}
+  },
+  {
+   "id": "d-4.4-1",
+   "relation": "after",
+   "value": 15.0,
+   "unit": "day",
+   "at": {"clause": "4.4", "quote": "fifteen (15) days after Vendor sends a reminder"},
+   "trigger": {"clause": "4.4", "quote": "Vendor sends a reminder"}
+  },
+  {
+   "id": "d-4.5-1",
+   "relation": "at_least_before",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "4.5", "quote": "sixty (60) days’ prior notice"}
+  },
+  {
+   "id": "d-4.6-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "4.6", "quote": "within ten (10) days of Customer’s request"},
+   "trigger": {"clause": "4.6", "quote": "Customer’s request"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "within",
+   "value": 72.0,
+   "unit": "hour",
+   "at": {"clause": "5.2", "quote": "within seventy-two (72) hours after confirming it"},
+   "trigger": {"clause": "5.2", "quote": "confirming it"}
+  },
+  {
+   "id": "d-5.2-2",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "business_day",
+   "at": {"clause": "5.2", "quote": "within fifteen (15) business days"}
+  },
+  {
+   "id": "d-5.3-1",
+   "relation": "during",
+   "value": 45.0,
+   "unit": "day",
+   "at": {"clause": "5.3", "quote": "for forty-five (45) days"}
+  },
+  {
+   "id": "d-7.2-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "7.2", "quote": "within thirty (30) days of Customer’s report"},
+   "trigger": {"clause": "7.2", "quote": "Customer’s report"}
+  },
+  {
+   "id": "d-10.1-1",
+   "relation": "during",
+   "value": 24.0,
+   "unit": "month",
+   "at": {"clause": "10.1", "quote": "for twenty-four (24) months from the Effective Date"},
+   "trigger": {"clause": "10.1", "quote": "the Effective Date"}
+  },
+  {
+   "id": "d-10.1-2",
+   "relation": "during",
+   "value": 12.0,
+   "unit": "month",
+   "at": {"clause": "10.1", "quote": "twelve (12) months"}
+  },
+  {
+   "id": "d-10.1-3",
+   "relation": "at_least_before",
+   "value": 90.0,
+   "unit": "day",
+   "at": {"clause": "10.1", "quote": "at least ninety (90) days before the current period ends"},
+   "trigger": {"clause": "10.1", "quote": "the current period ends"}
+  },
+  {
+   "id": "d-10.2-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "10.2", "quote": "within thirty (30) days of written notice"},
+   "trigger": {"clause": "10.2", "quote": "written notice"}
+  },
+  {
+   "id": "d-10.4-1",
+   "relation": "within",
+   "value": 20.0,
+   "unit": "day",
+   "at": {"clause": "10.4", "quote": "within twenty (20) days"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-1.3-1",
+   "kind": "fixed",
+   "value": "9600",
+   "currency": "USD",
+   "per": "month",
+   "at": {"clause": "1.3", "quote": "$9,600 per month"}
+  },
+  {
+   "id": "a-3.1-1",
+   "kind": "floor",
+   "value": "99.5",
+   "at": {"clause": "3.1", "quote": "at least 99.5% of each calendar month"},
+   "base": {"clause": "3.1", "quote": "each calendar month"}
+  },
+  {
+   "id": "a-3.4-1",
+   "kind": "percent",
+   "value": "5",
+   "at": {"clause": "3.4", "quote": "five percent (5%) of the monthly Fees"},
+   "base": {"clause": "3.4", "quote": "the monthly Fees"}
+  },
+  {"id": "a-3.5-1", "kind": "floor", "value": "95", "at": {"clause": "3.5", "quote": "95%"}},
+  {
+   "id": "a-4.3-1",
+   "kind": "rate",
+   "value": "1",
+   "per": "month",
+   "at": {"clause": "4.3", "quote": "1% per month"}
+  },
+  {
+   "id": "a-4.5-1",
+   "kind": "cap",
+   "value": "4",
+   "at": {"clause": "4.5", "quote": "not more than four percent (4%)"}
+  },
+  {
+   "id": "a-5.2-1",
+   "kind": "rate",
+   "value": "2500",
+   "currency": "USD",
+   "per": "day",
+   "at": {"clause": "5.2", "quote": "$2,500 for each day of delay"}
+  },
+  {
+   "id": "a-9.1-1",
+   "kind": "cap",
+   "value": "100",
+   "at": {
+    "clause": "9.1",
+    "quote": "one hundred percent (100%) of the Fees paid in the twelve (12) months before the event"
+   },
+   "base": {"clause": "9.1", "quote": "the Fees paid in the twelve (12) months before the event"}
+  },
+  {
+   "id": "a-9.3-1",
+   "kind": "cap",
+   "value": "1500000",
+   "currency": "USD",
+   "at": {"clause": "9.3", "quote": "$1,500,000"}
+  }
+ ]
+}

@@ -1,8 +1,11 @@
 from datetime import datetime
+from decimal import Decimal
 from unittest.mock import patch
 
+import pytest
+
 from lexnlp.extract.all_locales import amounts, court_citations, dates
-from lexnlp.extract.all_locales.languages import Locale
+from lexnlp.extract.all_locales.languages import Locale, UnsupportedLocaleError
 
 
 def test_german_amount_dispatch_uses_named_arguments_in_the_right_order():
@@ -100,29 +103,8 @@ def test_german_date_dispatch_runs_with_default_options():
     assert annotations[0].text == text
 
 
-def test_all_locale_entry_point_preserves_english_fallback():
-    calls = []
-
-    def parse_amounts(*, text, extended_sources, float_digits):
-        calls.append((text, extended_sources, float_digits))
-        yield "amount"
-
-    with patch.dict(
-        amounts.ROUTINE_BY_LOCALE,
-        {"en": parse_amounts},
-        clear=True,
-    ):
-        result = list(
-            amounts.get_amount_annotations(
-                "fr-FR",
-                "dix",
-                extended_sources=False,
-                float_digits=2,
-            )
-        )
-
-    assert result == ["amount"]
-    assert calls == [("dix", False, 2)]
+def test_no_locale_means_english():
+    assert [a.value for a in amounts.get_amount_annotations("", "He paid 1,500.50 to them.")] == [Decimal("1500.50")]
 
 
 def test_court_citation_dispatch_defaults_language_from_locale():
@@ -142,22 +124,9 @@ def test_court_citation_dispatch_defaults_language_from_locale():
     assert calls == [("BStBl", "de")]
 
 
-def test_court_citation_dispatch_preserves_german_fallback():
-    calls = []
-
-    def parse_citations(text, language):
-        calls.append((text, language))
-        yield "citation"
-
-    with patch.dict(
-        court_citations.ROUTINE_BY_LOCALE,
-        {"de": parse_citations},
-        clear=True,
-    ):
-        result = list(court_citations.get_court_citation_annotations("fr-FR", "BStBl"))
-
-    assert result == ["citation"]
-    assert calls == [("BStBl", "de")]
+def test_court_citation_dispatch_raises_for_other_languages():
+    with pytest.raises(UnsupportedLocaleError, match="fr"):
+        list(court_citations.get_court_citation_annotations("fr-FR", "BStBl"))
 
 
 def test_german_amount_dispatch_does_not_swap_float_digits_and_sources():
@@ -195,19 +164,10 @@ def test_german_amount_dispatch_passes_arguments_by_name():
     assert seen == [("1.000,50 Euro", 4, True)]
 
 
-def test_unregistered_locale_falls_back_to_the_english_routine():
-    """A locale with no registered parser must still work.
-
-    The fallback routine is the English one, which wants a language string and
-    cannot subscript a Locale. Branching on the language code rather than on
-    the routine that was actually selected sent unregistered locales down the
-    non-English path and raised ``TypeError: 'Locale' object is not
-    subscriptable``.
-    """
+def test_unregistered_locale_raises_instead_of_reading_with_english_rules():
     for locale in ("fr", "it", "nl"):
-        found = [a.date for a in dates.get_date_annotations(locale, "The date is January 1, 2020.")]
-        assert found, f"{locale} produced no annotation"
-        assert found[0].year == 2020
+        with pytest.raises(UnsupportedLocaleError, match="Supported languages: de, en, es, pt"):
+            list(dates.get_date_annotations(locale, "The date is January 1, 2020."))
 
 
 def test_registered_non_english_locales_use_their_own_parser():

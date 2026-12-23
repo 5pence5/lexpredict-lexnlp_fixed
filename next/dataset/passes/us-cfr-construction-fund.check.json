@@ -1,0 +1,63 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 189,
+ "not_shown": [
+  "a31",
+  "a37",
+  "a38",
+  "a6",
+  "d10",
+  "n31",
+  "n37",
+  "n41",
+  "q10",
+  "r1",
+  "r21",
+  "r28",
+  "t1",
+  "t7"
+ ],
+ "disputed": {
+  "n13": {
+   "why": "\"Any other withdrawal ... shall be made only upon the prior written consent\" can be read as a ban without consent rather than a right.",
+   "should": "prohibition"
+  },
+  "n27": {
+   "why": "Later readers split on deadlines: [54]-[56] say how long Article 12 survives, not when payment is due / Periods in (D) say how long Article 12 survives, not when to pay / [53] keeps Article 12 in effect for these periods, so they limit this duty's life",
+   "should": "(none)"
+  },
+  "n29": {
+   "why": "Later readers split on deadlines: Only [51] times payment; [54]-[56] are survival periods of Article 12 / Only \"within the time limits\" times payment; other periods are Article survival / own time limit in [51], plus [53]-[56] periods for which all Article 12 continues",
+   "should": "\"within the time limits provided for in the rules and regulations\" [51]"
+  },
+  "n3": {
+   "why": "Later readers split on bearers: Mutual agreement is not a norm; only \"written notice by the Party\" gives a right / Mutual agreement gives both parties the right; notice adds the Party",
+   "should": "Party"
+  },
+  "q4": {
+   "why": "Later readers split on duty: [72] \"Obligating the assets in the Fund as a compensating balance\" names the duty in [37] / [69] is triggered by \"any substantial obligation under this Agreement\" not fulfilled",
+   "should": "n18"
+  },
+  "q9": {
+   "why": "Later readers split on duty: [72] \"Obligating the assets in the Fund as a compensating balance\" names the duty in [37] / [69] is triggered by \"any substantial obligation under this Agreement\" not fulfilled",
+   "should": "n18"
+  },
+  "q10": {
+   "why": "Later readers split on duty: [73] \"Failure to make deposits required in Schedule D\" names the duty in [29] / [69] is triggered by \"any substantial obligation\"; listed events are only examples",
+   "should": "n8"
+  },
+  "q5": {
+   "why": "Later readers split on duty: [73] \"Failure to make deposits required in Schedule D\" names the duty in [29] / [69] is triggered by \"any substantial obligation\"; listed events are only examples",
+   "should": "n8"
+  },
+  "q11": {
+   "why": "Later readers split on duty: [75] names failure to submit reports \"as provided in Article 9\" / [69] covers any substantial obligation; list \"shall not be limited to\" these",
+   "should": "cl:9"
+  },
+  "q6": {
+   "why": "Later readers split on duty: [75] names failure to submit reports \"as provided in Article 9\" / [69] covers any substantial obligation; list \"shall not be limited to\" these",
+   "should": "cl:9"
+  }
+ }
+}

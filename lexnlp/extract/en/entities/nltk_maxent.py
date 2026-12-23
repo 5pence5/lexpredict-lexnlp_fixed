@@ -18,20 +18,17 @@ __email__ = "support@contraxsuite.com"
 
 # pylint: disable=W0612
 
-import string
+import re
 from collections.abc import Generator
-
-import nltk
 
 from lexnlp.config.en.company_types import COMPANY_DESCRIPTIONS, COMPANY_TYPES
 from lexnlp.extract.common.annotations.company_annotation import CompanyAnnotation
+from lexnlp.extract.common.annotations.person_annotation import PersonAnnotation
+from lexnlp.extract.common.annotations.place_annotation import PlaceAnnotation
 from lexnlp.extract.common.entities.entity_banlist import BanListUsage
-from lexnlp.extract.en.entities.company_detector import VALID_PUNCTUATION, CompanyDetector
+from lexnlp.extract.en.entities.company_detector import CompanyDetector, get_source_sentences
 from lexnlp.extract.en.entities.nltk_re import RE_PARTY_AS
-from lexnlp.extract.en.utils import strip_unicode_punctuation
-from lexnlp.nlp.en.segments.sentences import get_sentence_list
-from lexnlp.nlp.en.tokens import get_token_list
-from lexnlp.utils.nltk_models import ne_chunk, pos_tag
+from lexnlp.extract.en.places import PlaceMention, find_places
 
 default_company_detector = CompanyDetector(COMPANY_TYPES, COMPANY_DESCRIPTIONS)
 
@@ -51,54 +48,55 @@ def get_company_annotations(
 
 def get_geopolitical(text, strict=False, return_source=False, window=2) -> Generator:
     """
-    Get GPEs from text
+    Get countries, regions and cities from text.
+
+    A town is joined with the state or country behind it, "Danville, California", unless ``strict`` is set.
+    ``window`` has no effect. ``get_place_annotations`` gives positions, countries and what each place is used for.
     """
-    # Iterate through sentences
-    for sentence in get_sentence_list(text):
-        # Tag sentence
-        sentence_pos = pos_tag(get_token_list(sentence))
+    places: list[tuple[int, int]] = []
+    last: PlaceMention | None = None
+    for place in find_places(text):
+        between = text[last.end : place.start] if last else ""
+        if (
+            not strict
+            and last
+            and last.kind in ("city", "region")
+            and _is_part_of(last, place)
+            and _PLACE_LINK(between)
+        ):
+            places[-1] = (places[-1][0], place.end)
+        else:
+            places.append((place.start, place.end))
+        last = place
+    names = [" ".join(text[start:end].split()) for start, end in places]
+    if return_source:
+        yield from zip(names, get_source_sentences(text, [start for start, _ in places]), strict=True)
+    else:
+        yield from names
 
-        # Iterate through chunks
-        gpes = []
-        last_gpe_pos = None
-        for i, chunk in enumerate(ne_chunk(sentence_pos)):
-            if isinstance(chunk, nltk.tree.Tree):
-                # Check label
-                if chunk.label() == "GPE":
-                    if not strict and last_gpe_pos is not None and (i - last_gpe_pos) < window:
-                        gpes[-1] += " " + " ".join([c[0] for c in chunk])
-                    else:
-                        gpes.append(" ".join([c[0] for c in chunk]))
-                    last_gpe_pos = i
-            elif not strict and last_gpe_pos is not None and (i - last_gpe_pos) < window:
-                if chunk[1] in ["NNP", "NNPS"]:
-                    gpes[-1] += " " + chunk[0]
-                    last_gpe_pos = i
-                elif chunk[1] in ["CC"] or chunk[0] in VALID_PUNCTUATION:
-                    if chunk[0].lower() in ["or"]:
-                        continue
-                    gpes[-1] += (" " if chunk[0].lower() in ["&", "and"] else "") + chunk[0]
-                    last_gpe_pos = i
-                else:
-                    last_gpe_pos = None
 
-        # Clean up names and yield
-        for gpe in gpes:
-            # Cleanup
-            gpe = gpe.strip()
-            if len(gpe) <= 2:
-                continue
+_PLACE_LINK = re.compile(r",?\s+").fullmatch
+_PLACE_SIZES = {"city": 0, "region": 1, "country": 2}
 
-            if gpe.lower().endswith(" and"):
-                gpe = gpe[0:-4]
-            elif gpe.endswith(" &"):
-                gpe = gpe[0:-2]
 
-            gpe = strip_unicode_punctuation(gpe).strip(string.punctuation).strip(string.whitespace)
-            if return_source:
-                yield gpe, sentence
-            else:
-                yield gpe
+def _is_part_of(place: PlaceMention, other: PlaceMention) -> bool:
+    return place.country == other.country and _PLACE_SIZES[place.kind] < _PLACE_SIZES[other.kind]
+
+
+def get_place_annotations(text: str) -> Generator[PlaceAnnotation]:
+    """
+    Get countries, regions and cities with their positions, their country and their role in the document.
+    """
+    for place in find_places(text):
+        yield PlaceAnnotation(
+            coords=(place.start, place.end),
+            text=place.text,
+            name=place.name,
+            kind=place.kind,
+            country=place.country or None,
+            region=place.region or None,
+            role=place.role,
+        )
 
 
 def get_companies(
@@ -119,6 +117,11 @@ def get_companies(
 
 def get_persons(text: str, strict=False, return_source=False, window=2) -> Generator:
     return default_company_detector.get_persons(text, strict, return_source, window)
+
+
+def get_person_annotations(text: str) -> Generator[PersonAnnotation]:
+    """Get people with their positions in the text."""
+    return default_company_detector.get_person_annotations(text)
 
 
 # pylint: disable=unused-argument

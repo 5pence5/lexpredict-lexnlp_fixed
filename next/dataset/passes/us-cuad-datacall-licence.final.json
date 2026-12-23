@@ -1,0 +1,1377 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "PURPOSE OF THE AGREEMENT",
+   "at": "8|1 PURPOSE OF THE AGREEMENT"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "OBLIGATIONS OF LICENSOR",
+   "at": "11|2 OBLIGATIONS OF LICENSOR"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "OBLIGATIONS OF PLAN_B",
+   "at": "15|3 OBLIGATIONS OF PLAN_B"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "REVENUES",
+   "at": "23|4 REVENUES"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": "26|5 INTELLECTUAL PROPERTY RIGHTS"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "CONFIDENTIALITY",
+   "at": "31|6 CONFIDENTIALITY"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "TERM OF THE AGREEMENT AND TERMINATION",
+   "at": "40|7 TERM OF THE AGREEMENT AND TERMINATION"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "MISCELLANEOUS",
+   "at": "48|8 MISCELLANEOUS"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "SEVERABILITY",
+   "at": "53|9 SEVERABILITY"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "GOVERNING LAW AND VENUE",
+   "at": "55|10 GOVERNING LAW AND VENUE"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "9|1.1 The purpose"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": "10|1.2 End User"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "12|2.1 LICENSOR"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "13|2.2 LICENSOR"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": "14|2.3 LICENSOR"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "16|3.1 plan_b"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": "17|3.2 plan_b"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": "18|3.3 plan_b"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": "19|3.4 LICENSOR"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "24|4.1 plan_b"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "25|4.2 All shares"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": "27|5.1 LICENSOR"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": "28|5.2 In the"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": "29|5.3 LICENSOR"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": "30|5.4 LICENSOR"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": "32|6.1 Each Party"
+  },
+  {
+   "id": "c6.1.1",
+   "label": "6.1.1",
+   "parent": "c6.1",
+   "at": "34|6.1.1 is generally"
+  },
+  {
+   "id": "c6.1.2",
+   "label": "6.1.2",
+   "parent": "c6.1",
+   "at": "35|6.1.2 the receiving"
+  },
+  {
+   "id": "c6.1.3",
+   "label": "6.1.3",
+   "parent": "c6.1",
+   "at": "36|6.1.3 was in"
+  },
+  {
+   "id": "c6.1.4",
+   "label": "6.1.4",
+   "parent": "c6.1",
+   "at": "37|6.1.4 the receiving"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": "38|6.2 Each Party"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": "39|6.3 The rights"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": "42|7.1 Unless"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": "44|7.2 Either"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": "45|7.3 Either"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "parent": "c7",
+   "at": "46|7.4 Upon"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "parent": "c7",
+   "at": "47|7.5 After"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": "49|8.1 The Parties"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": "50|8.2 Neither"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": "51|8.3 Any"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "parent": "c8",
+   "at": "52|8.4 All"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": "54|9.1 In the"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": "56|10.1 This"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": "57|10.2 This"
+  },
+  {
+   "id": "cA1",
+   "label": "APPENDIX I",
+   "at": "69|APPENDIX I"
+  },
+  {
+   "id": "cA1.1",
+   "label": "APPENDIX I, 1",
+   "heading": "CONTACT PLAN_B MEDIA AG",
+   "parent": "cA1",
+   "at": "70|1. CONTACT PLAN_B MEDIA AG"
+  },
+  {
+   "id": "cA1.2",
+   "label": "APPENDIX I, 2",
+   "heading": "CONTACT LICENSOR",
+   "parent": "cA1",
+   "at": "75|2 CONTACT LICENSOR"
+  },
+  {
+   "id": "cA1.3",
+   "label": "APPENDIX I, 3",
+   "heading": "CONTACT LICENSOR AGENT (IF APPLICABLE)",
+   "parent": "cA1",
+   "at": "80|3 CONTACT LICENSOR AGENT (IF APPLICABLE)"
+  },
+  {
+   "id": "cA1.4",
+   "label": "APPENDIX I, 4",
+   "heading": "BANK ACCOUNT LICENSOR",
+   "parent": "cA1",
+   "at": "85|4 BANK ACCOUNT LICENSOR"
+  },
+  {
+   "id": "cA2",
+   "label": "APPENDIX 2",
+   "at": "90|APPENDIX 2"
+  },
+  {
+   "id": "cA2.1",
+   "label": "APPENDIX 2, 1",
+   "heading": "CONTENT, SHARE & TERRITORY",
+   "parent": "cA2",
+   "at": "91|1 CONTENT, SHARE & TERRITORY"
+  },
+  {
+   "id": "cA2.2",
+   "label": "APPENDIX 2, 2",
+   "heading": "TERMS",
+   "parent": "cA2",
+   "at": "97|2 TERMS"
+  },
+  {
+   "id": "cA2.3",
+   "label": "APPENDIX 2, 3",
+   "heading": "PAYMENTS AND REPORTS TO LICENSOR",
+   "parent": "cA2",
+   "at": "102|3 PAYMENTS AND REPORTS TO LICENSOR"
+  },
+  {
+   "id": "cA2.4",
+   "label": "APPENDIX 2, 4",
+   "heading": "EXCLUSIVITY COPYRIGHT",
+   "parent": "cA2",
+   "at": "105|4 EXCLUSIVITY COPYRIGHT"
+  },
+  {
+   "id": "cA2.1.1",
+   "label": "APPENDIX 2, 1.1",
+   "heading": "Contract name",
+   "parent": "cA2.1",
+   "at": "92|1.1 Contract name"
+  },
+  {
+   "id": "cA2.2.1",
+   "label": "APPENDIX 2, 2.1",
+   "heading": "Contract start",
+   "parent": "cA2.2",
+   "at": "98|2.1 Contract start:"
+  },
+  {
+   "id": "cA2.2.2",
+   "label": "APPENDIX 2, 2.2",
+   "heading": "Contract end",
+   "parent": "cA2.2",
+   "at": "99|2.2 Contract end:"
+  },
+  {
+   "id": "cA2.2.3",
+   "label": "APPENDIX 2, 2.3",
+   "heading": "Commercial distribution possible from",
+   "parent": "cA2.2",
+   "at": "100|2.3 Commercial distribution possible from:"
+  },
+  {
+   "id": "cA2.2.4",
+   "label": "APPENDIX 2, 2.4",
+   "heading": "Sell-off period",
+   "parent": "cA2.2",
+   "at": "101|2.4 Sell-off period:"
+  },
+  {
+   "id": "cA2.3.1",
+   "label": "APPENDIX 2, 3.1",
+   "heading": "Reporting",
+   "parent": "cA2.3",
+   "at": "103|3.1 Reporting:"
+  },
+  {
+   "id": "cA2.3.2",
+   "label": "APPENDIX 2, 3.2",
+   "heading": "Payment terms",
+   "parent": "cA2.3",
+   "at": "104|3.2 Payment terms:"
+  },
+  {
+   "id": "cA2.4.1",
+   "label": "APPENDIX 2, 4.1",
+   "heading": "Content exclusive",
+   "parent": "cA2.4",
+   "at": "106|4.1 Content exclusive:"
+  },
+  {
+   "id": "cA2.4.2",
+   "label": "APPENDIX 2, 4.2",
+   "heading": "Copyright",
+   "parent": "cA2.4",
+   "at": "107|4.2 Copyright:"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Data Call Technologies, Inc.",
+   "kind": "company",
+   "role": "Licensor",
+   "aliases": [
+    "Licensor",
+    "LICENSOR",
+    "DATA CALL TECHNOLOGIES"
+   ],
+   "at": "4|Data Call Technologies, Inc.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "PLAN_B MEDIA AG",
+   "kind": "company",
+   "role": "plan_b",
+   "aliases": [
+    "plan_b",
+    "PLAN_B",
+    "Licensee"
+   ],
+   "at": "7|PLAN_B MEDIA AG",
+   "note": "'Licensee' in clause 5.3 can only mean plan_b.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5|Licensor",
+   "meaning": "4|Data Call Technologies, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "7|plan_b",
+   "meaning": "7|PLAN_B MEDIA AG",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "9#2|Agreement",
+   "meaning": "9|content distribution Agreement"
+  },
+  {
+   "id": "d4",
+   "term": "9#2|Content",
+   "meaning": "9#1|as set forth in APPENDIX 2"
+  },
+  {
+   "id": "d5",
+   "term": "9|Territory",
+   "meaning": "9#2|as set forth in APPENDIX 2"
+  },
+  {
+   "id": "d6",
+   "term": "10|End User",
+   "meaning": "10|any third Party receiving Content >> non- commercial use"
+  },
+  {
+   "id": "d7",
+   "term": "24|REVENUES",
+   "meaning": "24|a share of its revenues as set forth in APPENDIX 2"
+  },
+  {
+   "id": "d8",
+   "term": "29|TRADEMARKS",
+   "meaning": "29|the trademarks, trade names, or logos relating to Content"
+  },
+  {
+   "id": "d9",
+   "term": "42|Initial Term",
+   "meaning": "42|twenty-four (24) months with the effective date"
+  },
+  {
+   "id": "d10",
+   "term": "47|sell-off period",
+   "meaning": "47|defined in APPENDIX 2",
+   "note": "Appendix 2 item 2.4 gives 3 months after termination."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "12|unless separately agreed between the Parties"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "20|In the event that any such audit reveals >> covered by the audit"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "33|not be applied to material and information >> independently developed without using material or information received from the other Party",
+   "note": "One exception with four alternatives, 6.1.1 to 6.1.4."
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "38|upon termination of this Agreement or when >> stated in this Agreement"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "38|unless the Parties separately agree on destruction of such material"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "44|if the other Party is materially in breach of the terms of this Agreement"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "44|If the breach of contract is capable of being remedied"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "44|provided that the Party in breach >> by the other Party",
+   "note": "Applies only where the breach can be remedied."
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "45|if it becomes evident >> cancellation of this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "46|Upon termination or cancellation of this Agreement"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "50|without the prior written consent of the other Party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "12|14 days"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "6",
+   "unit": "week",
+   "role": "deadline",
+   "at": "18|6 weeks"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": "21|9/18/2006",
+   "note": "Page footer naming the filing the text came from."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": "41|9/18/2006",
+   "note": "Page footer naming the filing the text came from."
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": "59|9/18/2006",
+   "note": "Page footer naming the filing the text came from."
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": "88|9/18/2006",
+   "note": "Page footer naming the filing the text came from."
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": "108|9/18/2006",
+   "note": "Page footer naming the filing the text came from."
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "39|2 years",
+   "note": "How long confidentiality lasts after the end."
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "24",
+   "unit": "month",
+   "role": "term",
+   "at": "42|twenty-four (24) months"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "0.5",
+   "unit": "year",
+   "role": "renewal",
+   "at": "43|half a year"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": "43|60 days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "44|thirty (30) days"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2006-03-24",
+   "role": "signature",
+   "at": "60#1|03/24/06"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2006-03-24",
+   "role": "signature",
+   "at": "60#2|03/24/06"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2006-03-23",
+   "role": "signature",
+   "at": "65|3/23/06"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": "65#3|_____________________________",
+   "note": "Blank date line in the unused second column."
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "24",
+   "unit": "month",
+   "role": "term",
+   "at": "96|24 months"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2006-04-01",
+   "role": "effective",
+   "at": "98|04-01-06",
+   "note": "Read month first, as in the signature dates."
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "value": "2008-04-01",
+   "role": "expiry",
+   "at": "99|04-01-08",
+   "note": "Read month first."
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "101|3 months"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "103|30 days"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "104|30 days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": "12|signing of this Agreement",
+   "at": "12|within 14 days after the signing of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": "14|term of this Agreement",
+   "at": "14|for the term of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "18|end of a quarter",
+   "at": "18|within 6 weeks of the end of a quarter"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t23"
+   ],
+   "anchor": "103|end of quarter",
+   "at": "103|30 days after end of quarter",
+   "note": "Differs from the 6 weeks in clause 3.3."
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "20|immediately"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": "22|during normal business hours"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t24"
+   ],
+   "anchor": "104|receipt of invoice",
+   "at": "104|30 days after receipt of invoice"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "38|promptly",
+   "note": "Runs from the end of the Agreement or of the need for the material."
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "44|written notice by the other Party",
+   "at": "44|within thirty (30) days of the written notice by the other Party",
+   "note": "Time to put the breach right before the right to cancel can be used."
+  },
+  {
+   "id": "l10",
+   "relation": "before",
+   "anchor": "45|date of its fulfillment",
+   "at": "45|prior to the date of its fulfillment"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t11"
+   ],
+   "anchor": "43|end of such period",
+   "at": "43|at least 60 days prior to end of such period"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t8"
+   ],
+   "anchor": "39|any termination or cancellation of this Agreement",
+   "at": "39|for 2 years",
+   "note": "How long the confidentiality duties last after the end."
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "20|ten (10) percent",
+   "value": "10",
+   "role": "minimum underpayment",
+   "base": "20|total amount of payments for the period covered by the audit"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "22|full value of the underpaid or under-reported fees",
+   "role": "underpayment"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": "96|45%",
+   "value": "45",
+   "role": "revenue share",
+   "base": "24|its revenues"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "12|shall",
+   "action": "12|make a first delivery of Content to plan_b",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "13|shall",
+   "action": "13|deliver Content according to the specifications >> in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "14|grants",
+   "action": "14|produce, market and distribute Content >> partner's platform",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "16|will",
+   "action": "16|distribute Content to End Users in the Territory through its distribution channels",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|use reasonable commercial efforts >> with its customers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "18#1|shall",
+   "action": "18|provide LICENSOR with a detailed written record >> distribution channel",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "18#2|shall",
+   "action": "18|be provided to LICENSOR in electronic format",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "Adds the format of the record, so kept as its own norm."
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "19|shall have the right to",
+   "action": "19|use a certified public accountant >> terms of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "20#1|shall",
+   "action": "20|bear the cost of the audit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "20#2|shall",
+   "action": "20|pay to LICENSOR >> under-reported fees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a2",
+    "a1"
+   ],
+   "note": "'In any event' may mean this applies below ten percent too. A page footer falls inside the action."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|normally be conducted during normal business hours at plan_b's premises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|pay LICENSOR a share of its revenues as set forth in APPENDIX 2",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "29|grants",
+   "action": "29|produce, use, distribute, promote and publicly display the Content >> marketing purposes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "29|shall have the right to",
+   "action": "29|use the trademarks, trade names, or logos relating to Content",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "30|indemnifies and holds harmless plan_b >> rights of a third Party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Present tense promise with no separate trigger word."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|pay all damages awarded in a trial to a third Party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|keep in confidence all material and information >> understood to be confidential",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "32|may not",
+   "action": "32|use such material or information for any other purposes than those set forth in this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|cease using confidential material and information received from the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|return the material in question (including all copies thereof)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "44|shall be entitled to",
+   "action": "44|cancel this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "45|may",
+   "action": "45|cancel this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "46|shall",
+   "action": "46|cease to use Content for any purpose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "46|shall",
+   "action": "46|delete Content from any files and data storage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": "50|Neither Party shall",
+   "action": "50|assign or transfer >> granted herein",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "52|will",
+   "action": "52|be made to Licensor in United States dollars",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "56#2|shall",
+   "action": "56|exclusive jurisdiction >> in connection with this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "An agreed place for disputes, so a duty on both."
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "action": "43|provides the other party with written notification of termination of the letter Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "The right to stop the automatic extension."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "9#1|APPENDIX 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "9#2|APPENDIX 2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "14|appendix 2"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "24|APPENDIX 2"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "39|this section"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "42|the Appendix",
+   "note": "Does not say which. Only Appendix 2 deals with the term."
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "47|APPENDIX 2"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n9",
+   "at": "20|plan_b has underpaid fees >> covered by the audit"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n10",
+   "at": "20|plan_b has underpaid fees >> covered by the audit"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n21",
+   "at": "44|the other Party is materially in breach of the terms of this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n22",
+   "at": "45|the other Party will commit a breach of contract",
+   "note": "A breach that is expected, not yet made."
+  }
+ ],
+ "end": "58#1|PLAN_B MEDIA AG",
+ "notes": "The sell-off period (7.5 and Appendix 2 item 2.4) gives nobody an express duty or right, so there is no norm for it, though it sits awkwardly with the duty in 7.4 to stop using Content. Names of content feeds such as 48-Hour Forecast are not durations. The audit cost and damages awarded at trial are named without a sum or a way to work one out, so they are not amounts."
+}

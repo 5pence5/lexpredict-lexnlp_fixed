@@ -1,0 +1,172 @@
+{
+ "clauses": [
+  {
+   "id": "cASSIGNMENT",
+   "label": "ASSIGNMENT",
+   "at": "8|ASSIGNMENT"
+  },
+  {
+   "id": "cSchedule A",
+   "label": "Schedule A",
+   "at": "28|SCHEDULE A"
+  },
+  {
+   "id": "cSchedule B",
+   "label": "Schedule B",
+   "at": "30|SCHEDULE B"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "NMS COMMUNICATIONS CORP.",
+   "kind": "company",
+   "at": "4|NMS COMMUNICATIONS CORP.",
+   "role": "Seller",
+   "aliases": [
+    "Seller",
+    "NMS Communications Corporation"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "VERSO BACKHAUL SOLUTIONS, INC.",
+   "kind": "company",
+   "at": "4|VERSO BACKHAUL SOLUTIONS, INC.",
+   "role": "Backhaul",
+   "aliases": [
+    "Backhaul"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Verso Technologies, Inc.",
+   "kind": "company",
+   "at": "6|Verso Technologies, Inc.",
+   "role": "Buyer",
+   "aliases": [
+    "Buyer",
+    "Verso Technologies"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|Intellectual Property Agreement",
+   "meaning": "4|INTELLECTUAL PROPERTY AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "4|Seller",
+   "meaning": "4|NMS COMMUNICATIONS CORP.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|Backhaul",
+   "meaning": "4|VERSO BACKHAUL SOLUTIONS, INC.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "6#1|Buyer",
+   "meaning": "6|Verso Technologies, Inc.",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "6#2|Asset Purchase Agreement",
+   "meaning": "6|that certain Asset Purchase Agreement, dated as of the date hereof"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "10|upon the reasonable written request of Backhaul or Buyer"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "4|December 20, 2007",
+   "role": "agreement",
+   "value": "2007-12-20"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "22|20th day of December, 2007",
+   "role": "signature",
+   "value": "2007-12-20"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": "23|November 1, 2013",
+   "role": "expiry",
+   "value": "2013-11-01"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": "26|20th day of December, 2007",
+   "role": "signature",
+   "value": "2007-12-20"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": "27|Aug. 10, 2010",
+   "role": "expiry",
+   "value": "2010-08-10"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "10|forthwith upon the reasonable written request of Backhaul or Buyer",
+   "anchor": "10|reasonable written request of Backhaul or Buyer"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "10|covenants and agrees",
+   "action": "10|do, execute, acknowledge and deliver >> under the Assigned Intellectual Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "At Backhaul's cost and expense. 'Forthwith' is taken with 'from time to time ... upon request'."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "9|Schedules A and B",
+   "targets": [
+    "cSchedule A",
+    "cSchedule B"
+   ],
+   "relation": "refers_to"
+  }
+ ],
+ "consequences": [],
+ "end": "18|IN WITNESS",
+ "notes": "The transfer in unit 9 is a present assignment, so it is not labelled as a norm."
+}

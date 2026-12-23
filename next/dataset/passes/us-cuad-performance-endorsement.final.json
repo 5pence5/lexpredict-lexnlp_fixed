@@ -1,0 +1,2831 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "16|1. Definitions",
+   "heading": "Definitions"
+  },
+  {
+   "id": "c1.a",
+   "label": "1.a",
+   "at": "17|a. ",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.b",
+   "label": "1.b",
+   "at": "18|b. ",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.c",
+   "label": "1.c",
+   "at": "19|c. ",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.d",
+   "label": "1.d",
+   "at": "20|d. ",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.f",
+   "label": "1.f",
+   "at": "21|f. ",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.g",
+   "label": "1.g",
+   "at": "24|g. ",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "25|2. Term",
+   "heading": "Term"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "26|3. Grant",
+   "heading": "Grant of License and Exclusivity"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "30|4. Retention",
+   "heading": "Retention of Rights"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "31|5. Appearances",
+   "heading": "Appearances"
+  },
+  {
+   "id": "c5.a",
+   "label": "5.a",
+   "at": "32|a. Production",
+   "heading": "Production Appearances",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.a.i",
+   "label": "5.a.i",
+   "at": "33|i. Contract",
+   "heading": "Contract Year 2011",
+   "parent": "c5.a"
+  },
+  {
+   "id": "c5.a.i(1)",
+   "label": "5.a.i(1)",
+   "at": "34|(1) one 30-minute",
+   "parent": "c5.a.i"
+  },
+  {
+   "id": "c5.a.i(2)",
+   "label": "5.a.i(2)",
+   "at": "34|(2) one 30-second",
+   "parent": "c5.a.i"
+  },
+  {
+   "id": "c5.a.i(3)",
+   "label": "5.a.i(3)",
+   "at": "34|(3) one demonstration",
+   "parent": "c5.a.i"
+  },
+  {
+   "id": "c5.a.i(4)",
+   "label": "5.a.i(4)",
+   "at": "34|(4) product testimonials",
+   "parent": "c5.a.i"
+  },
+  {
+   "id": "c5.a.i(5)",
+   "label": "5.a.i(5)",
+   "at": "34|(5) still photographs",
+   "parent": "c5.a.i"
+  },
+  {
+   "id": "c5.a.ii",
+   "label": "5.a.ii",
+   "at": "36|ii. Contract",
+   "heading": "Contract Year 2012",
+   "parent": "c5.a"
+  },
+  {
+   "id": "c5.b",
+   "label": "5.b",
+   "at": "41|b. Additional",
+   "heading": "Additional Production/Promotional Appearances",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.c",
+   "label": "5.c",
+   "at": "44|c. Voice",
+   "heading": "Voice-Over Appearances",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.d",
+   "label": "5.d",
+   "at": "45|d. Promotional",
+   "heading": "Promotional Appearance",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.e",
+   "label": "5.e",
+   "at": "46|e. Promotion",
+   "heading": "Promotion/Media Activities",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.f",
+   "label": "5.f",
+   "at": "47|f. Expenses",
+   "heading": "Expenses",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.g",
+   "label": "5.g",
+   "at": "49|g. Scheduling",
+   "heading": "Scheduling",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "50|6. Use",
+   "heading": "Use of F2 Wedges/Using F2 Golf Bag"
+  },
+  {
+   "id": "c6.a",
+   "label": "6.a",
+   "at": "51|a. Wedges",
+   "heading": "Wedges",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.b",
+   "label": "6.b",
+   "at": "56|b. Golf",
+   "heading": "Golf Bag",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.c",
+   "label": "6.c",
+   "at": "57|c. Irons",
+   "heading": "Irons, Woods, Putter",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "58|7. Compensation",
+   "heading": "Compensation"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "at": "58|a. Guaranteed",
+   "heading": "Guaranteed Service Fee and Marketing Retainer",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.a(i)",
+   "label": "7.a(i)",
+   "at": "59|(i) ",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(ii)",
+   "label": "7.a(ii)",
+   "at": "59|(ii) ",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(iii)",
+   "label": "7.a(iii)",
+   "at": "59|(iii) ",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(i)_(alternative)",
+   "label": "7.a(i) (alternative)",
+   "at": "60|(i) ",
+   "parent": "c7.a",
+   "note": "The contract prints this number twice under 7.a. This is the Contract Year 2012 list"
+  },
+  {
+   "id": "c7.a(ii)_(alternative)",
+   "label": "7.a(ii) (alternative)",
+   "at": "60|(ii) ",
+   "parent": "c7.a",
+   "note": "The contract prints this number twice under 7.a. This is the Contract Year 2012 list"
+  },
+  {
+   "id": "c7.a(iii)_(alternative)",
+   "label": "7.a(iii) (alternative)",
+   "at": "60|(iii) ",
+   "parent": "c7.a",
+   "note": "The contract prints this number twice under 7.a. This is the Contract Year 2012 list"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "at": "61|b. Royalties",
+   "heading": "Royalties",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "at": "62|c. Payment",
+   "heading": "Payment of Royalties/Statement of Accounts",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.c(i)",
+   "label": "7.c(i)",
+   "at": "62|(i) Company",
+   "parent": "c7.c"
+  },
+  {
+   "id": "c7.c(ii)",
+   "label": "7.c(ii)",
+   "at": "64|(ii) Company",
+   "parent": "c7.c"
+  },
+  {
+   "id": "c7.d",
+   "label": "7.d",
+   "at": "70|d. Additional",
+   "heading": "Additional Production/Promotional Appearances Fee",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.e",
+   "label": "7.e",
+   "at": "72|e. Form",
+   "heading": "Form of Payment",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.f",
+   "label": "7.f",
+   "at": "73|f. Late",
+   "heading": "Late Payments",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.g",
+   "label": "7.g",
+   "at": "74|g. Supply",
+   "heading": "Supply of Endorsed Products",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "75|8. Approval",
+   "heading": "Approval of Advertising"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "at": "75|a. Company",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "at": "81|b. Should",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.c",
+   "label": "8.c",
+   "at": "82|c. Company",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "85|9. Ownership",
+   "heading": "Ownership"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "87|10. SAG",
+   "heading": "SAG and/or AFTRA"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "89|11. Standards",
+   "heading": "Standards"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "90|12. Event",
+   "heading": "Event of Default"
+  },
+  {
+   "id": "c12.a",
+   "label": "12.a",
+   "at": "90|a. It",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.a.i",
+   "label": "12.a.i",
+   "at": "90|i) North",
+   "parent": "c12.a"
+  },
+  {
+   "id": "c12.a.ii",
+   "label": "12.a.ii",
+   "at": "90|ii) North",
+   "parent": "c12.a"
+  },
+  {
+   "id": "c12.b",
+   "label": "12.b",
+   "at": "94|b. It",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.b.i",
+   "label": "12.b.i",
+   "at": "94|i) Company",
+   "parent": "c12.b"
+  },
+  {
+   "id": "c12.b.ii",
+   "label": "12.b.ii",
+   "at": "94|ii) Company",
+   "parent": "c12.b"
+  },
+  {
+   "id": "c12.b.iii",
+   "label": "12.b.iii",
+   "at": "94|iii) Company",
+   "parent": "c12.b"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "95|13. Termination",
+   "heading": "Termination/Remedies"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "97|14. Company's",
+   "heading": "Company's Debts"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "98|15. Indemnification",
+   "heading": "Indemnification"
+  },
+  {
+   "id": "c15.a",
+   "label": "15.a",
+   "at": "98|a Any claim",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.b",
+   "label": "15.b",
+   "at": "98|b.",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.c",
+   "label": "15.c",
+   "at": "99|c. Any",
+   "parent": "c15"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "100|16. Insurance",
+   "heading": "Insurance"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "103|17. Waiver",
+   "heading": "Waiver"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "106|18. Notices",
+   "heading": "Notices"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "108|19. Assignment",
+   "heading": "Assignment"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "109|20. Independent Contractor",
+   "heading": "Independent Contractor"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "110|21. Joint Venture",
+   "heading": "Joint Venture"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "at": "111|22. Governing Law",
+   "heading": "Governing Law"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "at": "112|23. Entire Agreement",
+   "heading": "Entire Agreement"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "at": "113|24. Amendments",
+   "heading": "Amendments"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "at": "116|25. Authority",
+   "heading": "Authority"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "at": "117|26. Severability",
+   "heading": "Severability"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "at": "118|27. Compliance with Laws",
+   "heading": "Compliance with Laws"
+  },
+  {
+   "id": "c28",
+   "label": "28",
+   "at": "119|28. Attorney's Fees and Costs",
+   "heading": "Attorney's Fees and Costs"
+  },
+  {
+   "id": "c29",
+   "label": "29",
+   "at": "120|29. Force Majeure",
+   "heading": "Force Majeure"
+  },
+  {
+   "id": "c30",
+   "label": "30",
+   "at": "122|30. Confidentiality",
+   "heading": "Confidentiality"
+  },
+  {
+   "id": "c31",
+   "label": "31",
+   "at": "123|31. Counterparts",
+   "heading": "Counterparts"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Golfers Incorporated",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "GOLFERS INCORPORATED"
+   ],
+   "at": "12|Golfers Incorporated",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Andy North",
+   "kind": "person",
+   "role": "North",
+   "aliases": [
+    "North",
+    "ANDY NORTH"
+   ],
+   "at": "13|Andy North",
+   "note": "Fidelity Sports Group, LLC is only North's agent and payee, so it is not a party of its own",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "12|Agreement",
+   "meaning": "12|THIS ENDORSEMENT AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "13|Company",
+   "meaning": "12|Golfers Incorporated",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "13#2|North",
+   "meaning": "13|Andy North",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "14#1|Product",
+   "meaning": "14|F2 Golf Clubs"
+  },
+  {
+   "id": "d5",
+   "term": "17|Contract Period",
+   "meaning": "17|that period of time from February 21, 2011 through December 31, 2012"
+  },
+  {
+   "id": "d6",
+   "term": "18#1|Contract Year",
+   "meaning": "18|the specific period of time >> (1/1/12- 12/31/12)"
+  },
+  {
+   "id": "d7",
+   "term": "19|Contract Territory",
+   "meaning": "19|the world"
+  },
+  {
+   "id": "d8",
+   "term": "20|North's Likeness",
+   "meaning": "20|North's name, image >> and persona"
+  },
+  {
+   "id": "d9",
+   "term": "21|North's Endorsement",
+   "meaning": "21|North's public statements and comments about Company's Product"
+  },
+  {
+   "id": "d10",
+   "term": "24|Endorsed Product(s)",
+   "meaning": "24|Company's irons, woods, wedges and putters"
+  },
+  {
+   "id": "d11",
+   "term": "25#2|Term",
+   "meaning": "25|the Contract Period"
+  },
+  {
+   "id": "d12",
+   "term": "26|Advertising Materials",
+   "meaning": "26|all reasonable forms of advertising including >> demonstration video"
+  },
+  {
+   "id": "d13",
+   "term": "34|Production Appearance",
+   "meaning": "34|one 30-minute infomercial >> advertisements and packaging",
+   "note": "The label follows a list of what the appearance is to produce"
+  },
+  {
+   "id": "d14",
+   "term": "41#3|Additional Production/Promotional Appearances",
+   "meaning": "41#2|Additional Production/Promotional Appearances"
+  },
+  {
+   "id": "d15",
+   "term": "51|Public Events",
+   "meaning": "51|competing professionally >> golf clubs at such events"
+  },
+  {
+   "id": "d16",
+   "term": "58|Guaranteed Fee",
+   "meaning": "58|a non-refundable Guaranteed Service Fee and Marketing Retainer"
+  },
+  {
+   "id": "d17",
+   "term": "61#2|Royalties",
+   "meaning": "61|a one percent (1%) royalty >> all Company Products"
+  },
+  {
+   "id": "d18",
+   "term": "87#2|SAG",
+   "meaning": "87|the Screen Actors Guild"
+  },
+  {
+   "id": "d19",
+   "term": "87#2|AFTRA",
+   "meaning": "87|the American Federation of Television and Radio Artists"
+  },
+  {
+   "id": "d20",
+   "term": "98|Claims",
+   "meaning": "98|any and all claims, suits >> appellate court levels"
+  },
+  {
+   "id": "d21",
+   "term": "121|Force Majeure",
+   "meaning": "121|war, civil unrest >> injury and/or emergency"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "28|Upon the expiration or termination of this Agreement"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "28|except for Endorsed Product >> retail distribution"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "29|upon the expiration or termination of this Agreement"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "41|If requested by Company"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "42|Should Company request >> agrees to appear"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "44|If requested by Company"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "45|If requested by Company"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "46|when North is being interviewed >> as defined below"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "47|If travel is necessary >> set forth in this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "51|when competing professionally >> golf clubs at such events"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "65|on reasonable notice"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "66|unless an inspection shows >> any quarterly period"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "66|an inspection shows >> any quarterly period",
+   "note": "Picked up by 'in which event'"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "70|should Company request for North >> Promotional Appearances"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "72|If by wire transfer"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "73|Amounts not received within >> due dates",
+   "note": "No opening word"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "75|unless and until all Advertising Materials >> approved by North"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "76|if the same is not disapproved >> receipt thereof"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "77|if it is disapproved"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "81|Should Company utilize stock photographs of North"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "83|Should the Advertising Materials be approved >> above"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "86|subject to North's approval as set forth in section 8 above"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "87|In the event of any of the Advertising >> a member thereof"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "95|upon the occurrence of an event of default by the other party",
+   "note": "Any of the events in clause 12 will do"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "90|if i) North shall materially breach >> Company to North"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "90|ii) North shall be indicted >> to the Company"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "94|if i) Company fails to pay >> this Agreement"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "94|ii) Company is adjudicated as insolvent or declares bankruptcy"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "94|iii) Company shall materially breach >> North to Company"
+  },
+  {
+   "id": "x30",
+   "kind": "exception",
+   "at": "108|without the prior written consent of the other party"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "120|In the event any of the appearances >> defined below"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": "122|other than its attorneys, accountants, or as required by law"
+  },
+  {
+   "id": "x34",
+   "kind": "exception",
+   "at": "78|until it has written approval from North"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "effective",
+   "at": "2|February 21, 2011"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "3|9/9/2011"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "11|9/9/2011"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "23|9/9/2011"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "40|9/9/2011"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "53|9/9/2011"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "68|9/9/2011"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "80|9/9/2011"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "92|9/9/2011"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "105|9/9/2011"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "115|9/9/2011"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "125|9/9/2011"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": "131|9/9/2011"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "effective",
+   "at": "12|21s t day of February 2011"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "effective",
+   "at": "17|February 21, 2011"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2012-12-31",
+   "role": "expiry",
+   "at": "17|December 31, 2012"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "period",
+   "at": "18|2/21/11"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "2011-12-31",
+   "role": "period",
+   "at": "18|12/31/11"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2012-01-01",
+   "role": "period",
+   "at": "18|1/1/12"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2012-12-31",
+   "role": "period",
+   "at": "18|12/31/12"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "value": "2011-02-22",
+   "role": "deadline",
+   "at": "35#1|February 22",
+   "note": "Shares the year printed after the second date"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "value": "2011-02-23",
+   "role": "deadline",
+   "at": "35|23, 2011"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "value": "9",
+   "unit": "hour",
+   "role": "period",
+   "at": "35|nine (9) hours"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "role": "other",
+   "at": "35|February 22nd",
+   "note": "No year printed"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "value": "5",
+   "unit": "hour",
+   "role": "period",
+   "at": "35|five (5) hours"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "role": "other",
+   "at": "35|February 23rd",
+   "note": "No year printed"
+  },
+  {
+   "id": "t29",
+   "kind": "duration",
+   "value": "9",
+   "unit": "hour",
+   "role": "period",
+   "at": "37|nine (9) hours"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "value": "5",
+   "unit": "hour",
+   "role": "period",
+   "at": "37|five (5) hours"
+  },
+  {
+   "id": "t31",
+   "kind": "duration",
+   "value": "2",
+   "unit": "hour",
+   "role": "period",
+   "at": "44|two (2) hours"
+  },
+  {
+   "id": "t32",
+   "kind": "duration",
+   "value": "3",
+   "unit": "hour",
+   "role": "period",
+   "at": "45|three (3) hours"
+  },
+  {
+   "id": "t33",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "48|seven (7) days"
+  },
+  {
+   "id": "t34",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "48|ten (10) days"
+  },
+  {
+   "id": "t35",
+   "kind": "duration",
+   "value": "2",
+   "unit": "day",
+   "role": "deadline",
+   "at": "59|two days"
+  },
+  {
+   "id": "t36",
+   "kind": "date",
+   "value": "2011-07-01",
+   "role": "deadline",
+   "at": "59|July 1, 2011"
+  },
+  {
+   "id": "t37",
+   "kind": "date",
+   "value": "2011-11-01",
+   "role": "deadline",
+   "at": "59|November 1, 2011"
+  },
+  {
+   "id": "t38",
+   "kind": "date",
+   "value": "2012-02-01",
+   "role": "deadline",
+   "at": "60|February 1, 2012"
+  },
+  {
+   "id": "t39",
+   "kind": "date",
+   "value": "2012-07-01",
+   "role": "deadline",
+   "at": "60|July 1, 2012"
+  },
+  {
+   "id": "t40",
+   "kind": "date",
+   "value": "2012-11-01",
+   "role": "deadline",
+   "at": "60|November 1, 2012"
+  },
+  {
+   "id": "t41",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "62|thirty (30) days"
+  },
+  {
+   "id": "t42",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "65#1|two (2) year"
+  },
+  {
+   "id": "t43",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "65#2|two (2) year"
+  },
+  {
+   "id": "t44",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "73|ten (10) days"
+  },
+  {
+   "id": "t45",
+   "kind": "duration",
+   "value": "11",
+   "unit": "day",
+   "role": "deadline",
+   "at": "73|eleventh day"
+  },
+  {
+   "id": "t46",
+   "kind": "duration",
+   "value": "7",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "76|seven (7) business days"
+  },
+  {
+   "id": "t47",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "90|thirty (30) days"
+  },
+  {
+   "id": "t48",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "94|thirty (30) days"
+  },
+  {
+   "id": "t49",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "102|thirty (30) days"
+  },
+  {
+   "id": "t50",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "signature",
+   "at": "128|2-21-11"
+  },
+  {
+   "id": "t51",
+   "kind": "date",
+   "value": "2011-02-20",
+   "role": "signature",
+   "at": "129|2-20-11"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "26|during the Term"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "27|During the Term of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "33|during Contract Year 2011"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "times": [
+    "t23",
+    "t24"
+   ],
+   "at": "35|on February 22 & 23, 2011"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "36|During such Production Appearance"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": "36|during Contract Year 2012"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "38|During such Production Appearance"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "44|during the Term"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": "45|each Contract Year during the Term"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t33"
+   ],
+   "anchor": "48|the scheduled appearance",
+   "at": "48|at least seven (7) days prior to the scheduled appearance"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t34"
+   ],
+   "anchor": "48|receipt of the expense receipts",
+   "at": "48|within ten (10) days after receipt of the expense receipts"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "50|During the Contract Period"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t35"
+   ],
+   "anchor": "59|this Agreement is fully executed",
+   "at": "59|on or before two days after this Agreement is fully executed"
+  },
+  {
+   "id": "l14",
+   "relation": "by",
+   "times": [
+    "t36"
+   ],
+   "at": "59|on or before July 1, 2011"
+  },
+  {
+   "id": "l15",
+   "relation": "by",
+   "times": [
+    "t37"
+   ],
+   "at": "59|on or before November 1, 2011"
+  },
+  {
+   "id": "l16",
+   "relation": "by",
+   "times": [
+    "t38"
+   ],
+   "at": "60|on or before February 1, 2012"
+  },
+  {
+   "id": "l17",
+   "relation": "by",
+   "times": [
+    "t39"
+   ],
+   "at": "60|on or before July 1, 2012"
+  },
+  {
+   "id": "l18",
+   "relation": "by",
+   "times": [
+    "t40"
+   ],
+   "at": "60|on or before November 1, 2012"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t41"
+   ],
+   "anchor": "62|the end of each quarterly period during the Contract Period",
+   "at": "62|on or before thirty (30) days following the end of each quarterly period during the Contract Period"
+  },
+  {
+   "id": "l20",
+   "relation": "during",
+   "times": [
+    "t42"
+   ],
+   "anchor": "65|the expiration or termination of this Agreement",
+   "at": "65|for a two (2) year period following the expiration or termination of this Agreement"
+  },
+  {
+   "id": "l21",
+   "relation": "during",
+   "times": [
+    "t43"
+   ],
+   "at": "65|during the Term of this Agreement and the two (2) year period immediately following thereafter"
+  },
+  {
+   "id": "l22",
+   "relation": "before",
+   "anchor": "71|each scheduled Additional Production/Promotional Appearance",
+   "at": "71|prior to each scheduled Additional Production/Promotional Appearance"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "times": [
+    "t44"
+   ],
+   "anchor": "73|their respective due dates",
+   "at": "73|within ten (10) days following their respective due dates"
+  },
+  {
+   "id": "l24",
+   "relation": "after",
+   "times": [
+    "t45"
+   ],
+   "at": "73|commencing on the eleventh day"
+  },
+  {
+   "id": "l25",
+   "relation": "until",
+   "at": "73|until paid"
+  },
+  {
+   "id": "l26",
+   "relation": "within",
+   "at": "74|in a timely fashion"
+  },
+  {
+   "id": "l27",
+   "relation": "during",
+   "at": "74|each Contract Year during the Contract Period"
+  },
+  {
+   "id": "l28",
+   "relation": "within",
+   "times": [
+    "t46"
+   ],
+   "anchor": "76|receipt thereof",
+   "at": "76|within seven (7) business days after receipt thereof"
+  },
+  {
+   "id": "l30",
+   "relation": "during",
+   "at": "86|during the Term of this Agreement"
+  },
+  {
+   "id": "l31",
+   "relation": "within",
+   "times": [
+    "t47"
+   ],
+   "anchor": "90|written notice thereof",
+   "at": "90|for a period of thirty (30) days after written notice thereof from Company to North"
+  },
+  {
+   "id": "l32",
+   "relation": "within",
+   "times": [
+    "t48"
+   ],
+   "anchor": "94|written notice thereof",
+   "at": "94|for a period of thirty (30) days after written notice thereof from North to Company"
+  },
+  {
+   "id": "l33",
+   "relation": "during",
+   "at": "101|for the duration of this Agreement"
+  },
+  {
+   "id": "l34",
+   "relation": "within",
+   "times": [
+    "t49"
+   ],
+   "anchor": "102|execution of this Agreement",
+   "at": "102|within thirty (30) days after execution of this Agreement"
+  },
+  {
+   "id": "l35",
+   "relation": "within",
+   "anchor": "120|such cancellation or delay",
+   "at": "120|as soon as possible following such cancellation or delay"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "55000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "58|fifty-five thousand dollars ($55,000USD)"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "70000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "58|seventy thousand dollars ($70,000USD)"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "59|Twenty-Five thousand dollars ($25,000USD)"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "15000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "59#1|Fifteen thousand dollars ($15,000USD)"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "15000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "59|Fifteen thousand dollars ($ 15,000USD)"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "60#1|Twenty-Five thousand dollars ($25,000USD)"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "60#2|Twenty-Five thousand dollars ($25,000USD)"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "20000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "60|Twenty thousand dollars ($20,000USD)"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "1",
+   "role": "royalty",
+   "base": "61|all Gross Revenue generated from the sale of all Company Products",
+   "at": "61|one percent (1%)"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": "66|five- percent (5%)",
+   "note": "A stated minimum: more than"
+  },
+  {
+   "id": "a11",
+   "kind": "rate",
+   "value": "1.5",
+   "role": "interest",
+   "per": "month",
+   "base": "73|the overdue amount",
+   "at": "73|one and one-half percent (1 _%) per month",
+   "note": "The fraction in the figures is misprinted"
+  },
+  {
+   "id": "a12",
+   "kind": "floor",
+   "value": "2000000",
+   "currency": "USD",
+   "role": "insurance",
+   "at": "101|two million dollars ($2,000,000)",
+   "note": "A stated minimum"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "26|grants",
+   "action": "26|use North's Likeness >> Endorsed Product only",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "27|agrees not to",
+   "action": "27|enter into an agreement >> similar to the Endorsed Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "28|shall be prohibited from",
+   "action": "28|using or distributing >> North's Likeness and North's Endorsement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": "29|shall be prohibited from",
+   "action": "29|selling or shipping >> on the packaging",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "30|may",
+   "action": "30|be utilized or licensed by North >> contravention of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "33|agrees to",
+   "action": "33|make one (1) Production Appearance >> advertisements and packaging",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "35#1|shall",
+   "action": "35|take place on February 22 & 23, 2011 in or around Phoenix, AZ",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "35#2|shall",
+   "action": "35|be approximately nine (9) hours >> February 23rd",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bearer worked out: North makes the appearance"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "36|shall be permitted to",
+   "action": "36|wear the apparel of his choice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "36|agrees to",
+   "action": "36|make one (1) Production Appearance >> updated Advertising Materials",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "37#2|shall",
+   "action": "37|be approximately nine (9) hours >> on the second day",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bearer worked out: North makes the appearance"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "38|shall be permitted to",
+   "action": "38|wear the apparel of his choice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "41|agrees to",
+   "action": "41|use reasonable effort >> on behalf of Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|pay North an additional fee for such appearance(s) as set forth in paragraph 6.d",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "exemption",
+   "trigger": "43|has no obligation to",
+   "action": "43|make such appearance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "44#1|shall",
+   "action": "44|make one (1) voice over appearance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "44#2|shall",
+   "action": "44|take place at >> location in Wisconsin",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bearer worked out: North makes the appearance"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "44|shall not",
+   "action": "44|exceed two (2) hours in duration",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call. A limit on what Company can ask of North"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "45|agrees to",
+   "action": "45|make one (1) promotional appearance >> promote the Endorsed Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|be approximately three (3) hours in duration",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|use reasonable efforts to mention >> Endorsed Products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "47|provide or reimburse all such travel expenses >> ground transportation expenses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "48|shall",
+   "action": "48|deliver the airline tickets to North",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "48|shall",
+   "action": "48|reimburse North for other such expenses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "49#2|shall",
+   "action": "49|be scheduled through North's duly authorized agent >> Fidelity Sports Group, LLC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call. Both agree the dates; the duty to go through North's agent is read as Company's"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "50|agrees to",
+   "action": "51|Use Company's F2 branded wedges",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "50|agrees to",
+   "action": "56|Use and carry Company's F2 branded golf bag at all Public Events",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "56|shall have the right to",
+   "action": "56|place a maximum of two (2) >> F2 branded golf bag",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "50|agrees to",
+   "action": "57|Use reasonable efforts to use >> Public Events",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "57|shall not be required to",
+   "action": "57|use F2 branded irons, woods and putters",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "58|agrees to",
+   "action": "58|pay North a non-refundable >> in Contract Year 2012",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13",
+    "l14",
+    "l15",
+    "l16",
+    "l17",
+    "l18"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "note": "Instalments are in units 59 and 60; their opening lines are printed out of place in units 54 and 55"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "61|agrees to",
+   "action": "61|pay North a one percent (1%) royalty >> all Company Products",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "note": "7.b orders the payment and 7.c(i) times it, so they are one norm"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "63|shall",
+   "action": "63|be accompanied by a statement of account >> due to North",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|keep, at its principal office >> business practices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "65#2|shall",
+   "action": "65|make said books available to North or North's representative",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "66#1|shall",
+   "action": "66|be paid by North",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "66#2|shall",
+   "action": "66|reimburse North for all such inspection costs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "70|agrees to",
+   "action": "70|pay North a mutually agreed upon fee >> conducted by North",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "72#1|shall",
+   "action": "72|be made payable to the order >> Andy North\"",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "72#2|shall",
+   "action": "72|be paid via check or wire transfer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": "72|direct payment to the following bank account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "73|shall",
+   "action": "73|be assessed a late charge >> until paid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l24",
+    "l25",
+    "l23"
+   ],
+   "amounts": [
+    "a11"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "74#1|shall",
+   "action": "74|deliver to North >> North's personal use",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l26",
+    "l27"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "74#2|shall",
+   "action": "74|be borne by Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": "75|will not",
+   "action": "75|use North's Likeness or North's Endorsement hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": "76|may",
+   "action": "76|be deemed by Company to have been approved hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l28"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "77|will not",
+   "action": "77|be unreasonably disapproved",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "77#2|will",
+   "action": "77|be advised of the specific grounds for the disapproval",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "78|shall not",
+   "action": "78|use such disapproved Advertising Materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [],
+   "conditions": [
+    "x34"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "81|agrees to",
+   "action": "81|use current photographs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": "81|agrees to",
+   "action": "81|add, delete, alter >> used by Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "note": "The not is printed away from the trigger"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "82|shall",
+   "action": "82|be reasonably compatible with North's personality and/or style",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "83|shall",
+   "action": "83|reflect North's personal experience >> concerning the Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": "85#2|will",
+   "action": "85|assert no right >> component of the Advertising Materials",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The no is printed away from the trigger"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "86|shall have the right",
+   "action": "86|make any revisions >> markets or customers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l30"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "87#1|agrees to",
+   "action": "87|join such union(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "87#2|agrees to",
+   "action": "87|pay any and all expenses >> required by such entities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": "88|shall not",
+   "action": "88|result in any expenses >> to North",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "North is protected from cost or a lower fee for this participation"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "89#1|shall",
+   "action": "89|deal with each other in good faith",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "89#1|shall",
+   "action": "89|strive to maintain >> reputation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "89#2|shall",
+   "action": "89|act at all times >> conventions",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": "95|shall have the right to",
+   "action": "95|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24",
+    "x25",
+    "x26",
+    "x27",
+    "x28",
+    "x29"
+   ],
+   "deadlines": [
+    "l31",
+    "l32"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "exemption",
+   "trigger": "97|shall not be liable for",
+   "action": "97|any debts or obligations of Company >> provided by North",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "prohibition",
+   "trigger": "97#2|shall",
+   "action": "97|make no representation >> debts or obligations of Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The no is printed away from the trigger"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "98|shall",
+   "action": "98|indemnify, defend >> warranties set forth in this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "100|agrees",
+   "action": "100|obtain and maintain general >> North's services hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l33"
+   ],
+   "amounts": [
+    "a12"
+   ],
+   "note": "A full stop is printed in the middle of the sentence"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "101#1|shall",
+   "action": "101|be maintained with limits of not less than two million dollars ($2,000,000)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a12"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "102|shall",
+   "action": "102|be provided to North",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l34"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": "103|may",
+   "action": "103|demand strict and complete performance by the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "106|shall",
+   "action": "106|be made in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": "108|Neither party to this Agreement shall",
+   "action": "108|assign the rights and benefits herein",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "trigger": "110|No party shall have the right to",
+   "action": "110|obligate or bind the other party in any manner whatsoever",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "111#2|shall",
+   "action": "111|be in the Circuit Court >> jurisdiction over Orlando, FL",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "118|will",
+   "action": "118|comply with all rules >> on behalf of the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": "119|shall be entitled to",
+   "action": "119|recover all of its reasonable fees >> other professionals",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Held by whichever party prevails"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "120|shall",
+   "action": "120|use their reasonable efforts to reschedule such appearance",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x32"
+   ],
+   "deadlines": [
+    "l35"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "122|shall",
+   "action": "122|be treated by the parties as confidential information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "prohibition",
+   "trigger": "122|agree not to",
+   "action": "122|disclose any such terms >> whatsoever",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "42|paragraph 6.d",
+   "note": "No 6.d is printed. Clause 7.d is probably meant"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c7.a"
+   ],
+   "at": "61|paragraphs 7.a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c7.b"
+   ],
+   "at": "62|section 7.b"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c7.a",
+    "c7.b"
+   ],
+   "at": "70|paragraph 7.a. and 7.b"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c8.a"
+   ],
+   "at": "83|Section 8.a"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "86|section 8"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "88|this paragraph"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n32",
+   "norm": "n38",
+   "at": "66|an under-reporting or under-payment >> any quarterly period"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n43",
+   "at": "73|Amounts not received within >> due dates"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n63",
+   "at": "90|North shall materially breach this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n63",
+   "at": "94|Company fails to pay all fees when due and payable"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n63",
+   "at": "94|Company shall materially breach this Agreement"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n66",
+   "at": "99|the breach by Company of any of its representations and warranties set forth in this Agreement"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n38",
+   "at": "66|an under-reporting or under-payment >> any quarterly period"
+  }
+ ],
+ "end": "126|IN WITNESS",
+ "notes": "Some paragraphs are printed out of order: the openings of the two payment schedules in 7.a sit inside clause 6.a."
+}

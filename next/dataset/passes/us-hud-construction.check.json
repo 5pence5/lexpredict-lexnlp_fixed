@@ -1,0 +1,45 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 232,
+ "not_shown": [
+  "d11",
+  "d2",
+  "d9",
+  "l8",
+  "n17",
+  "n47",
+  "n48",
+  "n50",
+  "n55",
+  "n57",
+  "n75",
+  "n77",
+  "r12",
+  "r18",
+  "t4",
+  "x2"
+ ],
+ "disputed": {
+  "n13": {
+   "why": "Later readers split on amounts: unit 63 increases the paragraph A cash cap; formula and parts link to payment LATER / following items are cost and profit, with the cap; [63] is separate incentive provision",
+   "should": "\"the amount by which $_____________ (the estimated sum of interest on the Loan, taxes, … Substantial Completion, as approved by HUD\" [63] + \"$___________________\" [49] + \"Actual Cost of Construction\" [47] + \"$ __________________\" [48] + \"$_____________\" [63]"
+  },
+  "n14": {
+   "why": "Later readers split on amounts: unit 63 increases this very cap \"set forth at the end of paragraph A\" LATER / the prohibition's own cap is the blank sum in [49]",
+   "should": "\"the amount by which $_____________ (the estimated sum of interest on the Loan, taxes, … Substantial Completion, as approved by HUD\" [63] + \"$___________________\" [49] + \"$_____________\" [63]"
+  },
+  "n32": {
+   "why": "Later readers split on conditions: comma-set \"if permitted by state law\" closes the sentence and covers both waivers / \"if permitted by state law\" follows only Owner's requiring subcontractor waivers",
+   "should": "\"if permitted by state law\" [85]"
+  },
+  "n54": {
+   "why": "Later readers split on counterparties: assurance runs to \"HUD, Owner and Lender as obligees\", all named in the duty / assurance runs to \"HUD, Owner and Lender as obligees\" / Contractor \"shall furnish to Owner\" the assurance; the contract duty is owed to Owner",
+   "should": "Owner + HUD + Lender"
+  },
+  "n9": {
+   "why": "Later readers split on counterparties: extension is between the contracting parties; HUD's \"prior written approval\" is only a condition / extension needs HUD's approval; the contracting parties act, restricted in HUD's favour",
+   "should": "Contractor + Owner"
+  }
+ }
+}

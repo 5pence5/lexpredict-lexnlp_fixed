@@ -1,0 +1,2350 @@
+{
+ "format": "1.0",
+ "id": "us-doj-crown-theaters",
+ "language": "en",
+ "title": "Settlement agreement with Crown Theaters",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-crown-theaters",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/crownth.htm",
+ "url": "https://archive.ada.gov/crownth.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "15e242f144a162e25c44afc5d97da5bfec6ac7c589fa46b60bdd7b2aa3d02c8f",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cD",
+   "label": "DEFINITIONS",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 189,
+    "end": 2052,
+    "quote": "DEFINITIONS\n\n1. The definitions of the following terms, which are not defined elsewhere, shall apply to this settlement agreement only:\n\nA. \"Alteration,\" when used with respect to an audio-amplification system in a motion picture theater auditorium, means the replacement of speakers and/or other components that are made a part of the facility's physical structure by the use of electrical wiring or other means.\n\nB. \"Assistive Listening System\" means the equipment that augments a motion picture theater's audio-amplification system for persons with hearing impairments. It includes a \"transmitter,\" \"receivers,\" and either headsets or \"neck loop coupling devices.\"\n\nC. \"Auditorium\" means a room within a \"theater\" that has seats and a screen and is used for the exhibition of motion pictures.\n\nD. \"Multi-Screen Cinema Complex\" means a single facility containing more than one \"auditorium.\"\n\nE. \"Neck Loop Coupling Device\" means a device attached to a \"receiver\" that is worn around the neck of a person with a hearing impairment (as opposed to a headset) and allows the signal emitted from a \"transmitter\" to be received directly through certain types of hearing aids.\n\nF. \"Receiver\" means the component of an \"assistive listening system\" which a person with a hearing impairment uses (either with or without a hearing aid) to receive signals, usually in the form of \"FM\" radio or infra-red waves, emitted from a \"transmitter.\"\n\nG. \"Theater\" means the facility in which one or more \"auditoriums\" are located, or may refer to an \"auditorium\" that is not located within a \"multi-screen cinema complex.\"\n\nH. \"Transmitter\" means the component of an \"assistive listening system\" that converts sound from an audio-amplification system into either \"FM\" or infra-red waves and transmits these signals to individual \"receivers\" used by persons with hearing impairments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cD",
+   "at": {
+    "start": 202,
+    "end": 2052,
+    "quote": "1. The definitions of the following terms, which are not defined elsewhere, shall apply to this settlement agreement only:\n\nA. \"Alteration,\" when used with respect to an audio-amplification system in a motion picture theater auditorium, means the replacement of speakers and/or other components that are made a part of the facility's physical structure by the use of electrical wiring or other means.\n\nB. \"Assistive Listening System\" means the equipment that augments a motion picture theater's audio-amplification system for persons with hearing impairments. It includes a \"transmitter,\" \"receivers,\" and either headsets or \"neck loop coupling devices.\"\n\nC. \"Auditorium\" means a room within a \"theater\" that has seats and a screen and is used for the exhibition of motion pictures.\n\nD. \"Multi-Screen Cinema Complex\" means a single facility containing more than one \"auditorium.\"\n\nE. \"Neck Loop Coupling Device\" means a device attached to a \"receiver\" that is worn around the neck of a person with a hearing impairment (as opposed to a headset) and allows the signal emitted from a \"transmitter\" to be received directly through certain types of hearing aids.\n\nF. \"Receiver\" means the component of an \"assistive listening system\" which a person with a hearing impairment uses (either with or without a hearing aid) to receive signals, usually in the form of \"FM\" radio or infra-red waves, emitted from a \"transmitter.\"\n\nG. \"Theater\" means the facility in which one or more \"auditoriums\" are located, or may refer to an \"auditorium\" that is not located within a \"multi-screen cinema complex.\"\n\nH. \"Transmitter\" means the component of an \"assistive listening system\" that converts sound from an audio-amplification system into either \"FM\" or infra-red waves and transmits these signals to individual \"receivers\" used by persons with hearing impairments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1A",
+   "label": "1.A",
+   "parent": "c1",
+   "at": {
+    "start": 326,
+    "end": 602,
+    "quote": "A. \"Alteration,\" when used with respect to an audio-amplification system in a motion picture theater auditorium, means the replacement of speakers and/or other components that are made a part of the facility's physical structure by the use of electrical wiring or other means."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1B",
+   "label": "1.B",
+   "parent": "c1",
+   "at": {
+    "start": 604,
+    "end": 856,
+    "quote": "B. \"Assistive Listening System\" means the equipment that augments a motion picture theater's audio-amplification system for persons with hearing impairments. It includes a \"transmitter,\" \"receivers,\" and either headsets or \"neck loop coupling devices.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1C",
+   "label": "1.C",
+   "parent": "c1",
+   "at": {
+    "start": 858,
+    "end": 984,
+    "quote": "C. \"Auditorium\" means a room within a \"theater\" that has seats and a screen and is used for the exhibition of motion pictures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1D",
+   "label": "1.D",
+   "parent": "c1",
+   "at": {
+    "start": 986,
+    "end": 1081,
+    "quote": "D. \"Multi-Screen Cinema Complex\" means a single facility containing more than one \"auditorium.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1E",
+   "label": "1.E",
+   "parent": "c1",
+   "at": {
+    "start": 1083,
+    "end": 1360,
+    "quote": "E. \"Neck Loop Coupling Device\" means a device attached to a \"receiver\" that is worn around the neck of a person with a hearing impairment (as opposed to a headset) and allows the signal emitted from a \"transmitter\" to be received directly through certain types of hearing aids."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1F",
+   "label": "1.F",
+   "parent": "c1",
+   "at": {
+    "start": 1362,
+    "end": 1619,
+    "quote": "F. \"Receiver\" means the component of an \"assistive listening system\" which a person with a hearing impairment uses (either with or without a hearing aid) to receive signals, usually in the form of \"FM\" radio or infra-red waves, emitted from a \"transmitter.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1G",
+   "label": "1.G",
+   "parent": "c1",
+   "at": {
+    "start": 1621,
+    "end": 1792,
+    "quote": "G. \"Theater\" means the facility in which one or more \"auditoriums\" are located, or may refer to an \"auditorium\" that is not located within a \"multi-screen cinema complex.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1H",
+   "label": "1.H",
+   "parent": "c1",
+   "at": {
+    "start": 1794,
+    "end": 2052,
+    "quote": "H. \"Transmitter\" means the component of an \"assistive listening system\" that converts sound from an audio-amplification system into either \"FM\" or infra-red waves and transmits these signals to individual \"receivers\" used by persons with hearing impairments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS",
+   "label": "SUBJECTS OF THE AGREEMENT",
+   "heading": "SUBJECTS OF THE AGREEMENT",
+   "at": {
+    "start": 2054,
+    "end": 2452,
+    "quote": "SUBJECTS OF THE AGREEMENT\n\n2. The subjects of this settlement agreement are:\n\nA. the acquisition, of additional receivers for assistive listening systems for the existing, altered, and newly-constructed motion picture theater auditoriums in the United States owned and/or operated by Crown Theaters and;\n\nB. the maintenance and promotion of the use of assistive listening systems by Crown Theaters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cS",
+   "at": {
+    "start": 2081,
+    "end": 2452,
+    "quote": "2. The subjects of this settlement agreement are:\n\nA. the acquisition, of additional receivers for assistive listening systems for the existing, altered, and newly-constructed motion picture theater auditoriums in the United States owned and/or operated by Crown Theaters and;\n\nB. the maintenance and promotion of the use of assistive listening systems by Crown Theaters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2A",
+   "label": "2.A",
+   "parent": "c2",
+   "at": {
+    "start": 2132,
+    "end": 2357,
+    "quote": "A. the acquisition, of additional receivers for assistive listening systems for the existing, altered, and newly-constructed motion picture theater auditoriums in the United States owned and/or operated by Crown Theaters and;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2B",
+   "label": "2.B",
+   "parent": "c2",
+   "at": {
+    "start": 2359,
+    "end": 2452,
+    "quote": "B. the maintenance and promotion of the use of assistive listening systems by Crown Theaters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "heading": "BACKGROUND",
+   "at": {
+    "start": 2454,
+    "end": 3993,
+    "quote": "BACKGROUND\n\n3. This matter was initiated by a complaint filed with the United States Department of Justice (\"the Department\"). The complaint alleged that the Crown Cine Theater located in Danbury, Connecticut, owned and operated by Crown Theaters in South Norwalk, Connecticut, was in violation of title III of the Americans with Disabilities Act (\"ADA\" or \"the Act\"), 42 U.S.C. § 12181-12189, and the Department of Justice title III implementing regulation, 28 C.F.R. Pt. 36, because it does not have enough assistive listening systems to provide effective communication to persons with hearing impairments. The Department investigated the complaint pursuant to 42 U.S.C. § 12188(b).\n\n4. The Crown Cine Theater in Danbury, Connecticut has three screens with a total of 1,074 seats. The theater is equipped with a permanently installed assistive listening systems with a total of fifteen receivers. The Crown Cine Theater advertises the availability of the assistive listening system in newspaper advertisements and at the box office.\n\n5. The Crown Cine Theater in Danbury, Connecticut was constructed before the effective date of title III of the ADA, (January 26, 1992).\n\n6. The parties have decided to resolve this matter as set forth below without adjudication of this dispute. This agreement is for settlement purposes only. It does not constitute an admission of guilt or an admission by Crown Theaters that it engaged in any acts or practices, including the acts or practices described above, that constitute a violation of the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cB",
+   "at": {
+    "start": 2466,
+    "end": 3138,
+    "quote": "3. This matter was initiated by a complaint filed with the United States Department of Justice (\"the Department\"). The complaint alleged that the Crown Cine Theater located in Danbury, Connecticut, owned and operated by Crown Theaters in South Norwalk, Connecticut, was in violation of title III of the Americans with Disabilities Act (\"ADA\" or \"the Act\"), 42 U.S.C. § 12181-12189, and the Department of Justice title III implementing regulation, 28 C.F.R. Pt. 36, because it does not have enough assistive listening systems to provide effective communication to persons with hearing impairments. The Department investigated the complaint pursuant to 42 U.S.C. § 12188(b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cB",
+   "at": {
+    "start": 3140,
+    "end": 3488,
+    "quote": "4. The Crown Cine Theater in Danbury, Connecticut has three screens with a total of 1,074 seats. The theater is equipped with a permanently installed assistive listening systems with a total of fifteen receivers. The Crown Cine Theater advertises the availability of the assistive listening system in newspaper advertisements and at the box office."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cB",
+   "at": {
+    "start": 3490,
+    "end": 3626,
+    "quote": "5. The Crown Cine Theater in Danbury, Connecticut was constructed before the effective date of title III of the ADA, (January 26, 1992)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cB",
+   "at": {
+    "start": 3628,
+    "end": 3993,
+    "quote": "6. The parties have decided to resolve this matter as set forth below without adjudication of this dispute. This agreement is for settlement purposes only. It does not constitute an admission of guilt or an admission by Crown Theaters that it engaged in any acts or practices, including the acts or practices described above, that constitute a violation of the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP",
+   "label": "THE PARTIES",
+   "heading": "THE PARTIES",
+   "at": {
+    "start": 3995,
+    "end": 4093,
+    "quote": "THE PARTIES\n\n7. The parties to this agreement are the United States of America and Crown Theaters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cP",
+   "at": {
+    "start": 4008,
+    "end": 4093,
+    "quote": "7. The parties to this agreement are the United States of America and Crown Theaters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "AGREEMENT",
+   "heading": "AGREEMENT",
+   "at": {
+    "start": 4095,
+    "end": 9550,
+    "quote": "AGREEMENT\n\n8. Crown Theaters is a public accommodation and is thus subject to the requirements of title III of the ADA, because it owns and/or operates motion picture theaters. 42 U.S.C. § 12182(7)(C); 28 C.F.R. § 36.104.\n\n9. Crown Theaters has an obligation to provide auxiliary aids and services necessary for effective communication, including assistive listening systems, in all of its existing motion picture auditoriums, provided that doing so would not fundamentally alter the nature of the goods or services being provided and would not result in an undue burden (i.e., significant difficulty or cost). 42 U.S.C. § 12182(b)(2)(A)(3); 28 C.F.R. § 36.303(a) and (c).\n\n10. Providing assistive listening systems does not fundamentally alter the nature of the goods and services offered in a motion picture theater, and providing additional receivers at this time in accordance with the terms of this agreement will not result in an undue burden for Crown Theaters.\n\nAcquisition of Receivers\n\n11. Crown Theaters agrees that by August 30, 1999, it will:\n\nA. provide 27 receivers for the assistive listening systems at Crown Cine Theater (equal in number to at least two percent of its 1,074 seats). Because Crown theaters has 15, only 12 more are required in all motion picture theater auditoriums where alterations have not been made to an audio-amplification system since January 26, 1992;\n\nB. ensure that at least one of the receivers in each auditorium shall have a neck loop coupling device, for a total of three.\n\n12. By August 30, 1999, Crown Theaters will submit to the Department a report indicating those auditoriums at which receivers for assistive listening systems have been provided in accordance with the provisions of paragraph 12.\n\n13. The provisions of paragraph 12 do not affect Crown Theaters' obligation to provide receivers equal in number to at least four percent of available seats in all newly- constructed auditoriums. See Standards § 4.1.3(19)(b).\n\nEmployee Training and Customer Service\n\n14. Crown Theaters shall take all steps necessary, which may include providing staff training, to ensure that appropriate staff at all theaters:\n\nA. are informed of the availability of assistive listening systems;\n\nB. know where receivers are located on the premises, so that requests for them can be honored promptly; and\n\nC. are familiar with how the assistive listening systems operate, so that they are able to provide basic instruction to customers who are unfamiliar with them, respond to customer questions or complaints, including inquiries by telephone, and conduct testing as required by paragraph 18(A).\n\nMaintenance\n\n15. Crown Theaters agrees that within six months of the effective date of this agreement it will take the following steps to ensure that assistive listening systems are maintained in proper working order at all theaters:\n\nA. implement a plan according to which theaters will be required to test all receivers and transmitters at least once every month, and immediately test any receiver and/or transmitter about which a customer complaint is received;\n\nB. establish a formal requirement that appropriate staff keep records of such testing and, whenever necessary, report any problems with equipment to the Chief Operating Officer;\n\nC. establish procedures requiring that, by the next business day when repair facilities are open after the need for repair or replacement of assistive listening systems is discovered, actions will be initiated to ensure that repairs are made or new equipment will be obtained as soon as is practicable.\n\n16. Within six months of the effective date of this agreement, Crown Theaters will establish policies requiring all theaters that become inaccessible for more than 48 hours because of assistive listening systems that are in need of replacement or repair to provide the following information through their pre-recorded telephone messages:\n\nA. that assistive listening systems are not functioning at the theater;\n\nB. the estimated date by which repair or replacement of assistive listening systems will be completed.\n\n17. Also within six month of the effective date of this agreement, Crown Theaters will establish a policy requiring all of its theaters to issue free movie passes to a future showing of any film at any Crown Theater, along with a full refund of any money actually paid and a written or verbal apology, to any person with a hearing impairment and his or her companion(s), who cannot attend a particular showing of a film because an assistive listening is not in proper working order, if there was no notice of said fact included in the theater's prerecorded telephone message.\n\nPromotion, Outreach, and Advertising\n\n18. In addition to its current practice of providing information concerning the availability of assistive listening systems as part of printed advertisements for its theaters, Crown Theater agrees to take the following actions in order to advertise the availability and promote the use of assistive listening systems at its theaters:\n\nA. within six months of the effective date of this agreement, install signage complying with §§ 4.1.3(19)(b) and 4.30 of the Standards for Accessible Design at any theater that currently has no such signage;\n\nB. beginning six months from the effective date of this agreement, include information about the availability of assistive listening systems in each theater's pre-recorded -telephone announcements;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cA",
+   "at": {
+    "start": 4106,
+    "end": 4316,
+    "quote": "8. Crown Theaters is a public accommodation and is thus subject to the requirements of title III of the ADA, because it owns and/or operates motion picture theaters. 42 U.S.C. § 12182(7)(C); 28 C.F.R. § 36.104."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cA",
+   "at": {
+    "start": 4318,
+    "end": 4767,
+    "quote": "9. Crown Theaters has an obligation to provide auxiliary aids and services necessary for effective communication, including assistive listening systems, in all of its existing motion picture auditoriums, provided that doing so would not fundamentally alter the nature of the goods or services being provided and would not result in an undue burden (i.e., significant difficulty or cost). 42 U.S.C. § 12182(b)(2)(A)(3); 28 C.F.R. § 36.303(a) and (c)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cA",
+   "at": {
+    "start": 4769,
+    "end": 5063,
+    "quote": "10. Providing assistive listening systems does not fundamentally alter the nature of the goods and services offered in a motion picture theater, and providing additional receivers at this time in accordance with the terms of this agreement will not result in an undue burden for Crown Theaters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "Acquisition of Receivers",
+   "heading": "Acquisition of Receivers",
+   "parent": "cA",
+   "at": {
+    "start": 5065,
+    "end": 6071,
+    "quote": "Acquisition of Receivers\n\n11. Crown Theaters agrees that by August 30, 1999, it will:\n\nA. provide 27 receivers for the assistive listening systems at Crown Cine Theater (equal in number to at least two percent of its 1,074 seats). Because Crown theaters has 15, only 12 more are required in all motion picture theater auditoriums where alterations have not been made to an audio-amplification system since January 26, 1992;\n\nB. ensure that at least one of the receivers in each auditorium shall have a neck loop coupling device, for a total of three.\n\n12. By August 30, 1999, Crown Theaters will submit to the Department a report indicating those auditoriums at which receivers for assistive listening systems have been provided in accordance with the provisions of paragraph 12.\n\n13. The provisions of paragraph 12 do not affect Crown Theaters' obligation to provide receivers equal in number to at least four percent of available seats in all newly- constructed auditoriums. See Standards § 4.1.3(19)(b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cA1",
+   "at": {
+    "start": 5091,
+    "end": 5615,
+    "quote": "11. Crown Theaters agrees that by August 30, 1999, it will:\n\nA. provide 27 receivers for the assistive listening systems at Crown Cine Theater (equal in number to at least two percent of its 1,074 seats). Because Crown theaters has 15, only 12 more are required in all motion picture theater auditoriums where alterations have not been made to an audio-amplification system since January 26, 1992;\n\nB. ensure that at least one of the receivers in each auditorium shall have a neck loop coupling device, for a total of three."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11A",
+   "label": "11.A",
+   "parent": "c11",
+   "at": {
+    "start": 5152,
+    "end": 5488,
+    "quote": "A. provide 27 receivers for the assistive listening systems at Crown Cine Theater (equal in number to at least two percent of its 1,074 seats). Because Crown theaters has 15, only 12 more are required in all motion picture theater auditoriums where alterations have not been made to an audio-amplification system since January 26, 1992;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11B",
+   "label": "11.B",
+   "parent": "c11",
+   "at": {
+    "start": 5490,
+    "end": 5615,
+    "quote": "B. ensure that at least one of the receivers in each auditorium shall have a neck loop coupling device, for a total of three."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cA1",
+   "at": {
+    "start": 5617,
+    "end": 5844,
+    "quote": "12. By August 30, 1999, Crown Theaters will submit to the Department a report indicating those auditoriums at which receivers for assistive listening systems have been provided in accordance with the provisions of paragraph 12."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cA1",
+   "at": {
+    "start": 5846,
+    "end": 6071,
+    "quote": "13. The provisions of paragraph 12 do not affect Crown Theaters' obligation to provide receivers equal in number to at least four percent of available seats in all newly- constructed auditoriums. See Standards § 4.1.3(19)(b)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2",
+   "label": "Employee Training and Customer Service",
+   "heading": "Employee Training and Customer Service",
+   "parent": "cA",
+   "at": {
+    "start": 6073,
+    "end": 6727,
+    "quote": "Employee Training and Customer Service\n\n14. Crown Theaters shall take all steps necessary, which may include providing staff training, to ensure that appropriate staff at all theaters:\n\nA. are informed of the availability of assistive listening systems;\n\nB. know where receivers are located on the premises, so that requests for them can be honored promptly; and\n\nC. are familiar with how the assistive listening systems operate, so that they are able to provide basic instruction to customers who are unfamiliar with them, respond to customer questions or complaints, including inquiries by telephone, and conduct testing as required by paragraph 18(A)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cA2",
+   "at": {
+    "start": 6113,
+    "end": 6727,
+    "quote": "14. Crown Theaters shall take all steps necessary, which may include providing staff training, to ensure that appropriate staff at all theaters:\n\nA. are informed of the availability of assistive listening systems;\n\nB. know where receivers are located on the premises, so that requests for them can be honored promptly; and\n\nC. are familiar with how the assistive listening systems operate, so that they are able to provide basic instruction to customers who are unfamiliar with them, respond to customer questions or complaints, including inquiries by telephone, and conduct testing as required by paragraph 18(A)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14A",
+   "label": "14.A",
+   "parent": "c14",
+   "at": {
+    "start": 6259,
+    "end": 6326,
+    "quote": "A. are informed of the availability of assistive listening systems;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14B",
+   "label": "14.B",
+   "parent": "c14",
+   "at": {
+    "start": 6328,
+    "end": 6435,
+    "quote": "B. know where receivers are located on the premises, so that requests for them can be honored promptly; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C",
+   "label": "14.C",
+   "parent": "c14",
+   "at": {
+    "start": 6437,
+    "end": 6727,
+    "quote": "C. are familiar with how the assistive listening systems operate, so that they are able to provide basic instruction to customers who are unfamiliar with them, respond to customer questions or complaints, including inquiries by telephone, and conduct testing as required by paragraph 18(A)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA3",
+   "label": "Maintenance",
+   "heading": "Maintenance",
+   "parent": "cA",
+   "at": {
+    "start": 6729,
+    "end": 8769,
+    "quote": "Maintenance\n\n15. Crown Theaters agrees that within six months of the effective date of this agreement it will take the following steps to ensure that assistive listening systems are maintained in proper working order at all theaters:\n\nA. implement a plan according to which theaters will be required to test all receivers and transmitters at least once every month, and immediately test any receiver and/or transmitter about which a customer complaint is received;\n\nB. establish a formal requirement that appropriate staff keep records of such testing and, whenever necessary, report any problems with equipment to the Chief Operating Officer;\n\nC. establish procedures requiring that, by the next business day when repair facilities are open after the need for repair or replacement of assistive listening systems is discovered, actions will be initiated to ensure that repairs are made or new equipment will be obtained as soon as is practicable.\n\n16. Within six months of the effective date of this agreement, Crown Theaters will establish policies requiring all theaters that become inaccessible for more than 48 hours because of assistive listening systems that are in need of replacement or repair to provide the following information through their pre-recorded telephone messages:\n\nA. that assistive listening systems are not functioning at the theater;\n\nB. the estimated date by which repair or replacement of assistive listening systems will be completed.\n\n17. Also within six month of the effective date of this agreement, Crown Theaters will establish a policy requiring all of its theaters to issue free movie passes to a future showing of any film at any Crown Theater, along with a full refund of any money actually paid and a written or verbal apology, to any person with a hearing impairment and his or her companion(s), who cannot attend a particular showing of a film because an assistive listening is not in proper working order, if there was no notice of said fact included in the theater's prerecorded telephone message."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cA3",
+   "at": {
+    "start": 6742,
+    "end": 7676,
+    "quote": "15. Crown Theaters agrees that within six months of the effective date of this agreement it will take the following steps to ensure that assistive listening systems are maintained in proper working order at all theaters:\n\nA. implement a plan according to which theaters will be required to test all receivers and transmitters at least once every month, and immediately test any receiver and/or transmitter about which a customer complaint is received;\n\nB. establish a formal requirement that appropriate staff keep records of such testing and, whenever necessary, report any problems with equipment to the Chief Operating Officer;\n\nC. establish procedures requiring that, by the next business day when repair facilities are open after the need for repair or replacement of assistive listening systems is discovered, actions will be initiated to ensure that repairs are made or new equipment will be obtained as soon as is practicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15A",
+   "label": "15.A",
+   "parent": "c15",
+   "at": {
+    "start": 6964,
+    "end": 7193,
+    "quote": "A. implement a plan according to which theaters will be required to test all receivers and transmitters at least once every month, and immediately test any receiver and/or transmitter about which a customer complaint is received;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15B",
+   "label": "15.B",
+   "parent": "c15",
+   "at": {
+    "start": 7195,
+    "end": 7372,
+    "quote": "B. establish a formal requirement that appropriate staff keep records of such testing and, whenever necessary, report any problems with equipment to the Chief Operating Officer;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15C",
+   "label": "15.C",
+   "parent": "c15",
+   "at": {
+    "start": 7374,
+    "end": 7676,
+    "quote": "C. establish procedures requiring that, by the next business day when repair facilities are open after the need for repair or replacement of assistive listening systems is discovered, actions will be initiated to ensure that repairs are made or new equipment will be obtained as soon as is practicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cA3",
+   "at": {
+    "start": 7678,
+    "end": 8192,
+    "quote": "16. Within six months of the effective date of this agreement, Crown Theaters will establish policies requiring all theaters that become inaccessible for more than 48 hours because of assistive listening systems that are in need of replacement or repair to provide the following information through their pre-recorded telephone messages:\n\nA. that assistive listening systems are not functioning at the theater;\n\nB. the estimated date by which repair or replacement of assistive listening systems will be completed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16A",
+   "label": "16.A",
+   "parent": "c16",
+   "at": {
+    "start": 8017,
+    "end": 8088,
+    "quote": "A. that assistive listening systems are not functioning at the theater;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16B",
+   "label": "16.B",
+   "parent": "c16",
+   "at": {
+    "start": 8090,
+    "end": 8192,
+    "quote": "B. the estimated date by which repair or replacement of assistive listening systems will be completed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cA3",
+   "at": {
+    "start": 8194,
+    "end": 8769,
+    "quote": "17. Also within six month of the effective date of this agreement, Crown Theaters will establish a policy requiring all of its theaters to issue free movie passes to a future showing of any film at any Crown Theater, along with a full refund of any money actually paid and a written or verbal apology, to any person with a hearing impairment and his or her companion(s), who cannot attend a particular showing of a film because an assistive listening is not in proper working order, if there was no notice of said fact included in the theater's prerecorded telephone message."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA4",
+   "label": "Promotion, Outreach, and Advertising",
+   "heading": "Promotion, Outreach, and Advertising",
+   "parent": "cA",
+   "at": {
+    "start": 8771,
+    "end": 9550,
+    "quote": "Promotion, Outreach, and Advertising\n\n18. In addition to its current practice of providing information concerning the availability of assistive listening systems as part of printed advertisements for its theaters, Crown Theater agrees to take the following actions in order to advertise the availability and promote the use of assistive listening systems at its theaters:\n\nA. within six months of the effective date of this agreement, install signage complying with §§ 4.1.3(19)(b) and 4.30 of the Standards for Accessible Design at any theater that currently has no such signage;\n\nB. beginning six months from the effective date of this agreement, include information about the availability of assistive listening systems in each theater's pre-recorded -telephone announcements;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cA4",
+   "at": {
+    "start": 8809,
+    "end": 9550,
+    "quote": "18. In addition to its current practice of providing information concerning the availability of assistive listening systems as part of printed advertisements for its theaters, Crown Theater agrees to take the following actions in order to advertise the availability and promote the use of assistive listening systems at its theaters:\n\nA. within six months of the effective date of this agreement, install signage complying with §§ 4.1.3(19)(b) and 4.30 of the Standards for Accessible Design at any theater that currently has no such signage;\n\nB. beginning six months from the effective date of this agreement, include information about the availability of assistive listening systems in each theater's pre-recorded -telephone announcements;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18A",
+   "label": "18.A",
+   "parent": "c18",
+   "at": {
+    "start": 9144,
+    "end": 9351,
+    "quote": "A. within six months of the effective date of this agreement, install signage complying with §§ 4.1.3(19)(b) and 4.30 of the Standards for Accessible Design at any theater that currently has no such signage;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18B",
+   "label": "18.B",
+   "parent": "c18",
+   "at": {
+    "start": 9353,
+    "end": 9550,
+    "quote": "B. beginning six months from the effective date of this agreement, include information about the availability of assistive listening systems in each theater's pre-recorded -telephone announcements;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cE",
+   "label": "ENFORCEMENT",
+   "heading": "ENFORCEMENT",
+   "at": {
+    "start": 9552,
+    "end": 10855,
+    "quote": "ENFORCEMENT\n\n19. The Attorney General is authorized, pursuant to 42 U.S.C. § 12188(b)(1)(B), to bring a civil action enforcing the ADA in any situation where a pattern or practice of discrimination is believed to exist or a matter of general public importance is raised. In consideration of the terms of this agreement set forth above, the Attorney General agrees to refrain from taking more formal enforcement action in this matter during the pendency of this agreement, as long as Crown Theaters complies with all terms of this agreement.\n\n20. The Department of Justice may review compliance with this Agreement at any time. If the Department of Justice believes that this Agreement or any requirement thereof has been violated, it may institute a civil action in Federal district court to enforce this Agreement or the requirements of Title III, following written notice to Crown Theater of possible violation and a period of 10 days in which Crown Theater has the opportunity to cure the alleged violations.\n\n21. Failure by the Department of Justice to enforce this entire Agreement or any provision thereof with respect to any deadline or any other provision herein shall not be construed as a waiver of the Department of Justice's right to enforce other deadlines and provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cE",
+   "at": {
+    "start": 9565,
+    "end": 10092,
+    "quote": "19. The Attorney General is authorized, pursuant to 42 U.S.C. § 12188(b)(1)(B), to bring a civil action enforcing the ADA in any situation where a pattern or practice of discrimination is believed to exist or a matter of general public importance is raised. In consideration of the terms of this agreement set forth above, the Attorney General agrees to refrain from taking more formal enforcement action in this matter during the pendency of this agreement, as long as Crown Theaters complies with all terms of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cE",
+   "at": {
+    "start": 10094,
+    "end": 10563,
+    "quote": "20. The Department of Justice may review compliance with this Agreement at any time. If the Department of Justice believes that this Agreement or any requirement thereof has been violated, it may institute a civil action in Federal district court to enforce this Agreement or the requirements of Title III, following written notice to Crown Theater of possible violation and a period of 10 days in which Crown Theater has the opportunity to cure the alleged violations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cE",
+   "at": {
+    "start": 10565,
+    "end": 10855,
+    "quote": "21. Failure by the Department of Justice to enforce this entire Agreement or any provision thereof with respect to any deadline or any other provision herein shall not be construed as a waiver of the Department of Justice's right to enforce other deadlines and provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cU",
+   "label": "PUBLIC AGREEMENT",
+   "heading": "PUBLIC AGREEMENT",
+   "at": {
+    "start": 10857,
+    "end": 11062,
+    "quote": "PUBLIC AGREEMENT\n\n22. This agreement is a public document. A copy of this agreement or any information contained herein may be made available to any person by Crown Theaters or the Department upon request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cU",
+   "at": {
+    "start": 10875,
+    "end": 11062,
+    "quote": "22. This agreement is a public document. A copy of this agreement or any information contained herein may be made available to any person by Crown Theaters or the Department upon request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cF",
+   "label": "EFFECTIVE DATE/TERMINATION DATE",
+   "heading": "EFFECTIVE DATE/TERMINATION DATE",
+   "at": {
+    "start": 11064,
+    "end": 11177,
+    "quote": "EFFECTIVE DATE/TERMINATION DATE\n\n23. The effective date of the Agreement is the date of the last signature below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cF",
+   "at": {
+    "start": 11097,
+    "end": 11177,
+    "quote": "23. The effective date of the Agreement is the date of the last signature below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO",
+   "label": "SCOPE OF AGREEMENT",
+   "heading": "SCOPE OF AGREEMENT",
+   "at": {
+    "start": 11179,
+    "end": 11928,
+    "quote": "SCOPE OF AGREEMENT\n\n24. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement, will be enforceable under its provisions.\n\n25. This Agreement is limited to the facts set forth herein and does not purport to remedy any other potential violations of the ADA or any other Federal Law. This Agreement does not affect Crown Theater's continuing responsibility to comply with all aspects of title III of the ADA.\n\n26. The signer of this documents for Crown Theaters represents that he or she is authorized to bind Crown Theater to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cO",
+   "at": {
+    "start": 11199,
+    "end": 11509,
+    "quote": "24. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement, will be enforceable under its provisions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cO",
+   "at": {
+    "start": 11511,
+    "end": 11794,
+    "quote": "25. This Agreement is limited to the facts set forth herein and does not purport to remedy any other potential violations of the ADA or any other Federal Law. This Agreement does not affect Crown Theater's continuing responsibility to comply with all aspects of title III of the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "parent": "cO",
+   "at": {
+    "start": 11796,
+    "end": 11928,
+    "quote": "26. The signer of this documents for Crown Theaters represents that he or she is authorized to bind Crown Theater to this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "UNITED STATES"
+   ],
+   "at": {
+    "start": 35,
+    "end": 59,
+    "quote": "UNITED STATES OF AMERICA"
+   },
+   "note": "'United States' is left out of the aliases because paragraph 2 uses it for the country.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 35,
+     "end": 59,
+     "quote": "UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 4049,
+     "end": 4073,
+     "quote": "United States of America"
+    },
+    {
+     "start": 11938,
+     "end": 11951,
+     "quote": "UNITED STATES"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Crown Theaters",
+   "kind": "company",
+   "aliases": [
+    "CROWN THEATERS",
+    "Crown Theater",
+    "Crown theaters"
+   ],
+   "at": {
+    "start": 66,
+    "end": 80,
+    "quote": "CROWN THEATERS"
+   },
+   "note": "Paragraph 17 once uses 'any Crown Theater' for a cinema.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 66,
+     "end": 80,
+     "quote": "CROWN THEATERS"
+    },
+    {
+     "start": 2338,
+     "end": 2352,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 2437,
+     "end": 2451,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 2686,
+     "end": 2700,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 3848,
+     "end": 3862,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 4078,
+     "end": 4092,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 4109,
+     "end": 4123,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 4321,
+     "end": 4335,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 5048,
+     "end": 5062,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 5095,
+     "end": 5109,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 5304,
+     "end": 5318,
+     "quote": "Crown theaters"
+    },
+    {
+     "start": 5641,
+     "end": 5655,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 5895,
+     "end": 5909,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 6117,
+     "end": 6131,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 6746,
+     "end": 6760,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 7741,
+     "end": 7755,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 8261,
+     "end": 8275,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 8396,
+     "end": 8409,
+     "quote": "Crown Theater"
+    },
+    {
+     "start": 8985,
+     "end": 8998,
+     "quote": "Crown Theater"
+    },
+    {
+     "start": 10035,
+     "end": 10049,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 10429,
+     "end": 10442,
+     "quote": "Crown Theater"
+    },
+    {
+     "start": 10498,
+     "end": 10511,
+     "quote": "Crown Theater"
+    },
+    {
+     "start": 11016,
+     "end": 11030,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 11701,
+     "end": 11714,
+     "quote": "Crown Theater"
+    },
+    {
+     "start": 11833,
+     "end": 11847,
+     "quote": "Crown Theaters"
+    },
+    {
+     "start": 11896,
+     "end": 11909,
+     "quote": "Crown Theater"
+    },
+    {
+     "start": 12307,
+     "end": 12321,
+     "quote": "CROWN THEATERS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "DEPARTMENT OF JUSTICE",
+    "Department of Justice",
+    "U.S. Department of Justice",
+    "Department"
+   ],
+   "at": {
+    "start": 2525,
+    "end": 2560,
+    "quote": "United States Department of Justice"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 139,
+     "end": 160,
+     "quote": "DEPARTMENT OF JUSTICE"
+    },
+    {
+     "start": 2525,
+     "end": 2560,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 2567,
+     "end": 2577,
+     "quote": "Department"
+    },
+    {
+     "start": 2856,
+     "end": 2877,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 3067,
+     "end": 3077,
+     "quote": "Department"
+    },
+    {
+     "start": 5675,
+     "end": 5685,
+     "quote": "Department"
+    },
+    {
+     "start": 10102,
+     "end": 10123,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 10186,
+     "end": 10207,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 10584,
+     "end": 10605,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 10765,
+     "end": 10786,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 11038,
+     "end": 11048,
+     "quote": "Department"
+    },
+    {
+     "start": 12214,
+     "end": 12240,
+     "quote": "U.S. Department of Justice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": {
+    "start": 9573,
+    "end": 9589,
+    "quote": "Attorney General"
+   },
+   "not_in": [
+    "Acting Assistant Attorney General",
+    "Assistant Attorney General"
+   ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed.",
+   "mentions": [
+    {
+     "start": 9573,
+     "end": 9589,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 9892,
+     "end": 9908,
+     "quote": "Attorney General"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 330,
+    "end": 340,
+    "quote": "Alteration"
+   },
+   "meaning": {
+    "start": 445,
+    "end": 601,
+    "quote": "the replacement of speakers and/or other components that are made a part of the facility's physical structure by the use of electrical wiring or other means"
+   },
+   "uses": [
+    {
+     "start": 330,
+     "end": 340,
+     "quote": "Alteration"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 608,
+    "end": 634,
+    "quote": "Assistive Listening System"
+   },
+   "meaning": {
+    "start": 642,
+    "end": 760,
+    "quote": "the equipment that augments a motion picture theater's audio-amplification system for persons with hearing impairments"
+   },
+   "uses": [
+    {
+     "start": 608,
+     "end": 634,
+     "quote": "Assistive Listening System"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 862,
+    "end": 872,
+    "quote": "Auditorium"
+   },
+   "meaning": {
+    "start": 880,
+    "end": 983,
+    "quote": "a room within a \"theater\" that has seats and a screen and is used for the exhibition of motion pictures"
+   },
+   "uses": [
+    {
+     "start": 862,
+     "end": 872,
+     "quote": "Auditorium"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 990,
+    "end": 1017,
+    "quote": "Multi-Screen Cinema Complex"
+   },
+   "meaning": {
+    "start": 1025,
+    "end": 1079,
+    "quote": "a single facility containing more than one \"auditorium"
+   },
+   "uses": [
+    {
+     "start": 990,
+     "end": 1017,
+     "quote": "Multi-Screen Cinema Complex"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1087,
+    "end": 1112,
+    "quote": "Neck Loop Coupling Device"
+   },
+   "meaning": {
+    "start": 1120,
+    "end": 1359,
+    "quote": "a device attached to a \"receiver\" that is worn around the neck of a person with a hearing impairment (as opposed to a headset) and allows the signal emitted from a \"transmitter\" to be received directly through certain types of hearing aids"
+   },
+   "uses": [
+    {
+     "start": 1087,
+     "end": 1112,
+     "quote": "Neck Loop Coupling Device"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1366,
+    "end": 1374,
+    "quote": "Receiver"
+   },
+   "meaning": {
+    "start": 1382,
+    "end": 1617,
+    "quote": "the component of an \"assistive listening system\" which a person with a hearing impairment uses (either with or without a hearing aid) to receive signals, usually in the form of \"FM\" radio or infra-red waves, emitted from a \"transmitter"
+   },
+   "uses": [
+    {
+     "start": 1366,
+     "end": 1374,
+     "quote": "Receiver"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1625,
+    "end": 1632,
+    "quote": "Theater"
+   },
+   "meaning": {
+    "start": 1640,
+    "end": 1790,
+    "quote": "the facility in which one or more \"auditoriums\" are located, or may refer to an \"auditorium\" that is not located within a \"multi-screen cinema complex"
+   },
+   "uses": [
+    {
+     "start": 1625,
+     "end": 1632,
+     "quote": "Theater"
+    },
+    {
+     "start": 2623,
+     "end": 2630,
+     "quote": "Theater"
+    },
+    {
+     "start": 3158,
+     "end": 3165,
+     "quote": "Theater"
+    },
+    {
+     "start": 3368,
+     "end": 3375,
+     "quote": "Theater"
+    },
+    {
+     "start": 3508,
+     "end": 3515,
+     "quote": "Theater"
+    },
+    {
+     "start": 5226,
+     "end": 5233,
+     "quote": "Theater"
+    },
+    {
+     "start": 8402,
+     "end": 8409,
+     "quote": "Theater"
+    },
+    {
+     "start": 8991,
+     "end": 8998,
+     "quote": "Theater"
+    },
+    {
+     "start": 10435,
+     "end": 10442,
+     "quote": "Theater"
+    },
+    {
+     "start": 10504,
+     "end": 10511,
+     "quote": "Theater"
+    },
+    {
+     "start": 11707,
+     "end": 11714,
+     "quote": "Theater"
+    },
+    {
+     "start": 11902,
+     "end": 11909,
+     "quote": "Theater"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1798,
+    "end": 1809,
+    "quote": "Transmitter"
+   },
+   "meaning": {
+    "start": 1817,
+    "end": 2051,
+    "quote": "the component of an \"assistive listening system\" that converts sound from an audio-amplification system into either \"FM\" or infra-red waves and transmits these signals to individual \"receivers\" used by persons with hearing impairments"
+   },
+   "uses": [
+    {
+     "start": 1798,
+     "end": 1809,
+     "quote": "Transmitter"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2567,
+    "end": 2577,
+    "quote": "Department"
+   },
+   "meaning": {
+    "start": 2525,
+    "end": 2560,
+    "quote": "United States Department of Justice"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 2539,
+     "end": 2549,
+     "quote": "Department"
+    },
+    {
+     "start": 2567,
+     "end": 2577,
+     "quote": "Department"
+    },
+    {
+     "start": 2856,
+     "end": 2866,
+     "quote": "Department"
+    },
+    {
+     "start": 3067,
+     "end": 3077,
+     "quote": "Department"
+    },
+    {
+     "start": 5675,
+     "end": 5685,
+     "quote": "Department"
+    },
+    {
+     "start": 10102,
+     "end": 10112,
+     "quote": "Department"
+    },
+    {
+     "start": 10186,
+     "end": 10196,
+     "quote": "Department"
+    },
+    {
+     "start": 10584,
+     "end": 10594,
+     "quote": "Department"
+    },
+    {
+     "start": 10765,
+     "end": 10775,
+     "quote": "Department"
+    },
+    {
+     "start": 11038,
+     "end": 11048,
+     "quote": "Department"
+    },
+    {
+     "start": 12219,
+     "end": 12229,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2803,
+    "end": 2806,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 2769,
+    "end": 2800,
+    "quote": "Americans with Disabilities Act"
+   },
+   "uses": [
+    {
+     "start": 2803,
+     "end": 2806,
+     "quote": "ADA"
+    },
+    {
+     "start": 3602,
+     "end": 3605,
+     "quote": "ADA"
+    },
+    {
+     "start": 3989,
+     "end": 3992,
+     "quote": "ADA"
+    },
+    {
+     "start": 4210,
+     "end": 4213,
+     "quote": "ADA"
+    },
+    {
+     "start": 9683,
+     "end": 9686,
+     "quote": "ADA"
+    },
+    {
+     "start": 11640,
+     "end": 11643,
+     "quote": "ADA"
+    },
+    {
+     "start": 11790,
+     "end": 11793,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2816,
+    "end": 2819,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 2769,
+    "end": 2800,
+    "quote": "Americans with Disabilities Act"
+   },
+   "uses": [
+    {
+     "start": 2797,
+     "end": 2800,
+     "quote": "Act"
+    },
+    {
+     "start": 2816,
+     "end": 2819,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 11105,
+    "end": 11119,
+    "quote": "effective date"
+   },
+   "meaning": {
+    "start": 11140,
+    "end": 11176,
+    "quote": "the date of the last signature below"
+   },
+   "uses": [
+    {
+     "start": 3567,
+     "end": 3581,
+     "quote": "effective date"
+    },
+    {
+     "start": 6798,
+     "end": 6812,
+     "quote": "effective date"
+    },
+    {
+     "start": 7707,
+     "end": 7721,
+     "quote": "effective date"
+    },
+    {
+     "start": 8227,
+     "end": 8241,
+     "quote": "effective date"
+    },
+    {
+     "start": 9172,
+     "end": 9186,
+     "quote": "effective date"
+    },
+    {
+     "start": 9386,
+     "end": 9400,
+     "quote": "effective date"
+    },
+    {
+     "start": 11105,
+     "end": 11119,
+     "quote": "effective date"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 10024,
+    "end": 10091,
+    "quote": "as long as Crown Theaters complies with all terms of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 10179,
+    "end": 10281,
+    "quote": "If the Department of Justice believes that this Agreement or any requirement thereof has been violated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 11049,
+    "end": 11061,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": {
+    "start": 3608,
+    "end": 3624,
+    "quote": "January 26, 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1999-08-30",
+   "role": "deadline",
+   "at": {
+    "start": 5125,
+    "end": 5140,
+    "quote": "August 30, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": {
+    "start": 5471,
+    "end": 5487,
+    "quote": "January 26, 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1999-08-30",
+   "role": "deadline",
+   "at": {
+    "start": 5624,
+    "end": 5639,
+    "quote": "August 30, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 6780,
+    "end": 6790,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 7689,
+    "end": 7699,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 7842,
+    "end": 7850,
+    "quote": "48 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 8210,
+    "end": 8219,
+    "quote": "six month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 9154,
+    "end": 9164,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 9366,
+    "end": 9376,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10481,
+    "end": 10488,
+    "quote": "10 days"
+   },
+   "note": "Time to put a violation right.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 12027,
+    "end": 12031,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 12335,
+    "end": 12339,
+    "quote": "Date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2001-02-05",
+   "role": "other",
+   "at": {
+    "start": 12402,
+    "end": 12418,
+    "quote": "February 5, 2001"
+   },
+   "note": "Stands alone after the signatures; looks like a web page date.",
+   "found_by": "ab",
+   "disputed": "'February 5, 2001' sits in Crown's signature block after the signer's 'Date:' and title, so it reads as the signature date. Should be: signature"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t2"
+   ],
+   "at": {
+    "start": 5122,
+    "end": 5140,
+    "quote": "by August 30, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 5621,
+    "end": 5639,
+    "quote": "By August 30, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 6798,
+    "end": 6830,
+    "quote": "effective date of this agreement"
+   },
+   "at": {
+    "start": 6773,
+    "end": 6830,
+    "quote": "within six months of the effective date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 7099,
+    "end": 7110,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "anchor": {
+    "start": 7481,
+    "end": 7556,
+    "quote": "need for repair or replacement of assistive listening systems is discovered"
+   },
+   "at": {
+    "start": 7414,
+    "end": 7556,
+    "quote": "by the next business day when repair facilities are open after the need for repair or replacement of assistive listening systems is discovered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 7650,
+    "end": 7675,
+    "quote": "as soon as is practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 7707,
+    "end": 7739,
+    "quote": "effective date of this agreement"
+   },
+   "at": {
+    "start": 7682,
+    "end": 7739,
+    "quote": "Within six months of the effective date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 8227,
+    "end": 8259,
+    "quote": "effective date of this agreement"
+   },
+   "at": {
+    "start": 8203,
+    "end": 8259,
+    "quote": "within six month of the effective date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 9172,
+    "end": 9204,
+    "quote": "effective date of this agreement"
+   },
+   "at": {
+    "start": 9147,
+    "end": 9204,
+    "quote": "within six months of the effective date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 9386,
+    "end": 9418,
+    "quote": "effective date of this agreement"
+   },
+   "at": {
+    "start": 9356,
+    "end": 9418,
+    "quote": "beginning six months from the effective date of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "anchor": {
+    "start": 9996,
+    "end": 10022,
+    "quote": "pendency of this agreement"
+   },
+   "at": {
+    "start": 9985,
+    "end": 10022,
+    "quote": "during the pendency of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 10411,
+    "end": 10464,
+    "quote": "written notice to Crown Theater of possible violation"
+   },
+   "at": {
+    "start": 10401,
+    "end": 10488,
+    "quote": "following written notice to Crown Theater of possible violation and a period of 10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "at": {
+    "start": 10471,
+    "end": 10488,
+    "quote": "period of 10 days"
+   },
+   "anchor": {
+    "start": 10411,
+    "end": 10464,
+    "quote": "written notice to Crown Theater of possible violation"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": {
+    "start": 5263,
+    "end": 5274,
+    "quote": "two percent"
+   },
+   "role": "minimum receivers",
+   "value": "2",
+   "base": {
+    "start": 5278,
+    "end": 5293,
+    "quote": "its 1,074 seats"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": {
+    "start": 5971,
+    "end": 5983,
+    "quote": "four percent"
+   },
+   "role": "minimum receivers",
+   "value": "4",
+   "base": {
+    "start": 5987,
+    "end": 6040,
+    "quote": "available seats in all newly- constructed auditoriums"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": {
+    "start": 8424,
+    "end": 8462,
+    "quote": "full refund of any money actually paid"
+   },
+   "role": "refund",
+   "found_by": "b"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 5145,
+    "end": 5149,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5155,
+    "end": 5233,
+    "quote": "provide 27 receivers for the assistive listening systems at Crown Cine Theater"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 5145,
+    "end": 5149,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5493,
+    "end": 5592,
+    "quote": "ensure that at least one of the receivers in each auditorium shall have a neck loop coupling device"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 5656,
+    "end": 5660,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5661,
+    "end": 5843,
+    "quote": "submit to the Department a report indicating those auditoriums at which receivers for assistive listening systems have been provided in accordance with the provisions of paragraph 12"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 6132,
+    "end": 6137,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6138,
+    "end": 6726,
+    "quote": "take all steps necessary, which may include providing staff training, to ensure that appropriate staff at all theaters:\n\nA. are informed of the availability of assistive listening systems;\n\nB. know where receivers are located on the premises, so that requests for them can be honored promptly; and\n\nC. are familiar with how the assistive listening systems operate, so that they are able to provide basic instruction to customers who are unfamiliar with them, respond to customer questions or complaints, including inquiries by telephone, and conduct testing as required by paragraph 18(A)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items A to C describe what the steps must achieve, so this is one duty.",
+   "found_by": "a"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 6834,
+    "end": 6838,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6967,
+    "end": 7192,
+    "quote": "implement a plan according to which theaters will be required to test all receivers and transmitters at least once every month, and immediately test any receiver and/or transmitter about which a customer complaint is received"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 6834,
+    "end": 6838,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7198,
+    "end": 7371,
+    "quote": "establish a formal requirement that appropriate staff keep records of such testing and, whenever necessary, report any problems with equipment to the Chief Operating Officer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 6834,
+    "end": 6838,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7377,
+    "end": 7675,
+    "quote": "establish procedures requiring that, by the next business day when repair facilities are open after the need for repair or replacement of assistive listening systems is discovered, actions will be initiated to ensure that repairs are made or new equipment will be obtained as soon as is practicable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l9",
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 7756,
+    "end": 7760,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7761,
+    "end": 8191,
+    "quote": "establish policies requiring all theaters that become inaccessible for more than 48 hours because of assistive listening systems that are in need of replacement or repair to provide the following information through their pre-recorded telephone messages:\n\nA. that assistive listening systems are not functioning at the theater;\n\nB. the estimated date by which repair or replacement of assistive listening systems will be completed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 8276,
+    "end": 8280,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8281,
+    "end": 8768,
+    "quote": "establish a policy requiring all of its theaters to issue free movie passes to a future showing of any film at any Crown Theater, along with a full refund of any money actually paid and a written or verbal apology, to any person with a hearing impairment and his or her companion(s), who cannot attend a particular showing of a film because an assistive listening is not in proper working order, if there was no notice of said fact included in the theater's prerecorded telephone message"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "The closing 'if there was no notice' limits what the policy must give customers, not the duty to have a policy, so it stays in the action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 8999,
+    "end": 9008,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9206,
+    "end": 9350,
+    "quote": "install signage complying with §§ 4.1.3(19)(b) and 4.30 of the Standards for Accessible Design at any theater that currently has no such signage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 8999,
+    "end": 9008,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9420,
+    "end": 9549,
+    "quote": "include information about the availability of assistive listening systems in each theater's pre-recorded -telephone announcements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9909,
+    "end": 9931,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 9932,
+    "end": 9984,
+    "quote": "taking more formal enforcement action in this matter"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 10124,
+    "end": 10127,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10128,
+    "end": 10165,
+    "quote": "review compliance with this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 10286,
+    "end": 10289,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10290,
+    "end": 10399,
+    "quote": "institute a civil action in Federal district court to enforce this Agreement or the requirements of Title III"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 10512,
+    "end": 10534,
+    "quote": "has the opportunity to"
+   },
+   "action": {
+    "start": 10535,
+    "end": 10562,
+    "quote": "cure the alleged violations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "The opening 'If' is read as governing the whole sentence, cure period included.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 10977,
+    "end": 10980,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10981,
+    "end": 11012,
+    "quote": "be made available to any person"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 5831,
+    "end": 5843,
+    "quote": "paragraph 12"
+   },
+   "note": "Probably meant paragraph 11.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 5868,
+    "end": 5880,
+    "quote": "paragraph 12"
+   },
+   "note": "Probably meant paragraph 11.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c18A"
+   ],
+   "at": {
+    "start": 6711,
+    "end": 6726,
+    "quote": "paragraph 18(A)"
+   },
+   "note": "Probably meant paragraph 15.A.",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "at": {
+    "start": 10222,
+    "end": 10281,
+    "quote": "this Agreement or any requirement thereof has been violated"
+   },
+   "norm": "n14",
+   "found_by": "ab"
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "3|1. (1)"
+  },
+  {
+   "id": "c1(1)",
+   "label": "1(1)",
+   "at": "3|(1) There",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(2)",
+   "label": "1(2)",
+   "at": "4|(2) The",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(3)",
+   "label": "1(3)",
+   "at": "5|(3) The",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "6|2. (1)"
+  },
+  {
+   "id": "c2(1)",
+   "label": "2(1)",
+   "at": "6|(1) If",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(2)",
+   "label": "2(2)",
+   "at": "7|(2) If",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "8|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "9|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "10|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "11|6."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Commissioners of Her Majesty's Treasury",
+   "kind": "public_body",
+   "aliases": [
+    "Treasury"
+   ],
+   "at": "2|Commissioners of Her Majesty's Treasury"
+  },
+  {
+   "id": "p2",
+   "name": "Ministry of Finance for Northern Ireland",
+   "kind": "public_body",
+   "aliases": [
+    "Ministry of Finance"
+   ],
+   "at": "1|Ministry of Finance for Northern Ireland"
+  },
+  {
+   "id": "p3",
+   "name": "Government of Northern Ireland",
+   "kind": "public_body",
+   "at": "8|Government of Northern Ireland"
+  },
+  {
+   "id": "p4",
+   "name": "Joint Exchequer Board",
+   "kind": "public_body",
+   "at": "10|Joint Exchequer Board"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|net cost",
+   "meaning": "4|the actual cost as certified annually >> services in Northern Ireland"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "6|If in respect of any financial year >> Great Britain and Northern Ireland"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "7|If in respect of any financial year >> Great Britain and Northern Ireland"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "8|subject to such differences as may from time to time exist >> covered by this Agreement"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "10|in default of agreement between the Commissioners >> Ministry of Finance for Northern Ireland"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1971-04-01",
+   "role": "effective",
+   "at": "2|1st April 1971"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1949-02-11",
+   "role": "other",
+   "at": "2|11th February 1949"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1968-02-28",
+   "role": "other",
+   "at": "2|28th February 1968"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1971-04-01",
+   "role": "effective",
+   "at": "11|1st April 1971"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1971-04-14",
+   "role": "signature",
+   "at": "12|14th day of April 1971"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "base": "6|total net cost in Great Britain and Northern Ireland",
+   "at": "6#1|2 per cent."
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "90",
+   "role": "contribution",
+   "base": "6|amount by which the said net cost in Northern Ireland",
+   "at": "6|90 per cent."
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "at": "6#2|2 per cent"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "base": "7|total net cost in Great Britain and Northern Ireland",
+   "at": "7#1|2 per cent."
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "90",
+   "role": "contribution",
+   "base": "7|amount by which the said net cost in Northern Ireland",
+   "at": "7|90 per cent."
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "at": "7#2|2 per cent"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "3|shall",
+   "action": "3|be ascertained in respect of each financial year >> corresponding enactments in Northern Ireland",
+   "note": "who ascertains is not stated"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "5|shall",
+   "action": "5|be determined subject to such adjustments >> in Northern Ireland",
+   "note": "who determines is not stated"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "6|shall",
+   "action": "6|be paid from the Exchequer >> the said 2 per cent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "note": "bearer is the government whose fund pays"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "7|shall",
+   "action": "7|be paid to the Exchequer >> the said 2 per cent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "note": "bearer is the government whose fund pays"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "8|undertakes to",
+   "action": "8|keep the scale and standard >> such services in Great Britain",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "8|undertakes to",
+   "action": "8|ensure that the rates of remuneration >> obtaining in Great Britain",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "9|shall",
+   "action": "9|be made of such amounts >> Ministry of Finance for Northern Ireland",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "whichever side is liable to contribute pays"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "10#1|shall",
+   "action": "10|be determined by the Joint Exchequer Board",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1(1)"
+   ],
+   "at": "4|paragraph (1) above"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c1(1)"
+   ],
+   "at": "5|paragraph (1) above"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "6|article 1"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "7|article 1"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|article 2"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "10|article 1"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "10|article 2"
+  }
+ ],
+ "consequences": [],
+ "end": "12|In Witness",
+ "notes": "Certification of net cost (1(2)) is read as part of the definition, not a norm."
+}

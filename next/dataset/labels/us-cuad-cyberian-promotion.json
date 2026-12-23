@@ -1,0 +1,6483 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-cyberian-promotion",
+ "language": "en",
+ "title": "CYBERIANOUTPOSTINC 07 09 1998-EX-10.13-PROMOTION AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "promotion",
+ "split": "test",
+ "group": "cuad-cyberianoutpostinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "a3530d141fa1b32e5ea38c78611921eac7ed5af9051fad14ec87e630beb338d6",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Background",
+   "at": {
+    "start": 1065,
+    "end": 1988,
+    "quote": "1.   Background.\n\n     1.1  The Company. The Company operates an electronic retailing operation           through its Internet sites located at www.cyberianoutpost.com or           www.outpost.com (together with any successors to such sites, the           \"Company Site\"). Through the Company Site, the Company sells or           facilitates the sale of various products and services, either directly           or as an agent for third party vendors. All products and services           offered for sale through the Company Site are referred to as the           \"Products.\"\n\n     1.2  CNET. CNET produces television programs and operates a network of           Internet sites on the world wide web. For purposes of this Agreement,           the \"CNET Sites\" refer to any Internet sites operated by CNET or its           subsidiaries, including without limitation the sites referenced in           Section 2.5 and Exhibit A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "The Company",
+   "parent": "c1",
+   "at": {
+    "start": 1088,
+    "end": 1638,
+    "quote": "1.1  The Company. The Company operates an electronic retailing operation           through its Internet sites located at www.cyberianoutpost.com or           www.outpost.com (together with any successors to such sites, the           \"Company Site\"). Through the Company Site, the Company sells or           facilitates the sale of various products and services, either directly           or as an agent for third party vendors. All products and services           offered for sale through the Company Site are referred to as the           \"Products.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "heading": "CNET",
+   "parent": "c1",
+   "at": {
+    "start": 1645,
+    "end": 1988,
+    "quote": "1.2  CNET. CNET produces television programs and operates a network of           Internet sites on the world wide web. For purposes of this Agreement,           the \"CNET Sites\" refer to any Internet sites operated by CNET or its           subsidiaries, including without limitation the sites referenced in           Section 2.5 and Exhibit A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "CNET's Obligations",
+   "at": {
+    "start": 1990,
+    "end": 7191,
+    "quote": "2.   CNET's Obligations.\n\n     2.1  TV Promotions. CNET will provide the Company one 15 second \"spot\" for           Promotions on its syndicated weekly TV program, TV.COM. Promotions           will run on each weekly episode of TV.COM during the Term; provided           that TV.COM remains on the air throughout such period. Should TV.COM           not be run on the air during a portion of the Term, CNET will run two           download.com banner advertising programs per month during such portion           of the Term in lieu of the foregoing TV.COM Promotions.\n\n     2.2  Banner Promotions. CNET will provide advertising banners to the           Company during the Term as described in Exhibit A.\n\n     2.3  Retail Promotions.\n\n            2.3.1  CNET will provide for various retail Promotions across the CNET                  Sites, which may include text/HTML links, buttons, portals and                  other fixed Promotions that include embedded links to the                  Company Site (the \"Retail Promotions\" and, together with the                  advertising banners contemplated in the preceding paragraph,                  the \"Online Promotions\").\n\n          2.3.2  Subject to Section 4 below, CNET will provide the Company with                  a total of at least (a) [XXXXXX] Retail Impressions during                  the first three months of the Term, (b) [XXXXXX] Retail                  Impressions during the second three months of the Term, (c)                  [XXXXXX] Retail Impressions during the third three months                  of the Term, and (d) [XXXXXX] Retail Impressions during                  the fourth three months of the Term. For such purposes, a                  \"Retail Impression\" means the display of one page of a CNET                  Site that contains at least one Retail Promotion. If CNET fails                  to provide the Retail Impressions required by the preceding                  sentence during the Term, then CNET will continue to display                  Retail Impressions in accordance with this Agreement following                  the Term (notwithstanding the termination or expiration of the                  Term) until the required number of Retail Impressions has been                  delivered.\n\n     2.4  Placement of Retail Promotions. CNET will determine the location and           type of each Retail Promotion displayed throughout the CNET Sites and           may phase in certain types of Retail Promotions as they are developed.           CNET currently intends to display Retail Promotions consisting of           text/HTML links, pre-filled with an appropriate query string or link           (\"Pre-Filled Links\"), as set forth in this Section. The Retail           Promotions contemplated by this Section will be displayed above the           fold where the graphical layout of the page reasonably permits such           positioning (as determined by CNET), and in other cases the Retail           Promotions will be prominently positioned below the fold. For the           purposes of clarity, the \"fold\" is defined as the visible portion of           the screen on a standard 640 x 480 screen size.\n\n          2.4.1  On SEARCH.COM, CNET intends to display a Pre-Filled Link on the\n\n\n\n\n\n                 search query page related to Shopping and on every search                  results page served by CNET.\n\n          2.4.2  On CNET.COM, CNET intends to display a Pre-Filled Link on pages                  within the site except the Front Door and except for pages                  within the Personalities and Community sections.\n\n          2.4.3  On BUILDER.COM, CNET intends to display a Pre-Filled Link on                  pages within the site except the Front Door and the \"Builder                  Buzz\" section.\n\n            2.4.4  On GAMECENTER.COM, NEWS.COM, DOWNLOAD.COM and SHAREWARE.COM,                  CNET will display a Pre-Filled Link on pages within the site                  except the Front Door.\n\n          2.4.5  Other pages of the CNET Sites, CNET will display additional                  Retail Promotions as appropriate and as mutually agreed upon.\n\n     2.5  Design and Production of Online Promotions. The Company will design           any graphics required for the Online Promotions and provide pre-filled           query strings or links for all of the Pre-Filled Links, with           reasonable assistance from CNET, and the Company will supply digital           copies of such graphics and other materials to CNET. CNET will be           responsible for incorporating the Online Promotions into the CNET           Sites and for ensuring that the Online Promotions are accessible to           users of the CNET Sites (\"Users\").\n\n     2.6  Reporting. Within 30 days after the end of each month during the Term,           CNET will provide a report to the Company indicating the number of           Retail Promotions displayed on the CNET Sites during such month and           the number of times that a User clicked on a Retail Promotion during           such month. CNET will also provide standard reporting for banner           advertisements and television Promotions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "TV Promotions",
+   "parent": "c2",
+   "at": {
+    "start": 2021,
+    "end": 2556,
+    "quote": "2.1  TV Promotions. CNET will provide the Company one 15 second \"spot\" for           Promotions on its syndicated weekly TV program, TV.COM. Promotions           will run on each weekly episode of TV.COM during the Term; provided           that TV.COM remains on the air throughout such period. Should TV.COM           not be run on the air during a portion of the Term, CNET will run two           download.com banner advertising programs per month during such portion           of the Term in lieu of the foregoing TV.COM Promotions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Banner Promotions",
+   "parent": "c2",
+   "at": {
+    "start": 2563,
+    "end": 2692,
+    "quote": "2.2  Banner Promotions. CNET will provide advertising banners to the           Company during the Term as described in Exhibit A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "Retail Promotions",
+   "parent": "c2",
+   "at": {
+    "start": 2699,
+    "end": 4271,
+    "quote": "2.3  Retail Promotions.\n\n            2.3.1  CNET will provide for various retail Promotions across the CNET                  Sites, which may include text/HTML links, buttons, portals and                  other fixed Promotions that include embedded links to the                  Company Site (the \"Retail Promotions\" and, together with the                  advertising banners contemplated in the preceding paragraph,                  the \"Online Promotions\").\n\n          2.3.2  Subject to Section 4 below, CNET will provide the Company with                  a total of at least (a) [XXXXXX] Retail Impressions during                  the first three months of the Term, (b) [XXXXXX] Retail                  Impressions during the second three months of the Term, (c)                  [XXXXXX] Retail Impressions during the third three months                  of the Term, and (d) [XXXXXX] Retail Impressions during                  the fourth three months of the Term. For such purposes, a                  \"Retail Impression\" means the display of one page of a CNET                  Site that contains at least one Retail Promotion. If CNET fails                  to provide the Retail Impressions required by the preceding                  sentence during the Term, then CNET will continue to display                  Retail Impressions in accordance with this Agreement following                  the Term (notwithstanding the termination or expiration of the                  Term) until the required number of Retail Impressions has been                  delivered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3.1",
+   "label": "2.3.1",
+   "parent": "c2.3",
+   "at": {
+    "start": 2736,
+    "end": 3160,
+    "quote": "2.3.1  CNET will provide for various retail Promotions across the CNET                  Sites, which may include text/HTML links, buttons, portals and                  other fixed Promotions that include embedded links to the                  Company Site (the \"Retail Promotions\" and, together with the                  advertising banners contemplated in the preceding paragraph,                  the \"Online Promotions\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3.2",
+   "label": "2.3.2",
+   "parent": "c2.3",
+   "at": {
+    "start": 3172,
+    "end": 4271,
+    "quote": "2.3.2  Subject to Section 4 below, CNET will provide the Company with                  a total of at least (a) [XXXXXX] Retail Impressions during                  the first three months of the Term, (b) [XXXXXX] Retail                  Impressions during the second three months of the Term, (c)                  [XXXXXX] Retail Impressions during the third three months                  of the Term, and (d) [XXXXXX] Retail Impressions during                  the fourth three months of the Term. For such purposes, a                  \"Retail Impression\" means the display of one page of a CNET                  Site that contains at least one Retail Promotion. If CNET fails                  to provide the Retail Impressions required by the preceding                  sentence during the Term, then CNET will continue to display                  Retail Impressions in accordance with this Agreement following                  the Term (notwithstanding the termination or expiration of the                  Term) until the required number of Retail Impressions has been                  delivered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3.2.a",
+   "label": "2.3.2(a)",
+   "parent": "c2.3.2",
+   "at": {
+    "start": 3279,
+    "end": 3370,
+    "quote": "(a) [XXXXXX] Retail Impressions during                  the first three months of the Term,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3.2.b",
+   "label": "2.3.2(b)",
+   "parent": "c2.3.2",
+   "at": {
+    "start": 3371,
+    "end": 3463,
+    "quote": "(b) [XXXXXX] Retail                  Impressions during the second three months of the Term,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3.2.c",
+   "label": "2.3.2(c)",
+   "parent": "c2.3.2",
+   "at": {
+    "start": 3464,
+    "end": 3576,
+    "quote": "(c)                  [XXXXXX] Retail Impressions during the third three months                  of the Term, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3.2.d",
+   "label": "2.3.2(d)",
+   "parent": "c2.3.2",
+   "at": {
+    "start": 3577,
+    "end": 4271,
+    "quote": "(d) [XXXXXX] Retail Impressions during                  the fourth three months of the Term. For such purposes, a                  \"Retail Impression\" means the display of one page of a CNET                  Site that contains at least one Retail Promotion. If CNET fails                  to provide the Retail Impressions required by the preceding                  sentence during the Term, then CNET will continue to display                  Retail Impressions in accordance with this Agreement following                  the Term (notwithstanding the termination or expiration of the                  Term) until the required number of Retail Impressions has been                  delivered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "heading": "Placement of Retail Promotions",
+   "parent": "c2",
+   "at": {
+    "start": 4278,
+    "end": 6163,
+    "quote": "2.4  Placement of Retail Promotions. CNET will determine the location and           type of each Retail Promotion displayed throughout the CNET Sites and           may phase in certain types of Retail Promotions as they are developed.           CNET currently intends to display Retail Promotions consisting of           text/HTML links, pre-filled with an appropriate query string or link           (\"Pre-Filled Links\"), as set forth in this Section. The Retail           Promotions contemplated by this Section will be displayed above the           fold where the graphical layout of the page reasonably permits such           positioning (as determined by CNET), and in other cases the Retail           Promotions will be prominently positioned below the fold. For the           purposes of clarity, the \"fold\" is defined as the visible portion of           the screen on a standard 640 x 480 screen size.\n\n          2.4.1  On SEARCH.COM, CNET intends to display a Pre-Filled Link on the\n\n\n\n\n\n                 search query page related to Shopping and on every search                  results page served by CNET.\n\n          2.4.2  On CNET.COM, CNET intends to display a Pre-Filled Link on pages                  within the site except the Front Door and except for pages                  within the Personalities and Community sections.\n\n          2.4.3  On BUILDER.COM, CNET intends to display a Pre-Filled Link on                  pages within the site except the Front Door and the \"Builder                  Buzz\" section.\n\n            2.4.4  On GAMECENTER.COM, NEWS.COM, DOWNLOAD.COM and SHAREWARE.COM,                  CNET will display a Pre-Filled Link on pages within the site                  except the Front Door.\n\n          2.4.5  Other pages of the CNET Sites, CNET will display additional                  Retail Promotions as appropriate and as mutually agreed upon."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.1",
+   "label": "2.4.1",
+   "parent": "c2.4",
+   "at": {
+    "start": 5198,
+    "end": 5394,
+    "quote": "2.4.1  On SEARCH.COM, CNET intends to display a Pre-Filled Link on the\n\n\n\n\n\n                 search query page related to Shopping and on every search                  results page served by CNET."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.2",
+   "label": "2.4.2",
+   "parent": "c2.4",
+   "at": {
+    "start": 5406,
+    "end": 5618,
+    "quote": "2.4.2  On CNET.COM, CNET intends to display a Pre-Filled Link on pages                  within the site except the Front Door and except for pages                  within the Personalities and Community sections."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.3",
+   "label": "2.4.3",
+   "parent": "c2.4",
+   "at": {
+    "start": 5630,
+    "end": 5807,
+    "quote": "2.4.3  On BUILDER.COM, CNET intends to display a Pre-Filled Link on                  pages within the site except the Front Door and the \"Builder                  Buzz\" section."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.4",
+   "label": "2.4.4",
+   "parent": "c2.4",
+   "at": {
+    "start": 5821,
+    "end": 6006,
+    "quote": "2.4.4  On GAMECENTER.COM, NEWS.COM, DOWNLOAD.COM and SHAREWARE.COM,                  CNET will display a Pre-Filled Link on pages within the site                  except the Front Door."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.5",
+   "label": "2.4.5",
+   "parent": "c2.4",
+   "at": {
+    "start": 6018,
+    "end": 6163,
+    "quote": "2.4.5  Other pages of the CNET Sites, CNET will display additional                  Retail Promotions as appropriate and as mutually agreed upon."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "heading": "Design and Production of Online Promotions",
+   "parent": "c2",
+   "at": {
+    "start": 6170,
+    "end": 6748,
+    "quote": "2.5  Design and Production of Online Promotions. The Company will design           any graphics required for the Online Promotions and provide pre-filled           query strings or links for all of the Pre-Filled Links, with           reasonable assistance from CNET, and the Company will supply digital           copies of such graphics and other materials to CNET. CNET will be           responsible for incorporating the Online Promotions into the CNET           Sites and for ensuring that the Online Promotions are accessible to           users of the CNET Sites (\"Users\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "heading": "Reporting",
+   "parent": "c2",
+   "at": {
+    "start": 6755,
+    "end": 7191,
+    "quote": "2.6  Reporting. Within 30 days after the end of each month during the Term,           CNET will provide a report to the Company indicating the number of           Retail Promotions displayed on the CNET Sites during such month and           the number of times that a User clicked on a Retail Promotion during           such month. CNET will also provide standard reporting for banner           advertisements and television Promotions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "The Company's Obligations",
+   "at": {
+    "start": 7193,
+    "end": 11704,
+    "quote": "3.   The Company's Obligations:\n\n     3.1  Operation of Company Site. The Company will be responsible for           ensuring that each link embedded within an Online Promotion takes the           User to the appropriate area within the Company Site, and that the           Company Site functions with reasonable reliability and in a           commercially reasonable manner throughout the Term. In particular, the           Company agrees that the Company Site will comply with the performance           standards set forth in Exhibit B throughout the Term. Any failure by           the Company to comply with this paragraph will be deemed to be a           material breach of this Agreement.\n\n     3.2  Reporting. Within 30 days after the end of each month during the Term,           the Company will provide a report to CNET indicating the aggregate           number of referrals from the CNET Sites to the Company Site during           such month, the resulting number of buyers, the aggregate behavior           (including orders and sales volume) of those buyers, and the total           revenue attributable to the Online Promotions minus applicable sales           tax, shipping costs, returns and cancellations (the \"CNET Sales\"). The           \"CNET Sales\" will be counted as sales by the Company to each User who           accesses the Company Site through a link from an Online Promotion for           a period of 4 hours from the referral, CNET and The Company will agree           on technical procedures to allow the easy and accurate reporting of           CNET Sales. The Company will make this information available in a           manner which\n\n            allows CNET and the Company to understand the performance of the           various Online Promotions.\n\n     3.3  Cash Consideration.\n\n          3.3.1  For each month during the Term, the Company will pay CNET a                  minimum of [XXXX] in cash, plus [XXX] of CNET Sales. Payments                  under this paragraph will be based on the reports prepared by                  the Company under Section 3.2 (although CNET may challenge such                  reports as contemplated by Section 9.5) and will be due within                  30 days after the end of each month of the Term.\n\n          3.3.2  Payments under this Section 3.3 will be made by wire transfer                  of immediately available funds and are nonrefundable once paid.\n\n     3.4  User Information. At least once each calendar quarter, the Company           will deliver to CNET all aggregate data collected as a result of the           CNET Sales, including but not limited to, demographic data, buying           behavior as measured by conversion to sale, frequency of purchasing,           average order size, and a comparison to the respective average for the           Company.\n\n     3.5  Reciprocal Marketing. For the duration of the Term, the Company will           place a link within the Beta Report Newsletter, the Cyberian Express           Newsletter, the Gamer's Express newsletter, or any newsletter to which           users can subscribe to which is provided by the Company to its users           (expressly excluded from this obligation are emails that are sent by           the Company for product announcements, or personalized emails sent to           users upon product purchase. This link will be a text phrase or series           of text phrases encouraging the users to sign up for CNET's free email           newsletters for technology News, CNET Dispatch, and Software &           Hardware Services. CNET will provide all entry forms and operate the           production and sending of the newsletter. CNET agrees not to           specifically target these subscribers separately from the general\n\n\n\n\n\n          database of subscribers to CNET's various newsletters. Should the           Company provide a persistent link or series of links (as distinguished           from occasional and ad hoc links to product reviews either on the           Company Site or in any communication by the Company to its customers)           to a \"Technology Content Provider\", CNET shall be given at least equal           prominence to any other Technology Content Provider provided that CNET           offers comparable editorial content. A Technology Content Provider is           defined as a company providing news product information or reviews           about technology products that is not a manufacturer of those           products."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "Operation of Company Site",
+   "parent": "c3",
+   "at": {
+    "start": 7231,
+    "end": 7885,
+    "quote": "3.1  Operation of Company Site. The Company will be responsible for           ensuring that each link embedded within an Online Promotion takes the           User to the appropriate area within the Company Site, and that the           Company Site functions with reasonable reliability and in a           commercially reasonable manner throughout the Term. In particular, the           Company agrees that the Company Site will comply with the performance           standards set forth in Exhibit B throughout the Term. Any failure by           the Company to comply with this paragraph will be deemed to be a           material breach of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "Reporting",
+   "parent": "c3",
+   "at": {
+    "start": 7892,
+    "end": 8968,
+    "quote": "3.2  Reporting. Within 30 days after the end of each month during the Term,           the Company will provide a report to CNET indicating the aggregate           number of referrals from the CNET Sites to the Company Site during           such month, the resulting number of buyers, the aggregate behavior           (including orders and sales volume) of those buyers, and the total           revenue attributable to the Online Promotions minus applicable sales           tax, shipping costs, returns and cancellations (the \"CNET Sales\"). The           \"CNET Sales\" will be counted as sales by the Company to each User who           accesses the Company Site through a link from an Online Promotion for           a period of 4 hours from the referral, CNET and The Company will agree           on technical procedures to allow the easy and accurate reporting of           CNET Sales. The Company will make this information available in a           manner which\n\n            allows CNET and the Company to understand the performance of the           various Online Promotions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "Cash Consideration",
+   "parent": "c3",
+   "at": {
+    "start": 8975,
+    "end": 9623,
+    "quote": "3.3  Cash Consideration.\n\n          3.3.1  For each month during the Term, the Company will pay CNET a                  minimum of [XXXX] in cash, plus [XXX] of CNET Sales. Payments                  under this paragraph will be based on the reports prepared by                  the Company under Section 3.2 (although CNET may challenge such                  reports as contemplated by Section 9.5) and will be due within                  30 days after the end of each month of the Term.\n\n          3.3.2  Payments under this Section 3.3 will be made by wire transfer                  of immediately available funds and are nonrefundable once paid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3.1",
+   "label": "3.3.1",
+   "parent": "c3.3",
+   "at": {
+    "start": 9011,
+    "end": 9462,
+    "quote": "3.3.1  For each month during the Term, the Company will pay CNET a                  minimum of [XXXX] in cash, plus [XXX] of CNET Sales. Payments                  under this paragraph will be based on the reports prepared by                  the Company under Section 3.2 (although CNET may challenge such                  reports as contemplated by Section 9.5) and will be due within                  30 days after the end of each month of the Term."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3.2",
+   "label": "3.3.2",
+   "parent": "c3.3",
+   "at": {
+    "start": 9474,
+    "end": 9623,
+    "quote": "3.3.2  Payments under this Section 3.3 will be made by wire transfer                  of immediately available funds and are nonrefundable once paid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "heading": "User Information",
+   "parent": "c3",
+   "at": {
+    "start": 9630,
+    "end": 10036,
+    "quote": "3.4  User Information. At least once each calendar quarter, the Company           will deliver to CNET all aggregate data collected as a result of the           CNET Sales, including but not limited to, demographic data, buying           behavior as measured by conversion to sale, frequency of purchasing,           average order size, and a comparison to the respective average for the           Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "heading": "Reciprocal Marketing",
+   "parent": "c3",
+   "at": {
+    "start": 10043,
+    "end": 11704,
+    "quote": "3.5  Reciprocal Marketing. For the duration of the Term, the Company will           place a link within the Beta Report Newsletter, the Cyberian Express           Newsletter, the Gamer's Express newsletter, or any newsletter to which           users can subscribe to which is provided by the Company to its users           (expressly excluded from this obligation are emails that are sent by           the Company for product announcements, or personalized emails sent to           users upon product purchase. This link will be a text phrase or series           of text phrases encouraging the users to sign up for CNET's free email           newsletters for technology News, CNET Dispatch, and Software &           Hardware Services. CNET will provide all entry forms and operate the           production and sending of the newsletter. CNET agrees not to           specifically target these subscribers separately from the general\n\n\n\n\n\n          database of subscribers to CNET's various newsletters. Should the           Company provide a persistent link or series of links (as distinguished           from occasional and ad hoc links to product reviews either on the           Company Site or in any communication by the Company to its customers)           to a \"Technology Content Provider\", CNET shall be given at least equal           prominence to any other Technology Content Provider provided that CNET           offers comparable editorial content. A Technology Content Provider is           defined as a company providing news product information or reviews           about technology products that is not a manufacturer of those           products."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Term and Termination",
+   "at": {
+    "start": 11706,
+    "end": 12630,
+    "quote": "4.   Term and Termination. The term of this Agreement (the \"Term\") will begin on      February 1, 1998 and end on the first anniversary of the date of this      Agreement; provided that (a) either party may terminate this Agreement,      effective at any time after the first three\n\n       months of the Term, by giving 30 days' written notice of termination to the      other party, and (b) either party may terminate this Agreement at any time      by giving written notice of termination to the other party, if the other      party commits a material breach of its obligations hereunder that is not      cured within 30 days after notice thereof from the non-breaching party. If      this Agreement is terminated during any of the three month periods      referenced in Section 2.3.2, then the required number of Retail Impressions      applicable thereunder to such three month period will be pro rated      accordingly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 11892,
+    "end": 12093,
+    "quote": "(a) either party may terminate this Agreement,      effective at any time after the first three\n\n       months of the Term, by giving 30 days' written notice of termination to the      other party, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 12094,
+    "end": 12630,
+    "quote": "(b) either party may terminate this Agreement at any time      by giving written notice of termination to the other party, if the other      party commits a material breach of its obligations hereunder that is not      cured within 30 days after notice thereof from the non-breaching party. If      this Agreement is terminated during any of the three month periods      referenced in Section 2.3.2, then the required number of Retail Impressions      applicable thereunder to such three month period will be pro rated      accordingly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Exclusivity",
+   "at": {
+    "start": 12632,
+    "end": 14009,
+    "quote": "5.   Exclusivity. For purposes of this agreement \"Competing Computer Products      Retailer\" means any company other than the Company that is engaged in the      retail sale of computer products, with the exception of CNET Direct, which      operates BuyDirect.com. During the Term, CNET will not enter into more than      two other agreements under which CNET receives consideration from a      Competing Computer Products Retailer for displaying permanent links to or      other fixed promotions for such Competing Computer Products Retailer on any      CNET Site; provided that the foregoing will not restrict the display of(a)      standard advertisements for any Competing Computer Products Retailer or its      products or (b) any promotions within COMPUTERS.COM or within CNET's Snap!      Online service (which are expressly excluded from this provision). The      parties acknowledge that the foregoing will not prevent CNET from      displaying text links and other references to Competing Computer Products      Retailers as reasonably necessary to provide appropriate editorial and      search related services on the CNET Sites. The Retail Promotions granted to      the Company shall be placed in such a way as to provide no more or less      prominence to the Company than is provided to any other Competing Computer      Retailer signing an agreement with CNET."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 13259,
+    "end": 13360,
+    "quote": "(a)      standard advertisements for any Competing Computer Products Retailer or its      products or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 13361,
+    "end": 14009,
+    "quote": "(b) any promotions within COMPUTERS.COM or within CNET's Snap!      Online service (which are expressly excluded from this provision). The      parties acknowledge that the foregoing will not prevent CNET from      displaying text links and other references to Competing Computer Products      Retailers as reasonably necessary to provide appropriate editorial and      search related services on the CNET Sites. The Retail Promotions granted to      the Company shall be placed in such a way as to provide no more or less      prominence to the Company than is provided to any other Competing Computer      Retailer signing an agreement with CNET."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Trademark Licenses",
+   "at": {
+    "start": 14011,
+    "end": 15323,
+    "quote": "6.  Trademark Licenses.\n\n     6.1  The Company hereby grants to CNET a non-exclusive, royalty-free           license, effective throughout the Term, to use, display and publish           any of the Company trademarks, tradenames, service marks and logos           that may be delivered by the Company to CNET expressly for inclusion           in the Promotions, solely for use in connection with the Promotions.           Any use of the Company Marks by CNET must comply with any reasonable           usage guidelines communicated by the Company to CNET from time to           time. Nothing contained in this Agreement will give CNET any right,           title or interest in or to the Company Marks or the goodwill           associated therewith, except for the limited usage rights expressly           provided above. CNET acknowledges and agrees that, as between the           Company and CNET, the Company is the sole owner of all rights in and           to the Company Marks.\n\n     6.2  The Company hereby represents and warrants to CNET that the Company           has, and will have throughout the Term, all necessary rights in and to           the Company Marks to grant CNET the licenses and usage rights           contemplated by this Agreement without violating the rights of any           third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 14041,
+    "end": 14991,
+    "quote": "6.1  The Company hereby grants to CNET a non-exclusive, royalty-free           license, effective throughout the Term, to use, display and publish           any of the Company trademarks, tradenames, service marks and logos           that may be delivered by the Company to CNET expressly for inclusion           in the Promotions, solely for use in connection with the Promotions.           Any use of the Company Marks by CNET must comply with any reasonable           usage guidelines communicated by the Company to CNET from time to           time. Nothing contained in this Agreement will give CNET any right,           title or interest in or to the Company Marks or the goodwill           associated therewith, except for the limited usage rights expressly           provided above. CNET acknowledges and agrees that, as between the           Company and CNET, the Company is the sole owner of all rights in and           to the Company Marks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 14998,
+    "end": 15323,
+    "quote": "6.2  The Company hereby represents and warrants to CNET that the Company           has, and will have throughout the Term, all necessary rights in and to           the Company Marks to grant CNET the licenses and usage rights           contemplated by this Agreement without violating the rights of any           third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Responsibility for the Company Products",
+   "at": {
+    "start": 15327,
+    "end": 15921,
+    "quote": "7.   Responsibility for the Company Products. The Company acknowledges and      agrees that, as between the Company and CNET, the Company will be solely      responsible for any claims or other losses associated with or resulting      from the marketing or operation of the Company Site or the offer or sale of      any Products by the Company or through the Company Site. CNET is not      authorized to make, and agrees not to make, any representations or      warranties concerning the Products, except to the extent (if any) contained      within Promotions delivered to CNET by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Mutual Indemnification",
+   "at": {
+    "start": 15923,
+    "end": 19467,
+    "quote": "8.   Mutual Indemnification.\n\n     8.1  Indemnification by CNET. CNET shall indemnify and hold the Company           harmless from and against any costs, losses, liabilities and expenses,           including all court costs, reasonable expenses and reasonable           attorney's fees (collectively, \"Losses\") that the Company may suffer,           incur or be subjected to by reason of any legal action, proceeding,           arbitration or other claim by a third party, whether commenced or           threatened, arising out of or as a result of (a) any breach or alleged           breach by CNET of its representations, warranties or covenants           hereunder; or (b) the operation of the CNET Sites (except in cases           where the Company is required to indemnify CNET under the following           paragraph), including claims of infringement or misappropriation of           intellectual property rights.\n\n     8.2  Indemnification by the Company. The Company shall indemnify and hold           CNET harmless from and against any Losses that CNET may suffer, incur           or be subjected to by reason of any legal action, proceeding,\n\n\n\n\n\n          arbitration or other claim by a third party, whether commenced or           threatened, arising out of or as a result of (a) any breach or alleged           breach by the Company of its representations, warranties or covenants           hereunder; (b) the use by CNET of the Company Marks or any content           provided by the Company to CNET expressly for display in connection           with or as part of the Promotions, including claims of infringement or           misappropriation of intellectual property rights; or (c) the operation           of the Company Site or the offer or sale of the Products by the           Company or through the Company Site.\n\n     8.3  Indemnification Procedures. If any party entitled to indemnification           under this section (an \"Indemnified Party\") makes an indemnification           request to the other, the Indemnified Party shall permit the other           party (the \"Indemnifying Party\") to control the defense, disposition           or settlement of the matter at its own expense; provided that the           Indemnifying Party shall not, without the consent of the Indemnified           Party enter into any settlement or agree to any disposition that           imposes an obligation on the Indemnified Party that is not wholly           discharged or dischargeable by the Indemnifying Party, or imposes any           conditions or obligations on the Indemnified Party other than the           payment of monies that are readily measurable for purposes of           determining the monetary indemnification or reimbursement obligations           of Indemnifying Party. The Indemnified Party shall\n\n            notify Indemnifying Party promptly of any claim for which Indemnifying           Party is responsible and shall cooperate with Indemnifying Party in           every commercially reasonable way to facilitate defense of any such           claim; provided that the Indemnified Party's failure to notify           Indemnifying Party shall not diminish Indemnifying Party's obligations           under this Section except to the extent that Indemnifying Party is           materially prejudiced as a result of such failure. An Indemnified           Party shall at all times have the option to participate in any matter           or litigation through counsel of its own selection and at its own           expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "heading": "Indemnification by CNET",
+   "parent": "c8",
+   "at": {
+    "start": 15958,
+    "end": 16843,
+    "quote": "8.1  Indemnification by CNET. CNET shall indemnify and hold the Company           harmless from and against any costs, losses, liabilities and expenses,           including all court costs, reasonable expenses and reasonable           attorney's fees (collectively, \"Losses\") that the Company may suffer,           incur or be subjected to by reason of any legal action, proceeding,           arbitration or other claim by a third party, whether commenced or           threatened, arising out of or as a result of (a) any breach or alleged           breach by CNET of its representations, warranties or covenants           hereunder; or (b) the operation of the CNET Sites (except in cases           where the Company is required to indemnify CNET under the following           paragraph), including claims of infringement or misappropriation of           intellectual property rights."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1.a",
+   "label": "8.1(a)",
+   "parent": "c8.1",
+   "at": {
+    "start": 16472,
+    "end": 16594,
+    "quote": "(a) any breach or alleged           breach by CNET of its representations, warranties or covenants           hereunder; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1.b",
+   "label": "8.1(b)",
+   "parent": "c8.1",
+   "at": {
+    "start": 16595,
+    "end": 16843,
+    "quote": "(b) the operation of the CNET Sites (except in cases           where the Company is required to indemnify CNET under the following           paragraph), including claims of infringement or misappropriation of           intellectual property rights."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "heading": "Indemnification by the Company",
+   "parent": "c8",
+   "at": {
+    "start": 16850,
+    "end": 17755,
+    "quote": "8.2  Indemnification by the Company. The Company shall indemnify and hold           CNET harmless from and against any Losses that CNET may suffer, incur           or be subjected to by reason of any legal action, proceeding,\n\n\n\n\n\n          arbitration or other claim by a third party, whether commenced or           threatened, arising out of or as a result of (a) any breach or alleged           breach by the Company of its representations, warranties or covenants           hereunder; (b) the use by CNET of the Company Marks or any content           provided by the Company to CNET expressly for display in connection           with or as part of the Promotions, including claims of infringement or           misappropriation of intellectual property rights; or (c) the operation           of the Company Site or the offer or sale of the Products by the           Company or through the Company Site."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2.a",
+   "label": "8.2(a)",
+   "parent": "c8.2",
+   "at": {
+    "start": 17212,
+    "end": 17338,
+    "quote": "(a) any breach or alleged           breach by the Company of its representations, warranties or covenants           hereunder;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2.b",
+   "label": "8.2(b)",
+   "parent": "c8.2",
+   "at": {
+    "start": 17339,
+    "end": 17616,
+    "quote": "(b) the use by CNET of the Company Marks or any content           provided by the Company to CNET expressly for display in connection           with or as part of the Promotions, including claims of infringement or           misappropriation of intellectual property rights; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2.c",
+   "label": "8.2(c)",
+   "parent": "c8.2",
+   "at": {
+    "start": 17617,
+    "end": 17755,
+    "quote": "(c) the operation           of the Company Site or the offer or sale of the Products by the           Company or through the Company Site."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "heading": "Indemnification Procedures",
+   "parent": "c8",
+   "at": {
+    "start": 17762,
+    "end": 19467,
+    "quote": "8.3  Indemnification Procedures. If any party entitled to indemnification           under this section (an \"Indemnified Party\") makes an indemnification           request to the other, the Indemnified Party shall permit the other           party (the \"Indemnifying Party\") to control the defense, disposition           or settlement of the matter at its own expense; provided that the           Indemnifying Party shall not, without the consent of the Indemnified           Party enter into any settlement or agree to any disposition that           imposes an obligation on the Indemnified Party that is not wholly           discharged or dischargeable by the Indemnifying Party, or imposes any           conditions or obligations on the Indemnified Party other than the           payment of monies that are readily measurable for purposes of           determining the monetary indemnification or reimbursement obligations           of Indemnifying Party. The Indemnified Party shall\n\n            notify Indemnifying Party promptly of any claim for which Indemnifying           Party is responsible and shall cooperate with Indemnifying Party in           every commercially reasonable way to facilitate defense of any such           claim; provided that the Indemnified Party's failure to notify           Indemnifying Party shall not diminish Indemnifying Party's obligations           under this Section except to the extent that Indemnifying Party is           materially prejudiced as a result of such failure. An Indemnified           Party shall at all times have the option to participate in any matter           or litigation through counsel of its own selection and at its own           expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 19469,
+    "end": 23336,
+    "quote": "9.   Miscellaneous.\n\n     9.1  LIMITATION OF DAMAGES. NEITHER PARTY WILL BE LIABLE FOR ANY SPECIAL,           INDIRECT, CONSEQUENTIAL OR INCIDENTAL DAMAGES ARISING OUT OF OR           RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND ON ANY THEORY OF           LIABILITY (INCLUDING NEGLIGENCE), AND EVEN IF SUCH PARTY HAS BEEN           ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.\n\n     9.2  Assignment. This Agreement may not be assigned by either party, except           (a) to the transferee of substantially all of the business operations           of such party (whether by asset sale, stock sale, merger or otherwise)           or (b) to any entity that controls, is controlled by or is under           common control with such party.\n\n     9.3  Relationship of Parties. This Agreement will not be construed to           create a joint venture, partnership or the relationship of principal           and agent between the parties hereto, nor to impose upon either party           any obligations for any losses, debts or other obligations incurred by           the other party except as expressly set forth herein.\n\n     9.4  Entire Agreement. This Agreement constitutes and contains the entire           agreement between the parties with respect to the subject matter           hereof and supersedes any prior oral or written agreements. This           Agreement may not be amended except in writing signed by both parties.           Each party acknowledges and agrees that the other has not made any           representations, warranties or agreements of any kind, except as           expressly set forth herein.\n\n     9.5  Audit Rights. Each party will have the right to engage an independent           third party to audit the books and records of the other party relevant           to the calculation of Retail Impressions or CNET Sales, upon           reasonable notice and during normal business hours, and the other           party will provide reasonable cooperation in connection with any such           audit. The party requesting the audit will pay all expenses of the           auditor unless the audit reveals an underpayment by the other party of           more than 5%, in which case the other party will reimburse all           reasonable expenses of the auditor.\n\n       9.6  Applicable Law.  This Agreement will be construed in accordance with           and governed by the laws of the State of California, without regard to           principles of  conflicts of law.\n\n     9.7. Confidentiality. The material terms of this agreement and any           information exchanged in connection herewith shall be covered by the           Non-Disclosure Agreement between CNET and the Company dated December           5, 1997 (the \"NDA\"). Notwithstanding the foregoing the following           information will not be considered \"Confidential Information\" for           purposes of the NDA provided that such information is not publicly           identified as belonging to or coming from the Company: (a) information           contained in the reports described in Section 3.2, (b) the names and            e-mail addresses referenced in Section 3.4 and (c) any information           obtained by CNET from Users who affirmatively request to be added to           an e-mail newsletter pursuant to Section 3.5.\n\n     9.8  Press Release.  Each party may issue a press release concerning the           business relationship contemplated by this Agreement, and each party           will provide an appropriate quote from one of its senior executive           officers for use in the other party's release.  The Company agrees           that CNET's press release may disclose the total consideration payable\n\n\n\n\n\n          to CNET hereunder.  Each Party will provide the other with a           reasonable opportunity to review and comment on its press release."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "heading": "LIMITATION OF DAMAGES",
+   "parent": "c9",
+   "at": {
+    "start": 19495,
+    "end": 19845,
+    "quote": "9.1  LIMITATION OF DAMAGES. NEITHER PARTY WILL BE LIABLE FOR ANY SPECIAL,           INDIRECT, CONSEQUENTIAL OR INCIDENTAL DAMAGES ARISING OUT OF OR           RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND ON ANY THEORY OF           LIABILITY (INCLUDING NEGLIGENCE), AND EVEN IF SUCH PARTY HAS BEEN           ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "heading": "Assignment",
+   "parent": "c9",
+   "at": {
+    "start": 19852,
+    "end": 20205,
+    "quote": "9.2  Assignment. This Agreement may not be assigned by either party, except           (a) to the transferee of substantially all of the business operations           of such party (whether by asset sale, stock sale, merger or otherwise)           or (b) to any entity that controls, is controlled by or is under           common control with such party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2.a",
+   "label": "9.2(a)",
+   "parent": "c9.2",
+   "at": {
+    "start": 19938,
+    "end": 20101,
+    "quote": "(a) to the transferee of substantially all of the business operations           of such party (whether by asset sale, stock sale, merger or otherwise)           or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2.b",
+   "label": "9.2(b)",
+   "parent": "c9.2",
+   "at": {
+    "start": 20102,
+    "end": 20205,
+    "quote": "(b) to any entity that controls, is controlled by or is under           common control with such party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "heading": "Relationship of Parties",
+   "parent": "c9",
+   "at": {
+    "start": 20212,
+    "end": 20585,
+    "quote": "9.3  Relationship of Parties. This Agreement will not be construed to           create a joint venture, partnership or the relationship of principal           and agent between the parties hereto, nor to impose upon either party           any obligations for any losses, debts or other obligations incurred by           the other party except as expressly set forth herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "heading": "Entire Agreement",
+   "parent": "c9",
+   "at": {
+    "start": 20592,
+    "end": 21086,
+    "quote": "9.4  Entire Agreement. This Agreement constitutes and contains the entire           agreement between the parties with respect to the subject matter           hereof and supersedes any prior oral or written agreements. This           Agreement may not be amended except in writing signed by both parties.           Each party acknowledges and agrees that the other has not made any           representations, warranties or agreements of any kind, except as           expressly set forth herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.5",
+   "label": "9.5",
+   "heading": "Audit Rights",
+   "parent": "c9",
+   "at": {
+    "start": 21093,
+    "end": 21752,
+    "quote": "9.5  Audit Rights. Each party will have the right to engage an independent           third party to audit the books and records of the other party relevant           to the calculation of Retail Impressions or CNET Sales, upon           reasonable notice and during normal business hours, and the other           party will provide reasonable cooperation in connection with any such           audit. The party requesting the audit will pay all expenses of the           auditor unless the audit reveals an underpayment by the other party of           more than 5%, in which case the other party will reimburse all           reasonable expenses of the auditor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.6",
+   "label": "9.6",
+   "heading": "Applicable Law",
+   "parent": "c9",
+   "at": {
+    "start": 21761,
+    "end": 21958,
+    "quote": "9.6  Applicable Law.  This Agreement will be construed in accordance with           and governed by the laws of the State of California, without regard to           principles of  conflicts of law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.7",
+   "label": "9.7",
+   "heading": "Confidentiality",
+   "parent": "c9",
+   "at": {
+    "start": 21965,
+    "end": 22790,
+    "quote": "9.7. Confidentiality. The material terms of this agreement and any           information exchanged in connection herewith shall be covered by the           Non-Disclosure Agreement between CNET and the Company dated December           5, 1997 (the \"NDA\"). Notwithstanding the foregoing the following           information will not be considered \"Confidential Information\" for           purposes of the NDA provided that such information is not publicly           identified as belonging to or coming from the Company: (a) information           contained in the reports described in Section 3.2, (b) the names and            e-mail addresses referenced in Section 3.4 and (c) any information           obtained by CNET from Users who affirmatively request to be added to           an e-mail newsletter pursuant to Section 3.5."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.7.a",
+   "label": "9.7(a)",
+   "parent": "c9.7",
+   "at": {
+    "start": 22483,
+    "end": 22559,
+    "quote": "(a) information           contained in the reports described in Section 3.2,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.7.b",
+   "label": "9.7(b)",
+   "parent": "c9.7",
+   "at": {
+    "start": 22560,
+    "end": 22635,
+    "quote": "(b) the names and            e-mail addresses referenced in Section 3.4 and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.7.c",
+   "label": "9.7(c)",
+   "parent": "c9.7",
+   "at": {
+    "start": 22636,
+    "end": 22790,
+    "quote": "(c) any information           obtained by CNET from Users who affirmatively request to be added to           an e-mail newsletter pursuant to Section 3.5."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.8",
+   "label": "9.8",
+   "heading": "Press Release",
+   "parent": "c9",
+   "at": {
+    "start": 22797,
+    "end": 23336,
+    "quote": "9.8  Press Release.  Each party may issue a press release concerning the           business relationship contemplated by this Agreement, and each party           will provide an appropriate quote from one of its senior executive           officers for use in the other party's release.  The Company agrees           that CNET's press release may disclose the total consideration payable\n\n\n\n\n\n          to CNET hereunder.  Each Party will provide the other with a           reasonable opportunity to review and comment on its press release."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_A",
+   "label": "Exhibit A",
+   "heading": "ADVERTISING BANNERS",
+   "at": {
+    "start": 23891,
+    "end": 24473,
+    "quote": "EXHIBIT A\n\n                              ADVERTISING BANNERS\n\nFor each of the first 12 calendar months of the Term, CNET will provide the Company with one advertising banner \"program\" (which has a retail value of $20,000) on each of the following CNET Sites:\n\n1.   CNET.COM ([XXXXX] impressions per month) 2.   SEARCH.COM ([XXXXX]impressions per month) 3.   GAMECENTER.COM ([XXXXX] impressions per month) (two programs per month) 4.   SHAREWARE.COM/DOWNLOAD.COM ([XXXXX] impressions per month; this is a      single unit, which may be satisfied by delivering banners on either site)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_A.1",
+   "label": "Exhibit A.1",
+   "parent": "cExhibit_A",
+   "at": {
+    "start": 24151,
+    "end": 24196,
+    "quote": "1.   CNET.COM ([XXXXX] impressions per month)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_A.2",
+   "label": "Exhibit A.2",
+   "parent": "cExhibit_A",
+   "at": {
+    "start": 24197,
+    "end": 24243,
+    "quote": "2.   SEARCH.COM ([XXXXX]impressions per month)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_A.3",
+   "label": "Exhibit A.3",
+   "parent": "cExhibit_A",
+   "at": {
+    "start": 24244,
+    "end": 24320,
+    "quote": "3.   GAMECENTER.COM ([XXXXX] impressions per month) (two programs per month)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_A.4",
+   "label": "Exhibit A.4",
+   "parent": "cExhibit_A",
+   "at": {
+    "start": 24321,
+    "end": 24473,
+    "quote": "4.   SHAREWARE.COM/DOWNLOAD.COM ([XXXXX] impressions per month; this is a      single unit, which may be satisfied by delivering banners on either site)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_B",
+   "label": "Exhibit B",
+   "heading": "PERFORMANCE STANDARDS",
+   "at": {
+    "start": 24512,
+    "end": 25288,
+    "quote": "EXHIBIT B\n\n                             PERFORMANCE STANDARDS\n\nThe Company Site and the Company's related operations must comply with the following performance standards throughout the Term\n\n1.   The Company Site will be operational and fully functional in all material      respects (i.e. capable of displaying information, receiving purchases and      conducting transactions as contemplated in the ordinary course of business)      at least 97% of the time during any 30 day period.\n\n2.   Without limiting the effect of 1, the Company shall provide to users coming      to the Company Site from the Retail Promotions at least the same level of      service as is offered to users coming directly to the Company Site or from      agreements with other distribution partners."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_B.1",
+   "label": "Exhibit B.1",
+   "parent": "cExhibit_B",
+   "at": {
+    "start": 24703,
+    "end": 24997,
+    "quote": "1.   The Company Site will be operational and fully functional in all material      respects (i.e. capable of displaying information, receiving purchases and      conducting transactions as contemplated in the ordinary course of business)      at least 97% of the time during any 30 day period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExhibit_B.2",
+   "label": "Exhibit B.2",
+   "parent": "cExhibit_B",
+   "at": {
+    "start": 24999,
+    "end": 25288,
+    "quote": "2.   Without limiting the effect of 1, the Company shall provide to users coming      to the Company Site from the Retail Promotions at least the same level of      service as is offered to users coming directly to the Company Site or from      agreements with other distribution partners."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CNET, Inc.",
+   "kind": "company",
+   "role": "CNET",
+   "aliases": [
+    "CNET",
+    "CNET, INC."
+   ],
+   "not_in": [
+    "CNET.COM",
+    "CNET Direct",
+    "CNET Dispatch",
+    "CNET Sites",
+    "CNET Site",
+    "CNET Sales"
+   ],
+   "at": {
+    "start": 583,
+    "end": 593,
+    "quote": "CNET, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 583,
+     "end": 593,
+     "quote": "CNET, Inc."
+    },
+    {
+     "start": 596,
+     "end": 600,
+     "quote": "CNET"
+    },
+    {
+     "start": 675,
+     "end": 679,
+     "quote": "CNET"
+    },
+    {
+     "start": 944,
+     "end": 948,
+     "quote": "CNET"
+    },
+    {
+     "start": 1650,
+     "end": 1654,
+     "quote": "CNET"
+    },
+    {
+     "start": 1656,
+     "end": 1660,
+     "quote": "CNET"
+    },
+    {
+     "start": 1863,
+     "end": 1867,
+     "quote": "CNET"
+    },
+    {
+     "start": 1995,
+     "end": 1999,
+     "quote": "CNET"
+    },
+    {
+     "start": 2041,
+     "end": 2045,
+     "quote": "CNET"
+    },
+    {
+     "start": 2392,
+     "end": 2396,
+     "quote": "CNET"
+    },
+    {
+     "start": 2587,
+     "end": 2591,
+     "quote": "CNET"
+    },
+    {
+     "start": 2743,
+     "end": 2747,
+     "quote": "CNET"
+    },
+    {
+     "start": 3207,
+     "end": 3211,
+     "quote": "CNET"
+    },
+    {
+     "start": 3838,
+     "end": 3842,
+     "quote": "CNET"
+    },
+    {
+     "start": 3974,
+     "end": 3978,
+     "quote": "CNET"
+    },
+    {
+     "start": 4315,
+     "end": 4319,
+     "quote": "CNET"
+    },
+    {
+     "start": 4523,
+     "end": 4527,
+     "quote": "CNET"
+    },
+    {
+     "start": 4937,
+     "end": 4941,
+     "quote": "CNET"
+    },
+    {
+     "start": 5220,
+     "end": 5224,
+     "quote": "CNET"
+    },
+    {
+     "start": 5389,
+     "end": 5393,
+     "quote": "CNET"
+    },
+    {
+     "start": 5426,
+     "end": 5430,
+     "quote": "CNET"
+    },
+    {
+     "start": 5653,
+     "end": 5657,
+     "quote": "CNET"
+    },
+    {
+     "start": 5906,
+     "end": 5910,
+     "quote": "CNET"
+    },
+    {
+     "start": 6056,
+     "end": 6060,
+     "quote": "CNET"
+    },
+    {
+     "start": 6432,
+     "end": 6436,
+     "quote": "CNET"
+    },
+    {
+     "start": 6531,
+     "end": 6535,
+     "quote": "CNET"
+    },
+    {
+     "start": 6537,
+     "end": 6541,
+     "quote": "CNET"
+    },
+    {
+     "start": 6841,
+     "end": 6845,
+     "quote": "CNET"
+    },
+    {
+     "start": 7087,
+     "end": 7091,
+     "quote": "CNET"
+    },
+    {
+     "start": 8015,
+     "end": 8019,
+     "quote": "CNET"
+    },
+    {
+     "start": 8645,
+     "end": 8649,
+     "quote": "CNET"
+    },
+    {
+     "start": 8874,
+     "end": 8878,
+     "quote": "CNET"
+    },
+    {
+     "start": 9071,
+     "end": 9075,
+     "quote": "CNET"
+    },
+    {
+     "start": 9293,
+     "end": 9297,
+     "quote": "CNET"
+    },
+    {
+     "start": 9728,
+     "end": 9732,
+     "quote": "CNET"
+    },
+    {
+     "start": 10659,
+     "end": 10663,
+     "quote": "CNET"
+    },
+    {
+     "start": 10779,
+     "end": 10783,
+     "quote": "CNET"
+    },
+    {
+     "start": 10881,
+     "end": 10885,
+     "quote": "CNET"
+    },
+    {
+     "start": 11018,
+     "end": 11022,
+     "quote": "CNET"
+    },
+    {
+     "start": 11340,
+     "end": 11344,
+     "quote": "CNET"
+    },
+    {
+     "start": 11451,
+     "end": 11455,
+     "quote": "CNET"
+    },
+    {
+     "start": 12915,
+     "end": 12919,
+     "quote": "CNET"
+    },
+    {
+     "start": 12988,
+     "end": 12992,
+     "quote": "CNET"
+    },
+    {
+     "start": 13411,
+     "end": 13415,
+     "quote": "CNET"
+    },
+    {
+     "start": 13561,
+     "end": 13565,
+     "quote": "CNET"
+    },
+    {
+     "start": 14004,
+     "end": 14008,
+     "quote": "CNET"
+    },
+    {
+     "start": 14075,
+     "end": 14079,
+     "quote": "CNET"
+    },
+    {
+     "start": 14315,
+     "end": 14319,
+     "quote": "CNET"
+    },
+    {
+     "start": 14465,
+     "end": 14469,
+     "quote": "CNET"
+    },
+    {
+     "start": 14560,
+     "end": 14564,
+     "quote": "CNET"
+    },
+    {
+     "start": 14640,
+     "end": 14644,
+     "quote": "CNET"
+    },
+    {
+     "start": 14831,
+     "end": 14835,
+     "quote": "CNET"
+    },
+    {
+     "start": 14903,
+     "end": 14907,
+     "quote": "CNET"
+    },
+    {
+     "start": 15049,
+     "end": 15053,
+     "quote": "CNET"
+    },
+    {
+     "start": 15189,
+     "end": 15193,
+     "quote": "CNET"
+    },
+    {
+     "start": 15447,
+     "end": 15451,
+     "quote": "CNET"
+    },
+    {
+     "start": 15700,
+     "end": 15704,
+     "quote": "CNET"
+    },
+    {
+     "start": 15901,
+     "end": 15905,
+     "quote": "CNET"
+    },
+    {
+     "start": 15982,
+     "end": 15986,
+     "quote": "CNET"
+    },
+    {
+     "start": 15988,
+     "end": 15992,
+     "quote": "CNET"
+    },
+    {
+     "start": 16518,
+     "end": 16522,
+     "quote": "CNET"
+    },
+    {
+     "start": 16701,
+     "end": 16705,
+     "quote": "CNET"
+    },
+    {
+     "start": 16934,
+     "end": 16938,
+     "quote": "CNET"
+    },
+    {
+     "start": 16981,
+     "end": 16985,
+     "quote": "CNET"
+    },
+    {
+     "start": 17354,
+     "end": 17358,
+     "quote": "CNET"
+    },
+    {
+     "start": 17432,
+     "end": 17436,
+     "quote": "CNET"
+    },
+    {
+     "start": 22154,
+     "end": 22158,
+     "quote": "CNET"
+    },
+    {
+     "start": 22678,
+     "end": 22682,
+     "quote": "CNET"
+    },
+    {
+     "start": 23118,
+     "end": 23122,
+     "quote": "CNET"
+    },
+    {
+     "start": 23202,
+     "end": 23206,
+     "quote": "CNET"
+    },
+    {
+     "start": 23490,
+     "end": 23500,
+     "quote": "CNET, INC."
+    },
+    {
+     "start": 24007,
+     "end": 24011,
+     "quote": "CNET"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Cyberian Outpost, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Cyberian Outpost"
+   ],
+   "at": {
+    "start": 607,
+    "end": 629,
+    "quote": "Cyberian Outpost, Inc."
+   },
+   "standing": "contracting",
+   "not_in": [
+    "Company Site"
+   ],
+   "mentions": [
+    {
+     "start": 31,
+     "end": 53,
+     "quote": "Cyberian Outpost, Inc."
+    },
+    {
+     "start": 126,
+     "end": 148,
+     "quote": "Cyberian Outpost, Inc."
+    },
+    {
+     "start": 607,
+     "end": 629,
+     "quote": "Cyberian Outpost, Inc."
+    },
+    {
+     "start": 636,
+     "end": 643,
+     "quote": "Company"
+    },
+    {
+     "start": 790,
+     "end": 797,
+     "quote": "Company"
+    },
+    {
+     "start": 812,
+     "end": 819,
+     "quote": "Company"
+    },
+    {
+     "start": 976,
+     "end": 983,
+     "quote": "Company"
+    },
+    {
+     "start": 1097,
+     "end": 1104,
+     "quote": "Company"
+    },
+    {
+     "start": 1110,
+     "end": 1117,
+     "quote": "Company"
+    },
+    {
+     "start": 1368,
+     "end": 1375,
+     "quote": "Company"
+    },
+    {
+     "start": 2063,
+     "end": 2070,
+     "quote": "Company"
+    },
+    {
+     "start": 2642,
+     "end": 2649,
+     "quote": "Company"
+    },
+    {
+     "start": 3229,
+     "end": 3236,
+     "quote": "Company"
+    },
+    {
+     "start": 6223,
+     "end": 6230,
+     "quote": "Company"
+    },
+    {
+     "start": 6446,
+     "end": 6453,
+     "quote": "Company"
+    },
+    {
+     "start": 6875,
+     "end": 6882,
+     "quote": "Company"
+    },
+    {
+     "start": 7202,
+     "end": 7209,
+     "quote": "Company"
+    },
+    {
+     "start": 7267,
+     "end": 7274,
+     "quote": "Company"
+    },
+    {
+     "start": 7617,
+     "end": 7624,
+     "quote": "Company"
+    },
+    {
+     "start": 7780,
+     "end": 7787,
+     "quote": "Company"
+    },
+    {
+     "start": 7982,
+     "end": 7989,
+     "quote": "Company"
+    },
+    {
+     "start": 8491,
+     "end": 8498,
+     "quote": "Company"
+    },
+    {
+     "start": 8658,
+     "end": 8665,
+     "quote": "Company"
+    },
+    {
+     "start": 8781,
+     "end": 8788,
+     "quote": "Company"
+    },
+    {
+     "start": 8887,
+     "end": 8894,
+     "quote": "Company"
+    },
+    {
+     "start": 9054,
+     "end": 9061,
+     "quote": "Company"
+    },
+    {
+     "start": 9257,
+     "end": 9264,
+     "quote": "Company"
+    },
+    {
+     "start": 9694,
+     "end": 9701,
+     "quote": "Company"
+    },
+    {
+     "start": 10028,
+     "end": 10035,
+     "quote": "Company"
+    },
+    {
+     "start": 10104,
+     "end": 10111,
+     "quote": "Company"
+    },
+    {
+     "start": 10335,
+     "end": 10342,
+     "quote": "Company"
+    },
+    {
+     "start": 10449,
+     "end": 10456,
+     "quote": "Company"
+    },
+    {
+     "start": 11067,
+     "end": 11074,
+     "quote": "Company"
+    },
+    {
+     "start": 11268,
+     "end": 11275,
+     "quote": "Company"
+    },
+    {
+     "start": 12758,
+     "end": 12765,
+     "quote": "Company"
+    },
+    {
+     "start": 13816,
+     "end": 13823,
+     "quote": "Company"
+    },
+    {
+     "start": 13907,
+     "end": 13914,
+     "quote": "Company"
+    },
+    {
+     "start": 14050,
+     "end": 14057,
+     "quote": "Company"
+    },
+    {
+     "start": 14209,
+     "end": 14216,
+     "quote": "Company"
+    },
+    {
+     "start": 14304,
+     "end": 14311,
+     "quote": "Company"
+    },
+    {
+     "start": 14448,
+     "end": 14455,
+     "quote": "Company"
+    },
+    {
+     "start": 14549,
+     "end": 14556,
+     "quote": "Company"
+    },
+    {
+     "start": 14697,
+     "end": 14704,
+     "quote": "Company"
+    },
+    {
+     "start": 14891,
+     "end": 14898,
+     "quote": "Company"
+    },
+    {
+     "start": 14913,
+     "end": 14920,
+     "quote": "Company"
+    },
+    {
+     "start": 14977,
+     "end": 14984,
+     "quote": "Company"
+    },
+    {
+     "start": 15007,
+     "end": 15014,
+     "quote": "Company"
+    },
+    {
+     "start": 15063,
+     "end": 15070,
+     "quote": "Company"
+    },
+    {
+     "start": 15166,
+     "end": 15173,
+     "quote": "Company"
+    },
+    {
+     "start": 15355,
+     "end": 15362,
+     "quote": "Company"
+    },
+    {
+     "start": 15377,
+     "end": 15384,
+     "quote": "Company"
+    },
+    {
+     "start": 15435,
+     "end": 15442,
+     "quote": "Company"
+    },
+    {
+     "start": 15457,
+     "end": 15464,
+     "quote": "Company"
+    },
+    {
+     "start": 15663,
+     "end": 15670,
+     "quote": "Company"
+    },
+    {
+     "start": 15913,
+     "end": 15920,
+     "quote": "Company"
+    },
+    {
+     "start": 16022,
+     "end": 16029,
+     "quote": "Company"
+    },
+    {
+     "start": 16243,
+     "end": 16250,
+     "quote": "Company"
+    },
+    {
+     "start": 16668,
+     "end": 16675,
+     "quote": "Company"
+    },
+    {
+     "start": 16878,
+     "end": 16885,
+     "quote": "Company"
+    },
+    {
+     "start": 16891,
+     "end": 16898,
+     "quote": "Company"
+    },
+    {
+     "start": 17262,
+     "end": 17269,
+     "quote": "Company"
+    },
+    {
+     "start": 17366,
+     "end": 17373,
+     "quote": "Company"
+    },
+    {
+     "start": 17421,
+     "end": 17428,
+     "quote": "Company"
+    },
+    {
+     "start": 17719,
+     "end": 17726,
+     "quote": "Company"
+    },
+    {
+     "start": 22167,
+     "end": 22174,
+     "quote": "Company"
+    },
+    {
+     "start": 22474,
+     "end": 22481,
+     "quote": "Company"
+    },
+    {
+     "start": 23088,
+     "end": 23095,
+     "quote": "Company"
+    },
+    {
+     "start": 23537,
+     "end": 23553,
+     "quote": "Cyberian Outpost"
+    },
+    {
+     "start": 24029,
+     "end": 24036,
+     "quote": "Company"
+    },
+    {
+     "start": 24600,
+     "end": 24607,
+     "quote": "Company"
+    },
+    {
+     "start": 25042,
+     "end": 25049,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 531,
+    "end": 540,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 500,
+    "end": 524,
+    "quote": "This Promotion Agreement"
+   },
+   "uses": [
+    {
+     "start": 106,
+     "end": 115,
+     "quote": "Agreement"
+    },
+    {
+     "start": 251,
+     "end": 260,
+     "quote": "Agreement"
+    },
+    {
+     "start": 515,
+     "end": 524,
+     "quote": "Agreement"
+    },
+    {
+     "start": 531,
+     "end": 540,
+     "quote": "Agreement"
+    },
+    {
+     "start": 664,
+     "end": 673,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1785,
+     "end": 1794,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4064,
+     "end": 4073,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7875,
+     "end": 7884,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11750,
+     "end": 11759,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11867,
+     "end": 11876,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11928,
+     "end": 11937,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12130,
+     "end": 12139,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12398,
+     "end": 12407,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14620,
+     "end": 14629,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15255,
+     "end": 15264,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19874,
+     "end": 19883,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20247,
+     "end": 20256,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20604,
+     "end": 20613,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20620,
+     "end": 20629,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20826,
+     "end": 20835,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21788,
+     "end": 21797,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22136,
+     "end": 22145,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22923,
+     "end": 22932,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23387,
+     "end": 23396,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 596,
+    "end": 600,
+    "quote": "CNET"
+   },
+   "meaning": {
+    "start": 583,
+    "end": 593,
+    "quote": "CNET, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 583,
+     "end": 587,
+     "quote": "CNET"
+    },
+    {
+     "start": 596,
+     "end": 600,
+     "quote": "CNET"
+    },
+    {
+     "start": 675,
+     "end": 679,
+     "quote": "CNET"
+    },
+    {
+     "start": 944,
+     "end": 948,
+     "quote": "CNET"
+    },
+    {
+     "start": 1650,
+     "end": 1654,
+     "quote": "CNET"
+    },
+    {
+     "start": 1656,
+     "end": 1660,
+     "quote": "CNET"
+    },
+    {
+     "start": 1863,
+     "end": 1867,
+     "quote": "CNET"
+    },
+    {
+     "start": 1995,
+     "end": 1999,
+     "quote": "CNET"
+    },
+    {
+     "start": 2041,
+     "end": 2045,
+     "quote": "CNET"
+    },
+    {
+     "start": 2392,
+     "end": 2396,
+     "quote": "CNET"
+    },
+    {
+     "start": 2587,
+     "end": 2591,
+     "quote": "CNET"
+    },
+    {
+     "start": 2743,
+     "end": 2747,
+     "quote": "CNET"
+    },
+    {
+     "start": 3207,
+     "end": 3211,
+     "quote": "CNET"
+    },
+    {
+     "start": 3763,
+     "end": 3767,
+     "quote": "CNET"
+    },
+    {
+     "start": 3838,
+     "end": 3842,
+     "quote": "CNET"
+    },
+    {
+     "start": 3974,
+     "end": 3978,
+     "quote": "CNET"
+    },
+    {
+     "start": 4315,
+     "end": 4319,
+     "quote": "CNET"
+    },
+    {
+     "start": 4523,
+     "end": 4527,
+     "quote": "CNET"
+    },
+    {
+     "start": 4937,
+     "end": 4941,
+     "quote": "CNET"
+    },
+    {
+     "start": 5220,
+     "end": 5224,
+     "quote": "CNET"
+    },
+    {
+     "start": 5389,
+     "end": 5393,
+     "quote": "CNET"
+    },
+    {
+     "start": 5416,
+     "end": 5420,
+     "quote": "CNET"
+    },
+    {
+     "start": 5426,
+     "end": 5430,
+     "quote": "CNET"
+    },
+    {
+     "start": 5653,
+     "end": 5657,
+     "quote": "CNET"
+    },
+    {
+     "start": 5906,
+     "end": 5910,
+     "quote": "CNET"
+    },
+    {
+     "start": 6056,
+     "end": 6060,
+     "quote": "CNET"
+    },
+    {
+     "start": 6432,
+     "end": 6436,
+     "quote": "CNET"
+    },
+    {
+     "start": 6531,
+     "end": 6535,
+     "quote": "CNET"
+    },
+    {
+     "start": 6537,
+     "end": 6541,
+     "quote": "CNET"
+    },
+    {
+     "start": 6841,
+     "end": 6845,
+     "quote": "CNET"
+    },
+    {
+     "start": 7087,
+     "end": 7091,
+     "quote": "CNET"
+    },
+    {
+     "start": 8015,
+     "end": 8019,
+     "quote": "CNET"
+    },
+    {
+     "start": 8645,
+     "end": 8649,
+     "quote": "CNET"
+    },
+    {
+     "start": 8874,
+     "end": 8878,
+     "quote": "CNET"
+    },
+    {
+     "start": 9071,
+     "end": 9075,
+     "quote": "CNET"
+    },
+    {
+     "start": 9293,
+     "end": 9297,
+     "quote": "CNET"
+    },
+    {
+     "start": 9728,
+     "end": 9732,
+     "quote": "CNET"
+    },
+    {
+     "start": 10659,
+     "end": 10663,
+     "quote": "CNET"
+    },
+    {
+     "start": 10720,
+     "end": 10724,
+     "quote": "CNET"
+    },
+    {
+     "start": 10779,
+     "end": 10783,
+     "quote": "CNET"
+    },
+    {
+     "start": 10881,
+     "end": 10885,
+     "quote": "CNET"
+    },
+    {
+     "start": 11018,
+     "end": 11022,
+     "quote": "CNET"
+    },
+    {
+     "start": 11340,
+     "end": 11344,
+     "quote": "CNET"
+    },
+    {
+     "start": 11451,
+     "end": 11455,
+     "quote": "CNET"
+    },
+    {
+     "start": 12850,
+     "end": 12854,
+     "quote": "CNET"
+    },
+    {
+     "start": 12915,
+     "end": 12919,
+     "quote": "CNET"
+    },
+    {
+     "start": 12988,
+     "end": 12992,
+     "quote": "CNET"
+    },
+    {
+     "start": 13188,
+     "end": 13192,
+     "quote": "CNET"
+    },
+    {
+     "start": 13411,
+     "end": 13415,
+     "quote": "CNET"
+    },
+    {
+     "start": 13561,
+     "end": 13565,
+     "quote": "CNET"
+    },
+    {
+     "start": 14004,
+     "end": 14008,
+     "quote": "CNET"
+    },
+    {
+     "start": 14075,
+     "end": 14079,
+     "quote": "CNET"
+    },
+    {
+     "start": 14315,
+     "end": 14319,
+     "quote": "CNET"
+    },
+    {
+     "start": 14465,
+     "end": 14469,
+     "quote": "CNET"
+    },
+    {
+     "start": 14560,
+     "end": 14564,
+     "quote": "CNET"
+    },
+    {
+     "start": 14640,
+     "end": 14644,
+     "quote": "CNET"
+    },
+    {
+     "start": 14831,
+     "end": 14835,
+     "quote": "CNET"
+    },
+    {
+     "start": 14903,
+     "end": 14907,
+     "quote": "CNET"
+    },
+    {
+     "start": 15049,
+     "end": 15053,
+     "quote": "CNET"
+    },
+    {
+     "start": 15189,
+     "end": 15193,
+     "quote": "CNET"
+    },
+    {
+     "start": 15447,
+     "end": 15451,
+     "quote": "CNET"
+    },
+    {
+     "start": 15700,
+     "end": 15704,
+     "quote": "CNET"
+    },
+    {
+     "start": 15901,
+     "end": 15905,
+     "quote": "CNET"
+    },
+    {
+     "start": 15982,
+     "end": 15986,
+     "quote": "CNET"
+    },
+    {
+     "start": 15988,
+     "end": 15992,
+     "quote": "CNET"
+    },
+    {
+     "start": 16518,
+     "end": 16522,
+     "quote": "CNET"
+    },
+    {
+     "start": 16701,
+     "end": 16705,
+     "quote": "CNET"
+    },
+    {
+     "start": 16934,
+     "end": 16938,
+     "quote": "CNET"
+    },
+    {
+     "start": 16981,
+     "end": 16985,
+     "quote": "CNET"
+    },
+    {
+     "start": 17354,
+     "end": 17358,
+     "quote": "CNET"
+    },
+    {
+     "start": 17432,
+     "end": 17436,
+     "quote": "CNET"
+    },
+    {
+     "start": 22154,
+     "end": 22158,
+     "quote": "CNET"
+    },
+    {
+     "start": 22678,
+     "end": 22682,
+     "quote": "CNET"
+    },
+    {
+     "start": 23118,
+     "end": 23122,
+     "quote": "CNET"
+    },
+    {
+     "start": 23202,
+     "end": 23206,
+     "quote": "CNET"
+    },
+    {
+     "start": 23490,
+     "end": 23494,
+     "quote": "CNET"
+    },
+    {
+     "start": 24007,
+     "end": 24011,
+     "quote": "CNET"
+    },
+    {
+     "start": 24156,
+     "end": 24160,
+     "quote": "CNET"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 636,
+    "end": 643,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 607,
+    "end": 629,
+    "quote": "Cyberian Outpost, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 636,
+     "end": 643,
+     "quote": "Company"
+    },
+    {
+     "start": 790,
+     "end": 797,
+     "quote": "Company"
+    },
+    {
+     "start": 812,
+     "end": 819,
+     "quote": "Company"
+    },
+    {
+     "start": 976,
+     "end": 983,
+     "quote": "Company"
+    },
+    {
+     "start": 1097,
+     "end": 1104,
+     "quote": "Company"
+    },
+    {
+     "start": 1110,
+     "end": 1117,
+     "quote": "Company"
+    },
+    {
+     "start": 1368,
+     "end": 1375,
+     "quote": "Company"
+    },
+    {
+     "start": 2063,
+     "end": 2070,
+     "quote": "Company"
+    },
+    {
+     "start": 2642,
+     "end": 2649,
+     "quote": "Company"
+    },
+    {
+     "start": 3229,
+     "end": 3236,
+     "quote": "Company"
+    },
+    {
+     "start": 6223,
+     "end": 6230,
+     "quote": "Company"
+    },
+    {
+     "start": 6446,
+     "end": 6453,
+     "quote": "Company"
+    },
+    {
+     "start": 6875,
+     "end": 6882,
+     "quote": "Company"
+    },
+    {
+     "start": 7202,
+     "end": 7209,
+     "quote": "Company"
+    },
+    {
+     "start": 7267,
+     "end": 7274,
+     "quote": "Company"
+    },
+    {
+     "start": 7617,
+     "end": 7624,
+     "quote": "Company"
+    },
+    {
+     "start": 7780,
+     "end": 7787,
+     "quote": "Company"
+    },
+    {
+     "start": 7982,
+     "end": 7989,
+     "quote": "Company"
+    },
+    {
+     "start": 8491,
+     "end": 8498,
+     "quote": "Company"
+    },
+    {
+     "start": 8658,
+     "end": 8665,
+     "quote": "Company"
+    },
+    {
+     "start": 8781,
+     "end": 8788,
+     "quote": "Company"
+    },
+    {
+     "start": 8887,
+     "end": 8894,
+     "quote": "Company"
+    },
+    {
+     "start": 9054,
+     "end": 9061,
+     "quote": "Company"
+    },
+    {
+     "start": 9257,
+     "end": 9264,
+     "quote": "Company"
+    },
+    {
+     "start": 9694,
+     "end": 9701,
+     "quote": "Company"
+    },
+    {
+     "start": 10028,
+     "end": 10035,
+     "quote": "Company"
+    },
+    {
+     "start": 10104,
+     "end": 10111,
+     "quote": "Company"
+    },
+    {
+     "start": 10335,
+     "end": 10342,
+     "quote": "Company"
+    },
+    {
+     "start": 10449,
+     "end": 10456,
+     "quote": "Company"
+    },
+    {
+     "start": 11067,
+     "end": 11074,
+     "quote": "Company"
+    },
+    {
+     "start": 11268,
+     "end": 11275,
+     "quote": "Company"
+    },
+    {
+     "start": 12758,
+     "end": 12765,
+     "quote": "Company"
+    },
+    {
+     "start": 13816,
+     "end": 13823,
+     "quote": "Company"
+    },
+    {
+     "start": 13907,
+     "end": 13914,
+     "quote": "Company"
+    },
+    {
+     "start": 14050,
+     "end": 14057,
+     "quote": "Company"
+    },
+    {
+     "start": 14209,
+     "end": 14216,
+     "quote": "Company"
+    },
+    {
+     "start": 14304,
+     "end": 14311,
+     "quote": "Company"
+    },
+    {
+     "start": 14448,
+     "end": 14455,
+     "quote": "Company"
+    },
+    {
+     "start": 14549,
+     "end": 14556,
+     "quote": "Company"
+    },
+    {
+     "start": 14697,
+     "end": 14704,
+     "quote": "Company"
+    },
+    {
+     "start": 14891,
+     "end": 14898,
+     "quote": "Company"
+    },
+    {
+     "start": 14913,
+     "end": 14920,
+     "quote": "Company"
+    },
+    {
+     "start": 14977,
+     "end": 14984,
+     "quote": "Company"
+    },
+    {
+     "start": 15007,
+     "end": 15014,
+     "quote": "Company"
+    },
+    {
+     "start": 15063,
+     "end": 15070,
+     "quote": "Company"
+    },
+    {
+     "start": 15166,
+     "end": 15173,
+     "quote": "Company"
+    },
+    {
+     "start": 15355,
+     "end": 15362,
+     "quote": "Company"
+    },
+    {
+     "start": 15377,
+     "end": 15384,
+     "quote": "Company"
+    },
+    {
+     "start": 15435,
+     "end": 15442,
+     "quote": "Company"
+    },
+    {
+     "start": 15457,
+     "end": 15464,
+     "quote": "Company"
+    },
+    {
+     "start": 15663,
+     "end": 15670,
+     "quote": "Company"
+    },
+    {
+     "start": 15913,
+     "end": 15920,
+     "quote": "Company"
+    },
+    {
+     "start": 16022,
+     "end": 16029,
+     "quote": "Company"
+    },
+    {
+     "start": 16243,
+     "end": 16250,
+     "quote": "Company"
+    },
+    {
+     "start": 16668,
+     "end": 16675,
+     "quote": "Company"
+    },
+    {
+     "start": 16878,
+     "end": 16885,
+     "quote": "Company"
+    },
+    {
+     "start": 16891,
+     "end": 16898,
+     "quote": "Company"
+    },
+    {
+     "start": 17262,
+     "end": 17269,
+     "quote": "Company"
+    },
+    {
+     "start": 17366,
+     "end": 17373,
+     "quote": "Company"
+    },
+    {
+     "start": 17421,
+     "end": 17428,
+     "quote": "Company"
+    },
+    {
+     "start": 17719,
+     "end": 17726,
+     "quote": "Company"
+    },
+    {
+     "start": 22167,
+     "end": 22174,
+     "quote": "Company"
+    },
+    {
+     "start": 22474,
+     "end": 22481,
+     "quote": "Company"
+    },
+    {
+     "start": 23088,
+     "end": 23095,
+     "quote": "Company"
+    },
+    {
+     "start": 24029,
+     "end": 24036,
+     "quote": "Company"
+    },
+    {
+     "start": 24600,
+     "end": 24607,
+     "quote": "Company"
+    },
+    {
+     "start": 25042,
+     "end": 25049,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 770,
+    "end": 780,
+    "quote": "Promotions"
+   },
+   "meaning": {
+    "start": 693,
+    "end": 749,
+    "quote": "various links and other online and television promotions"
+   },
+   "uses": [
+    {
+     "start": 770,
+     "end": 780,
+     "quote": "Promotions"
+    },
+    {
+     "start": 1002,
+     "end": 1012,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2029,
+     "end": 2039,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2106,
+     "end": 2116,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2162,
+     "end": 2172,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2545,
+     "end": 2555,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2575,
+     "end": 2585,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2780,
+     "end": 2790,
+     "quote": "Promotions"
+    },
+    {
+     "start": 2916,
+     "end": 2926,
+     "quote": "Promotions"
+    },
+    {
+     "start": 7180,
+     "end": 7190,
+     "quote": "Promotions"
+    },
+    {
+     "start": 14361,
+     "end": 14371,
+     "quote": "Promotions"
+    },
+    {
+     "start": 14411,
+     "end": 14421,
+     "quote": "Promotions"
+    },
+    {
+     "start": 15877,
+     "end": 15887,
+     "quote": "Promotions"
+    },
+    {
+     "start": 17506,
+     "end": 17516,
+     "quote": "Promotions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1322,
+    "end": 1334,
+    "quote": "Company Site"
+   },
+   "meaning": {
+    "start": 1183,
+    "end": 1305,
+    "quote": "Internet sites located at www.cyberianoutpost.com or           www.outpost.com (together with any successors to such sites"
+   },
+   "uses": [
+    {
+     "start": 1322,
+     "end": 1334,
+     "quote": "Company Site"
+    },
+    {
+     "start": 1350,
+     "end": 1362,
+     "quote": "Company Site"
+    },
+    {
+     "start": 1581,
+     "end": 1593,
+     "quote": "Company Site"
+    },
+    {
+     "start": 2979,
+     "end": 2991,
+     "quote": "Company Site"
+    },
+    {
+     "start": 7249,
+     "end": 7261,
+     "quote": "Company Site"
+    },
+    {
+     "start": 7429,
+     "end": 7441,
+     "quote": "Company Site"
+    },
+    {
+     "start": 7466,
+     "end": 7478,
+     "quote": "Company Site"
+    },
+    {
+     "start": 7641,
+     "end": 7653,
+     "quote": "Company Site"
+    },
+    {
+     "start": 8102,
+     "end": 8114,
+     "quote": "Company Site"
+    },
+    {
+     "start": 8539,
+     "end": 8551,
+     "quote": "Company Site"
+    },
+    {
+     "start": 11224,
+     "end": 11236,
+     "quote": "Company Site"
+    },
+    {
+     "start": 15601,
+     "end": 15613,
+     "quote": "Company Site"
+    },
+    {
+     "start": 15686,
+     "end": 15698,
+     "quote": "Company Site"
+    },
+    {
+     "start": 17652,
+     "end": 17664,
+     "quote": "Company Site"
+    },
+    {
+     "start": 17742,
+     "end": 17754,
+     "quote": "Company Site"
+    },
+    {
+     "start": 24579,
+     "end": 24591,
+     "quote": "Company Site"
+    },
+    {
+     "start": 24712,
+     "end": 24724,
+     "quote": "Company Site"
+    },
+    {
+     "start": 25092,
+     "end": 25104,
+     "quote": "Company Site"
+    },
+    {
+     "start": 25218,
+     "end": 25230,
+     "quote": "Company Site"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1628,
+    "end": 1636,
+    "quote": "Products"
+   },
+   "meaning": {
+    "start": 1516,
+    "end": 1593,
+    "quote": "All products and services           offered for sale through the Company Site"
+   },
+   "uses": [
+    {
+     "start": 1628,
+     "end": 1636,
+     "quote": "Products"
+    },
+    {
+     "start": 13641,
+     "end": 13649,
+     "quote": "Products"
+    },
+    {
+     "start": 15363,
+     "end": 15371,
+     "quote": "Products"
+    },
+    {
+     "start": 15647,
+     "end": 15655,
+     "quote": "Products"
+    },
+    {
+     "start": 15815,
+     "end": 15823,
+     "quote": "Products"
+    },
+    {
+     "start": 17693,
+     "end": 17701,
+     "quote": "Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1811,
+    "end": 1821,
+    "quote": "CNET Sites"
+   },
+   "meaning": {
+    "start": 1832,
+    "end": 1987,
+    "quote": "any Internet sites operated by CNET or its           subsidiaries, including without limitation the sites referenced in           Section 2.5 and Exhibit A"
+   },
+   "uses": [
+    {
+     "start": 1811,
+     "end": 1821,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 2802,
+     "end": 2829,
+     "quote": "CNET                  Sites"
+    },
+    {
+     "start": 4417,
+     "end": 4427,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 6044,
+     "end": 6054,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 6621,
+     "end": 6641,
+     "quote": "CNET           Sites"
+    },
+    {
+     "start": 6727,
+     "end": 6737,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 6953,
+     "end": 6963,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 8084,
+     "end": 8094,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 13762,
+     "end": 13772,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 16620,
+     "end": 16630,
+     "quote": "CNET Sites"
+    },
+    {
+     "start": 24138,
+     "end": 24148,
+     "quote": "CNET Sites"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 2998,
+    "end": 3015,
+    "quote": "Retail Promotions"
+   },
+   "meaning": {
+    "start": 2765,
+    "end": 2991,
+    "quote": "various retail Promotions across the CNET                  Sites, which may include text/HTML links, buttons, portals and                  other fixed Promotions that include embedded links to the                  Company Site"
+   },
+   "uses": [
+    {
+     "start": 2704,
+     "end": 2721,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 2998,
+     "end": 3015,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 4296,
+     "end": 4313,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 4472,
+     "end": 4489,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 4557,
+     "end": 4574,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 4734,
+     "end": 4761,
+     "quote": "Retail           Promotions"
+    },
+    {
+     "start": 4967,
+     "end": 4994,
+     "quote": "Retail           Promotions"
+    },
+    {
+     "start": 6102,
+     "end": 6119,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 6918,
+     "end": 6935,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 13778,
+     "end": 13795,
+     "quote": "Retail Promotions"
+    },
+    {
+     "start": 25114,
+     "end": 25131,
+     "quote": "Retail Promotions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3140,
+    "end": 3157,
+    "quote": "Online Promotions"
+   },
+   "meaning": {
+    "start": 2765,
+    "end": 3116,
+    "quote": "various retail Promotions across the CNET                  Sites, which may include text/HTML links, buttons, portals and                  other fixed Promotions that include embedded links to the                  Company Site (the \"Retail Promotions\" and, together with the                  advertising banners contemplated in the preceding paragraph"
+   },
+   "note": "The Retail Promotions together with the advertising banners",
+   "uses": [
+    {
+     "start": 3140,
+     "end": 3157,
+     "quote": "Online Promotions"
+    },
+    {
+     "start": 6200,
+     "end": 6217,
+     "quote": "Online Promotions"
+    },
+    {
+     "start": 6283,
+     "end": 6300,
+     "quote": "Online Promotions"
+    },
+    {
+     "start": 6594,
+     "end": 6611,
+     "quote": "Online Promotions"
+    },
+    {
+     "start": 6668,
+     "end": 6685,
+     "quote": "Online Promotions"
+    },
+    {
+     "start": 8314,
+     "end": 8331,
+     "quote": "Online Promotions"
+    },
+    {
+     "start": 8950,
+     "end": 8967,
+     "quote": "Online Promotions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 3709,
+    "end": 3726,
+    "quote": "Retail Impression"
+   },
+   "meaning": {
+    "start": 3734,
+    "end": 3833,
+    "quote": "the display of one page of a CNET                  Site that contains at least one Retail Promotion"
+   },
+   "uses": [
+    {
+     "start": 3709,
+     "end": 3726,
+     "quote": "Retail Impression"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 4680,
+    "end": 4696,
+    "quote": "Pre-Filled Links"
+   },
+   "meaning": {
+    "start": 4599,
+    "end": 4667,
+    "quote": "text/HTML links, pre-filled with an appropriate query string or link"
+   },
+   "uses": [
+    {
+     "start": 4680,
+     "end": 4696,
+     "quote": "Pre-Filled Links"
+    },
+    {
+     "start": 6372,
+     "end": 6388,
+     "quote": "Pre-Filled Links"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 5086,
+    "end": 5090,
+    "quote": "fold"
+   },
+   "meaning": {
+    "start": 5106,
+    "end": 5185,
+    "quote": "the visible portion of           the screen on a standard 640 x 480 screen size"
+   },
+   "uses": [
+    {
+     "start": 4829,
+     "end": 4833,
+     "quote": "fold"
+    },
+    {
+     "start": 5036,
+     "end": 5040,
+     "quote": "fold"
+    },
+    {
+     "start": 5086,
+     "end": 5090,
+     "quote": "fold"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 6740,
+    "end": 6745,
+    "quote": "Users"
+   },
+   "meaning": {
+    "start": 6714,
+    "end": 6737,
+    "quote": "users of the CNET Sites"
+   },
+   "uses": [
+    {
+     "start": 6740,
+     "end": 6745,
+     "quote": "Users"
+    },
+    {
+     "start": 22688,
+     "end": 22693,
+     "quote": "Users"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 8418,
+    "end": 8428,
+    "quote": "CNET Sales"
+   },
+   "meaning": {
+    "start": 8266,
+    "end": 8411,
+    "quote": "the total           revenue attributable to the Online Promotions minus applicable sales           tax, shipping costs, returns and cancellations"
+   },
+   "note": "Unit 39 adds how they are counted",
+   "uses": [
+    {
+     "start": 8418,
+     "end": 8428,
+     "quote": "CNET Sales"
+    },
+    {
+     "start": 8447,
+     "end": 8457,
+     "quote": "CNET Sales"
+    },
+    {
+     "start": 8765,
+     "end": 8775,
+     "quote": "CNET Sales"
+    },
+    {
+     "start": 9136,
+     "end": 9146,
+     "quote": "CNET Sales"
+    },
+    {
+     "start": 9791,
+     "end": 9801,
+     "quote": "CNET Sales"
+    },
+    {
+     "start": 21303,
+     "end": 21313,
+     "quote": "CNET Sales"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 11505,
+    "end": 11532,
+    "quote": "Technology Content Provider"
+   },
+   "meaning": {
+    "start": 11557,
+    "end": 11703,
+    "quote": "a company providing news product information or reviews           about technology products that is not a manufacturer of those           products"
+   },
+   "uses": [
+    {
+     "start": 11310,
+     "end": 11337,
+     "quote": "Technology Content Provider"
+    },
+    {
+     "start": 11409,
+     "end": 11436,
+     "quote": "Technology Content Provider"
+    },
+    {
+     "start": 11505,
+     "end": 11532,
+     "quote": "Technology Content Provider"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 11766,
+    "end": 11770,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 11733,
+    "end": 11759,
+    "quote": "The term of this Agreement"
+   },
+   "uses": [
+    {
+     "start": 2236,
+     "end": 2240,
+     "quote": "Term"
+    },
+    {
+     "start": 2386,
+     "end": 2390,
+     "quote": "Term"
+    },
+    {
+     "start": 2508,
+     "end": 2512,
+     "quote": "Term"
+    },
+    {
+     "start": 2661,
+     "end": 2665,
+     "quote": "Term"
+    },
+    {
+     "start": 3365,
+     "end": 3369,
+     "quote": "Term"
+    },
+    {
+     "start": 3458,
+     "end": 3462,
+     "quote": "Term"
+    },
+    {
+     "start": 3567,
+     "end": 3571,
+     "quote": "Term"
+    },
+    {
+     "start": 3664,
+     "end": 3668,
+     "quote": "Term"
+    },
+    {
+     "start": 3963,
+     "end": 3967,
+     "quote": "Term"
+    },
+    {
+     "start": 4105,
+     "end": 4109,
+     "quote": "Term"
+    },
+    {
+     "start": 4181,
+     "end": 4185,
+     "quote": "Term"
+    },
+    {
+     "start": 6825,
+     "end": 6829,
+     "quote": "Term"
+    },
+    {
+     "start": 7582,
+     "end": 7586,
+     "quote": "Term"
+    },
+    {
+     "start": 7745,
+     "end": 7749,
+     "quote": "Term"
+    },
+    {
+     "start": 7962,
+     "end": 7966,
+     "quote": "Term"
+    },
+    {
+     "start": 9044,
+     "end": 9048,
+     "quote": "Term"
+    },
+    {
+     "start": 9457,
+     "end": 9461,
+     "quote": "Term"
+    },
+    {
+     "start": 10094,
+     "end": 10098,
+     "quote": "Term"
+    },
+    {
+     "start": 11711,
+     "end": 11715,
+     "quote": "Term"
+    },
+    {
+     "start": 11766,
+     "end": 11770,
+     "quote": "Term"
+    },
+    {
+     "start": 12010,
+     "end": 12014,
+     "quote": "Term"
+    },
+    {
+     "start": 12909,
+     "end": 12913,
+     "quote": "Term"
+    },
+    {
+     "start": 14154,
+     "end": 14158,
+     "quote": "Term"
+    },
+    {
+     "start": 15115,
+     "end": 15119,
+     "quote": "Term"
+    },
+    {
+     "start": 24001,
+     "end": 24005,
+     "quote": "Term"
+    },
+    {
+     "start": 24697,
+     "end": 24701,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 12682,
+    "end": 12723,
+    "quote": "Competing Computer Products      Retailer"
+   },
+   "meaning": {
+    "start": 12731,
+    "end": 12896,
+    "quote": "any company other than the Company that is engaged in the      retail sale of computer products, with the exception of CNET Direct, which      operates BuyDirect.com"
+   },
+   "uses": [
+    {
+     "start": 12682,
+     "end": 12723,
+     "quote": "Competing Computer Products      Retailer"
+    },
+    {
+     "start": 13028,
+     "end": 13064,
+     "quote": "Competing Computer Products Retailer"
+    },
+    {
+     "start": 13139,
+     "end": 13175,
+     "quote": "Competing Computer Products Retailer"
+    },
+    {
+     "start": 13300,
+     "end": 13336,
+     "quote": "Competing Computer Products Retailer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 16225,
+    "end": 16231,
+    "quote": "Losses"
+   },
+   "meaning": {
+    "start": 16066,
+    "end": 16208,
+    "quote": "any costs, losses, liabilities and expenses,           including all court costs, reasonable expenses and reasonable           attorney's fees"
+   },
+   "uses": [
+    {
+     "start": 16225,
+     "end": 16231,
+     "quote": "Losses"
+    },
+    {
+     "start": 16969,
+     "end": 16975,
+     "quote": "Losses"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 17870,
+    "end": 17887,
+    "quote": "Indemnified Party"
+   },
+   "meaning": {
+    "start": 17798,
+    "end": 17864,
+    "quote": "any party entitled to indemnification           under this section"
+   },
+   "uses": [
+    {
+     "start": 17870,
+     "end": 17887,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 17951,
+     "end": 17968,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18214,
+     "end": 18241,
+     "quote": "Indemnified           Party"
+    },
+    {
+     "start": 18340,
+     "end": 18357,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18500,
+     "end": 18517,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 18722,
+     "end": 18739,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 19021,
+     "end": 19038,
+     "quote": "Indemnified Party"
+    },
+    {
+     "start": 19281,
+     "end": 19308,
+     "quote": "Indemnified           Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 18014,
+    "end": 18032,
+    "quote": "Indemnifying Party"
+   },
+   "meaning": {
+    "start": 17982,
+    "end": 18007,
+    "quote": "the other           party"
+   },
+   "uses": [
+    {
+     "start": 18014,
+     "end": 18032,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18157,
+     "end": 18175,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18422,
+     "end": 18440,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18698,
+     "end": 18716,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18766,
+     "end": 18784,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 18817,
+     "end": 18845,
+     "quote": "Indemnifying           Party"
+    },
+    {
+     "start": 18886,
+     "end": 18904,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 19069,
+     "end": 19087,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 19107,
+     "end": 19125,
+     "quote": "Indemnifying Party"
+    },
+    {
+     "start": 19195,
+     "end": 19213,
+     "quote": "Indemnifying Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 22214,
+    "end": 22217,
+    "quote": "NDA"
+   },
+   "meaning": {
+    "start": 22107,
+    "end": 22207,
+    "quote": "the           Non-Disclosure Agreement between CNET and the Company dated December           5, 1997"
+   },
+   "uses": [
+    {
+     "start": 22214,
+     "end": 22217,
+     "quote": "NDA"
+    },
+    {
+     "start": 22367,
+     "end": 22370,
+     "quote": "NDA"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2242,
+    "end": 2314,
+    "quote": "provided           that TV.COM remains on the air throughout such period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2316,
+    "end": 2390,
+    "quote": "Should TV.COM           not be run on the air during a portion of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3835,
+    "end": 3967,
+    "quote": "If CNET fails                  to provide the Retail Impressions required by the preceding                  sentence during the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4834,
+    "end": 4942,
+    "quote": "where the graphical layout of the page reasonably permits such           positioning (as determined by CNET)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4948,
+    "end": 4962,
+    "quote": "in other cases"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 5984,
+    "end": 6005,
+    "quote": "except the Front Door"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6120,
+    "end": 6162,
+    "quote": "as appropriate and as mutually agreed upon"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 10367,
+    "end": 10552,
+    "quote": "expressly excluded from this obligation are emails that are sent by           the Company for product announcements, or personalized emails sent to           users upon product purchase"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11046,
+    "end": 11338,
+    "quote": "Should the           Company provide a persistent link or series of links (as distinguished           from occasional and ad hoc links to product reviews either on the           Company Site or in any communication by the Company to its customers)           to a \"Technology Content Provider\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 11437,
+    "end": 11501,
+    "quote": "provided that CNET           offers comparable editorial content"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12217,
+    "end": 12383,
+    "quote": "if the other      party commits a material breach of its obligations hereunder that is not      cured within 30 days after notice thereof from the non-breaching party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 13199,
+    "end": 13494,
+    "quote": "provided that the foregoing will not restrict the display of(a)      standard advertisements for any Competing Computer Products Retailer or its      products or (b) any promotions within COMPUTERS.COM or within CNET's Snap!      Online service (which are expressly excluded from this provision)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": {
+    "start": 15825,
+    "end": 15920,
+    "quote": "except to the extent (if any) contained      within Promotions delivered to CNET by the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 16632,
+    "end": 16745,
+    "quote": "except in cases           where the Company is required to indemnify CNET under the following           paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 17795,
+    "end": 17945,
+    "quote": "If any party entitled to indemnification           under this section (an \"Indemnified Party\") makes an indemnification           request to the other"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": {
+    "start": 18187,
+    "end": 18241,
+    "quote": "without the consent of the Indemnified           Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 19921,
+    "end": 20204,
+    "quote": "except           (a) to the transferee of substantially all of the business operations           of such party (whether by asset sale, stock sale, merger or otherwise)           or (b) to any entity that controls, is controlled by or is under           common control with such party"
+   },
+   "note": "Either (a) or (b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 20855,
+    "end": 20895,
+    "quote": "except in writing signed by both parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 21315,
+    "end": 21347,
+    "quote": "upon           reasonable notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 21571,
+    "end": 21656,
+    "quote": "unless the audit reveals an underpayment by the other party of           more than 5%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 21658,
+    "end": 21671,
+    "quote": "in which case"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 22251,
+    "end": 22481,
+    "quote": "the following           information will not be considered \"Confidential Information\" for           purposes of the NDA provided that such information is not publicly           identified as belonging to or coming from the Company"
+   },
+   "found_by": "settling"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1998-01-26",
+   "role": "agreement",
+   "at": {
+    "start": 558,
+    "end": 574,
+    "quote": "January 26, 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3345,
+    "end": 3357,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3438,
+    "end": 3450,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3530,
+    "end": 3542,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3644,
+    "end": 3656,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6778,
+    "end": 6785,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7915,
+    "end": 7922,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "4",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 8618,
+    "end": 8625,
+    "quote": "4 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9414,
+    "end": 9421,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "1",
+   "unit": "quarter",
+   "role": "deadline",
+   "at": {
+    "start": 9672,
+    "end": 9688,
+    "quote": "calendar quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "1998-02-01",
+   "role": "effective",
+   "at": {
+    "start": 11792,
+    "end": 11808,
+    "quote": "February 1, 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "expiry",
+   "at": {
+    "start": 11824,
+    "end": 11841,
+    "quote": "first anniversary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 11982,
+    "end": 12002,
+    "quote": "three\n\n       months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 12026,
+    "end": 12033,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 12326,
+    "end": 12333,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 12440,
+    "end": 12451,
+    "quote": "three month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 12576,
+    "end": 12587,
+    "quote": "three month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "1997-12-05",
+   "role": "other",
+   "at": {
+    "start": 22181,
+    "end": 22207,
+    "quote": "December           5, 1997"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 23975,
+    "end": 23993,
+    "quote": "12 calendar months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 24983,
+    "end": 24989,
+    "quote": "30 day"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 2225,
+    "end": 2240,
+    "quote": "during the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 2471,
+    "end": 2512,
+    "quote": "during such portion           of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 2650,
+    "end": 2665,
+    "quote": "during the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 3311,
+    "end": 3369,
+    "quote": "during                  the first three months of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 3420,
+    "end": 3462,
+    "quote": "during the second three months of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 3513,
+    "end": 3571,
+    "quote": "during the third three months                  of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 3609,
+    "end": 3668,
+    "quote": "during                  the fourth three months of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "anchor": {
+    "start": 4101,
+    "end": 4109,
+    "quote": "the Term"
+   },
+   "at": {
+    "start": 4074,
+    "end": 4109,
+    "quote": "following                  the Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "until",
+   "anchor": {
+    "start": 4193,
+    "end": 4270,
+    "quote": "the required number of Retail Impressions has been                  delivered"
+   },
+   "at": {
+    "start": 4187,
+    "end": 4270,
+    "quote": "until the required number of Retail Impressions has been                  delivered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 6792,
+    "end": 6829,
+    "quote": "the end of each month during the Term"
+   },
+   "at": {
+    "start": 6771,
+    "end": 6829,
+    "quote": "Within 30 days after the end of each month during the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": {
+    "start": 7567,
+    "end": 7586,
+    "quote": "throughout the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": {
+    "start": 7730,
+    "end": 7749,
+    "quote": "throughout the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 7929,
+    "end": 7966,
+    "quote": "the end of each month during the Term"
+   },
+   "at": {
+    "start": 7908,
+    "end": 7966,
+    "quote": "Within 30 days after the end of each month during the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": {
+    "start": 9018,
+    "end": 9048,
+    "quote": "For each month during the Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 9428,
+    "end": 9461,
+    "quote": "the end of each month of the Term"
+   },
+   "at": {
+    "start": 9390,
+    "end": 9461,
+    "quote": "within                  30 days after the end of each month of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 9653,
+    "end": 9688,
+    "quote": "At least once each calendar quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "at": {
+    "start": 10070,
+    "end": 10098,
+    "quote": "For the duration of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "after",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 11972,
+    "end": 12014,
+    "quote": "the first three\n\n       months of the Term"
+   },
+   "at": {
+    "start": 11966,
+    "end": 12014,
+    "quote": "after the first three\n\n       months of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "at_least_before",
+   "times": [
+    "t15"
+   ],
+   "at": {
+    "start": 12016,
+    "end": 12088,
+    "quote": "by giving 30 days' written notice of termination to the      other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 12340,
+    "end": 12383,
+    "quote": "notice thereof from the non-breaching party"
+   },
+   "at": {
+    "start": 12319,
+    "end": 12354,
+    "quote": "within 30 days after notice thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "during",
+   "at": {
+    "start": 12898,
+    "end": 12913,
+    "quote": "During the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "during",
+   "at": {
+    "start": 14139,
+    "end": 14158,
+    "quote": "throughout the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "during",
+   "at": {
+    "start": 15100,
+    "end": 15119,
+    "quote": "throughout the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "at": {
+    "start": 18785,
+    "end": 18793,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l25",
+   "relation": "during",
+   "at": {
+    "start": 21352,
+    "end": 21380,
+    "quote": "during normal business hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l26",
+   "relation": "during",
+   "times": [
+    "t20"
+   ],
+   "at": {
+    "start": 23953,
+    "end": 24005,
+    "quote": "For each of the first 12 calendar months of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l27",
+   "relation": "during",
+   "at": {
+    "start": 24682,
+    "end": 24701,
+    "quote": "throughout the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l28",
+   "relation": "during",
+   "times": [
+    "t21"
+   ],
+   "at": {
+    "start": 24972,
+    "end": 24996,
+    "quote": "during any 30 day period"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "revenue",
+   "at": {
+    "start": 8266,
+    "end": 8411,
+    "quote": "the total           revenue attributable to the Online Promotions minus applicable sales           tax, shipping costs, returns and cancellations"
+   },
+   "note": "How CNET Sales, the base of the share, are worked out",
+   "found_by": "b"
+  },
+  {
+   "id": "a1",
+   "kind": "floor",
+   "role": "minimum commitment",
+   "at": {
+    "start": 9106,
+    "end": 9112,
+    "quote": "[XXXX]"
+   },
+   "note": "Redacted, printed with no currency sign",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "role": "share",
+   "base": {
+    "start": 9136,
+    "end": 9146,
+    "quote": "CNET Sales"
+   },
+   "at": {
+    "start": 9127,
+    "end": 9132,
+    "quote": "[XXX]"
+   },
+   "note": "Redacted. Printed without a percent sign",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": {
+    "start": 21654,
+    "end": 21656,
+    "quote": "5%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "20000",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 24104,
+    "end": 24111,
+    "quote": "$20,000"
+   },
+   "note": "Retail value of one banner program, not a sum anyone pays",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "97",
+   "role": "minimum uptime",
+   "base": {
+    "start": 24963,
+    "end": 24971,
+    "quote": "the time"
+   },
+   "at": {
+    "start": 24956,
+    "end": 24959,
+    "quote": "97%"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2046,
+    "end": 2050,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2051,
+    "end": 2160,
+    "quote": "provide the Company one 15 second \"spot\" for           Promotions on its syndicated weekly TV program, TV.COM"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2183,
+    "end": 2187,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2188,
+    "end": 2224,
+    "quote": "run on each weekly episode of TV.COM"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2397,
+    "end": 2401,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2402,
+    "end": 2470,
+    "quote": "run two           download.com banner advertising programs per month"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2592,
+    "end": 2596,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2597,
+    "end": 2691,
+    "quote": "provide advertising banners to the           Company during the Term as described in Exhibit A"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2748,
+    "end": 2752,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2753,
+    "end": 2991,
+    "quote": "provide for various retail Promotions across the CNET                  Sites, which may include text/HTML links, buttons, portals and                  other fixed Promotions that include embedded links to the                  Company Site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3212,
+    "end": 3216,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3283,
+    "end": 3310,
+    "quote": "[XXXXXX] Retail Impressions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "A minimum: \"a total of at least\"",
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3212,
+    "end": 3216,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3375,
+    "end": 3419,
+    "quote": "[XXXXXX] Retail                  Impressions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "A minimum: \"a total of at least\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3212,
+    "end": 3216,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3485,
+    "end": 3512,
+    "quote": "[XXXXXX] Retail Impressions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "A minimum: \"a total of at least\"",
+   "found_by": "a"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3212,
+    "end": 3216,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3581,
+    "end": 3608,
+    "quote": "[XXXXXX] Retail Impressions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "A minimum: \"a total of at least\"",
+   "found_by": "a"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3979,
+    "end": 3983,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3984,
+    "end": 4073,
+    "quote": "continue to display                  Retail Impressions in accordance with this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l8",
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4320,
+    "end": 4324,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4325,
+    "end": 4427,
+    "quote": "determine the location and           type of each Retail Promotion displayed throughout the CNET Sites"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Close to a right: the choice is left to CNET",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 4442,
+    "end": 4445,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4446,
+    "end": 4511,
+    "quote": "phase in certain types of Retail Promotions as they are developed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4791,
+    "end": 4795,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4796,
+    "end": 4833,
+    "quote": "be displayed above the           fold"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4995,
+    "end": 4999,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5000,
+    "end": 5040,
+    "quote": "be prominently positioned below the fold"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5911,
+    "end": 5915,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5916,
+    "end": 5966,
+    "quote": "display a Pre-Filled Link on pages within the site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 6061,
+    "end": 6065,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6066,
+    "end": 6119,
+    "quote": "display additional                  Retail Promotions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6231,
+    "end": 6235,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6236,
+    "end": 6300,
+    "quote": "design           any graphics required for the Online Promotions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6231,
+    "end": 6235,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6305,
+    "end": 6388,
+    "quote": "provide pre-filled           query strings or links for all of the Pre-Filled Links"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": {
+    "start": 6405,
+    "end": 6436,
+    "quote": "reasonable assistance from CNET"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Taken from \"with reasonable assistance from CNET\", which has no duty word",
+   "found_by": "a"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6454,
+    "end": 6458,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6459,
+    "end": 6535,
+    "quote": "supply digital           copies of such graphics and other materials to CNET"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6542,
+    "end": 6575,
+    "quote": "will be           responsible for"
+   },
+   "action": {
+    "start": 6576,
+    "end": 6641,
+    "quote": "incorporating the Online Promotions into the CNET           Sites"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6542,
+    "end": 6575,
+    "quote": "will be           responsible for"
+   },
+   "action": {
+    "start": 6650,
+    "end": 6737,
+    "quote": "ensuring that the Online Promotions are accessible to           users of the CNET Sites"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 6846,
+    "end": 6850,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6851,
+    "end": 7085,
+    "quote": "provide a report to the Company indicating the number of           Retail Promotions displayed on the CNET Sites during such month and           the number of times that a User clicked on a Retail Promotion during           such month"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7092,
+    "end": 7096,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7102,
+    "end": 7190,
+    "quote": "provide standard reporting for banner           advertisements and television Promotions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7275,
+    "end": 7298,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 7309,
+    "end": 7441,
+    "quote": "ensuring that each link embedded within an Online Promotion takes the           User to the appropriate area within the Company Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7275,
+    "end": 7298,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 7447,
+    "end": 7566,
+    "quote": "that the           Company Site functions with reasonable reliability and in a           commercially reasonable manner"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7654,
+    "end": 7658,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7659,
+    "end": 7729,
+    "quote": "comply with the performance           standards set forth in Exhibit B"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Exhibit B repeats this in its first line, which is not labelled again",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7990,
+    "end": 7994,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7995,
+    "end": 8411,
+    "quote": "provide a report to CNET indicating the aggregate           number of referrals from the CNET Sites to the Company Site during           such month, the resulting number of buyers, the aggregate behavior           (including orders and sales volume) of those buyers, and the total           revenue attributable to the Online Promotions minus applicable sales           tax, shipping costs, returns and cancellations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8789,
+    "end": 8793,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8794,
+    "end": 8967,
+    "quote": "make this information available in a           manner which\n\n            allows CNET and the Company to understand the performance of the           various Online Promotions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 9062,
+    "end": 9066,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9067,
+    "end": 9146,
+    "quote": "pay CNET a                  minimum of [XXXX] in cash, plus [XXX] of CNET Sales"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14",
+    "l15"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 9298,
+    "end": 9301,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9302,
+    "end": 9372,
+    "quote": "challenge such                  reports as contemplated by Section 9.5"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 9513,
+    "end": 9517,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9518,
+    "end": 9590,
+    "quote": "be made by wire transfer                  of immediately available funds"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": {
+    "start": 9595,
+    "end": 9598,
+    "quote": "are"
+   },
+   "action": {
+    "start": 9599,
+    "end": 9622,
+    "quote": "nonrefundable once paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 9712,
+    "end": 9716,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9717,
+    "end": 10035,
+    "quote": "deliver to CNET all aggregate data collected as a result of the           CNET Sales, including but not limited to, demographic data, buying           behavior as measured by conversion to sale, frequency of purchasing,           average order size, and a comparison to the respective average for the           Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 10112,
+    "end": 10116,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10127,
+    "end": 10355,
+    "quote": "place a link within the Beta Report Newsletter, the Cyberian Express           Newsletter, the Gamer's Express newsletter, or any newsletter to which           users can subscribe to which is provided by the Company to its users"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 10564,
+    "end": 10568,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10569,
+    "end": 10777,
+    "quote": "be a text phrase or series           of text phrases encouraging the users to sign up for CNET's free email           newsletters for technology News, CNET Dispatch, and Software &           Hardware Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 10784,
+    "end": 10788,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10789,
+    "end": 10812,
+    "quote": "provide all entry forms"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 10784,
+    "end": 10788,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10817,
+    "end": 10879,
+    "quote": "operate the           production and sending of the newsletter"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10886,
+    "end": 10899,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 10910,
+    "end": 11044,
+    "quote": "specifically target these subscribers separately from the general\n\n\n\n\n\n          database of subscribers to CNET's various newsletters"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 11345,
+    "end": 11350,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11351,
+    "end": 11436,
+    "quote": "be given at least equal           prominence to any other Technology Content Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": {
+    "start": 11909,
+    "end": 11912,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11913,
+    "end": 11937,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l18",
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 12111,
+    "end": 12114,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12115,
+    "end": 12215,
+    "quote": "terminate this Agreement at any time      by giving written notice of termination to the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12920,
+    "end": 12928,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 12929,
+    "end": 13197,
+    "quote": "enter into more than      two other agreements under which CNET receives consideration from a      Competing Computer Products Retailer for displaying permanent links to or      other fixed promotions for such Competing Computer Products Retailer on any      CNET Site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": {
+    "start": 13544,
+    "end": 13570,
+    "quote": "will not prevent CNET from"
+   },
+   "action": {
+    "start": 13576,
+    "end": 13772,
+    "quote": "displaying text links and other references to Competing Computer Products      Retailers as reasonably necessary to provide appropriate editorial and      search related services on the CNET Sites"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 13824,
+    "end": 13829,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13830,
+    "end": 14008,
+    "quote": "be placed in such a way as to provide no more or less      prominence to the Company than is provided to any other Competing Computer      Retailer signing an agreement with CNET"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": {
+    "start": 14058,
+    "end": 14071,
+    "quote": "hereby grants"
+   },
+   "action": {
+    "start": 14080,
+    "end": 14421,
+    "quote": "a non-exclusive, royalty-free           license, effective throughout the Term, to use, display and publish           any of the Company trademarks, tradenames, service marks and logos           that may be delivered by the Company to CNET expressly for inclusion           in the Promotions, solely for use in connection with the Promotions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 14470,
+    "end": 14474,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14475,
+    "end": 14592,
+    "quote": "comply with any reasonable           usage guidelines communicated by the Company to CNET from time to           time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 15090,
+    "end": 15094,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15095,
+    "end": 15322,
+    "quote": "have throughout the Term, all necessary rights in and to           the Company Marks to grant CNET the licenses and usage rights           contemplated by this Agreement without violating the rights of any           third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 15465,
+    "end": 15500,
+    "quote": "will be solely      responsible for"
+   },
+   "action": {
+    "start": 15501,
+    "end": 15698,
+    "quote": "any claims or other losses associated with or resulting      from the marketing or operation of the Company Site or the offer or sale of      any Products by the Company or through the Company Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15741,
+    "end": 15754,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 15755,
+    "end": 15823,
+    "quote": "make, any representations or      warranties concerning the Products"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 15993,
+    "end": 15998,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15999,
+    "end": 16842,
+    "quote": "indemnify and hold the Company           harmless from and against any costs, losses, liabilities and expenses,           including all court costs, reasonable expenses and reasonable           attorney's fees (collectively, \"Losses\") that the Company may suffer,           incur or be subjected to by reason of any legal action, proceeding,           arbitration or other claim by a third party, whether commenced or           threatened, arising out of or as a result of (a) any breach or alleged           breach by CNET of its representations, warranties or covenants           hereunder; or (b) the operation of the CNET Sites (except in cases           where the Company is required to indemnify CNET under the following           paragraph), including claims of infringement or misappropriation of           intellectual property rights"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 16899,
+    "end": 16904,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16905,
+    "end": 17754,
+    "quote": "indemnify and hold           CNET harmless from and against any Losses that CNET may suffer, incur           or be subjected to by reason of any legal action, proceeding,\n\n\n\n\n\n          arbitration or other claim by a third party, whether commenced or           threatened, arising out of or as a result of (a) any breach or alleged           breach by the Company of its representations, warranties or covenants           hereunder; (b) the use by CNET of the Company Marks or any content           provided by the Company to CNET expressly for display in connection           with or as part of the Promotions, including claims of infringement or           misappropriation of intellectual property rights; or (c) the operation           of the Company Site or the offer or sale of the Products by the           Company or through the Company Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 17969,
+    "end": 17974,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17975,
+    "end": 18127,
+    "quote": "permit the other           party (the \"Indemnifying Party\") to control the defense, disposition           or settlement of the matter at its own expense"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "On the Indemnified Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18176,
+    "end": 18185,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 18242,
+    "end": 18716,
+    "quote": "enter into any settlement or agree to any disposition that           imposes an obligation on the Indemnified Party that is not wholly           discharged or dischargeable by the Indemnifying Party, or imposes any           conditions or obligations on the Indemnified Party other than the           payment of monies that are readily measurable for purposes of           determining the monetary indemnification or reimbursement obligations           of Indemnifying Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "note": "On the Indemnifying Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 18740,
+    "end": 18745,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18759,
+    "end": 18860,
+    "quote": "notify Indemnifying Party promptly of any claim for which Indemnifying           Party is responsible"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "note": "On the Indemnified Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 18865,
+    "end": 18870,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18871,
+    "end": 19001,
+    "quote": "cooperate with Indemnifying Party in           every commercially reasonable way to facilitate defense of any such           claim"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "On the Indemnified Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": {
+    "start": 19309,
+    "end": 19346,
+    "quote": "shall at all times have the option to"
+   },
+   "action": {
+    "start": 19347,
+    "end": 19466,
+    "quote": "participate in any matter           or litigation through counsel of its own selection and at its own           expense"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "exemption",
+   "trigger": {
+    "start": 19523,
+    "end": 19541,
+    "quote": "NEITHER PARTY WILL"
+   },
+   "action": {
+    "start": 19542,
+    "end": 19758,
+    "quote": "BE LIABLE FOR ANY SPECIAL,           INDIRECT, CONSEQUENTIAL OR INCIDENTAL DAMAGES ARISING OUT OF OR           RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND ON ANY THEORY OF           LIABILITY (INCLUDING NEGLIGENCE)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "prohibition",
+   "trigger": {
+    "start": 19884,
+    "end": 19891,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 19892,
+    "end": 19919,
+    "quote": "be assigned by either party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": {
+    "start": 20836,
+    "end": 20843,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 20844,
+    "end": 20854,
+    "quote": "be amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 21123,
+    "end": 21145,
+    "quote": "will have the right to"
+   },
+   "action": {
+    "start": 21146,
+    "end": 21313,
+    "quote": "engage an independent           third party to audit the books and records of the other party relevant           to the calculation of Retail Impressions or CNET Sales"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 21412,
+    "end": 21416,
+    "quote": "will"
+   },
+   "action": {
+    "start": 21417,
+    "end": 21491,
+    "quote": "provide reasonable cooperation in connection with any such           audit"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 21524,
+    "end": 21528,
+    "quote": "will"
+   },
+   "action": {
+    "start": 21529,
+    "end": 21570,
+    "quote": "pay all expenses of the           auditor"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "On the party requesting the audit",
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 21688,
+    "end": 21692,
+    "quote": "will"
+   },
+   "action": {
+    "start": 21693,
+    "end": 21751,
+    "quote": "reimburse all           reasonable expenses of the auditor"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "The case is an underpayment of more than 5%",
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 22087,
+    "end": 22092,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 22093,
+    "end": 22207,
+    "quote": "be covered by the           Non-Disclosure Agreement between CNET and the Company dated December           5, 1997"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "note": "Read as an agreement to keep the terms and information confidential under the NDA; it could also be a plain statement of scope",
+   "found_by": "b"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": {
+    "start": 22829,
+    "end": 22832,
+    "quote": "may"
+   },
+   "action": {
+    "start": 22833,
+    "end": 22932,
+    "quote": "issue a press release concerning the           business relationship contemplated by this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 22959,
+    "end": 22963,
+    "quote": "will"
+   },
+   "action": {
+    "start": 22964,
+    "end": 23081,
+    "quote": "provide an appropriate quote from one of its senior executive           officers for use in the other party's release"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "trigger": {
+    "start": 23139,
+    "end": 23142,
+    "quote": "may"
+   },
+   "action": {
+    "start": 23143,
+    "end": 23216,
+    "quote": "disclose the total consideration payable\n\n\n\n\n\n          to CNET hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 23230,
+    "end": 23234,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23235,
+    "end": 23335,
+    "quote": "provide the other with a           reasonable opportunity to review and comment on its press release"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 24012,
+    "end": 24016,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24017,
+    "end": 24148,
+    "quote": "provide the Company with one advertising banner \"program\" (which has a retail value of $20,000) on each of the following CNET Sites"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l26"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "right",
+   "trigger": {
+    "start": 24419,
+    "end": 24422,
+    "quote": "may"
+   },
+   "action": {
+    "start": 24423,
+    "end": 24472,
+    "quote": "be satisfied by delivering banners on either site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 24725,
+    "end": 24729,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24730,
+    "end": 24971,
+    "quote": "be operational and fully functional in all material      respects (i.e. capable of displaying information, receiving purchases and      conducting transactions as contemplated in the ordinary course of business)      at least 97% of the time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l27",
+    "l28"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 25050,
+    "end": 25055,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 25056,
+    "end": 25287,
+    "quote": "provide to users coming      to the Company Site from the Retail Promotions at least the same level of      service as is offered to users coming directly to the Company Site or from      agreements with other distribution partners"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l27"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.5"
+   ],
+   "at": {
+    "start": 1962,
+    "end": 1973,
+    "quote": "Section 2.5"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A"
+   ],
+   "at": {
+    "start": 1978,
+    "end": 1987,
+    "quote": "Exhibit A"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A"
+   ],
+   "at": {
+    "start": 2682,
+    "end": 2691,
+    "quote": "Exhibit A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": {
+    "start": 3093,
+    "end": 3116,
+    "quote": "the preceding paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 3190,
+    "end": 3199,
+    "quote": "Section 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 4716,
+    "end": 4728,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 4778,
+    "end": 4790,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_B"
+   ],
+   "at": {
+    "start": 7720,
+    "end": 7729,
+    "quote": "Exhibit B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "breach_of",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 7803,
+    "end": 7817,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3.1"
+   ],
+   "at": {
+    "start": 9180,
+    "end": 9194,
+    "quote": "this paragraph"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": {
+    "start": 9271,
+    "end": 9282,
+    "quote": "Section 3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c9.5"
+   ],
+   "at": {
+    "start": 9361,
+    "end": 9372,
+    "quote": "Section 9.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": {
+    "start": 9496,
+    "end": 9512,
+    "quote": "this Section 3.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3.2"
+   ],
+   "at": {
+    "start": 12479,
+    "end": 12492,
+    "quote": "Section 2.3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 13479,
+    "end": 13493,
+    "quote": "this provision"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c8.2"
+   ],
+   "at": {
+    "start": 16712,
+    "end": 16745,
+    "quote": "the following           paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 17852,
+    "end": 17864,
+    "quote": "this section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 19156,
+    "end": 19168,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": {
+    "start": 22547,
+    "end": 22558,
+    "quote": "Section 3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c3.4"
+   ],
+   "at": {
+    "start": 22620,
+    "end": 22631,
+    "quote": "Section 3.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c3.5"
+   ],
+   "at": {
+    "start": 22778,
+    "end": 22789,
+    "quote": "Section 3.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "notwithstanding",
+   "targets": [
+    "cExhibit_B.1"
+   ],
+   "at": {
+    "start": 25035,
+    "end": 25036,
+    "quote": "1"
+   },
+   "found_by": "a"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c2.3.2",
+   "norm": "n10",
+   "at": {
+    "start": 3838,
+    "end": 3967,
+    "quote": "CNET fails                  to provide the Retail Impressions required by the preceding                  sentence during the Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c3.1",
+   "norm": "n42",
+   "at": {
+    "start": 7751,
+    "end": 7817,
+    "quote": "Any failure by           the Company to comply with this paragraph"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n42",
+   "at": {
+    "start": 12220,
+    "end": 12295,
+    "quote": "the other      party commits a material breach of its obligations hereunder"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n51",
+   "at": {
+    "start": 16476,
+    "end": 16590,
+    "quote": "any breach or alleged           breach by CNET of its representations, warranties or covenants           hereunder"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n52",
+   "at": {
+    "start": 17216,
+    "end": 17337,
+    "quote": "any breach or alleged           breach by the Company of its representations, warranties or covenants           hereunder"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n64",
+   "at": {
+    "start": 21578,
+    "end": 21656,
+    "quote": "the audit reveals an underpayment by the other party of           more than 5%"
+   },
+   "found_by": "a"
+  }
+ ]
+}

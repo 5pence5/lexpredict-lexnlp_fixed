@@ -6,49 +6,36 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import copy
 import os
 import string
+from bisect import bisect_right
 from collections.abc import Generator
 
-import nltk
 import regex as re
 
 from lexnlp.config.en.company_types import CompanyDescriptor
 from lexnlp.extract.common.annotations.company_annotation import CompanyAnnotation
+from lexnlp.extract.common.annotations.person_annotation import PersonAnnotation
 from lexnlp.extract.common.annotations.phrase_position_finder import PhrasePositionFinder
 from lexnlp.extract.common.entities.entity_banlist import BanListUsage, EntityBanListItem, default_banlist_usage
 from lexnlp.extract.en.entities import nltk_re
 from lexnlp.extract.en.entities.company_np_extractor import CompanyNPExtractor
-from lexnlp.extract.en.utils import replace_upper_words_with_titled, strip_unicode_punctuation
+from lexnlp.extract.en.entities.legal_form_names import compile_legal_forms, find_legal_form_names
+from lexnlp.extract.en.entities.person_names import find_person_names
+from lexnlp.extract.en.utils import strip_unicode_punctuation
 from lexnlp.nlp.en.segments.sentences import get_sentence_list, get_sentence_span_list
 from lexnlp.nlp.en.tokens import get_token_list
-from lexnlp.utils.nltk_models import ne_chunk, pos_tag
+from lexnlp.utils.nltk_models import pos_tag
 from lexnlp.utils.pos_adjustments import TokenPosTagAdjustment
 
 VALID_PUNCTUATION = [",", ".", "&"]
 
-PERSONS_STOP_WORDS = re.compile(r"avenue|amendment|agreement|addendum|article|assignment|exhibit", re.IGNORECASE)
 
-#: A single capitalised word wrapped in quotes is a defined term, not a name:
-#: ``and GERALD GREENWALD (the "Employee")`` defines "Employee", it does not
-#: introduce a person called Employee. Contracts are full of these, and an NER
-#: model that tags them costs precision on exactly the documents this library
-#: exists to read. Multi-word candidates are left alone, because a real party
-#: name is often quoted too (``"Acme Holdings"``).
-DEFINED_TERM_QUOTES = "\"\u201c\u201d\u2018\u2019'`"
-
-
-def _is_quoted_defined_term(candidate: str, text: str) -> bool:
-    """Return True when ``candidate`` only ever appears quoted in ``text``."""
-
-    if len(re.findall(r"\w+", candidate)) != 1:
-        return False
-    quoted = rf"[{re.escape(DEFINED_TERM_QUOTES)}]\s*{re.escape(candidate)}\s*[{re.escape(DEFINED_TERM_QUOTES)}]"
-    if not re.search(quoted, text, re.IGNORECASE):
-        return False
-    bare = rf"(?<![{re.escape(DEFINED_TERM_QUOTES)}\w])\s*{re.escape(candidate)}(?![\w\s]*[{re.escape(DEFINED_TERM_QUOTES)}])"
-    return re.search(bare, text) is None
+def get_source_sentences(text: str, positions: list[int]) -> list[str]:
+    """Return the sentence that each of the ascending positions lies in."""
+    spans = get_sentence_span_list(text) if positions else []
+    starts = [span[0] for span in spans]
+    return [text[slice(*spans[max(0, bisect_right(starts, position) - 1)][:2])] for position in positions]
 
 
 def _get_source_span(phrase: str, source: str, start: int, end: int) -> tuple[int, int]:
@@ -65,6 +52,11 @@ def _get_source_span(phrase: str, source: str, start: int, end: int) -> tuple[in
         return start, min(end, len(source))
     return source_indices[first], source_indices[last] + 1
 
+
+#: What stands before a name in a signature block or a recital: "Authorized Signatory ATHENE ANNUITY COMPANY".
+LEADING_TITLE_RE = re.compile(
+    r"^.*\b(?:Signatory|President|Secretary|Treasurer|Officer|WHEREAS|Representatives)\b[\s,:]*(?=\p{Lu})"
+)
 
 MONTH_NAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 MONTH_NAMES_STR = "|".join([rf"\-{m}\-" for m in MONTH_NAMES])
@@ -94,6 +86,7 @@ class CompanyDetector:
         self.re_article_company = None
         self.default_company_desc_re = None
         self.company_types_re = self.compile_company_type_reg(list(company_types.keys()))
+        self.legal_forms_re = compile_legal_forms(self.company_types)
         self.compile_company_pattern()
 
     def init_company_types(self, company_types: dict[str, CompanyDescriptor]):
@@ -187,15 +180,74 @@ class CompanyDetector:
         :param banlist_usage: a banlist or hints on using the default BL
         :return:
         """
-        # skip if all text is in uppercase
+        banlist = self.get_company_banlist(banlist_usage)
+        unique_companies: dict[tuple[str | None, str | None], CompanyAnnotation] = {}
+
+        for ant in self._merge_companies(text, strict, use_gnp):
+            if ant.name == ant.company_type or ant.name == ant.description:
+                continue
+            if banlist and EntityBanListItem.check_list(ant.name, banlist):
+                continue
+            if name_upper:
+                ant.name = ant.name.upper()
+            if not count_unique:
+                yield ant
+                continue
+            unique_key = (ant.name.lower() if ant.name else None, ant.company_type_abbr)
+            existing_result = unique_companies.get(unique_key)
+            if existing_result:
+                existing_result.counter += 1
+            else:
+                unique_companies[unique_key] = ant
+
+        yield from unique_companies.values()
+        # search for acronyms in text ("[A-Z]" or (A-Z))
+        # try to merge annotations (in one sentence!) in acronyms
+
+    def _merge_companies(self, text: str, strict: bool, use_gnp: bool) -> list[CompanyAnnotation]:
+        """
+        Combine the names found by their legal form with those found in noun phrases, in the order of the text.
+
+        A name with a legal form is read from the source, so it wins where both cover the same place. The noun phrases
+        add names without a legal form, such as "Bank of New York".
+        """
+        by_form = list(self.get_legal_form_companies(text))
+        companies = by_form + [
+            ant
+            for ant in self._get_noun_phrase_companies(text, strict, use_gnp)
+            # a legal form which the first search turned down is a state, an initial or an ordinary word
+            if not ant.company_type_full
+            and not any(ant.coords[0] < other.coords[1] and other.coords[0] < ant.coords[1] for other in by_form)
+        ]
+        return sorted(companies, key=lambda ant: ant.coords)
+
+    def get_legal_form_companies(self, text: str) -> Generator[CompanyAnnotation]:
+        """Find companies by the legal form which ends their name, in text of any case."""
+        for item in find_legal_form_names(text, self.legal_forms_re):
+            descriptor = self.company_types.get(item.legal_form.lower())
+            ant = CompanyAnnotation(
+                (item.start, item.end),
+                name=item.name,
+                name_abbr=item.name_abbr,
+                company_type_full=item.legal_form,
+                company_type_abbr=descriptor.abbreviation if descriptor else None,
+                company_type_label=descriptor.label if descriptor else None,
+            )
+            description = self.default_company_desc_re.findall(item.name)
+            if description:
+                ant.description = description[0].strip(string.punctuation + string.whitespace) or None
+            if (ant.description or "").lower() == "company" and re.search(r"(?:&|and) company", item.name, re.I):
+                ant.description = None
+            ant.text = text[item.start : item.end]
+            yield ant
+
+    def _get_noun_phrase_companies(self, text: str, strict: bool, use_gnp: bool) -> Generator[CompanyAnnotation]:
+        # noun phrases cannot be told apart in capitals
         if text == text.upper():
             return
         # replace new lines with spaces
         text = text.replace("\n", " ")
-        banlist = self.get_company_banlist(banlist_usage)
         valid_punctuation = VALID_PUNCTUATION + ["(", ")"]
-        unique_companies: dict[tuple[str, str], CompanyAnnotation] = {}
-
         if not self.company_types_re.search(text):
             return
         # iterate through sentences
@@ -211,35 +263,15 @@ class CompanyDetector:
 
             for phrase, p_start, p_end in phrase_spans:
                 if self.company_types_re.search(phrase):
-                    ant: CompanyAnnotation
                     for ant in self.get_companies_re(phrase, use_sentence_splitter=False):
-                        if ant.name == ant.company_type or ant.name == ant.description:
-                            continue
-                        # check against banlist
-                        if banlist:
-                            if EntityBanListItem.check_list(ant.name, banlist):
-                                continue
                         start, end = _get_source_span(phrase, sentence[p_start:p_end], *ant.coords)
                         ant.coords = (start + s_start + p_start, end + s_start + p_start)
-
-                        if name_upper:
-                            ant.name = ant.name.upper()
-
-                        if count_unique:
-                            unique_key = (ant.name.lower() if ant.name else None, ant.company_type_abbr)
-                            existing_result = unique_companies.get(unique_key)
-
-                            if existing_result:
-                                existing_result.counter += 1
-                            else:
-                                unique_companies[unique_key] = ant
-                        else:
-                            yield ant
-
-        if count_unique:
-            yield from unique_companies.values()
-        # search for acronyms in text ("[A-Z]" or (A-Z))
-        # try to merge annotations (in one sentence!) in acronyms
+                        title = LEADING_TITLE_RE.match(ant.name)
+                        if title:
+                            ant.name = ant.name[title.end() :]
+                            position = text.find(ant.name, *ant.coords)
+                            ant.coords = (max(position, ant.coords[0]), ant.coords[1])
+                        yield ant
 
     def get_companies(
         self,
@@ -298,77 +330,31 @@ class CompanyDetector:
     def get_persons(self, text: str, strict=False, return_source=False, window=2) -> Generator:
         """
         Get names from text.
+
+        A person who is only named by surname comes with the title: "Mr. Doe". ``strict`` and ``window`` have no effect;
+        they steered how the parts of a name were joined before names were read as a whole.
         """
-        companies = list(self.get_company_annotations(text))
-        # Iterate through sentences
-        for sentence in get_sentence_list(text):
-            # Tag sentence
-            original_sentence = copy.copy(sentence)
-            sentence = replace_upper_words_with_titled(sentence)
-            sentence_pos = pos_tag(get_token_list(sentence))
+        people = [
+            (f"{person.title} {person.text}" if person.title and " " not in person.text else person.text, person)
+            for person in find_person_names(text)
+        ]
+        if not return_source:
+            yield from (" ".join(name.split()) for name, _ in people)
+            return
+        yield from (
+            (" ".join(name.split()), source)
+            for (name, _), source in zip(people, get_source_sentences(text, [p.start for _, p in people]), strict=True)
+        )
 
-            # Iterate through chunks
-            persons = []
-            last_person_pos = None
-
-            for i, chunk in enumerate(ne_chunk(sentence_pos)):
-                if isinstance(chunk, nltk.tree.Tree):
-                    # Check label
-                    if chunk.label() == "PERSON":
-                        if not strict and last_person_pos is not None and (i - last_person_pos) < window:
-                            persons[-1] += " " + " ".join([c[0] for c in chunk])
-                        else:
-                            persons.append(" ".join([c[0] for c in chunk]))
-                        last_person_pos = i
-                elif not strict and last_person_pos is not None and (i - last_person_pos) < window:
-                    if chunk[1] in ["NNP", "NNPS"]:
-                        persons[-1] += " " + chunk[0]
-                        last_person_pos = i
-                    elif chunk[1] in ["CC"] or chunk[0] in VALID_PUNCTUATION:
-                        if chunk[0].lower() in ["or"]:
-                            continue
-                        persons[-1] += (" " if chunk[0].lower() in ["&", "and"] else "") + chunk[0]
-                        last_person_pos = i
-                    else:
-                        last_person_pos = None
-
-            # convert persons to persons from original sentence and remove UPPER persons as 1 word
-            persons = [
-                person.upper() if person.upper() in original_sentence and person.upper() not in persons else person
-                for person in persons
-                if not (person.upper() in original_sentence and len(re.findall(r"\w+", person)) < 2)
-            ]
-
-            # Cleanup and yield
-            for person in persons:
-                # Cleanup
-                person = person.strip()
-                if len(person) <= 2:
-                    continue
-
-                if PERSONS_STOP_WORDS.search(person):
-                    continue
-
-                if _is_quoted_defined_term(person, original_sentence):
-                    continue
-
-                person = strip_unicode_punctuation(person).strip(string.punctuation).strip(string.whitespace)
-
-                if self.contains_companies(person, companies):
-                    continue
-
-                if person.lower().endswith(" and"):
-                    person = person[0:-4]
-                elif person.endswith(" &"):
-                    # Unreachable: "&" is in string.punctuation, so the
-                    # .strip(string.punctuation) cleanup above always removes
-                    # a trailing "&" before this check runs.
-                    person = person[0:-2]  # pragma: no cover
-
-                if return_source:
-                    yield person, sentence
-                else:
-                    yield person
+    def get_person_annotations(self, text: str) -> Generator[PersonAnnotation]:
+        """Get people with their positions."""
+        for person in find_person_names(text):
+            yield PersonAnnotation(
+                coords=(person.start, person.end),
+                text=person.text,
+                name=" ".join(person.text.split()),
+                title=person.title or None,
+            )
 
     def get_companies_re(
         self, text: str, use_article: bool = False, use_sentence_splitter: bool = True

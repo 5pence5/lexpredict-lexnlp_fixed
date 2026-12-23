@@ -1,0 +1,538 @@
+{
+ "notes": "Numbers 3 and 4 are printed twice at the top level; the second of each is marked (alternative). Item E of clause 3 is not printed.",
+ "end": "36|SIGNATURES",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "EXTENSION OF SERVICE AGREEMENT",
+   "at": "3|1. EXTENSION"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "COMPENSATION TO LEADER",
+   "at": "4|2. COMPENSATION"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "LEADER' REPRESENTATIONS AND WARRANTIES",
+   "at": "5|3. LEADER'"
+  },
+  {
+   "id": "c3A",
+   "label": "3.A",
+   "parent": "c3",
+   "at": "6|A. LEADER is"
+  },
+  {
+   "id": "c3B",
+   "label": "3.B",
+   "parent": "c3",
+   "at": "7|B. The execution"
+  },
+  {
+   "id": "c3C",
+   "label": "3.C",
+   "parent": "c3",
+   "at": "8|C. LEADER has"
+  },
+  {
+   "id": "c3D",
+   "label": "3.D",
+   "parent": "c3",
+   "at": "9|D. LEADER has"
+  },
+  {
+   "id": "c3F",
+   "label": "3.F",
+   "parent": "c3",
+   "at": "11|F. The execution"
+  },
+  {
+   "id": "c3G",
+   "label": "3.G",
+   "parent": "c3",
+   "at": "12|G. LEADER has"
+  },
+  {
+   "id": "c3H",
+   "label": "3.H",
+   "parent": "c3",
+   "at": "13|H. None of"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "REPRESENTATIONS OF EZJR",
+   "at": "14|4. REPRESENTATIONS"
+  },
+  {
+   "id": "c4A",
+   "label": "4.A",
+   "parent": "c4",
+   "at": "15|A. EZJR is"
+  },
+  {
+   "id": "c4B",
+   "label": "4.B",
+   "parent": "c4",
+   "at": "16|B. The execution"
+  },
+  {
+   "id": "c4C",
+   "label": "4.C",
+   "parent": "c4",
+   "at": "17|C. EZJR has"
+  },
+  {
+   "id": "c4D",
+   "label": "4.D",
+   "parent": "c4",
+   "at": "18|D. None of"
+  },
+  {
+   "id": "c3x",
+   "label": "3 (alternative)",
+   "heading": "INDEMNIFICATION AND SURVIVAL",
+   "at": "19|3. INDEMNIFICATION"
+  },
+  {
+   "id": "c4x",
+   "label": "4 (alternative)",
+   "heading": "GOVERNING LAW",
+   "at": "24|4. GOVERNING"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "ENTIRE AGREEMENT",
+   "at": "25|5. ENTIRE AGREEMENT"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "FURTHER ACTIONS",
+   "at": "26|6. FURTHER ACTIONS"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "AMENDMENT",
+   "at": "27|7. AMENDMENT"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": "27|8. SUCCESSORS AND ASSIGNS"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "COUNTERPARTS",
+   "at": "28|9. COUNTERPARTS"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "SEVERABILITY",
+   "at": "29|10. SEVERABILITY"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "ATTORNEYS' FEES",
+   "at": "30|11. ATTORNEYS' FEES"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "NOTICES",
+   "at": "32|12. NOTICES"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "WAIVERS",
+   "at": "33|13. WAIVERS"
+  },
+  {
+   "id": "cExA",
+   "label": "Exhibit A",
+   "heading": "Customer Relationship Management System Description",
+   "at": "38|Exhibit A"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Leader Act Ltd HK",
+   "kind": "company",
+   "role": "LEADER",
+   "aliases": [
+    "LEADER",
+    "Leader",
+    "LEADER ACT LTD HK"
+   ],
+   "at": "1|Leader Act Ltd HK",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "EZJR, Inc.",
+   "kind": "company",
+   "role": "EZJR",
+   "aliases": [
+    "EZJR",
+    "EZJR, INC."
+   ],
+   "at": "1|EZJR, Inc.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1#2|Agreement",
+   "meaning": "1|This Software Maintenance Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "1|LEADER",
+   "meaning": "1|Leader Act Ltd HK",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1#2|Leader",
+   "meaning": "1|Leader Act Ltd HK",
+   "party": "p1",
+   "note": "Same party labelled a second time"
+  },
+  {
+   "id": "d4",
+   "term": "1#2|EZJR",
+   "meaning": "1|EZJR, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "2|CRM",
+   "meaning": "2|Customer Relationship Management"
+  },
+  {
+   "id": "d6",
+   "term": "38|CRM",
+   "meaning": "38#2|Customer Relationship Management"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "20|learning of a misrepresentation or breach of representation or warranty under this Agreement",
+   "note": "No opening word is printed; \"Any party learning of\" works as \"if a party learns of\""
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "31|if any legal action >> the provisions of this Agreement"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-10-13",
+   "role": "agreement",
+   "at": "1|October 13, 2016"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "term",
+   "at": "2|two years",
+   "note": "Term of the earlier agreement"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-05-28",
+   "role": "expiry",
+   "at": "2|May 28, 2016",
+   "note": "Expiry of the earlier agreement"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "4|five years"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": "21|one year",
+   "note": "How long the representations survive"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "day",
+   "role": "other",
+   "at": "32|two days",
+   "note": "Deemed receipt of mailed notices"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": "10|10/18/2016",
+   "note": "Page footer"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": "23|10/18/2016",
+   "note": "Page footer"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": "35|10/18/2016",
+   "note": "Page footer"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": "37|10/18/2016",
+   "note": "Page footer"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": "40|10/18/2016",
+   "note": "Page footer"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": "41|10/18/2016",
+   "note": "Page footer"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "at": "4|for an additional five years"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": "5|closing",
+   "at": "5|upon the closing"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "anchor": "20|learning of a misrepresentation or breach of representation or warranty under this Agreement",
+   "at": "20|immediately"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "anchor": "26|delivery of this Agreement",
+   "at": "26|after the delivery of this Agreement"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "4|maintain the software",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "No trigger word is printed: \"LEADER maintain the software\""
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "5#1|shall",
+   "action": "5|be: 3,000,000 shares >> common stock",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Payment is in shares, so there is no amount record"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "20|give written notice thereof to all other parties to this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "22|agrees to",
+   "action": "22|indemnify and hold EZJR >> under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|Exclusive jurisdiction >> State Courts of Nevada",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "26|will",
+   "action": "26|execute and deliver such further documents >> the terms of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|pay its or his own legal fees >> in accordance with this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "31|will be entitled to",
+   "action": "31|recover reasonable attorney's fees >> action or proceeding",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Held by whichever party prevails"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "32#1|will",
+   "action": "32|be in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|be waived at anytime >> officer of the party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n4",
+   "at": "22|any material misrepresentation >> on the part of LEADER under this Agreement"
+  }
+ ]
+}

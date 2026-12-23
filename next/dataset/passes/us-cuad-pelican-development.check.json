@@ -1,0 +1,44 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 195,
+ "not_shown": [
+  "d5",
+  "l19",
+  "n12a",
+  "n12d",
+  "n38",
+  "n39",
+  "n42",
+  "n48b",
+  "n51",
+  "n58",
+  "n66",
+  "n67",
+  "n79b",
+  "t11",
+  "t8"
+ ],
+ "disputed": {
+  "n2": {
+   "why": "Later readers split on real: dated milestones the Developer must deliver: obligation with no trigger LATER / a heading for the date list, with no duty words",
+   "should": "yes"
+  },
+  "n60": {
+   "why": "Later readers split on bearers: \"Stores and Drivers\" are not parties or defined labels, so bearers stay empty / \"Stores and Drivers\" hold the accounts; neither is a party / Stores and drivers are strangers, but this is also a back-end feature the developer builds",
+   "should": "(none)"
+  },
+  "n61": {
+   "why": "Later readers split on counterparties: ID scan is a safeguard Pelican's platform imposes on drivers / driver scans customer's ID; both strangers to the contract",
+   "should": "PELICAN DELIVERS INC."
+  },
+  "n82": {
+   "why": "Later readers split on counterparties: driver ID check is required by Pelican's platform rules / driver verifying customer identity runs between strangers",
+   "should": "PELICAN DELIVERS INC."
+  },
+  "n83": {
+   "why": "Later readers split on counterparties: receipt is confirmed in Pelican's app so the order counts as complete / customer confirming receipt; no contracting party plainly owed",
+   "should": "PELICAN DELIVERS INC."
+  }
+ }
+}

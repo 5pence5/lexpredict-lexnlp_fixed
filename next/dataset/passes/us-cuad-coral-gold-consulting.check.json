@@ -1,0 +1,25 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 145,
+ "not_shown": [
+  "d_9",
+  "n_23",
+  "n_33",
+  "n_35",
+  "n_41",
+  "n_47",
+  "pr",
+  "q_1",
+  "t_15",
+  "x_10",
+  "x_3",
+  "x_9"
+ ],
+ "disputed": {
+  "l_2": {
+   "why": "Later readers split on relation: payment falls \"payable on the last day of each month\" / Monthly payments across a span \"commencing ... up to and including\": during.",
+   "should": "on"
+  }
+ }
+}

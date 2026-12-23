@@ -8,7 +8,6 @@ import numpy as np
 import pytest
 from pandas import Series
 
-from lexnlp.extract.en.contracts import runtime_model
 from lexnlp.extract.en.contracts.predictors import (
     ProbabilityPredictorContractType,
     ProbabilityPredictorIsContract,
@@ -58,12 +57,10 @@ class TestIsContractFallbackFailure:
         legacy_path.write_bytes(b"junk")
         monkeypatch.setattr(ml_catalog, "get_path_from_catalog", lambda tag: legacy_path)
 
-        import cloudpickle
-
         def fake_load(_file_obj):
             raise ValueError("cannot unpickle legacy model")
 
-        monkeypatch.setattr(cloudpickle, "load", fake_load)
+        monkeypatch.setattr("lexnlp.ml.doc2vec.load_pickle", fake_load)
         with pytest.raises(RuntimeError, match="legacy fallback model"):
             ProbabilityPredictorIsContract.get_default_pipeline()
 
@@ -101,31 +98,6 @@ class TestIsContractReturnProbability:
         assert predictor.is_contract("some text") == True  # noqa: E712
         low = _is_contract_instance(0.1)
         assert low.is_contract("some text") == False  # noqa: E712
-
-
-class TestContractTypeFallbackFailure:
-    def test_runtime_fallback_failure_raises_runtime_error(self, monkeypatch):
-        def raise_legacy_load_error(cls):
-            raise TypeError("legacy model pickle is incompatible")
-
-        monkeypatch.delenv("LEXNLP_CONTRACT_TYPE_MODEL_TAG", raising=False)
-        monkeypatch.setattr(
-            ProbabilityPredictor,
-            "get_default_pipeline",
-            classmethod(raise_legacy_load_error),
-        )
-        monkeypatch.setattr(
-            runtime_model,
-            "ensure_runtime_contract_type_model",
-            lambda *, target_tag: None,
-        )
-
-        def fake_load(tag: str):
-            raise OSError("runtime model missing")
-
-        monkeypatch.setattr(runtime_model, "load_pipeline_for_tag", fake_load)
-        with pytest.raises(RuntimeError, match="runtime fallback model"):
-            ProbabilityPredictorContractType.get_default_pipeline()
 
 
 class TestMakePredictions:

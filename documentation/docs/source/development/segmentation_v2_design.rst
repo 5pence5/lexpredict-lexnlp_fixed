@@ -23,7 +23,7 @@ Persisted meaning must change only with explicit schema/serialiser migration.
 
 Not implemented are a locale-neutral/discontiguous source model, PDF/Docling
 adapter, typed page geometry/table cells, footnote/cross-reference graphs,
-NUPunkt or CharBoundary adapters, automatic payload-aware repacking and a
+a CharBoundary adapter, automatic payload-aware repacking and a
 streaming parser.
 
 Most importantly, no representative held-out legal, layout or multilingual
@@ -160,10 +160,9 @@ Optional challengers
 
 `NUPunkt`
     Its authors report high-precision CPU-oriented legal sentence detection
-    [Bommarito2025]_.  It requires Python 3.11+, which this LexNLP release
-    (``requires-python >=3.13,<3.15``) satisfies, so the open questions are
-    model revision, install size and held-out LexNLP results rather than the
-    interpreter matrix [NUPunkt]_.
+    [Bommarito2025]_.  The default sentence splitter, ``get_sentence_span``,
+    uses it for full stops inside each layout block; LexNLP decides the blocks
+    itself [NUPunkt]_.
 
 `CharBoundary`
     The same work provides character-level sentence/paragraph models and an

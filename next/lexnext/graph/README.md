@@ -1,0 +1,148 @@
+# Contract graph
+
+One graph per contract. It joins duties to the parties who owe them, their deadlines and amounts, the conditions on them, and what follows if they are not performed. You can ask:
+
+> What must the Supplier do within 30 days, and what does it cost if they don't?
+
+The answer quotes the contract, and every quote has its exact position.
+
+It is plain rules and needs only the standard library. A language model is optional.
+
+## Ask a question
+
+```python
+from lexnext.graph import Amount, Facts, Deadline, Norm, Party, ask, build_graph, to_markdown
+
+text = (
+    "The Supplier shall deliver the goods within 30 days. "
+    "If the Supplier fails to deliver the goods in time, the Supplier shall pay £500."
+)
+
+
+def at(words, after=0):
+    start = text.index(words, after)
+    return start, start + len(words)
+
+
+remedy = text.index("If the")
+start, end = at("within 30 days")
+fee, fee_end = at("£500")
+facts = Facts(
+    doc="supply",
+    text=text,
+    parties=(Party(id="s", start=4, end=12, name="Supplier"),),
+    norms=(
+        Norm(id="deliver", start=0, end=51, kind="obligation", bearer=(0, 12)),
+        Norm(
+            id="pay",
+            start=remedy,
+            end=len(text) - 1,
+            kind="obligation",
+            bearer=at("the Supplier", text.index("time,")),
+            conditions=(at("If the Supplier fails to deliver the goods in time"),),
+        ),
+    ),
+    deadlines=(Deadline(id="d", start=start, end=end, relation="within", value=30, unit="day"),),
+    amounts=(Amount(id="a", start=fee, end=fee_end, kind="fixed", value="500", currency="GBP"),),
+)
+graph = build_graph(facts)
+print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what if they don't?")))
+```
+
+You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
+
+- `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
+- `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.
+- `answer.unnamed` holds duties that fit but where it is not clear who must act. `answer.reason` says why there is no answer. Show both.
+- **An empty answer never means that the contract is silent.** A clause may have been missed or not linked. `answer.look_at` holds the passages to check, found by searching the text itself. Each match has its own `look_at` when consequences were asked for and none was found for it. Show these too, and do not turn them into "none".
+- `cost_of_delay(graph, amount_id, units_late, base)` works out what a delay comes to, with caps. It returns `None` when the text does not settle it.
+- `graph.to_dict()` gives JSON. `to_mermaid(graph)` draws it.
+
+## Amendments
+
+```python
+family = build_family(base_facts, [first_amendment, second_amendment], as_of=date(2026, 1, 1))
+family.graph  # what is in force on that date
+family.effects()  # the duties before and after each change
+family.source(quote)  # which document really says it, and where
+family.problems  # instructions that were not applied: read these first
+```
+
+An instruction that is conditional, partial or unclear is not applied. It goes in `problems`, and the text stays as it was. `match_base` ranks the contracts that an amendment may belong to.
+
+## Links
+
+| Link | Joins |
+|---|---|
+| `contains` | a document or clause to what is stated in it |
+| `bound`, `owed_to` | a duty to the party who must act, and to the one who benefits |
+| `if`, `unless` | a duty to its conditions and exceptions |
+| `due`, `amount` | a duty to its time limits and sums |
+| `on_breach` | a duty to what applies when it is not performed. `scope` is `duty`, `clause` or `agreement` |
+| `limits` | a cap to the duties whose cost it limits |
+| `uses`, `defines`, `names` | defined terms |
+| `refers_to`, `overrides` | clauses to each other |
+| `amends`, `makes`, `changes` | an amendment to its contract and clauses |
+
+Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
+
+## What follows if a duty is not performed
+
+Rules alone get this wrong about as often as right on real contracts. So an answer states a consequence only when:
+
+- a model you supply confirms it, or
+- the next sentence says so in words that can only mean this duty, such as "Failure to do so will ...". This is rare: it was found in 9 of about 1,800 contracts, and all 9 were right on an AI reading.
+
+Everything else is listed as a passage to check. `Consequence.stated` tells the two apart. `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
+
+```python
+from lexnext.graph import by_asking
+
+confirm = by_asking(send)  # send(system, prompt) returns the model's reply as text
+answer = ask(graph, "What happens if the Supplier delivers late?", confirm=confirm)
+```
+
+The model reads the links the rules made and up to 8 more passages for each duty, so it can also find a remedy the rules missed. Each question holds about 2,000 characters of the contract, so do not send them to a model outside your control without permission. Any function from a `BreachLink` to `True`, `False` or `None` works in place of `by_asking`.
+
+When a remedy cannot be tied to a duty it is marked `unlinked` and answers show it as such. Pass `judge=` to `build_graph` to have your own function, such as a language model, choose among the candidate duties.
+
+## How good it is
+
+All labels were made by an AI and no lawyer has checked them. F1 combines how much was found with how much was right, from 0 to 1.
+
+**Real contracts, held back.** 17 public contracts from the project's dataset, which this code was not tuned on. "Given facts" means the duties, dates and sums were already labelled, so it measures the linking alone. "Raw text" includes the extractors as they stood on 23 December 2026.
+
+| Link | Given facts | Raw text |
+|---|---|---|
+| Who is bound | .78 | .37 |
+| Deadline | .85 | .48 |
+| Amount | .62 | .19 |
+| What follows a breach of one duty | .18 (4 of 28 found, 12 wrong) | .05 |
+
+The rules were changed a little after the first run on this set, using other contracts. The first run gave .76, .85, .62 and .18.
+
+**Breach links on 14 more real contracts, held back and run once.** They were picked at random from CUAD and labelled by AI for this test, with duties and parties given.
+
+| | Before `certain` | Now, stated links only |
+|---|---|---|
+| Links to one duty that are right | 65% | 79% (65 of 82) |
+| Remedies tied to a right duty | 11 of 22 | 8 of 22 |
+| Remedies tied to a wrong duty | 17 | 6 |
+| Remedies for any breach found | 8 of 25 | 8 of 25 |
+
+Stated links are wrong less often, and most remedies are still missed. Counting the links marked for checking, 11 of 22 are tied to a right duty. On the 14 contracts used to write these rules 98% of stated links were right, so expect new wording to do worse. The other scores on this page were measured before this change.
+
+**Invented contracts, held back.** Six contracts written for this test, given facts, on their first run: who is bound .96, deadline .96, amount 1.00, breach of one duty .51 (precision .94, recall .35). Plainly worded questions were fully answered three times in four; loosely worded ones about one time in sixteen. The misses were then used to improve the rules, so today's higher scores on these files prove nothing.
+
+**Amendments, held back.** 20 real amendments with 149 instructions, on their first run: 77% found, with precision 77%. Operation and target were both right with F1 .59. After the review fixes it is .57, because more unclear instructions are reported and not applied. On 437 ordinary contracts, which amend nothing, it wrongly read a change it would apply in 2. Later, 22 other real contracts were checked by an AI: of 105 changes, 47 were fully right. New wording that ran on into the next instruction and whole sections replaced where only a part changes were the dangerous faults. Both are now fixed for the forms seen there, but have not been checked on fresh amendments. A change to a whole clause is left to a person whenever anything suggests that only a part is meant.
+
+What this means in practice:
+
+- On real contracts, treat a breach link as a pointer to read, not as an answer, even when it is `certain`. Many are missed too.
+- From raw text, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. That is why links are no longer shown as consequences unless something confirms them.
+- "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
+- Do not rely on a consolidated text while `problems` has entries.
+
+Known gaps: passive duties that name nobody, remedies in another clause with no reference, a date or condition on the line that introduces a list of changes, and any language but English. Linking takes about 4 seconds for a contract with 800 duties.
+
+To measure again: `tests/graph/score_links.py`, `score_questions.py`, `score_amendments.py`, `score_dataset.py` and `score_end_to_end.py`.

@@ -1,0 +1,24 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 101,
+ "not_shown": [
+  "d7",
+  "l12",
+  "q4",
+  "r6",
+  "t12",
+  "x11",
+  "x6"
+ ],
+ "disputed": {
+  "t16": {
+   "why": "The underscores in unit 65 are form lines beside the filled date '3/23/06', and the same lines in unit 60 are not labelled as blank dates.",
+   "should": "delete"
+  },
+  "q4": {
+   "why": "Later readers split on real: breach is only anticipated, \"will commit\"; no duty has yet failed / Right to cancel answers an evident coming breach of the agreement",
+   "should": "no"
+  }
+ }
+}

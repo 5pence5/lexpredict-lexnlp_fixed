@@ -1,0 +1,109 @@
+# Deadlines
+
+Finds the time in a contract written in English, ties each deadline to the event that starts it, and works out the date when enough is known. Rules only: no model, no dependencies, the same answer every time.
+
+```python
+import lexnext
+
+text = "The Licensee shall cure the breach within ten (10) Business Days after receipt of notice."
+(deadline,) = lexnext.extract(text, locale="en", kinds={"deadline"}).extractions
+deadline.value.relation, deadline.value.limit  # ("after", "max")
+deadline.value.offset  # DurationValue(count=Decimal("10"), unit="day", business=True)
+deadline.value.event, deadline.value.role  # ("receipt", "cure")
+(trigger,) = deadline.parts_of("trigger")
+text[trigger.start : trigger.end]  # "receipt of notice"
+```
+
+## What it finds
+
+| Kind | Example |
+|---|---|
+| `deadline` | "within 10 days after receipt", "on 30 days' notice", "no later than the Closing", "promptly after a breach" |
+| `period.lookback` | "fees paid in the 12 months before the claim": it measures something and is not a deadline |
+| `period.event` | "during the Term", "until the Closing", "upon completion of the works": a time tied to an event with no amount. It is no deadline and `timeline` leaves it out. The value is an `EventPeriod` with `relation` `during`, `until`, `from`, `after` or `upon` |
+| `duration` | "thirty (30) days", "six to nine months", "1 year and 6 months" |
+| `recurrence` | "each calendar quarter", "the first day of each month", "twice a year". In "the annual funding agreement" the word only describes something and the attribute `role` is `name` |
+| `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021". The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
+| `date.agreement` | The day the contract is made or dated: "THIS DEED is made on 17 December 2004", "entered into as of June 2, 2009". The attribute `effective` is true when it also starts that day. A date in the heading, or beside "Executed this" at the end when the start has none, counts too. `timeline` uses it for "the date hereof" |
+| `calendar.business_day` | the contract's definition of Business Day, matched to a holiday calendar |
+| `calendar.roll` | "if it is not a Business Day, the next Business Day" |
+
+A deadline has a link of kind `anchored_to` to the date in the contract that it starts from, when there is exactly one: in its own words, or through a defined term such as "Effective Date".
+
+Dates in the page footers of filings ("ACME INC, 10-K, 3/30/2020") are left out on purpose: they are not part of the contract.
+
+A blank in a template still gives a deadline, without an `offset`: "within [XX days] of becoming aware", "for [insert number] years from the date of this Agreement". "At 60, 90 and 120 days after X" gives three deadlines.
+
+`calendar.business_day` has `notes` on what its calendars leave out. Only a definition without notes is matched fully.
+
+`limit` is about the gap between the event and the deadline. "No later than 30 days **before** X" leaves at least 30 days, so it is `min`.
+
+`deadline` values carry a `role`, which is `payment` when the act nearest to the time is paying.
+"Monthly in arrears", "on the usual quarter days" and "at the Closing" have no length, so they stay
+`recurrence` or `period.event`, with the attribute `role` set to `payment` where they say when money is
+paid. The role does not say which payment: a refund and the main price look the same here.
+A template's "[30] [60] OR [90] days" has no value, and its attribute `choices` lists the numbers.
+
+## Dates
+
+```python
+from datetime import date
+from lexnext.extractors.deadlines.timeline import timeline
+
+for entry in timeline(contract, {"receipt of the invoice": date(2026, 5, 1)}):
+    print(entry.meaning, entry.due.date if entry.due else entry.missing)
+```
+
+- It uses the contract's own Business Day definition, its clause for days that are not Business Days, and its defined dates. You can pass a `calendar` or `roll` to replace them.
+- A deadline can start from another one: "five days after the expiration of 60 days following the Effective Date".
+- It works out the end of the contract's own term ("begin on the Effective Date and continue for three years"), so that "60 days before the expiration of the Initial Term" gets a date. That assumes no renewal and no early end, and says so.
+- Every date comes with its `steps` and `assumptions`. Those that may be wrong for this contract are also in `doubts`: a holiday calendar that is missing, a notice that counts as given later than it was sent, a term that can be read as ending on either of two days. `entry.certain` is true only for a date without doubts.
+- When something is missing, the entry says what in `missing`, with a fixed `missing_code` such as `event_date`, and gives no date.
+- Repeating deadlines need a `window`. It lists those that are **due** in it, also when the event came before it.
+
+Built-in calendars: `US-FEDERAL`, `US-FED`, `US-NYSE`, `US-NY`, `GB-ENG`, `GB-SCT`, `GB-NIR`, `EU-TARGET`, `CA-ON`, `DE` and `WEEKENDS`. `joint` combines them, and `from_dates` or `from_holidays_package` adds others. They are checked for 1995 to 2040, and a date outside those years carries a note.
+
+**This is arithmetic, not legal advice.** Courts, statutes and the rest of the contract can change how time is counted.
+
+### With a trained model
+
+`finds.read_finds(text, finds)` takes time limits that a model has marked in the text and returns the results above. The model says where the time limit and its event are; the amount, the direction and the limit are still read from the words by the rules. No model comes with this package, and none is needed for `extract`.
+
+## How good it is
+
+440 passages from CUAD contracts. The labels were written by an AI and no person has checked them, so this is **agreement with AI labels, not accuracy**. F1, in percent:
+
+| | Tuning half | Test half |
+|---|---|---|
+| Deadline with a length ("10 days after X"): found | 98.5 | **94.9** |
+| ... with the right length, direction, limit and event | 96.6 | **90.2** |
+| Deadline without a length ("promptly after X"): fully right | 94.7 | 74.1 (only 26 examples) |
+| Dates | 98.9 | 96.7 |
+| Repeating times | 94.0 | 96.9 |
+
+The tuning half is current. The test half was not measured again after `period.event`, blanks and lists of periods were added. It was measured four times, totals only, the last time with the same result as the third: before two independent reviews (88.3 for fully right), after their findings were fixed (89.8), and after the check of due dates below. The 95% interval is about 85 to 94. The event counts as right when it shares at least half its words with the label; with exactly the same words the figure is 85.5.
+
+### Due dates
+
+Two AI readers, separately and without this code, worked out due dates from the words of real CUAD contracts, tuning half only. The days of the events were invented, and chosen to be tricky: month ends, holidays, notices that count as received later. **No person has checked the readers.** They agreed with each other on 219 of 220 dates.
+
+| | First 127 deadlines | 93 fresh ones, first run |
+|---|---|---|
+| Same date as the readers | 66 | **65** |
+| Another date | 24 | 6 |
+| No date | 37 | 22 |
+
+The first set was used to find and fix faults, so only the second is a fair measure. `entry.certain` was true for 61 of its 71 dates that were given: 60 of those 61 agree with the readers. After the second set's faults were fixed as well, 72 of its 93 agree, which is no longer a fair measure.
+
+    python scripts/score_deadlines.py
+
+## Known limits
+
+- "Before June 15", "prior to X" and "upon X" without a length are not reported as deadlines.
+- The later or earlier of several events is recognised, but no date is worked out for it.
+- "Three months and 10 days" is one duration without a single count, so it gets no date.
+- 03/04/2020 is read as the other dates in the document show, then by locale. Plain `en` is read as American, and the other reading is kept.
+- Contract years and fiscal years are not turned into dates.
+- Some deadlines get no date because the event stands in an earlier sentence, or is not named.
+- "A period not to exceed 12 months from the request" is read forward, even when it is about the past.
+- Holidays of places without a built-in calendar are left out, and the result says so.

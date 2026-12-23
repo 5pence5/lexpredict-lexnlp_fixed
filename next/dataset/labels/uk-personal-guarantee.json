@@ -1,0 +1,2043 @@
+{
+ "format": "1.0",
+ "id": "uk-personal-guarantee",
+ "language": "en",
+ "title": "Personal guarantee and indemnity: deed of agreement (companies)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "guarantee",
+ "split": "test",
+ "group": "personal-guarantee",
+ "publisher": "Legal Aid Agency",
+ "page": "https://www.gov.uk/government/publications/personal-guarantee-and-indemnity",
+ "url": "https://assets.publishing.service.gov.uk/media/6b2a800bcfa49399072c64c1/Proforma_indemnity_Limited_Company_-_January_2026_V2.docx",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "e4b2dc73c1734adf8778313b65023e9f8dc90e51dd8bd64544518d9630d71b8c",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cBG",
+   "label": "Background",
+   "heading": "Background",
+   "at": {
+    "start": 738,
+    "end": 2119,
+    "quote": "Background\n\n(A) The Lord Chancellor enters into contracts with firms of solicitors and other organisations to secure the provision of publicly funded legal services. The Legal Aid Agency acts on behalf of the Lord Chancellor with regard to matters related to legal aid contracts with providers. Under the terms of the legal aid contracts, the Legal Aid Agency acting on behalf of the Lord Chancellor may advance monies to providers on account of work that they are anticipated to perform.\n\n(B) Traditionally, solicitors’ practices have operated as partnerships or sole principals. These legal forms allow the Legal Aid Agency acting on behalf of the Lord Chancellor to recover any overpayments of payments on account from the individual partners or sole principals.\n\n(C) Some solicitors’ practices now operate as incorporated practices (“Companies”). In some cases, directors and shareholders of these Companies are also Companies and contract on this basis with the solicitors’ practice Company. These types of entity deprive the Lord Chancellor of the rights of recovery he would have had if the practices had operated as partnerships or sole principals.\n\n(D) The purpose of this Deed is to ensure that the Lord Chancellor is in no worse a position when contracting with providers which are Companies than he would have been had the provider been a partnership or sole principal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBGA",
+   "label": "(A)",
+   "parent": "cBG",
+   "at": {
+    "start": 750,
+    "end": 1226,
+    "quote": "(A) The Lord Chancellor enters into contracts with firms of solicitors and other organisations to secure the provision of publicly funded legal services. The Legal Aid Agency acts on behalf of the Lord Chancellor with regard to matters related to legal aid contracts with providers. Under the terms of the legal aid contracts, the Legal Aid Agency acting on behalf of the Lord Chancellor may advance monies to providers on account of work that they are anticipated to perform."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBGB",
+   "label": "(B)",
+   "parent": "cBG",
+   "at": {
+    "start": 1228,
+    "end": 1503,
+    "quote": "(B) Traditionally, solicitors’ practices have operated as partnerships or sole principals. These legal forms allow the Legal Aid Agency acting on behalf of the Lord Chancellor to recover any overpayments of payments on account from the individual partners or sole principals."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBGC",
+   "label": "(C)",
+   "parent": "cBG",
+   "at": {
+    "start": 1505,
+    "end": 1894,
+    "quote": "(C) Some solicitors’ practices now operate as incorporated practices (“Companies”). In some cases, directors and shareholders of these Companies are also Companies and contract on this basis with the solicitors’ practice Company. These types of entity deprive the Lord Chancellor of the rights of recovery he would have had if the practices had operated as partnerships or sole principals."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBGD",
+   "label": "(D)",
+   "parent": "cBG",
+   "at": {
+    "start": 1896,
+    "end": 2119,
+    "quote": "(D) The purpose of this Deed is to ensure that the Lord Chancellor is in no worse a position when contracting with providers which are Companies than he would have been had the provider been a partnership or sole principal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT",
+   "label": "Terms",
+   "heading": "Terms",
+   "at": {
+    "start": 2121,
+    "end": 12263,
+    "quote": "Terms\n\nIn consideration of the Lord Chancellor doing one or more of the following:\n\n(a) entering into one or more of the Contract(s) with the Provider;\n\n(b) novating one or more of the Contract(s) to the Provider;\n\n(c) making payments under one or more of the Contract(s) to the Provider, the Guarantors jointly and severally agree with the Lord Chancellor as follows:\n\n1. The Guarantors unconditionally and irrevocably guarantee that the Provider (i) shall perform all of its obligations under the Contract(s) punctually in accordance with the terms of such Contract(s) and (ii) will pay all monies due to the Lord Chancellor under or in respect of the Contract(s).\n\n2. As a separate and primary obligation, the Guarantors unconditionally and irrevocably agree to indemnify and keep indemnified the Lord Chancellor in full and on demand from and against all and any losses, costs, claims, expenses, damages, demands or liabilities suffered or incurred by the Lord Chancellor arising out of, or in connection with, the Provider (or any receiver, administrator or similar person appointed for the Provider) failing to comply with its obligations under the Contract(s).\n\n3. This Deed shall commence on the date set out above and shall continue in force until the later of the date that all of the obligations under the Contract(s) have been performed by the Provider or until all of the obligations in this Deed have been fully discharged, and this Deed shall automatically terminate on such date.\n\n4. Without prejudice to the terms of the Contract(s), the Guarantors agree to inform the Legal Aid Agency without undue delay and in any event at least 15 business days prior to any change in the directors and or shareholders of the Provider and the Guarantors undertake to ensure that the Guarantors and any new director and or shareholder of the Provider signs an agreement with the Lord Chancellor in this form without undue delay and in any event within 28 days of any change in the directors and or shareholders of the Provider, and to send it to the Legal Aid Agency.\n\n5. In the event that any Guarantor ceases to be either a director or a shareholder of the Provider or a director or a shareholder of a Company which is itself a director or shareholder of the Provider, that Guarantor shall cease to be liable under this Deed for any liabilities incurred after the date of his/her departure.\n\n6. This Deed is executed by each Guarantor as an individual in favour of the Lord Chancellor.\n\n7. The Lord Chancellor will not unreasonably refuse to discharge this Deed, or to modify its terms, in respect of one or more of the Guarantors, but such discharge or modification may be subject to reasonable conditions.\n\n8. Unless an authorised signatory of the Lord Chancellor agrees otherwise in writing, the Guarantors agree that their liability under this Deed shall not be reduced, adversely affected and/or discharged by any:-\n\n(a) termination, amendment, novation, replacement, supplement or variation of this Deed and/or any of the Contracts (including, without limitation, any changes in the extent or nature of the work performed under the Contract(s));\n\n(b) waiver, concession, indulgence, or grant of time by the Lord Chancellor whether under this Deed and/or any of the Contract(s);\n\n(c) claim or enforcement of payment by the Lord Chancellor or any third party under this Deed and/or any of the Contract(s);\n\n(d) dealing with any third party;\n\n(e) act or omission which might otherwise operate to affect and/or discharge\n\n(whether in whole or in part) the Guarantors’ liability under this Deed;\n\n(f) the inability of the Provider to pay its debts as they fall due;\n\n(g) change in the constitution, directors or shareholders of the Provider;\n\n(h) death of any Guarantor; and/or\n\n(i) release, discharge or reduction of the liabilities to any Guarantor as regards the liabilities of the remaining Guarantors.\n\n9. The Guarantors’ obligations under this Deed are those of primary obligor and exist irrespective of any total or partial invalidity or unenforceability of the Contract(s) or any of them.\n\n10. This Deed is and shall at all times be a continuing security and is not satisfied, discharged or affected by any payments or performance of any of the obligations, provisions, warranties and undertakings due under this Deed until all such payments and performance of such obligations, provisions, warranties and undertakings have been paid or made in full.\n\n11. The Guarantors each represent and warrant to the Lord Chancellor that:\n\n(a) they are:\n\n(i) a director or a shareholder of the Provider; or\n\n(ii) a director or a shareholder of a Company in the ownership chain of the Provider including, but not limited to, directors and shareholders in any ultimate parent company or similar;\n\n(b) they have all the requisite power to enter into, deliver and perform its obligations under, and has taken all necessary actions to authorise its entry into, delivery and performance of, this Deed;\n\n(c) their obligations under this Deed shall, when executed, constitute legal, valid, and binding obligations enforceable in accordance with the terms of this Deed; and\n\n(d) they do not require the consent, approval or authority of any other person to enter into or perform their obligations under this Deed.\n\n12. At any time, without the consent of the Guarantor, the Lord Chancellor may assign any of its rights or transfer any of its obligations under this Deed.\n\n13. The Guarantors may not assign any of their rights, or transfer any of their rights and obligations under this Deed nor enter into any transaction which would result in any of those rights or obligations passing to another person.\n\n14. No amendment of this Deed shall be effective unless it is in writing and signed by, or on behalf of, each party (or its authorised representative).\n\n15. A waiver of any right or remedy under this Deed or by law, or any consent given under this Deed, is only effective if given in writing and signed by the waiving or consenting party and shall not be deemed a waiver of any subsequent right or remedy. It only applies in the circumstances in relation to which it is given and shall not prevent the party giving it from subsequently relying on the relevant provision.\n\n16. A failure or delay by a party to exercise any right or remedy provided under this Deed or by law shall not constitute a waiver of that or any other right or remedy, prevent or restrict any further exercise of that or any other right or remedy or constitute an election to affirm this Deed. No single or partial exercise of any right or remedy provided under this Deed or by law shall prevent or restrict the further exercise of that or any other right or remedy. No election to affirm this Deed by the Lord Chancellor shall be effective unless it is in writing and signed.\n\n17. The rights and remedies provided under this Deed are cumulative and are in addition to, and not exclusive of, any rights and remedies provided by Law.\n\n18. If, at any time, any provision (or part of a provision) of this Deed is or becomes invalid, illegal or unenforceable, it shall be deemed modified to the minimum extent necessary to make it valid, legal and enforceable. If such modification is not possible, the relevant provision (or part of a provision) shall be deemed deleted. Any modification to or deletion of a provision (or part of a provision) under this clause shall not affect the legality, validity and enforceability of the rest of this Deed.\n\n19. A notice or other communication given to a party under or in connection with this Deed shall be:\n\n(a) in writing; and\n\n(b) delivered by hand, by pre-paid first-class post or other next working day delivery service or sent by email to:\n\n(i) the Guarantor(s) at the Provider's designated email address, designated postal address as are specified in the Contract(s); and\n\n(ii) the Lord Chancellor at its designated email address, designated postal address as are specified in the Contract(s).\n\nor to any other address notified in writing by one party to the other from time to time.\n\n20. Any notice or other communication given in accordance with this Deed shall be deemed to have been received:\n\n(a) if delivered by hand, at the time of delivery it is left at the relevant address;\n\n(b) if posted by pre-paid first-class post or other next working day delivery service, 48 hours from the date of posting; and (c) if sent by email, at the time of transmission, provided that such notice is given in accordance with clause 19 and if deemed receipt under this clause would otherwise occur after 5pm on a business day or at any time on a day that is not a business day, deemed receipt will instead be at 9am on the next business day. For the purposes of this clause, all references to time are to local time in the place of deemed receipt.\n\n21. Clauses 19 and 20 do not apply to the service of any proceedings or other documents in any legal action or, where applicable, any arbitration or other method of dispute resolution.\n\n22. A person who is not a party to this Deed has no rights under the Contracts (Rights of Third Parties) Act 1999 to enforce, or enjoy the benefit of, any term of this Deed.\n\n23. This Deed and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law of England and Wales.\n\n24. Each party irrevocably agrees that the courts of England and Wales shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Deed or its subject matter or formation (including non-contractual disputes or claims).\n\n25. This Deed is executed by the following persons:\n\nNOTE: List all persons who are directors or shareholders of the Provider and directors or shareholders of any Company in the ownership chain of the Provider, including, but not limited to, directors and shareholders in any ultimate parent company or similar together, (“the Guarantors”) as a Deed and delivered on the date stated at the beginning of this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cTa",
+   "label": "Terms (a)",
+   "parent": "cT",
+   "at": {
+    "start": 2205,
+    "end": 2272,
+    "quote": "(a) entering into one or more of the Contract(s) with the Provider;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cTb",
+   "label": "Terms (b)",
+   "parent": "cT",
+   "at": {
+    "start": 2274,
+    "end": 2334,
+    "quote": "(b) novating one or more of the Contract(s) to the Provider;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cTc",
+   "label": "Terms (c)",
+   "parent": "cT",
+   "at": {
+    "start": 2336,
+    "end": 2489,
+    "quote": "(c) making payments under one or more of the Contract(s) to the Provider, the Guarantors jointly and severally agree with the Lord Chancellor as follows:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cT",
+   "at": {
+    "start": 2491,
+    "end": 2787,
+    "quote": "1. The Guarantors unconditionally and irrevocably guarantee that the Provider (i) shall perform all of its obligations under the Contract(s) punctually in accordance with the terms of such Contract(s) and (ii) will pay all monies due to the Lord Chancellor under or in respect of the Contract(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1i",
+   "label": "1(i)",
+   "parent": "c1",
+   "at": {
+    "start": 2569,
+    "end": 2695,
+    "quote": "(i) shall perform all of its obligations under the Contract(s) punctually in accordance with the terms of such Contract(s) and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1ii",
+   "label": "1(ii)",
+   "parent": "c1",
+   "at": {
+    "start": 2696,
+    "end": 2787,
+    "quote": "(ii) will pay all monies due to the Lord Chancellor under or in respect of the Contract(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cT",
+   "at": {
+    "start": 2789,
+    "end": 3288,
+    "quote": "2. As a separate and primary obligation, the Guarantors unconditionally and irrevocably agree to indemnify and keep indemnified the Lord Chancellor in full and on demand from and against all and any losses, costs, claims, expenses, damages, demands or liabilities suffered or incurred by the Lord Chancellor arising out of, or in connection with, the Provider (or any receiver, administrator or similar person appointed for the Provider) failing to comply with its obligations under the Contract(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cT",
+   "at": {
+    "start": 3290,
+    "end": 3616,
+    "quote": "3. This Deed shall commence on the date set out above and shall continue in force until the later of the date that all of the obligations under the Contract(s) have been performed by the Provider or until all of the obligations in this Deed have been fully discharged, and this Deed shall automatically terminate on such date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cT",
+   "at": {
+    "start": 3618,
+    "end": 4191,
+    "quote": "4. Without prejudice to the terms of the Contract(s), the Guarantors agree to inform the Legal Aid Agency without undue delay and in any event at least 15 business days prior to any change in the directors and or shareholders of the Provider and the Guarantors undertake to ensure that the Guarantors and any new director and or shareholder of the Provider signs an agreement with the Lord Chancellor in this form without undue delay and in any event within 28 days of any change in the directors and or shareholders of the Provider, and to send it to the Legal Aid Agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cT",
+   "at": {
+    "start": 4193,
+    "end": 4516,
+    "quote": "5. In the event that any Guarantor ceases to be either a director or a shareholder of the Provider or a director or a shareholder of a Company which is itself a director or shareholder of the Provider, that Guarantor shall cease to be liable under this Deed for any liabilities incurred after the date of his/her departure."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cT",
+   "at": {
+    "start": 4518,
+    "end": 4611,
+    "quote": "6. This Deed is executed by each Guarantor as an individual in favour of the Lord Chancellor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cT",
+   "at": {
+    "start": 4613,
+    "end": 4833,
+    "quote": "7. The Lord Chancellor will not unreasonably refuse to discharge this Deed, or to modify its terms, in respect of one or more of the Guarantors, but such discharge or modification may be subject to reasonable conditions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cT",
+   "at": {
+    "start": 4835,
+    "end": 6033,
+    "quote": "8. Unless an authorised signatory of the Lord Chancellor agrees otherwise in writing, the Guarantors agree that their liability under this Deed shall not be reduced, adversely affected and/or discharged by any:-\n\n(a) termination, amendment, novation, replacement, supplement or variation of this Deed and/or any of the Contracts (including, without limitation, any changes in the extent or nature of the work performed under the Contract(s));\n\n(b) waiver, concession, indulgence, or grant of time by the Lord Chancellor whether under this Deed and/or any of the Contract(s);\n\n(c) claim or enforcement of payment by the Lord Chancellor or any third party under this Deed and/or any of the Contract(s);\n\n(d) dealing with any third party;\n\n(e) act or omission which might otherwise operate to affect and/or discharge\n\n(whether in whole or in part) the Guarantors’ liability under this Deed;\n\n(f) the inability of the Provider to pay its debts as they fall due;\n\n(g) change in the constitution, directors or shareholders of the Provider;\n\n(h) death of any Guarantor; and/or\n\n(i) release, discharge or reduction of the liabilities to any Guarantor as regards the liabilities of the remaining Guarantors."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 5048,
+    "end": 5277,
+    "quote": "(a) termination, amendment, novation, replacement, supplement or variation of this Deed and/or any of the Contracts (including, without limitation, any changes in the extent or nature of the work performed under the Contract(s));"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 5279,
+    "end": 5409,
+    "quote": "(b) waiver, concession, indulgence, or grant of time by the Lord Chancellor whether under this Deed and/or any of the Contract(s);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 5411,
+    "end": 5535,
+    "quote": "(c) claim or enforcement of payment by the Lord Chancellor or any third party under this Deed and/or any of the Contract(s);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8d",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": {
+    "start": 5537,
+    "end": 5570,
+    "quote": "(d) dealing with any third party;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8e",
+   "label": "8(e)",
+   "parent": "c8",
+   "at": {
+    "start": 5572,
+    "end": 5722,
+    "quote": "(e) act or omission which might otherwise operate to affect and/or discharge\n\n(whether in whole or in part) the Guarantors’ liability under this Deed;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f",
+   "label": "8(f)",
+   "parent": "c8",
+   "at": {
+    "start": 5724,
+    "end": 5792,
+    "quote": "(f) the inability of the Provider to pay its debts as they fall due;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8g",
+   "label": "8(g)",
+   "parent": "c8",
+   "at": {
+    "start": 5794,
+    "end": 5868,
+    "quote": "(g) change in the constitution, directors or shareholders of the Provider;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8h",
+   "label": "8(h)",
+   "parent": "c8",
+   "at": {
+    "start": 5870,
+    "end": 5904,
+    "quote": "(h) death of any Guarantor; and/or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i",
+   "label": "8(i)",
+   "parent": "c8",
+   "at": {
+    "start": 5906,
+    "end": 6033,
+    "quote": "(i) release, discharge or reduction of the liabilities to any Guarantor as regards the liabilities of the remaining Guarantors."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cT",
+   "at": {
+    "start": 6035,
+    "end": 6223,
+    "quote": "9. The Guarantors’ obligations under this Deed are those of primary obligor and exist irrespective of any total or partial invalidity or unenforceability of the Contract(s) or any of them."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cT",
+   "at": {
+    "start": 6225,
+    "end": 6585,
+    "quote": "10. This Deed is and shall at all times be a continuing security and is not satisfied, discharged or affected by any payments or performance of any of the obligations, provisions, warranties and undertakings due under this Deed until all such payments and performance of such obligations, provisions, warranties and undertakings have been paid or made in full."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cT",
+   "at": {
+    "start": 6587,
+    "end": 7427,
+    "quote": "11. The Guarantors each represent and warrant to the Lord Chancellor that:\n\n(a) they are:\n\n(i) a director or a shareholder of the Provider; or\n\n(ii) a director or a shareholder of a Company in the ownership chain of the Provider including, but not limited to, directors and shareholders in any ultimate parent company or similar;\n\n(b) they have all the requisite power to enter into, deliver and perform its obligations under, and has taken all necessary actions to authorise its entry into, delivery and performance of, this Deed;\n\n(c) their obligations under this Deed shall, when executed, constitute legal, valid, and binding obligations enforceable in accordance with the terms of this Deed; and\n\n(d) they do not require the consent, approval or authority of any other person to enter into or perform their obligations under this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11a",
+   "label": "11(a)",
+   "parent": "c11",
+   "at": {
+    "start": 6663,
+    "end": 6916,
+    "quote": "(a) they are:\n\n(i) a director or a shareholder of the Provider; or\n\n(ii) a director or a shareholder of a Company in the ownership chain of the Provider including, but not limited to, directors and shareholders in any ultimate parent company or similar;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11ai",
+   "label": "11(a)(i)",
+   "parent": "c11a",
+   "at": {
+    "start": 6678,
+    "end": 6729,
+    "quote": "(i) a director or a shareholder of the Provider; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11aii",
+   "label": "11(a)(ii)",
+   "parent": "c11a",
+   "at": {
+    "start": 6731,
+    "end": 6916,
+    "quote": "(ii) a director or a shareholder of a Company in the ownership chain of the Provider including, but not limited to, directors and shareholders in any ultimate parent company or similar;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11b",
+   "label": "11(b)",
+   "parent": "c11",
+   "at": {
+    "start": 6918,
+    "end": 7118,
+    "quote": "(b) they have all the requisite power to enter into, deliver and perform its obligations under, and has taken all necessary actions to authorise its entry into, delivery and performance of, this Deed;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11c",
+   "label": "11(c)",
+   "parent": "c11",
+   "at": {
+    "start": 7120,
+    "end": 7287,
+    "quote": "(c) their obligations under this Deed shall, when executed, constitute legal, valid, and binding obligations enforceable in accordance with the terms of this Deed; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11d",
+   "label": "11(d)",
+   "parent": "c11",
+   "at": {
+    "start": 7289,
+    "end": 7427,
+    "quote": "(d) they do not require the consent, approval or authority of any other person to enter into or perform their obligations under this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cT",
+   "at": {
+    "start": 7429,
+    "end": 7584,
+    "quote": "12. At any time, without the consent of the Guarantor, the Lord Chancellor may assign any of its rights or transfer any of its obligations under this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cT",
+   "at": {
+    "start": 7586,
+    "end": 7819,
+    "quote": "13. The Guarantors may not assign any of their rights, or transfer any of their rights and obligations under this Deed nor enter into any transaction which would result in any of those rights or obligations passing to another person."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cT",
+   "at": {
+    "start": 7821,
+    "end": 7972,
+    "quote": "14. No amendment of this Deed shall be effective unless it is in writing and signed by, or on behalf of, each party (or its authorised representative)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cT",
+   "at": {
+    "start": 7974,
+    "end": 8391,
+    "quote": "15. A waiver of any right or remedy under this Deed or by law, or any consent given under this Deed, is only effective if given in writing and signed by the waiving or consenting party and shall not be deemed a waiver of any subsequent right or remedy. It only applies in the circumstances in relation to which it is given and shall not prevent the party giving it from subsequently relying on the relevant provision."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cT",
+   "at": {
+    "start": 8393,
+    "end": 8969,
+    "quote": "16. A failure or delay by a party to exercise any right or remedy provided under this Deed or by law shall not constitute a waiver of that or any other right or remedy, prevent or restrict any further exercise of that or any other right or remedy or constitute an election to affirm this Deed. No single or partial exercise of any right or remedy provided under this Deed or by law shall prevent or restrict the further exercise of that or any other right or remedy. No election to affirm this Deed by the Lord Chancellor shall be effective unless it is in writing and signed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cT",
+   "at": {
+    "start": 8971,
+    "end": 9125,
+    "quote": "17. The rights and remedies provided under this Deed are cumulative and are in addition to, and not exclusive of, any rights and remedies provided by Law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cT",
+   "at": {
+    "start": 9127,
+    "end": 9635,
+    "quote": "18. If, at any time, any provision (or part of a provision) of this Deed is or becomes invalid, illegal or unenforceable, it shall be deemed modified to the minimum extent necessary to make it valid, legal and enforceable. If such modification is not possible, the relevant provision (or part of a provision) shall be deemed deleted. Any modification to or deletion of a provision (or part of a provision) under this clause shall not affect the legality, validity and enforceability of the rest of this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cT",
+   "at": {
+    "start": 9637,
+    "end": 10220,
+    "quote": "19. A notice or other communication given to a party under or in connection with this Deed shall be:\n\n(a) in writing; and\n\n(b) delivered by hand, by pre-paid first-class post or other next working day delivery service or sent by email to:\n\n(i) the Guarantor(s) at the Provider's designated email address, designated postal address as are specified in the Contract(s); and\n\n(ii) the Lord Chancellor at its designated email address, designated postal address as are specified in the Contract(s).\n\nor to any other address notified in writing by one party to the other from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19a",
+   "label": "19(a)",
+   "parent": "c19",
+   "at": {
+    "start": 9739,
+    "end": 9758,
+    "quote": "(a) in writing; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19b",
+   "label": "19(b)",
+   "parent": "c19",
+   "at": {
+    "start": 9760,
+    "end": 10220,
+    "quote": "(b) delivered by hand, by pre-paid first-class post or other next working day delivery service or sent by email to:\n\n(i) the Guarantor(s) at the Provider's designated email address, designated postal address as are specified in the Contract(s); and\n\n(ii) the Lord Chancellor at its designated email address, designated postal address as are specified in the Contract(s).\n\nor to any other address notified in writing by one party to the other from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19bi",
+   "label": "19(b)(i)",
+   "parent": "c19b",
+   "at": {
+    "start": 9877,
+    "end": 10008,
+    "quote": "(i) the Guarantor(s) at the Provider's designated email address, designated postal address as are specified in the Contract(s); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19bii",
+   "label": "19(b)(ii)",
+   "parent": "c19b",
+   "at": {
+    "start": 10010,
+    "end": 10220,
+    "quote": "(ii) the Lord Chancellor at its designated email address, designated postal address as are specified in the Contract(s).\n\nor to any other address notified in writing by one party to the other from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cT",
+   "at": {
+    "start": 10222,
+    "end": 10974,
+    "quote": "20. Any notice or other communication given in accordance with this Deed shall be deemed to have been received:\n\n(a) if delivered by hand, at the time of delivery it is left at the relevant address;\n\n(b) if posted by pre-paid first-class post or other next working day delivery service, 48 hours from the date of posting; and (c) if sent by email, at the time of transmission, provided that such notice is given in accordance with clause 19 and if deemed receipt under this clause would otherwise occur after 5pm on a business day or at any time on a day that is not a business day, deemed receipt will instead be at 9am on the next business day. For the purposes of this clause, all references to time are to local time in the place of deemed receipt."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20a",
+   "label": "20(a)",
+   "parent": "c20",
+   "at": {
+    "start": 10335,
+    "end": 10420,
+    "quote": "(a) if delivered by hand, at the time of delivery it is left at the relevant address;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20b",
+   "label": "20(b)",
+   "parent": "c20",
+   "at": {
+    "start": 10422,
+    "end": 10547,
+    "quote": "(b) if posted by pre-paid first-class post or other next working day delivery service, 48 hours from the date of posting; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20c",
+   "label": "20(c)",
+   "parent": "c20",
+   "at": {
+    "start": 10548,
+    "end": 10974,
+    "quote": "(c) if sent by email, at the time of transmission, provided that such notice is given in accordance with clause 19 and if deemed receipt under this clause would otherwise occur after 5pm on a business day or at any time on a day that is not a business day, deemed receipt will instead be at 9am on the next business day. For the purposes of this clause, all references to time are to local time in the place of deemed receipt."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cT",
+   "at": {
+    "start": 10976,
+    "end": 11160,
+    "quote": "21. Clauses 19 and 20 do not apply to the service of any proceedings or other documents in any legal action or, where applicable, any arbitration or other method of dispute resolution."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cT",
+   "at": {
+    "start": 11162,
+    "end": 11335,
+    "quote": "22. A person who is not a party to this Deed has no rights under the Contracts (Rights of Third Parties) Act 1999 to enforce, or enjoy the benefit of, any term of this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cT",
+   "at": {
+    "start": 11337,
+    "end": 11581,
+    "quote": "23. This Deed and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law of England and Wales."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cT",
+   "at": {
+    "start": 11583,
+    "end": 11848,
+    "quote": "24. Each party irrevocably agrees that the courts of England and Wales shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Deed or its subject matter or formation (including non-contractual disputes or claims)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cT",
+   "at": {
+    "start": 11850,
+    "end": 12263,
+    "quote": "25. This Deed is executed by the following persons:\n\nNOTE: List all persons who are directors or shareholders of the Provider and directors or shareholders of any Company in the ownership chain of the Provider, including, but not limited to, directors and shareholders in any ultimate parent company or similar together, (“the Guarantors”) as a Deed and delivered on the date stated at the beginning of this Deed."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Guarantors",
+   "kind": "class",
+   "role": "Guarantors",
+   "aliases": [
+    "Guarantor",
+    "Guarantor(s)",
+    "guarantors"
+   ],
+   "at": {
+    "start": 284,
+    "end": 294,
+    "quote": "Guarantors"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 87,
+     "end": 97,
+     "quote": "guarantors"
+    },
+    {
+     "start": 284,
+     "end": 294,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 2414,
+     "end": 2424,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 2498,
+     "end": 2508,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 2834,
+     "end": 2844,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 3676,
+     "end": 3686,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 3868,
+     "end": 3878,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 3908,
+     "end": 3918,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 4218,
+     "end": 4227,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4400,
+     "end": 4409,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4551,
+     "end": 4560,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4746,
+     "end": 4756,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 4925,
+     "end": 4935,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 5684,
+     "end": 5694,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 5887,
+     "end": 5896,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5968,
+     "end": 5977,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6022,
+     "end": 6032,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 6042,
+     "end": 6052,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 6595,
+     "end": 6605,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 7473,
+     "end": 7482,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7594,
+     "end": 7604,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 9885,
+     "end": 9897,
+     "quote": "Guarantor(s)"
+    },
+    {
+     "start": 12177,
+     "end": 12187,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 14330,
+     "end": 14339,
+     "quote": "Guarantor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Lord Chancellor",
+   "kind": "public_body",
+   "role": "The Lord Chancellor",
+   "aliases": [
+    "LORD CHANCELLOR"
+   ],
+   "at": {
+    "start": 307,
+    "end": 322,
+    "quote": "LORD CHANCELLOR"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 307,
+     "end": 322,
+     "quote": "LORD CHANCELLOR"
+    },
+    {
+     "start": 401,
+     "end": 416,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 585,
+     "end": 600,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 758,
+     "end": 773,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 947,
+     "end": 962,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1122,
+     "end": 1137,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1388,
+     "end": 1403,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1769,
+     "end": 1784,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1947,
+     "end": 1962,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2152,
+     "end": 2167,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2462,
+     "end": 2477,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2732,
+     "end": 2747,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2921,
+     "end": 2936,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 3081,
+     "end": 3096,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4003,
+     "end": 4018,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4595,
+     "end": 4610,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4620,
+     "end": 4635,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4876,
+     "end": 4891,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 5339,
+     "end": 5354,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 5454,
+     "end": 5469,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 6640,
+     "end": 6655,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 7488,
+     "end": 7503,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 8899,
+     "end": 8914,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 10019,
+     "end": 10034,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 13967,
+     "end": 13982,
+     "quote": "Lord Chancellor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Legal Aid Agency",
+   "kind": "public_body",
+   "aliases": [
+    "LAA"
+   ],
+   "at": {
+    "start": 908,
+    "end": 924,
+    "quote": "Legal Aid Agency"
+   },
+   "note": "Acts for the Lord Chancellor. Named as the body to be told and sent documents in clause 4.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 727,
+     "end": 730,
+     "quote": "LAA"
+    },
+    {
+     "start": 908,
+     "end": 924,
+     "quote": "Legal Aid Agency"
+    },
+    {
+     "start": 1081,
+     "end": 1097,
+     "quote": "Legal Aid Agency"
+    },
+    {
+     "start": 1347,
+     "end": 1363,
+     "quote": "Legal Aid Agency"
+    },
+    {
+     "start": 3707,
+     "end": 3723,
+     "quote": "Legal Aid Agency"
+    },
+    {
+     "start": 4174,
+     "end": 4190,
+     "quote": "Legal Aid Agency"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 284,
+    "end": 294,
+    "quote": "Guarantors"
+   },
+   "meaning": {
+    "start": 75,
+    "end": 165,
+    "quote": "Each of the guarantors listed in paragraph 25 below in respect of [insert name of company]"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 284,
+     "end": 294,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 2414,
+     "end": 2424,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 2498,
+     "end": 2508,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 2834,
+     "end": 2844,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 3676,
+     "end": 3686,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 3868,
+     "end": 3878,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 3908,
+     "end": 3918,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 4746,
+     "end": 4756,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 4925,
+     "end": 4935,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 5684,
+     "end": 5694,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 6022,
+     "end": 6032,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 6042,
+     "end": 6052,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 6595,
+     "end": 6605,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 7594,
+     "end": 7604,
+     "quote": "Guarantors"
+    },
+    {
+     "start": 12177,
+     "end": 12187,
+     "quote": "Guarantors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 401,
+    "end": 416,
+    "quote": "Lord Chancellor"
+   },
+   "meaning": {
+    "start": 303,
+    "end": 322,
+    "quote": "THE LORD CHANCELLOR"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 401,
+     "end": 416,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 585,
+     "end": 600,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 758,
+     "end": 773,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 947,
+     "end": 962,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1122,
+     "end": 1137,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1388,
+     "end": 1403,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1769,
+     "end": 1784,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 1947,
+     "end": 1962,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2152,
+     "end": 2167,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2462,
+     "end": 2477,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2732,
+     "end": 2747,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 2921,
+     "end": 2936,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 3081,
+     "end": 3096,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4003,
+     "end": 4018,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4595,
+     "end": 4610,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4620,
+     "end": 4635,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 4876,
+     "end": 4891,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 5339,
+     "end": 5354,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 5454,
+     "end": 5469,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 6640,
+     "end": 6655,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 7488,
+     "end": 7503,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 8899,
+     "end": 8914,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 10019,
+     "end": 10034,
+     "quote": "Lord Chancellor"
+    },
+    {
+     "start": 13967,
+     "end": 13982,
+     "quote": "Lord Chancellor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 455,
+    "end": 463,
+    "quote": "Provider"
+   },
+   "meaning": {
+    "start": 424,
+    "end": 448,
+    "quote": "[insert name of company]"
+   },
+   "uses": [
+    {
+     "start": 455,
+     "end": 463,
+     "quote": "Provider"
+    },
+    {
+     "start": 568,
+     "end": 576,
+     "quote": "Provider"
+    },
+    {
+     "start": 2263,
+     "end": 2271,
+     "quote": "Provider"
+    },
+    {
+     "start": 2325,
+     "end": 2333,
+     "quote": "Provider"
+    },
+    {
+     "start": 2400,
+     "end": 2408,
+     "quote": "Provider"
+    },
+    {
+     "start": 2560,
+     "end": 2568,
+     "quote": "Provider"
+    },
+    {
+     "start": 3140,
+     "end": 3148,
+     "quote": "Provider"
+    },
+    {
+     "start": 3217,
+     "end": 3225,
+     "quote": "Provider"
+    },
+    {
+     "start": 3477,
+     "end": 3485,
+     "quote": "Provider"
+    },
+    {
+     "start": 3851,
+     "end": 3859,
+     "quote": "Provider"
+    },
+    {
+     "start": 3966,
+     "end": 3974,
+     "quote": "Provider"
+    },
+    {
+     "start": 4142,
+     "end": 4150,
+     "quote": "Provider"
+    },
+    {
+     "start": 4283,
+     "end": 4291,
+     "quote": "Provider"
+    },
+    {
+     "start": 4385,
+     "end": 4393,
+     "quote": "Provider"
+    },
+    {
+     "start": 5749,
+     "end": 5757,
+     "quote": "Provider"
+    },
+    {
+     "start": 5859,
+     "end": 5867,
+     "quote": "Provider"
+    },
+    {
+     "start": 6717,
+     "end": 6725,
+     "quote": "Provider"
+    },
+    {
+     "start": 6807,
+     "end": 6815,
+     "quote": "Provider"
+    },
+    {
+     "start": 9905,
+     "end": 9913,
+     "quote": "Provider"
+    },
+    {
+     "start": 11967,
+     "end": 11975,
+     "quote": "Provider"
+    },
+    {
+     "start": 12051,
+     "end": 12059,
+     "quote": "Provider"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 670,
+    "end": 681,
+    "quote": "Contract(s)"
+   },
+   "meaning": {
+    "start": 467,
+    "end": 663,
+    "quote": "All current and subsequent contracts for the provision of publicly funded legal services between the Provider and the Lord Chancellor, each as varied from time to time in accordance with its terms"
+   },
+   "uses": [
+    {
+     "start": 670,
+     "end": 681,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 2242,
+     "end": 2253,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 2306,
+     "end": 2317,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 2381,
+     "end": 2392,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 2620,
+     "end": 2631,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 2680,
+     "end": 2691,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 2775,
+     "end": 2786,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 3276,
+     "end": 3287,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 3438,
+     "end": 3449,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 3659,
+     "end": 3670,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 5264,
+     "end": 5275,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 5397,
+     "end": 5408,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 5523,
+     "end": 5534,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 6196,
+     "end": 6207,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 9992,
+     "end": 10003,
+     "quote": "Contract(s)"
+    },
+    {
+     "start": 10118,
+     "end": 10129,
+     "quote": "Contract(s)"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1576,
+    "end": 1585,
+    "quote": "Companies"
+   },
+   "meaning": {
+    "start": 1551,
+    "end": 1573,
+    "quote": "incorporated practices"
+   },
+   "uses": [
+    {
+     "start": 1576,
+     "end": 1585,
+     "quote": "Companies"
+    },
+    {
+     "start": 1640,
+     "end": 1649,
+     "quote": "Companies"
+    },
+    {
+     "start": 1659,
+     "end": 1668,
+     "quote": "Companies"
+    },
+    {
+     "start": 2031,
+     "end": 2040,
+     "quote": "Companies"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2949,
+    "end": 2958,
+    "quote": "on demand"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4196,
+    "end": 4393,
+    "quote": "In the event that any Guarantor ceases to be either a director or a shareholder of the Provider or a director or a shareholder of a Company which is itself a director or shareholder of the Provider"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 702,
+    "end": 736,
+    "quote": "[date to be completed by LAA only]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "notice",
+   "at": {
+    "start": 3770,
+    "end": 3786,
+    "quote": "15 business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4076,
+    "end": 4083,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 10509,
+    "end": 10517,
+    "quote": "48 hours"
+   },
+   "note": "Deemed receipt of a posted notice",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 3724,
+    "end": 3743,
+    "quote": "without undue delay"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 3796,
+    "end": 3859,
+    "quote": "any change in the directors and or shareholders of the Provider"
+   },
+   "at": {
+    "start": 3761,
+    "end": 3859,
+    "quote": "at least 15 business days prior to any change in the directors and or shareholders of the Provider"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 4032,
+    "end": 4051,
+    "quote": "without undue delay"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 4087,
+    "end": 4150,
+    "quote": "any change in the directors and or shareholders of the Provider"
+   },
+   "at": {
+    "start": 4069,
+    "end": 4150,
+    "quote": "within 28 days of any change in the directors and or shareholders of the Provider"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2541,
+    "end": 2550,
+    "quote": "guarantee"
+   },
+   "action": {
+    "start": 2551,
+    "end": 2691,
+    "quote": "that the Provider (i) shall perform all of its obligations under the Contract(s) punctually in accordance with the terms of such Contract(s)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The Guarantors answer for the Provider's performance",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2541,
+    "end": 2550,
+    "quote": "guarantee"
+   },
+   "action": {
+    "start": 2701,
+    "end": 2786,
+    "quote": "will pay all monies due to the Lord Chancellor under or in respect of the Contract(s)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The Guarantors answer for the Provider's payment",
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2877,
+    "end": 2885,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 2886,
+    "end": 3287,
+    "quote": "indemnify and keep indemnified the Lord Chancellor in full and on demand from and against all and any losses, costs, claims, expenses, damages, demands or liabilities suffered or incurred by the Lord Chancellor arising out of, or in connection with, the Provider (or any receiver, administrator or similar person appointed for the Provider) failing to comply with its obligations under the Contract(s)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3687,
+    "end": 3695,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 3696,
+    "end": 3723,
+    "quote": "inform the Legal Aid Agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3879,
+    "end": 3891,
+    "quote": "undertake to"
+   },
+   "action": {
+    "start": 3892,
+    "end": 4031,
+    "quote": "ensure that the Guarantors and any new director and or shareholder of the Provider signs an agreement with the Lord Chancellor in this form"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3879,
+    "end": 3891,
+    "quote": "undertake to"
+   },
+   "action": {
+    "start": 4159,
+    "end": 4190,
+    "quote": "send it to the Legal Aid Agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "The 28 days are printed on the signing, not on the sending",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": {
+    "start": 4410,
+    "end": 4434,
+    "quote": "shall cease to be liable"
+   },
+   "action": {
+    "start": 4435,
+    "end": 4515,
+    "quote": "under this Deed for any liabilities incurred after the date of his/her departure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4636,
+    "end": 4644,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4645,
+    "end": 4756,
+    "quote": "unreasonably refuse to discharge this Deed, or to modify its terms, in respect of one or more of the Guarantors"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 4793,
+    "end": 4796,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4797,
+    "end": 4832,
+    "quote": "be subject to reasonable conditions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Lord Chancellor may attach conditions to a discharge or modification",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 7504,
+    "end": 7507,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7508,
+    "end": 7583,
+    "quote": "assign any of its rights or transfer any of its obligations under this Deed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7605,
+    "end": 7612,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7613,
+    "end": 7704,
+    "quote": "assign any of their rights, or transfer any of their rights and obligations under this Deed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7705,
+    "end": 7708,
+    "quote": "nor"
+   },
+   "action": {
+    "start": 7709,
+    "end": 7818,
+    "quote": "enter into any transaction which would result in any of those rights or obligations passing to another person"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 9728,
+    "end": 9733,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9734,
+    "end": 10219,
+    "quote": "be:\n\n(a) in writing; and\n\n(b) delivered by hand, by pre-paid first-class post or other next working day delivery service or sent by email to:\n\n(i) the Guarantor(s) at the Provider's designated email address, designated postal address as are specified in the Contract(s); and\n\n(ii) the Lord Chancellor at its designated email address, designated postal address as are specified in the Contract(s).\n\nor to any other address notified in writing by one party to the other from time to time"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Passive: whoever gives the notice",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 11654,
+    "end": 11664,
+    "quote": "shall have"
+   },
+   "action": {
+    "start": 11665,
+    "end": 11847,
+    "quote": "exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Deed or its subject matter or formation (including non-contractual disputes or claims)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c25"
+   ],
+   "at": {
+    "start": 108,
+    "end": 120,
+    "quote": "paragraph 25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c18"
+   ],
+   "at": {
+    "start": 9539,
+    "end": 9550,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": {
+    "start": 10653,
+    "end": 10662,
+    "quote": "clause 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c20"
+   ],
+   "at": {
+    "start": 10691,
+    "end": 10702,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c20"
+   ],
+   "at": {
+    "start": 10889,
+    "end": 10900,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c19",
+    "c20"
+   ],
+   "at": {
+    "start": 10980,
+    "end": 10997,
+    "quote": "Clauses 19 and 20"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n3",
+   "at": {
+    "start": 3136,
+    "end": 3287,
+    "quote": "the Provider (or any receiver, administrator or similar person appointed for the Provider) failing to comply with its obligations under the Contract(s)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n3",
+   "at": {
+    "start": 3136,
+    "end": 3287,
+    "quote": "the Provider (or any receiver, administrator or similar person appointed for the Provider) failing to comply with its obligations under the Contract(s)"
+   },
+   "found_by": "a"
+  }
+ ]
+}

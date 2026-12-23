@@ -28,21 +28,24 @@ from lexnlp.tests.utility_for_testing import annotate_text, load_resource_docume
 class TestParseSpanishLawsRegulations(TestCase):
     def test_parse_comision(self):
         """
-        Verify parsing of Spanish regulation mentions and extracted attributes.
-
-        Asserts that parsing a Spanish text containing "Comisión Nacional Bancaria y de Valores" yields two parsed items and that the second item has country "Spain" and the expected name. Then asserts that parsing a second Spanish text containing "Registro Nacional de Valores" yields one parsed item with expected coordinates, country "Spain", name and text "Registro Nacional de Valores", and locale "es".
+        Authorities are no regulations: they are reported on request only, by their names and without a country, because
+        the words do not tell it. The clause "instituciones de banca múltiple que se ubiquen ..." is no authority.
         """
+        authorities = RegulationsParser(include_authorities=True)
         text = (
             "Las instituciones de banca múltiple que se ubiquen en lo dispuesto en esta fracción, deberán "
             + "entregar a la Comisión Nacional Bancaria y de Valores, la información y documentación que acredite "
             + "satisfacer lo antes señalado, dentro de los quince días hábiles siguientes a que se encuentren en dicho supuesto."
         )
 
-        ret = list(parser.parse(text))
-        self.assertEqual(2, len(ret))
-        reg = ret[1]
-        self.assertEqual("Spain", reg.country)
+        self.assertEqual([], list(parser.parse(text)))
+        ret = list(authorities.parse(text))
+        self.assertEqual(1, len(ret))
+        reg = ret[0]
+        self.assertEqual((107, 146), reg.coords)
+        self.assertEqual("", reg.country)
         self.assertEqual("Comisión Nacional Bancaria y de Valores", reg.name)
+        self.assertEqual("Mexico", next(authorities.parse(text, region="MX")).country)
 
         text = (
             "Tampoco se considerarán operaciones de banca y crédito la captación de recursos del público "
@@ -50,11 +53,11 @@ class TestParseSpanishLawsRegulations(TestCase):
             + "mediante oferta pública incluso cuando dichos recursos se utilicen para el otorgamiento de "
             + "financiamientos de cualquier naturaleza."
         )
-        ret = list(parser.parse(text))
+        self.assertEqual([], list(parser.parse(text)))
+        ret = list(authorities.parse(text))
         self.assertEqual(1, len(ret))
         reg = ret[0]
         self.assertEqual((144, 172), reg.coords)
-        self.assertEqual("Spain", reg.country)
         self.assertEqual("Registro Nacional de Valores", reg.name)
         self.assertEqual("Registro Nacional de Valores", reg.text)
         self.assertEqual("es", reg.locale)
@@ -70,11 +73,11 @@ class TestParseSpanishLawsRegulations(TestCase):
             + "Secretaría de Hacienda y Crédito Público."
         )
         ret = list(parser.parse(text))
-        self.assertEqual(4, len(ret))
+        self.assertEqual([(372, 393), (468, 499)], [reg.coords for reg in ret])
 
         reg_items = list(get_regulations(text))
-        name = reg_items[0]["tags"]["External Reference Text"]
-        self.assertEqual("instituciones de seguros y de fianzas", name)
+        names = [item["tags"]["External Reference Text"] for item in reg_items]
+        self.assertEqual(["Ley del Seguro Social", "Ley del Impuesto sobre la Renta"], names)
 
     def test_parse_large_text(self):
         text = load_resource_document("lexnlp/extract/es/sample_es_regulations.txt", "utf-8")

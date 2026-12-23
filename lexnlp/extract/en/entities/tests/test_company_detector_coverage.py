@@ -7,8 +7,11 @@ from lexnlp.extract.en.entities.company_detector import CompanyDetector, get_nou
 detector = CompanyDetector(COMPANY_TYPES, COMPANY_DESCRIPTIONS)
 
 
-def test_get_company_annotations_uppercase_text_yields_nothing():
-    assert list(detector.get_company_annotations("ACME LLC IS GREAT")) == []
+def test_get_company_annotations_uppercase_text():
+    annotations = list(detector.get_company_annotations("ACME LLC IS GREAT"))
+    assert [(a.name, a.company_type, a.coords) for a in annotations] == [("ACME", "LLC", (0, 8))]
+    # without a legal form there is nothing to tell a name from a heading
+    assert list(detector.get_company_annotations("THE TRUST BANK IS GREAT")) == []
 
 
 def test_get_company_annotations_basic_match():
@@ -18,9 +21,9 @@ def test_get_company_annotations_basic_match():
 
 
 def test_get_persons_cc_joined_name():
-    # "and" (CC) immediately follows the PERSON chunk "Tom", so the
-    # CC/punctuation join branch merges everything into one person.
-    assert list(detector.get_persons("Tom and Jerry Adams went home.")) == ["Tom and Jerry Adams"]
+    # two people are never joined into one
+    assert list(detector.get_persons("Tom Baker and Jerry Adams went home.")) == ["Tom Baker", "Jerry Adams"]
+    assert list(detector.get_persons("Tom and Jerry Adams went home.")) == ["Jerry Adams"]
 
 
 def test_get_companies_re_without_sentence_splitter():
@@ -97,7 +100,11 @@ def test_contains_companies_skips_degenerate_match():
 
 
 def test_get_persons_filters_company_overlap():
-    assert list(detector.get_persons("John Smith met Jane Doe near John Smith, LLC headquarters.")) == ["Jane Doe"]
+    # the company named after John Smith is left out, John Smith is not
+    assert list(detector.get_persons("John Smith met Jane Doe near John Smith, LLC headquarters.")) == [
+        "John Smith",
+        "Jane Doe",
+    ]
 
 
 def test_get_noun_phrases_strips_trailing_ampersand():

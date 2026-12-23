@@ -1,0 +1,30 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 142,
+ "not_shown": [
+  "l6",
+  "n27",
+  "n32",
+  "n33",
+  "n37",
+  "n8",
+  "t10",
+  "t16",
+  "x11"
+ ],
+ "disputed": {
+  "x22": {
+   "why": "Later readers split on kind: works as \"unless the holder has consented\", cutting back the no-liens warranty / Opens with \"if\"; if labelled at all, it is a condition.",
+   "should": "exception"
+  },
+  "n13": {
+   "why": "Later readers split on bearers: charged to the customer's retainer; \"will be charged\" binds the one who pays LATER / Charges against Customer's retainer are the payer's burden. LATER / MMMW logs the call and deducts it from the retainer, per [35]",
+   "should": "MTS, INC."
+  },
+  "n61": {
+   "why": "Later readers split on conditions: existing encumbrance with holder's consent relieves the no-liens warranty / \"or if any encumbrance\" is an alternative limb of the warranty itself.",
+   "should": "\"if any encumbrance does exist, that the holder thereof has consented to this agreement and the service\" [90]"
+  }
+ }
+}

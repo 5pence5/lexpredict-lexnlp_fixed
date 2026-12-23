@@ -429,7 +429,6 @@ def test_reading_apart_gives_the_same_document() -> None:
         read_pdf(file, pages=[9], limits=Limits())
 
 
-@pytest.mark.skipif(sys.platform != "linux", reason="only Linux can limit the memory")
 def test_file_that_uses_up_the_memory() -> None:
     forms = b""
     count = 9
@@ -444,8 +443,10 @@ def test_file_that_uses_up_the_memory() -> None:
     file += b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 99 99] " + page + b" >> endobj\n"
     file += b"4 0 obj << /Length 60 >> stream\n" + b"/A Do " * 10 + b"\nendstream endobj\n"
     file += forms + b"trailer << /Root 1 0 R >>\n%%EOF\n"
+    # Only Linux can limit the memory. Elsewhere the time runs out first.
+    seconds = 60 if sys.platform == "linux" else 3
     with pytest.raises(PdfReadError) as caught:
-        read_pdf(file, limits=Limits(seconds=60, memory=700_000_000))
+        read_pdf(file, limits=Limits(seconds=seconds, memory=700_000_000))
     assert caught.value.code in {"pdf.crashed", "pdf.too_slow"}
 
 

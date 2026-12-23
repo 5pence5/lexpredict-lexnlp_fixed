@@ -107,3 +107,4 @@ def test_custom_values_can_be_written_by_the_caller():
     engine = custom_value_engine()
     assert result.to_dict()["extractions"][0]["value"] == {"type": "fake.custom", "name": "x"}
     assert ExtractionResult.from_dict(result.to_dict(), Document("x"), codec=engine.codec) == result
+    assert result.settings == engine.extract("x", locale="en").settings
