@@ -52,3 +52,41 @@ def test_american_citation_is_not_the_british_act() -> None:
 def test_order_named_after_an_act_is_not_the_act() -> None:
     text = "article 61 of the Financial Services and Markets Act 2000 (Imaginary Things) Order 2001"
     assert all(i != "ukleg:ukpga/2000/8/article/61" for _, i, _ in found(text))
+
+
+def names(text: str) -> list[tuple[str, str | None]]:
+    return [(text, law) for text, law, _ in found(text)]
+
+
+def test_definitions_without_quotation_marks() -> None:
+    text = (
+        "HRA means the Human Rights Act 1998;\n\n"
+        "1954 Act means the Landlord and Tenant Act 1954;\n\nThe HRA and the 1954 Act apply."
+    )
+    laws = [law for _, law in names(text)]
+    assert laws.count("ukleg:ukpga/1998/42") == 3
+    assert laws.count("ukleg:ukpga/Eliz2/2-3/56") == 3
+
+
+def test_a_name_for_several_laws_is_not_the_first_of_them() -> None:
+    text = '"Information Acts" means the Freedom of Information Act 2000 and others. The Information Acts apply.'
+    assert names(text) == [("Freedom of Information Act 2000", FOI)]
+
+
+def test_environmental_information() -> None:
+    assert names(LAW + "FOIA and the EIRs") == [("FOIA", FOI), ("EIRs", "ukleg:uksi/2004/3391")]
+    assert names(LAW + "the EIR is 5%") == []
+
+
+def test_slip_in_the_title_of_regulations() -> None:
+    text = "The Contract for Difference (Standard Terms) Regulations 2014"
+    assert [law for _, law in names(text)] == ["ukleg:uksi/2014/2012"]
+
+
+def test_lines_with_a_deep_indent() -> None:
+    text = "under section 1\n              of the Companies\n              Act 2006     and more"
+    (law,) = extract(text, locale="en", kinds=["citation.legislation"])
+    assert law.value.id == "ukleg:ukpga/2006/46/section/1"
+    assert text[law.start : law.end] == law.text
+    assert law.text.startswith("section 1\n")
+    assert law.text.endswith("Act 2006")

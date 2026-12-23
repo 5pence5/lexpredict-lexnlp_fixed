@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 
 from lexnext import Candidate, Context, ExtractorSpec, IdentifierValue, TextView
 
 from . import identifiers as ids
 from .companies import COMPANIES_HOUSE, describe_company_number
+from .layout import Closed
 
 _FILL = (
     r"(?:\s{0,3}(?:[:.,;#()\[\]\-\u2013=|\u00ae]|(?i:is|are|of|as|the|with|under|and|number|numbers|numbered|no|nos|num|ref|"
@@ -271,7 +272,10 @@ class UKNumbers:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each number, best scheme first where two could fit."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed.text))
+
+    def _find(self, text: str) -> Iterator[Candidate]:
         found: list[_Hit] = []
         for rule in _RULES:
             for match in rule.pattern.finditer(text):

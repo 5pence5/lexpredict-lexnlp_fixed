@@ -15,6 +15,7 @@ from dataclasses import dataclass, replace
 from lexnext import Candidate, Context, ExtractorSpec, ReferenceValue, TextView
 
 from ..homeland import home
+from .layout import Closed
 from .legislation import BRITISH
 
 type Pairs = tuple[tuple[str, str], ...]
@@ -391,7 +392,10 @@ class UKRuleBooks:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each rule, or for each book named without one."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed.text))
+
+    def _find(self, text: str) -> Iterator[Candidate]:
         country = home(text)
         british = country == "gb" or (country is None and BRITISH.search(text) is not None)
         found = [

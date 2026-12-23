@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from importlib.resources import files
 
@@ -21,6 +21,7 @@ from lexnext import (
 )
 
 from .courts import COURTS, Court
+from .layout import Closed
 
 FIND_CASE_LAW = "https://caselaw.nationalarchives.gov.uk/"
 BAILII = "https://www.bailii.org/"
@@ -566,7 +567,10 @@ class UKCases:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each citation. Parallel citations link to the first."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed.text))
+
+    def _find(self, text: str) -> Iterator[Candidate]:
         found: list[_Citation] = []
         for citation in sorted(
             (*_neutral(text), *_other_neutral(text), *_reports(text)),

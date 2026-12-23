@@ -74,7 +74,7 @@ class TitleTable:
         self._works: dict[str, Work] = {}
         self._by_title: dict[str, str | tuple[str, ...]] = {}
         self._regnal: dict[tuple[str, str, str], tuple[str, ...]] = {}
-        self._loose: dict[str, str | None] = {}
+        self._loose: dict[str, str | None] | None = None
         self._stems: dict[str, list[str]] | None = None
         last_words = set()
         for line in body.splitlines():
@@ -89,9 +89,6 @@ class TitleTable:
             # Welsh instruments give the title in both languages.
             for name in title.split(" / "):
                 norm = normalise_title(name)
-                if " act " in norm and (loose := loose_title(norm)):
-                    # Two Acts under one loose title cancel each other out.
-                    self._loose[loose] = None if loose in self._loose else path
                 known = self._by_title.get(norm)
                 if known is None:
                     self._by_title[norm] = path
@@ -128,7 +125,14 @@ class TitleTable:
         return tuple(p for p in dict.fromkeys(found) if p not in shadowed)
 
     def by_loose_title(self, norm: str) -> tuple[str, ...]:
-        """Return the one Act whose title differs only in small words or a plural."""
+        """Return the one law whose title differs only in small words or a plural."""
+        if self._loose is None:
+            self._loose = {}
+            for title, paths in self._by_title.items():
+                if (key := loose_title(title)) is not None:
+                    # Two laws under one loose title cancel each other out.
+                    alone = isinstance(paths, str) and key not in self._loose
+                    self._loose[key] = paths if alone and isinstance(paths, str) else None
         loose = loose_title(norm)
         path = self._loose.get(loose) if loose else None
         return (path,) if path else ()

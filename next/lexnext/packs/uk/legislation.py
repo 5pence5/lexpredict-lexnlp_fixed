@@ -21,6 +21,7 @@ from lexnext import (
 )
 
 from ..homeland import Home, home
+from .layout import Closed
 from .pinpoints import (
     BEFORE_WORK,
     Item,
@@ -180,6 +181,14 @@ _MEANS = re.compile(
     r"""["\u201c\u2018'](?:the\s{1,2})?(?P<name>[^"\u201d\u2019']{2,60})["\u201d\u2019']\s{0,2}(?:means|refers\sto|shall\smean|:|=|\u2013|\u2014|-)"""
     r"""\s{0,2}:?\s{0,2}(?:(?i:part|section|schedule|chapter)s?\s[^"\u201c;.]{1,40}\s(?:of|to)\s{1,2})?(?:the\s{1,2})?$"""
 )
+_MEANS_BARE = re.compile(
+    r"(?:^|\n)\s{0,3}(?P<name>(?:[A-Z][A-Za-z&]*|[12][0-9]{3})(?:\s(?:[A-Z][A-Za-z&]*|of|and|[12][0-9]{3})){0,6})\s{1,3}means:?\s{1,3}(?:the\s{1,3}|The\s{1,3})?$"
+)
+"""A definition without quotation marks, alone at the start of its line."""
+_NAME_MEANS = re.compile(
+    r"\b((?:[A-Z][A-Za-z]{1,20}\s{1,2}(?:(?:and|of)\s{1,2})?){1,6}(?:Act|Regulations))\s{1,2}means\b"
+)
+_MANY_LAWS = re.compile(r"\b(?:Acts|Laws|Legislation|Requirements)$")
 _ANY_QUOTED = re.compile(
     r"""["\u201c\u2018](?:the\s{1,2})?(?P<name>[A-Z][^"\u201d\u2019\n]{1,40})["\u201d\u2019]"""
 )
@@ -231,6 +240,10 @@ _FOLLOWED = re.compile(
     r"\s{0,3}(?:of|to|in|under)\s{1,3}(?:the|this|that|any|each|such|an?|its|[A-Z])\b"
 )
 _SHARED_NICKNAME = re.compile(r"(?<![A-Za-z0-9])FOIA(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})")
+_EIR = re.compile(r"(?<![A-Za-z0-9])EIRs?(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})")
+_INFORMATION = re.compile(
+    r"\bFOIA\b|\bFreedom\s{1,2}of\s{1,2}Information\b|\bEnvironmental\s{1,2}Information\b"
+)
 _AMERICAN_AFTER = re.compile(
     r"\s{0,2}(?:[,(\u2013\u2014]\s{0,2}){0,2}(?:codified\s(?:at|in)\s|see\s)?[0-9]{1,2}\s{0,2}U\.?\s?S\.?\s?C"
 )
@@ -600,7 +613,7 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
             start = _guess_start(words)
             if start is not None:
                 near: tuple[str, ...] = ()
-                if last == "act" and not _is_foreign(text, start, match):
+                if last in {"act", "regulations", "order"} and not _is_foreign(text, start, match):
                     near = table.by_loose_title(normalise_title(text[start : match.end()]))
                 rule = "title-near" if near else "title-unknown"
                 yield _Mention(start, match.end(), rule, near, year=year)
@@ -701,6 +714,13 @@ def _claim_shared(
         for m in _SHARED_NICKNAME.finditer(text)
         if not _AMERICAN_AFTER.match(text, m.end())
     ]
+    if _INFORMATION.search(text):
+        paths = table.by_title("environmental information regulations 2004")
+        added += [
+            _Mention(m.start(), m.end(), "nickname", paths, "named", year="2004")
+            for m in _EIR.finditer(text)
+            if m[0] not in defined and paths
+        ]
     return sorted((*kept, *(m for m in added if not _overlaps(spans, m))), key=lambda m: m.start)
 
 
@@ -799,12 +819,18 @@ def _initials(title: str) -> str:
 
 def _is_name_for(name: str, mention: _Mention) -> bool:
     """Say whether a defined term names the law itself, not a concept from it."""
+    if _MANY_LAWS.search(name):
+        return False  # "Information Acts" means several, and this is only the first
     if _CLASS_NAME.search(name):
         return True
     letters = "".join(c for c in name if c.isalpha())
     if sum(c.isupper() for c in letters) < 2 or " " in name.strip(" 0123456789"):
         return False
-    return letters[0].upper() == _initials(mention.title or "?")[:1]
+    initials = _initials(mention.title or "?")
+    if letters[0].upper() == initials[:1]:
+        return True
+    rest = iter(initials)  # "TA" for the Income and Corporation Taxes Act
+    return letters.isupper() and all(letter in rest for letter in letters)
 
 
 def _aliases(text: str, full: list[_Mention]) -> list[tuple[str, int, _Mention]]:
@@ -813,6 +839,8 @@ def _aliases(text: str, full: list[_Mention]) -> list[tuple[str, int, _Mention]]
     for index, mention in enumerate(full):
         before = _MEANS.search(text, max(0, mention.start - 100), mention.start)
         # "Act" means the Companies Act 2006, but "director" does not mean the Act.
+        if before is None:
+            before = _MEANS_BARE.search(text, max(0, mention.start - 100), mention.start)
         if before and _is_name_for(before["name"], mention):
             found.append((" ".join(before["name"].split()), -1, mention))
             continue
@@ -1065,6 +1093,7 @@ def _all_mentions(text: str, table: TitleTable, country: Home | None) -> list[_M
         if country != "gb":
             return []
         defined = {" ".join(m["name"].split()) for m in _ANY_QUOTED.finditer(text)}
+        defined |= {" ".join(m[1].split()) for m in _NAME_MEANS.finditer(text)}
         return list(_without_year(text, mentions, table, defined))
 
     for step in (_short_mentions, undated, _unknown_laws, _back_references, _undefined_act):
@@ -1191,7 +1220,10 @@ class UKLegislation:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each provision, or for each law named without one."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed.text))
+
+    def _find(self, text: str) -> Iterator[Candidate]:
         table = TITLES.get()
         mentions = _all_mentions(text, table, _country(text))
         provisions = _outside(find_provisions(text), mentions)

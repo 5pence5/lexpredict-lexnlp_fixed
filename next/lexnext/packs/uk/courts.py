@@ -6,12 +6,13 @@ from __future__ import annotations
 import json
 import re
 from bisect import bisect_right
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from importlib.resources import files
 
 from lexnext import Candidate, Context, ExtractorSpec, LazyResource, ReferenceValue, TextView
 
+from .layout import Closed
 from .legislation import BRITISH
 
 
@@ -235,7 +236,11 @@ class UKCourts:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Yield one candidate for each named court."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed, context))
+
+    def _find(self, closed: Closed, context: Context) -> Iterator[Candidate]:
+        text = closed.text
         names = _NAMES.get()
         laws = [
             law
@@ -243,7 +248,7 @@ class UKCourts:
             for law in context.results(kind)
             if isinstance(law.value, ReferenceValue) and law.value.status == "resolved"
         ]
-        spans = sorted((law.start, law.end) for law in laws)
+        spans = sorted((closed.inside(law.start), closed.inside(law.end)) for law in laws)
         for match in names.pattern.finditer(text):
             place = bisect_right(spans, (match.start(), 1 << 60)) - 1
             if place >= 0 and spans[place][1] > match.start():
