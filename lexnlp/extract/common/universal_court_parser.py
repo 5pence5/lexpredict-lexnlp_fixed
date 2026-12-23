@@ -10,6 +10,7 @@ __email__ = "support@contraxsuite.com"
 
 import re
 from collections.abc import Callable, Generator
+from functools import cached_property
 
 import pandas
 
@@ -105,29 +106,30 @@ class UniversalCourtsParser:
         self.courts: pandas.DataFrame = self.load_courts(ptrs.dataframe_paths)
         self.locale: str | None = None
 
-        # unique columns
-        self.finder_court_alias = (
-            None
-            if len(self.court_alias_column) == 0
-            else PhraseFinder(
-                UniversalCourtsParser.get_unique_col_values(self.courts[self.court_alias_column]),
-                ptrs.key_word_preproc_func,
-            )
-        )
-        self.finder_court_name = PhraseFinder(
-            phrase_set=UniversalCourtsParser.get_unique_col_values(self.courts[self.court_name_column]),
-            extra_format_function=ptrs.key_word_preproc_func,
+        self.key_word_preproc_func = ptrs.key_word_preproc_func
+
+    def _make_finder(self, column: str) -> PhraseFinder:
+        return PhraseFinder(
+            UniversalCourtsParser.get_unique_col_values(self.courts[column]),
+            self.key_word_preproc_func,
         )
 
-        # non-unique columns
-        self.finder_court_type = PhraseFinder(
-            UniversalCourtsParser.get_unique_col_values(self.courts[self.court_type_column]),
-            ptrs.key_word_preproc_func,
-        )
-        self.finder_jur = PhraseFinder(
-            UniversalCourtsParser.get_unique_col_values(self.courts[self.jurisdiction_column]),
-            ptrs.key_word_preproc_func,
-        )
+    # The finders are built when they are first used, because a parser with its own search doesn't need them.
+    @cached_property
+    def finder_court_alias(self) -> PhraseFinder | None:
+        return self._make_finder(self.court_alias_column) if self.court_alias_column else None
+
+    @cached_property
+    def finder_court_name(self) -> PhraseFinder:
+        return self._make_finder(self.court_name_column)
+
+    @cached_property
+    def finder_court_type(self) -> PhraseFinder:
+        return self._make_finder(self.court_type_column)
+
+    @cached_property
+    def finder_jur(self) -> PhraseFinder:
+        return self._make_finder(self.jurisdiction_column)
 
     def parse(self, text: str, locale: str | None = None) -> Generator[CourtAnnotation]:
         """
@@ -213,7 +215,8 @@ class UniversalCourtsParser:
         phrase_finder: PhraseFinder,
         column: str,
     ) -> tuple[MatchFound, list[PhraseMatch]] | None:
-        found_substrings = phrase_finder.find_word(phrase.text, True)
+        # the longest name is the most specific one: "Oberlandesgericht Frankfurt am Main" over "... Frankfurt"
+        found_substrings = sorted(phrase_finder.find_word(phrase.text, True), key=lambda m: -len(m[0]))
         if len(found_substrings) == 0:
             return None
         subset = self.courts.loc[self.courts[column] == found_substrings[0][0]]
@@ -250,14 +253,21 @@ class UniversalCourtsParser:
                 & (self.courts[self.jurisdiction_column] == court_jurs[0][0])
             ]
 
-        match = MatchFound(subset, phrase.start, phrase.start + court_types[0][2], phrase.text[0 : court_types[0][2]])
+        start, end = court_types[0][1:]
+        if court_jurs:
+            start, end = min(start, court_jurs[0][1]), max(end, court_jurs[0][2])
+        match = MatchFound(subset, phrase.start + start, phrase.start + end, phrase.text[start:end])
         if len(subset) != 1:
+            match.jurisdiction = court_jurs[0][0] if court_jurs else None
             match.court_name = court_types[0][0]
             match.court_type = court_types[0][0]
         return [match]
 
     def create_annotation(self, match: MatchFound) -> CourtAnnotation:
         len_match = len(match.subset)
+        # phrases are matched with the space around them, which isn't a part of the court
+        entry_start = match.entry_start + len(match.text) - len(match.text.lstrip())
+        text = match.text.strip()
 
         name = (
             match.subset[self.court_name_column].values[0]
@@ -285,15 +295,16 @@ class UniversalCourtsParser:
             else match.jurisdiction
             if match.jurisdiction is not None
             else match.subset[self.jurisdiction_column].values[0]
-            if len_match > 0
+            # courts of different jurisdictions match: the text doesn't tell which one is meant
+            if len_match > 0 and match.subset[self.jurisdiction_column].nunique() == 1
             else ""
         )
 
         annotation = CourtAnnotation(
             name=name,
-            coords=(match.entry_start, match.entry_end),
+            coords=(entry_start, entry_start + len(text)),
             locale=self.locale,
-            text=match.text,
+            text=text,
             jurisdiction=jurisdiction,
             court_type=court_type,
         )

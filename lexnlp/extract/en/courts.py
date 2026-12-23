@@ -26,7 +26,14 @@ from typing import Any
 from lexnlp.extract.all_locales.languages import LANG_EN
 from lexnlp.extract.common.annotations.court_annotation import CourtAnnotation
 from lexnlp.extract.common.base_path import lexnlp_base_path
-from lexnlp.extract.common.universal_court_parser import ParserInitParams, UniversalCourtsParser
+from lexnlp.extract.common.universal_court_parser import ParserInitParams
+from lexnlp.extract.en.court_names import EnCourtsParser
+from lexnlp.extract.en.court_registry import (  # noqa: F401
+    CourtRecord,
+    CourtResolution,
+    get_court_by_id,
+    resolve_court,
+)
 from lexnlp.extract.en.dict_entities import (
     DictionaryEntry,
     DictionaryEntryAlias,
@@ -83,7 +90,7 @@ def setup_en_parser():
     ptrs.split_ptrs.abbreviations = EnLanguageTokens.abbreviations
     ptrs.split_ptrs.abbr_ignore_case = True
     ptrs.court_pattern_checker = re.compile("court", re.IGNORECASE)
-    return UniversalCourtsParser(ptrs)
+    return EnCourtsParser(ptrs)
 
 
 parser = setup_en_parser()
@@ -97,9 +104,21 @@ def get_court_annotation_list(text: str, language: str = "en") -> list[CourtAnno
     return list(parser.parse(text, language))
 
 
-def get_courts(text: str, language: str = "en") -> Generator[dict]:
+def get_courts(text: str, language: str = "en", with_ids: bool = False) -> Generator[dict]:
+    """
+    Yield the courts mentioned in the text as dictionaries.
+
+    Parameters:
+        text (str): The text to search.
+        language (str): Locale to report in the dictionaries.
+        with_ids (bool): Add the id, citation abbreviation and dates of each court, and the candidates if the text
+            fits several courts, to its tags.
+    """
     for court_annotation in parser.parse(text, language):
-        yield court_annotation.to_dictionary()
+        values = court_annotation.to_dictionary()
+        if with_ids:
+            values["tags"].update(court_annotation.get_identity_values())
+        yield values
 
 
 def get_court_list(text: str, language: str = "en") -> list[CourtAnnotation]:

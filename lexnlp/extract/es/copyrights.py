@@ -11,6 +11,8 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
+import regex as re
+
 from lexnlp.extract.common.annotations.copyright_annotation import CopyrightAnnotation
 from lexnlp.extract.common.copyrights.copyright_en_style_parser import CopyrightEnStyleParser
 from lexnlp.extract.es.language_tokens import EsLanguageTokens
@@ -19,6 +21,7 @@ from lexnlp.utils.lines_processing.line_processor import LineProcessor, LineSpli
 
 class CopyrightEsParser(CopyrightEnStyleParser):
     line_processor = None  # type:LineProcessor
+    inner_stop_re = re.compile(r"(?<!\p{L})\p{Lu}\.\p{Lu}")
 
     @staticmethod
     def init_parser():
@@ -30,7 +33,16 @@ class CopyrightEsParser(CopyrightEnStyleParser):
 
     @classmethod
     def extract_phrases_with_coords(cls, sentence: str) -> list[tuple[str, int, int]]:
-        return [(t.text, t.start, t.get_end()) for t in cls.line_processor.split_text_on_line_with_endings(sentence)]
+        phrases: list[tuple[str, int, int]] = []
+        for line in cls.line_processor.split_text_on_line_with_endings(sentence):
+            start, end = line.start, line.get_end()
+            # the full stops within "Acme S.A." don't end a phrase
+            if phrases and cls.inner_stop_re.match(sentence, phrases[-1][2] - 1):
+                start = phrases.pop()[1]
+            if cls.dotted_initials_re.search(sentence[start:end]) and sentence[end : end + 1] == ".":
+                end += 1
+            phrases.append((sentence[start:end], start, end))
+        return phrases
 
 
 CopyrightEsParser.init_parser()

@@ -1,0 +1,1387 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "18|Article 1 Supply",
+   "heading": "Supply of Product"
+  },
+  {
+   "id": "c1(1)",
+   "label": "1(1)",
+   "at": "19|1) Subject",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(2)",
+   "label": "1(2)",
+   "at": "20|2) Cremer",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(3)",
+   "label": "1(3)",
+   "at": "21|3) Ultragenyx",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "24|Article 2 Orders",
+   "heading": "Orders and Delivery"
+  },
+  {
+   "id": "c2(1)",
+   "label": "2(1)",
+   "at": "25|1) The Product",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(2)",
+   "label": "2(2)",
+   "at": "27|2) Delivery",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(3)",
+   "label": "2(3)",
+   "at": "28|3) Within",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(4)",
+   "label": "2(4)",
+   "at": "29|4) All",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(5)",
+   "label": "2(5)",
+   "at": "30|5) If",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "31|Article 3 Prices",
+   "heading": "Prices and payment"
+  },
+  {
+   "id": "c3(1)",
+   "label": "3(1)",
+   "at": "32|1) The prices",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(2)",
+   "label": "3(2)",
+   "at": "33|2) If",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(3)",
+   "label": "3(3)",
+   "at": "34|3) Payments",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(4)",
+   "label": "3(4)",
+   "at": "35|4) Transfer",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "36|Article 4 Specification",
+   "heading": "Specification; Warranties; Cremer's Liability; Indemnification"
+  },
+  {
+   "id": "c4(1)",
+   "label": "4(1)",
+   "at": "37|1) The Parties",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(2)",
+   "label": "4(2)",
+   "at": "41|2) Upon",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(3)",
+   "label": "4(3)",
+   "at": "42|3) Cremer",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(4)",
+   "label": "4(4)",
+   "at": "43|4) Cremer",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(5)",
+   "label": "4(5)",
+   "at": "44|5) Ultragenyx",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(6)",
+   "label": "4(6)",
+   "at": "47|6) Cremer",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(7)",
+   "label": "4(7)",
+   "at": "50|7) Except",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(8)",
+   "label": "4(8)",
+   "at": "54|8) In",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(9)",
+   "label": "4(9)",
+   "at": "56|9) Cremer",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(10)",
+   "label": "4(10)",
+   "at": "57|10) NEITHER",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "58|Article 5 Term",
+   "heading": "Term and Termination"
+  },
+  {
+   "id": "c5(1)",
+   "label": "5(1)",
+   "at": "59|1) This",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(2)",
+   "label": "5(2)",
+   "at": "60|2) If",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(3)",
+   "label": "5(3)",
+   "at": "61|3) Every",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "62|Article 6",
+   "heading": "General Terms and Conditions"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "64|Article 7",
+   "heading": "Product Development"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "69|Article 8",
+   "heading": "Invalidity"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "71|Article 9",
+   "heading": "Applicable Law; Modifications; Annexes; Miscellaneous"
+  },
+  {
+   "id": "c9(1)",
+   "label": "9(1)",
+   "at": "72|1) The laws",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(2)",
+   "label": "9(2)",
+   "at": "73|2) No",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(3)",
+   "label": "9(3)",
+   "at": "74|3) The Annex",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(4)",
+   "label": "9(4)",
+   "at": "75|4) This",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(5)",
+   "label": "9(5)",
+   "at": "77|5) All",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(6)",
+   "label": "9(6)",
+   "at": "78|6) Each",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(7)",
+   "label": "9(7)",
+   "at": "80|7) This",
+   "parent": "c9"
+  },
+  {
+   "id": "cAnnexA",
+   "label": "Annex A",
+   "at": "87|Annex A",
+   "heading": "Specification of the Product Trihepatanoin (Heptansäuretriglycerid)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CREMER OLEO GmbH & Co KG",
+   "kind": "company",
+   "at": "4|CREMER OLEO GmbH & Co KG",
+   "aliases": [
+    "Cremer",
+    "CREMER OLEO GmbH & Co. KG"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Ultragenyx Pharmaceutical Inc",
+   "kind": "company",
+   "at": "8|Ultragenyx Pharmaceutical Inc",
+   "aliases": [
+    "Ultragenyx"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|Cremer",
+   "meaning": "4|CREMER OLEO GmbH & Co KG",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "9|Ultragenyx",
+   "meaning": "8|Ultragenyx Pharmaceutical Inc",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "10|Party",
+   "meaning": "10|each party"
+  },
+  {
+   "id": "d4",
+   "term": "10|Parties",
+   "meaning": "4|CREMER OLEO GmbH & Co KG >> United States of America"
+  },
+  {
+   "id": "d5",
+   "term": "14|Product",
+   "meaning": "14|Triheptanoin"
+  },
+  {
+   "id": "d6",
+   "term": "15|Purpose",
+   "meaning": "15|process the Product >> in the Field (as defined below)"
+  },
+  {
+   "id": "d7",
+   "term": "19|Product Specifications",
+   "meaning": "19|product specification attached to this Agreement as Annex A"
+  },
+  {
+   "id": "d8",
+   "term": "20#1|Field",
+   "meaning": "20#1|[***]"
+  },
+  {
+   "id": "d9",
+   "term": "32#1|Price",
+   "meaning": "32|prices payable by Ultragenyx to Cremer for the Product"
+  },
+  {
+   "id": "d10",
+   "term": "59#1|Initial Term",
+   "meaning": "59|three years"
+  },
+  {
+   "id": "d11",
+   "term": "59|Renewal Term",
+   "meaning": "59|additional two year periods"
+  },
+  {
+   "id": "d12",
+   "term": "59#4|Term",
+   "meaning": "59|Initial Term and all Renewal Terms"
+  },
+  {
+   "id": "d13",
+   "term": "65|Statement of Work",
+   "meaning": "65|statement of work (including a budget) >> annex to this Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "26|in the absence of a written order confirmation given to Ultragenyx"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "27|unless otherwise agreed in writing by the Parties"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "30|If Ultragenyx obtains regulatory approval for the processed Product"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "33|If the parties cannot agree >> following contract year"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "41|once compiled"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "44|unless Ultragenyx determines such independent testing is necessary"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "45|In the event that the Product fails to conform to the Product Specifications, and/or GMP"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "45|except such [***] day period will not apply for any latent defect"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "50|Except for a claim >> under this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "50|in the event of legal proceedings being instituted >> commercialization of the Product"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "51|without Cremer's consent"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "54|In the event of legal proceedings being instituted >> under this Agreement"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "55|without Ultragenyx's consent"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "56|does not apply to >> coercive legal liability claims"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "60|If a Party materially breaches >> from the non-breaching Party"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "65|At the request and expense of Ultragenyx"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "66|In the event that in the course >> have been created"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": "28|[***] days",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "34|[***] days",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "45|[***] days",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "45|[***] day",
+   "unit": "day",
+   "role": "other"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "46|[***] days",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": "59|three years",
+   "value": "3",
+   "unit": "year",
+   "role": "term"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": "59|two year",
+   "value": "2",
+   "unit": "year",
+   "role": "renewal"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": "59|three calendar months",
+   "value": "3",
+   "unit": "month",
+   "role": "notice"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "at": "60|sixty (60) days",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "note": "cure period"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "75|September 26t h, 2012",
+   "value": "2012-09-26",
+   "role": "other"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "82|November 19t h, 2012",
+   "value": "2012-11-19",
+   "role": "signature"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "at": "28|Within [***] days of execution of this Agreement",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": "28|execution of this Agreement"
+  },
+  {
+   "id": "l2",
+   "at": "33|until the Parties agreed on a respective price",
+   "relation": "until",
+   "anchor": "33|Parties agreed on a respective price"
+  },
+  {
+   "id": "l3",
+   "at": "34|within [***] days after receipt of a proper invoice",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "34|receipt of a proper invoice"
+  },
+  {
+   "id": "l4",
+   "at": "41|Upon execution of this Agreement and any purchase order",
+   "relation": "on",
+   "anchor": "41|execution of this Agreement and any purchase order"
+  },
+  {
+   "id": "l5",
+   "at": "45|within [***] days after receipt of the Product and all documentation",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "45|receipt of the Product and all documentation"
+  },
+  {
+   "id": "l6",
+   "at": "46|Within [***] days following receipt of the rejected and returned Product from Ultragenyx",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "46|receipt of the rejected and returned Product from Ultragenyx"
+  },
+  {
+   "id": "l7",
+   "at": "51|without delay",
+   "relation": "within"
+  },
+  {
+   "id": "l8",
+   "at": "55|without delay",
+   "relation": "within"
+  },
+  {
+   "id": "l9",
+   "at": "59|at least three calendar months before the expiration of the then current Term",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "anchor": "59|expiration of the then current Term"
+  },
+  {
+   "id": "l10",
+   "at": "60|immediately",
+   "relation": "within"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "at": "32|[***]%",
+   "kind": "percent",
+   "role": "maximum increase",
+   "base": "32#2|Price",
+   "note": "value redacted; the other limb, [***] for such period, is redacted too"
+  },
+  {
+   "id": "a2",
+   "at": "32|€[***] per kilogram",
+   "kind": "rate",
+   "currency": "EUR",
+   "role": "price",
+   "per": "kilogram"
+  },
+  {
+   "id": "a3",
+   "at": "46|Price paid for such Product",
+   "kind": "formula",
+   "role": "refund"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|supply Ultragenyx with the Product free from defect and meeting the product specification attached to this Agreement as Annex A",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "20|supply Ultragenyx exclusively with the Product worldwide",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "20|may",
+   "action": "20|supply the Product to other customers outside of the Field",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|purchase the Product exclusively from Cremer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|be ordered by Ultragenyx through purchase orders",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|be submitted in any written >> date for delivery",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "26#1|shall",
+   "action": "26|give its order confirmation in writing stating the quantity and Price",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": "26|shall not be obliged to",
+   "action": "26|deliver the Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|be EXW (Incoterms 2010)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|deliver to Ultragenyx the Master Batch Record for the Product for Ultragenyx to review",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|be delivered with the applicable certificate >> quantity of Product delivered",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|enter into a separate commercial supply agreement >> terms and conditions",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|be agreed [***] every contract year",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "32|may not",
+   "action": "32|increase more than the [***] >> whichever is higher",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|refuse to deliver the Product to Ultragenyx",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "34|shall",
+   "action": "34|be made by Ultragenyx in Euro",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|process the Product into a pharmaceutical product in the meaning of Sec. >> AMG",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "38|market the processed Product as a pharmaceutical product in the meaning of Sec 2 AMG",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "38|perform clinical trials",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "41|shall",
+   "action": "41|provide Ultragenyx with following documentation >> Drug Master File",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "'once compiled' applies to the Drug Master File part only"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "44#1|will",
+   "action": "44|perform final release of the Product",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|rely on the documentation provided by Cremer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "exemption",
+   "trigger": "44|will not need to",
+   "action": "44|independently test the Product",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "45|may",
+   "action": "45|reject the Product by giving written notice to Cremer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|replace such quantity of Product >> Price paid for such Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": "49|is excluded",
+   "action": "49|Cremer's liability in connection with the Purpose and the processing and marketing of a pharmaceutical product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "50|shall",
+   "action": "50|indemnify and keep indemnified Cremer >> such legal proceedings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|inform Ultragenyx about any legal proceedings being instituted against Cremer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "51#1|shall",
+   "action": "51|control the respective legal proceedings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "51|shall not",
+   "action": "51|settle any claim that admits fault on behalf of Cremer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "51#2|not",
+   "action": "51|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|indemnify and keep indemnified Ultragenyx >> such legal proceedings",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "55|will",
+   "action": "55|inform Cremer about any legal proceedings being instituted against Ultragenyx",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "55#1|shall",
+   "action": "55|control the respective legal proceedings",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": "55|shall not",
+   "action": "55|settle any claim",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "55#2|not",
+   "action": "55|be unreasonably withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "exemption",
+   "trigger": "56|is limited to",
+   "action": "56|Cremer's liability arising from this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "57|NEITHER PARTY MAY",
+   "action": "57|CLAIM",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "exemption",
+   "trigger": "57|NEITHER PARTY IS LIABLE",
+   "action": "57|CLAIMS FOR INDIRECT DAMAGES AND LOSSES >> BRAND EQUITY",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "action": "59|notifies the other Party of its intention not to renew in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "right given by 'unless either Party notifies'"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "60|may",
+   "action": "60|terminate this Agreement immediately upon written notice to the breaching Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "61|has to",
+   "action": "61|be in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "65#1|shall",
+   "action": "65|perform development work for Ultragenyx to develop new formulations of the Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "65#2|shall",
+   "action": "65|be performed pursuant to a statement of work >> Statement of Work",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "66|enter into a separate Agreement >> intellectual property rights",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": "72|Exclusive place of Jurisdiction is Hamburg, Germany",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "77|must",
+   "action": "77|be in writing and signed by the Party to be charged",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "78|must",
+   "action": "78|deliver all notices, consents, and approvals >> confirmation of transmission",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "79|may",
+   "action": "79|change its address for receipt of notice by giving notice of such change to the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "19|Annex A",
+   "targets": [
+    "cAnnexA"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r2",
+   "at": "42|Annex A",
+   "targets": [
+    "cAnnexA"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r3",
+   "at": "49|No. 9",
+   "targets": [
+    "c4(9)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r4",
+   "at": "74|Annex",
+   "targets": [
+    "cAnnexA"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r5",
+   "at": "75|Annexes",
+   "targets": [
+    "cAnnexA"
+   ],
+   "relation": "refers_to"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "at": "33|If the parties cannot agree on a price for the Product",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n15"
+  },
+  {
+   "id": "q2",
+   "at": "45|the Product fails to conform to the Product Specifications",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n24"
+  },
+  {
+   "id": "q3",
+   "at": "45|the Product fails to conform to the Product Specifications",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n25"
+  },
+  {
+   "id": "q4",
+   "at": "60|materially breaches an obligation under this Agreement and does not cure such breach",
+   "scope": "agreement",
+   "norm": "n41"
+  }
+ ],
+ "end": "82|Hamburg, November"
+}

@@ -48,7 +48,7 @@ def test_english_locale_routes_to_english():
         assert found[0].volume == 410
         assert found[0].page == 113
         assert found[0].reporter == "U.S."
-        assert found[0].coords == (3, 24)
+        assert found[0].coords == (4, 23)
 
 
 def test_german_locale_routes_to_german():

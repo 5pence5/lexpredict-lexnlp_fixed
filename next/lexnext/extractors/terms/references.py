@@ -1,0 +1,859 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
+"""Working out what each citation points at."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, replace
+from itertools import zip_longest
+
+from .labels import letters, number
+from .mentions import ATTACHMENTS, Item, Mention, find_mentions, split_label
+from .model import Clause, Range, ReferenceRelation, ReferenceScope, ReferenceStatus
+from .outline import Outline
+
+_G = r"[\s\xa0]+"
+_O = r"[\s\xa0]*"
+_SELF_AFTER = re.compile(
+    rf"{_O},?{_O}(?:here(?:of|to|in|under|with)\b|(?:above|below)\b|(?:of|to|in|under"
+    rf"|and{_G}of){_G}(?:this|the{_G}present){_G}"
+    r"(?:[A-Z][\w’'-]*[\s\xa0]+){0,6}(?:agreement|contract|deed|lease|licen[cs]e|guarantee"
+    r"|amendment|addendum|schedule|exhibit|annex|appendix|plan|warrant|note|letter|order|terms"
+    r"|section|article|clause|paragraph|part|attachment|confirmation|document|policy|indenture)\b)",
+    re.IGNORECASE,
+)
+_ATTACHED = re.compile(
+    rf"{_O},?{_O}(?:is{_G})?(?:attached|annexed|appended|hereto)\b", re.IGNORECASE
+)
+_MAIN_AFTER = re.compile(
+    rf"{_O},?{_O}(?:hereof\b|of{_G}this{_G}(?:[A-Z][\w’'-]*[\s\xa0]+){{0,6}}"
+    r"(?:agreement|contract|deed|lease|licen[cs]e|guarantee|indenture|terms|policy)\b)",
+    re.IGNORECASE,
+)
+# A full stop ends a name, unless it belongs to "U.S.", "Inc." or the like, and
+# so does "Section 4", which cites something new.
+_CITES = (
+    r"(?!(?:Section|Article|Clause|Paragraph|Schedule|Exhibit|Annex|Appendix|Part)s?"
+    r"[\s\xa0]+[\dIVXA-Z(]\S{0,6}(?![\w]))"
+)
+_NAME_WORD = (
+    r"(?:(?:[A-Z]\.){2,}|(?:Inc|Ltd|Co|Corp|No|St)\.(?=[\s\xa0,)]*[A-Z\d,)])"
+    r"|[A-Z0-9(][\w’'&\-/)]*(?:\.[\w’'&\-/)]+)*)"
+)
+_NAME_GAP = r"(?:[ \t\xa0]+|[ \t\xa0]*\r?\n[ \t\xa0]*(?!\d|[A-Z]\b))"
+_NAME = (
+    rf"{_CITES}(?!\(){_NAME_WORD}"
+    rf"(?:{_NAME_GAP}(?:(?:of|and|for|the|on|in|to"
+    rf"|&){_NAME_GAP}){{0,2}}{_CITES}{_NAME_WORD}){{0,10}}"
+)
+_OTHER_AFTER = re.compile(
+    rf"(?:{_O}\([^()\n]{{1,80}}\))?{_O}"
+    rf"(?:,{_O}as{_G}(?:so{_G})?(?:amended|modified|supplemented|restated)[^,.;\n]{{0,40}},)?,?{_O}"
+    rf"(?P<how>of|to|in|under|and{_G}of){_G}(?P<which>(?:(?:the|that|such|said|each|an?|any|its"
+    rf"|their|certain|applicable|your|our|original|existing|previous|prior|earlier|underlying"
+    rf"|other|another){_G}){{0,3}})(?P<name>{_NAME}|agreement|contract|lease|act|code|statute|deed"
+    rf"|by-?laws|charter|articles{_G}of{_G}(?:association|incorporation)|constitution)"
+)
+_ANOTHER = re.compile(
+    r"\b(?:an?|its|their|original|existing|previous|prior|earlier|underlying|other|another|that)\b"
+)
+_MADE_WITH = re.compile(rf"{_G}(?:dated|made|entered|between|by{_G}and{_G}between)\b")
+_OWNER = re.compile(rf"^(?:{_NAME})[’']s?{_G}(?P<rest>{_NAME})$")
+_LAW = re.compile(
+    r"\b(?:Act|Acts|Code|Law|Laws|Statutes?|Regulations?|Rules?|Constitution|Directive"
+    r"|Ordinance|Treaty|Convention|C\.?F\.?R|U\.?S\.?C|GDPR|CPR|UCC|ERISA|ITAR|EAR|FAR|DFARS"
+    r"|Incoterms|INCOTERMS|GAAP|Order)\b"
+)
+_INSTRUMENT = re.compile(
+    r"\b(?:Agreement|Contract|Lease|Licen[cs]e|Deed|Indenture|Plan|Policy|Note|Warrant"
+    r"|Guarantee|Guaranty|Mortgage|Statement|Certificate|Charter|Articles|By-?laws|Bylaws"
+    r"|Memorandum|Addendum|Amendment|Terms|Conditions|Declaration|Order|Protocol|Schedule"
+    r"|Definitions|Letter|Report|Form)s?(?:\s+(?:of|for|with|on|to|between|dated|No)\b.*"
+    r"|\s*[(\d].*)?$",
+    re.IGNORECASE | re.DOTALL,
+)
+_HOLDER = re.compile(rf"{_G}(?:holders?|years?|periods?|dates?|terms?|amounts?)\b", re.IGNORECASE)
+# "Article 2 GDPR", "section 5 LPA 1925", "Section 2, Companies Act 2006"
+_ACT_AFTER = re.compile(
+    rf"{_O},?{_O}(?P<name>(?:UK{_G}|EU{_G})?GDPR\b|[A-Z]{{2,6}}{_G}(?:19|20)\d\d\b"
+    rf"|(?:[A-Z][\w’'-]*{_G}(?:(?:of|and|the|\([^()\n]{{1,40}}\)){_G}){{0,2}}){{1,8}}"
+    rf"(?:Act|Regulations|Order|Rules){_G}(?:19|20)\d\d\b)"
+)
+_LAW_BEFORE = re.compile(
+    r"(?:\b(?:U\.\s?S\.\s?C\.|U\.?S\.?C\.?|C\.\s?F\.\s?R\.|C\.?F\.?R\.?|USC|CFR|Code|Act"
+    r"|Act of \d{4}|Statutes?|Stat\.|Law|Laws|Regulations?|Rev\.|Ann\.|Title \d+|GDPR|FAR|DFARS"
+    r"|Regulation S-K|S-K)|\bAct,?\s+\d{4})[\s,]*(?:at\s+|\()?$"
+)
+_LAW_AFTER = re.compile(
+    r"[\s\xa0]*(?:,[\s\xa0]*)?(?:\([^()]{1,30}\)[\s\xa0]*)?(?:et\.?[\s\xa0]+seq"
+    r"|of[\s\xa0]+Title[\s\xa0]+\d|U\.?S\.?C|C\.?F\.?R)",
+    re.IGNORECASE,
+)
+_RELATIONS: tuple[tuple[ReferenceRelation, re.Pattern[str]], ...] = (
+    (
+        "notwithstanding",
+        re.compile(
+            r"\b(?:notwithstanding|despite|in spite of|irrespective of"
+            r"|regardless of)\b[^.;:]{0,80}$",
+            re.I,
+        ),
+    ),
+    (
+        "subject_to",
+        re.compile(
+            r"\b(?:subject(?:\s+(?:always|only|in\s+all\s+cases))?\s+to"
+            r"|except\s+as\s+(?:otherwise\s+)?(?:provided|set\s+(?:forth|out)|specified"
+            r"|permitted|stated)\s+(?:in|by|under)|save\s+as\s+(?:provided|set\s+out)\s+in"
+            r"|without\s+prejudice\s+to|without\s+limiting)\b[^.;:]{0,60}$",
+            re.I,
+        ),
+    ),
+    (
+        "breach_of",
+        re.compile(
+            r"\b(?:breach(?:es|ed)?|violat(?:ion|ions|e|es|ed)|default|failure\s+to\s+comply"
+            r"|contravention|non-?compliance)\b(?:\s+(?:of|under|with|by\s+\w+))[^.;:]{0,50}$"
+            r"|\b(?:breach|violat|contraven)(?:es|ed|e|ing)?\s+(?:any\s+(?:part\s+)?of\s+"
+            r"|the\s+)?$",
+            re.I,
+        ),
+    ),
+    (
+        "defined_in",
+        re.compile(
+            r"\b(?:defined|meanings?\s+(?:\w+\s+){0,6}(?:in|by|to\s+(?:it|such\s+term"
+            r"|that\s+term|them|the\s+term|this\s+term)\s+in))\b[^.;:]{0,30}$",
+            re.I,
+        ),
+    ),
+)
+
+
+# One of these is in everything the patterns above can match.
+_HINTS = (
+    *("withstand", "despite", "spite", "respect", "regard", "subject", "except", "save", "without"),
+    *("breach", "violat", "default", "fail", "contraven", "complian", "defin", "meaning"),
+)
+
+
+@dataclass(slots=True)
+class Resolution:
+    """What a label turned out to name."""
+
+    status: ReferenceStatus
+    clauses: list[Clause]
+    confidence: float = 1.0
+
+
+@dataclass(slots=True)
+class Resolved:
+    """A reference before it has an id."""
+
+    start: int
+    end: int
+    mention: Range
+    keyword: str
+    label: str
+    scope: ReferenceScope
+    status: ReferenceStatus
+    targets: tuple[str, ...] = ()
+    term: Range | None = None  # "Plants" in "clause (i) of the definition of Plants"
+    clause: str | None = None
+    relation: ReferenceRelation = "refers_to"
+    this: bool = False
+    title: Range | None = None
+    instrument: str = ""
+    within: int | None = (
+        None  # index of the reference to the container, "Schedule 2" in "paragraph 3 of Schedule 2"
+    )
+    confidence: float = 1.0
+
+
+class Resolver:
+    """Finds the clause a label names. Build one per outline and reuse it."""
+
+    def __init__(self, outline: Outline) -> None:
+        self.outline = outline
+        # What a number means to one clause does not change from line to line.
+        self.known: dict[tuple[str, str, str | None, bool], Resolution] = {}
+        # Numbers that a PDF tore off their text say where nothing is.
+        self.hollow = _hollow(outline.clauses)
+        self.articles = any(c.kind == "article" for c in outline.clauses)
+        self.boxes: dict[str | None, dict[tuple[int, ...], list[Clause]]] = {}
+        self.attachments: dict[str, list[Clause]] = {}
+        self.parts: list[Clause] = []
+        self.added: dict[tuple[str | None, str], Clause] = {}  # "2A", by attachment and number
+        self.box_of: dict[str, str | None] = {}
+        for clause in outline.clauses:
+            box = outline.container(clause)
+            self.box_of[clause.id] = box.id if box else None
+            if clause.kind == "attachment":
+                self.attachments.setdefault(_key(clause.full), []).append(clause)
+            elif clause.kind == "part":
+                self.parts.append(clause)
+            elif clause.number and not clause.marks and re.search(r"\d[A-Z]", clause.full):
+                self.added.setdefault((self.box_of[clause.id], clause.full), clause)
+            elif clause.number and not clause.marks:
+                self.boxes.setdefault(self.box_of[clause.id], {}).setdefault(
+                    clause.number, []
+                ).append(clause)
+
+    # --- attachments ---------------------------------------------------------
+
+    def attachment(self, keyword: str, label: str, at: int = 0) -> Resolution:
+        """Find "Schedule 2", also when it is printed as "SCHEDULE II"."""
+        want = _key(f"{keyword} {label}")
+        found = self.attachments.get(want, [])
+        if not found and not label:
+            found = [
+                c for k, group in self.attachments.items() if k.startswith(keyword) for c in group
+            ]
+        if not found:
+            # "Exhibit 2" for an attachment printed as "EXHIBIT II".
+            value = number(label) or number(label.upper())
+            for key, group in self.attachments.items():
+                word, _, ident = key.partition(" ")
+                if word == keyword and value is not None and number(ident.upper()) == value:
+                    found = group
+        if not found and "(" in label:
+            head, marks = split_label(label)
+            base = self.attachment(keyword, head, at)
+            if base.clauses:
+                return self._descend(base.clauses, marks)
+        if found:
+            here = {c.id for c in self.outline.chain(self.outline.at(at))}
+            near = [c for c in found if c.parent is not None and c.parent in here]
+            if not label:
+                near = [c for c in found if c.id in here] or near
+            return Resolution(
+                "resolved", [_largest(near or found)], 1.0 if len(found) == 1 else 0.8
+            )
+        if any(_key(name) == want for name, _ in self.outline.listed):
+            return Resolution("listed", [], 0.9)
+        return Resolution("missing", [])
+
+    # --- numbered clauses ----------------------------------------------------
+
+    def numbered(
+        self,
+        keyword: str,
+        label: str,
+        at: int,
+        box: Clause | None,
+        *,
+        only: bool = False,
+        main: bool = False,
+    ) -> Resolution:
+        """Find "5.1(b)" as seen from position ``at``; look in ``box`` first.
+
+        ``main`` says that it belongs to the body, whatever attachment cites it.
+        """
+        head, marks = split_label(label)
+        if not head:
+            return self.bracketed(marks, at, box if only else None)
+        if re.fullmatch(r"[\d.]*\d[A-Z][\d.]*", head) and (
+            added := self.added.get((box.id if box and (only or not main) else None, head))
+            or (None if only else self.added.get((None, head)))
+        ):
+            return self._descend([added], marks)
+        num = number(head)
+        suffix = ""
+        if num is None and (m := re.fullmatch(r"([\d.]+)([A-Z])", head)):
+            num, suffix = number(m[1]), m[2]
+        if num is None:
+            value = letters(head)
+            return (
+                self.bracketed((head, *marks), at, box if only else None)
+                if value
+                else Resolution("missing", [])
+            )
+        order = [box.id if box else None]
+        if not only and None not in order:
+            order.append(None)
+            if (
+                main or keyword == "clause"
+            ):  # UK drafting: clauses are in the body, paragraphs in schedules
+                order.reverse()
+        for rank, name in enumerate(order):
+            found = [
+                c
+                for c in self.boxes.get(name, {}).get(num, [])
+                if not suffix or c.label.endswith(suffix)
+            ]
+            if box is not None and box.kind == "part" and only:
+                found = [c for c in found if box in self.outline.chain(c)]
+            if found:
+                pick, sure = self._choose(found, keyword, at)
+                result = self._descend(pick, marks)
+                if result.status == "resolved" and result.clauses[0].id in self.hollow:
+                    result.status = "partial"
+                    result.confidence *= 0.3
+                result.confidence *= (1.0 if sure else 0.7) * (0.8 if rank else 1.0)
+                return result
+        if len(num) == 1 and not marks and not only and keyword in {"article", "section", "clause"}:
+            # No number stands above 4.1 to 4.4, so "Article 4" means all of them.
+            inside = [
+                c
+                for (n, group) in self.boxes.get(order[0], {}).items()
+                if len(n) == 2 and n[0] == num[0]
+                for c in group
+            ]
+            if inside:
+                return Resolution("resolved", sorted(inside, key=lambda c: c.start), 0.8)
+        if only and box is not None and box.kind != "part":
+            nested = [
+                c
+                for c in self.outline.clauses
+                if c.number == num and not c.marks and box in self.outline.chain(c)
+            ]
+            if nested:
+                return self._descend([_largest(nested)], marks)
+        return Resolution("missing", [])
+
+    def _choose(self, found: list[Clause], keyword: str, at: int) -> tuple[list[Clause], bool]:
+        if len(found) > 1:
+            typed = [c for c in found if (c.kind == "article") == (keyword == "article")]
+            found = typed or found
+        if keyword == "article" and self.articles and found[0].kind != "article":
+            return found[:1], False  # its articles are numbered, and this is something else
+        if len(found) > 1:
+            # A numbered list inside a clause is not what "Section 2" means.
+            main = [c for c in found if not self._inside_clause(c)]
+            found = main or found
+        if len(found) > 1:
+            named = [c for c in found if c.label.lower().startswith(keyword)]
+            found = named or found
+        if len(found) > 1:
+            # Numbering that restarts in each article: the nearest shared parent wins.
+            here = {c.id for c in self.outline.chain(self.outline.at(at))}
+            scored = sorted(
+                found,
+                key=lambda c: (
+                    -sum(a.id in here for a in self.outline.chain(c)),
+                    len(self.outline.chain(c)),
+                    c.start - c.end,
+                ),
+            )
+            best = sum(a.id in here for a in self.outline.chain(scored[0]))
+            next_ = sum(a.id in here for a in self.outline.chain(scored[1]))
+            sure = best > next_ or len(self.outline.chain(scored[0])) < len(
+                self.outline.chain(scored[1])
+            )
+            return [scored[0]], sure
+        return found, True
+
+    def _inside_clause(self, clause: Clause) -> bool:
+        above = self.outline.by_id.get(clause.parent or "")
+        while above is not None and above.kind == "clause":
+            if above.marks or above.number != clause.number[: len(above.number)]:
+                return True
+            above = self.outline.by_id.get(above.parent or "")
+        return False
+
+    def _descend(self, bases: list[Clause], marks: Sequence[str]) -> Resolution:
+        """Follow "(b)(ii)" down from a clause."""
+        here = bases
+        for depth, mark in enumerate(marks):
+            step: list[Clause] = []
+            for form in (mark, mark.swapcase()):  # cited as "9(a)", printed as "A."
+                for clause in here:
+                    step += [
+                        c for c in self.outline.children.get(clause.id, []) if _mark_is(c, form)
+                    ]
+                if step:
+                    break
+            if not step:
+                step = [c for clause in here for c in self._below(clause) if _mark_is(c, mark)]
+                shallow = min((len(self.outline.chain(c)) for c in step), default=0)
+                step = [c for c in step if len(self.outline.chain(c)) == shallow]
+            if not step:
+                return Resolution("partial", here[:1], 0.6 if depth else 0.5)
+            here = step
+        return Resolution("resolved", [here[0]], 1.0 if len(here) == 1 else 0.7)
+
+    def _below(self, clause: Clause) -> Iterable[Clause]:
+        stack = list(reversed(self.outline.children.get(clause.id, [])))
+        while stack:
+            here = stack.pop()
+            yield here
+            stack.extend(reversed(self.outline.children.get(here.id, [])))
+
+    def bracketed(self, marks: Sequence[str], at: int, within: Clause | None = None) -> Resolution:
+        """Find "clause (ii) above" by looking outwards from where it is written."""
+        if within is not None:
+            return self._descend([within], marks) if marks else Resolution("resolved", [within])
+        for level in [*self.outline.chain(self.outline.at(at)), None]:
+            kids = self.outline.children.get(level.id if level else None, [])
+            hits = [c for c in kids if _mark_is(c, marks[0])]
+            if hits:
+                # Of two lists in one clause, the nearest before the citation wins.
+                hits.sort(key=lambda c: (c.start > at, abs(at - c.start)))
+                result = self._descend(hits[:1], marks[1:])
+                result.confidence *= 0.9 if len(hits) == 1 else 0.7
+                return result
+        return Resolution("missing", [])
+
+    def part(self, label: str, box: Clause | None, *, only: bool = False) -> Resolution:
+        """Find "Part A", first in the attachment ``box``."""
+        found = [c for c in self.parts if _key(c.full) == _key(f"part {label}")]
+        near = [c for c in found if box is not None and box in self.outline.chain(c)]
+        found = near or ([] if box is not None and box.kind == "attachment" and only else found)
+        return (
+            Resolution("resolved", [found[0]], 1.0 if len(found) == 1 else 0.6)
+            if found
+            else Resolution("missing", [])
+        )
+
+
+def _hollow(clauses: Sequence[Clause]) -> frozenset[str]:
+    """Clauses in a run of five or more numbers with no text between them."""
+    out: set[str] = set()
+    run: list[str] = []
+    for here, after in zip_longest(clauses, clauses[1:]):
+        if (
+            here.number
+            and not here.marks
+            and after is not None
+            and after.start - here.label_end < 6
+        ):
+            run.append(here.id)
+            continue
+        if len(run) >= 4:
+            out |= {*run, here.id}
+        run = []
+    return frozenset(out)
+
+
+def _key(name: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^\w. ()-]", "", name)).strip().lower()
+
+
+def _largest(found: list[Clause]) -> Clause:
+    return max(found, key=lambda c: c.end - c.start)
+
+
+def _mark_is(clause: Clause, mark: str) -> bool:
+    if clause.marks:
+        return clause.marks[-1] == mark
+    return (
+        bool(clause.number)
+        and mark.isdigit()
+        and clause.number[-1] == int(mark)
+        and "." not in clause.label
+    )
+
+
+def resolve_label(label: str, clauses: Iterable[Clause], *, at: int = 0) -> Clause | None:
+    """Find the clause that "Section 5.1(b)" or "paragraph 3 of Schedule 2" names.
+
+    Works on the clauses of any document, so an amendment can be resolved
+    against the contract it changes. ``at`` is the position it is cited from,
+    which only matters for labels such as "clause (ii)".
+    """
+    outline = Outline(list(clauses))
+    if not re.match(r"\s*[A-Za-z]{2}", label):
+        label = f"Section {label.strip()}"
+    mentions = [m for m in find_mentions(label) if m.items and not m.outer]
+    if not mentions:
+        return None
+    result = _resolve(Resolver(outline), mentions[0], mentions[0].items[0], at)
+    return result.clauses[0] if result.status == "resolved" and result.clauses else None
+
+
+def _outer(resolver: Resolver, mention: Mention, at: int) -> Resolution:
+    """Find the provision a citation sits in: "Schedule 2" or "this Section"."""
+    if mention.items:
+        return _resolve(resolver, mention, mention.items[0], at)
+    target = (
+        _enclosing(resolver.outline, resolver.outline.at(at), mention.keyword)
+        if mention.bare
+        else None
+    )
+    return Resolution("resolved", [target], 0.9) if target else Resolution("missing", [])
+
+
+def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resolution:
+    outline = resolver.outline
+    here = outline.at(at)
+    box = outline.container(here)
+    if mention.keyword in ATTACHMENTS:
+        if mention.container is not None and mention.container.keyword in ATTACHMENTS:
+            outer = _outer(resolver, mention.container, at)
+            if outer.clauses:
+                want = _key(f"{mention.keyword} {item.label}")
+                inner = [
+                    c
+                    for c in resolver.attachments.get(want, [])
+                    if outer.clauses[0] in outline.chain(c)
+                ]
+                if inner:
+                    return Resolution("resolved", [inner[0]])
+        return resolver.attachment(mention.keyword, item.label, at)
+    if mention.container is not None:
+        outer = _outer(resolver, mention.container, at)
+        if not outer.clauses:
+            return Resolution(
+                outer.status if outer.status in {"listed", "missing"} else "missing",
+                [],
+                outer.confidence,
+            )
+        base = outer.clauses[0]
+        if mention.keyword == "part":
+            return resolver.part(item.label, base, only=True)
+        head, marks = split_label(item.label)
+        if not head:
+            return resolver.bracketed(marks, at, base)
+        if base.kind in {"attachment", "part"}:
+            owner = base if base.kind == "attachment" else outline.container(base)
+            if base.kind == "part" or owner is None:
+                num = number(head)
+                inside = [
+                    c for c in resolver._below(base) if num and c.number == num and not c.marks
+                ]
+                return resolver._descend(inside[:1], marks) if inside else Resolution("missing", [])
+            return resolver.numbered(mention.keyword, item.label, at, owner, only=True)
+        num = number(head)
+        inside = [
+            c
+            for c in resolver._below(base)
+            if num and not c.marks and (c.number == num or (len(num) == 1 and c.number[-1:] == num))
+        ]
+        if inside:
+            return resolver._descend(inside[:1], marks)
+        return resolver.numbered(mention.keyword, item.label, at, box)
+    if mention.keyword == "part":
+        return resolver.part(item.label, box)
+    main = mention.main and box is not None and not _is_form(outline, box)
+    return resolver.numbered(mention.keyword, item.label, at, box, main=main)
+
+
+def _is_form(outline: Outline, box: Clause) -> bool:
+    """Whether an attachment is an agreement of its own, so that "this Agreement" means itself."""
+    return bool(_FORM.search(outline.text, box.start, min(box.end, box.start + 400)))
+
+
+def _opens_line(text: str, pos: int) -> bool:
+    while pos and text[pos - 1] in " \t\xa0\r":
+        pos -= 1
+    return pos == 0 or text[pos - 1] in "\n\f"
+
+
+def _is_filing(text: str, mention: Mention) -> bool:
+    """Whether this is the "Exhibit 10.1" a filing system printed above the title."""
+    return (
+        mention.keyword == "exhibit"
+        and len(text[: min(mention.start, 2000)].strip()) < 200
+        and mention.start < 2000
+        and _opens_line(text, mention.start)
+        and not re.search(
+            r"\b(?:in|to|as|of|see)\s*$", text[max(0, mention.start - 20) : mention.start]
+        )
+    )
+
+
+_STRUCTURE = re.compile(
+    r"(?:Section|Article|Clause|Paragraph|Schedule|Exhibit|Annex|Appendix|Part|Attachment"
+    r"|Recital|Definition|Preamble)s?\b",
+    re.I,
+)
+_FORM = re.compile(
+    r"\b(?:FORM\s+OF|Form\s+of|AGREEMENT|CONTRACT|DEED|LEASE|GUARANT(?:EE|Y)|INDENTURE"
+    r"|This\s+(?:[A-Z][\w-]*\s+){0,4}(?:Agreement|Contract|Deed|Lease|Guarantee)"
+    r"\s+(?:is\s+)?(?:made|dated|entered))\b"
+)
+_FORMS = re.compile(r"Schedule\s+(?:13[DGE]\b|14[A-FN]\b|TO\b|K-1\b)")
+
+
+def _is_title(text: str, mention: Mention) -> bool:
+    """Whether this is a heading such as "Section B: The Services", not a citation."""
+    single = len(mention.items) == 1
+    if (
+        single
+        and mention.keyword in ATTACHMENTS
+        and re.match(r":\s+[A-Z]", text[mention.end : mention.end + 4])
+    ):
+        return (
+            re.search(
+                r"(?:[.:;]|\n|[A-Z][\w’'-]*)\s*$", text[max(0, mention.start - 30) : mention.start]
+            )
+            is not None
+        )
+    letter = single and mention.items[0].label.isalpha()
+    return (
+        letter and text[mention.end : mention.end + 1] == ":" and _opens_line(text, mention.start)
+    )
+
+
+def _scope(
+    text: str, mention: Mention, own: frozenset[str], foreign: frozenset[str]
+) -> tuple[ReferenceScope, str]:
+    """Whether a citation is to this contract, from the words around it."""
+    if mention.this:
+        return "internal", ""
+    if m := _FORMS.match(text, mention.start):
+        return "external", m[0]
+    after = text[mention.end : mention.end + 260]
+    mention.main = _MAIN_AFTER.match(after) is not None
+    if _SELF_AFTER.match(after) or _ATTACHED.match(after):
+        return "internal", ""
+    if re.match(r"[\s\xa0]*,?[\s\xa0]*there(?:of|to|in|under)\b", after) or (
+        mention.items and re.search(r"\d-\d{3}", mention.items[0].label)
+    ):
+        return "external", ""
+    if mention.keyword not in ATTACHMENTS and (m := _ACT_AFTER.match(after)):
+        return "external", " ".join(m["name"].split())
+    before = text[max(0, mention.start - 60) : mention.start]
+    if m := _LAW_BEFORE.search(before):
+        return "external", m[0].strip(" ,(")
+    if mention.keyword not in ATTACHMENTS and (m := _LAW_AFTER.match(after)):
+        return "external", m[0].strip()
+    if m := re.search(
+        r"\b(?P<name>(?:[A-Z][\w-]*\s+){0,5}(?:Agreement|Lease|Plan|Contract|Indenture|Deed"
+        r"|Policy))[’']s?\s+$|\b(?P<other>(?:[A-Z][\w-]*\s+){1,5}(?:Agreement|Lease|Plan"
+        r"|Contract|Indenture|Deed)),?\s+$",
+        before,
+    ):
+        name = m["name"] or m["other"]
+        if " ".join(name.split()).lower() in foreign:
+            return "external", name
+    if m := _OTHER_AFTER.match(after):
+        name = m["name"].strip(" .,)")
+        if owner := _OWNER.match(name):
+            name = owner["rest"]
+        low = " ".join(name.lower().split())
+        behind = after[m.end() :]
+        if name.islower():
+            if _ANOTHER.search(m["which"]) or _MADE_WITH.match(behind):
+                return "external", name
+        elif low in own and re.match(rf"{_G}dated\b", behind) and "the" not in m["which"]:
+            return "external", name
+        if low in own:
+            return "internal", ""
+        if low in foreign:
+            return "external", name
+        if _LAW.search(name):
+            return "external", name
+        if not name[0].isupper() or _STRUCTURE.match(name):
+            return ("external", name) if name.islower() and low != "agreement" else ("unknown", "")
+        direct = m["how"].endswith("of") or mention.keyword in ATTACHMENTS
+        if not direct or _HOLDER.match(behind):
+            return "unknown", ""
+        titled = re.search(r"\b(?:the|that|such|said)\b", m["which"])
+        short = re.fullmatch(r"[A-Z]{2,6}", name)
+        far = titled and (" " in name or short or mention.keyword in ATTACHMENTS)
+        if _INSTRUMENT.search(name) or far:
+            return "external", name
+        return "unknown", name if titled else ""
+    return "unknown", ""
+
+
+def resolve_mentions(
+    text: str,
+    mentions: Sequence[Mention],
+    outline: Outline,
+    own: frozenset[str] = frozenset(),
+    foreign: frozenset[str] = frozenset(),
+) -> list[Resolved]:
+    """Resolve every citation.
+
+    ``own`` and ``foreign`` are lower-case names of documents: the first are
+    names for this contract, the second are defined names of other documents.
+    """
+    resolver = Resolver(outline)
+    titles = {start for start, _ in outline.titles}
+    mentions = [
+        m
+        for m in mentions
+        if m.start not in titles and not _is_filing(text, m) and not _is_title(text, m)
+    ]
+    kept = {id(m) for m in mentions}
+    for mention in mentions:
+        box = mention.container
+        if box is not None and not box.silent and id(box) not in kept:
+            mention.container = None
+    scopes = _scopes(text, mentions, own, foreign)
+    highest = max((c.number[0] for c in outline.clauses if c.number and not c.marks), default=0)
+    out: list[Resolved] = []
+    for mention in mentions:
+        here = outline.at(mention.start)
+        blank = Resolved(
+            mention.start,
+            mention.end,
+            mention=(mention.start, mention.end),
+            keyword=mention.keyword,
+            label="",
+            scope="internal",
+            status="blank",
+            clause=here.id if here else None,
+            relation=_relation(text, mention.start),
+            this=mention.this,
+        )
+        if mention.blank:
+            out.append(blank)
+        elif mention.bare:
+            if target := _enclosing(outline, here, mention.keyword):
+                found = replace(blank, status="resolved", targets=(target.id,), confidence=0.9)
+                out.append(found)
+        else:
+            scope, instrument = scopes[id(mention)]
+            for item in mention.items:
+                filled = _fill(resolver, mention, item, blank, scope, highest)
+                if scope == "unknown" and instrument:  # "Section 3 of the Lender"
+                    filled.confidence = round(filled.confidence * 0.7, 3)
+                if item.until and out and out[-1].mention == blank.mention:
+                    filled.targets = _between(outline, out[-1].targets, filled.targets)
+                if filled.scope == "external":
+                    filled.instrument = instrument
+                out.append(filled)
+    _tie_containers(out, mentions)
+    return out
+
+
+def _scopes(
+    text: str, mentions: Sequence[Mention], own: frozenset[str], foreign: frozenset[str]
+) -> dict[int, tuple[ReferenceScope, str]]:
+    """Decide for each mention, by ``id``, whether it cites this contract or another text."""
+    scopes: dict[int, tuple[ReferenceScope, str]] = {}
+    for mention in reversed(mentions):
+        scope = _scope(text, mention, own, foreign)
+        box = mention.container
+        if box is not None and id(box) in scopes and box.start > mention.start:
+            outer = scopes[id(box)]
+            if scope[0] != "external" and outer[0] != "unknown":
+                scope = outer
+        scopes[id(mention)] = scope
+    for mention in mentions:
+        box = mention.container
+        unknown = scopes[id(mention)][0] == "unknown"
+        if box is not None and box.start < mention.start and unknown:
+            scopes[id(mention)] = scopes[id(box)]
+    # A list shares what follows it: "Section 2 and Section 3 of the Lease".
+    for i in range(len(mentions) - 2, -1, -1):
+        before, after = mentions[i], mentions[i + 1]
+        if (
+            scopes[id(before)][0] == "unknown"
+            and scopes[id(after)][0] == "external"
+            and re.fullmatch(r"[\s,]*(?:and|or|and/or)?[\s,]*", text[before.end : after.start])
+        ):
+            scopes[id(before)] = scopes[id(after)]
+    return scopes
+
+
+def _fill(
+    resolver: Resolver,
+    mention: Mention,
+    item: Item,
+    blank: Resolved,
+    scope: ReferenceScope,
+    highest: int,
+) -> Resolved:
+    """Resolve one label of a mention. ``highest`` is the last clause number of the contract."""
+    if scope == "external":
+        result = Resolution("external", [])
+    else:
+        plain = mention.container is None and item.label[:1] != "("
+        at = (mention.keyword, item.label, blank.clause, mention.main)
+        found = resolver.known.get(at) if plain else None
+        result = found or _resolve(resolver, mention, item, mention.start)
+        if plain:
+            resolver.known[at] = result
+    status = result.status
+    targets = tuple(c.id for c in result.clauses)
+    if mention.of_term is not None:
+        status, targets = "partial", ()
+    elif scope == "unknown":
+        scope = "internal"
+        known = status in {"resolved", "partial", "listed"}
+        if not (known or mention.keyword in ATTACHMENTS or mention.outer):
+            head = split_label(item.label)[0]
+            value = number(re.sub(r"[A-Z]$", "", head)) if head else None
+            far = value is not None and value[0] > max(highest + 10, 30)
+            if mention.keyword in {"rule", "item"} or far:
+                scope = status = "external"
+    if mention.keyword == "rule" and status != "resolved":
+        scope, status, targets = "external", "external", ()
+    return replace(
+        blank,
+        start=item.start,
+        end=item.end,
+        label=_full_label(mention, item, result, scope),
+        scope=scope,
+        status=status,
+        targets=targets,
+        term=mention.of_term,
+        title=item.title,
+        confidence=round(result.confidence, 3),
+    )
+
+
+def _tie_containers(found: list[Resolved], mentions: Sequence[Mention]) -> None:
+    """Point "paragraph 3" in "paragraph 3 of Schedule 2" at the reference to the schedule."""
+    first: dict[Range, int] = {}
+    for i, r in enumerate(found):
+        first.setdefault(r.mention, i)
+    boxes = {
+        (m.start, m.end): (m.container.start, m.container.end)
+        for m in mentions
+        if m.container is not None
+    }
+    for r in found:
+        if r.mention in boxes:
+            r.within = first.get(boxes[r.mention])
+
+
+def _full_label(mention: Mention, item: Item, result: Resolution, scope: ReferenceScope) -> str:
+    if mention.keyword in ATTACHMENTS or mention.keyword == "part":
+        return f"{mention.keyword.capitalize()} {item.label}"
+    if (
+        item.label.startswith("(")
+        and result.status == "resolved"
+        and result.clauses
+        and scope != "external"
+    ):
+        return result.clauses[0].full
+    return item.label
+
+
+def _between(outline: Outline, first: tuple[str, ...], last: tuple[str, ...]) -> tuple[str, ...]:
+    """Everything from the start to the end of "3 to 7", when both are siblings."""
+    if len(first) != 1 or len(last) != 1:
+        return last
+    a, b = outline.by_id[first[0]], outline.by_id[last[0]]
+    if a.parent != b.parent or a.start >= b.start:
+        return last
+    return tuple(c.id for c in outline.children[a.parent] if a.start < c.start <= b.start)
+
+
+def _relation(text: str, pos: int) -> ReferenceRelation:
+    before = text[max(0, pos - 110) : pos]
+    low = before.lower()
+    if not any(hint in low for hint in _HINTS):
+        return "refers_to"
+    for name, pattern in _RELATIONS:
+        if pattern.search(before):
+            return name
+    return "refers_to"
+
+
+def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | None:
+    """Find what "this Section" means where it is written."""
+    chain = outline.chain(here)
+    if keyword in ATTACHMENTS or keyword == "part":
+        return next(
+            (
+                c
+                for c in chain
+                if c.kind in {"attachment", "part"} and c.full.lower().startswith(keyword)
+            ),
+            None,
+        )
+    if keyword == "article":
+        return next((c for c in chain if c.kind == "article"), None)
+    if keyword in {"section", "clause"}:
+        numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
+        return numbered[0] if numbered else None
+    if keyword == "paragraph":
+        return next((c for c in chain if c.kind == "clause"), None)
+    return None

@@ -41,7 +41,7 @@ class TestPtDurations(TestCase):
         self.assertEqual(1, len(ants))
         ant = ants[0]
         self.assertTrue(ant.is_complex)
-        self.assertEqual("month", ant.duration_type_en)  # last unit
+        self.assertEqual("day", ant.duration_type_en)  # the amount is in days
         # 2*365 + 6*30 = 730 + 180 = 910
         self.assertEqual(Decimal("910"), ant.duration_days)
 

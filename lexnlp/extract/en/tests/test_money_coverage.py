@@ -22,7 +22,7 @@ def test_get_money_list_returns_amounts():
 
 def test_get_money_list_with_sources():
     actual = get_money_list("The cost is $25.50.", return_sources=True)
-    assert actual == [(Decimal("25.50"), "USD", "cost is $25.50")]
+    assert actual == [(Decimal("25.50"), "USD", "$25.50")]
     assert actual == list(get_money("The cost is $25.50.", return_sources=True))
 
 
@@ -40,12 +40,9 @@ def test_get_money_annotation_list_returns_annotations():
     annotation = actual[0]
     assert annotation.amount == Decimal("25.50")
     assert annotation.currency == "USD"
-    # (3, 19) includes the trailing "." exactly as the ``$``-prefix branch does
-    # for "The fee is $25.50." -- ``.text`` strips it either way. The old (3, 18)
-    # was an artifact of the trigger branch's narrow number pattern, which could
-    # not consume the trailing \W and truncated grouped amounts as a result.
-    assert annotation.coords == (3, 19)
-    assert annotation.text == "cost is $25.50"
+    assert annotation.coords == (12, 18)
+    assert text[slice(*annotation.coords)] == annotation.text
+    assert annotation.text == "$25.50"
 
 
 def test_get_money_annotation_list_empty_without_match():

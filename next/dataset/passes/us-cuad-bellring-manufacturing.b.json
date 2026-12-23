@@ -1,0 +1,753 @@
+{
+ "end": "65|IN WITNESS",
+ "notes": "Only wording that is in force after the amendment is labelled for norms and definitions; the superseded 'previously read' quotes are not. Quoted index entries (viii) and (xi) are not clauses.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "8|1.",
+   "heading": "Term"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2.",
+   "heading": "BASIC TERMS"
+  },
+  {
+   "id": "c2a",
+   "label": "2.a",
+   "at": "11|a.",
+   "parent": "c2"
+  },
+  {
+   "id": "c2b",
+   "label": "2.b",
+   "at": "13|b.",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "14|3. PRODUCTION",
+   "heading": "PRODUCTION OF PRODUCT"
+  },
+  {
+   "id": "c3a",
+   "label": "3.a",
+   "at": "15|a.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3b",
+   "label": "3.b",
+   "at": "20|b.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3c",
+   "label": "3.c",
+   "at": "21|c.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3d",
+   "label": "3.d",
+   "at": "25|d.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3e",
+   "label": "3.e",
+   "at": "29|e.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3f",
+   "label": "3.f",
+   "at": "33|f.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3g",
+   "label": "3.g",
+   "at": "34|g.",
+   "parent": "c3"
+  },
+  {
+   "id": "c3h",
+   "label": "3.h",
+   "at": "39|h.",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "43|4.",
+   "heading": "Section 3 DELIVER, PRICING, BILLING AND PAYMENT"
+  },
+  {
+   "id": "c4a",
+   "label": "4.a",
+   "at": "44|a.",
+   "parent": "c4"
+  },
+  {
+   "id": "c4b",
+   "label": "4.b",
+   "at": "48|b.",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "51|5.",
+   "heading": "Schedule A-l"
+  },
+  {
+   "id": "cSA1",
+   "label": "Schedule A-1",
+   "at": "52|Schedule A-1",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "56|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "61|7.",
+   "heading": "Schedule C-l"
+  },
+  {
+   "id": "cSC1",
+   "label": "Schedule C-1",
+   "at": "62|Schedule C-1",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "64|8."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Stremick's Heritage Foods, LLC",
+   "kind": "company",
+   "role": "Heritage",
+   "aliases": [
+    "Heritage",
+    "HERITAGE",
+    "STREMICKS HERITAGE FOODS, LLC"
+   ],
+   "at": "2|Stremick's Heritage Foods, LLC"
+  },
+  {
+   "id": "p2",
+   "name": "Premier Nutrition Corporation",
+   "kind": "company",
+   "role": "Premier",
+   "aliases": [
+    "Premier",
+    "PREMIER",
+    "PREMIER NUTRITION CORPORATION"
+   ],
+   "at": "2|Premier Nutrition Corporation"
+  },
+  {
+   "id": "p3",
+   "name": "Jasper Products, LLC",
+   "kind": "company",
+   "aliases": [
+    "Jasper"
+   ],
+   "at": "65|Jasper Products, LLC",
+   "note": "Heritage's subsidiary; signs 'as and for' and is named as producing and delivering."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Second Amendment",
+   "meaning": "2#1|Second Amendment"
+  },
+  {
+   "id": "d2",
+   "term": "2#2|Heritage",
+   "meaning": "2|Stremick's Heritage Foods, LLC",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "2#2|Premier",
+   "meaning": "2|Premier Nutrition Corporation",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2|Second Amendment Effective Date",
+   "meaning": "2|October 1, 2018"
+  },
+  {
+   "id": "d5",
+   "term": "2#2|Agreement",
+   "meaning": "2|Manufacturing Agreement between Heritage and Premier dated July 1, 2017"
+  },
+  {
+   "id": "d6",
+   "term": "3|Party",
+   "meaning": "3|Heritage and Premier"
+  },
+  {
+   "id": "d7",
+   "term": "3|Parties",
+   "meaning": "3|Heritage and Premier"
+  },
+  {
+   "id": "d8",
+   "term": "6|Bottled Products",
+   "meaning": "6|Products packaged in aseptic plastic bottles"
+  },
+  {
+   "id": "d9",
+   "term": "19|Products",
+   "meaning": "19|products described on Schedule A >> from time to time"
+  },
+  {
+   "id": "d10",
+   "term": "19|Unit",
+   "meaning": "19|individual unit of Product"
+  },
+  {
+   "id": "d11",
+   "term": "19|Facilities",
+   "meaning": "19|Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities"
+  },
+  {
+   "id": "d12",
+   "term": "20|Tetra Units",
+   "meaning": "20#1|Units"
+  },
+  {
+   "id": "d13",
+   "term": "42|Specifications",
+   "meaning": "42|specifications supplied to Heritage >> by Premier in writing"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "19|except that, notwithstanding anything herein to the contrary, [***]"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "24|provided Heritage has the capacity and the ability to produce such additional quantities of Products"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2018-10-01",
+   "role": "effective",
+   "at": "2|October 1, 2018"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2017-07-01",
+   "role": "other",
+   "at": "2|July 1, 2017",
+   "note": "Date of the amended Agreement."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2021-12-31",
+   "role": "expiry",
+   "at": "8|December 31, 2021"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": "17|9/20/2019",
+   "note": "Filing source stamp."
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": "36|9/20/2019",
+   "note": "Filing source stamp."
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": "55|9/20/2019",
+   "note": "Filing source stamp."
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": "67|9/20/2019",
+   "note": "Filing source stamp."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": "24|Term",
+   "at": "24|During the Term"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "price",
+   "at": "51|[***] as set forth in the relevant Schedule C or Schedule C-1"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|produce the products >> Jasper's facilities (the \"Facilities\")",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "19|be amended by the Parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Amending the product schedules."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "24|shall have the right",
+   "action": "24|to order from Heritage quantities of Products in in excess of [***]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "24|agrees to",
+   "action": "24|produce such additional quantities per the pricing and terms on Schedule C",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "42#1|shall",
+   "action": "42|conform to the specifications >> Schedule A-1",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|be modified by Premier in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Modifying the specification schedules."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "42#2|shall",
+   "action": "42|conform to Post Holding's Quality Expectations Manual attached hereto as Schedule E",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "42#3|shall",
+   "action": "42|conform in all material respects to samples previously supplied to Premier by Heritage",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "47#1|shall",
+   "action": "47|purchase all ingredients and packaging materials >> manufacturer of the Products",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "47#2|shall",
+   "action": "47|invoice Premier through the [***] billing >> Schedule C-l",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "47|shall not",
+   "action": "47|purchase ingredients or packaging materials in excess of those required [***]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|charge Premier [***] as set forth in the relevant Schedule C or Schedule C-1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "59|is now required to",
+   "action": "60|Premier Nutrition Corporation VP Operations >> General Counsel: Email [***]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Where notices to Premier must go."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "10|Section 1",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "11|Section 1(a)(viii)",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "13|Section 1(a)(xi)",
+   "external": true
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "15|Section 2(a)",
+   "external": true
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "20|Section 2(c)",
+   "external": true
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "21|Section 2(d)",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "25|Section 2(e)",
+   "external": true
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "29|Section 2(f)",
+   "external": true
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "33|Section 2(m)",
+   "external": true
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "34|Section 2(n)",
+   "external": true
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "39|Section 2(o)(i)",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "43|Section 3",
+   "external": true
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "44|Section 3(b)",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "48|Section 3(c)",
+   "external": true
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "56|Section 13",
+   "external": true
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "12|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "16|Schedule A",
+   "external": true
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "19#1|Schedule A",
+   "external": true
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "22|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": "24|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "at": "40#1|Schedule A",
+   "external": true
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": "40|Schedule E",
+   "external": true
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "42#1|Schedule A",
+   "external": true
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": "42|Schedule E",
+   "external": true
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "at": "45#1|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "at": "45#2|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "at": "47#1|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "at": "47#3|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "at": "49|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "at": "51#1|Schedule C",
+   "external": true
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "cSC1"
+   ],
+   "at": "14|Schedule C-1"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "cSA1"
+   ],
+   "at": "19|Schedule A-1"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "cSA1"
+   ],
+   "at": "42|Schedule A-1"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "cSC1"
+   ],
+   "at": "47#1|Schedule C-l"
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "targets": [
+    "cSC1"
+   ],
+   "at": "47#2|Schedule C-l"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "cSC1"
+   ],
+   "at": "51|Schedule C-1"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "targets": [
+    "cSA1"
+   ],
+   "at": "51#2|Schedule A-l"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "targets": [
+    "cSC1"
+   ],
+   "at": "61#2|Schedule C-l"
+  }
+ ],
+ "consequences": []
+}

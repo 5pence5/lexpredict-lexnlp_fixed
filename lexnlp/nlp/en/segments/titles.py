@@ -21,11 +21,10 @@ import joblib
 import numpy
 import pandas
 import requests
-import sklearn.ensemble
 
 # Project
-from lexnlp.ml.model_io import load_bundled_model
-from lexnlp.nlp.en.segments.utils import build_document_line_distribution
+from lexnlp.ml.model_io import lazy_bundled_model
+from lexnlp.nlp.en.segments.utils import build_document_line_distribution, normalize_line_endings
 from lexnlp.utils.decorators import safe_failure
 from lexnlp.utils.unicode.unicode_lookup import UNICODE_CHAR_TOP_CATEGORY_MAPPING
 
@@ -35,7 +34,7 @@ from lexnlp.utils.unicode.unicode_lookup import UNICODE_CHAR_TOP_CATEGORY_MAPPIN
 MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
 # Load segmenters
-SECTION_SEGMENTER_MODEL = load_bundled_model(os.path.join(MODULE_PATH, "./title_locator.pickle"))
+SECTION_SEGMENTER_MODEL = lazy_bundled_model(os.path.join(MODULE_PATH, "./title_locator.pickle"))
 
 
 def build_title_features(
@@ -79,13 +78,13 @@ def build_title_features(
 
         alpha_count, number_count, punct_count, blankspace_count = 0, 0, 0, 0
         for c in line:
-            if UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "L":
+            if UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "L":
                 alpha_count += 1
-            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "Z":
+            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "Z":
                 blankspace_count += 1
-            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "N":
+            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "N":
                 number_count += 1
-            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "P":
+            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "P":
                 punct_count += 1
 
         # Count characters
@@ -133,7 +132,7 @@ def build_document_title_features(text: str, window_pre=3, window_post=3):
     Get a document title given file text.
     """
     # Get document character distribution
-    doc_distribution = build_document_line_distribution(text)
+    doc_distribution = build_document_line_distribution(normalize_line_endings(text))
 
     # Parse all lines
     lines = text.splitlines()
@@ -223,7 +222,9 @@ def build_model(training_file_path):
     all_target_df = pandas.concat(all_target_list, axis=0)
 
     # Build final model
-    model = sklearn.ensemble.ExtraTreesClassifier(n_estimators=25)
+    from sklearn.ensemble import ExtraTreesClassifier
+
+    model = ExtraTreesClassifier(n_estimators=25)
     model.fit(all_feature_df, all_target_df)
 
     # Save production model

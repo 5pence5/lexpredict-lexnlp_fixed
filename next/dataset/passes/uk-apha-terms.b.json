@@ -1,0 +1,1761 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "3|1. Definition",
+   "heading": "Definition and Interpretation"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "4|1.1 In this",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "16|1.2 Clause",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "17|2. The Services",
+   "heading": "The Services"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "18|2.1 No order",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "19|2.2 The Services",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "at": "21|2.2.1 use its",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "at": "22|2.2.2 devote the",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.3",
+   "label": "2.2.3",
+   "at": "23|2.2.3 keep detailed",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.4",
+   "label": "2.2.4",
+   "at": "24|2.2.4 provide the",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.5",
+   "label": "2.2.5",
+   "at": "25|2.2.5 keep and",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "26|2.3 APHA",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "27|3. Warranties",
+   "heading": "Warranties and Indemnities"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "28|3.1 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "29|3.2 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "30|3.3 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3.1",
+   "label": "3.3.1",
+   "at": "31|3.3.1 any",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.2",
+   "label": "3.3.2",
+   "at": "32|3.3.2 any",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "33|3.4 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "34|3.5 In",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5.1",
+   "label": "3.5.1",
+   "at": "35|3.5.1 loss",
+   "parent": "c3.5"
+  },
+  {
+   "id": "c3.5.2",
+   "label": "3.5.2",
+   "at": "36|3.5.2 indirect",
+   "parent": "c3.5"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": "37|3.6 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "38|4. Insurance",
+   "heading": "Insurance"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "39|4.1 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "40|4.2 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "41|4.3 Neither",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "42|5. Confidentiality",
+   "heading": "Confidentiality"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "43|5.1 APHA",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.1.1",
+   "label": "5.1.1",
+   "at": "44|5.1.1 the",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.1.2",
+   "label": "5.1.2",
+   "at": "45|5.1.2 any",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.1.2i",
+   "label": "5.1.2(i)",
+   "at": "46|(i) is acquired",
+   "parent": "c5.1.2"
+  },
+  {
+   "id": "c5.1.2ii",
+   "label": "5.1.2(ii)",
+   "at": "47|(ii) has not",
+   "parent": "c5.1.2"
+  },
+  {
+   "id": "c5.1.2iii",
+   "label": "5.1.2(iii)",
+   "at": "48|(iii) has not",
+   "parent": "c5.1.2"
+  },
+  {
+   "id": "c5.1.2iv",
+   "label": "5.1.2(iv)",
+   "at": "49|(iv) is not",
+   "parent": "c5.1.2"
+  },
+  {
+   "id": "c5.1.2v",
+   "label": "5.1.2(v)",
+   "at": "50|(v) is not",
+   "parent": "c5.1.2"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "51|5.2 The",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "52|6. Payments",
+   "heading": "Payments"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "53|6.1 Payments",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "57|6.2 The",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "58|6.3 If",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "59|7. National",
+   "heading": "National Audit Office Access"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "62|8. Publication",
+   "heading": "Publication and Public Interest"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "63|8.1 The",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "65|8.2 In",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "68|9. Intellectual",
+   "heading": "Intellectual Property Rights"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "69|9.1 Subject",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "70|9.2 All",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "72|10. Force",
+   "heading": "Force Majeure"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "73|10.1 Force",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": "74|10.2 Neither",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "76|11. Termination",
+   "heading": "Termination"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": "77|11.1 This",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "at": "79|11.2 Either",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "at": "80|11.3 APHA",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.3.1",
+   "label": "11.3.1",
+   "at": "81|11.3.1 the",
+   "parent": "c11.3"
+  },
+  {
+   "id": "c11.3.2",
+   "label": "11.3.2",
+   "at": "82|11.3.2 the",
+   "parent": "c11.3"
+  },
+  {
+   "id": "c11.3.3",
+   "label": "11.3.3",
+   "at": "83|11.3.3 the",
+   "parent": "c11.3"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "84|12. Effect",
+   "heading": "Effect of Termination"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": "85|12.1 Termination",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.1.1",
+   "label": "12.1.1",
+   "at": "86|12.1.1 any",
+   "parent": "c12.1"
+  },
+  {
+   "id": "c12.1.2",
+   "label": "12.1.2",
+   "at": "87|12.1.2 any",
+   "parent": "c12.1"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": "88|12.2 Upon",
+   "parent": "c12"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "89|13. Transfer",
+   "heading": "Transfer of Rights and Obligations"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": "90|13.1 The",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "at": "91|13.2 The",
+   "parent": "c13"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "92|14. Waiver",
+   "heading": "Waiver and Variation"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "at": "93|14.1 No",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "at": "94|14.2 No",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "at": "95|14.3 Any",
+   "parent": "c14"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "96|15. Subcontracting",
+   "heading": "Subcontracting"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "98|16. Legal",
+   "heading": "Legal Relationship"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "at": "99|16.1 Nothing",
+   "parent": "c16"
+  },
+  {
+   "id": "c16.2",
+   "label": "16.2",
+   "at": "100|16.2 Neither",
+   "parent": "c16"
+  },
+  {
+   "id": "c16.3",
+   "label": "16.3",
+   "at": "101|16.3 For",
+   "parent": "c16"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "102|17. Severability",
+   "heading": "Severability"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "104|18. Notices",
+   "heading": "Notices"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "106|19. Jurisdiction",
+   "heading": "Jurisdiction and Governing Law"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pA",
+   "name": "Animal and Plant Health Agency",
+   "kind": "public_body",
+   "at": "15|Animal and Plant Health Agency",
+   "role": "APHA",
+   "aliases": [
+    "APHA"
+   ]
+  },
+  {
+   "id": "pC",
+   "name": "Customer",
+   "kind": "other",
+   "at": "9#1|Customer",
+   "role": "Customer",
+   "aliases": [
+    "Customer"
+   ]
+  },
+  {
+   "id": "pS",
+   "name": "Secretary of State for Environment, Food and Rural Affairs",
+   "kind": "public_body",
+   "at": "12|Secretary of State for Environment, Food and Rural Affairs",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State"
+   ]
+  },
+  {
+   "id": "pW",
+   "name": "Crown",
+   "kind": "public_body",
+   "at": "30|Crown"
+  },
+  {
+   "id": "pN",
+   "name": "National Audit Office",
+   "kind": "public_body",
+   "at": "60|National Audit Office"
+  },
+  {
+   "id": "pE",
+   "name": "European Court of Auditors",
+   "kind": "public_body",
+   "at": "60|European Court of Auditors"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5|Acknowledgement of Order",
+   "meaning": "5|document setting out >> supply of Services"
+  },
+  {
+   "id": "d2",
+   "term": "6|Agreement",
+   "meaning": "6|agreement between the Secretary of State >> terms and conditions"
+  },
+  {
+   "id": "d3",
+   "term": "7|Background IP",
+   "meaning": "7|any Intellectual Property, excluding >> carrying out the Services"
+  },
+  {
+   "id": "d4",
+   "term": "8|Confidential Information",
+   "meaning": "8|any information given >> relating to the Services"
+  },
+  {
+   "id": "d5",
+   "term": "9#1|Customer",
+   "meaning": "9|person(s), firm or company to whom this Agreement is issued",
+   "party": "pC"
+  },
+  {
+   "id": "d6",
+   "term": "10|Foreground IP",
+   "meaning": "10|any Intellectual Property as are >> carrying out of the Services"
+  },
+  {
+   "id": "d7",
+   "term": "11|Intellectual Property",
+   "meaning": "11|any patent, copyright >> in any jurisdiction"
+  },
+  {
+   "id": "d8",
+   "term": "12#1|Secretary of State",
+   "meaning": "12|Secretary of State for Environment, Food and Rural Affairs acting through the APHA",
+   "party": "pS"
+  },
+  {
+   "id": "d9",
+   "term": "13#1|Services",
+   "meaning": "13|services to be supplied >> supplied thereunder"
+  },
+  {
+   "id": "d10",
+   "term": "14|Know-how",
+   "meaning": "14|all information, biological >> in whatever form"
+  },
+  {
+   "id": "d11",
+   "term": "15#1|APHA",
+   "meaning": "15|Animal and Plant Health Agency, acting on behalf of the Secretary of State",
+   "party": "pA"
+  },
+  {
+   "id": "d12",
+   "term": "53#1|Payments",
+   "meaning": "53|charges payable as are specified in the Acknowledgement of Order",
+   "note": "Defined in passing: 'Payments are ...'."
+  },
+  {
+   "id": "d13",
+   "term": "65#1|material",
+   "meaning": "65|Foreground IP or other information"
+  },
+  {
+   "id": "d14",
+   "term": "73#1|Force Majeure",
+   "meaning": "73|any riot, strike >> control of either party"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "at": "40|if required by APHA",
+   "kind": "condition"
+  },
+  {
+   "id": "x2",
+   "at": "43|without the Customer's written consent",
+   "kind": "exception"
+  },
+  {
+   "id": "x3",
+   "at": "45|providing that the information >> statutory or other legal requirement",
+   "kind": "condition",
+   "note": "Proviso on the information in 5.1.2."
+  },
+  {
+   "id": "x4",
+   "at": "53|subject to the receipt of a valid VAT invoice",
+   "kind": "condition"
+  },
+  {
+   "id": "x5",
+   "at": "53|Where the amount of any charge >> not been so specified",
+   "kind": "condition"
+  },
+  {
+   "id": "x6",
+   "at": "54|If any payment is not made by the due date",
+   "kind": "condition"
+  },
+  {
+   "id": "x7",
+   "at": "55|if any payment is not made on the due date",
+   "kind": "condition"
+  },
+  {
+   "id": "x8",
+   "at": "55|if it thinks fit",
+   "kind": "condition"
+  },
+  {
+   "id": "x9",
+   "at": "63|without obtaining such approval",
+   "kind": "exception"
+  },
+  {
+   "id": "x10",
+   "at": "65|In the event that the Services yields >> welfare of the UK animal sector",
+   "kind": "condition"
+  },
+  {
+   "id": "x11",
+   "at": "65|insofar as it is reasonably able",
+   "kind": "condition"
+  },
+  {
+   "id": "x12",
+   "at": "66|In the event that APHA is of the opinion >> factors as aforesaid",
+   "kind": "condition"
+  },
+  {
+   "id": "x13",
+   "at": "67|In the event that APHA and the Customer are unable to agree",
+   "kind": "condition"
+  },
+  {
+   "id": "x14",
+   "at": "74|if the delay or failure results >> Force Majeure",
+   "kind": "condition"
+  },
+  {
+   "id": "x15",
+   "at": "77|On receipt of written notice of termination",
+   "kind": "condition"
+  },
+  {
+   "id": "x16",
+   "at": "77|unless the Customer shall notify >> should be completed",
+   "kind": "exception"
+  },
+  {
+   "id": "x17",
+   "at": "78|On such a termination",
+   "kind": "condition"
+  },
+  {
+   "id": "x18",
+   "at": "79|where: that other party >> warned in writing of such breach",
+   "kind": "condition"
+  },
+  {
+   "id": "x19",
+   "at": "80|if:- >> or purports to do so",
+   "kind": "condition"
+  },
+  {
+   "id": "x20",
+   "at": "88|Upon termination of this Agreement",
+   "kind": "condition"
+  },
+  {
+   "id": "x21",
+   "at": "90|without prior consent of APHA in writing",
+   "kind": "exception"
+  },
+  {
+   "id": "x22",
+   "at": "91|on written notice to the Customer",
+   "kind": "condition"
+  },
+  {
+   "id": "x23",
+   "at": "34|In the event of any breach or breaches of this Agreement by APHA",
+   "kind": "condition"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": "25|one year",
+   "value": "1",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "53|30 days",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "77|2 months",
+   "value": "2",
+   "unit": "month",
+   "role": "notice"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "79|30 days",
+   "value": "30",
+   "unit": "day",
+   "role": "period"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "105|second Business Day",
+   "value": "2",
+   "unit": "business_day",
+   "role": "other"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "21|within the time period set out in the Acknowledgement of Order"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "25|for a period of one year following completion of the Services",
+   "times": [
+    "t1"
+   ],
+   "anchor": "25|completion of the Services"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "53|within 30 days of the submission by APHA of an invoice for that charge",
+   "times": [
+    "t2"
+   ],
+   "anchor": "53|submission by APHA of an invoice for that charge"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "at": "54|from the due date until payment is received by APHA",
+   "anchor": "54|payment is received by APHA"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "at": "63|in advance"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "65|forthwith"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "at": "67|prior to such release",
+   "anchor": "67|such release"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "75|with immediate effect"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "at": "77|on giving 2 months written notice",
+   "times": [
+    "t3"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "79|forthwith"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "80|forthwith"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": "37|total amount payable by the Customer to APHA in accordance with the Acknowledgement of Order",
+   "role": "liability cap",
+   "cap": "a2"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "at": "37|£100,000",
+   "value": "100000",
+   "currency": "GBP",
+   "role": "liability cap"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": "54|2 percentage points above the central clearing bank rate",
+   "value": "2",
+   "role": "interest",
+   "base": "54|central clearing bank rate"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": "78|pro rata on a cost basis or, if necessary, on a time basis",
+   "role": "price"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "1|may only",
+   "action": "1|be varied with the written agreement of APHA",
+   "note": "Who may not vary is not said."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "21|use its reasonable endeavours >> skill and care",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "22|devote the efforts of suitably qualified and trained employees",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "22|provide all necessary facilities to carry out the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "23|keep detailed records >> best scientific practice",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "24|provide the Customer with a report of the results of the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "25|keep and maintain in its own archive all data, records and results generated from the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": "26|cannot undertake to",
+   "action": "26|provide services of this type for the Customer alone",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "28#1|warrants that",
+   "action": "28|all information provided by it >> will be full and accurate",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "28#2|will",
+   "action": "28|give APHA written notice of any hazards >> use of such materials",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|indemnify and keep indemnified >> on the part of the Customer",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pS",
+    "pW"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|hold APHA indemnified against >> on APHA premises",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": "34|shall not",
+   "action": "34|be liable to the Customer >> indirect or consequential loss or damage",
+   "bearers": [
+    "pS",
+    "pA",
+    "pW"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": "37#1|shall not",
+   "action": "37|exceed the total amount payable >> £100,000",
+   "bearers": [
+    "pA",
+    "pS",
+    "pW"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|take out and maintain insurances >> under this Agreement",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|produce to APHA evidence >> in this condition",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "43|shall not",
+   "action": "43|disclose to any person other than the Customer",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "43|shall not",
+   "action": "43|use otherwise than for the purpose of carrying out the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "53|be made",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|accrue at the rate equal to 2 percentage points above the central clearing bank rate",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Passive: interest accrues against the payer."
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "55|reserves the right to",
+   "action": "55|cease the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "55|reserves the right to",
+   "action": "55|terminate the Agreement",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "56|should",
+   "action": "56|be drawn on a bank trading in the UK",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|permit duly authorised agents >> relating to the Services",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pS",
+    "pN",
+    "pE"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|provide such copies and oral or written explanations as may reasonably be required",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pS",
+    "pN",
+    "pE"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "63|be freely published by the Customer",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "63|must",
+   "action": "63|be approved in advance in its context by APHA",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pS"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "63|will not",
+   "action": "63|make any reference to APHA or the Secretary of State",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pS"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "64|shall have the right to",
+   "action": "64|use and/or publish any reports >> regulatory authorities",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "65#1|shall",
+   "action": "65|forthwith be brought to the attention of the Customer",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "65#2|shall",
+   "action": "65|do such things as are reasonably deemed necessary >> giving rise to such concern",
+   "bearers": [
+    "pC",
+    "pA"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "66#1|shall",
+   "action": "66|so notify the Customer",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "66#2|shall",
+   "action": "66|use their best endeavours to agree such reasonable steps as ought to be taken",
+   "bearers": [
+    "pC",
+    "pA"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "67|shall be entitled to",
+   "action": "67|release such information >> as it deems proper",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "67#2|shall",
+   "action": "67|give the Customer the option to jointly issue such information with APHA",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "69|shall retain the free and unlimited right to",
+   "action": "69|use any and all test samples >> for any APHA purpose",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "exemption",
+   "trigger": "74|shall",
+   "action": "74|be liable for delay in performing or failure to perform obligations under this Licence",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "75|may",
+   "action": "75|agree on a plan of action to ensure delayed performance",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "75|may",
+   "action": "75|terminate the",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Word missing after 'the'."
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": "77|may",
+   "action": "77|be terminated by APHA or the Customer",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "77#1|shall",
+   "action": "77|in the most cost-effective way, cease carrying out the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "78|will",
+   "action": "78|be made in respect of the period >> on a time basis",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "79|may",
+   "action": "79|terminate this Agreement",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "80|may",
+   "action": "80|terminate this Agreement",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": "88|may",
+   "action": "88|set off against any debt >> due to the Customer",
+   "bearers": [
+    "pA",
+    "pS"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": "90|shall not",
+   "action": "90|assign or sub-contract this Agreement or any part of it",
+   "bearers": [
+    "pC"
+   ],
+   "counterparties": [
+    "pA"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": "91|may",
+   "action": "91|transfer or assign all or any rights >> under the Agreement",
+   "bearers": [
+    "pS",
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "95|must",
+   "action": "95|be effected in writing and issued by APHA",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "97|shall be free to",
+   "action": "97|subcontract or otherwise deal with the whole or any part of the Services",
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pC"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "100#1|shall",
+   "action": "100|act or describe itself as the agent of the other",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "trigger": "100|nor shall",
+   "action": "100|make or represent that it has authority to make any commitments on the other's behalf",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "105#1|shall",
+   "action": "105|be in writing to the Parties' representatives >> Clause C of the Agreement",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "107|is subject",
+   "action": "107|to the exclusive jurisdiction of the courts of England and Wales",
+   "bearers": [
+    "pA",
+    "pC"
+   ],
+   "counterparties": [
+    "pA",
+    "pC"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "40|this condition",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "41|this condition",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "notwithstanding",
+   "at": "55|above",
+   "targets": [
+    "c6.1"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "61|This clause",
+   "targets": [
+    "c7"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "notwithstanding",
+   "at": "64|this clause 8",
+   "targets": [
+    "c8"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "notwithstanding",
+   "at": "67|Clause 5",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "105|Clause C",
+   "external": true,
+   "note": "No clause C in these terms."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n11",
+   "at": "32|breach of Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "n20",
+   "at": "54|If any payment is not made by the due date",
+   "duty": "n19"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n21",
+   "at": "55|if any payment is not made on the due date",
+   "duty": "n19"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "norm": "n22",
+   "at": "55|if any payment is not made on the due date",
+   "duty": "n19"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "norm": "n32",
+   "at": "66|the Customer is not taking all reasonable steps to rectify such factors",
+   "duty": "n31"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "norm": "n33",
+   "at": "66|the Customer is not taking all reasonable steps to rectify such factors",
+   "duty": "n31"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n43",
+   "at": "79|that other party commits a breach of this Agreement"
+  }
+ ],
+ "notes": "Contract is between the Secretary of State and the Customer, with APHA acting; 'party' duties are given to APHA and Customer. 'Customer forfeits all rights to the results if payment is not made' (6.1) has no norm type that fits, so no norm or consequence."
+}

@@ -22,7 +22,7 @@ class TestGetCourtAnnotationList(TestCase):
         self.assertIsInstance(annotation, CourtAnnotation)
         payload = annotation.to_dictionary()
         self.assertEqual("court", payload["tags"]["Extracted Entity Type"])
-        self.assertEqual("Supreme Court", payload["tags"]["Extracted Entity Court Name"])
+        self.assertEqual("United States Supreme Court", payload["tags"]["Extracted Entity Court Name"])
         self.assertIn("Supreme Court", payload["tags"]["Extracted Entity Text"])
 
     def test_matches_generator_output(self):

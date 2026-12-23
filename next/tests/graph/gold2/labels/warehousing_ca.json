@@ -1,0 +1,1474 @@
+{
+ "contract": "warehousing_ca",
+ "title": "Cold Storage and Distribution Services Agreement",
+ "date": "2026-03-02",
+ "clauses": [
+  {
+   "id": "c-ARTICLE-1",
+   "label": "ARTICLE 1",
+   "heading": "INTERPRETATION",
+   "parent": null,
+   "starts": "ARTICLE 1 - INTERPRETATION",
+   "ends": "exclude harmonized sales tax."
+  },
+  {
+   "id": "c-1.1",
+   "label": "1.1",
+   "heading": "Definitions",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.1 Definitions",
+   "ends": "second column of Schedule B."
+  },
+  {
+   "id": "c-1.2",
+   "label": "1.2",
+   "heading": "Currency",
+   "parent": "c-ARTICLE-1",
+   "starts": "1.2 Currency. ",
+   "ends": "exclude harmonized sales tax."
+  },
+  {
+   "id": "c-ARTICLE-2",
+   "label": "ARTICLE 2",
+   "heading": "THE SERVICES",
+   "parent": null,
+   "starts": "ARTICLE 2 - THE SERVICES",
+   "ends": "Depositor's instruction."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "Storage and Shipping",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.1 Storage and",
+   "ends": "as the Depositor directs."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "Temperature",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.2 Temperature",
+   "ends": "degrees Celsius at all times."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "Location",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.3 Location. ",
+   "ends": "s prior written consent."
+  },
+  {
+   "id": "c-2.4",
+   "label": "2.4",
+   "heading": "Emergencies",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.4 Emergencies",
+   "ends": "the Facility loses power."
+  },
+  {
+   "id": "c-2.5",
+   "label": "2.5",
+   "heading": "Records and Access",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.5 Records and",
+   "ends": "Goods on reasonable notice."
+  },
+  {
+   "id": "c-2.5(a)",
+   "label": "2.5(a)",
+   "heading": "",
+   "parent": "c-2.5",
+   "starts": "(a) store the ",
+   "ends": " the property of others;"
+  },
+  {
+   "id": "c-2.5(b)",
+   "label": "2.5(b)",
+   "heading": "",
+   "parent": "c-2.5",
+   "starts": "(b) count the ",
+   "ends": "each calendar month; and"
+  },
+  {
+   "id": "c-2.5(c)",
+   "label": "2.5(c)",
+   "heading": "",
+   "parent": "c-2.5",
+   "starts": "(c) allow the ",
+   "ends": "Goods on reasonable notice."
+  },
+  {
+   "id": "c-2.6",
+   "label": "2.6",
+   "heading": "Recalls",
+   "parent": "c-ARTICLE-2",
+   "starts": "2.6 Recalls. The",
+   "ends": "Depositor's instruction."
+  },
+  {
+   "id": "c-ARTICLE-3",
+   "label": "ARTICLE 3",
+   "heading": "DUTIES OF THE DEPOSITOR",
+   "parent": null,
+   "starts": "ARTICLE 3 - DUTIES OF THE DEPOSITOR",
+   "ends": "breach of Section 3.1(c)."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "Inbound Goods",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.1 Inbound Goods",
+   "ends": "is hazardous or infested."
+  },
+  {
+   "id": "c-3.1(a)",
+   "label": "3.1(a)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(a) give the Operator",
+   "ends": "of each inbound shipment;"
+  },
+  {
+   "id": "c-3.1(b)",
+   "label": "3.1(b)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(b) label each",
+   "ends": "and best-before date; and"
+  },
+  {
+   "id": "c-3.1(c)",
+   "label": "3.1(c)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(c) not send to",
+   "ends": "is hazardous or infested."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "Unannounced Shipments",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.2 Unannounced",
+   "ends": "for unscheduled unloading."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "Unlabelled Pallets",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.3 Unlabelled",
+   "ends": "Section 3.1(b) requires."
+  },
+  {
+   "id": "c-3.4",
+   "label": "3.4",
+   "heading": "Hazards",
+   "parent": "c-ARTICLE-3",
+   "starts": "3.4 Hazards. The",
+   "ends": "breach of Section 3.1(c)."
+  },
+  {
+   "id": "c-ARTICLE-4",
+   "label": "ARTICLE 4",
+   "heading": "SERVICE LEVELS",
+   "parent": null,
+   "starts": "ARTICLE 4 - SERVICE LEVELS",
+   "ends": "Agreement on 30 days' notice."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "Schedule B",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.1 Schedule B",
+   "ends": "are set out in Schedule B."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "Reporting",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.2 Reporting.",
+   "ends": "after the end of each month."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "Ceiling on Credits",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.3 Ceiling on",
+   "ends": " Monthly Storage Charge."
+  },
+  {
+   "id": "c-4.4",
+   "label": "4.4",
+   "heading": "Excused Misses",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.4 Excused Misses",
+   "ends": "strike or a road closure."
+  },
+  {
+   "id": "c-4.5",
+   "label": "4.5",
+   "heading": "Repeated Misses",
+   "parent": "c-ARTICLE-4",
+   "starts": "4.5 Repeated Misses",
+   "ends": "Agreement on 30 days' notice."
+  },
+  {
+   "id": "c-ARTICLE-5",
+   "label": "ARTICLE 5",
+   "heading": "CHARGES",
+   "parent": null,
+   "starts": "ARTICLE 5 - CHARGES",
+   "ends": "notice to the Depositor."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "Amount",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.1 Amount. The",
+   "ends": "handling rates in Schedule A."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "Invoices",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.2 Invoices. ",
+   "ends": "within 25 days of its date."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "Interest",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.3 Interest. ",
+   "ends": "equivalent to 19.56% per year."
+  },
+  {
+   "id": "c-5.4",
+   "label": "5.4",
+   "heading": "Disputed Invoices",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.4 Disputed Invoices",
+   "ends": "conclusively deemed to be correct."
+  },
+  {
+   "id": "c-5.5",
+   "label": "5.5",
+   "heading": "Right to Hold and Sell",
+   "parent": "c-ARTICLE-5",
+   "starts": "5.5 Right to Hold",
+   "ends": "notice to the Depositor."
+  },
+  {
+   "id": "c-ARTICLE-6",
+   "label": "ARTICLE 6",
+   "heading": "LOSS OF OR DAMAGE TO GOODS",
+   "parent": null,
+   "starts": "ARTICLE 6 - LOSS OF OR DAMAGE TO GOODS",
+   "ends": "indirect or consequential loss."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "Standard of Care",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.1 Standard of",
+   "ends": "warehouse keeper would take."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "Compensation",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.2 Compensation",
+   "ends": "within 45 days of a claim."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "Claims",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.3 Claims. The",
+   "ends": "the claim is extinguished."
+  },
+  {
+   "id": "c-6.4",
+   "label": "6.4",
+   "heading": "Limit",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.4 Limit. Subject",
+   "ends": "500,000 for any one event."
+  },
+  {
+   "id": "c-6.5",
+   "label": "6.5",
+   "heading": "Exception",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.5 Exception.",
+   "ends": "the Operator's employees."
+  },
+  {
+   "id": "c-6.6",
+   "label": "6.6",
+   "heading": "Indirect Loss",
+   "parent": "c-ARTICLE-6",
+   "starts": "6.6 Indirect Loss",
+   "ends": "indirect or consequential loss."
+  },
+  {
+   "id": "c-ARTICLE-7",
+   "label": "ARTICLE 7",
+   "heading": "INSURANCE",
+   "parent": null,
+   "starts": "ARTICLE 7 - INSURANCE",
+   "ends": " premium from the other."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "Operator's Insurance",
+   "parent": "c-ARTICLE-7",
+   "starts": "7.1 Operator's",
+   "ends": "Business Days of a request."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "Depositor's Insurance",
+   "parent": "c-ARTICLE-7",
+   "starts": "7.2 Depositor'",
+   "ends": " against fire and flood."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "Failure to Insure",
+   "parent": "c-ARTICLE-7",
+   "starts": "7.3 Failure to",
+   "ends": " premium from the other."
+  },
+  {
+   "id": "c-ARTICLE-8",
+   "label": "ARTICLE 8",
+   "heading": "TERM AND TERMINATION",
+   "parent": null,
+   "starts": "ARTICLE 8 - TERM AND TERMINATION",
+   "ends": "Facility after that time."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "Term",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.1 Term. This",
+   "ends": "years from April 1, 2026."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "Default",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.2 Default. If",
+   "ends": "terminate this Agreement."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "Removal of Goods",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.3 Removal of",
+   "ends": "after this Agreement ends."
+  },
+  {
+   "id": "c-8.4",
+   "label": "8.4",
+   "heading": "Goods Left Behind",
+   "parent": "c-ARTICLE-8",
+   "starts": "8.4 Goods Left",
+   "ends": "Facility after that time."
+  },
+  {
+   "id": "c-ARTICLE-9",
+   "label": "ARTICLE 9",
+   "heading": "GENERAL",
+   "parent": null,
+   "starts": "ARTICLE 9 - GENERAL",
+   "ends": "Canada that apply there."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "Confidentiality",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.1 Confidentiality",
+   "ends": "information confidential."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "Assignment",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.2 Assignment",
+   "ends": "written consent of the other."
+  },
+  {
+   "id": "c-9.3",
+   "label": "9.3",
+   "heading": "Notices",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.3 Notices. A",
+   "ends": "writing and sent by courier."
+  },
+  {
+   "id": "c-9.4",
+   "label": "9.4",
+   "heading": "Governing Law",
+   "parent": "c-ARTICLE-9",
+   "starts": "9.4 Governing ",
+   "ends": "Canada that apply there."
+  },
+  {
+   "id": "c-SCHEDULE-A",
+   "label": "SCHEDULE A",
+   "heading": "HANDLING RATES",
+   "parent": null,
+   "starts": "SCHEDULE A - HANDLING RATES",
+   "ends": "wrapping: $4.25 per pallet"
+  },
+  {
+   "id": "c-SCHEDULE-A.1",
+   "label": "SCHEDULE A.1",
+   "heading": "",
+   "parent": "c-SCHEDULE-A",
+   "starts": "1. Unloading: ",
+   "ends": "Unloading: $9.50 per pallet"
+  },
+  {
+   "id": "c-SCHEDULE-A.2",
+   "label": "SCHEDULE A.2",
+   "heading": "",
+   "parent": "c-SCHEDULE-A",
+   "starts": "2. Order picking",
+   "ends": " picking: $0.85 per case"
+  },
+  {
+   "id": "c-SCHEDULE-A.3",
+   "label": "SCHEDULE A.3",
+   "heading": "",
+   "parent": "c-SCHEDULE-A",
+   "starts": "3. Stretch wrapping",
+   "ends": "wrapping: $4.25 per pallet"
+  },
+  {
+   "id": "c-SCHEDULE-B",
+   "label": "SCHEDULE B",
+   "heading": "SERVICE LEVELS AND CREDITS",
+   "parent": null,
+   "starts": "SCHEDULE B - SERVICE LEVELS AND CREDITS",
+   "ends": " one Business Day | None"
+  },
+  {
+   "id": "c-SCHEDULE-B.1",
+   "label": "SCHEDULE B.1",
+   "heading": "",
+   "parent": "c-SCHEDULE-B",
+   "starts": "1. | Put away ",
+   "ends": "unloading | $12 per pallet"
+  },
+  {
+   "id": "c-SCHEDULE-B.2",
+   "label": "SCHEDULE B.2",
+   "heading": "",
+   "parent": "c-SCHEDULE-B",
+   "starts": "2. | Ship each",
+   "ends": "receiving it | $75 per Order"
+  },
+  {
+   "id": "c-SCHEDULE-B.3",
+   "label": "SCHEDULE B.3",
+   "heading": "",
+   "parent": "c-SCHEDULE-B",
+   "starts": "3. | Keep stock",
+   "ends": "the Monthly Storage Charge"
+  },
+  {
+   "id": "c-SCHEDULE-B.4",
+   "label": "SCHEDULE B.4",
+   "heading": "",
+   "parent": "c-SCHEDULE-B",
+   "starts": "4. | Answer each",
+   "ends": " one Business Day | None"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Bexhill Cold Storage Inc.",
+   "aliases": ["Operator"],
+   "forms": ["BEXHILL COLD STORAGE INC.", "Operator"],
+   "count": 26,
+   "at": {
+    "clause": null,
+    "quote": "BEXHILL COLD STORAGE INC., a corporation existing under the laws of Ontario (the \"Operator\")"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Maple Harrow Foods Ltd.",
+   "aliases": ["Depositor"],
+   "forms": ["MAPLE HARROW FOODS LTD.", "Depositor"],
+   "count": 24,
+   "at": {
+    "clause": null,
+    "quote": "MAPLE HARROW FOODS LTD., a corporation existing under the laws of Ontario (the \"Depositor\")"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Operator",
+   "forms": ["Operator"],
+   "count": 24,
+   "at": {
+    "clause": null,
+    "quote": "BEXHILL COLD STORAGE INC., a corporation existing under the laws of Ontario (the \"Operator\")"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Depositor",
+   "forms": ["Depositor"],
+   "count": 22,
+   "at": {
+    "clause": null,
+    "quote": "MAPLE HARROW FOODS LTD., a corporation existing under the laws of Ontario (the \"Depositor\")"
+   }
+  },
+  {
+   "id": "t3",
+   "term": "Business Day",
+   "forms": ["Business Day", "Business Days"],
+   "count": 7,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Business Day\" means a day other than a Saturday, a Sunday or a statutory holiday in Ontario"
+   }
+  },
+  {
+   "id": "t4",
+   "term": "Facility",
+   "forms": ["Facility"],
+   "count": 6,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Facility\" means the Operator's refrigerated warehouse in Guelph, Ontario"
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Goods",
+   "forms": ["Goods"],
+   "count": 18,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Goods\" means the frozen and chilled foods that the Depositor delivers to the Facility"
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Order",
+   "forms": ["Order"],
+   "count": 3,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Order\" means an instruction from the Depositor to ship Goods to one of its customers"
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Service Level",
+   "forms": ["Service Level", "Service Levels"],
+   "count": 6,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Service Level\" means a standard of performance set out in the second column of Schedule B"
+   }
+  },
+  {
+   "id": "t8",
+   "term": "Monthly Storage Charge",
+   "forms": ["Monthly Storage Charge"],
+   "count": 4,
+   "at": {
+    "clause": "5.1",
+    "quote": "a storage charge of $21,000 per month (the \"Monthly Storage Charge\")"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["5.1"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "Section 5.1"}
+  },
+  {
+   "id": "r2",
+   "targets": ["SCHEDULE B"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "Schedule B"}
+  },
+  {
+   "id": "r3",
+   "targets": ["2.3"],
+   "relation": "notwithstanding",
+   "at": {"clause": "2.4", "quote": "Despite Section 2.3"}
+  },
+  {
+   "id": "r4",
+   "targets": ["3.1(a)"],
+   "relation": "breach_of",
+   "at": {"clause": "3.2", "quote": "Section 3.1(a)"}
+  },
+  {
+   "id": "r5",
+   "targets": ["3.1(b)"],
+   "relation": "breach_of",
+   "at": {"clause": "3.3", "quote": "Section 3.1(b)"}
+  },
+  {
+   "id": "r6",
+   "targets": ["3.1(c)"],
+   "relation": "breach_of",
+   "at": {"clause": "3.4", "quote": "Section 3.1(c)"}
+  },
+  {
+   "id": "r7",
+   "targets": ["SCHEDULE B"],
+   "relation": "refers_to",
+   "at": {"clause": "4.1", "quote": "Schedule B", "in": "in Schedule B"}
+  },
+  {
+   "id": "r8",
+   "targets": ["SCHEDULE A"],
+   "relation": "refers_to",
+   "at": {"clause": "5.1", "quote": "Schedule A"}
+  },
+  {
+   "id": "r9",
+   "targets": ["2.2", "6.1"],
+   "relation": "breach_of",
+   "at": {"clause": "6.2", "quote": "Section 2.2 or 6.1"}
+  },
+  {
+   "id": "r10",
+   "targets": ["6.5"],
+   "relation": "subject_to",
+   "at": {"clause": "6.4", "quote": "Subject to Section 6.5"}
+  },
+  {
+   "id": "r11",
+   "targets": ["6.4"],
+   "relation": "refers_to",
+   "at": {"clause": "6.5", "quote": "Section 6.4"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "The Operator shall receive, store and ship the Goods as the Depositor directs."
+   },
+   "bearer": {"clause": "2.1", "quote": "Operator"},
+   "action": {"clause": "2.1", "quote": "receive, store and ship the Goods as the Depositor directs"}
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.2",
+    "quote": "The Operator shall keep frozen Goods at or below -18 degrees Celsius at all times."
+   },
+   "bearer": {"clause": "2.2", "quote": "Operator"},
+   "action": {"clause": "2.2", "quote": "keep frozen Goods at or below -18 degrees Celsius"},
+   "timing": [{"clause": "2.2", "quote": "at all times"}]
+  },
+  {
+   "id": "n-2.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.3",
+    "quote": "The Operator shall not move the Goods out of the Facility without the Depositor's prior written consent."
+   },
+   "bearer": {"clause": "2.3", "quote": "Operator"},
+   "action": {"clause": "2.3", "quote": "move the Goods out of the Facility"},
+   "exceptions": [{"clause": "2.3", "quote": "without the Depositor's prior written consent"}]
+  },
+  {
+   "id": "n-2.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "2.4",
+    "quote": "the Operator may move the Goods to another refrigerated building if the Facility loses power"
+   },
+   "bearer": {"clause": "2.4", "quote": "Operator"},
+   "action": {"clause": "2.4", "quote": "move the Goods to another refrigerated building"},
+   "conditions": [{"clause": "2.4", "quote": "if the Facility loses power"}]
+  },
+  {
+   "id": "n-2.5(a)-1",
+   "kind": "obligation",
+   "at": {"clause": "2.5(a)", "quote": "store the Goods apart from the property of others"},
+   "bearer": {"clause": "2.5", "quote": "Operator"},
+   "action": {"clause": "2.5(a)", "quote": "store the Goods apart from the property of others"}
+  },
+  {
+   "id": "n-2.5(b)-1",
+   "kind": "obligation",
+   "at": {"clause": "2.5(b)", "quote": "count the Goods once in each calendar month"},
+   "bearer": {"clause": "2.5", "quote": "Operator"},
+   "action": {"clause": "2.5(b)", "quote": "count the Goods"},
+   "timing": [{"clause": "2.5(b)", "quote": "once in each calendar month"}]
+  },
+  {
+   "id": "n-2.5(c)-1",
+   "kind": "obligation",
+   "at": {"clause": "2.5(c)", "quote": "allow the Depositor to inspect the Goods on reasonable notice"},
+   "bearer": {"clause": "2.5", "quote": "Operator"},
+   "action": {"clause": "2.5(c)", "quote": "allow the Depositor to inspect the Goods"},
+   "counterparties": [{"clause": "2.5(c)", "quote": "Depositor"}],
+   "timing": [{"clause": "2.5(c)", "quote": "on reasonable notice"}]
+  },
+  {
+   "id": "n-2.6-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.6",
+    "quote": "The Operator shall segregate any Goods that are subject to a recall within four hours of the Depositor's instruction."
+   },
+   "bearer": {"clause": "2.6", "quote": "Operator"},
+   "action": {"clause": "2.6", "quote": "segregate any Goods that are subject to a recall"},
+   "timing": [{"clause": "2.6", "quote": "within four hours of the Depositor's instruction"}]
+  },
+  {
+   "id": "n-3.1(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1(a)",
+    "quote": "give the Operator at least 48 hours' notice of each inbound shipment"
+   },
+   "bearer": {"clause": "3.1", "quote": "Depositor"},
+   "action": {
+    "clause": "3.1(a)",
+    "quote": "give the Operator at least 48 hours' notice of each inbound shipment"
+   },
+   "counterparties": [{"clause": "3.1(a)", "quote": "Operator"}],
+   "timing": [{"clause": "3.1(a)", "quote": "at least 48 hours' notice"}]
+  },
+  {
+   "id": "n-3.1(b)-1",
+   "kind": "obligation",
+   "at": {"clause": "3.1(b)", "quote": "label each pallet with its product code and best-before date"},
+   "bearer": {"clause": "3.1", "quote": "Depositor"},
+   "action": {"clause": "3.1(b)", "quote": "label each pallet with its product code and best-before date"}
+  },
+  {
+   "id": "n-3.1(c)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "3.1(c)",
+    "quote": "not send to the Facility anything that is hazardous or infested"
+   },
+   "bearer": {"clause": "3.1", "quote": "Depositor"},
+   "action": {"clause": "3.1(c)", "quote": "send to the Facility anything that is hazardous or infested"}
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "3.2",
+    "quote": "If a shipment arrives without the notice required by Section 3.1(a), the Operator may charge the Depositor $185 for unscheduled unloading."
+   },
+   "bearer": {"clause": "3.2", "quote": "Operator"},
+   "action": {"clause": "3.2", "quote": "charge the Depositor $185 for unscheduled unloading"},
+   "counterparties": [{"clause": "3.2", "quote": "Depositor"}],
+   "conditions": [
+    {
+     "clause": "3.2",
+     "quote": "If a shipment arrives without the notice required by Section 3.1(a)"
+    }
+   ]
+  },
+  {
+   "id": "n-3.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "3.3",
+    "quote": "The Operator is not obliged to accept a pallet that is not labelled as Section 3.1(b) requires."
+   },
+   "bearer": {"clause": "3.3", "quote": "Operator"},
+   "action": {"clause": "3.3", "quote": "accept a pallet"},
+   "conditions": [{"clause": "3.3", "quote": "that is not labelled as Section 3.1(b) requires"}]
+  },
+  {
+   "id": "n-3.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "The Depositor shall reimburse the Operator for every cost that results from a breach of Section 3.1(c)."
+   },
+   "bearer": {"clause": "3.4", "quote": "Depositor"},
+   "action": {"clause": "3.4", "quote": "reimburse the Operator for every cost"},
+   "counterparties": [{"clause": "3.4", "quote": "Operator"}],
+   "conditions": [{"clause": "3.4", "quote": "that results from a breach of Section 3.1(c)"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "The Operator shall report its performance against the Service Levels within seven Business Days after the end of each month."
+   },
+   "bearer": {"clause": "4.2", "quote": "Operator"},
+   "action": {"clause": "4.2", "quote": "report its performance against the Service Levels"},
+   "timing": [{"clause": "4.2", "quote": "within seven Business Days after the end of each month"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "4.3",
+    "quote": "The credits for any one month shall not exceed 10% of the Monthly Storage Charge."
+   },
+   "action": {"clause": "4.3", "quote": "not exceed 10% of the Monthly Storage Charge"}
+  },
+  {
+   "id": "n-4.4-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "4.4",
+    "quote": "No credit is payable where a Service Level is missed because of a strike or a road closure."
+   },
+   "action": {"clause": "4.4", "quote": "No credit is payable"},
+   "conditions": [
+    {
+     "clause": "4.4",
+     "quote": "where a Service Level is missed because of a strike or a road closure"
+    }
+   ]
+  },
+  {
+   "id": "n-4.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.5",
+    "quote": "If the Operator misses the same Service Level in three consecutive months, the Depositor may terminate this Agreement on 30 days' notice."
+   },
+   "bearer": {"clause": "4.5", "quote": "Depositor"},
+   "action": {"clause": "4.5", "quote": "terminate this Agreement on 30 days' notice"},
+   "conditions": [
+    {
+     "clause": "4.5",
+     "quote": "If the Operator misses the same Service Level in three consecutive months"
+    }
+   ],
+   "timing": [{"clause": "4.5", "quote": "30 days' notice"}]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "The Depositor shall pay a storage charge of $21,000 per month (the \"Monthly Storage Charge\") and the handling rates in Schedule A."
+   },
+   "bearer": {"clause": "5.1", "quote": "Depositor"},
+   "action": {
+    "clause": "5.1",
+    "quote": "pay a storage charge of $21,000 per month (the \"Monthly Storage Charge\") and the handling rates in Schedule A"
+   }
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "The Operator shall invoice the Depositor on the last Business Day of each month"
+   },
+   "bearer": {"clause": "5.2", "quote": "Operator"},
+   "action": {"clause": "5.2", "quote": "invoice the Depositor"},
+   "counterparties": [{"clause": "5.2", "quote": "Depositor", "in": "Depositor on"}],
+   "timing": [{"clause": "5.2", "quote": "on the last Business Day of each month"}]
+  },
+  {
+   "id": "n-5.2-2",
+   "kind": "obligation",
+   "at": {"clause": "5.2", "quote": "the Depositor shall pay each invoice within 25 days of its date"},
+   "bearer": {"clause": "5.2", "quote": "Depositor", "in": "Depositor shall"},
+   "action": {"clause": "5.2", "quote": "pay each invoice"},
+   "timing": [{"clause": "5.2", "quote": "within 25 days of its date"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "Overdue charges bear interest at the rate of 1.5% per month, which is equivalent to 19.56% per year."
+   },
+   "action": {
+    "clause": "5.3",
+    "quote": "bear interest at the rate of 1.5% per month, which is equivalent to 19.56% per year"
+   },
+   "conditions": [{"clause": "5.3", "quote": "Overdue charges"}]
+  },
+  {
+   "id": "n-5.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.4",
+    "quote": "If the Depositor disagrees with an invoice, it shall notify the Operator of its reasons within ten Business Days of receiving it."
+   },
+   "bearer": {"clause": "5.4", "quote": "it", "in": "it shall"},
+   "action": {"clause": "5.4", "quote": "notify the Operator of its reasons"},
+   "counterparties": [{"clause": "5.4", "quote": "Operator"}],
+   "conditions": [{"clause": "5.4", "quote": "If the Depositor disagrees with an invoice"}],
+   "timing": [{"clause": "5.4", "quote": "within ten Business Days of receiving it"}]
+  },
+  {
+   "id": "n-5.4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.4",
+    "quote": "If the Depositor does not do so, the invoice is conclusively deemed to be correct."
+   },
+   "action": {"clause": "5.4", "quote": "is conclusively deemed to be correct"},
+   "conditions": [{"clause": "5.4", "quote": "If the Depositor does not do so"}]
+  },
+  {
+   "id": "n-5.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.5",
+    "quote": "The Operator may retain the Goods for as long as any charge is overdue."
+   },
+   "bearer": {"clause": "5.5", "quote": "Operator", "in": "Operator may retain"},
+   "action": {"clause": "5.5", "quote": "retain the Goods"},
+   "conditions": [{"clause": "5.5", "quote": "for as long as any charge is overdue"}]
+  },
+  {
+   "id": "n-5.5-2",
+   "kind": "permission",
+   "at": {
+    "clause": "5.5",
+    "quote": "If a charge has been overdue for more than 60 days, the Operator may sell the Goods on not less than ten Business Days' written notice to the Depositor."
+   },
+   "bearer": {"clause": "5.5", "quote": "Operator", "in": "Operator may sell"},
+   "action": {"clause": "5.5", "quote": "sell the Goods"},
+   "counterparties": [{"clause": "5.5", "quote": "Depositor"}],
+   "conditions": [{"clause": "5.5", "quote": "If a charge has been overdue for more than 60 days"}],
+   "timing": [{"clause": "5.5", "quote": "not less than ten Business Days' written notice"}]
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1",
+    "quote": "The Operator shall take the care of the Goods that a prudent warehouse keeper would take."
+   },
+   "bearer": {"clause": "6.1", "quote": "Operator"},
+   "action": {
+    "clause": "6.1",
+    "quote": "take the care of the Goods that a prudent warehouse keeper would take"
+   }
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.2",
+    "quote": "If Goods are lost or damaged because the Operator has not complied with Section 2.2 or 6.1, the Operator shall pay the Depositor the replacement cost of those Goods within 45 days of a claim."
+   },
+   "bearer": {"clause": "6.2", "quote": "Operator", "in": "Operator shall"},
+   "action": {"clause": "6.2", "quote": "pay the Depositor the replacement cost of those Goods"},
+   "counterparties": [{"clause": "6.2", "quote": "Depositor"}],
+   "conditions": [
+    {
+     "clause": "6.2",
+     "quote": "If Goods are lost or damaged because the Operator has not complied with Section 2.2 or 6.1"
+    }
+   ],
+   "timing": [{"clause": "6.2", "quote": "within 45 days of a claim"}]
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.3",
+    "quote": "The Depositor shall give written notice of a claim within 90 days after learning of the loss or damage"
+   },
+   "bearer": {"clause": "6.3", "quote": "Depositor"},
+   "action": {"clause": "6.3", "quote": "give written notice of a claim"},
+   "timing": [{"clause": "6.3", "quote": "within 90 days after learning of the loss or damage"}]
+  },
+  {
+   "id": "n-6.3-2",
+   "kind": "obligation",
+   "at": {"clause": "6.3", "quote": "in default of which the claim is extinguished"},
+   "action": {"clause": "6.3", "quote": "the claim is extinguished"},
+   "conditions": [{"clause": "6.3", "quote": "in default of which"}]
+  },
+  {
+   "id": "n-6.4-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "6.4",
+    "quote": "the Operator's liability for loss of or damage to Goods shall not exceed $2,500,000 for any one event"
+   },
+   "bearer": {"clause": "6.4", "quote": "Operator"},
+   "action": {"clause": "6.4", "quote": "not exceed $2,500,000 for any one event"}
+  },
+  {
+   "id": "n-6.6-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "6.6",
+    "quote": "Neither party is liable to the other for indirect or consequential loss."
+   },
+   "bearer": {"clause": "6.6", "quote": "Neither party"},
+   "action": {"clause": "6.6", "quote": "liable to the other for indirect or consequential loss"}
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "The Operator shall maintain warehouse legal liability insurance of not less than $5,000,000"
+   },
+   "bearer": {"clause": "7.1", "quote": "Operator", "in": "Operator shall"},
+   "action": {
+    "clause": "7.1",
+    "quote": "maintain warehouse legal liability insurance of not less than $5,000,000"
+   }
+  },
+  {
+   "id": "n-7.1-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "shall deliver a certificate of that insurance within five Business Days of a request"
+   },
+   "bearer": {"clause": "7.1", "quote": "Operator", "in": "Operator shall"},
+   "action": {"clause": "7.1", "quote": "deliver a certificate of that insurance"},
+   "timing": [{"clause": "7.1", "quote": "within five Business Days of a request"}]
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "obligation",
+   "at": {"clause": "7.2", "quote": "The Depositor shall insure the Goods against fire and flood."},
+   "bearer": {"clause": "7.2", "quote": "Depositor", "in": "Depositor shall"},
+   "action": {"clause": "7.2", "quote": "insure the Goods against fire and flood"}
+  },
+  {
+   "id": "n-7.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "7.3",
+    "quote": "A party that finds the other to be without the insurance required by this Article may buy it and recover the premium from the other."
+   },
+   "bearer": {"clause": "7.3", "quote": "A party"},
+   "action": {"clause": "7.3", "quote": "buy it and recover the premium from the other"},
+   "conditions": [
+    {
+     "clause": "7.3",
+     "quote": "that finds the other to be without the insurance required by this Article"
+    }
+   ]
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "8.2",
+    "quote": "If a party is in material default and does not correct the default within 30 days of written notice, the other party may terminate this Agreement."
+   },
+   "bearer": {"clause": "8.2", "quote": "the other party"},
+   "action": {"clause": "8.2", "quote": "terminate this Agreement"},
+   "conditions": [
+    {
+     "clause": "8.2",
+     "quote": "If a party is in material default and does not correct the default within 30 days of written notice"
+    }
+   ]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.3",
+    "quote": "The Depositor shall remove all Goods from the Facility within 20 days after this Agreement ends."
+   },
+   "bearer": {"clause": "8.3", "quote": "Depositor"},
+   "action": {"clause": "8.3", "quote": "remove all Goods from the Facility"},
+   "timing": [{"clause": "8.3", "quote": "within 20 days after this Agreement ends"}]
+  },
+  {
+   "id": "n-8.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.4",
+    "quote": "The Depositor shall pay storage at 150% of the Monthly Storage Charge for Goods that remain in the Facility after that time."
+   },
+   "bearer": {"clause": "8.4", "quote": "Depositor"},
+   "action": {"clause": "8.4", "quote": "pay storage at 150% of the Monthly Storage Charge"},
+   "conditions": [{"clause": "8.4", "quote": "for Goods that remain in the Facility after that time"}]
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "9.1",
+    "quote": "Each party shall keep the other's prices, recipes and customer information confidential."
+   },
+   "bearer": {"clause": "9.1", "quote": "Each party"},
+   "action": {
+    "clause": "9.1",
+    "quote": "keep the other's prices, recipes and customer information confidential"
+   }
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "9.2",
+    "quote": "Neither party shall assign this Agreement without the written consent of the other."
+   },
+   "bearer": {"clause": "9.2", "quote": "Neither party"},
+   "action": {"clause": "9.2", "quote": "assign this Agreement"},
+   "exceptions": [{"clause": "9.2", "quote": "without the written consent of the other"}]
+  },
+  {
+   "id": "n-9.3-1",
+   "kind": "obligation",
+   "at": {"clause": "9.3", "quote": "A notice shall be given in writing and sent by courier."},
+   "action": {"clause": "9.3", "quote": "given in writing and sent by courier"}
+  },
+  {
+   "id": "n-SCHEDULE-B.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "SCHEDULE B.1",
+    "quote": "Put away each inbound pallet within 24 hours of unloading"
+   },
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {"clause": "SCHEDULE B.1", "quote": "Put away each inbound pallet"},
+   "timing": [{"clause": "SCHEDULE B.1", "quote": "within 24 hours of unloading"}]
+  },
+  {
+   "id": "n-SCHEDULE-B.1-2",
+   "kind": "obligation",
+   "at": {"clause": "SCHEDULE B.1", "quote": "$12 per pallet"},
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {"clause": "SCHEDULE B.1", "quote": "$12 per pallet"},
+   "counterparties": [{"clause": "SCHEDULE B", "quote": "Depositor"}],
+   "conditions": [{"clause": "SCHEDULE B", "quote": "whenever it misses one"}]
+  },
+  {
+   "id": "n-SCHEDULE-B.2-1",
+   "kind": "obligation",
+   "at": {"clause": "SCHEDULE B.2", "quote": "Ship each Order within two Business Days of receiving it"},
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {"clause": "SCHEDULE B.2", "quote": "Ship each Order"},
+   "timing": [{"clause": "SCHEDULE B.2", "quote": "within two Business Days of receiving it"}]
+  },
+  {
+   "id": "n-SCHEDULE-B.2-2",
+   "kind": "obligation",
+   "at": {"clause": "SCHEDULE B.2", "quote": "$75 per Order"},
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {"clause": "SCHEDULE B.2", "quote": "$75 per Order"},
+   "counterparties": [{"clause": "SCHEDULE B", "quote": "Depositor"}],
+   "conditions": [{"clause": "SCHEDULE B", "quote": "whenever it misses one"}]
+  },
+  {
+   "id": "n-SCHEDULE-B.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "SCHEDULE B.3",
+    "quote": "Keep stock records at least 99% accurate in each monthly count"
+   },
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {
+    "clause": "SCHEDULE B.3",
+    "quote": "Keep stock records at least 99% accurate in each monthly count"
+   }
+  },
+  {
+   "id": "n-SCHEDULE-B.3-2",
+   "kind": "obligation",
+   "at": {"clause": "SCHEDULE B.3", "quote": "2% of the Monthly Storage Charge"},
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {"clause": "SCHEDULE B.3", "quote": "2% of the Monthly Storage Charge"},
+   "counterparties": [{"clause": "SCHEDULE B", "quote": "Depositor"}],
+   "conditions": [{"clause": "SCHEDULE B", "quote": "whenever it misses one"}]
+  },
+  {
+   "id": "n-SCHEDULE-B.4-1",
+   "kind": "obligation",
+   "at": {"clause": "SCHEDULE B.4", "quote": "Answer each stock enquiry within one Business Day"},
+   "bearer": {"clause": "SCHEDULE B", "quote": "Operator"},
+   "action": {"clause": "SCHEDULE B.4", "quote": "Answer each stock enquiry"},
+   "timing": [{"clause": "SCHEDULE B.4", "quote": "within one Business Day"}]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-2.6-1",
+   "relation": "within",
+   "value": 4.0,
+   "unit": "hour",
+   "at": {"clause": "2.6", "quote": "within four hours of the Depositor's instruction"},
+   "trigger": {"clause": "2.6", "quote": "the Depositor's instruction"}
+  },
+  {
+   "id": "d-3.1(a)-1",
+   "relation": "at_least_before",
+   "value": 48.0,
+   "unit": "hour",
+   "at": {"clause": "3.1(a)", "quote": "at least 48 hours' notice"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "within",
+   "value": 7.0,
+   "unit": "business_day",
+   "at": {"clause": "4.2", "quote": "within seven Business Days after the end of each month"},
+   "trigger": {"clause": "4.2", "quote": "the end of each month"}
+  },
+  {
+   "id": "d-4.5-1",
+   "relation": "at_least_before",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "4.5", "quote": "30 days' notice"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "within",
+   "value": 25.0,
+   "unit": "day",
+   "at": {"clause": "5.2", "quote": "within 25 days of its date"},
+   "trigger": {"clause": "5.2", "quote": "its date"}
+  },
+  {
+   "id": "d-5.4-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "5.4", "quote": "within ten Business Days of receiving it"},
+   "trigger": {"clause": "5.4", "quote": "receiving it"}
+  },
+  {
+   "id": "d-5.5-1",
+   "relation": "after",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "5.5", "quote": "more than 60 days"}
+  },
+  {
+   "id": "d-5.5-2",
+   "relation": "at_least_before",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "5.5", "quote": "not less than ten Business Days' written notice"}
+  },
+  {
+   "id": "d-6.2-1",
+   "relation": "within",
+   "value": 45.0,
+   "unit": "day",
+   "at": {"clause": "6.2", "quote": "within 45 days of a claim"},
+   "trigger": {"clause": "6.2", "quote": "a claim"}
+  },
+  {
+   "id": "d-6.3-1",
+   "relation": "within",
+   "value": 90.0,
+   "unit": "day",
+   "at": {"clause": "6.3", "quote": "within 90 days after learning of the loss or damage"},
+   "trigger": {"clause": "6.3", "quote": "learning of the loss or damage"}
+  },
+  {
+   "id": "d-7.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "7.1", "quote": "within five Business Days of a request"},
+   "trigger": {"clause": "7.1", "quote": "a request"}
+  },
+  {
+   "id": "d-8.1-1",
+   "relation": "during",
+   "value": 3.0,
+   "unit": "year",
+   "date": "2026-04-01",
+   "at": {"clause": "8.1", "quote": "for three years from April 1, 2026"},
+   "trigger": {"clause": "8.1", "quote": "April 1, 2026"}
+  },
+  {
+   "id": "d-8.2-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "8.2", "quote": "within 30 days of written notice"},
+   "trigger": {"clause": "8.2", "quote": "written notice"}
+  },
+  {
+   "id": "d-8.3-1",
+   "relation": "within",
+   "value": 20.0,
+   "unit": "day",
+   "at": {"clause": "8.3", "quote": "within 20 days after this Agreement ends"},
+   "trigger": {"clause": "8.3", "quote": "this Agreement ends"}
+  },
+  {
+   "id": "d-SCHEDULE-B.1-1",
+   "relation": "within",
+   "value": 24.0,
+   "unit": "hour",
+   "at": {"clause": "SCHEDULE B.1", "quote": "within 24 hours of unloading"},
+   "trigger": {"clause": "SCHEDULE B.1", "quote": "unloading"}
+  },
+  {
+   "id": "d-SCHEDULE-B.2-1",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "business_day",
+   "at": {"clause": "SCHEDULE B.2", "quote": "within two Business Days of receiving it"},
+   "trigger": {"clause": "SCHEDULE B.2", "quote": "receiving it"}
+  },
+  {
+   "id": "d-SCHEDULE-B.4-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "business_day",
+   "at": {"clause": "SCHEDULE B.4", "quote": "within one Business Day"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-3.2-1",
+   "kind": "fixed",
+   "value": "185",
+   "currency": "CAD",
+   "at": {"clause": "3.2", "quote": "$185"}
+  },
+  {
+   "id": "a-4.3-1",
+   "kind": "cap",
+   "value": "10",
+   "at": {"clause": "4.3", "quote": "10% of the Monthly Storage Charge"},
+   "base": {"clause": "4.3", "quote": "the Monthly Storage Charge"}
+  },
+  {
+   "id": "a-5.1-1",
+   "kind": "fixed",
+   "value": "21000",
+   "currency": "CAD",
+   "per": "month",
+   "at": {"clause": "5.1", "quote": "$21,000 per month"}
+  },
+  {
+   "id": "a-5.3-1",
+   "kind": "rate",
+   "value": "1.5",
+   "per": "month",
+   "at": {"clause": "5.3", "quote": "1.5% per month"}
+  },
+  {
+   "id": "a-5.3-2",
+   "kind": "rate",
+   "value": "19.56",
+   "per": "year",
+   "at": {"clause": "5.3", "quote": "19.56% per year"}
+  },
+  {
+   "id": "a-6.4-1",
+   "kind": "cap",
+   "value": "2500000",
+   "currency": "CAD",
+   "at": {"clause": "6.4", "quote": "$2,500,000"}
+  },
+  {
+   "id": "a-7.1-1",
+   "kind": "floor",
+   "value": "5000000",
+   "currency": "CAD",
+   "at": {"clause": "7.1", "quote": "not less than $5,000,000"}
+  },
+  {
+   "id": "a-8.4-1",
+   "kind": "percent",
+   "value": "150",
+   "at": {"clause": "8.4", "quote": "150% of the Monthly Storage Charge"},
+   "base": {"clause": "8.4", "quote": "the Monthly Storage Charge"}
+  },
+  {
+   "id": "a-SCHEDULE-A.1-1",
+   "kind": "fixed",
+   "value": "9.50",
+   "currency": "CAD",
+   "at": {"clause": "SCHEDULE A.1", "quote": "$9.50"}
+  },
+  {
+   "id": "a-SCHEDULE-A.2-1",
+   "kind": "fixed",
+   "value": "0.85",
+   "currency": "CAD",
+   "at": {"clause": "SCHEDULE A.2", "quote": "$0.85"}
+  },
+  {
+   "id": "a-SCHEDULE-A.3-1",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "CAD",
+   "at": {"clause": "SCHEDULE A.3", "quote": "$4.25"}
+  },
+  {
+   "id": "a-SCHEDULE-B.1-1",
+   "kind": "fixed",
+   "value": "12",
+   "currency": "CAD",
+   "at": {"clause": "SCHEDULE B.1", "quote": "$12"}
+  },
+  {
+   "id": "a-SCHEDULE-B.2-1",
+   "kind": "fixed",
+   "value": "75",
+   "currency": "CAD",
+   "at": {"clause": "SCHEDULE B.2", "quote": "$75"}
+  },
+  {
+   "id": "a-SCHEDULE-B.3-1",
+   "kind": "floor",
+   "value": "99",
+   "at": {"clause": "SCHEDULE B.3", "quote": "at least 99%"}
+  },
+  {
+   "id": "a-SCHEDULE-B.3-2",
+   "kind": "percent",
+   "value": "2",
+   "at": {"clause": "SCHEDULE B.3", "quote": "2% of the Monthly Storage Charge"},
+   "base": {"clause": "SCHEDULE B.3", "quote": "the Monthly Storage Charge"}
+  }
+ ]
+}
