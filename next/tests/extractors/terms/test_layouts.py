@@ -193,3 +193,24 @@ def test_short_schedules_are_not_a_list_of_schedules() -> None:
 def test_a_lead_in_is_not_a_heading() -> None:
     a = analyze('1. Definitions\n1.1 In this Agreement:\n"Goods" means jam.\n1.2 Goods are jam.')
     assert a.clauses[1].heading is None
+
+
+def test_roman_articles_with_decimal_numbers() -> None:
+    text = (
+        "II. Term 2.00\n\n2.1 The term is one year.\n\n2.2 It may be renewed under Section 3.1.\n\n"
+        "III. License 3.00\n\n3.1 The licence is personal.\n\n3.2 Article II applies.\n\n"
+        "IV. Fees 4.00\n\n4.1 The fee is due.\n"
+    )
+    assert targets(text) == [("3.1", "resolved", ["3.1 The "]), ("II", "resolved", ["II. Term"])]
+
+
+def test_a_number_after_a_ruled_line_opens_a_clause() -> None:
+    text = "1.0 Scope. This is the scope.\n______________ 2.0 Fees. Section 1.0 sets the scope.\n"
+    a = analyze(text)
+    assert [c.label for c in a.clauses] == ["1.0", "2.0"]
+    assert a.references[0].status == "resolved"
+
+
+def test_an_exhibit_after_a_very_short_agreement() -> None:
+    text = "1. Form. The form is in Exhibit A.\n\nEXHIBIT A\n\nForm of Order\n\n1. Fee. Text.\n"
+    assert targets(text) == [("Exhibit A", "resolved", ["EXHIBIT "])]

@@ -214,3 +214,42 @@ def test_findings_at_one_place_come_in_the_order_of_the_text() -> None:
     text += "".join(f'"{name}" means a Detail for one year.\n' for name in names)
     found = [f for f in analyze(text).findings if f.kind == "circular_definition"]
     assert [text[slice(*f.related[0])] for f in found] == list(names)
+
+
+def test_a_page_footer_is_not_an_exhibit() -> None:
+    text = (
+        "1. Lease. The form is in Exhibit A.\n\nEXHIBIT A\n\nForm of Lease\n\nThe rent is due.\n\n"
+        "Exhibit A-1\n\nThe term is one year.\n\nExhibit A-2\n\nThe deposit is held.\n\n"
+        "Exhibit A-3\n"
+    )
+    a = analyze(text)
+    assert [c.full for c in a.clauses if c.kind == "attachment"] == ["Exhibit A"]
+
+
+def test_a_provision_that_an_amendment_changes_is_in_the_other_document() -> None:
+    text = (
+        "First Amendment to the Supply Agreement\n\n"
+        "1. Price. Section 9.4 is hereby amended and restated in its entirety.\n"
+        "2. Term. Section 12.1 is hereby deleted.\n"
+    )
+    a = analyze(text)
+    assert [r.status for r in a.references] == ["external", "external"]
+    assert not a.findings
+
+
+def test_a_form_does_not_give_likely_faults() -> None:
+    body = '1. Fee. The "Service Fee" means ten dollars.\n2. Law. English law applies.\n'
+    assert [f.subject for f in analyze(body).likely_findings] == ["Service Fee"]
+    text = "1. Form. The form is in Exhibit A.\n\nEXHIBIT A\n\nForm of Order\n\n" + body
+    a = analyze(text)
+    assert [f.subject for f in a.findings if f.kind == "unused_term"] == ["Service Fee"]
+    assert not [f for f in a.likely_findings if f.kind == "unused_term"]
+
+
+def test_an_undefined_term_is_only_possible() -> None:
+    text = (
+        f'{BASE}2.1 "Net Sales" means money. The Net Sales are paid. The Buyer shall send the Net '
+        "Sales Report monthly. The Net Sales Report shall be true. The Buyer signs each Net Sales "
+        "Report."
+    )
+    assert [(f.kind, f.likely) for f in analyze(text).findings] == [("undefined_term", False)]

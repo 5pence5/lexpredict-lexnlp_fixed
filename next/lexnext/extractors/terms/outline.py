@@ -853,6 +853,8 @@ def _attachment_name(mark: _Mark) -> str:
 def _drop_filing_header(text: str, marks: list[_Mark]) -> list[_Mark]:
     """Drop the "Exhibit 10.1" an agreement was filed under, as it is not inside an exhibit."""
     for mark in marks[:3]:
+        if mark.kind in {"article", "decimal"}:
+            break  # the agreement has begun
         if mark.kind == "attachment" and mark.word == "exhibit":
             before = text[: mark.start].strip()
             if len(before) < 200 and re.search(r"\d{1,2}(?:\.|-|\(|$)|[A-Z]$", mark.text):
