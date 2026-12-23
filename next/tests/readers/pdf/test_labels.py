@@ -96,5 +96,44 @@ def test_long_documents_stay_fast() -> None:
     assert len(decode(lines)) == 4000
 
 
+def test_lettered_decimals() -> None:
+    found = decode(
+        [
+            Hint("PART C - SERVICES", starts=1, heading=True),
+            Hint("C1. SUPPLY", starts=1, heading=True),
+            Hint("C1.1 The Contractor shall supply the Services.", starts=1),
+            Hint("C1.2 In doing so it shall:", starts=1),
+            Hint("C1.2.1 take care; and", starts=1),
+            Hint("PART D - GOODS", starts=1, heading=True),
+            Hint("D1. QUALITY", starts=1, heading=True),
+        ]
+    )
+    assert [f.full for f in found][1:5] == ["C1", "C1.1", "C1.2", "C1.2.1"]
+    assert [f.parent for f in found] == [None, 0, 1, 1, 3, None, 5]
+
+
+def test_roman_number_and_dash() -> None:
+    lines = [
+        "IV - INDEMNITY",
+        "4.1 LEO shall indemnify GALEN.",
+        "V - SECRECY",
+        "5.1 It is secret.",
+    ]
+    assert fulls(*lines) == ["IV", "4.1", "V", "5.1"]
+
+
+def test_numbers_do_not_go_inside_the_list_of_parties() -> None:
+    lines = ["(1) Alpha Limited; and", "(2) Beta Limited.", "1. The Supplier shall deliver."]
+    assert fulls(*lines) == ["(1)", "(2)", "1"]
+
+
+def test_attachment_label_is_written_one_way() -> None:
+    assert fulls("SCHEDULE 1", "1. Fees", heading=True) == ["Schedule 1", "1"]
+
+
+def test_filing_stamp_is_not_an_exhibit() -> None:
+    assert fulls("EXHIBIT 10.21", "1. Term") == ["1"]
+
+
 def test_no_lines() -> None:
     assert decode([]) == []

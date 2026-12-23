@@ -213,6 +213,43 @@ def test_chosen_pages() -> None:
         read_pdf(pdf(SIMPLE), pages=[2])
 
 
+def test_contents_page_without_numbers() -> None:
+    titles = ["Definitions", "Term", "Rent", "Repairs", "Notices", "Governing law"]
+    first = text(280, 80, "CONTENTS", font="F2")
+    first += "".join(text(72, 110 + 16 * i, f"{i + 1} {t}") for i, t in enumerate(titles))
+    second = ""
+    for i, t in enumerate(titles):
+        second += text(72, 80 + 60 * i, f"{i + 1} {t}", font="F2")
+        second += text(72, 98 + 60 * i, f"The rules about this are in part {i + 1} of the annex.")
+    doc = read_pdf(pdf(first, second))
+    assert labels(doc) == ["1", "2", "3", "4", "5", "6"]
+    assert len(kinds(doc, "contents")) == 6
+
+
+def test_page_number_in_the_middle_of_a_sheet() -> None:
+    lines = ["The Buyer shall pay the whole price to the Seller at once and"]
+    after = ["shall not hold back any part of it for any reason at all, and"]
+    page = paragraph(72, 100, *lines) + text(300, 130, "4") + paragraph(72, 160, *after)
+    page += text(300, 190, "5") + text(72, 220, "it shall give notice of the payment.")
+    doc = read_pdf(pdf(page))
+    assert kinds(doc, "footer") == ["4", "5"]
+    assert "at once and shall not hold" in doc.text
+
+
+def test_typed_underline() -> None:
+    page = text(72, 100, "1. Term. This Agreement lasts for one year.")
+    page += text(85, 108, "-----") + text(72, 130, "2. Price. The price is fixed for that year.")
+    doc = read_pdf(pdf(page))
+    assert "---" not in doc.text
+    assert any(i.code == "pdf.typed_rule_removed" for i in doc.issues)
+
+
+def test_ordinals_stay_whole() -> None:
+    page = text(72, 100, "It ends on the 15") + text(147, 96, "th", size=6)
+    page += text(158, 100, "day of May.")
+    assert "15th day" in read_pdf(pdf(page)).text
+
+
 def test_blank_page() -> None:
     doc = read_pdf(pdf(""))
     assert doc.text == ""

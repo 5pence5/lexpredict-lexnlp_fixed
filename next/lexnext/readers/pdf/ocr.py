@@ -30,6 +30,8 @@ if TYPE_CHECKING:
 
     type Picture = NDArray[np.uint8]
 
+_UNREAD: Final = 0.12
+_FEW_LETTERS: Final = 40
 _DPI: Final = 200
 _MAX_SIDE: Final = 4000
 _MARKS: Final = ".,;:()[]\"'"
@@ -84,7 +86,17 @@ class RapidOcr:
 
     def read(self, picture: Picture) -> list[OcrWord]:
         """Return the words of a picture."""
-        result: Any = self._engine(picture[:, :, ::-1], return_word_box=True)
+        words = self._read(picture, 0.5)
+        if _unread_share(picture, words) > _UNREAD:
+            # A less strict search finds the faint or bent lines of old typescripts. It also
+            # finds letters in dirt and rules, so it is not the first choice.
+            again = self._read(picture, 0.3)
+            if _letters(again) > 1.1 * _letters(words) and _quality(again) > 0.8:
+                return again
+        return words
+
+    def _read(self, picture: Picture, strict: float) -> list[OcrWord]:
+        result: Any = self._engine(picture[:, :, ::-1], return_word_box=True, box_thresh=strict)
         if result.boxes is None or not result.word_results:
             return []
         out: list[OcrWord] = []
@@ -157,9 +169,39 @@ def read_scan(document: Any, index: int, engine: OcrEngine | None, issues: list[
             issues.append(
                 Issue("pdf.doubtful_words", f"page {index + 1} has {doubtful} doubtful words")
             )
+    if (missed := _unread_share(picture, words)) > _UNREAD:
+        issues.append(
+            Issue("pdf.unread_marks", f"page {index + 1} has marks not read as text ({missed:.0%})")
+        )
     if turn:
         issues.append(Issue("pdf.page_turned", f"page {index + 1} was turned by {turn} degrees"))
     return out
+
+
+def _unread_share(picture: Any, words: Sequence[OcrWord]) -> float:
+    """Estimate how much of what looks like letters is outside the words that were read."""
+    import cv2  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    tall = [abs(w.corners[3][1] - w.corners[0][1]) for w in words]
+    usual = middle(tall) if tall else _DPI * 12 / 72
+    grey = cv2.cvtColor(picture, cv2.COLOR_RGB2GRAY)
+    _, ink = cv2.threshold(grey, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    count, _, stats, centres = cv2.connectedComponentsWithStats(ink)
+    if count < 2:
+        return 0.0
+    wide, high = stats[1:, cv2.CC_STAT_WIDTH], stats[1:, cv2.CC_STAT_HEIGHT]
+    letters = (high > 0.3 * usual) & (high < 1.3 * usual) & (wide > 0.1 * usual)
+    letters &= wide < 1.5 * usual
+    spots = centres[1:][letters]
+    if len(spots) < _FEW_LETTERS:
+        return 0.0
+    covered = np.zeros(grey.shape, np.uint8)
+    for word in words:
+        cv2.fillPoly(covered, [np.array(word.corners, np.int32)], 1)
+    covered = cv2.dilate(covered, np.ones((5, max(5, int(usual / 2))), np.uint8))
+    read = covered[spots[:, 1].astype(int), spots[:, 0].astype(int)]
+    return float(1 - read.mean())
 
 
 def _rgb(picture: Any) -> Any:
@@ -336,7 +378,7 @@ def _dark(picture: Picture) -> Picture:
     import cv2  # noqa: PLC0415
 
     grey = cv2.cvtColor(picture, cv2.COLOR_RGB2GRAY)
-    dark: Picture = cv2.adaptiveThreshold(  # type: ignore[assignment]
+    dark: Picture = cv2.adaptiveThreshold(  # type: ignore[assignment, unused-ignore]
         grey, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 41, 18
     )
     return dark
@@ -453,7 +495,7 @@ def _find_rules(dark: Picture, slant: float, scale: float) -> list[Rule]:
     high, wide = dark.shape
     if abs(slant) > 0.001:
         matrix = cv2.getRotationMatrix2D((wide / 2, high / 2), math.degrees(slant), 1.0)
-        dark = cv2.warpAffine(dark, matrix, (wide, high))  # type: ignore[assignment]
+        dark = cv2.warpAffine(dark, matrix, (wide, high))  # type: ignore[assignment, unused-ignore]
     rules: list[Rule] = []
     for shape in ((round(30 * scale), 1), (1, round(20 * scale))):
         # Thicken first, so that a line that is not quite straight stays whole.

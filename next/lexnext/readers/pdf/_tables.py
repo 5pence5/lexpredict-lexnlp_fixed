@@ -213,6 +213,8 @@ def _open_table(
     rows, starts = _merged_columns(rows, starts)
     if len(rows) < 2 or len(starts) < 2 or _is_contents(rows):
         return None
+    if len(rows) == 2 and min(b[0] - a[1] for a, b in pairwise(spans)) < 1.5 * lines[0].size:
+        return None  # two lines of typed text can have a few spaces at the same place
     box = Box(min(row.x0 for row in lines), lines[0].y0, max(row.x1 for row in lines), lines[-1].y1)
     edges = [*starts, max(e for _, e in spans)]
     cells = [[cell_lines(c, edges[i], edges[i + 1]) for i, c in enumerate(row)] for row in rows]
@@ -230,7 +232,9 @@ def _refined(lines: list[Line], spans: list[tuple[float, float]]) -> list[tuple[
     size = middle([row.size for row in lines])
     # Between typed letters, or in justified lines, every space is wide.
     space = middle([b.x0 - a.x1 for row in lines for a, b in pairwise(row.words)])
-    least = max(0.4 * size, 1.6 * space if space < 0.9 * size else 0.0)
+    least = max(
+        (0.4 if len(lines) > 3 else 0.75) * size, 1.6 * space if space < 0.9 * size else 0.0
+    )
     out: list[tuple[float, float]] = []
     for left, right in spans:
         words = sorted(

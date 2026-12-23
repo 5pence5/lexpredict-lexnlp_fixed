@@ -122,19 +122,25 @@ def _loose_numbers(pages: Sequence[Page], rows: dict[int, list[Row]]) -> list[Fu
             if number is None or row.words[0].x0 < edge + 0.25 * (far - edge):
                 continue
             size = row.words[0].size
-            alone = all(abs(r.base - row.base) > 1.05 * size for r in (before, after) if r)
-            if alone:
+            if all(abs(r.base - row.base) > 1.05 * size for r in (before, after) if r):
                 seen.append((int(number[1]), page, row))
     # Numbers that rise by one are page numbers. So is a single one between dashes.
     best: list[tuple[int, Page, Row]] = []
     for start in range(len(seen)):
         run = [seen[start]]
         for item in seen[start + 1 :]:
-            if item[0] == run[-1][0] + 1:
+            if item[0] - run[-1][0] in {0, 1}:
                 run.append(item)
         if len(run) > len(best):
             best = run
-    kept = best if len(best) > 1 else []
+    kept = best if best and best[-1][0] > best[0][0] else []
+    # The next sheet may begin with its own number, at the left.
+    for value, page, row in list(kept):
+        order = rows[page.number]
+        for near in order[order.index(row) + 1 :][:1]:
+            number = _LOOSE.fullmatch(near.text)
+            if number and int(number[1]) == value + 1:
+                kept.append((value + 1, page, near))
     kept += [s for s in seen if s not in kept and _DASHED.fullmatch(s[2].text)]
     for _, page, row in kept:
         _drop(page, row.words)
@@ -272,6 +278,7 @@ def _is_furniture(
     shift = 14.0 if page.source == "ocr" else 6.0  # sheets move in a scanner
     named = _NAMED_ROW.match(row.text)
     same = 0
+    clause = re.match(r"\W*\d+(?:\.\d+)*[.)]?\s+[A-Za-z]", row.text)  # also in the contents
     for other in others:
         theirs = rows[other.number]
         edge = theirs[:_EDGE_ROWS] if header else theirs[-_EDGE_ROWS:]
@@ -282,7 +289,7 @@ def _is_furniture(
             limit = 0.9 if len(shape) > 60 else 0.6 if apart < 2 else 0.82
             if named and row.text != candidate.text:
                 continue  # "Schedule 2" and "Schedule 3" at the top of two pages
-            same += candidate.text == row.text and depth < 3 and len(row.text) > 12
+            same += not clause and candidate.text == row.text and depth < 3 and len(row.text) > 12
             if apart < shift and _alike(shape, _shape(candidate.text), limit):
                 hits += 1
                 break

@@ -563,7 +563,8 @@ def _moves(  # noqa: PLR0915
             and not holder.style.startswith("part")
         ):
             continue
-        if line.x < holder.x - 1.0:
+        centred = holder.style in {"article", "attachment", "chapter"} or holder.style[:4] == "part"
+        if line.x < holder.x - 1.0 and not centred:
             extra += 1.0
         elif style in _LISTS and holder.style in _LISTS and line.x < holder.x + 0.8:
             extra += 0.3

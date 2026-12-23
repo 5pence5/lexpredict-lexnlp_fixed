@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Final
@@ -322,7 +323,29 @@ def _contents(lines: Sequence[Line]) -> set[int]:
             _keep_run(run, out, leaders, title)
             run = []
     _keep_run(run, out, leaders, title)
-    return out
+    return out | _plain_contents(lines, title)
+
+
+def _plain_contents(lines: Sequence[Line], title: int) -> set[int]:
+    """Find a list of contents without page numbers: its titles all come again later."""
+    if title < 0:
+        return set()
+    later = Counter(_squeezed(line.text) for line in lines)
+    end = title
+    for i in range(title + 1, len(lines)):
+        words = lines[i].words
+        again = later[_squeezed(lines[i].text)] > 1
+        entry = len(words) <= 14 and bool(readings(lines[i].text)) and lines[i].text[-1:].isalnum()
+        if not entry and not again:
+            break
+        if again and i > title + 1 and _squeezed(lines[i].text) == _squeezed(lines[title + 1].text):
+            break  # the first clause itself
+        end = i
+    return set(range(title + 1, end + 1)) if end - title >= 5 else set()
+
+
+def _squeezed(text: str) -> str:
+    return "".join(c for c in text.casefold() if c.isalnum())
 
 
 def _keep_run(run: list[int], out: set[int], leaders: set[int], title: int) -> None:
@@ -380,7 +403,7 @@ def _stands_out(line: Line, body_size: float) -> bool:
     return _emphasis(line.words) in {"bold", "caps", "underline"}
 
 
-def _chance(before: Line | None, line: Line) -> float:
+def _chance(before: Line | None, line: Line) -> float:  # noqa: PLR0915
     """Estimate how likely it is that a paragraph starts with this line."""
     lower = line.text.lstrip(_OPENERS)[:1].islower() and not readings(line.text)
     if before is None:
@@ -432,6 +455,8 @@ def _chance(before: Line | None, line: Line) -> float:
         score += 0.4
     if _BULLET.match(line.text):
         score += 0.4
+    if len(before.words) < 10 and _NAMED_TITLE.match(before.text) and _SENTENCE.match(line.text):
+        score += 0.55
     if _FILING_STAMP.fullmatch(before.text):
         return 1.0
     if _SIGNED.search(line.text):
@@ -443,6 +468,10 @@ def _chance(before: Line | None, line: Line) -> float:
     return min(1.0, max(0.0, score))
 
 
+_NAMED_TITLE: Final = re.compile(r"(?:clause|section|article)\s+\w{1,5}[:.]\s", re.IGNORECASE)
+_SENTENCE: Final = re.compile(
+    r"(?:The|This|These|Each|Any|All|No|If|In|Where|When|You|We|Either|Neither|Subject|For)\s"
+)
 _FILING_STAMP: Final = re.compile(r"exhibit \d+\.\d+", re.IGNORECASE)
 
 
@@ -666,6 +695,8 @@ def _own_title(paragraph: Paragraph, after: Paragraph | Table | None) -> None:
             paragraph.title = len(_rest(paragraph))
             return
         plain = len(words) <= 9 and _title_case(words) and not text.endswith(".")
+        followed = isinstance(after, Paragraph) and not after.labels
+        plain = plain and (followed or bool(label.found.children))
         if plain and (top or label.found.children or len(words) <= 5):
             paragraph.title = len(_rest(paragraph))
             return
