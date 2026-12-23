@@ -50,6 +50,21 @@ def _is_quoted_defined_term(candidate: str, text: str) -> bool:
     return re.search(bare, text) is None
 
 
+def _get_source_span(phrase: str, source: str, start: int, end: int) -> tuple[int, int]:
+    """
+    Translate a span of ``phrase`` into one of ``source``.
+
+    A phrase is put together from tokens, so it may be spaced in another way than the text it comes from. Both have
+    the same characters otherwise, so the span is found by counting those which are not spaces.
+    """
+    source_indices = [index for index, character in enumerate(source) if not character.isspace()]
+    first = len("".join(phrase[:start].split()))
+    last = first + len("".join(phrase[start:end].split())) - 1
+    if last < first or last >= len(source_indices):
+        return start, min(end, len(source))
+    return source_indices[first], source_indices[last] + 1
+
+
 MONTH_NAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 MONTH_NAMES_STR = "|".join([rf"\-{m}\-" for m in MONTH_NAMES])
 PARTY_PREFIX_STR = rf"^\d\d([0-9\.\s\,]*({MONTH_NAMES_STR}|\-)*[0-9\.\s\,]*)+"
@@ -120,7 +135,7 @@ class CompanyDetector:
             (?:
                 (?:(?-i:[A-Z0-9][A-Z0-9a-z\'\`\-&]+)
                    |of
-                   |(?<!(?:{nltk_re.get_company_type_pipe(self.company_types)}|{nltk_re.get_company_description_pipe(self.company_descriptions)})\s+)and(?=\s+(?-i:[A-Z0-9][A-Z0-9a-z\'\`\-&]+))
+                   |(?<!(?:{nltk_re.get_company_type_pipe(self.company_types)}|{nltk_re.get_company_description_pipe(self.company_descriptions)})[\s,\.]+)and(?=\s+(?-i:[A-Z0-9][A-Z0-9a-z\'\`\-&]+))
                 )[,\.& ]*
             ){{1,5}}
             (?:\([a-z0-9][a-z0-9 \,\.\-\&]+?\))?
@@ -193,7 +208,7 @@ class CompanyDetector:
                 phrases = list(self.np_extractor.get_np(sentence))
             phrase_spans = PhrasePositionFinder.find_phrase_in_source_text(sentence, phrases)
 
-            for phrase, p_start, _p_end in phrase_spans:
+            for phrase, p_start, p_end in phrase_spans:
                 if self.company_types_re.search(phrase):
                     ant: CompanyAnnotation
                     for ant in self.get_companies_re(phrase, use_sentence_splitter=False):
@@ -203,7 +218,8 @@ class CompanyDetector:
                         if banlist:
                             if EntityBanListItem.check_list(ant.name, banlist):
                                 continue
-                        ant.coords = (ant.coords[0] + s_start + p_start, ant.coords[1] + s_start + p_start)
+                        start, end = _get_source_span(phrase, sentence[p_start:p_end], *ant.coords)
+                        ant.coords = (start + s_start + p_start, end + s_start + p_start)
 
                         if name_upper:
                             ant.name = ant.name.upper()
@@ -422,8 +438,12 @@ class CompanyDetector:
 
                 abbr_name = "".join(captures["abbr_name"]) or None
 
+                # the match includes the character which follows the name
+                match_text = match.group()
+                match_start = match.start() + len(match_text) - len(match_text.lstrip())
+                match_end = match.start() + len(match_text.rstrip(string.whitespace + ",;"))
                 ret = CompanyAnnotation(
-                    (match.start() + start, match.end() + start), name=company_name, company_type_full=company_type
+                    (match_start + start, match_end + start), name=company_name, company_type_full=company_type
                 )
                 ret.company_type_abbr = self.company_types[company_type.lower()].abbreviation if company_type else None
                 ret.company_type_label = self.company_types[company_type.lower()].label if company_type else None

@@ -25,13 +25,13 @@ import regex as re
 from lexnlp.extract.common.annotations.cusip_annotation import CusipAnnotation
 
 CUSIP_PTN = r"""
-(?:\W|^)
+(?<!\w)
 (?P<code>
     (?P<issuer_id>\d{2}[\dA-Z]{1}[\dA-Z]{2}[\dA-Z\@\#\*]{1})
     (?P<issue_id>[\dA-Z\@\#\*]{2})
     (?P<checksum>\d{1})
 )
-(?:\W|$)"""
+(?!\w)"""
 CUSIP_PTN_RE = re.compile(CUSIP_PTN, re.VERBOSE | re.DOTALL)
 
 INTERNAL_ISSUER_ID_PTN = r"""
@@ -46,7 +46,7 @@ TBA_PTN = r"""
 (?P<mortgage_type>[A-Z]{1})
 (?P<coupon>\d{3})
 (?P<maturity>\d{1})
-(?P<settlement_month>\d{1})
+(?P<settlement_month>[1-9A-C])
 (?P<checksum>\d{1})
 """
 TBA_PTN_RE = re.compile(TBA_PTN, re.VERBOSE)

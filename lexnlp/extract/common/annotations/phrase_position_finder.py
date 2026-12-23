@@ -13,7 +13,6 @@ from lexnlp.extract.common.text_beautifier import TextBeautifier
 
 class PhrasePositionFinder:
     reg_space = re.compile(r"\s+")
-    space_symbols = {" ", "\t"}
 
     @staticmethod
     def find_phrase_in_source_text(
@@ -42,7 +41,7 @@ class PhrasePositionFinder:
 
         for i in range(pos_start, end_index):
             a = text[i]
-            if a not in PhrasePositionFinder.space_symbols:
+            if not a.isspace():
                 stoc[i] = cindex
                 ctos.append(i)
                 cindex += 1
@@ -70,7 +69,13 @@ class PhrasePositionFinder:
             word = PhrasePositionFinder.reg_space.sub("", word)
             cstart = stoc[start]
             con_word_start = condensed.find(word, cstart)
-            con_word_start = con_word_start if con_word_start >= 0 else cstart
+            if word and con_word_start >= 0:
+                start = ctos[con_word_start + len(word) - 1] + 1
+                phrases[i] = (phrase[0], ctos[con_word_start], start)
+                continue
+            con_word_start = min(cstart, len(ctos) - 1)
+            if con_word_start < 0:
+                break
             src_index = ctos[con_word_start]
             w_end = src_index + len(src_word)
             if w_end < len(ctos):

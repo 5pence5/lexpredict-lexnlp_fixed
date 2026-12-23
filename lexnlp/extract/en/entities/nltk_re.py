@@ -71,7 +71,7 @@ COMPANY_NAME_PATTERN = rf"""
     (?:
         (?:(?-i:[A-Z0-9][A-Z0-9a-z\'\`\-&]+)
            |of
-           |(?<!(?:{get_company_type_pipe()}|{get_company_description_pipe()})\s+)and(?=\s+(?-i:[A-Z0-9][A-Z0-9a-z\'\`\-&]+))
+           |(?<!(?:{get_company_type_pipe()}|{get_company_description_pipe()})[\s,\.]+)and(?=\s+(?-i:[A-Z0-9][A-Z0-9a-z\'\`\-&]+))
         )[,\.& ]*
     ){{1,5}}
     (?:\([a-z0-9][a-z0-9 \,\.\-\&]+?\))?
