@@ -60,7 +60,8 @@ _NAMED = re.compile(
     r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
     r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
     r"|eight|nine|ten|eleven|twelve|thirteen"
-    r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))[.:]?(?![\w(])"
+    r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))"
+    r"(?:\.(?=[A-Z][a-z]{2})|[.:]?(?![\w(]))"  # also "Section 4.Transfer"
 )
 _DECIMAL = re.compile(
     r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
@@ -77,10 +78,17 @@ _INLINE_LETTER = re.compile(
     r"(?:(?<=[.:;]\s)|(?<=[ \xa0]{2})|(?<=; and )"
     r"|(?<=; or ))(?P<id>[A-Z])\.(?=[ \xa0]{1,4}[A-Z\"“][\w’']*[ ,.])"
 )
+# "Transfer. a) The Holder may ... b) The Company shall": the same with one bracket.
+_INLINE_CLOSED = re.compile(r"(?<=[.:;,]\s)(?P<id>[a-z])\)(?=[ \xa0]{1,4}[\w\"“])")
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
     r"(?=[ \t\xa0]+[A-Z\"“(\[])"
+)
+# "6.A" at the start of a line, which counts like 6.1.
+_LETTER_AFTER_DOT = re.compile(
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>(?P<main>\d{1,2})\.(?P<letter>[A-Z]))\.?"
+    r"(?=[ \t\r\xa0]*\n|[ \t\xa0]+[A-Z\"“(\[])"
 )
 _SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
 _CITED = re.compile(
@@ -379,6 +387,12 @@ class _Collector:
                         line=_line_start(text, m.start()),
                     )
                 )
+        for m in _LETTER_AFTER_DOT.finditer(text):
+            if not self._cited(m.start("id")):
+                value = (int(m["main"]), ord(m["letter"]) - ord("A") + 1)
+                self.marks.append(
+                    _Mark(m.start("id"), m.end(), "decimal", m["id"], value, line=True)
+                )
         for mark in self.marks:
             if mark.kind == "decimal":
                 mark.loud = _is_loud(text, mark.end)
@@ -426,10 +440,11 @@ class _Collector:
                 self.marks.append(
                     _Mark(m.start("id"), m.end(), "letter", m["id"], readings=tag, line=True)
                 )
-        for m in _INLINE_LETTER.finditer(text):
-            if not self._cited(m.start()) and not _line_start(text, m.start()):
-                tag = [(style + ".", value) for style, value in readings(m["id"])]
-                self.marks.append(_Mark(m.start(), m.end(), "letter", m["id"], readings=tag))
+        for pattern, close in ((_INLINE_LETTER, "."), (_INLINE_CLOSED, ")")):
+            for m in pattern.finditer(text):
+                if not self._cited(m.start()) and not _line_start(text, m.start()):
+                    tag = [(style + close, value) for style, value in readings(m["id"])]
+                    self.marks.append(_Mark(m.start(), m.end(), "letter", m["id"], readings=tag))
 
 
 def _inline_decimal(

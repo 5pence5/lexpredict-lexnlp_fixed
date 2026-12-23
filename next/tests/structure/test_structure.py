@@ -162,6 +162,17 @@ def test_a_titled_count_may_start_again():
     assert numbers(text)[-3:] == [("2", None), ("2.1", "2"), ("2.2", "2")]
 
 
+def test_letters_after_a_dot_count_like_numbers():
+    text = f"1. Term\n\n1.A {DUTY}\n\n1.B {DUTY}\n\n2. Law\n\n2.A {DUTY}\n\n2.B {DUTY}"
+    assert numbers(text)[-3:] == [("2", None), ("2.A", "2"), ("2.B", "2")]
+
+
+def test_run_on_sections_and_letters_are_split():
+    text = f"Section 1.Terms. {DUTY} Section 2.Transfer. a) {DUTY} b) {DUTY} Section 3.Law. {DUTY}"
+    found = numbers(text)
+    assert found == [("1", None), ("2", None), ("2(a)", "2"), ("2(b)", "2"), ("3", None)]
+
+
 def test_a_lone_number_that_opens_a_paragraph_goes_on_with_the_count():
     text = f"1. Terms\n\n1.1 {DUTY}\n\n14.5 {DUTY}\n\nThe rate is\n30.5 per cent of the price."
     assert numbers(text) == [("1", None), ("1.1", "1"), ("14.5", None)]
