@@ -295,3 +295,21 @@ def test_the_only_schedule_cited_on_its_own() -> None:
 def test_a_numbered_form_is_another_document() -> None:
     text = f"{UK}5. Cost. The cost in Section 2 of HUD-92264 applies. See paragraph 3.\n"
     assert [s for _, s, _ in targets(text)] == ["external", "resolved"]
+
+
+def test_a_list_in_a_sentence_lettered_like_the_clauses() -> None:
+    text = (
+        "1. Fees. The fees are these.\n"
+        "(a) Alpha pays the higher of (a) ten dollars and (b) one percent of sales.\n"
+        "(b) Beta keeps the books.\n(c) Both shall meet.\n\n"
+        "2. Law. English law applies, as Section 1(b) says.\n"
+    )
+    a = analyze(text)
+    [ref] = a.references
+    target = next(c for c in a.clauses if c.id == ref.targets[0])
+    assert text[target.start :].startswith("(b) Beta")
+    assert [text[c.start : c.start + 8] for c in a.clauses if c.parent == target.parent] == [
+        "(a) Alph",
+        "(b) Beta",
+        "(c) Both",
+    ]
