@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contract explorer</title>
+<meta name="claude:search" content="An interactive contract reader. It highlights parties, duties, deadlines, money and defined terms inside the text of public contracts, shows the source of each one, and lets a person follow the links between them, work out due dates and review drafting problems. White page, serif text, colored highlights. Also called a contract analysis or clause review demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*{{style.css}}*/</style>
+</head>
+<body data-view="text">
+<header>
+  <div class="bar">
+    <h1><label for="contract">Contract</label>
+      <select id="contract"></select></h1>
+    <button id="open" type="button">Open yours</button>
+  </div>
+  <p id="summary"></p>
+  <details id="about"><summary id="label"></summary><p id="origin"></p></details>
+  <div id="strip" role="img" aria-label="Where the facts are in the contract"></div>
+</header>
+<nav id="tabs" aria-label="Views">
+  <button type="button" data-to="text">Text</button>
+  <button type="button" data-to="duties">Duties</button>
+  <button type="button" data-to="dates">Dates</button>
+  <button type="button" data-to="facts">Facts</button>
+  <button type="button" data-to="checks">Checks</button>
+</nav>
+<main>
+  <section id="text" aria-label="Contract text">
+    <div id="tools">
+      <div id="chips" class="scroll" role="group" aria-label="What to highlight"></div>
+      <div class="row">
+        <label for="jump" class="hide">Go to section</label>
+        <select id="jump"></select>
+        <label class="check"><input type="checkbox" id="scores"> Show confidence in the text</label>
+      </div>
+    </div>
+    <article id="paper"></article>
+  </section>
+  <section id="panel">
+    <div id="duties"></div>
+    <div id="dates"></div>
+    <div id="facts"></div>
+    <div id="checks"></div>
+  </section>
+</main>
+<aside id="card" aria-label="Selected fact" tabindex="-1" hidden></aside>
+<dialog id="own" aria-labelledby="own-title">
+  <form id="own-form">
+    <h2 id="own-title">Open your own contract</h2>
+    <p>The files are read in this browser and are not sent anywhere.</p>
+    <label for="own-text">Contract text (.txt)</label>
+    <input type="file" id="own-text" accept=".txt,text/plain">
+    <label for="own-result">Extraction result (.json)</label>
+    <input type="file" id="own-result" accept=".json,application/json">
+    <p id="own-engine" hidden>Leave out the result to run the connected extractor on this computer.</p>
+    <p id="own-error" role="alert"></p>
+    <div class="row"><button type="submit" class="main">Open</button><button type="button" id="own-close">Cancel</button></div>
+  </form>
+</dialog>
+<p id="say" class="hide" role="status"></p>
+<script type="application/json" id="samples">{{samples}}</script>
+<script>/*{{core.js}}*/</script>
+<script>/*{{app.js}}*/</script>
+</body>
+</html>

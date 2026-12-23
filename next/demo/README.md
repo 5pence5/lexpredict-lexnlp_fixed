@@ -1,0 +1,51 @@
+# Contract explorer
+
+Open a contract and see its parties, duties, deadlines, money, defined terms and
+drafting problems marked in the text. Select any of them to see the exact words
+it came from, how confident the extractor is, and everything it links to.
+
+    python explorer.py
+
+That opens the explorer in your browser with three public contracts. It needs
+Python 3.13 and nothing else, works offline, and listens only on your computer.
+
+**The three contracts carry hand-made sample facts, not extractor output.** The
+explorer says so on screen. It reads the 3.0 core's `extraction/1` format, so
+real results open the same way:
+
+| To | Run |
+| --- | --- |
+| Open a result you already have | `python explorer.py --text contract.txt --result result.json` |
+| Run the 3.0 core on a contract | `python explorer.py --live --text contract.txt` |
+| Use another extractor | `python explorer.py --engine package.module:function` |
+| Make one page to send or open on a phone | `python explorer.py --build explorer.html` |
+
+"Open yours" in the page does the first of these without the command line. Files
+are read in the browser and stay on your computer.
+
+## What it does
+
+- **Text:** the whole contract, with a strip showing where the facts are. A fact
+  under 75% confidence gets a question mark.
+- **Duties:** who must, must not or may do what for whom, in contract order.
+- **Dates:** set when an event happens and see what falls due. Days are counted
+  from the day after the event. Business days skip weekends, not holidays.
+- **Facts:** search everything, by kind and confidence.
+- **Checks:** undefined terms, wrong cross-references and other drafting problems.
+
+A fact is shown only if its quote matches the text at its position. Any other is
+left out and counted on screen. Kinds and links the explorer does not know still
+appear, under "Other facts" and by their own name.
+
+## Files
+
+- `web/`: the page. `core.js` holds the logic and `app.js` the screen.
+- `samples/`: the contracts and their hand-made facts. See `samples/README.md`.
+- `build_samples.py`: turns the hand-made facts into results.
+- `SOURCES.md`: where the contracts come from.
+
+## Tests
+
+    python -m pytest tests
+    node --test tests/core.test.js
+    python explorer.py --build out.html && node tests/browser_check.js out.html   # needs Playwright

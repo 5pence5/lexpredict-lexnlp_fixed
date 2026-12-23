@@ -1,0 +1,488 @@
+"use strict";
+{
+  const X = globalThis.Explorer;
+  const $ = (id) => document.getElementById(id);
+  /* Build elements with text nodes only: contract text and results are never treated as markup. */
+  const h = (tag, props, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props || {})) {
+      if (value === undefined || value === null || value === false) continue;
+      if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else if (key in node && typeof value !== "string") node[key] = value;
+      else node.setAttribute(key, value);
+    }
+    node.append(...children.flat(3).filter((c) => c !== null && c !== undefined && c !== false && c !== ""));
+    return node;
+  };
+  /* replaceChildren that takes nested lists and skips blanks, as h does. */
+  const fill = (node, ...children) => node.replaceChildren(...children.flat(3).filter((c) => c !== null && c !== undefined && c !== false && c !== ""));
+  const wide = matchMedia("(min-width: 900px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const samples = JSON.parse($("samples").textContent);
+  const opened = [];
+  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, trail: [] };
+
+  const remember = (key, value) => { try { localStorage.setItem("explorer:" + key, value); } catch { /* private mode */ } };
+  const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
+  const count = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+  const score = (fact) => (typeof fact.confidence === "number" ? Math.round(fact.confidence * 100) + "%" : null);
+  const place = (fact) => (fact.clause ? `Section ${fact.clause.attributes.number}`.replace(/^Section (?=[A-Z][a-z])/, "") : "Opening paragraphs");
+  const longDate = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const shown = (fact) => fact.kind !== "clause" && !state.off.has(fact.group);
+  const linked = (fact, kind) => fact.out.filter((l) => l.kind === kind).map((l) => l.fact);
+
+  /* ---- Loading ---- */
+
+  function all() { return [...samples, ...opened]; }
+
+  function show(entry) {
+    const doc = X.load(entry.text, entry.result);
+    state.doc = doc;
+    doc.key = entry.key;
+    state.picked = null;
+    state.trail = [];
+    state.who = "";
+    state.events.clear();
+    $("card").hidden = true;
+    document.body.classList.remove("picked");
+    $("contract").value = entry.key;
+    $("summary").textContent = doc.sample ? doc.sample.summary : "";
+    const real = doc.facts.length - doc.clauses.length;
+    const verdict = doc.refused.length
+      ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
+      : `All ${doc.facts.length} quotes match the text exactly. `;
+    fill($("label"), doc.sample ? h("b", {}, "Hand-made sample, not real output") : `${count(real, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null);
+    fill($("origin"), doc.sample ? "A person wrote these facts by hand and the confidence numbers are only illustrative. " : null, verdict,
+    doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
+    doc.issues.length ? `${count(doc.issues.length, "extractor problem")} reported. ` : "",
+    doc.sample ? `Source: ${doc.sample.source}, from the CUAD dataset (CC BY 4.0).` : "");
+    $("jump").replaceChildren(h("option", { value: "" }, doc.clauses.length ? "Go to section…" : "No sections found"),
+      ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(Math.max(0, (c.attributes.depth || 1) - 1)) + X.titleOf(c))));
+    drawChips(); drawPaper(); drawStrip(); drawPanels();
+    $("text").scrollTop = 0;
+    remember("contract", entry.key);
+  }
+
+  function fillPicker() {
+    $("contract").replaceChildren(...all().map((s) => h("option", { value: s.key }, s.title)));
+  }
+
+  /* ---- Text ---- */
+
+  function drawChips() {
+    const totals = new Map();
+    for (const f of state.doc.facts) if (f.kind !== "clause" && !X.isMention(f)) totals.set(f.group, (totals.get(f.group) || 0) + 1);
+    $("chips").replaceChildren(...X.GROUPS.filter((g) => totals.has(g.id)).map((g) => h("button", {
+      type: "button", "data-g": g.id, "aria-pressed": String(!state.off.has(g.id)),
+      onclick: (e) => {
+        state.off.has(g.id) ? state.off.delete(g.id) : state.off.add(g.id);
+        e.currentTarget.setAttribute("aria-pressed", String(!state.off.has(g.id)));
+        keepPlace(drawPaper); drawStrip();
+      },
+    }, `${g.name} ${totals.get(g.id)}`)));
+  }
+
+  function keepPlace(redraw) {
+    const box = $("text"), y = box.scrollTop;
+    redraw();
+    box.scrollTop = y;
+  }
+
+  function markFor(part, ends) {
+    const facts = part.facts.filter(shown);
+    const text = state.doc.text.slice(part.from, part.to);
+    const bold = part.facts.some((f) => f.kind === "clause");
+    if (!facts.length) return bold ? h("b", {}, text) : text;
+    const classes = new Set();
+    let fill = null;
+    for (const f of facts) {
+      if (f.group === "duty") classes.add("line");
+      else if (f.group === "check") classes.add("wave");
+      else if (f.kind === "term.definition") classes.add("def");
+      else if (X.isMention(f)) classes.add("dots");
+      else if (!fill) { fill = f; classes.add("fill"); }
+    }
+    if (classes.has("wave")) classes.delete("line");
+    const best = facts[0];
+    const mark = h("mark", { class: [...classes].join(" "), "data-g": (fill || best).group, "data-ids": facts.map((f) => f.id).join(" ") }, bold ? h("b", {}, text) : text);
+    /* One tab stop per fact, on its first piece. Repeated names are reachable from the fact they belong to. */
+    const first = facts.find((f) => f.from === part.from && !X.isMention(f));
+    if (first) { mark.tabIndex = 0; mark.setAttribute("role", "button"); mark.setAttribute("aria-label", `${X.kindName(first.kind)}: ${X.titleOf(first)}. ${X.clean(text)}`); }
+    for (const f of ends.get(part.to) || []) {
+      if (!shown(f) || X.isMention(f) || typeof f.confidence !== "number" || !facts.includes(f)) continue;
+      if ($("scores").checked) mark.append(h("sup", { "data-g": f.group, "aria-hidden": "true" }, String(Math.round(f.confidence * 100))));
+      else if (f.confidence < 0.75) mark.append(h("sup", { "data-g": f.group, title: "Low confidence", "aria-hidden": "true" }, "?"));
+    }
+    return mark;
+  }
+
+  function drawPaper() {
+    const { doc } = state;
+    const ends = new Map();
+    for (const f of doc.facts) ends.set(f.to, [...(ends.get(f.to) || []), f]);
+    const starts = doc.clauses;
+    let depth = 1, c = 0, cursor = 0;
+    const pieces = X.paragraphs(doc.text).map((p) => {
+      while (c < starts.length && starts[c].from < p.from) { depth = starts[c].attributes.depth || 1; c += 1; }
+      let own = depth;
+      if (c < starts.length && starts[c].from < p.to && !doc.text.slice(p.from, starts[c].from).trim()) own = starts[c].attributes.depth || 1;
+      while (cursor < doc.facts.length && doc.facts[cursor].from < p.from) cursor += 1;
+      const parts = X.segments(doc.facts, p.from, p.to);
+      return h("p", { class: p.page && "page", "data-d": String(Math.min(3, own)) }, parts.map((part) => markFor(part, ends)));
+    });
+    $("paper").replaceChildren(...pieces);
+    paint();
+  }
+
+  function paint() {
+    const id = state.picked && state.picked.id;
+    const near = new Set(state.picked ? [...state.picked.out, ...state.picked.in].filter((l) => !X.isMention(l.fact)).map((l) => l.fact.id) : []);
+    for (const mark of document.querySelectorAll("#paper mark")) {
+      const ids = mark.dataset.ids.split(" ");
+      mark.classList.toggle("on", ids.includes(id));
+      mark.classList.toggle("near", !ids.includes(id) && near.has(ids[0]) && !mark.classList.contains("line"));
+    }
+  }
+
+  /* The whole contract as one strip: one lane per kind of fact. */
+  function drawStrip() {
+    const lanes = ["party", "duty", "time", "money", "check"];
+    const total = state.doc.text.length || 1;
+    $("strip").replaceChildren(...state.doc.facts.filter((f) => lanes.includes(f.group) && shown(f) && !X.isMention(f)).map((f) => h("i", {
+      style: `left:${(f.from / total) * 100}%;top:${lanes.indexOf(f.group) * 20}%;width:max(2px,${((f.to - f.from) / total) * 100}%);background:var(--${f.group})`,
+    })), h("span", { id: "window" }));
+    moveWindow();
+  }
+
+  function visibleRange() {
+    const box = $("text").getBoundingClientRect();
+    const top = Math.max(box.top, $("tools").getBoundingClientRect().bottom);
+    const paragraphs = [...$("paper").children], bounds = X.paragraphs(state.doc.text);
+    let from = null, to = 0;
+    paragraphs.forEach((p, i) => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < top || r.top > box.bottom || !r.height) return;
+      const at = (y) => bounds[i].from + (bounds[i].to - bounds[i].from) * Math.min(1, Math.max(0, (y - r.top) / r.height));
+      if (from === null) from = at(top);
+      to = at(box.bottom);
+    });
+    return [from || 0, to];
+  }
+
+  function moveWindow() {
+    const box = $("window");
+    if (!box || !$("text").offsetParent) return;
+    const [from, to] = visibleRange(), total = state.doc.text.length || 1;
+    box.style.left = (from / total) * 100 + "%";
+    box.style.width = Math.max(1, ((to - from) / total) * 100) + "%";
+  }
+
+  function scrollToFact(fact) {
+    let node = [...document.querySelectorAll("#paper mark")].find((m) => m.dataset.ids.split(" ").includes(fact.id));
+    if (!node) {
+      const i = X.paragraphs(state.doc.text).findIndex((p) => p.from <= fact.from && fact.from < p.to);
+      node = $("paper").children[i];
+    }
+    if (!node) return;
+    const box = $("text");
+    const gap = $("tools").offsetHeight + 24;
+    const move = node.getBoundingClientRect().top - box.getBoundingClientRect().top - gap;
+    /* Glide to something close by; a long glide through the contract is only a delay. */
+    box.scrollTo({ top: box.scrollTop + move, behavior: calm.matches || Math.abs(move) > box.clientHeight ? "auto" : "smooth" });
+  }
+
+  /* ---- Selected fact ---- */
+
+  function pick(fact, { scroll = true, focus = true } = {}) {
+    state.picked = fact;
+    if (location.hash !== "#f-" + fact.id) { state.quiet = true; location.hash = "f-" + fact.id; }
+    if (state.off.has(fact.group)) { state.off.delete(fact.group); drawChips(); drawPaper(); drawStrip(); }
+    document.body.classList.add("picked");
+    drawCard(fact);
+    paint();
+    if (scroll) scrollToFact(fact);
+    if (focus) $("card").focus({ preventScroll: true });
+  }
+
+  function unpick() {
+    state.picked = null;
+    state.trail = [];
+    $("card").hidden = true;
+    document.body.classList.remove("picked");
+    $("card").classList.remove("tall");
+    paint();
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  function follow(fact) { state.trail.push(state.picked); pick(fact); $("card").scrollTop = 0; }
+
+  function linkCard(fact) {
+    const amount = fact.kind === "term.definition" ? fact.attributes.meaning : fact.kind === "party" ? fact.attributes.role : X.clip(X.clean(fact.text), 90);
+    return h("button", { type: "button", class: "item", "data-g": fact.group, onclick: () => follow(fact) },
+      h("strong", {}, X.titleOf(fact)), h("small", {}, [X.kindName(fact.kind), place(fact), amount].filter(Boolean).join(" · ")));
+  }
+
+  function useCard(fact) {
+    const { text } = state.doc;
+    const from = Math.max(0, fact.from - 45), to = Math.min(text.length, fact.to + 45);
+    return h("button", { type: "button", class: "item", "data-g": fact.group, onclick: () => follow(fact) },
+      "…" + text.slice(from, fact.from).replace(/\s+/g, " "), h("strong", {}, X.clean(fact.text)), text.slice(fact.to, to).replace(/\s+/g, " ") + "…", h("small", {}, place(fact)));
+  }
+
+  function drawCard(fact) {
+    const card = $("card");
+    const a = fact.attributes;
+    const target = X.isMention(fact) && fact.out[0] ? fact.out[0].fact : null;
+    const rows = [];
+    const add = (name, value) => { if (value !== undefined && value !== null && value !== "" && value !== false) rows.push(h("dt", {}, name), h("dd", {}, value)); };
+    const about = target ? target.attributes : a;
+    const title = X.titleOf(fact);
+    const value = X.showValue(fact.value);
+    if (value && value !== title && !target && fact.kind !== "clause") add("Value", value);
+    const known = { meaning: "Meaning", label: "What it is", condition: "When", role: "Role", entity_type: "Type", jurisdiction: "Formed in", expression: "Worked out as", anchor: "Clock starts" };
+    for (const [key, name] of Object.entries(known)) if (about[key] !== title) add(name, about[key]);
+    const quiet = new Set([...Object.keys(known), "message", "short", "term", "action", "title", "number", "depth", "direction", "redacted"]);
+    for (const [key, v] of Object.entries(about)) if (!quiet.has(key)) add(X.words(key), String(v));
+    for (const p of target ? [] : fact.parts) add(X.words(p.role), X.clip(p.text, 200));
+    if (X.isKind(fact.kind, "deadline")) {
+      const result = X.due(fact, null);
+      if (result.date && !X.showValue(fact.value).includes(String(result.date.getFullYear()))) add("Falls on", longDate(result.date));
+    }
+    const s = score(fact);
+    if (!X.isMention(fact)) add("Confidence", s ? h("span", {}, h("meter", { min: "0", max: "1", low: "0.75", high: "0.9", optimum: "1", value: String(fact.confidence), "aria-hidden": "true" }), s, state.doc.sample ? " (sample number)" : "") : "Not measured yet");
+
+    const groups = new Map();
+    const put = (kind, outward, other) => {
+      const name = X.linkName(kind, outward);
+      groups.set(name, [...(groups.get(name) || []), other]);
+    };
+    for (const l of fact.out) put(l.kind, true, l.fact);
+    for (const l of fact.in) put(l.kind, false, l.fact);
+    if (fact.kind === "clause") {
+      const inside = state.doc.facts.filter((f) => f.clause === fact && !X.isMention(f));
+      if (inside.length) groups.set("In this section", inside);
+    }
+    const siblings = state.doc.facts.filter((f) => f !== fact && f.kind !== "clause" && !X.isMention(f) && f.from < fact.to && f.to > fact.from && ![...fact.out, ...fact.in].some((l) => l.fact === f));
+    if (siblings.length) groups.set("In the same words", siblings);
+
+    const map = [...groups].map(([name, list]) => {
+      const uses = list.every(X.isMention);
+      const heading = h("h3", {}, uses ? `${name} ${count(list.length, "time")}` : name);
+      const cards = list.map(uses ? useCard : linkCard);
+      if (cards.length <= 4) return [heading, ...cards];
+      return [heading, ...cards.slice(0, uses ? 1 : 3), h("details", {}, h("summary", {}, `Show ${cards.length - (uses ? 1 : 3)} more`), ...cards.slice(uses ? 1 : 3))];
+    });
+    const p = fact.provenance || {};
+    fill(card,
+      h("div", { class: "top", "data-g": fact.group },
+        state.trail.length > 0 && h("button", { type: "button", onclick: () => { const last = state.trail.pop(); pick(last); } }, "Back"),
+        h("em", {}, X.kindName(fact.kind)),
+        !wide.matches && h("button", { type: "button", onclick: (e) => { const tall = card.classList.toggle("tall"); e.currentTarget.textContent = tall ? "Less" : "More"; } }, card.classList.contains("tall") ? "Less" : "More"),
+        h("button", { type: "button", onclick: unpick }, "Close")),
+      h("h2", {}, title),
+      a.message && h("p", {}, a.message),
+      h("blockquote", {}, X.clean(fact.text), h("footer", {}, `${place(fact)} · matches the contract word for word `)),
+      !wide.matches && document.body.dataset.view !== "text" && h("button", { type: "button", class: "main", onclick: () => { view("text"); drawCard(fact); scrollToFact(fact); card.focus({ preventScroll: true }); } }, "See it in the contract"),
+      h("dl", {}, rows),
+      map.length > 0 && h("div", { class: "map" }, map),
+      h("details", {}, h("summary", {}, "Where this came from"),
+        h("dl", {}, [["Produced by", p.extractor_id === "sample.hand" ? "A person, for this sample" : p.extractor_id === "sample.links" ? "A simple name match, for this sample" : [p.extractor_id, p.extractor_version].filter(Boolean).join(" ")], ["Rule", p.rule_id], ["Kind", fact.kind], ["Position", `${fact.start} to ${fact.end}`], ["Id", fact.id]].filter((r) => r[1]).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
+    );
+    card.hidden = false;
+  }
+
+  /* ---- Duties: who owes what to whom, in contract order ---- */
+
+  const isDuty = (f) => f.group === "duty";
+  function drawDuties() {
+    const parties = state.doc.facts.filter((f) => f.kind === "party");
+    const short = (p) => p.attributes.short || X.titleOf(p);
+    const duties = state.doc.facts.filter(isDuty);
+    const [left, right] = parties;
+    const bearers = (f) => X.side(state.doc, f, "obligation.bearer", "actor");
+    const kinds = [["", "All"], ["obligation", "Must"], ["prohibition", "Must not"], ["permission", "May"]];
+    const list = duties.filter((f) => !state.who || X.isKind(f.kind, state.who) || (state.who === "permission" && X.isKind(f.kind, "right")));
+    const row = (f) => {
+      const who = bearers(f), to = X.side(state.doc, f, "obligation.counterparty", "counterparty").filter((p) => !who.includes(p));
+      const both = who.includes(left) && who.includes(right);
+      const side = both ? "both" : who.includes(right) ? "right" : "";
+      const verb = X.isKind(f.kind, "prohibition") ? ["must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : ["may", "may"];
+      const names = both ? "Both" : who.length ? who.map(short).join(", ") : X.clip(X.part(f, "actor"), 40) || "No party named";
+      const a = f.attributes.action || (X.part(f, "action") && X.titleOf(f));
+      const when = f.attributes.condition || X.part(f, "condition");
+      const tags = [...linked(f, "has_deadline"), ...linked(f, "has_amount")];
+      const tagText = (t) => (t.group === "time" ? X.clip(X.clean(t.text), 60) : X.titleOf(t) + (t.kind === "formula" ? ": " + (t.attributes.expression || "") : ""));
+      return h("button", { type: "button", class: `step ${side} ${!to.length && !both ? "one" : ""}`, onclick: () => { state.trail = []; pick(f); } },
+        h("span", { class: "do" }, names, " ", h("em", { class: verb[1] }, verb[0]), " ", a ? a.charAt(0).toLowerCase() + a.slice(1) : "… “" + X.clip(X.clean(f.text), 120) + "”"),
+        h("span", { class: "arrow", "aria-hidden": "true" }),
+        h("small", {}, place(f), " ", tags.map((t) => h("span", { class: "tag", "data-g": t.group }, tagText(t))), when ? h("span", { style: "display:block" }, "When: " + X.clip(when, 120)) : null));
+    };
+    fill($("duties"),
+      h("h2", {}, "Who owes what"),
+      duties.length ? h("div", { class: "pick", role: "group", "aria-label": "Kind of duty" }, kinds.map(([id, name]) => h("button", { type: "button", "aria-pressed": String(state.who === id), onclick: () => { state.who = id; drawDuties(); } }, name))) : h("p", { class: "soft" }, "This result has no duties or rights."),
+      parties.length === 2 && duties.length ? h("div", { class: "sides" }, parties.map((p) => h("b", {}, short(p), h("small", {}, p.attributes.role || "")))) : null,
+      h("div", {}, list.map(row)));
+  }
+
+  /* ---- Dates ---- */
+
+  function drawDates() {
+    const list = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline"));
+    const dates = state.doc.facts.filter((f) => X.isKind(f.kind, "date") && f.value && X.due(f, null).date);
+    const events = [...new Set(list.filter((f) => X.due(f, null).why === "Needs a start date").map((f) => X.anchorOf(f).name))];
+    const eventDate = (name) => X.parseDay(state.events.has(name) ? state.events.get(name) : state.start);
+    const rows = [], loose = [];
+    for (const f of list) {
+      const start = X.anchorOf(f);
+      const result = X.due(f, start.fixed ? null : eventDate(start.name));
+      const text = f.attributes.action || X.clip(X.clean(f.text), 90);
+      if (result.date) rows.push({ date: result.date, fact: f, text, note: result.fixed ? "Fixed in the contract" : `${X.showValue(f.value)} ${f.attributes.direction === "before" ? "before" : "after"} ${start.name}` });
+      else loose.push({ fact: f, text, why: result.why });
+    }
+    for (const f of dates) rows.push({ date: X.due(f, null).date, fact: f, text: f.attributes.label || X.titleOf(f), note: "Date in the contract" });
+    rows.sort((a, b) => a.date - b.date);
+    const pickRow = (f) => () => { state.trail = []; pick(f); };
+    const today = X.parseDay(X.isoDay(new Date()));
+    const gap = (d) => { const n = Math.round((d - today) / 864e5); return n === 0 ? "today" : n > 0 ? (n < 90 ? `in ${count(n, "day")}` : "") : (n > -90 ? `${count(-n, "day")} ago` : "passed"); };
+    const out = h("div", {}, rows.map((r) => h("button", { type: "button", class: "item due", "data-g": "time", onclick: pickRow(r.fact) }, h("b", {}, longDate(r.date), h("small", {}, gap(r.date))), h("span", {}, h("strong", {}, r.text), h("small", {}, `${r.note} · ${place(r.fact)}`)))));
+    fill($("dates"),
+      h("h2", {}, "When things are due"),
+      list.length || dates.length ? null : h("p", { class: "soft" }, "This result has no dates or deadlines."),
+      events.length ? h("p", {}, "Most deadlines here start from an event. Set when it happens and the due dates follow. Every event starts as today, as an example.") : null,
+      events.length ? h("details", { id: "events", open: state.eventsOpen }, h("summary", {}, `Set ${count(events.length, "event date")}`), events.map((name, i) => h("div", { class: "when" }, h("label", { for: "event-" + i }, name.charAt(0).toUpperCase() + name.slice(1)), h("input", { type: "date", id: "event-" + i, value: state.events.get(name) ?? state.start, onchange: (e) => { state.events.set(name, e.currentTarget.value); const { id } = e.currentTarget; const y = $("panel").scrollTop; state.eventsOpen = true; drawDates(); $(id).focus(); $("panel").scrollTop = y; } })))) : null,
+      out,
+      loose.length ? h("h3", {}, "Deadlines without a countable date") : null,
+      loose.length ? h("div", {}, loose.map((r) => h("button", { type: "button", class: "item", "data-g": "time", onclick: pickRow(r.fact) }, h("strong", {}, r.text), h("small", {}, `“${X.clip(X.clean(r.fact.text), 80)}” · ${r.why} · ${place(r.fact)}`)))) : null,
+      rows.length ? h("p", { class: "soft" }, "Counted from the day after the event. Business days skip weekends but not public holidays. Check any date you rely on.") : null);
+    const box = $("events");
+    if (box) box.addEventListener("toggle", () => { state.eventsOpen = box.open; });
+  }
+
+  /* ---- All facts, and checks ---- */
+
+  function factRow(f) {
+    const extra = f.attributes.message || (f.attributes.label && f.attributes.label !== X.titleOf(f) ? f.attributes.label : null) || f.attributes.meaning || X.clip(X.clean(f.text), 110);
+    return h("button", { type: "button", class: "item", "data-g": f.group, onclick: () => { state.trail = []; pick(f); } },
+      h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, [extra, place(f), score(f) ? score(f) + " confident" : "Confidence not measured"].join(" · ")));
+  }
+
+  function drawFactList() {
+    const list = state.doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f) && (!state.group || f.group === state.group) && (typeof f.confidence !== "number" || f.confidence * 100 >= state.floor) && X.matches(f, state.query));
+    $("fact-count").textContent = count(list.length, "fact") + (state.floor > 50 ? `, ${state.floor}% confident or more, plus any not measured` : "");
+    $("fact-list").replaceChildren(...(list.length ? list.map(factRow) : [h("p", {}, "Nothing matches. Try fewer words or a lower confidence.")]));
+  }
+
+  function drawFacts() {
+    const have = new Set(state.doc.facts.filter((f) => f.kind !== "clause").map((f) => f.group));
+    if (!have.has(state.group)) state.group = "";
+    fill($("facts"),
+      h("h2", {}, "Every fact"),
+      h("label", { for: "search", class: "hide" }, "Search the facts"),
+      h("input", { type: "search", id: "search", placeholder: "Search, such as “invoice” or “30 days”", value: state.query, oninput: (e) => { state.query = e.currentTarget.value; drawFactList(); } }),
+      h("label", { for: "group", class: "hide" }, "Kind of fact"),
+      h("select", { id: "group", onchange: (e) => { state.group = e.currentTarget.value; drawFactList(); } }, h("option", { value: "" }, "All kinds"), X.GROUPS.filter((g) => have.has(g.id)).map((g) => h("option", { value: g.id, selected: g.id === state.group }, g.name))),
+      h("div", {}, h("label", { for: "floor" }, "Lowest confidence to show"), h("input", { type: "range", id: "floor", min: "50", max: "99", value: String(Math.max(50, state.floor)), oninput: (e) => { state.floor = Number(e.currentTarget.value); drawFactList(); } })),
+      h("p", { class: "soft", id: "fact-count", role: "status" }), h("div", { id: "fact-list" }));
+    drawFactList();
+  }
+
+  function drawChecks() {
+    const list = state.doc.facts.filter((f) => f.group === "check").sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
+    fill($("checks"),h("h2", {}, list.length ? `${count(list.length, "drafting problem")} to look at` : "Drafting checks"),
+      h("p", { class: "soft" }, list.length ? "Surest first. Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems."),
+      h("div", {}, list.map(factRow)));
+  }
+
+  function drawPanels() { drawDuties(); drawDates(); drawFacts(); drawChecks(); }
+
+  function view(name) {
+    document.body.dataset.view = name;
+    const current = wide.matches && name === "text" ? "duties" : name;
+    for (const b of document.querySelectorAll("#tabs button")) b.dataset.to === current ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+    layout();
+  }
+
+  function layout() {
+    const top = document.querySelector("main").getBoundingClientRect().top;
+    document.documentElement.style.setProperty("--top", top + "px");
+    moveWindow();
+  }
+
+  /* ---- Your own files ---- */
+
+  async function openOwn(event) {
+    event.preventDefault();
+    const fail = (message) => { $("own-error").textContent = message; };
+    fail("");
+    const textFile = $("own-text").files[0], resultFile = $("own-result").files[0];
+    if (!textFile) return fail("Choose the contract's text file.");
+    if (!resultFile && !state.engine) return fail("Choose the extraction result as well.");
+    try {
+      /* Bytes, not file.text(): that would drop a byte order mark and move every position. */
+      const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await textFile.arrayBuffer());
+      let result;
+      if (resultFile) result = JSON.parse(await resultFile.text());
+      else {
+        const reply = await fetch("api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+        result = await reply.json();
+        if (!reply.ok) throw new Error(result.error || "The extractor failed.");
+      }
+      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.txt$/i, ""), text, result };
+      const doc = X.load(text, result);
+      if (result.extractions.length && !doc.facts.length) throw new Error("None of the facts match this text. Check that the two files belong together.");
+      opened.push(entry);
+      fillPicker(); show(entry);
+      $("own").close();
+    } catch (error) {
+      fail(error instanceof SyntaxError ? "The result file is not valid JSON." : error instanceof TypeError ? "The contract is not a UTF-8 text file, or the extractor could not be reached." : error.message);
+    }
+    return undefined;
+  }
+
+  /* ---- Start ---- */
+
+  $("contract").addEventListener("change", (e) => { history.replaceState(null, "", location.pathname + location.search); show(all().find((s) => s.key === e.currentTarget.value)); layout(); });
+  $("jump").addEventListener("change", (e) => { const f = state.doc.byId.get(e.currentTarget.value); if (f) scrollToFact(f); e.currentTarget.value = ""; });
+  $("scores").addEventListener("change", () => keepPlace(drawPaper));
+  $("tabs").addEventListener("click", (e) => { const to = e.target.dataset.to; if (!to) return; if (state.picked) unpick(); view(to); if (to !== "text") $("panel").scrollTop = 0; });
+  const choose = (mark) => {
+    const ids = mark.dataset.ids.split(" ");
+    /* A second tap on the same words moves to the next fact there. */
+    const at = state.picked ? ids.indexOf(state.picked.id) : -1;
+    state.trail = [];
+    pick(state.doc.byId.get(ids[(at + 1) % ids.length]), { scroll: !wide.matches });
+  };
+  $("paper").addEventListener("click", (e) => { const mark = e.target.closest("mark"); if (mark && !String(getSelection())) choose(mark); });
+  $("paper").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("mark")) { e.preventDefault(); choose(e.target); } });
+  $("strip").addEventListener("click", (e) => {
+    const box = $("strip").getBoundingClientRect(), at = ((e.clientX - box.left) / box.width) * state.doc.text.length;
+    scrollToFact({ id: "", from: X.paragraphs(state.doc.text).reduce((best, p) => (p.from <= at ? p.from : best), 0) });
+  });
+  let waiting = false;
+  $("text").addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; moveWindow(); }); } }, { passive: true });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.picked && !$("own").open) unpick(); });
+  $("open").addEventListener("click", () => { $("own-error").textContent = ""; $("own").showModal(); });
+  $("own-close").addEventListener("click", () => $("own").close());
+  $("own-form").addEventListener("submit", openOwn);
+  const fromHash = () => {
+    if (state.quiet) { state.quiet = false; return; }
+    const id = location.hash.replace(/^#f-/, "");
+    if (!id) { if (state.picked) unpick(); return; }
+    const entry = state.doc && state.doc.byId.has(id) ? null : all().find((s) => s.result.extractions.some((f) => f.id === id));
+    if (entry) show(entry);
+    const fact = state.doc.byId.get(id);
+    if (fact && fact !== state.picked) pick(fact);
+  };
+  addEventListener("hashchange", fromHash);
+  wide.addEventListener("change", () => { view(document.body.dataset.view); if (state.picked) drawCard(state.picked); });
+  const watcher = new ResizeObserver(layout);
+  watcher.observe(document.querySelector("header"));
+
+  fillPicker();
+  show(all().find((s) => s.key === recall("contract")) || all()[0]);
+  view("text");
+  if (location.hash.startsWith("#f-")) fromHash();
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+    fetch("api/status").then((r) => r.json()).then((s) => { state.engine = Boolean(s.engine); $("own-engine").hidden = !state.engine; for (const e of s.opened || []) opened.push(e); if (opened.length) { fillPicker(); show(opened[0]); } }).catch(() => { /* a plain file server */ });
+  }
+}

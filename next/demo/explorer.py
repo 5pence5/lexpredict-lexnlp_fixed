@@ -1,0 +1,187 @@
+"""Build the contract explorer, or run it on this computer.
+
+    python explorer.py                                  # open the samples
+    python explorer.py --text a.txt --result a.json     # open your own result
+    python explorer.py --live                           # run the 3.0 core on files you open
+    python explorer.py --engine package.module:function # or any other extractor
+    python explorer.py --build out.html                 # write one self-contained page
+
+The engine function takes the contract text and returns a result in the
+extraction/1 format, as a dict or as an object with a to_dict() method.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import sys
+import webbrowser
+from collections.abc import Callable
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+CORE = "lexnext"  # The core's placeholder import name.
+ORDER = ("terpene-supply", "storefront-hosting", "content-licence")
+MAX_BODY = 20_000_000
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]"}
+
+
+def read_text(path: Path) -> str:
+    """Read text without changing line endings, so positions stay exact."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        return handle.read()
+
+
+def load_samples() -> list[dict[str, Any]]:
+    """Return every sample as the page expects it."""
+    samples = []
+    for name in ORDER:
+        folder = HERE / "samples" / name
+        result = json.loads(read_text(folder / "result.json"))
+        samples.append({"key": name, "title": result["sample"]["title"], "text": read_text(folder / "contract.txt"), "result": result})
+    return samples
+
+
+def build_page() -> str:
+    """Return the whole explorer as one HTML page with no outside requests."""
+    web = HERE / "web"
+    # "</" would end the script element early; "\u003c" means the same in JSON.
+    data = json.dumps(load_samples(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    page = read_text(web / "index.html")
+    for name in ("style.css", "core.js", "app.js"):
+        page = page.replace("/*{{" + name + "}}*/", read_text(web / name))
+    return page.replace("{{samples}}", data)
+
+
+def load_engine(name: str) -> Callable[[str], Any]:
+    """Import package.module:function."""
+    module, _, function = name.partition(":")
+    if not function:
+        raise SystemExit("--engine needs the form package.module:function")
+    return getattr(importlib.import_module(module), function)
+
+
+def core_engine() -> Callable[[str], Any]:
+    """Return the 3.0 core's extract() with every plug-in it finds."""
+    sys.path.insert(0, str(HERE.parent))
+    try:
+        core = importlib.import_module(CORE)
+    except ModuleNotFoundError as error:
+        raise SystemExit(f"--live needs the 3.0 core ({CORE}), which is not in this copy yet") from error
+    return lambda text: core.extract(text, locale="en")
+
+
+def make_handler(opened: list[dict[str, Any]], engine: Callable[[str], Any] | None) -> type[BaseHTTPRequestHandler]:
+    """Return a request handler for one run."""
+
+    class Handler(BaseHTTPRequestHandler):
+        def reply(self, body: str, kind: str, status: HTTPStatus = HTTPStatus.OK) -> None:
+            data = body.encode("utf-8", "surrogatepass")
+            self.send_response(status)
+            self.send_header("Content-Type", f"{kind}; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def reply_json(self, value: Any, status: HTTPStatus = HTTPStatus.OK) -> None:
+            self.reply(json.dumps(value), "application/json", status)
+
+        def is_local(self) -> bool:
+            """Refuse other host names, so a website cannot reach this server by DNS rebinding."""
+            host = self.headers.get("Host", "").lower()
+            return (host.rpartition(":")[0] if host[-1:].isdigit() and ":" in host else host) in LOCAL_HOSTS
+
+        def do_GET(self) -> None:
+            if not self.is_local():
+                self.reply_json({"error": "Open this page as localhost."}, HTTPStatus.FORBIDDEN)
+            elif self.path.partition("?")[0] in ("/", "/index.html"):
+                self.reply(build_page(), "text/html")
+            elif self.path == "/api/status":
+                self.reply_json({"engine": engine is not None, "opened": opened})
+            else:
+                self.reply_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+
+        def do_POST(self) -> None:
+            length = self.headers.get("Content-Length", "")
+            if self.path != "/api/extract" or engine is None:
+                self.reply_json({"error": "No extractor is connected."}, HTTPStatus.NOT_FOUND)
+            # A web page elsewhere cannot send this content type without permission.
+            elif not self.is_local() or self.headers.get_content_type() != "application/json":
+                self.reply_json({"error": "Refused"}, HTTPStatus.FORBIDDEN)
+            elif not length.isdigit() or int(length) > MAX_BODY:
+                self.reply_json({"error": "The contract is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            else:
+                self.extract(int(length))
+
+        def extract(self, length: int) -> None:
+            try:
+                text = json.loads(self.rfile.read(length))["text"]
+                if not isinstance(text, str):
+                    raise TypeError
+            except (ValueError, KeyError, TypeError):
+                self.reply_json({"error": "Expected a JSON object with the contract text."}, HTTPStatus.BAD_REQUEST)
+                return
+            try:
+                result = engine(text)
+                self.reply_json(result.to_dict() if hasattr(result, "to_dict") else result)
+            except Exception as error:  # noqa: BLE001 - any extractor failure is reported to the page
+                # The message may quote the contract, so only the type is passed on.
+                self.reply_json({"error": f"The extractor failed ({type(error).__name__})."}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+        def log_message(self, format: str, *args: Any) -> None:
+            """Keep the terminal quiet."""
+
+    return Handler
+
+
+def main() -> int:
+    """Run the command line."""
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--text", type=Path, help="a contract as UTF-8 text")
+    parser.add_argument("--result", type=Path, help="its extraction/1 result")
+    parser.add_argument("--engine", help="extractor to connect, as package.module:function")
+    parser.add_argument("--live", action="store_true", help="connect the 3.0 core")
+    parser.add_argument("--build", type=Path, metavar="FILE", help="write one self-contained page and stop")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--no-browser", action="store_true", help="do not open a browser window")
+    args = parser.parse_args()
+    if args.build:
+        args.build.parent.mkdir(parents=True, exist_ok=True)
+        args.build.write_text(build_page(), encoding="utf-8", newline="")
+        print(f"Wrote {args.build}")
+        return 0
+    engine = load_engine(args.engine) if args.engine else core_engine() if args.live else None
+    opened = []
+    if args.text:
+        text = read_text(args.text)
+        if args.result:
+            result = json.loads(read_text(args.result))
+        elif engine:
+            result = engine(text)
+            result = result.to_dict() if hasattr(result, "to_dict") else result
+        else:
+            parser.error("--text needs --result, --live or --engine")
+        opened.append({"key": "own-1", "title": args.text.stem, "text": text, "result": result})
+    elif args.result:
+        parser.error("--result needs --text")
+    # Bound to this computer only: contracts are confidential.
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(opened, engine))
+    address = f"http://localhost:{server.server_port}/"
+    print(f"Contract explorer: {address}  (Ctrl+C stops it)")
+    if not args.no_browser:
+        webbrowser.open(address)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
