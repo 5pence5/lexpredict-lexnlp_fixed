@@ -18,6 +18,12 @@
     "offset_unit": {
       "const": "codepoint"
     },
+    "locale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "document": {
       "type": "object",
       "required": [

@@ -20,6 +20,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.scripts]
+lexnext = "lexnext.cli:main"
+
 [dependency-groups]
 dev = [
   "hypothesis>=6.120",

@@ -46,7 +46,7 @@ def usable_cpus() -> int:
 def extract_many(
     documents: Iterable[str | Document],
     *,
-    locale: str,
+    locale: str | None = None,
     workers: int | None = None,
     max_pending: int | None = None,
     timeout: float | None = None,
@@ -112,9 +112,12 @@ def _worker(
 ) -> None:
     try:
         engine = engine_factory()
-        engine.load(
-            engine.plan(arguments["locale"], arguments.get("kinds"), arguments.get("extractors"))
-        )
+        choice = (arguments.get("kinds"), arguments.get("extractors"))
+        if arguments["locale"] is None:
+            engine.check_names(*choice)
+            engine.load()
+        else:
+            engine.load(engine.plan(arguments["locale"], *choice))
     except Exception as error:
         connection.send((_ERROR, -1, _portable(error)))
         return
@@ -126,7 +129,11 @@ def _worker(
                 message: tuple[str, int, Any]
                 try:
                     result = engine.extract(document, **arguments)
-                    message = (_OK, index, (result.extractions, result.relations, result.issues))
+                    message = (
+                        _OK,
+                        index,
+                        (result.extractions, result.relations, result.issues, result.locale),
+                    )
                 except Exception as error:
                     message = (_ERROR, index, _portable(error))
                 started.value = 0.0
@@ -324,9 +331,9 @@ class _Pool:
         if status == _ERROR:
             self.done[index] = payload
             return
-        extractions, relations, issues = payload
+        extractions, relations, issues, locale = payload
         codec = self.codec or ValueCodec()
-        self.done[index] = ExtractionResult(document, extractions, relations, issues, codec)
+        self.done[index] = ExtractionResult(document, extractions, relations, issues, locale, codec)
 
     def _lost(self, slot: _Slot, reason: Exception | None) -> None:
         """Replace a dead or stuck worker. Only its current document is given up."""

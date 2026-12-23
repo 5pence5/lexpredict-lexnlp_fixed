@@ -13,6 +13,8 @@ What was decided where the specification was silent, or where this package diffe
 7. **Batches have a time limit.** A crash or timeout costs only the document being worked on.
 8. **Bundled plug-ins need no list.** Any sub-package of `extractors` or `packs` with a `plugin` module is loaded.
 
+9. **The locale is optional.** Without it, very common words settle the language, or the call fails and says so. A language that no extractor covers gives an issue, not a quiet empty result.
+
 ## Where the specification was silent
 
 - **Confidence as a tie-break** applies only when every extraction of that kind in the document has one. Comparing some pairs and not others gives no consistent order.

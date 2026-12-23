@@ -42,6 +42,8 @@ class ExtractionResult(Sequence[Extraction[object]]):
     extractions: tuple[Extraction[object], ...]
     relations: tuple[Relation, ...] = ()
     issues: tuple[Issue, ...] = ()
+    locale: str | None = None
+    """The locale that was asked for, or worked out from the text."""
     codec: ValueCodec = _DEFAULT_CODEC
     _index: dict[str, Any] = field(default_factory=dict, init=False, repr=False)
 
@@ -151,6 +153,7 @@ class ExtractionResult(Sequence[Extraction[object]]):
         return {
             "schema": SCHEMA,
             "offset_unit": "codepoint",
+            "locale": self.locale,
             "document": {
                 "source_id": self.document.source_id,
                 "sha256": self.document.sha256,
@@ -223,7 +226,7 @@ class ExtractionResult(Sequence[Extraction[object]]):
             for item in data["relations"]
         )
         issues = tuple(_known(Issue, item) for item in data["issues"])
-        return cls(document, tuple(extractions), relations, issues, used)
+        return cls(document, tuple(extractions), relations, issues, data.get("locale"), used)
 
 
 def _known[T](cls: type[T], data: Mapping[str, Any]) -> T:
