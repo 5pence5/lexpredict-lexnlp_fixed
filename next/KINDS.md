@@ -19,9 +19,11 @@ Use a name from this table when one fits. Add a row when you add a kind.
 | `identifier.<what>`: `company`, `tax`, `bank`, `security`, `person`, `other` | Registered numbers. The exact scheme is in the value | `IdentifierValue` |
 | `obligation`, `permission`, `prohibition` | Who must, may or must not do what | own type, with parts |
 | `clause`, `clause.<type>` | Clauses by type | own type |
+| `clause.numbered` | A numbered clause or an attachment, with its sub-clauses inside it | `terms.clause` |
 | `finding` | A drafting problem | own type |
+| `finding.drafting` | Undefined, unused or doubly defined terms, and broken references | `terms.fault` |
 
-Relation kinds have their own names: `term.refers_to`, `mention.refers_to`, `reference.points_to`, `citation.antecedent`.
+Relation kinds have their own names: `clause.part_of`, `term.refers_to`, `mention.refers_to`, `reference.points_to`, `citation.antecedent`.
 
 Overlaps are settled within one exact kind. Use sub-kinds for things that should not compete.
 

@@ -81,7 +81,9 @@ _RELATIONS: tuple[tuple[ReferenceRelation, re.Pattern[str]], ...] = (
         "breach_of",
         re.compile(
             r"\b(?:breach(?:es|ed)?|violat(?:ion|ions|e|es|ed)|default|failure\s+to\s+comply"
-            r"|contravention|non-?compliance)\b(?:\s+(?:of|under|with|by\s+\w+))[^.;:]{0,50}$",
+            r"|contravention|non-?compliance)\b(?:\s+(?:of|under|with|by\s+\w+))[^.;:]{0,50}$"
+            r"|\b(?:breach|violat|contraven)(?:es|ed|e|ing)?\s+(?:any\s+(?:part\s+)?of\s+"
+            r"|the\s+)?$",
             re.I,
         ),
     ),

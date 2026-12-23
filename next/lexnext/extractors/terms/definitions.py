@@ -517,7 +517,7 @@ _BRACKET_NOISE = re.compile(
 
 
 def _abbreviates(text: str, pos: int, short: str) -> bool:
-    """Whether "BMS" stands behind "Bristol-Myers Squibb"."""
+    """Whether "NCS" stands behind "Northgate Cedar Supply"."""
     if not (2 <= len(short) <= 6 and short.isalpha() and short.isupper()):
         return False
     initials = "".join(

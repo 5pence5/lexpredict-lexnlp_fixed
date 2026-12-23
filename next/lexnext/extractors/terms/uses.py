@@ -7,12 +7,14 @@ import bisect
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 
 from .model import Clause, Definition, Range
 from .outline import Outline
 
 _TOKEN = re.compile(r"[^\W_][\w\xad]*(?:[’'\-\u2010\u2011\xad&.](?=\w)[\w\xad]+)*|&")
 _FOLD = str.maketrans({"’": "'", "‘": "'", "\u2010": "-", "\u2011": "-", "\xad": None})
+_MOST = 40  # definitions of one term that are kept apart; more is not a contract
 _SMALL = {
     "of",
     "and",
@@ -84,7 +86,8 @@ def key(term: str) -> tuple[str, ...]:
     return tuple(t.word for t in tokens(term))
 
 
-def variants(term: str) -> set[tuple[str, ...]]:
+@lru_cache(maxsize=4096)
+def variants(term: str) -> frozenset[tuple[str, ...]]:
     """Return the term as written, and its singular and plural.
 
     "Process/Processing" and "Intellectual Property Rights or IPR" are two
@@ -92,10 +95,10 @@ def variants(term: str) -> set[tuple[str, ...]]:
     """
     parts = re.split(r"\s*/\s*|\s+or\s+(?=[A-Z]{2,}$)", term)
     if len(parts) > 1 and all(len(p) > 1 and p[0].isupper() for p in parts):
-        return {form for part in parts for form in variants(part)}
+        return frozenset(form for part in parts for form in variants(part))
     words = key(term)
     if not words:
-        return set()
+        return frozenset()
     heads = {len(words) - 1}
     for i, word in enumerate(words[1:], 1):
         if word in {"of", "for", "to", "in", "on"}:
@@ -105,7 +108,7 @@ def variants(term: str) -> set[tuple[str, ...]]:
     for i in heads:
         for form in (singular(words[i]), plural(words[i])):
             out.add((*words[:i], form, *words[i + 1 :]))
-    return out
+    return frozenset(out)
 
 
 def _shouting(text: str, start: int, end: int) -> bool:
@@ -158,7 +161,7 @@ def find_uses(
 
     def put(form: tuple[str, ...], d: Definition) -> None:
         group = table.setdefault(form, {}).setdefault(d.term, [])
-        if d not in group:
+        if len(group) < _MOST and d not in group:
             group.append(d)
 
     exact = {key(d.term) for d in definitions}

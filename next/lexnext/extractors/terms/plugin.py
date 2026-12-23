@@ -6,11 +6,17 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
-from lexnext.core.model import Part, Span
-from lexnext.core.plugins import Candidate, Context, ExtractorSpec, Link
-from lexnext.core.registry import Registry
-from lexnext.core.values import TextValue
-from lexnext.core.views import TextView
+from lexnext import (
+    Candidate,
+    Context,
+    ExtractorSpec,
+    Link,
+    Part,
+    Registry,
+    Span,
+    TextValue,
+    TextView,
+)
 
 from .analysis import analyze
 from .model import Analysis, Clause, Definition, Finding, Range, Reference, Use

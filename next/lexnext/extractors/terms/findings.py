@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator, Sequence
+from functools import cache
 from itertools import pairwise
 
 from .labels import number, readings
@@ -241,6 +242,7 @@ _ORDINARY = frozenset(
         "ix",
         "x",
         "whereas",
+        "preamble",
         "witness",
         "witnesseth",
         "now",
@@ -503,6 +505,10 @@ def _definitions(
             used[mine.term] += 1
     refs = {r.id: r for r in references}
 
+    @cache
+    def squashed(at: Range) -> str:
+        return _squash(text[slice(*at)])
+
     for group in by_term.values():
         real = [d for d in group if d.kind != "pointer"]
         for i, d in enumerate(real):
@@ -518,11 +524,11 @@ def _definitions(
                 re.I,
             ):
                 continue
-            for earlier in real[:i]:
+            for earlier in real[max(0, i - 40) : i]:
                 if "bracket-unquoted" in {d.rule, earlier.rule} and d.term.isupper():
                     continue  # an abbreviation spelled out again
                 if _clash(text, outline, earlier, d):
-                    same = _squash(text[slice(*earlier.body)]) == _squash(text[slice(*d.body)])
+                    same = squashed(earlier.body) == squashed(d.body)
                     report.add(
                         "duplicate_definition",
                         "info" if same else "warning",
@@ -638,8 +644,8 @@ def _clash(text: str, outline: Outline, a: Definition, b: Definition) -> bool:
         return a.scope == b.scope
     if (
         a.kind == b.kind == "inline"
-        and _NAME_BEFORE.search(text[a.body[0] : a.start])
-        and _NAME_BEFORE.search(text[b.body[0] : b.start])
+        and _NAME_BEFORE.search(text, max(b.body[0], b.start - 200), b.start)
+        and _NAME_BEFORE.search(text, max(a.body[0], a.start - 200), a.start)
     ):
         return False  # a party introduced again above its signature
     box_a, box_b = outline.container(outline.at(a.start)), outline.container(outline.at(b.start))
@@ -690,7 +696,7 @@ def _capitalised_runs(text: str, words: Sequence[Token]) -> Iterator[Sequence[To
         before, token = words[i - 1], words[i]
         if (
             not _capital(token.word)
-            or before.word not in _DETERMINERS
+            or before.word.lower() not in _DETERMINERS
             or text[before.end : token.start].strip(" \xa0\n")
         ):
             i += 1
@@ -711,7 +717,11 @@ def _capitalised_runs(text: str, words: Sequence[Token]) -> Iterator[Sequence[To
                 j += 2
             else:
                 break
-        yield words[i : j + 1]
+        run = words[i : j + 1]
+        if run[0].word.lower() in _DETERMINERS:  # The Wall Street Journal
+            run = run[1:]
+        if run:
+            yield run
         i = j + 1
 
 

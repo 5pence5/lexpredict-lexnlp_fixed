@@ -400,6 +400,13 @@ def _inline_decimal(
     return "weak" if weak else "firm"
 
 
+def _is_title_like(text: str, pos: int) -> bool:
+    return (
+        re.match(r"[ \t\xa0]+[A-Z][\w’'-]*(?:[ ,&]+[\w’'-]+){0,7}[.:\n]", text[pos : pos + 90])
+        is not None
+    )
+
+
 def _is_loud(text: str, pos: int) -> bool:
     """Whether a title in capitals starts here."""
     title = re.sub(
@@ -525,6 +532,17 @@ class _Builder:
                 if fits(node.number, n):
                     self._add_decimal(mark, node)
                     return
+        if (
+            mark.line
+            and not mark.weak
+            and runs
+            and _is_title_like(self.text, mark.end)
+            and (len(n) > 1 or mark.loud or mark.text.endswith("."))
+        ):
+            twin = next((x for x in reversed(runs) if x.number == n), None)
+            if twin is not None and mark.start - twin.mark.start < 8000:
+                self._add_decimal(mark, twin)  # the drafter used one number twice
+                return
         if article is not None and (n[0] == article.number[0] and len(n) > 1):
             if not runs or n > runs[-1].number:
                 self._push(_Node(mark, "clause", article, number=n, style="decimal"))
@@ -744,59 +762,73 @@ def _drop_filing_header(text: str, marks: list[_Mark]) -> list[_Mark]:
     return marks
 
 
-def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Mark]]:
-    """Set aside a table of contents and any list of attachments.
+def _twin_key(mark: _Mark) -> tuple[str, object]:
+    if mark.kind in {"attachment", "part"}:
+        return mark.kind, _attachment_name(mark).lower()
+    return "n", mark.number
 
-    Entries are recognised by coming close together and having a twin later in
-    the document with more text behind it.
+
+def _gaps(text: str, marks: list[_Mark]) -> list[int]:
+    ends = [m.start for m in marks[1:]] + [len(text)]
+    return [end - m.start for m, end in zip(marks, ends, strict=False)]
+
+
+def _contents_end(text: str, marks: list[_Mark], first: int) -> int:
+    """Return where the table of contents that opens at ``first`` ends, or ``first`` if none does.
+
+    Its entries come close together, and each has a twin later in the document.
     """
-    gap = [
-        (marks[i + 1].start if i + 1 < len(marks) else len(text)) - mark.start
-        for i, mark in enumerate(marks)
-    ]
-
-    def key(mark: _Mark) -> tuple[str, object]:
-        if mark.kind in {"attachment", "part"}:
-            return mark.kind, _attachment_name(mark).lower()
-        return "n", mark.number
-
-    seen: dict[tuple[str, object], list[int]] = {}
-    for i, mark in enumerate(marks):
-        if mark.kind not in {"bracket", "letter"}:
-            seen.setdefault(key(mark), []).append(i)
-    # A table of contents: a stretch at the start whose numbers all come again.
-    toc_end = -1
-    repeats = 0
-    head = [i for i, m in enumerate(marks) if m.kind not in {"bracket", "letter", "part"}]
-    for run, i in enumerate(head, 1):
-        if marks[i].start > max(12_000, len(text) // 4):
+    gap = _gaps(text, marks)
+    last = {_twin_key(m): i for i, m in enumerate(marks) if m.kind not in {"bracket", "letter"}}
+    opening = _twin_key(marks[first])
+    end = -1
+    run = repeats = 0
+    for i in range(first, len(marks)):
+        mark = marks[i]
+        if mark.kind in {"bracket", "letter", "part"}:
+            continue
+        if mark.start > max(12_000, len(text) // 4):
             break
-        if run >= 4 and (key(marks[i]) == key(marks[head[0]]) or marks[i].number == (1,)):
+        if run >= 3 and (_twin_key(mark) == opening or mark.number == (1,)):
             break  # the body begins
-        again = seen[key(marks[i])][-1] > i
-        repeats += again and gap[i] < 220
-        if run >= 4 and repeats >= 0.8 * run and again and gap[i] < 220:
-            toc_end = i
+        again = last[_twin_key(mark)] > i and gap[i] < 220
+        run += 1
+        repeats += again
+        if run >= 4 and repeats >= 0.8 * run and again:
+            end = i
+    if repeats < 4 or end < 0 or not _looks_like_contents(text, marks[first : end + 2]):
+        return first
+    # The body starts where the count starts again.
+    starts = {opening, ("n", (1,)), ("n", (1, 1))}
+    end += 1
+    while (
+        end + 1 < len(marks)
+        and gap[end] < 1500
+        and last.get(_twin_key(marks[end]), end) > end
+        and _twin_key(marks[end + 1]) in starts
+    ):
+        end += 1
+    return end
+
+
+def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Mark]]:
+    """Set aside a table of contents and any list of attachments."""
     listed: list[_Mark] = []
-    if toc_end >= 0 and repeats >= 4 and _looks_like_contents(text, marks[head[0] : toc_end + 2]):
-        first = head[0]
-        # The body starts where the count starts again.
-        opening = key(marks[first])
-        limit = toc_end + 1
-        while (
-            limit + 1 < len(marks)
-            and gap[limit] < 1500
-            and seen.get(key(marks[limit]), [limit])[-1] > limit
+    first = 0
+    tries = 0
+    while first < len(marks) and marks[first].start < 20_000 and tries < 12:
+        mark = marks[first]
+        if mark.kind not in {"bracket", "letter", "part"} and (
+            not tries or mark.number in {(1,), (1, 1)}
         ):
-            if key(marks[limit + 1]) not in {opening, ("n", (1,)), ("n", (1, 1))}:
-                break
-            limit += 1
-        listed += [m for m in marks[first:limit] if m.kind == "attachment"]
-        marks = marks[:first] + marks[limit:]
-        gap = [
-            (marks[i + 1].start if i + 1 < len(marks) else len(text)) - mark.start
-            for i, mark in enumerate(marks)
-        ]
+            tries += 1
+            end = _contents_end(text, marks, first)
+            listed += [m for m in marks[first:end] if m.kind == "attachment"]
+            marks = marks[:first] + marks[end:]
+            if end > first:
+                continue
+        first += 1
+    gap = _gaps(text, marks)
     # A list of attachments: several names in a row with only a title each.
     drop: set[int] = set()
     i = 0
@@ -831,7 +863,7 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
 def _looks_like_contents(text: str, marks: list[_Mark]) -> bool:
     """Whether there is a "contents" title above, or page numbers behind the entries."""
     if re.search(
-        r"\b(?:contents|index)\b",
+        r"\b(?:contents|index)\b|\b(?:schedules|exhibits|annexes|appendices)\s*:?\s*$",
         text[max(0, marks[0].start - 400) : marks[0].start],
         re.IGNORECASE,
     ):
