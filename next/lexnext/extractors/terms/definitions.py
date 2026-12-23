@@ -35,9 +35,10 @@ _VERB = re.compile(
     r"|each\s+|collectively\s+|individually\s+)?(?:means?|refers?\s+to|denotes?)\b"
     r"|(?:shall|will)\s+(?:for\s+[^,;.]{3,60}\s+)?be\s+(?:deemed|construed|interpreted"
     r"|understood)\s+(?:to\s+|as\s+)"
+    r"|(?:shall|will)\s+(?=(?:begin|commence|start|run|extend|continue)\b)"
     r"|(?:is|are|shall\s+be|will\s+be)\s+(?:used\s+)?(?:defined\s+)?(?:as|to\s+mean)\b|(?:shall"
     r"|will)\s+be\s+(?=(?:the|a|an|all|any|each|determined|calculated)\s)|(?:is"
-    r"|are)\s+(?=(?:the|an?|any|all|each|\(\w\))\s))",
+    r"|are)\s+(?=(?:the|an?|any|all|each|those|\(\w\))\s))",
     re.IGNORECASE,
 )
 _JOIN = re.compile(
@@ -80,6 +81,8 @@ _NOT_DEFINED = re.compile(
 _AS_DEFINED = re.compile(r"\s*,?\s*(?:is\s+)?as\s+defined\b", re.IGNORECASE)
 _NOT_TERMS = {
     "as is",
+    "none",
+    "n/a",
     "as-is",
     "where is",
     "where-is",

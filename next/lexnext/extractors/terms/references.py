@@ -632,7 +632,8 @@ def _scope(
             return "unknown", ""
         titled = re.search(r"\b(?:the|that|such|said)\b", m["which"])
         short = re.fullmatch(r"[A-Z]{2,6}", name)
-        if _INSTRUMENT.search(name) or (titled and (" " in name or short)):
+        far = titled and (" " in name or short or mention.keyword in ATTACHMENTS)
+        if _INSTRUMENT.search(name) or far:
             return "external", name
         return "unknown", name if titled else ""
     return "unknown", ""

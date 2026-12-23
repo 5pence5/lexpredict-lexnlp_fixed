@@ -71,9 +71,7 @@ _NOT_A_LABEL = re.compile(
     rf"|yearly|annual(?:ly)?|or more|others|different|(?:other|more)(?!{_GAP}than\b)"
     r"|January|February|March|April|May|June|July|August|September|October|November|December)\b"
 )
-_BLANK = re.compile(
-    r"[ \xa0]{0,2}(?:\[\s*(?:[•●*_.…]|\s|\d?X)*\s*\]|_{2,}|[●•]|\.{4,}|#{1,3}(?!\w))"
-)
+_BLANK = re.compile(r"[ \xa0]{0,2}(?:\[\s*(?:[•●_.…]|\s|\d?X)*\s*\]|_{2,}|●|\.{4,}|#{1,3}(?!\w))")
 # "the matters referred to in (b) and (c) above"
 _LOOSE = re.compile(
     rf"\b(?:in|to|under|of|by|with|per|and|or|through){_GAP}(?P<list>\((?:[a-z]{{1,2}}"
@@ -143,14 +141,18 @@ def _inherit(previous: str, marks: tuple[str, ...]) -> str:
     """Give "(i)" in "9.2(h) and (i)" the stem it leaves out: "9.2(i)"."""
     head, old = split_label(previous)
     if not old:
+        if all(value > 1 for _, value in readings(marks[0])):
+            return ""
         return head + "".join(f"({m})" for m in marks)
     new = readings(marks[0])
     best = None
     for depth in range(len(old) - 1, -1, -1):
         for style, value in readings(old[depth]):
             for new_style, new_value in new:
-                if style == new_style and (
-                    new_value > value or (new_value == value and len(marks) > 1)
+                if (
+                    style == new_style
+                    and new_value - value < 20
+                    and (new_value > value or (new_value == value and len(marks) > 1))
                 ):
                     rank = (new_value - value, len(old) - depth)
                     if best is None or rank < best[0]:

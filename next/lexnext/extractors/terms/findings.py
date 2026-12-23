@@ -558,6 +558,9 @@ def _definitions(
             continue
         if d.kind == "inline" and _NAME_BEFORE.search(text[d.body[0] : d.start]) and d.start < 6000:
             continue  # a party that is only named once is not a drafting fault
+        short = re.search(r"\b([A-Z]{2,6})\s*\([\s\"“]*$", text[max(0, d.start - 14) : d.start])
+        if short and _initials(short[1], d.term):
+            continue  # IVK ("Installed Volume Kit") only spells the letters out
         if any(form in by_term and form != key(d.term) for form in variants(d.term)):
             continue
         if any(form in written for form in _derived(d.term)) or any(
@@ -586,6 +589,7 @@ def _pointers(
 ) -> None:
     """Check that "has the meaning in Section 3" finds a definition there."""
     refs = {r.id: r for r in references}
+    by_id = {d.id: d for d in definitions}
     by_term: dict[tuple[str, ...], list[Definition]] = defaultdict(list)
     for d in definitions:
         by_term[key(d.term)].append(d)
@@ -600,6 +604,8 @@ def _pointers(
         ):
             continue
         others = [o for o in by_term[key(d.term)] if o is not d and o.kind != "pointer"]
+        names = {by_id[x].term for x in d.aliases}  # "Market" or "Marketing"
+        others += [o for name in names for o in by_term[key(name)] if o.kind != "pointer"]
         forms = variants(d.term)
         others += [
             o
@@ -748,7 +754,7 @@ def _capitalised_runs(text: str, words: Sequence[Token]) -> Iterator[Sequence[To
         before, token = words[i - 1], words[i]
         if (
             not _capital(token.word)
-            or before.word.lower() not in _DETERMINERS
+            or before.word.lower() not in _DETERMINERS - {"this"}
             or text[before.end : token.start].strip(" \xa0\n")
         ):
             i += 1
@@ -992,6 +998,52 @@ def _references(
             and r.targets
         ):
             _title(report, text, outline, r)
+        elif not amending and r.status == "resolved" and len(r.targets) == 1:
+            _termination(report, text, outline, r)
+
+
+_TERMINATES = re.compile(
+    r"\bterminat(?:es?|ed|ion|ing)\b[^.;:()]{0,40}\b(?:under|pursuant\s+to|in\s+accordance\s+with"
+    r"|as\s+(?:provided|set\s+(?:out|forth))\s+in)\s+(?:the\s+provisions\s+of\s+)?\w*\s*$",
+    re.IGNORECASE,
+)
+
+
+def _termination(report: _Report, text: str, outline: Outline, r: Reference) -> None:
+    """Check that "terminated under Section 19" does not cite, say, the warranties.
+
+    It is reported only when the cited clause never speaks of an end, and
+    exactly one other clause has Termination as its heading.
+    """
+    if not _TERMINATES.search(text[max(0, r.mention[0] - 110) : r.start]):
+        return
+    target = outline.by_id[r.targets[0]]
+    if target.heading is None or re.search(
+        r"terminat|cancel|expir|\bend(?:s|ed)?\b|rescind|cease|withdraw|default|breach",
+        text[target.start : target.end],
+        re.I,
+    ):
+        return
+    named = [
+        c
+        for c in outline.clauses
+        if c.heading
+        and c.kind in {"clause", "article"}
+        and re.search(r"\bterminat", text[slice(*c.heading)], re.I)
+        and outline.container(c) is outline.container(target)
+    ]
+    tops = [c for c in named if c.parent not in {n.id for n in named}]
+    if len(tops) == 1 and tops[0] not in outline.chain(target):
+        report.add(
+            "reference_title_mismatch",
+            "warning",
+            (r.start, r.end),
+            f"{_cite(r)} is cited for termination, but it is about"
+            f' "{" ".join(text[slice(*target.heading)].split())}".'
+            f" Termination is in {tops[0].full}.",
+            [(target.start, target.label_end), (tops[0].start, tops[0].label_end)],
+            r.label,
+        )
 
 
 def _cite(r: Reference) -> str:
@@ -1173,6 +1225,7 @@ def _numbers(report: _Report, outline: Outline) -> None:
         for a, b in pairwise(kids):
             if (
                 a.number
+                and a.number != (1,)  # a second "1." starts a new list
                 and a.number == b.number
                 and a.marks == b.marks
                 and a.kind == b.kind

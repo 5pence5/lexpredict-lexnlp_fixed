@@ -157,3 +157,28 @@ def test_definitions_without_quotation_marks() -> None:
     assert [d.term for d in analyze(text).definitions] == [
         *("Business Day", "Commencement Date", "Term", "VAT"),
     ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "2. Fee. As set out in Section [***] or Clause [ * ].",
+        "2. Fee. The services in this section • Support is given.",
+        "2. Fee. The costs in Section 1.1, or (iii) any other costs.",
+        '2. Fee. Give the fee (if none, write "none") and tax (if none, write "none").',
+        "2. Fee. See this Amendment 2. Under this Amendment 2, or by this Amendment 2, it ends.",
+        '2. Fee. Each Order has a kit, an IVK ("Installed Volume Kit"). The IVK is sold.',
+        '2. Fee. The "Term" shall begin today. The Term ends. After the Term, all Terms end.',
+        "2. Lists\nA. One\n1. Pay. Now.\nB. Two\n1. Quit. Later.",
+    ],
+)
+def test_no_fault_here(text: str) -> None:
+    assert faults(f"{BASE}{text}") == []
+
+
+def test_a_clause_cited_for_something_it_is_not_about() -> None:
+    text = (
+        "1. Term. It lasts a year unless terminated under Section 2.\n2. Warranties. Jam is sweet.\n"
+        "3. Termination. Either party may terminate this Agreement by notice."
+    )
+    assert faults(text) == [("reference_title_mismatch", "2")]
