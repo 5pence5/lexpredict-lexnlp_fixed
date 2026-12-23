@@ -1,0 +1,381 @@
+version 1.0.0
+## amendment-one-line
+1:43 term.use 'Amendment' {"normalized": "Amendment", "type": "text"}
+1:65 term.definition 'Amendment' {"normalized": "Amendment", "type": "text"}
+    meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amendment")'
+    form=inline
+    limited=False
+1:133 term.definition 'Licensor' {"normalized": "Licensor", "type": "text"}
+    meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amend ... Tarn Software Ltd ("Licensor")'
+    form=inline
+    limited=False
+1:174 term.definition 'Licensee' {"normalized": "Licensee", "type": "text"}
+    meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amend ... ld Publishing Ltd ("Licensee")'
+    form=inline
+    limited=False
+1:200 term.use 'Licence' {"normalized": "Licence", "type": "text"}
+1:246 term.definition 'Licence' {"normalized": "Licence", "type": "text"}
+    meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amend ... 2 January 2022 (the "Licence")'
+    form=inline
+    limited=False
+1:257 clause.numbered '1. Defined terms. Capitalised terms not defined here ha ...  meaning given in the Licence.' {"form": "clause", "label": "1", "marks": [], "number": [1], "type": "terms.clause"}
+1:340 term.use 'Licence' {"normalized": "Licence", "type": "text"}
+1:349 clause.numbered '2. Royalty. Section 5.2 of the Licence is replaced with ...  and (b) €15,000 per quarter."' {"form": "clause", "label": "2", "marks": [], "number": [2], "type": "terms.clause"}
+    heading='Royalty'
+1:380 term.use 'Licence' {"normalized": "Licence", "type": "text"}
+1:407 term.use 'Licensee' {"normalized": "Licensee", "type": "text"}
+1:426 term.use 'Licensor' {"normalized": "Licensor", "type": "text"}
+1:462 clause.numbered '(a) 6% of Net Sales and' {"form": "clause", "label": "2(a)", "marks": ["a"], "number": [2], "type": "terms.clause"}
+1:486 clause.numbered '(b) €15,000 per quarter."' {"form": "clause", "label": "2(b)", "marks": ["b"], "number": [2], "type": "terms.clause"}
+1:512 clause.numbered '3. Extension. The term of the Licence is extended until ... three months before that date.' {"form": "clause", "label": "3", "marks": [], "number": [3], "type": "terms.clause"}
+    heading='Extension'
+1:542 term.use 'Licence' {"normalized": "Licence", "type": "text"}
+1:584 term.use 'Licensee' {"normalized": "Licensee", "type": "text"}
+1:713 clause.numbered '4. Audit. Licensor shall be entitled to inspect License ... shall not charge for an audit.' {"form": "clause", "label": "4", "marks": [], "number": [4], "type": "terms.clause"}
+    heading='Audit'
+1:723 term.use 'Licensor' {"normalized": "Licensor", "type": "text"}
+1:761 term.use 'Licensee' {"normalized": "Licensee", "type": "text"}
+1:814 term.use 'Licensee' {"normalized": "Licensee", "type": "text"}
+1:854 clause.numbered '5. No other changes. Except as set out in this Amendmen ... ains in full force and effect.' {"form": "clause", "label": "5", "marks": [], "number": [5], "type": "terms.clause"}
+1:901 term.use 'Amendment' {"normalized": "Amendment", "type": "text"}
+1:916 term.use 'Licence' {"normalized": "Licence", "type": "text"}
+1:958 clause.numbered '6. Counterparts. This Amendment may be signed in counterparts.' {"form": "clause", "label": "6", "marks": [], "number": [6], "type": "terms.clause"}
+    heading='Counterparts'
+1:980 term.use 'Amendment' {"normalized": "Amendment", "type": "text"}
+1:43 term.use --term.refers_to--> 1:65 term.definition
+1:200 term.use --term.refers_to--> 1:246 term.definition
+1:340 term.use --term.refers_to--> 1:246 term.definition
+1:380 term.use --term.refers_to--> 1:246 term.definition
+1:407 term.use --term.refers_to--> 1:174 term.definition
+1:426 term.use --term.refers_to--> 1:133 term.definition
+1:462 clause.numbered --clause.part_of--> 1:349 clause.numbered
+1:486 clause.numbered --clause.part_of--> 1:349 clause.numbered
+1:542 term.use --term.refers_to--> 1:246 term.definition
+1:584 term.use --term.refers_to--> 1:174 term.definition
+1:723 term.use --term.refers_to--> 1:133 term.definition
+1:761 term.use --term.refers_to--> 1:174 term.definition
+1:814 term.use --term.refers_to--> 1:174 term.definition
+1:901 term.use --term.refers_to--> 1:65 term.definition
+1:916 term.use --term.refers_to--> 1:246 term.definition
+1:980 term.use --term.refers_to--> 1:65 term.definition
+
+## data-terms
+8:7 reference.clause 'A' {"keyword": "annex", "label": "Annex A", "relation": "breach_of", "status": "resolved", "type": "terms.reference"}
+    mention='Annex A'
+10:1 clause.numbered '1. Scope These terms apply where Fenwick Cloud GmbH (th ... eans Regulation (EU) 2016/679.' {"form": "clause", "label": "1", "marks": [], "number": [1], "type": "terms.clause"}
+    heading='Scope'
+12:50 term.definition 'Processor' {"normalized": "Processor", "type": "text"}
+    meaning='These terms apply where Fenwick Cloud GmbH (the “Processor”)'
+    form=inline
+    limited=False
+12:107 term.definition 'Controller' {"normalized": "Controller", "type": "text"}
+    meaning='These terms apply where Fenwick Cloud GmbH (the “Proces ...  a customer (the “Controller”)'
+    form=inline
+    limited=False
+12:122 term.definition 'GDPR' {"normalized": "GDPR", "type": "text"}
+    meaning='“GDPR” means Regulation (EU) 2016/679.'
+    form=means
+    limited=False
+14:1 clause.numbered '2. Duties of the processor The Processor must: • proces ... ler may object within 14 days.' {"form": "clause", "label": "2", "marks": [], "number": [2], "type": "terms.clause"}
+    heading='Duties of the processor'
+16:5 term.use 'Processor' {"normalized": "Processor", "type": "text"}
+18:37 term.use 'Controller' {"normalized": "Controller", "type": "text"}
+19:58 term.use 'GDPR' {"normalized": "GDPR", "type": "text"}
+22:5 term.use 'Processor' {"normalized": "Processor", "type": "text"}
+22:61 term.use 'Controller' {"normalized": "Controller", "type": "text"}
+22:93 term.use 'Controller' {"normalized": "Controller", "type": "text"}
+24:1 clause.numbered '3. Transfers 3.1 Personal data shall not be transferred ... td and Schrems, EU:C:2020:559.' {"form": "clause", "label": "3", "marks": [], "number": [3], "type": "terms.clause"}
+    heading='Transfers'
+26:1 clause.numbered '3.1 Personal data shall not be transferred outside the  ... td and Schrems, EU:C:2020:559.' {"form": "clause", "label": "3.1", "marks": [], "number": [3, 1], "type": "terms.clause"}
+26:103 term.use 'GDPR' {"normalized": "GDPR", "type": "text"}
+28:1 clause.numbered '4. Breaches 4.1 The Processor shall notify the Controll ... each, up to €100,000 in total.' {"form": "clause", "label": "4", "marks": [], "number": [4], "type": "terms.clause"}
+    heading='Breaches'
+30:1 clause.numbered '4.1 The Processor shall notify the Controller without u ... are of a personal data breach.' {"form": "clause", "label": "4.1", "marks": [], "number": [4, 1], "type": "terms.clause"}
+30:9 term.use 'Processor' {"normalized": "Processor", "type": "text"}
+30:36 term.use 'Controller' {"normalized": "Controller", "type": "text"}
+32:1 clause.numbered '4.2 If the Processor breaches paragraph 4.1, it shall p ... each, up to €100,000 in total.' {"form": "clause", "label": "4.2", "marks": [], "number": [4, 2], "type": "terms.clause"}
+32:12 term.use 'Processor' {"normalized": "Processor", "type": "text"}
+32:41 reference.clause '4.1' {"keyword": "paragraph", "label": "4.1", "relation": "breach_of", "status": "resolved", "type": "terms.reference"}
+    mention='paragraph 4.1'
+32:63 term.use 'Controller' {"normalized": "Controller", "type": "text"}
+34:1 clause.numbered 'Annex A Categories of data: names, email addresses and order history.' {"form": "attachment", "label": "Annex A", "marks": [], "number": [], "type": "terms.clause"}
+8:7 reference.clause --reference.points_to--> 34:1 clause.numbered
+12:50 term.definition --clause.part_of--> 10:1 clause.numbered
+12:107 term.definition --clause.part_of--> 10:1 clause.numbered
+12:122 term.definition --clause.part_of--> 10:1 clause.numbered
+16:5 term.use --term.refers_to--> 12:50 term.definition
+18:37 term.use --term.refers_to--> 12:107 term.definition
+19:58 term.use --term.refers_to--> 12:122 term.definition
+22:5 term.use --term.refers_to--> 12:50 term.definition
+22:61 term.use --term.refers_to--> 12:107 term.definition
+22:93 term.use --term.refers_to--> 12:107 term.definition
+26:1 clause.numbered --clause.part_of--> 24:1 clause.numbered
+26:103 term.use --term.refers_to--> 12:122 term.definition
+30:1 clause.numbered --clause.part_of--> 28:1 clause.numbered
+30:9 term.use --term.refers_to--> 12:50 term.definition
+30:36 term.use --term.refers_to--> 12:107 term.definition
+32:1 clause.numbered --clause.part_of--> 28:1 clause.numbered
+32:12 term.use --term.refers_to--> 12:50 term.definition
+32:41 reference.clause --reference.points_to--> 30:1 clause.numbered
+32:63 term.use --term.refers_to--> 12:107 term.definition
+
+## uk-services
+7:1 clause.numbered '(1) HARTWELL ANALYTICS LIMITED, a company registered in ...  LS1 1AA (the "Supplier"); and' {"form": "clause", "label": "(1)", "marks": ["1"], "number": [], "type": "terms.clause"}
+7:173 term.definition 'Supplier' {"normalized": "Supplier", "type": "text"}
+    meaning='(1) HARTWELL ANALYTICS LIMITED, a company registered in ... Leeds LS1 1AA (the "Supplier")'
+    form=inline
+    limited=False
+8:1 clause.numbered '(2) Northmoor Foods plc, a company registered in Scotla ... ber SC999992 (the "Customer").' {"form": "clause", "label": "(2)", "marks": ["2"], "number": [], "type": "terms.clause"}
+8:94 term.definition 'Customer' {"normalized": "Customer", "type": "text"}
+    meaning='(1) HARTWELL ANALYTICS LIMITED, a company registered in ... mber SC999992 (the "Customer")'
+    form=inline
+    limited=False
+10:1 clause.numbered '1. Definitions 1.1 In this Agreement: "Business Day" me ... vices described in Schedule 2.' {"form": "clause", "label": "1", "marks": [], "number": [1], "type": "terms.clause"}
+    heading='Definitions'
+12:1 clause.numbered '1.1 In this Agreement: "Business Day" means a day other ... vices described in Schedule 2.' {"form": "clause", "label": "1.1", "marks": [], "number": [1, 1], "type": "terms.clause"}
+14:2 term.definition 'Business Day' {"normalized": "Business Day", "type": "text"}
+    meaning='"Business Day" means a day other than a Saturday, Sunday or public holiday in England.'
+    form=means
+    limited=False
+15:2 term.definition 'Confidential Information' {"normalized": "Confidential Information", "type": "text"}
+    meaning='"Confidential Information" means all information disclo ... onnection with this Agreement.'
+    form=means
+    limited=False
+16:2 term.definition 'Fees' {"normalized": "Fees", "type": "text"}
+    meaning='"Fees" means the fees set out in Schedule 1.'
+    form=means
+    limited=False
+16:43 reference.clause '1' {"keyword": "schedule", "label": "Schedule 1", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
+    mention='Schedule 1'
+17:2 term.definition 'Services' {"normalized": "Services", "type": "text"}
+    meaning='"Services" means the services described in Schedule 2.'
+    form=means
+    limited=False
+17:53 reference.clause '2' {"keyword": "schedule", "label": "Schedule 2", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
+    mention='Schedule 2'
+19:1 clause.numbered '2. Services 2.1 The Supplier shall: (a) provide the Ser ... he Customer agrees in writing.' {"form": "clause", "label": "2", "marks": [], "number": [2], "type": "terms.clause"}
+    heading='Services'
+19:4 term.use 'Services' {"normalized": "Services", "type": "text"}
+21:1 clause.numbered '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"form": "clause", "label": "2.1", "marks": [], "number": [2, 1], "type": "terms.clause"}
+21:9 term.use 'Supplier' {"normalized": "Supplier", "type": "text"}
+22:1 clause.numbered '(a) provide the Services with reasonable skill and care;' {"form": "clause", "label": "2.1(a)", "marks": ["a"], "number": [2, 1], "type": "terms.clause"}
+22:17 term.use 'Services' {"normalized": "Services", "type": "text"}
+23:1 clause.numbered '(b) comply with the Data Protection Act 2018 and Regulation (EU) 2016/679; and' {"form": "clause", "label": "2.1(b)", "marks": ["b"], "number": [2, 1], "type": "terms.clause"}
+24:1 clause.numbered '(c) send the Customer a written report within 10 Busine ... s after the end of each month.' {"form": "clause", "label": "2.1(c)", "marks": ["c"], "number": [2, 1], "type": "terms.clause"}
+24:14 term.use 'Customer' {"normalized": "Customer", "type": "text"}
+24:50 term.use 'Business Days' {"normalized": "Business Day", "type": "text"}
+26:1 clause.numbered "2.2 The Supplier may appoint a sub-contractor with the Customer's prior written consent." {"form": "clause", "label": "2.2", "marks": [], "number": [2, 2], "type": "terms.clause"}
+26:9 term.use 'Supplier' {"normalized": "Supplier", "type": "text"}
+26:56 term.use 'Customer' {"normalized": "Customer", "type": "text"}
+28:1 clause.numbered '2.3 The Supplier shall not assign this Agreement unless the Customer agrees in writing.' {"form": "clause", "label": "2.3", "marks": [], "number": [2, 3], "type": "terms.clause"}
+28:9 term.use 'Supplier' {"normalized": "Supplier", "type": "text"}
+28:61 term.use 'Customer' {"normalized": "Customer", "type": "text"}
+30:1 clause.numbered '3. Fees and payment 3.1 The Customer shall pay the Fees ...  pounds) in any Contract Year.' {"form": "clause", "label": "3", "marks": [], "number": [3], "type": "terms.clause"}
+    heading='Fees and payment'
+30:4 term.use 'Fees' {"normalized": "Fees", "type": "text"}
+32:1 clause.numbered '3.1 The Customer shall pay the Fees within 30 days of receiving a valid invoice.' {"form": "clause", "label": "3.1", "marks": [], "number": [3, 1], "type": "terms.clause"}
+32:9 term.use 'Customer' {"normalized": "Customer", "type": "text"}
+32:32 term.use 'Fees' {"normalized": "Fees", "type": "text"}
+34:1 clause.numbered '3.2 If the Customer fails to pay on time, the Supplier  ... e rate of the Bank of England.' {"form": "clause", "label": "3.2", "marks": [], "number": [3, 2], "type": "terms.clause"}
+34:12 term.use 'Customer' {"normalized": "Customer", "type": "text"}
+34:47 term.use 'Supplier' {"normalized": "Supplier", "type": "text"}
+36:1 clause.numbered '3.3 The Fees must not exceed £120,000 (one hundred and  ...  pounds) in any Contract Year.' {"form": "clause", "label": "3.3", "marks": [], "number": [3, 3], "type": "terms.clause"}
+36:9 term.use 'Fees' {"normalized": "Fees", "type": "text"}
+38:1 clause.numbered '4. Liability 4.1 Nothing in this Agreement limits liabi ... months before the claim arose.' {"form": "clause", "label": "4", "marks": [], "number": [4], "type": "terms.clause"}
+    heading='Liability'
+40:1 clause.numbered '4.1 Nothing in this Agreement limits liability for deat ... l injury caused by negligence.' {"form": "clause", "label": "4.1", "marks": [], "number": [4, 1], "type": "terms.clause"}
+42:1 clause.numbered "4.2 Subject to clause 4.1, the Supplier's total liabili ... months before the claim arose." {"form": "clause", "label": "4.2", "marks": [], "number": [4, 2], "type": "terms.clause"}
+42:23 reference.clause '4.1' {"keyword": "clause", "label": "4.1", "relation": "subject_to", "status": "resolved", "type": "terms.reference"}
+    mention='clause 4.1'
+42:32 term.use 'Supplier' {"normalized": "Supplier", "type": "text"}
+42:116 term.use 'Fees' {"normalized": "Fees", "type": "text"}
+44:1 clause.numbered '5. Term and termination 5.1 This Agreement starts on 1  ... each within 14 days of notice.' {"form": "clause", "label": "5", "marks": [], "number": [5], "type": "terms.clause"}
+    heading='Term and termination'
+46:1 clause.numbered '5.1 This Agreement starts on 1 April 2026 and continues for three years.' {"form": "clause", "label": "5.1", "marks": [], "number": [5, 1], "type": "terms.clause"}
+48:1 clause.numbered "5.2 Either party may terminate this Agreement by giving at least 90 days' written notice." {"form": "clause", "label": "5.2", "marks": [], "number": [5, 2], "type": "terms.clause"}
+50:1 clause.numbered '5.3 The Customer may terminate immediately if the Suppl ... each within 14 days of notice.' {"form": "clause", "label": "5.3", "marks": [], "number": [5, 3], "type": "terms.clause"}
+50:9 term.use 'Customer' {"normalized": "Customer", "type": "text"}
+50:51 term.use 'Supplier' {"normalized": "Supplier", "type": "text"}
+50:76 reference.clause '6' {"keyword": "clause", "label": "6", "relation": "breach_of", "status": "resolved", "type": "terms.reference"}
+    mention='clause 6'
+52:1 clause.numbered "6. Confidentiality Each party shall keep the other's Co ... hue v Stevenson [1932] AC 562." {"form": "clause", "label": "6", "marks": [], "number": [6], "type": "terms.clause"}
+    heading='Confidentiality'
+54:35 term.use 'Confidential Information' {"normalized": "Confidential Information", "type": "text"}
+56:1 clause.numbered '7. Governing law This Agreement is governed by the law  ... ause 9.4 survives termination.' {"form": "clause", "label": "7", "marks": [], "number": [7], "type": "terms.clause"}
+    heading='Governing law'
+58:123 finding.drafting '9.4' {"fault": "broken_reference", "message": "Clause 9.4 does not exist in this document.", "severity": "error", "subject": "9.4", "type": "terms.fault"}
+58:123 reference.clause '9.4' {"keyword": "clause", "label": "9.4", "relation": "refers_to", "status": "missing", "type": "terms.reference"}
+    mention='Clause 9.4'
+60:1 clause.numbered 'SCHEDULE 1 Fees £10,000 per month, payable in advance o ... st Business Day of each month.' {"form": "attachment", "label": "Schedule 1", "marks": [], "number": [], "type": "terms.clause"}
+    heading='Fees'
+61:1 term.use 'Fees' {"normalized": "Fees", "type": "text"}
+63:52 term.use 'Business Day' {"normalized": "Business Day", "type": "text"}
+65:1 clause.numbered 'SCHEDULE 2 Services Monthly analysis of sales data. Sig ...  behalf of Northmoor Foods plc' {"form": "attachment", "label": "Schedule 2", "marks": [], "number": [], "type": "terms.clause"}
+    heading='Services'
+66:1 term.use 'Services' {"normalized": "Services", "type": "text"}
+7:173 term.definition --clause.part_of--> 7:1 clause.numbered
+8:94 term.definition --clause.part_of--> 8:1 clause.numbered
+12:1 clause.numbered --clause.part_of--> 10:1 clause.numbered
+14:2 term.definition --clause.part_of--> 12:1 clause.numbered
+15:2 term.definition --clause.part_of--> 12:1 clause.numbered
+16:2 term.definition --clause.part_of--> 12:1 clause.numbered
+16:43 reference.clause --reference.points_to--> 60:1 clause.numbered
+17:2 term.definition --clause.part_of--> 12:1 clause.numbered
+17:53 reference.clause --reference.points_to--> 65:1 clause.numbered
+19:4 term.use --term.refers_to--> 17:2 term.definition
+21:1 clause.numbered --clause.part_of--> 19:1 clause.numbered
+21:9 term.use --term.refers_to--> 7:173 term.definition
+22:1 clause.numbered --clause.part_of--> 21:1 clause.numbered
+22:17 term.use --term.refers_to--> 17:2 term.definition
+23:1 clause.numbered --clause.part_of--> 21:1 clause.numbered
+24:1 clause.numbered --clause.part_of--> 21:1 clause.numbered
+24:14 term.use --term.refers_to--> 8:94 term.definition
+24:50 term.use --term.refers_to--> 14:2 term.definition
+26:1 clause.numbered --clause.part_of--> 19:1 clause.numbered
+26:9 term.use --term.refers_to--> 7:173 term.definition
+26:56 term.use --term.refers_to--> 8:94 term.definition
+28:1 clause.numbered --clause.part_of--> 19:1 clause.numbered
+28:9 term.use --term.refers_to--> 7:173 term.definition
+28:61 term.use --term.refers_to--> 8:94 term.definition
+30:4 term.use --term.refers_to--> 16:2 term.definition
+32:1 clause.numbered --clause.part_of--> 30:1 clause.numbered
+32:9 term.use --term.refers_to--> 8:94 term.definition
+32:32 term.use --term.refers_to--> 16:2 term.definition
+34:1 clause.numbered --clause.part_of--> 30:1 clause.numbered
+34:12 term.use --term.refers_to--> 8:94 term.definition
+34:47 term.use --term.refers_to--> 7:173 term.definition
+36:1 clause.numbered --clause.part_of--> 30:1 clause.numbered
+36:9 term.use --term.refers_to--> 16:2 term.definition
+40:1 clause.numbered --clause.part_of--> 38:1 clause.numbered
+42:1 clause.numbered --clause.part_of--> 38:1 clause.numbered
+42:23 reference.clause --reference.points_to--> 40:1 clause.numbered
+42:32 term.use --term.refers_to--> 7:173 term.definition
+42:116 term.use --term.refers_to--> 16:2 term.definition
+46:1 clause.numbered --clause.part_of--> 44:1 clause.numbered
+48:1 clause.numbered --clause.part_of--> 44:1 clause.numbered
+50:1 clause.numbered --clause.part_of--> 44:1 clause.numbered
+50:9 term.use --term.refers_to--> 8:94 term.definition
+50:51 term.use --term.refers_to--> 7:173 term.definition
+50:76 reference.clause --reference.points_to--> 52:1 clause.numbered
+54:35 term.use --term.refers_to--> 15:2 term.definition
+61:1 term.use --term.refers_to--> 16:2 term.definition
+63:52 term.use --term.refers_to--> 14:2 term.definition
+66:1 term.use --term.refers_to--> 17:2 term.definition
+
+## us-supply
+3:35 term.definition 'Agreement' {"normalized": "Agreement", "type": "text"}
+    meaning='THIS SUPPLY AGREEMENT (this "Agreement")'
+    form=inline
+    limited=False
+4:12 term.definition 'Effective Date' {"normalized": "Effective Date", "type": "text"}
+    meaning='THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... 5, 2025 (the "Effective Date")'
+    form=inline
+    limited=False
+5:26 term.definition 'Seller' {"normalized": "Seller", "type": "text"}
+    meaning='THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... elaware corporation ("Seller")'
+    form=inline
+    limited=False
+6:39 term.definition 'Buyer' {"normalized": "Buyer", "type": "text"}
+    meaning='THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... ed liability company ("Buyer")'
+    form=inline
+    limited=False
+6:48 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+6:59 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+11:15 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+11:64 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+13:15 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+17:32 clause.numbered 'ARTICLE I SALE AND DELIVERY Section 1.01 Orders. Buyer  ... delay, up to a maximum of 10%.' {"form": "article", "label": "Article I", "marks": [], "number": [1], "type": "terms.clause"}
+    heading='SALE AND DELIVERY'
+20:6 clause.numbered 'Section 1.01 Orders. Buyer shall submit purchase orders ... ) business days after receipt.' {"form": "clause", "label": "1.01", "marks": [], "number": [1, 1], "type": "terms.clause"}
+    heading='Orders'
+20:27 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+21:52 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+24:6 clause.numbered 'Section 1.02 Delivery. Seller shall deliver the Product ... delay, up to a maximum of 10%.' {"form": "clause", "label": "1.02", "marks": [], "number": [1, 2], "type": "terms.clause"}
+    heading='Delivery'
+24:29 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+25:15 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+25:48 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+29:32 clause.numbered 'ARTICLE II PRICE AND PAYMENT Section 2.01 Price. The pr ...  after the Effective Date. -2-' {"form": "article", "label": "Article II", "marks": [], "number": [2], "type": "terms.clause"}
+    heading='PRICE AND PAYMENT'
+32:6 clause.numbered 'Section 2.01 Price. The price of each Product is US$42. ... e in the Consumer Price Index.' {"form": "clause", "label": "2.01", "marks": [], "number": [2, 1], "type": "terms.clause"}
+    heading='Price'
+32:44 finding.drafting 'Product' {"fault": "undefined_term", "message": "\"Product\" is used 3 times like a defined term but is not defined here.", "severity": "warning", "subject": "Product", "type": "terms.fault"}
+32:65 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+33:73 clause.numbered '(i) 3% and' {"form": "clause", "label": "2.01(i)", "marks": ["i"], "number": [2, 1], "type": "terms.clause"}
+34:8 clause.numbered '(ii) the change in the Consumer Price Index.' {"form": "clause", "label": "2.01(ii)", "marks": ["ii"], "number": [2, 1], "type": "terms.clause"}
+36:6 clause.numbered 'Section 2.02 Minimum Purchase. Buyer agrees to purchase ...  after the Effective Date. -2-' {"form": "clause", "label": "2.02", "marks": [], "number": [2, 2], "type": "terms.clause"}
+    heading='Minimum Purchase'
+36:37 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+38:1 term.use 'Effective Date' {"normalized": "Effective Date", "type": "text"}
+42:32 clause.numbered 'ARTICLE III WARRANTIES AND INDEMNIFICATION Section 3.01 ... ILITY SHALL EXCEED $5,000,000.' {"form": "article", "label": "Article III", "marks": [], "number": [3], "type": "terms.clause"}
+    heading='WARRANTIES AND INDEMNIFICATION'
+45:6 clause.numbered 'Section 3.01 Warranty. Seller warrants that the Product ... f two (2) years from delivery.' {"form": "clause", "label": "3.01", "marks": [], "number": [3, 1], "type": "terms.clause"}
+    heading='Warranty'
+45:29 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+48:6 clause.numbered 'Section 3.02 Indemnification. Seller shall indemnify, d ...  before the claim is resolved.' {"form": "clause", "label": "3.02", "marks": [], "number": [3, 2], "type": "terms.clause"}
+    heading='Indemnification'
+48:36 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+49:10 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+50:1 reference.clause '3.01' {"keyword": "section", "label": "3.01", "relation": "breach_of", "status": "resolved", "type": "terms.reference"}
+    mention='Section 3.01'
+50:21 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+50:36 term.use 'Seller' {"normalized": "Seller", "type": "text"}
+50:53 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
+53:6 clause.numbered 'Section 3.03 Limitation. EXCEPT FOR SECTION 3.02, NEITH ... ILITY SHALL EXCEED $5,000,000.' {"form": "clause", "label": "3.03", "marks": [], "number": [3, 3], "type": "terms.clause"}
+    heading='Limitation'
+53:50 reference.clause '3.02' {"keyword": "section", "label": "3.02", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
+    mention='SECTION 3.02'
+56:32 clause.numbered 'ARTICLE IV GENERAL Section 4.01 Governing Law. This Agr ... Title: Chief Executive Officer' {"form": "article", "label": "Article IV", "marks": [], "number": [4], "type": "terms.clause"}
+    heading='GENERAL'
+59:6 clause.numbered 'Section 4.01 Governing Law. This Agreement is governed  ... . Baxendale, 9 Ex. 341 (1854).' {"form": "clause", "label": "4.01", "marks": [], "number": [4, 1], "type": "terms.clause"}
+    heading='Governing Law'
+59:39 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}
+64:6 clause.numbered 'Section 4.02 Term. This Agreement expires on December 3 ... ed earlier under Section 4.03.' {"form": "clause", "label": "4.02", "marks": [], "number": [4, 2], "type": "terms.clause"}
+    heading='Term'
+64:30 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}
+65:34 reference.clause '4.03' {"keyword": "section", "label": "4.03", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
+    mention='Section 4.03'
+67:6 clause.numbered 'Section 4.03 Termination. Either Party may terminate th ... Title: Chief Executive Officer' {"form": "clause", "label": "4.03", "marks": [], "number": [4, 3], "type": "terms.clause"}
+    heading='Termination'
+67:64 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}
+70:57 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}
+71:1 term.use 'Effective Date' {"normalized": "Effective Date", "type": "text"}
+6:48 term.use --term.refers_to--> 5:26 term.definition
+6:59 term.use --term.refers_to--> 6:39 term.definition
+11:15 term.use --term.refers_to--> 6:39 term.definition
+11:64 term.use --term.refers_to--> 5:26 term.definition
+13:15 term.use --term.refers_to--> 5:26 term.definition
+20:6 clause.numbered --clause.part_of--> 17:32 clause.numbered
+20:27 term.use --term.refers_to--> 6:39 term.definition
+21:52 term.use --term.refers_to--> 5:26 term.definition
+24:6 clause.numbered --clause.part_of--> 17:32 clause.numbered
+24:29 term.use --term.refers_to--> 5:26 term.definition
+25:15 term.use --term.refers_to--> 5:26 term.definition
+25:48 term.use --term.refers_to--> 6:39 term.definition
+32:6 clause.numbered --clause.part_of--> 29:32 clause.numbered
+32:65 term.use --term.refers_to--> 5:26 term.definition
+33:73 clause.numbered --clause.part_of--> 32:6 clause.numbered
+34:8 clause.numbered --clause.part_of--> 32:6 clause.numbered
+36:6 clause.numbered --clause.part_of--> 29:32 clause.numbered
+36:37 term.use --term.refers_to--> 6:39 term.definition
+38:1 term.use --term.refers_to--> 4:12 term.definition
+45:6 clause.numbered --clause.part_of--> 42:32 clause.numbered
+45:29 term.use --term.refers_to--> 5:26 term.definition
+48:6 clause.numbered --clause.part_of--> 42:32 clause.numbered
+48:36 term.use --term.refers_to--> 5:26 term.definition
+49:10 term.use --term.refers_to--> 6:39 term.definition
+50:1 reference.clause --reference.points_to--> 45:6 clause.numbered
+50:21 term.use --term.refers_to--> 6:39 term.definition
+50:36 term.use --term.refers_to--> 5:26 term.definition
+50:53 term.use --term.refers_to--> 6:39 term.definition
+53:6 clause.numbered --clause.part_of--> 42:32 clause.numbered
+53:50 reference.clause --reference.points_to--> 48:6 clause.numbered
+59:6 clause.numbered --clause.part_of--> 56:32 clause.numbered
+59:39 term.use --term.refers_to--> 3:35 term.definition
+64:6 clause.numbered --clause.part_of--> 56:32 clause.numbered
+64:30 term.use --term.refers_to--> 3:35 term.definition
+65:34 reference.clause --reference.points_to--> 67:6 clause.numbered
+67:6 clause.numbered --clause.part_of--> 56:32 clause.numbered
+67:64 term.use --term.refers_to--> 3:35 term.definition
+70:57 term.use --term.refers_to--> 3:35 term.definition
+71:1 term.use --term.refers_to--> 4:12 term.definition

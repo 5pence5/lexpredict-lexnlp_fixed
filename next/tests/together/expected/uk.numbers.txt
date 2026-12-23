@@ -1,0 +1,5 @@
+version 1.0.0
+## uk-services
+7:95 identifier.company '09999991' {"fields": [["entity", "Company registered in England and Wales"], ["url", "https://find-and-update.company-information.service.gov.uk/company/09999991"]], "jurisdiction": "gb-eaw", "scheme": "gb.company", "type": "identifier", "valid": null, "value": "09999991"}
+7:159 identifier.other 'LS1 1AA' {"fields": [], "jurisdiction": "gb", "scheme": "gb.postcode", "type": "identifier", "valid": null, "value": "LS1 1AA"}
+8:79 identifier.company 'SC999992' {"fields": [["entity", "Company registered in Scotland"], ["url", "https://find-and-update.company-information.service.gov.uk/company/SC999992"]], "jurisdiction": "gb-sct", "scheme": "gb.company", "type": "identifier", "valid": null, "value": "SC999992"}

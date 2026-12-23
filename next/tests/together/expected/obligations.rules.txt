@@ -1,0 +1,211 @@
+version 1.1.0
+## amendment-one-line
+1:407 obligation 'Licensee shall pay Licensor a royalty of the higher of  ... es and (b) €15,000 per quarter' {"actor": "Licensee", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "pay"}
+    actor='Licensee'
+    subject='Licensee'
+    trigger='shall'
+    action='pay Licensor a royalty of the higher of (a) 6% of Net Sales and (b) €15,000 per quarter'
+    counterparty='Licensor'
+1:584 permission 'Licensee may extend it once more, for a further period  ...  three months before that date' {"actor": "Licensee", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "extend"}
+    actor='Licensee'
+    subject='Licensee'
+    trigger='may'
+    action='extend it'
+    condition='once more, for a further period of one year, by notice  ...  three months before that date'
+1:723 permission "Licensor shall be entitled to inspect Licensee's records twice a year on ten days' notice" {"actor": "Licensor", "label": null, "trigger": "shall be entitled to", "type": "obligation.norm", "verb": "inspect"}
+    actor='Licensor'
+    subject='Licensor'
+    trigger='shall be entitled to'
+    action="inspect Licensee's records twice a year on ten days' notice"
+1:814 prohibition 'Licensee shall not charge for an audit' {"actor": "Licensee", "label": null, "trigger": "shall not", "type": "obligation.norm", "verb": "charge"}
+    actor='Licensee'
+    subject='Licensee'
+    trigger='shall not'
+    action='charge for an audit'
+1:975 permission 'This Amendment may be signed in counterparts' {"actor": null, "label": null, "trigger": "may", "type": "obligation.norm", "verb": "signed"}
+    subject='This Amendment'
+    trigger='may'
+    action='be signed in counterparts'
+
+## data-terms
+16:1 obligation 'The Processor must: • process personal data only on the ... ess Union law requires storage' {"actor": "The Processor", "label": "•", "trigger": "must", "type": "obligation.norm", "verb": "delete"}
+    actor='The Processor'
+    subject='The Processor'
+    trigger='must'
+    action='delete all personal data'
+    exception='unless Union law requires storage'
+    timing='within 60 days after the services end'
+16:1 obligation 'The Processor must: • process personal data only on the ... nder Article 30(2) of the GDPR' {"actor": "The Processor", "label": "•", "trigger": "must", "type": "obligation.norm", "verb": "keep"}
+    actor='The Processor'
+    subject='The Processor'
+    trigger='must'
+    action='keep a record of processing under Article 30(2) of the GDPR'
+16:1 obligation 'The Processor must: • process personal data only on the Controller’s written instructions' {"actor": "The Processor", "label": "•", "trigger": "must", "type": "obligation.norm", "verb": "process"}
+    actor='The Processor'
+    subject='The Processor'
+    trigger='must'
+    action='process personal data only on the Controller’s written instructions'
+22:1 prohibition 'The Processor must not engage another processor without the Controller’s authorisation' {"actor": "The Processor", "label": null, "trigger": "must not", "type": "obligation.norm", "verb": "engage"}
+    actor='The Processor'
+    subject='The Processor'
+    trigger='must not'
+    action='engage another processor'
+    counterparty='another processor'
+    exception='without the Controller’s authorisation'
+22:89 permission 'The Controller may object within 14 days' {"actor": "The Controller", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "object"}
+    actor='The Controller'
+    subject='The Controller'
+    trigger='may'
+    action='object'
+    timing='within 14 days'
+26:5 prohibition 'Personal data shall not be transferred outside the Euro ... V of the GDPR is complied with' {"actor": null, "label": null, "trigger": "shall not", "type": "obligation.norm", "verb": "transferred"}
+    subject='Personal data'
+    trigger='shall not'
+    action='be transferred outside the European Economic Area'
+    exception='unless Chapter V of the GDPR is complied with'
+30:5 obligation 'The Processor shall notify the Controller without undue ... ware of a personal data breach' {"actor": "The Processor", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "notify"}
+    actor='The Processor'
+    subject='The Processor'
+    trigger='shall'
+    action='notify the Controller without undue delay, and in any event'
+    counterparty='the Controller'
+    timing='without undue delay'
+    timing='within 48 hours'
+    timing='after becoming aware of a personal data breach'
+32:5 obligation 'If the Processor breaches paragraph 4.1, it shall pay t ... reach, up to €100,000 in total' {"actor": "the Processor", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "pay"}
+    actor='it'
+    subject='it'
+    trigger='shall'
+    action='pay the Controller €25,000 for each breach, up to €100,000 in total'
+    counterparty='the Controller'
+    condition='If the Processor breaches paragraph 4.1'
+
+## uk-services
+21:5 obligation 'The Supplier shall: (a) provide the Services with reaso ... ys after the end of each month' {"actor": "The Supplier", "label": "(c)", "trigger": "shall", "type": "obligation.norm", "verb": "send"}
+    actor='The Supplier'
+    subject='The Supplier'
+    trigger='shall'
+    action='send the Customer a written report'
+    counterparty='the Customer'
+    timing='within 10 Business Days after the end of each month'
+21:5 obligation 'The Supplier shall: (a) provide the Services with reaso ... 8 and Regulation (EU) 2016/679' {"actor": "The Supplier", "label": "(b)", "trigger": "shall", "type": "obligation.norm", "verb": "comply"}
+    actor='The Supplier'
+    subject='The Supplier'
+    trigger='shall'
+    action='comply with the Data Protection Act 2018 and Regulation (EU) 2016/679'
+21:5 obligation 'The Supplier shall: (a) provide the Services with reasonable skill and care' {"actor": "The Supplier", "label": "(a)", "trigger": "shall", "type": "obligation.norm", "verb": "provide"}
+    actor='The Supplier'
+    subject='The Supplier'
+    trigger='shall'
+    action='provide the Services with reasonable skill and care'
+26:5 permission "The Supplier may appoint a sub-contractor with the Customer's prior written consent" {"actor": "The Supplier", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "appoint"}
+    actor='The Supplier'
+    subject='The Supplier'
+    trigger='may'
+    action="appoint a sub-contractor with the Customer's prior written consent"
+28:5 prohibition 'The Supplier shall not assign this Agreement unless the Customer agrees in writing' {"actor": "The Supplier", "label": null, "trigger": "shall not", "type": "obligation.norm", "verb": "assign"}
+    actor='The Supplier'
+    subject='The Supplier'
+    trigger='shall not'
+    action='assign this Agreement'
+    exception='unless the Customer agrees in writing'
+32:5 obligation 'The Customer shall pay the Fees within 30 days of receiving a valid invoice' {"actor": "The Customer", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "pay"}
+    actor='The Customer'
+    subject='The Customer'
+    trigger='shall'
+    action='pay the Fees'
+    timing='within 30 days of receiving a valid invoice'
+34:5 permission 'If the Customer fails to pay on time, the Supplier may  ... se rate of the Bank of England' {"actor": "the Supplier", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "charge"}
+    actor='the Supplier'
+    subject='the Supplier'
+    trigger='may'
+    action='charge interest at 4% a year above the base rate of the Bank of England'
+    condition='If the Customer fails to pay on time'
+36:5 prohibition 'The Fees must not exceed £120,000 (one hundred and twen ... d pounds) in any Contract Year' {"actor": null, "label": null, "trigger": "must not", "type": "obligation.norm", "verb": "exceed"}
+    subject='The Fees'
+    trigger='must not'
+    action='exceed £120,000 (one hundred and twenty thousand pounds) in any Contract Year'
+42:5 exemption "Subject to clause 4.1, the Supplier's total liability s ...  months before the claim arose" {"actor": null, "label": null, "trigger": "shall not", "type": "obligation.norm", "verb": "exceed"}
+    subject="the Supplier's total liability"
+    trigger='shall not'
+    action='exceed the greater of £250,000 and 150% of the Fees pai ...  months before the claim arose'
+    condition='Subject to clause 4.1'
+48:5 permission "Either party may terminate this Agreement by giving at least 90 days' written notice" {"actor": "Either party", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "terminate"}
+    actor='Either party'
+    subject='Either party'
+    trigger='may'
+    action="terminate this Agreement by giving at least 90 days' written notice"
+50:5 permission 'The Customer may terminate immediately if the Supplier  ... reach within 14 days of notice' {"actor": "The Customer", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "terminate"}
+    actor='The Customer'
+    subject='The Customer'
+    trigger='may'
+    action='terminate'
+    condition='if the Supplier breaches clause 6 and does not remedy the breach within 14 days of notice'
+    timing='immediately'
+54:1 obligation "Each party shall keep the other's Confidential Informat ...  disclosure is required by law" {"actor": "Each party", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "keep"}
+    actor='Each party'
+    subject='Each party'
+    trigger='shall'
+    action="keep the other's Confidential Information secret"
+    exception='except where disclosure is required by law'
+    timing='for five years after termination'
+
+## us-supply
+20:27 obligation 'Buyer shall submit purchase orders at least forty- five ... re the requested delivery date' {"actor": "Buyer", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "submit"}
+    actor='Buyer'
+    subject='Buyer'
+    trigger='shall'
+    action='submit purchase orders at least forty- five (45) days before the requested delivery date'
+21:52 obligation 'Seller must accept or reject each order within three (3) business days after receipt' {"actor": "Seller", "label": null, "trigger": "must", "type": "obligation.norm", "verb": "accept"}
+    actor='Seller'
+    subject='Seller'
+    trigger='must'
+    action='accept or reject each order'
+    timing='within three (3) business days after receipt'
+24:29 obligation 'Seller shall deliver the Products F.O.B. Duluth, Minnesota' {"actor": "Seller", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "deliver"}
+    actor='Seller'
+    subject='Seller'
+    trigger='shall'
+    action='deliver the Products F.O.B. Duluth, Minnesota'
+25:12 permission 'If Seller fails to deliver on time, Buyer shall be enti ...  delay, up to a maximum of 10%' {"actor": "Buyer", "label": null, "trigger": "shall be entitled to", "type": "obligation.norm", "verb": "a"}
+    actor='Buyer'
+    subject='Buyer'
+    trigger='shall be entitled to'
+    action='a credit of 1.5% of the price of the late Products for  ...  delay, up to a maximum of 10%'
+    condition='If Seller fails to deliver on time'
+32:65 permission 'Seller may increase the price once per calendar year by ... ge in the Consumer Price Index' {"actor": "Seller", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "increase"}
+    actor='Seller'
+    subject='Seller'
+    trigger='may'
+    action='increase the price'
+    timing='once per calendar year by no more than the lesser of (i ... ge in the Consumer Price Index'
+36:37 obligation 'Buyer agrees to purchase not less than $1.2 million of  ... onths after the Effective Date' {"actor": "Buyer", "label": null, "trigger": "agrees to", "type": "obligation.norm", "verb": "purchase"}
+    actor='Buyer'
+    subject='Buyer'
+    trigger='agrees to'
+    action='purchase not less than $1.2 million of Products'
+    timing='during the first twelve (12) months after the Effective Date'
+48:36 obligation 'Seller shall indemnify, defend and hold harmless Buyer  ... Buyer notifies Seller promptly' {"actor": "Seller", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "indemnify"}
+    actor='Seller'
+    subject='Seller'
+    trigger='shall'
+    action='indemnify, defend and hold harmless Buyer from any thir ... ut of a breach of Section 3.01'
+    counterparty='Buyer'
+    condition='provided that Buyer notifies Seller promptly'
+50:53 exemption 'Buyer is not required to pay any amount before the claim is resolved' {"actor": "Buyer", "label": null, "trigger": "is not required to", "type": "obligation.norm", "verb": "pay"}
+    actor='Buyer'
+    subject='Buyer'
+    trigger='is not required to'
+    action='pay any amount'
+    timing='before the claim is resolved'
+53:31 exemption "EXCEPT FOR SECTION 3.02, NEITHER PARTY'S LIABILITY SHALL EXCEED $5,000,000" {"actor": null, "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "exceed"}
+    subject="NEITHER PARTY'S LIABILITY"
+    trigger='SHALL'
+    action='EXCEED $5,000,000'
+    exception='EXCEPT FOR SECTION 3.02'
+67:32 permission "Either Party may terminate this Agreement upon sixty (60) days' prior written notice" {"actor": "Either Party", "label": null, "trigger": "may", "type": "obligation.norm", "verb": "terminate"}
+    actor='Either Party'
+    subject='Either Party'
+    trigger='may'
+    action='terminate this Agreement'
+    timing="upon sixty (60) days' prior written notice"

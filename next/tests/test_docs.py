@@ -19,7 +19,8 @@ TEXT = "The Supplier shall deliver the goods to the Buyer within 30 days of the 
 def test_examples_run(page, tmp_path, monkeypatch, capsys):
     source = page.read_text(encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    kinds = {item.kind for item in supported()}
+    # The examples are in English, and some kinds have readers for other languages only.
+    kinds = {item.kind for item in supported() if {"en", "und"} & set(item.locales)}
     names = {"__name__": "docs", "text": TEXT, "SAMPLES": ["See REF-0001 and REF-0002."]}
     for match in BLOCK.finditer(source):
         note = match["note"] or ""
