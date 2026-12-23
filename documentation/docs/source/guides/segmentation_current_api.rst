@@ -65,9 +65,10 @@ Sentence spans
         assert sentence == text[start:end]
 
 Offsets are half-open Python string indices, not UTF-8 bytes or PDF
-coordinates.  Boundary detection uses a small normalised view but returned
-text is sliced from the original string.  Post-processing trims outer
-whitespace and filters some OCR-like fragments, so the spans are not a
+coordinates.  LexNLP decides the layout: a blank line or a table row ends a sentence,
+and a clause number stays with the heading or sentence after it.  NUPunkt then
+decides which full stops end a sentence.  `get_punkt_sentence_span` is the
+splitter of LexNLP 2.3 and earlier.  Post-processing trims outer whitespace and filters some OCR-like fragments, so the spans are not a
 lossless partition of every character.
 
 `pre_process_document` removes page markers and other lines.  If it is called

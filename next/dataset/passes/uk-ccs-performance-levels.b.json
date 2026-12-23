@@ -1,0 +1,1317 @@
+{
+ "clauses": [
+  {
+   "id": "cCall-Off_Schedule_14",
+   "label": "Call-Off Schedule 14",
+   "at": "1|Call-Off Schedule 14",
+   "heading": "Performance Levels"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "2|1. Definitions",
+   "heading": "Definitions",
+   "parent": "cCall-Off_Schedule_14"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "3|1.1",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "22|2. What",
+   "heading": "What happens if you don’t meet the Key Performance Indicators",
+   "parent": "cCall-Off_Schedule_14"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "23|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "24|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "25|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "26|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4.1",
+   "label": "2.4.1",
+   "at": "27|2.4.1",
+   "parent": "c2.4"
+  },
+  {
+   "id": "c2.4.2",
+   "label": "2.4.2",
+   "at": "28|2.4.2",
+   "parent": "c2.4"
+  },
+  {
+   "id": "c2.4.2(a)",
+   "label": "2.4.2(a)",
+   "at": "29|(a)",
+   "parent": "c2.4.2"
+  },
+  {
+   "id": "c2.4.2(b)",
+   "label": "2.4.2(b)",
+   "at": "30|(b)",
+   "parent": "c2.4.2"
+  },
+  {
+   "id": "c2.4.2(c)",
+   "label": "2.4.2(c)",
+   "at": "31|(c)",
+   "parent": "c2.4.2"
+  },
+  {
+   "id": "c2.4.2(d)",
+   "label": "2.4.2(d)",
+   "at": "32|(d)",
+   "parent": "c2.4.2"
+  },
+  {
+   "id": "c2.4.3",
+   "label": "2.4.3",
+   "at": "33|2.4.3",
+   "parent": "c2.4"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "34|3. Critical",
+   "heading": "Critical KPI Failure",
+   "parent": "cCall-Off_Schedule_14"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "36|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "37|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "cPart_A",
+   "label": "Part A",
+   "at": "38|Part A",
+   "heading": "Key Performance Indicators and Service Credits",
+   "parent": "cCall-Off_Schedule_14"
+  },
+  {
+   "id": "cPart_A.1",
+   "label": "Part A.1",
+   "at": "39|1. Key",
+   "heading": "Key Performance Indicators",
+   "parent": "cPart_A"
+  },
+  {
+   "id": "cPart_A.1.1",
+   "label": "Part A.1.1",
+   "at": "41|1.1",
+   "parent": "cPart_A.1"
+  },
+  {
+   "id": "cPart_A.1.2",
+   "label": "Part A.1.2",
+   "at": "42|1.2",
+   "parent": "cPart_A.1"
+  },
+  {
+   "id": "cPart_A.1.a.1",
+   "label": "Part A.1.a.1",
+   "at": "43|1.a.1",
+   "parent": "cPart_A.1"
+  },
+  {
+   "id": "cPart_A.1.a.2",
+   "label": "Part A.1.a.2",
+   "at": "44|1.a.2",
+   "parent": "cPart_A.1"
+  },
+  {
+   "id": "cPart_A.1.a.3",
+   "label": "Part A.1.a.3",
+   "at": "45|1.a.3",
+   "parent": "cPart_A.1"
+  },
+  {
+   "id": "cPart_A.1.a.4",
+   "label": "Part A.1.a.4",
+   "at": "46|1.a.4",
+   "parent": "cPart_A.1"
+  },
+  {
+   "id": "cPart_A.2",
+   "label": "Part A.2",
+   "at": "47|2. Service",
+   "heading": "Service Credits",
+   "parent": "cPart_A"
+  },
+  {
+   "id": "cPart_A.2.1",
+   "label": "Part A.2.1",
+   "at": "48|2.1",
+   "parent": "cPart_A.2"
+  },
+  {
+   "id": "cPart_A.2.2",
+   "label": "Part A.2.2",
+   "at": "49|2.2",
+   "parent": "cPart_A.2"
+  },
+  {
+   "id": "cAnnex_A_to_Part_A",
+   "label": "Annex A to Part A",
+   "at": "50|Annex A to Part A",
+   "heading": "Key Performance Indicators and Service Credits Table",
+   "parent": "cPart_A"
+  },
+  {
+   "id": "cMapping_of_levels_of_performance",
+   "label": "Mapping of levels of performance",
+   "at": "103|Mapping of levels",
+   "heading": "Mapping of levels of performance under the KPI Performance Measures to ratings under Regulation 39(5) of the Procurement Regulations 2024",
+   "parent": "cAnnex_A_to_Part_A"
+  },
+  {
+   "id": "cPart_B",
+   "label": "Part B",
+   "at": "118|Part B",
+   "heading": "Performance Monitoring",
+   "parent": "cCall-Off_Schedule_14"
+  },
+  {
+   "id": "cPart_B.1",
+   "label": "Part B.1",
+   "at": "119|1. Performance",
+   "heading": "Performance Monitoring and Performance Review",
+   "parent": "cPart_B"
+  },
+  {
+   "id": "cPart_B.1.1",
+   "label": "Part B.1.1",
+   "at": "120|1.1",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.1.2",
+   "label": "Part B.1.2",
+   "at": "121|1.2",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.1.2.1",
+   "label": "Part B.1.2.1",
+   "at": "123|1.2.1",
+   "parent": "cPart_B.1.2"
+  },
+  {
+   "id": "cPart_B.1.2.2",
+   "label": "Part B.1.2.2",
+   "at": "124|1.2.2",
+   "parent": "cPart_B.1.2"
+  },
+  {
+   "id": "cPart_B.1.2.3",
+   "label": "Part B.1.2.3",
+   "at": "125|1.2.3",
+   "parent": "cPart_B.1.2"
+  },
+  {
+   "id": "cPart_B.1.2.4",
+   "label": "Part B.1.2.4",
+   "at": "126|1.2.4",
+   "parent": "cPart_B.1.2"
+  },
+  {
+   "id": "cPart_B.1.2.5",
+   "label": "Part B.1.2.5",
+   "at": "127|1.2.5",
+   "parent": "cPart_B.1.2"
+  },
+  {
+   "id": "cPart_B.1.2.6",
+   "label": "Part B.1.2.6",
+   "at": "128|1.2.6",
+   "parent": "cPart_B.1.2"
+  },
+  {
+   "id": "cPart_B.1.3",
+   "label": "Part B.1.3",
+   "at": "129|1.3",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.1.3.1",
+   "label": "Part B.1.3.1",
+   "at": "130|1.3.1",
+   "parent": "cPart_B.1.3"
+  },
+  {
+   "id": "cPart_B.1.3.2",
+   "label": "Part B.1.3.2",
+   "at": "131|1.3.2",
+   "parent": "cPart_B.1.3"
+  },
+  {
+   "id": "cPart_B.1.3.3",
+   "label": "Part B.1.3.3",
+   "at": "132|1.3.3",
+   "parent": "cPart_B.1.3"
+  },
+  {
+   "id": "cPart_B.1.4",
+   "label": "Part B.1.4",
+   "at": "133|1.4",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.1.5",
+   "label": "Part B.1.5",
+   "at": "134|1.5",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.1.6",
+   "label": "Part B.1.6",
+   "at": "135|1.6",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.1.7",
+   "label": "Part B.1.7",
+   "at": "137|1.7",
+   "parent": "cPart_B.1"
+  },
+  {
+   "id": "cPart_B.2",
+   "label": "Part B.2",
+   "at": "138|2. Satisfaction",
+   "heading": "Satisfaction Surveys",
+   "parent": "cPart_B"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Supplier",
+   "kind": "company",
+   "at": "19#1|Supplier",
+   "role": "Supplier",
+   "aliases": [
+    "Supplier"
+   ],
+   "note": "Name left to the Order Form."
+  },
+  {
+   "id": "p2",
+   "name": "Buyer",
+   "kind": "public_body",
+   "at": "19#1|Buyer",
+   "role": "Buyer",
+   "aliases": [
+    "Buyer"
+   ],
+   "not_in": [
+    "Buyer Guidance"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|Critical KPI Failure",
+   "meaning": "5|has the meaning given to it in the Order Form"
+  },
+  {
+   "id": "d2",
+   "term": "6|KPI Failure",
+   "meaning": "7|a failure to meet >> Key Performance Indicator"
+  },
+  {
+   "id": "d3",
+   "term": "8|KPI Performance Measure",
+   "meaning": "9|as set out against >> Part A of this Schedule"
+  },
+  {
+   "id": "d4",
+   "term": "10|KPI Threshold",
+   "meaning": "11|as set out against >> Part A of this Schedule"
+  },
+  {
+   "id": "d5",
+   "term": "12|Measurement Period",
+   "meaning": "13|the period over which >> Part A of this Schedule"
+  },
+  {
+   "id": "d6",
+   "term": "14|Performance Monitoring Reports",
+   "meaning": "15|has the meaning given in Paragraph 1.2 of Part B of this Schedule"
+  },
+  {
+   "id": "d7",
+   "term": "16|Performance Review Meetings",
+   "meaning": "17|has the meaning given in Paragraph 1.3 of Part B of this Schedule"
+  },
+  {
+   "id": "d8",
+   "term": "18|Service Credits",
+   "meaning": "19|any service credits >> Key Performance Indicators"
+  },
+  {
+   "id": "d9",
+   "term": "20|Service Credit Cap",
+   "meaning": "21|has the meaning given to it in the Order Form"
+  },
+  {
+   "id": "d10",
+   "term": "37|Compensation for Critical KPI Failure",
+   "meaning": "37|a sum equal to any Charges >> in respect of that Service Period"
+  },
+  {
+   "id": "d11",
+   "term": "55|KPIs",
+   "meaning": "55|Key Performance Indicators"
+  },
+  {
+   "id": "d12",
+   "term": "70|ALBs",
+   "meaning": "70|Arm's Length Bodies"
+  },
+  {
+   "id": "d13",
+   "term": "73#1|DDAT",
+   "meaning": "73|Digital, Data and Technology Playbook"
+  },
+  {
+   "id": "d14",
+   "term": "121|Performance Monitoring Reports",
+   "meaning": "121#1|performance monitoring reports"
+  },
+  {
+   "id": "d15",
+   "term": "129#1|Performance Review Meetings",
+   "meaning": "129|meetings to discuss Performance Monitoring Reports"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "26|except where >> Service Credit Cap",
+   "note": "Any of the exceptions in 2.4.1 to 2.4.3."
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "29|exceeds the relevant KPI Threshold"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "30|has arisen due to >> by the Supplier"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "31|results in the corruption or loss of any Government Data"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "32|results in the Buyer being required >> third parties"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "33|the Buyer is also entitled to >> of the General Terms"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "35|On the occurrence of a Critical KPI Failure"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "37|subject to the Service Credit Cap"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "40|If the level of performance of the Supplier: >> KPI Performance Measure",
+   "note": "Either 1.1 or 1.2."
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "42|is likely to cause or causes a Critical KPI Failure to occur"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "45|if a KPI Failure has occurred"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "46|if a Critical KPI Failure has occurred"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "136|when publishing relevant Transparency Information >> associated Regulations"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "137|each time the Buyer conducts an assessment >> Key Performance Indicator"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "27|twelve (12) Month"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "61|twelve months"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "120|twenty (20) Working Days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "deadline",
+   "at": "130|one (1) week"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "42|immediately"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "43|immediately"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "120|Effective Date",
+   "at": "120|Within twenty (20) Working Days of the Effective Date"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "120|as soon as reasonably possible"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "at": "129|on a Monthly basis"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "130|Performance Monitoring Reports being issued",
+   "at": "130|within one (1) week of the Performance Monitoring Reports being issued by the Supplier"
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "anchor": "133|each meeting",
+   "at": "133|at each meeting"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "damages",
+   "at": "37|a sum equal to any Charges >> in respect of that Service Period"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "GBP",
+   "role": "threshold",
+   "at": "56|£5 million"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "GBP",
+   "role": "threshold",
+   "at": "58|£5 million"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "98",
+   "role": "example",
+   "at": "83|98%",
+   "note": "Stated minimum in the sample table."
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "98",
+   "role": "example",
+   "at": "87|98%",
+   "note": "Stated minimum in the sample table."
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "value": "0.5",
+   "role": "example",
+   "per": "percentage under the specified KPI Performance Measure",
+   "at": "84|0.5%"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "value": "0.5",
+   "role": "example",
+   "per": "percentage under the specified KPI Performance Measure",
+   "at": "88|0.5%"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "0",
+   "role": "example",
+   "at": "91|0%"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "example",
+   "at": "99|x% (KPI Performance Measure) >> payable by the Buyer",
+   "note": "Runs into unit 100."
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "role": "example",
+   "at": "99|x%"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "role": "example",
+   "at": "99|y%"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "role": "example",
+   "at": "100|z%"
+  },
+  {
+   "id": "a13",
+   "kind": "percent",
+   "value": "98",
+   "role": "example",
+   "at": "101|98%"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "value": "75",
+   "role": "example",
+   "at": "101|75%"
+  },
+  {
+   "id": "a15",
+   "kind": "percent",
+   "value": "23",
+   "role": "example",
+   "at": "102|23%"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "value": "0.01",
+   "role": "example",
+   "at": "106|[0.01]%"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "value": "1",
+   "role": "example",
+   "at": "106|[1.00]%"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "value": "1.01",
+   "role": "example",
+   "at": "107|[1.01]%"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "value": "2",
+   "role": "example",
+   "at": "107|[2.00]%"
+  },
+  {
+   "id": "a20",
+   "kind": "percent",
+   "value": "2.01",
+   "role": "example",
+   "at": "108|[2.01]%"
+  },
+  {
+   "id": "a21",
+   "kind": "percent",
+   "value": "3",
+   "role": "example",
+   "at": "108|[3.00]%"
+  },
+  {
+   "id": "a22",
+   "kind": "percent",
+   "role": "example",
+   "at": "108|[●]%"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|provide the Deliverables >> each Key Performance Indicator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|send Performance Monitoring Reports >> of this Schedule",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "26|shall",
+   "action": "26|be the Buyer’s exclusive financial remedy for a KPI Failure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "37|be entitled to",
+   "action": "37|withhold and retain as compensation >> in respect of that Service Period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|notify the Buyer in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "43|require the Supplier to immediately take all remedial action >> or recurring",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "44|instruct the Supplier to comply with the Rectification Plan Process",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "45|deduct the applicable Service Credits payable by the Supplier to the Buyer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10",
+    "x11"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "46|exercise its right to Compensation >> General Terms shall apply)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10",
+    "x12"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "48|shall",
+   "action": "48|use the Performance Monitoring Reports >> each Service Period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "49|shall",
+   "action": "49|set-off the value of any Service Credits >> Part A of this Schedule",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "120|shall",
+   "action": "120|provide the Buyer with details >> between the Parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "120|will endeavour to",
+   "action": "120|agree such process",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "121#1|shall",
+   "action": "121|provide the Buyer with performance monitoring reports >> in each Measurement Period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "122|shall",
+   "action": "122|contain, as a minimum >> from time to time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "129#1|shall",
+   "action": "129|attend meetings to discuss Performance Monitoring Reports",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "129#2|shall",
+   "action": "130|take place within one (1) week >> Buyer shall reasonably require",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The time limit opens the action."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "129#2|shall",
+   "action": "131|be attended by the Supplier's Representative and the Buyer’s Representative",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "129#2|shall",
+   "action": "132|be fully minuted by the Supplier",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "132|will",
+   "action": "132|be circulated by the Supplier >> agreed at the relevant meeting",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "133|will",
+   "action": "133|be agreed and signed >> Buyer’s Representative",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "134|shall",
+   "action": "134|provide to the Buyer such documentation >> specified Service Period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "136|will",
+   "action": "136|be applied by the Buyer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "137|may",
+   "action": "137|publish information as required by Law in relation to that assessment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "139|may",
+   "action": "139|undertake satisfaction surveys >> of the Deliverables",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "139|shall be entitled to",
+   "action": "139|notify the Supplier of any aspects >> with the Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cCall-Off_Schedule_14"
+   ],
+   "at": "3|this Schedule"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "3|Joint Schedule 1",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex_A_to_Part_A"
+   ],
+   "at": "9|Annex to Part A of this Schedule"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex_A_to_Part_A"
+   ],
+   "at": "11|Annex to Part A of this Schedule"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex_A_to_Part_A"
+   ],
+   "at": "13|Annex to Part A of this Schedule"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex_A_to_Part_A"
+   ],
+   "at": "19|Annex to Part A of this Schedule"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_B.1.2"
+   ],
+   "at": "15|Paragraph 1.2 of Part B of this Schedule"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_B.1.3"
+   ],
+   "at": "17|Paragraph 1.3 of Part B of this Schedule"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_A"
+   ],
+   "at": "24|Part A of this Schedule"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_B"
+   ],
+   "at": "25|Part B (Performance Monitoring) of this Schedule"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "31|Clause 17.6.4 of the General Terms",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "31|Clause 17.4 and 17.5 and/or 17.6 of the General Terms",
+   "external": true
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "33|Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "37|this Paragraph 3"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "46|Clause 13.4.1 of the General Terms",
+   "external": true
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex_A_to_Part_A"
+   ],
+   "at": "49|Annex to Part A of this Schedule"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_B.1.7"
+   ],
+   "at": "85|para 1.7 of Part B"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_B.1.1"
+   ],
+   "at": "121#1|Paragraph 1.1 of Part B of this Schedule"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "cPart_B.1.1"
+   ],
+   "at": "121#2|Paragraph 1.1"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex_A_to_Part_A"
+   ],
+   "at": "135|Annex to Part A of this Schedule"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n4",
+   "at": "35|On the occurrence of a Critical KPI Failure"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n5",
+   "at": "41|fails to meet any KPI Performance Measure"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n6",
+   "at": "41|fails to meet any KPI Performance Measure"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n7",
+   "at": "41|fails to meet any KPI Performance Measure"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n8",
+   "at": "45|if a KPI Failure has occurred"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n9",
+   "at": "46|if a Critical KPI Failure has occurred"
+  }
+ ]
+}

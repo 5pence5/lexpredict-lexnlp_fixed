@@ -44,6 +44,12 @@ def summarize(finding: Finding, old_text: str, new_text: str) -> str:
     if finding.rule == "modality.swap":
         a, b = finding.old_value, finding.new_value
         return f"“{old}” became “{new}”: {a} is now {b}."
+    if finding.rule == "value.identifier" and not (finding.old_value and finding.new_value):
+        return f"“{shorten(finding.old_value or finding.new_value or '')}” {way}."
+    if finding.rule == "value.identifier":
+        return f"“{shorten(finding.old_value or '')}” became “{shorten(finding.new_value or '')}”."
+    if finding.rule == "law.year":
+        return f"“{finding.old_value}” became “{finding.new_value}”."
     if finding.rule == "reference.stale":
         return f"“{new}” still has its old number, but that number is now a different clause."
     if finding.rule == "reference.target":

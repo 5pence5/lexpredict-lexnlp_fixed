@@ -1,0 +1,135 @@
+[Insert Public Sector Body name and address]
+
+[Date] 20[●]
+
+[Explanatory Note: Include the name of the inventor/creator of the rights being assigned. This may be an individual (such as an employee, secondee or an individual consultant) or it may be an organisation such as a contracting or consulting company.]
+
+Dear [Name]
+
+Confirmatory Assignment of Intellectual Property Rights
+
+[Name] ("you" and “your”) have created, developed and/or provided certain Intellectual Property Rights and Works to, for and/or on behalf of [Public Sector Body] ("us" and “we”) [Explanatory Note: It may be that the assigning party is already subject to an agreement with the Public Sector Body, for example an employee would have a contract of employment and a non-employee may have provided goods or services under a secondment or services agreement. If this is the case, include reference to such agreement here, and complete the relevant definition.] [under and in connection with [the Services Agreement OR your Employment Agreement OR the Secondment Agreement]]. [Explanatory Note: If this is not just an assignment of existing rights and the assigning party will be continuing to generate intellectual property rights which should also be assigned, consider including the following wording. It is generally not advised to take a blanket assignment of future rights, and you should consider carefully which party is best placed to own the IP. Please seek independent legal advice if you are unsure about whether a further assignment will be necessary.] [You may also provide, develop and/or create certain Intellectual Property Rights and Works to us in the future.]
+
+You have agreed that we own the Assigned IPRs (as defined below) and this letter of agreement is to confirm this position on the terms set out below and formally assign the Assigned IPRs to us.
+
+In this letter of agreement, the following words have the following meanings:
+
+"Assigned IPRs" means any and all Intellectual Property Rights created or developed by you [arising under and in connection with [the Services Agreement] OR [your Employment Agreement] OR [the Secondment Agreement]], including: [Explanatory Note: Decide which of these types of intellectual property to include. If the assignment is intended to capture all intellectual property developed by the assigning party on behalf of, or for, the Public Sector Body, but there is no registered intellectual property, (a) should be retained and (b), (c) and (d) deleted.]
+
+(a) [any and all Intellectual Property Rights comprised in or relating to the Works;]
+
+(b) [the Patents;]
+
+(c) [the Designs;]
+
+(d) [the Trade Marks];
+
+[Explanatory Note - Designs: The following definition should only be included if there are registered designs/registered design applications being assigned.]
+
+["Designs" means the registered designs [and registered design applications] [and unregistered designs], particulars of which are set out in Appendix [x];]
+
+[Explanatory Note – Employment Agreement: If the assigning party is an employee, include the following definition and the relevant date of the employment agreement, and delete the definitions “Secondment Agreement” and “Services Agreement” below.]
+
+["Employment Agreement" means your contract of employment with us, dated [Insert Date];]
+
+"Intellectual Property Rights" means rights in patents, rights to inventions, copyright and related rights, trade marks, trade names and domain names, rights in get-up, rights in goodwill or to sue for passing off, rights in designs, rights in computer software, database rights, rights in confidential information (including know-how and trade secrets), in each case whether registered or unregistered and including all applications (or rights to apply) for, and renewals or extensions of, these rights and all similar or equivalent rights or forms of protection which may, now or in the future, subsist in any part of the world;
+
+[Explanatory Note – Patents: The following definition should only be included if there are registered patents/patent applications being assigned.]
+
+["Patents" means the patents [and patent applications], particulars of which are set out in Appendix [x];]
+
+[Explanatory Note – Secondment Agreement: If the assigning party is a secondee, and there is a secondment agreement, include the following definition and the relevant date of the secondment agreement, and delete the definitions “Employment Agreement” and “Services Agreement”.]
+
+["Secondment Agreement" means the secondment agreement between [Insert Party] and us pursuant to which you were seconded to us, dated [Insert Date];]
+
+[Explanatory Note – Services Agreement: If the assigning party is a service provider (e.g. contractor or consultant), include the following definition (and add the relevant name of the agreement (e.g. “consultancy”) and the date of the agreement), and delete the definitions “Employment Agreement” and “Secondment Agreement”.]
+
+["Services Agreement" means the [Insert Name of Agreement] agreement between you and us dated [Insert Date]].
+
+[Explanatory Note: The following definition should only be included if there are registered trade marks/registered trade mark applications or unregistered trade marks (e.g. distinctive names or logos in which there may be reputation and goodwill) being assigned.]
+
+["Trade Marks" means the trade marks [and trade mark applications] [and unregistered trade marks], particulars of which are set out in Appendix [x];]
+
+[Explanatory Note: The following definition is intended to capture all intellectual property developed by the assigning party on behalf of or for the Public Sector Body. If the relevant works can be described (e.g. the assigning party wrote some software, developed a system, drafted a report, etc), the wording below includes an option to add a description of such works in an Appendix. If including such Appendix, it should be appropriately detailed to ensure the relevant intellectual property is fully captured.]
+
+"Works" means any materials, records, designs, drawings, results, reports, data, documents, papers, photographs, website designs, prints, video, images, graphics, logos, software, and all other works in whatever form, including hard copy and electronic form, created, developed and/or provided by you to us whether prior to, on or after the date of this letter of agreement [which are described in more detail in Appendix 1].
+
+1. Assignment. [Explanatory Note: In order to ensure this document is enforceable as a contract, it is necessary that the Assigned IPRs are assigned for consideration. As this is a confirmatory assignment, the counterparty will already have received payment, for example their salary as an employee or payment for services as a contractor and so only a nominal consideration (for example £1) is required here. This is a “legal fiction” as you do not actually need to hand over the £1 for the consideration to be effective, but you do need to include in the agreement a statement saying it has been handed over.] In consideration for the payment of one pound (£1) by us to you (receipt of which you hereby acknowledge), and with effect from the date of this letter of agreement you hereby assign to us [Explanatory Note: Include the following wording if this letter of assignment is not just an assignment of existing rights but it is intended to also capture and assign future intellectual property rights that the assigning party develops in the future. It is generally not advised to take a blanket assignment of future rights, and you should consider carefully which party is best placed to own the IP. Please seek independent legal advice if you are unsure about whether a further assignment will be necessary.] [(including by way of present assignment of future rights)] absolutely, with full title guarantee, all right, title and interest in and to:
+
+1.1 the Assigned IPRs; [and]
+
+1.2 [Explanatory Note: This optional wording should only be included if registered rights (e.g. Patents, Designs and/or Trade Marks) are being assigned.][the right to extend to or register in, or in respect of, any country or territory in the world each and any of the Assigned IPRs, and each and any of the applications comprised in the Assigned IPRs or filed, and to extend to or register in or in respect of any country or territory in the world any patent, registered design, trade mark, copyright or like protection granted on any of such applications;]
+
+[Explanatory Note – Clause 1.3 – 1.5 Assignment:
+
+Include Clause 1.3 wording if any registered designs/design applications are being assigned under the agreement.
+
+Include Clause 1.4 if any registered trade marks/trade mark applications are being assigned under the agreement.
+
+Include Clause 1.5 if any patents/patent applications are being assigned under the agreement.]
+
+1.3 [the absolute entitlement to any registered designs granted pursuant to any of the applications comprised in the Designs and, for any and each application, the right to claim priority from and to prosecute and obtain grant of registered design; and]
+
+1.4 [the absolute entitlement to any registered trade marks granted pursuant to any of the applications comprised in the Trade Marks; and]
+
+1.5 [in respect of any and each application comprised in the Patents:
+
+1.5.1 all rights to claim priority, file divisional or continuing applications and prosecute and obtain patent or similar protection in any country or territory in the world: and
+
+1.5.2 the absolute entitlement to any patents granted pursuant to any of the applications comprised in the Patents; and].
+
+1.6 all rights and powers arising or accrued therefrom (whether under statute or common law) including, without limitation the right to file for and obtain registration for any of the Assigned IPRs; and the right to bring, make, oppose, defend, appeal proceedings, claims or actions and obtain relief (and to retain any damages recovered) in respect of any infringement, or any other cause of action (including passing off) arising from ownership, of any of the Assigned IPRs whether occurring before, on or after the date of this letter of agreement.
+
+2. Further Assurance. You hereby agree and undertake to do all such further things and execute all such other documents, as we may reasonably require in order to give us the full benefit of the Assigned IPRs and provide to us (at our request) all reasonable assistance with any proceedings relating to the Assigned IPRs.
+
+3. Moral Rights. [Explanatory Note: Moral rights are rights granted automatically to creators of copyright work and include rights such as the right to be identified as the creator and to not have their works subject to derogatory treatment or destroyed. Moral rights cannot be assigned, but can be waived – this clause provides for this as it means that the Public Sector Body can deal with the Assigned IPR more freely, without having to be concerned with not infringing such rights in the future.] You waive your moral rights arising under the Copyright, Designs and Patents Act 1988 in relation to the Assigned IPRs and, as far as is legally possible, any broadly equivalent rights you may have in any territory of the world.
+
+4. Warranties [and Indemnity]. You warrant to us that:
+
+4.1 you have the right to enter into this letter of agreement and assign the Assigned IPRs to us;
+
+4.2 you are the sole legal and beneficial owner of, and own all the rights and interests in, the Assigned IPRs;
+
+4.3 [Explanatory Note: Whether the following wording is included will be situation dependent, e.g. it may not be appropriate if the Works have been jointly drafted, or are based on prior materials which the Public Sector Body owns.] [the Works are your original works and] the use and/or exploitation of the Assigned IPRs does not and will not infringe the rights (including Intellectual Property Rights) of any third party;
+
+4.4 you have not (i) granted any licence or given any third party permission to use or; (ii) assigned any rights in the Assigned IPRs to any third party in any jurisdiction; and
+
+4.5 you are not aware of any infringement or likely infringement of any of the Assigned IPRs.
+
+[Explanatory Note – Clause 4.6 Indemnity: It will depend on the nature of the assigning party and the Assigned IPRs whether it is appropriate to seek an indemnity from the assigning party. For example, where the assigning party is an employee, it may not be appropriate to seek an indemnity. However, where the assigning party is a consultant or contractor, the following indemnity may be more relevant. It should also be noted that prospective assignees may be reluctant to agree to warranties/indemnities and so it is recommended that you discuss proposed warranties/indemnities with your legal advisors.]
+
+4.6 [You hereby indemnify, and keep indemnified, us and hold us harmless against all or any costs, claims, damages or expenses incurred by us or for which you may become liable arising out of or in connection with any claim or threatened claim that the use and/or exploitation of the Assigned IPRs infringes the rights (including the Intellectual Property Rights) of any third party and/or constitutes passing off.]
+
+[Explanatory Note – Clause 5 Rewards and Incentives: Include this clause if the Public Sector Body has a relevant policy it wants to bring to the attention of the assignee.]
+
+5. [Rewards and Incentives. You may be entitled to further remuneration or compensation if applicable under our organisational policy on rewards and incentives. Save as set out in any such policy [Explanatory Note: Include the wording if Patents are being assigned.] [and/or section 40 of the Patents Act 1977, where applicable], you acknowledge that no further remuneration or compensation will become due to you as a consequence of your assignment of the Assigned IPRs.]
+
+6. Entire Agreement. This letter of agreement, and the documents referred to in it, constitutes the entire agreement and understanding of the parties and supersedes any previous agreement, arrangement or understanding between us and you relating to the subject matter of this letter of agreement.
+
+7. Governing Law and Jurisdiction. This letter of agreement and any disputes or claims arising out of or in connection with its subject matter are governed by and construed in accordance with the laws of England and Wales. You and we irrevocably agree that the courts of England and Wales have exclusive jurisdiction to settle any dispute or claim that arises out of or in connection with this letter of agreement.
+
+Please sign and return this letter of agreement to confirm your agreement to its terms and conditions
+
+Yours faithfully
+
+[Explanatory Note: Ensure that the contract is signed by an individual suitably empowered to sign contracts on behalf of the PSB and that the correct execution requirements are followed depending on the nature of the Licensor and Licensee.]
+
+[Public Sector Body],
+
+[Explanatory Note – Signing: In order for an assignment to be valid it must be in writing and signed by the assigning party. It is therefore key that this letter of agreement is actually signed by the assigning party.]
+
+I [Name] agree to the terms set out in this letter of agreement
+
+Signed ……………………………………….
+
+Date ……………………………………….
+
+[Appendix 1]
+
+[Works]
+
+[Explanatory Note – Appendix: Include if applicable. Refer to the definition of “Works”.]
+
+[Insert]
+
+[Appendix [x]]

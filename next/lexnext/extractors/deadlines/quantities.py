@@ -71,6 +71,7 @@ _WORDS: Final[dict[str, int]] = {
     "dozen": 12,
 }
 _ORDINALS: Final[dict[str, int]] = {
+    "next": 1,
     **{word: number for number, word in enumerate(_ORDINAL_ONES, 1)},
     **{word: 10 * number for number, word in enumerate(_ORDINAL_TENS, 2)},
     "hundredth": 100,
@@ -93,17 +94,27 @@ _ORDINAL: Final = (
     rf"|{_alternatives([*_ORDINAL_ONES, *_ORDINAL_TENS])})|(?:one|a)\s+hundredth)"
 )
 _DIGITS: Final = r"\d{1,3}(?:,\d{3})+(?!\d)|\d{1,5}(?:\.\d{1,2})?"
-_BLANK: Final = r"\[[\s*_●•·.X-]{0,12}\]|\*{2,6}|_{2,40}|●"
+# "[insert number] years" and "[XX days, agreed with the authority]" are blanks in a template.
+_BLANK: Final = (
+    r"\[\s*(?:insert|enter|fill|specify|state|number|no\.|xx+)[^\[\]\n]{0,40}\]|(?-i:(?<!\w)X{2,3})(?!\w)|"
+    r"\[[\s*_●•·.X-]{0,12}\]|\*{2,6}|_{2,40}|●|[….]{4,60}|…{1,60}"
+)
 # Scanned filings split suffixes: "60t h", "10t h".
 _SUFFIX: Final = r"\s?(?:s\s?t|n\s?d|r\s?d|t\s?h)\b"
 
 _HALF: Final = r"(?:\d{1,3}\s?(?:1/2|\u00bd)|\u00bd)"
 _AND_A_HALF: Final = r"(?:[\s-]+and[\s-]+(?:one|a)[\s-]half\b)?"
+# "[five (5)] Business Days", "[30][60] OR [90] days", and a footnote mark: "[5]6 years".
+_BRACKETED: Final = (
+    rf"\[\s*{_CARDINAL}\s*\(\s*\d{{1,3}}\s*\)\s*\]\s\d{{1,3}}(?=\s+(?:\w+\s+)?(?:day|week|month|year))|"
+    rf"\[\s*(?:{_CARDINAL}|\d{{1,3}})(?:\s*\(\s*\d{{1,3}}\s*\))?\s*\]"
+    r"(?:\d{1,3}(?=\s)|[\u00b9\u00b2\u00b3\u2070-\u2079]+)?"
+)
 COUNT: Final = (
-    rf"(?:{_HALF}|(?:{_CARDINAL})(?:\s+thousand)?\b{_AND_A_HALF}"
+    rf"(?:{_BRACKETED}|{_HALF}|(?:{_CARDINAL})(?:\s+thousand)?\b{_AND_A_HALF}"
     rf"|(?:{_DIGITS})(?![\d/%]){_AND_A_HALF}|{_BLANK})"
 )
-RESTATED: Final = rf"(?:[\s-]{{0,3}}\(\s*(?:{COUNT}|_+\s*\d+\s*_+)\s*\))?"
+RESTATED: Final = rf"(?:(?:\s-{{3,40}}\s|[\s-]{{0,3}})\(\s*(?:{COUNT}|_+\s*\d+\s*_+)\s*\))?"
 NTH: Final = (
     rf"(?:(?:{_ORDINAL})\b|\d{{1,3}}{_SUFFIX})"
     rf"(?:\s{{0,3}}\(\s*(?:\d{{1,3}}(?:{_SUFFIX})?|(?:{_ORDINAL}))\s*\))?"
@@ -116,12 +127,18 @@ _QUALIFIER: Final = (
 )
 _UNIT: Final = r"(?P<unit>minute|hour|day|week|fortnight|month|quarter|year)s?\b"
 
+# "on the next business day": the first one after. "The next 5 days" is no position.
+_NEXT: Final = (
+    r"(?:(?<=\bon\sthe\s)|(?<=\bby\sthe\s)|(?<=\bthan\sthe\s))next"
+    r"(?=\s+(?:business|working|banking|trading)\s+day\b)"
+)
+
 QUANTITY: Final = re.compile(
-    rf"(?<![\w$£€.,/%-])(?:"
+    rf"(?:(?<![\w$£€.,/%-])|(?<=\b[Ww]ithin))(?:"
     rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?:to|or|-|\u2013|and|through)\s{{0,3}})?"
-    rf"(?P<count>{COUNT}{RESTATED}|half\s+an?|an?)"
-    rf"|(?P<nth>{NTH}))"
-    rf"(?:\s+or\s+(?P<open>more|longer|less|fewer))?(?:[\s-]{{0,4}}){_QUALIFIER}{_UNIT}",
+    rf"(?P<count>{COUNT}{RESTATED}|\(\s*\d{{1,3}}\s*\)|half\s+an?|an?)"
+    rf"|(?P<nth>{NTH}|{_NEXT}))"
+    rf"(?:\s+or\s+(?P<open>more|longer|less|fewer))?(?:[\s-]{{0,4}}|\s{{5,30}}){_QUALIFIER}{_UNIT}",
     re.IGNORECASE,
 )
 _COMPOUND: Final = re.compile(
@@ -159,6 +176,8 @@ class Quantity:
     """``min`` for "30 or more days", ``max`` for "30 or fewer days"."""
     mixed: bool = False
     """Whether months and days are added together, which one count cannot say."""
+    choices: tuple[Decimal, ...] = ()
+    """The numbers to choose from in a template: "[30] [60] OR [90] days"."""
 
 
 def _digits(text: str) -> Decimal | None:
@@ -240,6 +259,8 @@ def find_quantities(text: str) -> list[Quantity]:
         else:
             low = read_count(match["low"])[0] if match["low"] else None
         count, conflict = read_count(written)
+        if _ONE_DIGIT.fullmatch(written) and not _LIMITS.search(text, max(0, start - 12), start):
+            continue  # "(1) days on which": the number of an item in a list
         if (
             match["low"]
             and written == match["count"]
@@ -249,6 +270,8 @@ def find_quantities(text: str) -> list[Quantity]:
             start, low = match.start("count"), None
         if _YEAR_BEFORE.fullmatch(written) and match["unit"][-1] not in "sS":
             continue  # "the Building Regulations 2010 Business Day means"
+        if _NO_AMOUNT.match(text, match.start()):
+            continue
         if written == "1" and "\n\n" in match[0]:
             continue  # a page number above "business day"
         unit = match["unit"].lower()
@@ -259,11 +282,25 @@ def find_quantities(text: str) -> list[Quantity]:
             continue  # "a day" and "a Business Day" are rates or plain nouns
         if match["unit"][0].isupper() and (bare or (count is None and match[0][-1] not in "sS")):
             continue  # "a Contract Year" is a defined term, "[●] Week" a table heading
-        if match["nth"] and unit not in ("day",):
+        # "within the first month of your employment" is a period of one month
+        first = (
+            written.lower() == "first"
+            and unit != "day"
+            and _WITHIN_THE.search(text, max(0, start - 30), start) is not None
+        )
+        if match["nth"] and unit != "day" and not first:
             continue  # "first year", "second quarter": positions in a sequence
         more = (match["open"] or "").lower()
         if more and written.lower() == "one":
             continue  # "one or more days"
+        choices: tuple[Decimal, ...] = ()
+        if text[start] == "[" and (
+            options := _OPTIONS.search(text, max(0, start - 60), match.end(match.lastgroup or 0))
+        ):
+            numbers = _OPTION.findall(options[0])
+            if len(numbers) > 1 and options.end() > start:
+                start, low, count = options.start(), None, None
+                choices = tuple(Decimal(number) for number in numbers)
         found.append(
             Quantity(
                 start=start,
@@ -273,16 +310,26 @@ def find_quantities(text: str) -> list[Quantity]:
                 unit=unit,
                 business=match["business"] is not None,
                 calendar=match["calendar"] is not None and unit == "day",
-                ordinal=match["nth"] is not None,
+                ordinal=match["nth"] is not None and not first,
                 conflict=conflict,
                 term=match["word"].lower() if match["word"] else None,
                 clear=match["clear"] is not None,
+                choices=choices,
                 open=None if not more else "min" if more in ("more", "longer") else "max",
             )
         )
     return _joined(text, found)
 
 
+_WITHIN_THE: Final = re.compile(r"\bwithin\s+(?:the|your|his|her|its|their)\s+$", re.IGNORECASE)
+_OPTION: Final = re.compile(r"\[\s*(\d{1,3})\s*\]")
+_OPTIONS: Final = re.compile(
+    r"\[\s*\d{1,3}\s*\](?:\s{0,3}(?:or|/|,)?\s{0,3}\[\s*\d{1,3}\s*\]){1,6}", re.IGNORECASE
+)
+_ONE_DIGIT: Final = re.compile(r"\(\s*\d\s*\)")
+_LIMITS: Final = re.compile(r"\b(?:within|than|least|of|for|to|every|in|by)\s+$", re.IGNORECASE)
+# "one-quarter of the total" and "on a month to month basis"
+_NO_AMOUNT: Final = re.compile(r"one-quarter\b|an?\s+(\w+)[\s-]+to[\s-]+\1\b", re.IGNORECASE)
 _YEAR_BEFORE: Final = re.compile(r"(?:19|20)\d\d")
 _PLUS: Final = re.compile(r"\s*,?\s*(?:and|plus)\s+|\s*,\s*", re.IGNORECASE)
 _IN_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}

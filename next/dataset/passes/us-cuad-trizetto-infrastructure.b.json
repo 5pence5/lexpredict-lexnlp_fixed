@@ -1,0 +1,1748 @@
+{
+ "clauses": [
+  {
+   "id": "cANNUAL FEE",
+   "label": "ANNUAL FEE",
+   "at": "10|ANNUAL FEE",
+   "heading": "ANNUAL FEE"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "15|1. TECHNICAL",
+   "heading": "TECHNICAL INFRASTRUCTURE"
+  },
+  {
+   "id": "c1(a)",
+   "label": "1(a)",
+   "at": "16|(a)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(b)",
+   "label": "1(b)",
+   "at": "17|(b)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(c)",
+   "label": "1(c)",
+   "at": "18|(c)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(d)",
+   "label": "1(d)",
+   "at": "19|(d)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(e)",
+   "label": "1(e)",
+   "at": "20|(e)",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "22|2. TERM",
+   "heading": "TERM"
+  },
+  {
+   "id": "c2(a)",
+   "label": "2(a)",
+   "at": "23|(a)",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(b)",
+   "label": "2(b)",
+   "at": "26|(b)",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(c)",
+   "label": "2(c)",
+   "at": "36|(c)",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(d)",
+   "label": "2(d)",
+   "at": "40|(d)",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(e)",
+   "label": "2(e)",
+   "at": "41|(e)",
+   "parent": "c2"
+  },
+  {
+   "id": "c2(f)",
+   "label": "2(f)",
+   "at": "42|(f)",
+   "parent": "c2",
+   "heading": "Equipment under Warranty"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "43|3. SERVICE",
+   "heading": "SERVICE"
+  },
+  {
+   "id": "c3(a)",
+   "label": "3(a)",
+   "at": "44|(a)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(b)",
+   "label": "3(b)",
+   "at": "47|(b)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(c)",
+   "label": "3(c)",
+   "at": "48|(c)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(d)",
+   "label": "3(d)",
+   "at": "49|(d)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(e)",
+   "label": "3(e)",
+   "at": "50|(e)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(f)",
+   "label": "3(f)",
+   "at": "52|(f)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(g)",
+   "label": "3(g)",
+   "at": "53|(g)",
+   "parent": "c3",
+   "heading": "On Call Service Selection"
+  },
+  {
+   "id": "c3(g)(i)",
+   "label": "3(g)(i)",
+   "at": "55|i)",
+   "parent": "c3(g)"
+  },
+  {
+   "id": "c3(g)(ii)",
+   "label": "3(g)(ii)",
+   "at": "56|ii)",
+   "parent": "c3(g)"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "58|4. EXCLUSIONS",
+   "heading": "EXCLUSIONS"
+  },
+  {
+   "id": "c4(a)",
+   "label": "4(a)",
+   "at": "59|(a)",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(b)",
+   "label": "4(b)",
+   "at": "60|(b)",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "61|5. CHARGES",
+   "heading": "CHARGES"
+  },
+  {
+   "id": "c5(a)",
+   "label": "5(a)",
+   "at": "62|(a)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(b)",
+   "label": "5(b)",
+   "at": "63|(b)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(c)",
+   "label": "5(c)",
+   "at": "65|(c)",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "66|6. NON-DISCLOSURE",
+   "heading": "NON-DISCLOSURE"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "68|7. SAFETY",
+   "heading": "SAFETY CHANGES"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "70|8. WARRANTY",
+   "heading": "WARRANTY"
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "at": "71|(a)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "at": "75|(b)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(c)",
+   "label": "8(c)",
+   "at": "78|(c)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(a)(1)",
+   "label": "8(a)(1)",
+   "at": "72|1)",
+   "parent": "c8(a)"
+  },
+  {
+   "id": "c8(a)(2)",
+   "label": "8(a)(2)",
+   "at": "73|2)",
+   "parent": "c8(a)"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "79|9. LIMITATION",
+   "heading": "LIMITATION OF LIABILITY"
+  },
+  {
+   "id": "c9(a)",
+   "label": "9(a)",
+   "at": "80|(a)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(b)",
+   "label": "9(b)",
+   "at": "81|(b)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(c)",
+   "label": "9(c)",
+   "at": "82|(c)",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "83|10. GENERAL",
+   "heading": "GENERAL PROVISIONS"
+  },
+  {
+   "id": "c10(a)",
+   "label": "10(a)",
+   "at": "84|(a)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10(b)",
+   "label": "10(b)",
+   "at": "85|(b)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10(c)",
+   "label": "10(c)",
+   "at": "86|(c)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10(d)",
+   "label": "10(d)",
+   "at": "87|(d)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10(e)",
+   "label": "10(e)",
+   "at": "88|(e)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10(f)",
+   "label": "10(f)",
+   "at": "89|(f)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10(g)",
+   "label": "10(g)",
+   "at": "91|(g)",
+   "parent": "c10"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "MEDICAL MANAGER MIDWEST, INC.",
+   "kind": "company",
+   "at": "7|MEDICAL MANAGER MIDWEST, INC.",
+   "role": "MMMW",
+   "aliases": [
+    "MMMW",
+    "MEDICAL MANAGER, MIDWEST, INC.",
+    "Medical Manager, Midwest, Inc."
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "MTS, INC.",
+   "kind": "company",
+   "at": "9|MTS, INC.",
+   "role": "Customer",
+   "aliases": [
+    "Customer",
+    "customer",
+    "Customers"
+   ],
+   "not_in": [
+    "Customer Name"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "12|MMMW",
+   "meaning": "12|MEDICAL MANAGER, MIDWEST, INC.",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "12|Customer",
+   "meaning": "12|MTS, INC.",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "18|Effective Date",
+   "meaning": "18|the date of signed acceptance"
+  },
+  {
+   "id": "d4",
+   "term": "17|Maintenance",
+   "meaning": "17|the services involved in maintenance of equipment already purchased"
+  },
+  {
+   "id": "d5",
+   "term": "24|Initial Term",
+   "meaning": "24|twelve months, commencing on the Effective Date"
+  },
+  {
+   "id": "d6",
+   "term": "27|TECHNICAL SUPPORT RETAINER",
+   "meaning": "27|a Support Plan that allows >> Field Technicians"
+  },
+  {
+   "id": "d7",
+   "term": "41|term",
+   "meaning": "41|the Initial Term and any continuations"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "10|If Retainer $[*] support extends beyond [*] hours"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "24|Upon expiration of that 12 months"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "29|If the Cap of Hours is met before the end of the 12 Month period"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "36|If customer elects to not accept the Technical Support Retainer Contract"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "38|unless notified otherwise by MMMW"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "40|if the Customer does not remit payment according to the terms of MMMW's invoice"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "42|Where applicable"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "46|If a system is not able to be on-line after hours"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "51|if any such material is not removed"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "63|If MMMW notifies the Customer >> paragraph (a) above"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "67|On the ending or cancellation of this Agreement"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "69|If MMMW determines that changes in safety are required for the Technical Infrastructure"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "71|provided it is: >> subject to normal use and conditions"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "74|subject to the conditions and charges >> to MMMW for service"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "78|except by an instrument in writing as provided in Section 11(g)"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "80|if MMMW fails after repeated attempts to perform those remedies"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "86|except with MMMW's prior written consent"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "90|if any encumbrance does exist, that the holder thereof has consented to this agreement and the service"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "91|except by a written agreement entered into by duly authorized representatives of the parties"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1998-03-01",
+   "role": "agreement",
+   "at": "4|March 1, 1998"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "23|12 months"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "24|12 months"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "term",
+   "at": "24|twelve months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "28|12 Month"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "29|12 Month"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "other",
+   "at": "34|15 minute"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "40|thirty days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "3",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "44|3 hours"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "2",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "44|2 hours"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "62|thirty (30) days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "62|thirty days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "63|thirty (30) days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "deadline",
+   "at": "88|two (2) years"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "1998-03-04",
+   "role": "signature",
+   "at": "94|March 4, 1998"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "1998-03-05",
+   "role": "signature",
+   "at": "94|3-5-98"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "anchor": "40#1|end of the Initial Term",
+   "at": "40|upon thirty days prior written notice"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "40#1|end of the Initial Term",
+   "at": "40|at the end of the Initial Term and thereafter on each anniversary of the end of the Initial Term"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "anchor": "44|term of this Agreement",
+   "at": "44|during the term of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "at": "44|response time of 3 hours"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "at": "44|within 2 hours"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "anchor": "45|the customer has 30 locations",
+   "at": "45|After the customer has 30 locations"
+  },
+  {
+   "id": "l8",
+   "relation": "before",
+   "anchor": "50|hardware is submitted to MMMW for service",
+   "at": "50|before hardware is submitted to MMMW for service"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "anchor": "53|this Agreement is agreed to by the Customer",
+   "at": "53|At the time this Agreement is agreed to by the Customer"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": "56|during MMMW's normal service hours"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "62|date of the invoice",
+   "at": "62|within thirty (30) days after the date of the invoice"
+  },
+  {
+   "id": "l12",
+   "relation": "at_least_before",
+   "times": [
+    "t12"
+   ],
+   "at": "62|on thirty days written notice"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "63|notification of the change",
+   "at": "63|within thirty (30) days after notification of the change"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "anchor": "67|this Agreement is in effect",
+   "at": "67|While this Agreement is in effect and thereafter"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "88|the cause of action has arisen",
+   "at": "88|more than two (2) years after the cause of action has arisen"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "37|as soon as possible"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": "74|prompt submission"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "retainer",
+   "at": "10|$[*]"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "role": "price",
+   "at": "10|[*] per hour",
+   "per": "hour"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "price",
+   "at": "32|terminal $[*], color terminal >> [*] printers $[*]"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "currency": "USD",
+   "role": "price",
+   "at": "38|$[*] per hour",
+   "per": "hour"
+  },
+  {
+   "id": "a5",
+   "kind": "cap",
+   "role": "price cap",
+   "at": "62|capped at the CPI annually"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "role": "interest",
+   "at": "62|[*] finance charges"
+  },
+  {
+   "id": "a7",
+   "kind": "cap",
+   "role": "liability cap",
+   "at": "80|not to exceed the charge for service for the item that caused the damages"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "10|will",
+   "action": "10|be charged at [*] per hour",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "12#1|agrees to",
+   "action": "12|provide service with respect to the technical infrastructure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "12#2|agrees to",
+   "action": "12|accept such service",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "20|are",
+   "action": "20|billable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Services between the Effective Date and receipt of a late renewal"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "24|affords the Customer the opportunity",
+   "action": "24|of a continuation of support on an annual basis",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "25|to be",
+   "action": "25|approved in advance by Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Customer approves the estimates"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|make two options of hardware support available to Customer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "29|may",
+   "action": "29|choose to purchase an additional Retainer Support Plan at the same rates",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "30#2|is to",
+   "action": "30|incur the cost of components to replace broken or faulty equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "30#1|is to",
+   "action": "30|include all necessary labor in a repair situation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "31|is to",
+   "action": "31|incur reasonable cost of travel time/expenses of MMMW personal",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "31|accepts the responsibility for",
+   "action": "31|payment of shipping and handling costs of the components",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "32|is to",
+   "action": "32|incur the cost for any swap equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "34|are",
+   "action": "34|charged against your Technical Support Retainer in 15 minute increments",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|make available to Customer support >> following manner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "37#1|will",
+   "action": "37|take Customer Technical related calls and process through MMMW Support Department",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "37#2|will",
+   "action": "37|then be queued and handled",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "38#1|is to",
+   "action": "38|be billed an Hourly rate of $[*] per hour on all Technical Related Issues",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "38#2|is to",
+   "action": "38|incur the cost of swap equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "39|is to",
+   "action": "39|incur the cost of travel time/expenses of MMMW Personal",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "40#1|may",
+   "action": "40#1|cancel this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "40#2|may",
+   "action": "40#2|cancel this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "42|will",
+   "action": "42|be provided to Customer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "42|is to",
+   "action": "42|incur the cost for labor >> MMMW Support Desk",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "44|will",
+   "action": "44|provide on-call service >> CST",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4",
+    "l5",
+    "l6"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "45|to",
+   "action": "45|include 7X24 hour pager support for emergency services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "45|will",
+   "action": "45|locate technical personnel in the current geography",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|be made available",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "On-site help"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "47|provide a suitable environment >> 80 degrees F",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|elect to: repair a failing hardware >> adjusted and tested",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "50|shall",
+   "action": "50|be removed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": "51|shall not",
+   "action": "51|be liability of MMMW",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "52|is responsible to",
+   "action": "52|implement appropriate safeguards >> or otherwise",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "53|will",
+   "action": "53|have notified MMMW of the location(s) of the hardware",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "exemption",
+   "trigger": "53|shall not be required to",
+   "action": "53|furnish On Call >> any other location",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|notify MMMW of any change in location",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "54|may",
+   "action": "54|elect not to provide On Call service at the changed location",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|provide full, free, timely and safe access >> provide the service",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "56|may",
+   "action": "56|elect to exchange or repair the hardware >> at the hardware location",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "57|may",
+   "action": "57|use a MMMW selected independent contractor for exchange service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "57|accepts responsibility for",
+   "action": "57|all work performed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "exemption",
+   "trigger": "60|does not",
+   "action": "60|include repair or replacement >> toners, etc.",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "62|will",
+   "action": "62|be invoiced",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "62#1|are",
+   "action": "62|payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "62|are subject to change by MMMW",
+   "action": "62|for the forthcoming period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": "62|reserves the right to",
+   "action": "62|apply [*] finance charges",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "63|cancel the forthcoming service by advising MMMW in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "65|shall",
+   "action": "65|be borne by the Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "67#1|shall",
+   "action": "67|keep confidential and protect from disclosure >> and/or its licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "67#2|shall",
+   "action": "67|be destroyed or returned to MMMW",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": "69|has the right to",
+   "action": "69|install them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": "69|has the right to",
+   "action": "69|select the method of installation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "71|warrants that",
+   "action": "71|the Technical Infrastructure remains in satisfactory operating condition",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "73|shall",
+   "action": "73|be at its option to repair or exchange any hardware not in satisfactory operating condition",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": "78|may not",
+   "action": "78|be changed",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "MMMW's warranties"
+  },
+  {
+   "id": "n55",
+   "type": "exemption",
+   "trigger": "80#1|shall",
+   "action": "80|be the remedies set forth in Section 8",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "exemption",
+   "trigger": "80#2|shall",
+   "action": "80|be the Customer's actual, direct damages >> caused the damages",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": "81|shall NOT",
+   "action": "81|be liable for INCIDENTAL or CONSEQUENTIAL DAMAGES",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "exemption",
+   "trigger": "84|is not",
+   "action": "84|responsible for failure >> reasonable control",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "85|is solely responsible for",
+   "action": "85|the acquisition, use and results >> not provided by MMMW",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": "86|shall not",
+   "action": "86|assign or transfer its rights or obligations under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "prohibition",
+   "trigger": "88|may",
+   "action": "88|be brought by either party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "note": "Negated by 'No action'"
+  },
+  {
+   "id": "n62",
+   "type": "prohibition",
+   "trigger": "90|warrants that",
+   "action": "90|no liens, security interest or encumbrances >> to MMMW for services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "prohibition",
+   "trigger": "91|may not",
+   "action": "91|be changed, released or discharged",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "13|THE ATTACHED TERMS AND CONDITIONS"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4(b)"
+   ],
+   "at": "52|exclusions 4b"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5(a)"
+   ],
+   "at": "63|paragraph (a) above"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "at": "74|Section 3, 4 and 5"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "78|Section 11(g)"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "80|Section 8"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n43",
+   "norm": "n21",
+   "at": "40|if the Customer does not remit payment according to the terms of MMMW's invoice"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n31",
+   "at": "51|if any such material is not removed"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n53",
+   "norm": "n56",
+   "at": "80|if MMMW fails after repeated attempts to perform those remedies"
+  }
+ ],
+ "end": "93|MTS, INC."
+}

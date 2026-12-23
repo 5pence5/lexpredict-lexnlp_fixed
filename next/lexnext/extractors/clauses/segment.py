@@ -15,12 +15,13 @@ from typing import Final
 
 _NUMBER: Final = re.compile(
     r"""
-    (?: (?P<line> (?:^|(?<=\n)) [ \t]{0,80} [*_\#]{0,3} )
+    (?: (?P<line> (?:^|(?<=\n)) [ \t]{0,80} [*_\#\[]{0,3} )
       | (?<=[.;:!?)"\u201d*][ ]) | (?<=[ ]{2}) | (?<=\t) )
     (?P<label>
         (?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause|\u00a7)[ ]{0,2}
             (?: [0-9]{1,3}(?:\.[0-9]{1,3}){0,3} | [IVXL]{1,7} ) (?![\w])
       | [0-9]{1,3}(?:\.[0-9]{1,3}){1,3} (?=[ \t\n.):]|[A-Z])
+      | [0-9]{1,2}\.[A-Z] (?=[ \t\n.):])
       | [0-9]{1,2} (?=[.)][^0-9]|[ \t]+\S)
       | [IVXL]{1,7} (?=[.)][ \t\n])
     )
@@ -68,8 +69,8 @@ _NOT_ALONE: Final = _SMALL | {
         "there", "these", "they", "this", "those", "we", "when", "where", "which", "you",
 }
 # fmt: on
-_ENDS: Final = frozenset('.;:!?)"\u201d*')
-_JOINERS: Final = re.compile(r"[.;:!?)\"\u201d*,][ ]?(?:and|or|and/or)?$|^[ \t]*$")
+_ENDS: Final = frozenset('.;:!?)]"\u201d*')
+_JOINERS: Final = re.compile(r"[.;:!?)\]\"\u201d*,][ ]?(?:and|or|and/or)?$|^[ \t]*$")
 _LONG: Final = 4000
 _ROMAN: Final = {"I": 1, "V": 5, "X": 10, "L": 50}
 
@@ -145,15 +146,15 @@ def find_caption(text: str, start: int, end: int) -> tuple[str | None, int]:
 def _trim(text: str, start: int, end: int) -> tuple[int, int]:
     while start < end and text[start].isspace():
         start += 1
-    while end > start and text[end - 1].isspace():
+    while end > start and (text[end - 1].isspace() or text[end - 1] == "["):
         end -= 1
     return start, end
 
 
 def _number(label: str) -> tuple[int, ...]:
-    digits = re.findall(r"[0-9]+", label)
+    digits = re.findall(r"[0-9]+|(?<=[0-9]\.)[A-Z]$", label)
     if digits:
-        return tuple(int(d) for d in digits)
+        return tuple(int(d) if d.isdigit() else ord(d) - ord("A") + 1 for d in digits)
     if label.startswith("("):
         return (ord(label[1]) - ord("a") + 1,)
     values = [_ROMAN[c] for c in re.findall(r"[IVXL]+$", label)[0]]
@@ -223,7 +224,7 @@ def _starts_clause(text: str, match: re.Match[str], seen: _Sequence) -> bool:
     if not line:
         again = max(number) == 1 and caption is not None
         return capital and not roman and (again or seen.fits(number))
-    above, blank = _line_before(text, match.start("label"))
+    above, blank = _line_before(text, match.start("line"))
     bare = re.sub(r"^[ \t*_#]*(?:[A-Za-z]+ )?[0-9.IVXL]+[.)]*[ \t]*", "", above)
     whole = blank or bool(_JOINERS.search(above)) or _reads_as_caption(bare) or not bare
     fits = seen.fits(number) or (roman and number == (1,))
@@ -264,6 +265,20 @@ def _paragraphs(text: str, start: int, end: int) -> Iterator[tuple[int, int]]:
         yield first, last
 
 
+def _with_headings(text: str, found: list[tuple[int, int]]) -> Iterator[tuple[int, int]]:
+    """Join a heading that stands alone with the paragraph under it."""
+    above: int | None = None
+    for place, (first, last) in enumerate(found):
+        alone = last - first < 100 and find_caption(text, first, last)[1] == last
+        if alone and above is None and place + 1 < len(found):
+            following = text[found[place + 1][0] : found[place + 1][1]]
+            if len(following.split()) >= 8 and not following.isupper():
+                above = first
+                continue
+        yield first if above is None else above, last
+        above = None
+
+
 def split_unnumbered(text: str, start: int, end: int, label: str | None = None) -> Iterator[Clause]:
     """Yield the clauses of a stretch without numbers. Its parts, such as schedules, stay apart."""
     parts = list(_PART.finditer(text, start, end))
@@ -274,7 +289,7 @@ def split_unnumbered(text: str, start: int, end: int, label: str | None = None) 
         bounds.append((part.start(), stop, name, part.end("name") if name else part.start()))
     for low, high, name, words in bounds:
         opening = True
-        for first, last in _paragraphs(text, low, high):
+        for first, last in _with_headings(text, list(_paragraphs(text, low, high))):
             begin = max(first, words) if opening else first
             while begin < last and (text[begin].isspace() or text[begin] in ".:\u2013\u2014-"):
                 begin += 1

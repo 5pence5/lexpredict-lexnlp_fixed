@@ -158,7 +158,8 @@ def splitlines_with_spans(text: str) -> tuple[list[str], list[tuple[int, int]]]:
         return lines, spans
     # Start from offset 0 so single-line inputs without newlines keep full text.
     last_line_end = 0
-    for m in RE_NEW_LINE.finditer(text):
+    # ``match`` and not ``finditer``, which looks for a line break again from every character of the last line.
+    while m := RE_NEW_LINE.match(text, last_line_end):
         line = m.group("line")
         span = m.span()
         lines.append(line)

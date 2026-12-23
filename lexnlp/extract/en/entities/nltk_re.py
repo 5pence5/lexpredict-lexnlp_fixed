@@ -78,6 +78,7 @@ COMPANY_NAME_PATTERN = rf"""
 """
 
 # Setup template expression for name matches alone
+# Few words may stand between "Bank" and "Inc.". Without a limit, each "Bank" is followed to the end of the text.
 COMPANY_PATTERN_TEMPLATE = r"""
 {article_pattern}
 (?P<full_name>
@@ -93,7 +94,7 @@ COMPANY_PATTERN_TEMPLATE = r"""
     |
     (?P<company_name>{company_name_pattern})[\s\,]+
     (?:
-        (?P<company_description>{company_description_pattern})(?:\s\w+)*[\s\,]+(?P<company_type>{company_type_pattern})
+        (?P<company_description>{company_description_pattern})(?:\s\w+){{0,20}}[\s\,]+(?P<company_type>{company_type_pattern})
         |
         (?P<company_description_single>{company_description_pattern})(?!\s+\p{{Lu}})(?!\s+&\s+)
         |

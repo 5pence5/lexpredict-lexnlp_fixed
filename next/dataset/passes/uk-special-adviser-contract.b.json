@@ -1,0 +1,2296 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "7|1. Commencement of employment",
+   "heading": "Commencement of employment"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. Job title and duties",
+   "heading": "Job title and duties"
+  },
+  {
+   "id": "c2a",
+   "label": "2a",
+   "at": "10|2a. You are appointed",
+   "parent": "c2"
+  },
+  {
+   "id": "c2b",
+   "label": "2b",
+   "at": "11|2b. You will carry",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "12|3. Handbook",
+   "heading": "Handbook"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "14|4. Salary",
+   "heading": "Salary"
+  },
+  {
+   "id": "c4a",
+   "label": "4a",
+   "at": "15|4a. Your salary",
+   "parent": "c4"
+  },
+  {
+   "id": "c4b",
+   "label": "4b",
+   "at": "16|4b. Any increase",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "17|5. Performance management",
+   "heading": "Performance management and appraisal"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "19|6. Probation",
+   "heading": "Probation and security clearance"
+  },
+  {
+   "id": "c6a",
+   "label": "6a",
+   "at": "20|6a. The first",
+   "parent": "c6"
+  },
+  {
+   "id": "c6b",
+   "label": "6b",
+   "at": "21|6b. Your appointment",
+   "parent": "c6"
+  },
+  {
+   "id": "c6c",
+   "label": "6c",
+   "at": "22|6c. Your appointment",
+   "parent": "c6"
+  },
+  {
+   "id": "c6d",
+   "label": "6d",
+   "at": "23|6d. Your ongoing",
+   "parent": "c6"
+  },
+  {
+   "id": "c6e",
+   "label": "6e",
+   "at": "24|6e. If you do not",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "25|7. Hours of work",
+   "heading": "Hours of work"
+  },
+  {
+   "id": "c7a",
+   "label": "7a",
+   "at": "27|7a. You are required",
+   "parent": "c7"
+  },
+  {
+   "id": "c7a (alternative)",
+   "label": "7a (alternative)",
+   "at": "29|7a. You are required",
+   "parent": "c7"
+  },
+  {
+   "id": "c7b",
+   "label": "7b",
+   "at": "30|7b. You will",
+   "parent": "c7"
+  },
+  {
+   "id": "c7c",
+   "label": "7c",
+   "at": "31|7c. You are not",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "32|8. Annual leave",
+   "heading": "Annual leave"
+  },
+  {
+   "id": "c8a",
+   "label": "8a",
+   "at": "33|8a. Your annual",
+   "parent": "c8"
+  },
+  {
+   "id": "c8a (alternative)",
+   "label": "8a (alternative)",
+   "at": "35|8a. Your annual",
+   "parent": "c8"
+  },
+  {
+   "id": "c8b",
+   "label": "8b",
+   "at": "36|8b. Your leave",
+   "parent": "c8"
+  },
+  {
+   "id": "c8c",
+   "label": "8c",
+   "at": "37|8c. When you leave",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "39|9. Public and privilege",
+   "heading": "Public and privilege holidays"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "41|10. Sickness",
+   "heading": "Sickness"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "43|11. Pensions",
+   "heading": "Pensions"
+  },
+  {
+   "id": "c11a",
+   "label": "11a",
+   "at": "44|11a. As a civil",
+   "parent": "c11"
+  },
+  {
+   "id": "c11b",
+   "label": "11b",
+   "at": "45|11b. You can",
+   "parent": "c11"
+  },
+  {
+   "id": "c11c",
+   "label": "11c",
+   "at": "46|11c. Irrespective",
+   "parent": "c11"
+  },
+  {
+   "id": "c11d",
+   "label": "11d",
+   "at": "47|11d. You will not",
+   "parent": "c11"
+  },
+  {
+   "id": "c11e",
+   "label": "11e",
+   "at": "48|11e. Ill health",
+   "parent": "c11"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "50|12. Maternity",
+   "heading": "Maternity, paternity, adoption, shared parental and parental leave"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "51|13. Special leave",
+   "heading": "Special leave"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "53|14. Place of work",
+   "heading": "Place of work"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "55|15. Training",
+   "heading": "Training"
+  },
+  {
+   "id": "c15.i",
+   "label": "15.i",
+   "at": "57|i. you must",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.ii",
+   "label": "15.ii",
+   "at": "58|ii. you are",
+   "parent": "c15"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "59|16. Benefits",
+   "heading": "Benefits"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "61|17. Notice and termination",
+   "heading": "Notice and termination"
+  },
+  {
+   "id": "c17a",
+   "label": "17a",
+   "at": "62|17a. Because of",
+   "parent": "c17"
+  },
+  {
+   "id": "c17a(i)",
+   "label": "17a(i)",
+   "at": "63|(i) by agreement",
+   "parent": "c17a"
+  },
+  {
+   "id": "c17a(ii)",
+   "label": "17a(ii)",
+   "at": "63|(ii) in accordance",
+   "parent": "c17a"
+  },
+  {
+   "id": "c17a(iii)",
+   "label": "17a(iii)",
+   "at": "63|(iii) on grounds",
+   "parent": "c17a"
+  },
+  {
+   "id": "c17b",
+   "label": "17b",
+   "at": "65|17b. Your employment",
+   "parent": "c17"
+  },
+  {
+   "id": "c17b.i",
+   "label": "17b.i",
+   "at": "66|i. when",
+   "parent": "c17b"
+  },
+  {
+   "id": "c17b.ii",
+   "label": "17b.ii",
+   "at": "67|ii. if earlier",
+   "parent": "c17b"
+  },
+  {
+   "id": "c17b.iii",
+   "label": "17b.iii",
+   "at": "68|iii. if earlier",
+   "parent": "c17b"
+  },
+  {
+   "id": "c17b.iii.a",
+   "label": "17b.iii.a",
+   "at": "69|a. on the first",
+   "parent": "c17b.iii"
+  },
+  {
+   "id": "c17b.iii.b",
+   "label": "17b.iii.b",
+   "at": "70|b. if it is agreed",
+   "parent": "c17b.iii"
+  },
+  {
+   "id": "c17c",
+   "label": "17c",
+   "at": "71|17c. You may",
+   "parent": "c17"
+  },
+  {
+   "id": "c17d",
+   "label": "17d",
+   "at": "72|17d. If your",
+   "parent": "c17"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "74|18. Severance",
+   "heading": "Severance"
+  },
+  {
+   "id": "c18a",
+   "label": "18a",
+   "at": "75|18a. If your",
+   "parent": "c18"
+  },
+  {
+   "id": "c18b",
+   "label": "18b",
+   "at": "77|18b. Special advisers",
+   "parent": "c18"
+  },
+  {
+   "id": "c18c",
+   "label": "18c",
+   "at": "78|18c. Severance pay",
+   "parent": "c18"
+  },
+  {
+   "id": "c18d",
+   "label": "18d",
+   "at": "85|18d. Any severance",
+   "parent": "c18"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "86|19. Conduct and Confidentiality",
+   "heading": "Conduct and Confidentiality"
+  },
+  {
+   "id": "c19a",
+   "label": "19a",
+   "at": "87|19a. You are",
+   "parent": "c19"
+  },
+  {
+   "id": "c19b",
+   "label": "19b",
+   "at": "90|19b. You are",
+   "parent": "c19"
+  },
+  {
+   "id": "c19c",
+   "label": "19c",
+   "at": "91|19c. You are",
+   "parent": "c19"
+  },
+  {
+   "id": "c19d",
+   "label": "19d",
+   "at": "92|19d. If you wish",
+   "parent": "c19"
+  },
+  {
+   "id": "c19e",
+   "label": "19e",
+   "at": "93|19e. You must",
+   "parent": "c19"
+  },
+  {
+   "id": "c19f",
+   "label": "19f",
+   "at": "96|19f. Special adviser",
+   "parent": "c19"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "99|20. Disciplinary",
+   "heading": "Disciplinary and grievance procedures"
+  },
+  {
+   "id": "c20a",
+   "label": "20a",
+   "at": "100|20a. Disciplinary",
+   "parent": "c20"
+  },
+  {
+   "id": "c20b",
+   "label": "20b",
+   "at": "101|20b. If you have",
+   "parent": "c20"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "102|21. Acceptance",
+   "heading": "Acceptance of outside appointments"
+  },
+  {
+   "id": "c21a",
+   "label": "21a",
+   "at": "103|21a. Special advisers",
+   "parent": "c21"
+  },
+  {
+   "id": "c21b",
+   "label": "21b",
+   "at": "105|21b. Applications",
+   "parent": "c21"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "at": "109|22. Collective Bargaining",
+   "heading": "Collective Bargaining"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "at": "111|23. Statutory Particulars",
+   "heading": "Statutory Particulars"
+  },
+  {
+   "id": "cSchedule 1",
+   "label": "Schedule 1",
+   "at": "114|SCHEDULE 1"
+  },
+  {
+   "id": "cS117",
+   "label": "Continuous employment",
+   "heading": "Continuous employment",
+   "parent": "cSchedule 1",
+   "at": "117|Continuous employment"
+  },
+  {
+   "id": "cS119",
+   "label": "Annual leave",
+   "heading": "Annual leave",
+   "parent": "cSchedule 1",
+   "at": "119|Annual leave"
+  },
+  {
+   "id": "cS121",
+   "label": "Public and privilege holidays",
+   "heading": "Public and privilege holidays",
+   "parent": "cSchedule 1",
+   "at": "121|Public and privilege holidays"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Employee",
+   "kind": "person",
+   "at": "5|Employee",
+   "role": "Employee"
+  },
+  {
+   "id": "p2",
+   "name": "Crown",
+   "kind": "public_body",
+   "at": "3|Crown",
+   "not_in": [
+    "Crown employment"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "appointing minister",
+   "kind": "person",
+   "at": "6|Name of appointing minister",
+   "aliases": [
+    "name of appointing minister",
+    "Name of appointing minister"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Prime Minister",
+   "kind": "person",
+   "at": "10|Prime Minister",
+   "not_in": [
+    "Prime Minister’s Chief of Staff"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Prime Minister’s Chief of Staff",
+   "kind": "person",
+   "at": "18|Prime Minister’s Chief of Staff"
+  },
+  {
+   "id": "p6",
+   "name": "Cabinet Secretary",
+   "kind": "person",
+   "at": "94|Cabinet Secretary"
+  },
+  {
+   "id": "p7",
+   "name": "Head of the Department",
+   "kind": "person",
+   "at": "92|Head of the Department"
+  },
+  {
+   "id": "p8",
+   "name": "Head of the former Department",
+   "kind": "person",
+   "at": "103|Head of their former Department",
+   "aliases": [
+    "Head of their former Department",
+    "former Head of Department"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5|Employee",
+   "meaning": "5|[...............]",
+   "party": "p1"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "xprov",
+   "kind": "condition",
+   "at": "21|provided that you have >> been satisfactory"
+  },
+  {
+   "id": "xexc",
+   "kind": "condition",
+   "at": "22|In exceptional circumstances"
+  },
+  {
+   "id": "xclear",
+   "kind": "condition",
+   "at": "24|If you do not receive >> to you as above"
+  },
+  {
+   "id": "xnotposs",
+   "kind": "condition",
+   "at": "37|where this is not possible"
+  },
+  {
+   "id": "xapprop",
+   "kind": "condition",
+   "at": "38|if appropriate"
+  },
+  {
+   "id": "xdeath",
+   "kind": "condition",
+   "at": "46|in the event that your death >> qualifying injury"
+  },
+  {
+   "id": "xill",
+   "kind": "condition",
+   "at": "48|in the event that you join >> medically retired"
+  },
+  {
+   "id": "xdism",
+   "kind": "condition",
+   "at": "62|if the Prime Minister withdraws >> in the role"
+  },
+  {
+   "id": "xunless",
+   "kind": "exception",
+   "at": "63|unless your employment is terminated >> at common law"
+  },
+  {
+   "id": "xother",
+   "kind": "condition",
+   "at": "72|If your employment is terminated >> i, ii or iii"
+  },
+  {
+   "id": "xauto",
+   "kind": "condition",
+   "at": "75|If your employment automatically terminates >> ii or iii"
+  },
+  {
+   "id": "xreapp",
+   "kind": "condition",
+   "at": "76|should you be reappointed as a special adviser"
+  },
+  {
+   "id": "xcand",
+   "kind": "condition",
+   "at": "77|who have been publicly identified >> Northern Ireland Assembly"
+  },
+  {
+   "id": "xresign",
+   "kind": "condition",
+   "at": "77|who resign in these circumstances"
+  },
+  {
+   "id": "xfirst",
+   "kind": "condition",
+   "at": "80|If termination occurs >> year of service"
+  },
+  {
+   "id": "xunl83",
+   "kind": "exception",
+   "at": "83|unless you are covered >> paragraph 18a"
+  },
+  {
+   "id": "xceases",
+   "kind": "condition",
+   "at": "84|if [name of appointing minister] ceases >> general election"
+  },
+  {
+   "id": "xcodes",
+   "kind": "exception",
+   "at": "91|except for those aspects >> civil servants"
+  },
+  {
+   "id": "xoutside",
+   "kind": "condition",
+   "at": "92|If you wish to take part >> to be relevant"
+  },
+  {
+   "id": "xperm",
+   "kind": "condition",
+   "at": "97|Where permission to publish >> Cabinet Secretary"
+  },
+  {
+   "id": "xgriev",
+   "kind": "condition",
+   "at": "101|If you have any grievances >> adversely"
+  },
+  {
+   "id": "xunhappy",
+   "kind": "condition",
+   "at": "107|who is unhappy with the decision on their application"
+  },
+  {
+   "id": "xdg",
+   "kind": "condition",
+   "at": "107|In the case of special advisers >> and above"
+  },
+  {
+   "id": "xchanges",
+   "kind": "condition",
+   "at": "110|When changes to terms >> collective bargaining"
+  },
+  {
+   "id": "xifso",
+   "kind": "condition",
+   "at": "123|If so"
+  }
+ ],
+ "times": [
+  {
+   "id": "tdoc",
+   "kind": "date",
+   "role": "other",
+   "at": "2|July 2026"
+  },
+  {
+   "id": "tstart",
+   "kind": "date",
+   "role": "effective",
+   "at": "8|[...............]"
+  },
+  {
+   "id": "tprob",
+   "kind": "duration",
+   "role": "period",
+   "at": "20|4 months",
+   "unit": "month",
+   "value": "4"
+  },
+  {
+   "id": "tn6c",
+   "kind": "duration",
+   "role": "notice",
+   "at": "22|5 weeks",
+   "unit": "week",
+   "value": "5"
+  },
+  {
+   "id": "tclr",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "23|4 months",
+   "unit": "month",
+   "value": "4"
+  },
+  {
+   "id": "tclr2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "24|4 months",
+   "unit": "month",
+   "value": "4"
+  },
+  {
+   "id": "tn6e",
+   "kind": "duration",
+   "role": "notice",
+   "at": "24|5 weeks",
+   "unit": "week",
+   "value": "5"
+  },
+  {
+   "id": "twk",
+   "kind": "duration",
+   "role": "period",
+   "at": "27|5 day",
+   "unit": "day",
+   "value": "5"
+  },
+  {
+   "id": "thrs",
+   "kind": "duration",
+   "role": "period",
+   "at": "27|37 hours",
+   "unit": "hour",
+   "value": "37"
+  },
+  {
+   "id": "thrs2",
+   "kind": "duration",
+   "role": "period",
+   "at": "29|[...] hours",
+   "unit": "hour"
+  },
+  {
+   "id": "tal",
+   "kind": "duration",
+   "role": "period",
+   "at": "33|25 days",
+   "unit": "day",
+   "value": "25"
+  },
+  {
+   "id": "tal1",
+   "kind": "duration",
+   "role": "period",
+   "at": "33|one additional day",
+   "unit": "day",
+   "value": "1"
+  },
+  {
+   "id": "talmax",
+   "kind": "duration",
+   "role": "period",
+   "at": "33|30 days",
+   "unit": "day",
+   "value": "30"
+  },
+  {
+   "id": "talb",
+   "kind": "duration",
+   "role": "period",
+   "at": "35#1|[...] days",
+   "unit": "day"
+  },
+  {
+   "id": "talb2",
+   "kind": "duration",
+   "role": "period",
+   "at": "35|[...] additional days",
+   "unit": "day"
+  },
+  {
+   "id": "talb3",
+   "kind": "duration",
+   "role": "period",
+   "at": "35#2|[...] days",
+   "unit": "day"
+  },
+  {
+   "id": "tly1",
+   "kind": "date",
+   "role": "period",
+   "at": "36|1 September"
+  },
+  {
+   "id": "tly2",
+   "kind": "date",
+   "role": "period",
+   "at": "36|31 August"
+  },
+  {
+   "id": "tcarry",
+   "kind": "duration",
+   "role": "period",
+   "at": "38|10 days",
+   "unit": "day",
+   "value": "10"
+  },
+  {
+   "id": "tpriv",
+   "kind": "duration",
+   "role": "period",
+   "at": "40|one privilege day",
+   "unit": "day",
+   "value": "1"
+  },
+  {
+   "id": "tn3m",
+   "kind": "duration",
+   "role": "notice",
+   "at": "63|3 months",
+   "unit": "month",
+   "value": "3"
+  },
+  {
+   "id": "tn5w",
+   "kind": "duration",
+   "role": "notice",
+   "at": "71|5 weeks",
+   "unit": "week",
+   "value": "5"
+  },
+  {
+   "id": "ts3",
+   "kind": "duration",
+   "role": "period",
+   "at": "80|three months",
+   "unit": "month",
+   "value": "3"
+  },
+  {
+   "id": "ts1",
+   "kind": "duration",
+   "role": "period",
+   "at": "80|a month",
+   "unit": "month",
+   "value": "1"
+  },
+  {
+   "id": "ts6",
+   "kind": "duration",
+   "role": "period",
+   "at": "80|six months",
+   "unit": "month",
+   "value": "6"
+  },
+  {
+   "id": "te6a",
+   "kind": "duration",
+   "role": "period",
+   "at": "82|6 months",
+   "unit": "month",
+   "value": "6"
+  },
+  {
+   "id": "te6b",
+   "kind": "duration",
+   "role": "period",
+   "at": "83|6 months",
+   "unit": "month",
+   "value": "6"
+  },
+  {
+   "id": "ts3b",
+   "kind": "duration",
+   "role": "period",
+   "at": "84|3 months",
+   "unit": "month",
+   "value": "3"
+  },
+  {
+   "id": "ty2",
+   "kind": "duration",
+   "role": "period",
+   "at": "104|two years",
+   "unit": "year",
+   "value": "2"
+  },
+  {
+   "id": "ty1",
+   "kind": "duration",
+   "role": "period",
+   "at": "104|one year",
+   "unit": "year",
+   "value": "1"
+  },
+  {
+   "id": "twd20",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "106|20 working days",
+   "unit": "business_day",
+   "value": "20"
+  },
+  {
+   "id": "tsig1",
+   "kind": "date",
+   "role": "signature",
+   "at": "113|Date …………………….."
+  },
+  {
+   "id": "tsig2",
+   "kind": "date",
+   "role": "signature",
+   "at": "113|Date……………………………"
+  },
+  {
+   "id": "tsch25",
+   "kind": "duration",
+   "role": "period",
+   "at": "120|25 days",
+   "unit": "day",
+   "value": "25"
+  },
+  {
+   "id": "tsch1d",
+   "kind": "duration",
+   "role": "period",
+   "at": "120|one additional day",
+   "unit": "day",
+   "value": "1"
+  },
+  {
+   "id": "tt1",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#1|1 year",
+   "unit": "year",
+   "value": "1"
+  },
+  {
+   "id": "tt25",
+   "kind": "duration",
+   "role": "period",
+   "at": "121|25 days",
+   "unit": "day",
+   "value": "25"
+  },
+  {
+   "id": "tt1b",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#2|1 year",
+   "unit": "year",
+   "value": "1"
+  },
+  {
+   "id": "tt2",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#1|2 years",
+   "unit": "year",
+   "value": "2"
+  },
+  {
+   "id": "tt26",
+   "kind": "duration",
+   "role": "period",
+   "at": "121|26 days",
+   "unit": "day",
+   "value": "26"
+  },
+  {
+   "id": "tt2b",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#2|2 years",
+   "unit": "year",
+   "value": "2"
+  },
+  {
+   "id": "tt3",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#1|3 years",
+   "unit": "year",
+   "value": "3"
+  },
+  {
+   "id": "tt27",
+   "kind": "duration",
+   "role": "period",
+   "at": "121|27 days",
+   "unit": "day",
+   "value": "27"
+  },
+  {
+   "id": "tt3b",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#2|3 years",
+   "unit": "year",
+   "value": "3"
+  },
+  {
+   "id": "tt4",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#1|4 years",
+   "unit": "year",
+   "value": "4"
+  },
+  {
+   "id": "tt28",
+   "kind": "duration",
+   "role": "period",
+   "at": "121|28 days",
+   "unit": "day",
+   "value": "28"
+  },
+  {
+   "id": "tt4b",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#2|4 years",
+   "unit": "year",
+   "value": "4"
+  },
+  {
+   "id": "tt5",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#1|5 years",
+   "unit": "year",
+   "value": "5"
+  },
+  {
+   "id": "tt29",
+   "kind": "duration",
+   "role": "period",
+   "at": "121|29 days",
+   "unit": "day",
+   "value": "29"
+  },
+  {
+   "id": "tt5b",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#2|5 years",
+   "unit": "year",
+   "value": "5"
+  },
+  {
+   "id": "tt30",
+   "kind": "duration",
+   "role": "period",
+   "at": "121|30 days",
+   "unit": "day",
+   "value": "30"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "lmon",
+   "relation": "during",
+   "at": "21|During the probationary period"
+  },
+  {
+   "id": "lprob",
+   "relation": "during",
+   "at": "22|during the probationary period"
+  },
+  {
+   "id": "ln6c",
+   "relation": "at_least_before",
+   "at": "22|with 5 weeks’ notice",
+   "times": [
+    "tn6c"
+   ]
+  },
+  {
+   "id": "lclr",
+   "relation": "within",
+   "at": "24|within 4 months >> as above",
+   "times": [
+    "tclr2"
+   ],
+   "anchor": "24|commencement of your appointment"
+  },
+  {
+   "id": "ln6e",
+   "relation": "at_least_before",
+   "at": "24|with 5 weeks’ written notice",
+   "times": [
+    "tn6e"
+   ]
+  },
+  {
+   "id": "ln3m",
+   "relation": "at_least_before",
+   "at": "63|not less than 3 months’ notice",
+   "times": [
+    "tn3m"
+   ]
+  },
+  {
+   "id": "ln5w",
+   "relation": "at_least_before",
+   "at": "71|not less than 5 weeks’ notice",
+   "times": [
+    "tn5w"
+   ]
+  },
+  {
+   "id": "lcamp",
+   "relation": "on",
+   "at": "77|at the start of the short campaign period ahead of the election",
+   "anchor": "77|start of the short campaign period"
+  },
+  {
+   "id": "lwhile",
+   "relation": "during",
+   "at": "94|while in Crown employment"
+  },
+  {
+   "id": "lafter",
+   "relation": "after",
+   "at": "94|After leaving Crown employment",
+   "anchor": "94|leaving Crown employment"
+  },
+  {
+   "id": "lbef",
+   "relation": "before",
+   "at": "94|before publishing any such memoirs or books",
+   "anchor": "94|publishing any such memoirs or books"
+  },
+  {
+   "id": "lgood",
+   "relation": "before",
+   "at": "95|in good time in advance of publication",
+   "anchor": "95|publication"
+  },
+  {
+   "id": "ly2",
+   "relation": "during",
+   "at": "104|for two years after leaving the Civil Service",
+   "times": [
+    "ty2"
+   ],
+   "anchor": "104|leaving the Civil Service"
+  },
+  {
+   "id": "ly1",
+   "relation": "during",
+   "at": "104|for one year",
+   "times": [
+    "ty1"
+   ]
+  },
+  {
+   "id": "lwd",
+   "relation": "within",
+   "at": "106|20 working days",
+   "times": [
+    "twd20"
+   ]
+  }
+ ],
+ "amounts": [
+  {
+   "id": "asal",
+   "kind": "fixed",
+   "role": "salary",
+   "at": "15|£[...............]",
+   "currency": "GBP",
+   "per": "year"
+  },
+  {
+   "id": "apro",
+   "kind": "formula",
+   "role": "leave pay",
+   "at": "37|on a pro rata basis"
+  },
+  {
+   "id": "apil",
+   "kind": "formula",
+   "role": "pay in lieu",
+   "at": "73|equal to the basic salary >> National Insurance contributions"
+  },
+  {
+   "id": "arep",
+   "kind": "formula",
+   "role": "repayment",
+   "at": "76|your severance pay less >> a fresh contract"
+  },
+  {
+   "id": "as3",
+   "kind": "formula",
+   "role": "severance",
+   "at": "80|three months’ pay"
+  },
+  {
+   "id": "as1",
+   "kind": "rate",
+   "role": "severance",
+   "at": "80|a month’s pay",
+   "per": "year"
+  },
+  {
+   "id": "as6",
+   "kind": "cap",
+   "role": "severance cap",
+   "at": "80|six months’ pay"
+  },
+  {
+   "id": "aeq",
+   "kind": "formula",
+   "role": "severance",
+   "at": "84|equivalent to the amount of salary >> dissolution of Parliament"
+  },
+  {
+   "id": "as3b",
+   "kind": "cap",
+   "role": "severance cap",
+   "at": "84|3 months’ pay"
+  }
+ ],
+ "norms": [
+  {
+   "id": "ncode",
+   "type": "obligation",
+   "action": "11|carry out your duties in accordance with the Code of Conduct for Special Advisers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "11|will"
+  },
+  {
+   "id": "npay",
+   "type": "obligation",
+   "action": "15|be paid monthly in arrears by credit transfer to your bank or building society",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "15|will",
+   "amounts": [
+    "asal"
+   ]
+  },
+  {
+   "id": "nrev",
+   "type": "obligation",
+   "action": "16|be reviewed annually",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "16#2|will"
+  },
+  {
+   "id": "nperf",
+   "type": "obligation",
+   "action": "18|a consistently high standard of performance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "18|requires"
+  },
+  {
+   "id": "nappr",
+   "type": "obligation",
+   "action": "18|be subject to regular appraisal >> Chief of Staff",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "18|will"
+  },
+  {
+   "id": "nconf",
+   "type": "obligation",
+   "action": "21|be confirmed at the end of this period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "21#1|will",
+   "conditions": [
+    "xprov"
+   ]
+  },
+  {
+   "id": "nmonit",
+   "type": "obligation",
+   "action": "21|be monitored",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "21#2|will",
+   "deadlines": [
+    "lmon"
+   ]
+  },
+  {
+   "id": "ntermp",
+   "type": "right",
+   "action": "22#1|be terminated",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "22#1|may",
+   "deadlines": [
+    "lprob",
+    "ln6c"
+   ]
+  },
+  {
+   "id": "next",
+   "type": "right",
+   "action": "22|be extended",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "22#2|may",
+   "conditions": [
+    "xexc"
+   ]
+  },
+  {
+   "id": "nterm6e",
+   "type": "right",
+   "action": "24|be terminated",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "24|may",
+   "conditions": [
+    "xclear"
+   ],
+   "deadlines": [
+    "lclr",
+    "ln6e"
+   ]
+  },
+  {
+   "id": "nhrs",
+   "type": "obligation",
+   "action": "27|work a minimum >> excluding breaks",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "27|are required to"
+  },
+  {
+   "id": "nhrs2",
+   "type": "obligation",
+   "action": "29|work a minimum of [...] hours a week, excluding breaks",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "29|are required to"
+  },
+  {
+   "id": "nadd",
+   "type": "obligation",
+   "action": "30|work such additional hours >> your duties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "30|will be required to"
+  },
+  {
+   "id": "not",
+   "type": "exemption",
+   "action": "31|the payment of any overtime",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "31|are not entitled to"
+  },
+  {
+   "id": "nal",
+   "type": "right",
+   "action": "33|annual leave allowance is 25 days >> maximum of 30 days",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "nal2",
+   "type": "right",
+   "action": "35|annual leave allowance is [...] days >> maximum of [...] days",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "nuse",
+   "type": "right",
+   "action": "37|be required to use any remaining holiday entitlement during any notice period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "37|may"
+  },
+  {
+   "id": "nclaim",
+   "type": "right",
+   "action": "37|claim payment on a pro rata basis >> leave entitlement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "37|will be able to",
+   "conditions": [
+    "xnotposs"
+   ],
+   "amounts": [
+    "apro"
+   ]
+  },
+  {
+   "id": "ncarry",
+   "type": "right",
+   "action": "38|also claim payment for up to 10 days’ unused holiday >> previous year",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "38|may",
+   "conditions": [
+    "xapprop"
+   ]
+  },
+  {
+   "id": "nhol",
+   "type": "right",
+   "action": "40|all public holidays and to one privilege day in addition to your annual leave allowance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "40|are entitled to"
+  },
+  {
+   "id": "nholpay",
+   "type": "obligation",
+   "action": "40|be paid for each day",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "40|will"
+  },
+  {
+   "id": "npens",
+   "type": "right",
+   "action": "44|be a member of the Civil Service pension arrangements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "44|are eligible to"
+  },
+  {
+   "id": "ninjury",
+   "type": "right",
+   "action": "46|be covered by the provisions of the Civil Service Injury Benefit Scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "46|will",
+   "conditions": [
+    "xdeath"
+   ]
+  },
+  {
+   "id": "ncomp",
+   "type": "exemption",
+   "action": "47|be covered during your appointment >> Compensation Scheme",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "47|will not"
+  },
+  {
+   "id": "nillh",
+   "type": "right",
+   "action": "48|the ill health retirement benefits provided by the relevant pension arrangement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "48|will be entitled to",
+   "conditions": [
+    "xill"
+   ]
+  },
+  {
+   "id": "nplace",
+   "type": "right",
+   "action": "54|be required to work at any place >> your home",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "54|may"
+  },
+  {
+   "id": "ntrain",
+   "type": "obligation",
+   "action": "57|complete all mandatory training required by your department",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "57|must"
+  },
+  {
+   "id": "ntrainpay",
+   "type": "obligation",
+   "action": "57|be paid for",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "57|will"
+  },
+  {
+   "id": "ncourses",
+   "type": "right",
+   "action": "58|take part in various training courses >> in-house",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "58|are entitled to"
+  },
+  {
+   "id": "nbenef",
+   "type": "exemption",
+   "action": "60|any other benefits during your employment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "60|are not entitled to"
+  },
+  {
+   "id": "nnonot",
+   "type": "exemption",
+   "action": "62|a period of notice terminating your employment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "62|are not entitled to"
+  },
+  {
+   "id": "ndism",
+   "type": "right",
+   "action": "62|be dismissed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "62#2|will",
+   "conditions": [
+    "xdism"
+   ]
+  },
+  {
+   "id": "nnotice",
+   "type": "obligation",
+   "action": "63|normally be given not less than 3 months’ notice in writing terminating your employment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "63|will",
+   "conditions": [
+    "xunless"
+   ],
+   "deadlines": [
+    "ln3m"
+   ]
+  },
+  {
+   "id": "nresig",
+   "type": "right",
+   "action": "71|terminate your employment >> Chief of Staff",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p5"
+   ],
+   "trigger": "71|may",
+   "deadlines": [
+    "ln5w"
+   ]
+  },
+  {
+   "id": "npil",
+   "type": "right",
+   "action": "72|make a payment in lieu of notice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "72|may",
+   "conditions": [
+    "xother"
+   ],
+   "amounts": [
+    "apil"
+   ]
+  },
+  {
+   "id": "nsev",
+   "type": "right",
+   "action": "75|a severance payment calculated in accordance with paragraph 18c",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "75|are entitled to",
+   "conditions": [
+    "xauto"
+   ],
+   "amounts": [
+    "as3",
+    "as1",
+    "as6",
+    "aeq",
+    "as3b"
+   ]
+  },
+  {
+   "id": "nrepay",
+   "type": "obligation",
+   "action": "76|repay your severance pay >> a fresh contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "76|will",
+   "conditions": [
+    "xreapp"
+   ],
+   "amounts": [
+    "arep"
+   ]
+  },
+  {
+   "id": "nmustres",
+   "type": "obligation",
+   "action": "77#1|resign",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "77|must",
+   "conditions": [
+    "xcand"
+   ],
+   "deadlines": [
+    "lcamp"
+   ]
+  },
+  {
+   "id": "nnosev",
+   "type": "exemption",
+   "action": "77|receive a severance payment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "77|are not entitled to",
+   "conditions": [
+    "xresign"
+   ]
+  },
+  {
+   "id": "nrec3",
+   "type": "obligation",
+   "action": "80|receive three months’ pay",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "80#1|will",
+   "conditions": [
+    "xfirst"
+   ],
+   "amounts": [
+    "as3"
+   ]
+  },
+  {
+   "id": "nrec1",
+   "type": "obligation",
+   "action": "80|receive a month’s pay for each additional completed year >> six months’ pay",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "80#2|will",
+   "amounts": [
+    "as1",
+    "as6"
+   ]
+  },
+  {
+   "id": "nnosev6",
+   "type": "exemption",
+   "action": "83|be entitled to any severance pay",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "83|will not",
+   "conditions": [
+    "xunl83"
+   ]
+  },
+  {
+   "id": "nrecdis",
+   "type": "obligation",
+   "action": "84|receive severance pay equivalent >> 3 months’ pay",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "84|will",
+   "conditions": [
+    "xceases"
+   ],
+   "amounts": [
+    "aeq",
+    "as3b"
+   ]
+  },
+  {
+   "id": "nloyal",
+   "type": "obligation",
+   "action": "87|duties of confidentiality and loyal service to the Crown",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "87|owe"
+  },
+  {
+   "id": "ncare",
+   "type": "obligation",
+   "action": "87|exercise care in the use of information acquired in the course of your official duties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "87|are required to"
+  },
+  {
+   "id": "nprotect",
+   "type": "obligation",
+   "action": "87|protect information which is held in confidence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "87|are required to"
+  },
+  {
+   "id": "nosa",
+   "type": "obligation",
+   "action": "89|the Official Secrets Act 1989",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "89|are also subject to"
+  },
+  {
+   "id": "nhandbk",
+   "type": "obligation",
+   "action": "90|abide by the conduct provisions >> gifts or hospitality",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "90|are required to"
+  },
+  {
+   "id": "nconduct",
+   "type": "obligation",
+   "action": "91|conduct yourself in accordance >> Civil Service Code",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "91|are required to",
+   "conditions": [
+    "xcodes"
+   ]
+  },
+  {
+   "id": "nseek",
+   "type": "obligation",
+   "action": "92|seek permission from your appointing minister >> Chief of Staff",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p7",
+    "p5"
+   ],
+   "trigger": "92|must",
+   "conditions": [
+    "xoutside"
+   ]
+  },
+  {
+   "id": "nmemrules",
+   "type": "obligation",
+   "action": "93|comply with the rules on the publication >> Management Code",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "93|must"
+  },
+  {
+   "id": "nnopub",
+   "type": "prohibition",
+   "action": "94|publish or broadcast personal memoirs reflecting your experience in government",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "94|must not",
+   "deadlines": [
+    "lwhile"
+   ]
+  },
+  {
+   "id": "nnocommit",
+   "type": "prohibition",
+   "action": "94|enter into commitments to do so",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "94|must not",
+   "deadlines": [
+    "lwhile"
+   ]
+  },
+  {
+   "id": "ncabperm",
+   "type": "obligation",
+   "action": "94|the permission of the Cabinet Secretary must be obtained",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "trigger": "94#2|must",
+   "deadlines": [
+    "lafter",
+    "lbef"
+   ]
+  },
+  {
+   "id": "nsubmit",
+   "type": "obligation",
+   "action": "95|submit any draft manuscripts for comment to the Cabinet Secretary",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "trigger": "95|must",
+   "deadlines": [
+    "lgood"
+   ]
+  },
+  {
+   "id": "nreassign",
+   "type": "obligation",
+   "action": "97|reassign copyright in the relevant part of the work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "97|will",
+   "conditions": [
+    "xperm"
+   ]
+  },
+  {
+   "id": "ndisc",
+   "type": "obligation",
+   "action": "100|responsibility for disciplinary matters",
+   "bearers": [
+    "p3",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "100|rests with"
+  },
+  {
+   "id": "ngriev",
+   "type": "obligation",
+   "action": "101|bring this to the attention >> in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "101|must",
+   "conditions": [
+    "xgriev"
+   ]
+  },
+  {
+   "id": "napply",
+   "type": "obligation",
+   "action": "103|submit an application to the Head >> leaving the Civil Service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "trigger": "103|are required to",
+   "deadlines": [
+    "ly2",
+    "ly1"
+   ]
+  },
+  {
+   "id": "nrefer",
+   "type": "obligation",
+   "action": "105|referred to the Civil Service Commission",
+   "bearers": [],
+   "counterparties": [],
+   "note": "passive; who refers is not said",
+   "trigger": "105#1|are"
+  },
+  {
+   "id": "ndec1",
+   "type": "obligation",
+   "action": "105|Decisions on these applications are taken >> Commission’s advice",
+   "bearers": [
+    "p8"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "lwd"
+   ]
+  },
+  {
+   "id": "ndec2",
+   "type": "obligation",
+   "action": "106|makes the decision on the application",
+   "bearers": [
+    "p8"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "nappeal",
+   "type": "right",
+   "action": "107|appeal to the Lead Non- Executive Director of their former Department",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "trigger": "107|may",
+   "conditions": [
+    "xunhappy"
+   ]
+  },
+  {
+   "id": "npublish",
+   "type": "obligation",
+   "action": "107|be published",
+   "bearers": [],
+   "counterparties": [],
+   "note": "who publishes is not said",
+   "trigger": "107|will",
+   "conditions": [
+    "xdg"
+   ]
+  },
+  {
+   "id": "nnotify",
+   "type": "obligation",
+   "action": "110|be notified of any such changes >> Special Advisers intranet",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "110#2|will",
+   "conditions": [
+    "xchanges"
+   ]
+  },
+  {
+   "id": "nschal",
+   "type": "right",
+   "action": "120|25 days annual leave plus one additional day accrued as per the table below",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "120|will be entitled to"
+  },
+  {
+   "id": "nworkph",
+   "type": "right",
+   "action": "123|be required to work on a public holiday or privilege day",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "123|may"
+  },
+  {
+   "id": "nlieu",
+   "type": "right",
+   "action": "123|time off in lieu",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "123|are entitled to",
+   "conditions": [
+    "xifso"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "33|attached Schedule 1",
+   "targets": [
+    "cSchedule 1"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "35|attached Schedule 1",
+   "targets": [
+    "cSchedule 1"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "40|attached Schedule 1",
+   "targets": [
+    "cSchedule 1"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "112|attached Schedule 1",
+   "targets": [
+    "cSchedule 1"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "63|paragraph 17b",
+   "targets": [
+    "c17b"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "68|paragraph 17b(iii)",
+   "targets": [
+    "c17b.iii"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "72|paragraph 17b i, ii or iii",
+   "targets": [
+    "c17b.i",
+    "c17b.ii",
+    "c17b.iii"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "75|paragraph 17b i, ii or iii",
+   "targets": [
+    "c17b.i",
+    "c17b.ii",
+    "c17b.iii"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "75|paragraph 18c",
+   "targets": [
+    "c18c"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "83|paragraph 18a",
+   "targets": [
+    "c18a"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "85|paragraph 18a",
+   "targets": [
+    "c18a"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "98|section 4.2 of the Civil Service Management Code",
+   "external": true
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "ntermp",
+   "at": "22|If you do not meet the required standards",
+   "duty": "nperf"
+  }
+ ],
+ "end": "113#1|Signed",
+ "notes": "Contract is written to 'you' (the Employee); 'we' is the Crown. 'Special advisers ...' duties are put on the Employee."
+}

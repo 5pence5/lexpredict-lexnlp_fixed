@@ -10,5 +10,22 @@
   "x3",
   "x4"
  ],
- "disputed": {}
+ "disputed": {
+  "n32": {
+   "why": "Later readers split on amounts: Rate Factor is \"To be mutually agreed\", a label without any stated sum / rate factor is \"to be mutually agreed\", no rate stated / Rate Factor is an Economic Term left open, but only a label with no figure or blank",
+   "should": "\"$14,500,000.00\" [31]"
+  },
+  "n36": {
+   "why": "Later readers split on bearers: General Electric is the one who \"will also require\"; requirer holds the right LATER / \"General Electric Capital Corporation will also require\": its own right / Company must supply the documents; like \"expects X to\", obligation of X LATER",
+   "should": "General Electric Capital Corporation"
+  },
+  "n37": {
+   "why": "Later readers split on bearers: instructions address the Company as agent; Supplier is not bound by them / the invoices are the Supplier's, so Supplier marks them",
+   "should": "Duckwall-Alco Stores, Inc."
+  },
+  "n38": {
+   "why": "Later readers split on bearers: instructions address the Company as agent; Supplier is not bound by them / Supplier issues and mails the invoices",
+   "should": "Duckwall-Alco Stores, Inc."
+  }
+ }
 }

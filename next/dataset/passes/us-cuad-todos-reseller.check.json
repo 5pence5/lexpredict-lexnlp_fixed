@@ -1,0 +1,39 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 279,
+ "not_shown": [
+  "a7",
+  "d12",
+  "d15",
+  "l17",
+  "l28",
+  "n14",
+  "n29",
+  "n37",
+  "n41",
+  "n6",
+  "n74",
+  "n76",
+  "n85",
+  "p1",
+  "r13",
+  "t13",
+  "t5",
+  "tarb",
+  "tbook",
+  "tins",
+  "tqr",
+  "tship"
+ ],
+ "disputed": {
+  "n39": {
+   "why": "The text says \"Todos's relationship manager shall meet with Todo\"; reading it as the Reseller's manager corrects an apparent slip.",
+   "should": "p1 as printed, or p2 with a note"
+  },
+  "n40": {
+   "why": "Same sentence: the status report is printed as the duty of \"Todos's relationship manager\".",
+   "should": "p1 as printed, or p2 with a note"
+  }
+ }
+}

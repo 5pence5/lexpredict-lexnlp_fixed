@@ -568,7 +568,8 @@
    "aliases": [
     "Authority"
    ],
-   "at": "6|Secretary of State for the Home Department"
+   "at": "6|Secretary of State for the Home Department",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -581,7 +582,8 @@
     "Supplier"
    ],
    "at": "14|Consultant",
-   "note": "Template: name comes from the Purchase Order, and may be a person or firm. 'Contractor' (7.7) and 'Supplier' (14.3) are slips for the Consultant."
+   "note": "Template: name comes from the Purchase Order, and may be a person or firm. 'Contractor' (7.7) and 'Supplier' (14.3) are slips for the Consultant.",
+   "standing": "contracting"
   }
  ],
  "definitions": [

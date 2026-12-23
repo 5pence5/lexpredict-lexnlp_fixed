@@ -82,6 +82,11 @@ class MoneyTerm:
     bound: str = "exact"
 
 
+@dataclass(frozen=True)
+class EventTime:
+    relation: str
+
+
 MADE = Provenance("test", "1", "rule", "en", "text")
 
 
@@ -410,6 +415,38 @@ Buyer 0.5% of the Price for each week of delay, up to 5% of the Price.
 def test_a_rate_is_never_given_the_wrong_unit(each, kind, per):
     amount = only(money(MoneyTerm(Const(Quantity(Decimal(50), "GBP", each)))).facts().amounts)
     assert (amount.kind, amount.value, amount.per) == (kind, "50", per)
+
+
+def test_a_time_set_by_an_event_alone_is_a_deadline():
+    b = Builder("The Seller shall insure the goods until the Closing. Rain falls during the Term.")
+    b.add("obligation", "The Seller shall insure the goods until the Closing", action="insure")
+    b.add("period.event", "until the Closing", EventTime("until"), trigger="the Closing")
+    b.add("period.event", "during the Term", EventTime("during"), trigger="the Term")
+    facts = b.facts()
+    assert [(d.relation, facts.text[slice(*d.trigger)]) for d in facts.deadlines] == [
+        ("during", "the Closing")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("named", "kept"), [("the Lease Commencement Date", True), ("the Lease", False)]
+)
+def test_a_term_inside_a_longer_name_does_not_hide_a_deadline(named, kept):
+    meaning = '"Lease" means the lease made on 1 May 2026'
+    b = Builder(f"{meaning}. The Buyer shall pay by {named}.")
+    term = b.add("term.definition", "Lease", Named("Lease"), meaning=meaning)
+    b.add("date", "1 May 2026", DateValue(2026, 5, 1))
+    b.link("term.refers_to", b.add("term.use", "the Lease"), term)
+    b.add("deadline", f"by {named}", DeadlineRule("by", "max", None), trigger=named)
+    b.add("obligation", f"The Buyer shall pay by {named}", action="pay")
+    assert (f"by {named}" in [b.text[d.start : d.end] for d in b.facts().deadlines]) is kept
+
+
+def test_an_event_just_before_a_duty_is_kept():
+    b = Builder("Until the Closing, the Seller shall insure the goods.")
+    b.add("obligation", "the Seller shall insure the goods", action="insure the goods")
+    b.add("period.event", "Until the Closing", EventTime("until"), trigger="the Closing")
+    assert only(b.facts().deadlines).relation == "during"
 
 
 def test_two_duties_may_give_the_same_date_in_longer_and_shorter_words():

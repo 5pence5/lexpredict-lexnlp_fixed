@@ -1,0 +1,35 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 183,
+ "not_shown": [
+  "l7",
+  "n26",
+  "n39",
+  "n48",
+  "n51",
+  "n57",
+  "n58",
+  "n6",
+  "n64",
+  "n71",
+  "n74",
+  "r6",
+  "r7",
+  "x14"
+ ],
+ "disputed": {
+  "n91": {
+   "why": "'to mow all or part of the Property for hay' reads as a permitted use ('the exercise of such rights') as much as a duty.",
+   "should": "right"
+  },
+  "n28": {
+   "why": "Later readers split on bearers: keys are lodged with the Licensor, so the Licensor returns them / Passive \"shall be returned\"; padlocks make the returner unclear, so leave empty.",
+   "should": "HOMES AND COMMUNITIES AGENCY"
+  },
+  "n36": {
+   "why": "Later readers split on conditions: clause (iv) permits spreading manure, not cultivation or drainage; exception goes with the fertiliser limb / Exception points to (iv), which concerns manures and weeds, not cultivations or drainage. / Exception closes the whole \"not to undertake nor use\" sentence, so covers both limbs",
+   "should": "(none)"
+  }
+ }
+}

@@ -143,7 +143,8 @@
     "Owner",
     "MARTIN OPERATING PARTNERSHIP L.P."
    ],
-   "at": "3|Martin Operating Partnership L.P."
+   "at": "3|Martin Operating Partnership L.P.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -155,7 +156,8 @@
     "CHARTERER",
     "MIDSTREAM FUEL SERVICE LLC"
    ],
-   "at": "3|Midstream Fuel Service LLC"
+   "at": "3|Midstream Fuel Service LLC",
+   "standing": "contracting"
   }
  ],
  "definitions": [

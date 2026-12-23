@@ -1,0 +1,699 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "PROMISE TO PAY",
+   "at": "9|1. PROMISE TO PAY"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "DEFINITIONS",
+   "at": "10|2. DEFINITIONS"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "PAYMENT TERMS",
+   "at": "16|3. PAYMENT TERMS"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "DEFAULT",
+   "at": "17|4. DEFAULT"
+  },
+  {
+   "id": "c4.A",
+   "label": "4.A",
+   "parent": "c4",
+   "at": "19|A. Fails"
+  },
+  {
+   "id": "c4.B",
+   "label": "4.B",
+   "parent": "c4",
+   "at": "20|B. Defaults"
+  },
+  {
+   "id": "c4.C",
+   "label": "4.C",
+   "parent": "c4",
+   "at": "21|C. Does"
+  },
+  {
+   "id": "c4.D",
+   "label": "4.D",
+   "parent": "c4",
+   "at": "22|D. Does"
+  },
+  {
+   "id": "c4.E",
+   "label": "4.E",
+   "parent": "c4",
+   "at": "23|E. Makes"
+  },
+  {
+   "id": "c4.F",
+   "label": "4.F",
+   "parent": "c4",
+   "at": "24|F. Defaults"
+  },
+  {
+   "id": "c4.G",
+   "label": "4.G",
+   "parent": "c4",
+   "at": "25|G. Fails"
+  },
+  {
+   "id": "c4.H",
+   "label": "4.H",
+   "parent": "c4",
+   "at": "26|H. Becomes"
+  },
+  {
+   "id": "c4.I",
+   "label": "4.I",
+   "parent": "c4",
+   "at": "27|I. Has"
+  },
+  {
+   "id": "c4.J",
+   "label": "4.J",
+   "parent": "c4",
+   "at": "28|J. Makes"
+  },
+  {
+   "id": "c4.K",
+   "label": "4.K",
+   "parent": "c4",
+   "at": "29|K. Has"
+  },
+  {
+   "id": "c4.L",
+   "label": "4.L",
+   "parent": "c4",
+   "at": "30|L. Reorganizes"
+  },
+  {
+   "id": "c4.M",
+   "label": "4.M",
+   "parent": "c4",
+   "at": "31|M. Becomes"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "LENDER’S RIGHTS IF THERE IS A DEFAULT",
+   "at": "32|5. LENDER’S RIGHTS"
+  },
+  {
+   "id": "c5.A",
+   "label": "5.A",
+   "parent": "c5",
+   "at": "34|A. Require"
+  },
+  {
+   "id": "c5.B",
+   "label": "5.B",
+   "parent": "c5",
+   "at": "35|B. Collect"
+  },
+  {
+   "id": "c5.C",
+   "label": "5.C",
+   "parent": "c5",
+   "at": "36|C. File"
+  },
+  {
+   "id": "c5.D",
+   "label": "5.D",
+   "parent": "c5",
+   "at": "37|D. Take"
+  },
+  {
+   "id": "c5.E",
+   "label": "5.E",
+   "parent": "c5",
+   "at": "38|E. Sell"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "LENDER’S GENERAL POWERS",
+   "at": "39|6. LENDER’S GENERAL"
+  },
+  {
+   "id": "c6.A",
+   "label": "6.A",
+   "parent": "c6",
+   "at": "41|A. Bid"
+  },
+  {
+   "id": "c6.B",
+   "label": "6.B",
+   "parent": "c6",
+   "at": "42|B. Incur"
+  },
+  {
+   "id": "c6.C",
+   "label": "6.C",
+   "parent": "c6",
+   "at": "44|C. Release"
+  },
+  {
+   "id": "c6.D",
+   "label": "6.D",
+   "parent": "c6",
+   "at": "45|D. Compromise"
+  },
+  {
+   "id": "c6.E",
+   "label": "6.E",
+   "parent": "c6",
+   "at": "46|E. Take"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "WHEN FEDERAL LAW APPLIES",
+   "at": "47|7. WHEN"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": "50|8. SUCCESSORS"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "GENERAL PROVISIONS",
+   "at": "52|9. GENERAL"
+  },
+  {
+   "id": "c9.A",
+   "label": "9.A",
+   "parent": "c9",
+   "at": "53|A. All"
+  },
+  {
+   "id": "c9.B",
+   "label": "9.B",
+   "parent": "c9",
+   "at": "54|B. Borrower"
+  },
+  {
+   "id": "c9.C",
+   "label": "9.C",
+   "parent": "c9",
+   "at": "55|C. Borrower"
+  },
+  {
+   "id": "c9.D",
+   "label": "9.D",
+   "parent": "c9",
+   "at": "56|D. Lender"
+  },
+  {
+   "id": "c9.E",
+   "label": "9.E",
+   "parent": "c9",
+   "at": "57|E. Borrower"
+  },
+  {
+   "id": "c9.F",
+   "label": "9.F",
+   "parent": "c9",
+   "at": "58|F. If"
+  },
+  {
+   "id": "c9.G",
+   "label": "9.G",
+   "parent": "c9",
+   "at": "59|G. To"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "STATE-SPECIFIC PROVISIONS",
+   "at": "60|10. STATE"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "BORROWER’S NAME(S) AND SIGNATURE(S)",
+   "at": "61|11. BORROWER’S"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Borrower",
+   "kind": "other",
+   "role": "Borrower",
+   "aliases": [
+    "BORROWER"
+   ],
+   "at": "6|Borrower",
+   "note": "Template; may be an individual or an entity."
+  },
+  {
+   "id": "p2",
+   "name": "Operating Company",
+   "kind": "company",
+   "role": "Operating Company",
+   "at": "7|Operating Company"
+  },
+  {
+   "id": "p3",
+   "name": "Lender",
+   "kind": "company",
+   "role": "Lender",
+   "aliases": [
+    "LENDER"
+   ],
+   "at": "8|Lender"
+  },
+  {
+   "id": "p4",
+   "name": "Small Business Administration",
+   "kind": "public_body",
+   "role": "SBA",
+   "aliases": [
+    "SBA"
+   ],
+   "at": "15|Small Business Administration",
+   "not_in": [
+    "SBA Loan"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Guarantor",
+   "kind": "class",
+   "role": "Guarantor",
+   "at": "12|Guarantor"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "11|Collateral",
+   "meaning": "11|any property >> guarantee of this Note"
+  },
+  {
+   "id": "d2",
+   "term": "12|Guarantor",
+   "meaning": "12|each person or entity >> payment of this Note",
+   "party": "p5"
+  },
+  {
+   "id": "d3",
+   "term": "13|Loan",
+   "meaning": "13|the loan evidenced by this Note"
+  },
+  {
+   "id": "d4",
+   "term": "14|Loan Documents",
+   "meaning": "14|the documents related >> pledges collateral"
+  },
+  {
+   "id": "d5",
+   "term": "15|SBA",
+   "meaning": "15|the Small Business Administration",
+   "party": "p4"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "32|IF THERE IS A DEFAULT",
+   "note": "Stated only in the clause heading."
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "43|If Lender incurs such expenses"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "3|Date",
+   "note": "Blank in the form."
+  }
+ ],
+ "deadlines": [],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": "4|Loan Amount",
+   "note": "Heading of a blank field."
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "role": "interest",
+   "at": "5|Interest Rate",
+   "note": "Heading of a blank field."
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": "9#1|_ >> Dollars",
+   "note": "Blank in the form."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "9|promises to",
+   "action": "9|pay to the order of Lender >> required by this Note",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16|must",
+   "action": "16|make all payments at the place Lender designates",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "34|Require immediate payment of all amounts owing under this Note",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "35|Collect all amounts owing from any Borrower or Guarantor",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p5"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "36|File suit and obtain judgment",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "37|Take possession of any Collateral",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "38|Sell, lease >> without advertisement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "40|may",
+   "action": "41|Bid on or buy >> any price it chooses",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "40|may",
+   "action": "42|Incur expenses >> dispose of the Collateral",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|demand immediate repayment >> principal balance",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "40|may",
+   "action": "44|Release anyone obligated to pay this Note",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "40|may",
+   "action": "45|Compromise, release >> any of the Collateral",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "40|may",
+   "action": "46|Take any action >> owing on this Note",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|use state or local procedures >> other purposes",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "49|may not",
+   "action": "49|claim or assert against SBA >> preempt federal law",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "55|must",
+   "action": "55|sign all documents >> liens on Collateral",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "56#1|may",
+   "action": "56|exercise any of its rights >> order it chooses",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "56#2|may",
+   "action": "56|delay or forgo enforcing any of its rights",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "57|may not",
+   "action": "57|use an oral statement >> terms of this Note",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  }
+ ],
+ "references": [],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n3",
+   "at": "18|if Borrower does not make a payment when due under this Note"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n4",
+   "at": "18|if Borrower does not make a payment when due under this Note"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n5",
+   "at": "18|if Borrower does not make a payment when due under this Note"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n6",
+   "at": "18|if Borrower does not make a payment when due under this Note"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n7",
+   "at": "18|if Borrower does not make a payment when due under this Note"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n3",
+   "at": "19|Fails to do anything required by this Note and other Loan Documents"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n4",
+   "at": "19|Fails to do anything required by this Note and other Loan Documents"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "norm": "n5",
+   "at": "19|Fails to do anything required by this Note and other Loan Documents"
+  },
+  {
+   "id": "q9",
+   "scope": "agreement",
+   "norm": "n6",
+   "at": "19|Fails to do anything required by this Note and other Loan Documents"
+  },
+  {
+   "id": "q10",
+   "scope": "agreement",
+   "norm": "n7",
+   "at": "19|Fails to do anything required by this Note and other Loan Documents"
+  }
+ ],
+ "end": "62|BORROWER’S NAME AND SIGNATURE"
+}

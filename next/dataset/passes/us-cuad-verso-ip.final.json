@@ -28,7 +28,8 @@
     "Seller",
     "NMS Communications Corporation"
    ],
-   "at": "4|NMS COMMUNICATIONS CORP."
+   "at": "4|NMS COMMUNICATIONS CORP.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -38,7 +39,8 @@
    "aliases": [
     "Backhaul"
    ],
-   "at": "4|VERSO BACKHAUL SOLUTIONS, INC."
+   "at": "4|VERSO BACKHAUL SOLUTIONS, INC.",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -53,7 +55,8 @@
    "not_in": [
     "Buyer Designee"
    ],
-   "note": "Does not sign, but may ask for further assurances."
+   "note": "Does not sign, but may ask for further assurances.",
+   "standing": "other"
   }
  ],
  "definitions": [

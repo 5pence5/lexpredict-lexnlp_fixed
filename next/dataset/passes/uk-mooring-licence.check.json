@@ -1,0 +1,25 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 162,
+ "not_shown": [
+  "l12",
+  "l17",
+  "l24",
+  "n31",
+  "n34",
+  "n6",
+  "q2",
+  "q4",
+  "q8",
+  "x18",
+  "x4",
+  "x8"
+ ],
+ "disputed": {
+  "x7": {
+   "why": "'in the event of emergency at any time without notice' only drops the notice; as an exception on n38 it reads as removing the duty to permit access.",
+   "should": "condition, or not linked to n38"
+  }
+ }
+}

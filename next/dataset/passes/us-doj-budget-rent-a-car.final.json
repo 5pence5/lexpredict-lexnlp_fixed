@@ -179,7 +179,8 @@
     "Budget",
     "BUDGET RENT A CAR SYSTEMS, INC."
    ],
-   "at": "9|Budget Rent a Car Systems, Inc."
+   "at": "9|Budget Rent a Car Systems, Inc.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -189,7 +190,8 @@
     "United States",
     "UNITED STATES OF AMERICA"
    ],
-   "at": "14|United States of America"
+   "at": "14|United States of America",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -202,7 +204,8 @@
     "Department of Justice"
    ],
    "at": "9|United States Department of Justice",
-   "note": "Acts for the United States, but is given rights and a duty under its own label."
+   "note": "Acts for the United States, but is given rights and a duty under its own label.",
+   "standing": "contracting"
   },
   {
    "id": "p4",
@@ -213,7 +216,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
-   "note": "Acts for the United States. Named as the one who agrees not to sue."
+   "note": "Acts for the United States. Named as the one who agrees not to sue. Standing was a judgement call: two readers differed.",
+   "standing": "contracting"
   },
   {
    "id": "p5",
@@ -221,7 +225,8 @@
    "kind": "class",
    "role": "renter",
    "at": "24|renter",
-   "note": "Defined as the customer with a disability. The plural is often used for all renters, so it is not an alias."
+   "note": "Defined as the customer with a disability. The plural is often used for all renters, so it is not an alias.",
+   "standing": "other"
   },
   {
    "id": "p6",
@@ -229,7 +234,8 @@
    "kind": "class",
    "role": "driver",
    "at": "24|authorized driver",
-   "note": "'driver' alone also appears in 'driver's license' and 'additional driver', so it is not an alias."
+   "note": "'driver' alone also appears in 'driver's license' and 'additional driver', so it is not an alias.",
+   "standing": "other"
   }
  ],
  "definitions": [

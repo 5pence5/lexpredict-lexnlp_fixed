@@ -1,0 +1,21 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 127,
+ "not_shown": [
+  "a1",
+  "a13",
+  "a2",
+  "a27",
+  "a35",
+  "a5",
+  "d11",
+  "n5"
+ ],
+ "disputed": {
+  "l2": {
+   "why": "Later readers split on relation: \"as soon as feasible after receipt\" is counted from an event / \"after receipt of the payment\": counted after that event",
+   "should": "within"
+  }
+ }
+}

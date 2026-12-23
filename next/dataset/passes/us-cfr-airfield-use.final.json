@@ -1,0 +1,1449 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "10|1. Joint Use",
+   "heading": "Joint Use"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "28|2. Payment",
+   "heading": "Payment"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "32|3. Services",
+   "heading": "Services"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "36|4. Fire Protection and Crash Rescue",
+   "heading": "Fire Protection and Crash Rescue"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "47|5. Liability and Insurance",
+   "heading": "Liability and Insurance"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "53|6. Term of Agreement",
+   "heading": "Term of Agreement"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "55|7. Renegotiation and Termination",
+   "heading": "Renegotiation and Termination"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "62|8. Notices",
+   "heading": "Notices"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "66|9. Other Agreements not Affected",
+   "heading": "Other Agreements not Affected"
+  },
+  {
+   "id": "c1.a",
+   "label": "1.a",
+   "at": "11|a. The Air Force",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.b",
+   "label": "1.b",
+   "at": "13|b. Aircraft using",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.c",
+   "label": "1.c",
+   "at": "14|c. Government aircraft",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.d",
+   "label": "1.d",
+   "at": "15|d. All ground",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.e",
+   "label": "1.e",
+   "at": "18|e. No civil",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.f",
+   "label": "1.f",
+   "at": "19|f. Air Force-owned",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.g",
+   "label": "1.g",
+   "at": "20|g. Dust or",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.h",
+   "label": "1.h",
+   "at": "21|h. All phases",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.i",
+   "label": "1.i",
+   "at": "22|i. Coordination with",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.j",
+   "label": "1.j",
+   "at": "23|j. Sponsor shall",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.k",
+   "label": "1.k",
+   "at": "24|k. Sponsor shall",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.l",
+   "label": "1.l",
+   "at": "25|l. Sponsor shall",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.m",
+   "label": "1.m",
+   "at": "26|m. Sponsor shall",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.n",
+   "label": "1.n",
+   "at": "27|n. Sponsor shall",
+   "parent": "c1"
+  },
+  {
+   "id": "c2.a",
+   "label": "2.a",
+   "at": "29|a. For the",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.b",
+   "label": "2.b",
+   "at": "30|b. All payments",
+   "parent": "c2"
+  },
+  {
+   "id": "c4.a",
+   "label": "4.a",
+   "at": "37|a. The Air Force",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.b",
+   "label": "4.b",
+   "at": "39|b. Sponsor shall",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.c",
+   "label": "4.c",
+   "at": "40|c. Sponsor agrees",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.d",
+   "label": "4.d",
+   "at": "42|d. Sponsor will",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.e",
+   "label": "4.e",
+   "at": "44|e. Failure to",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.f",
+   "label": "4.f",
+   "at": "45|f. The Air Force",
+   "parent": "c4"
+  },
+  {
+   "id": "c5.a",
+   "label": "5.a",
+   "at": "48|a. Sponsor will",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.b",
+   "label": "5.b",
+   "at": "50|b. Sponsor will",
+   "parent": "c5"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "at": "56|a. If significant",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "at": "58|b. Notwithstanding any",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "at": "60|c. The failure",
+   "parent": "c7"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "at": "63|a. No notice",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "at": "64|b. Written communication",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.c",
+   "label": "8.c",
+   "at": "65|c. Written communication",
+   "parent": "c8"
+  },
+  {
+   "id": "c5.b(1)",
+   "label": "5.b(1)",
+   "at": "52|(1) No cancellation",
+   "parent": "c5.b"
+  },
+  {
+   "id": "c5.b(2)",
+   "label": "5.b(2)",
+   "at": "52|(2) any losses",
+   "parent": "c5.b"
+  },
+  {
+   "id": "c5.b(3)",
+   "label": "5.b(3)",
+   "at": "52|(3) the insurer",
+   "parent": "c5.b"
+  },
+  {
+   "id": "c7.b(1)",
+   "label": "7.b(1)",
+   "at": "58|(1) At any time",
+   "parent": "c7.b"
+  },
+  {
+   "id": "c7.b(2)",
+   "label": "7.b(2)",
+   "at": "58|(2) at any time",
+   "parent": "c7.b"
+  },
+  {
+   "id": "c7.b(3)",
+   "label": "7.b(3)",
+   "at": "58|(3) in the event",
+   "parent": "c7.b"
+  },
+  {
+   "id": "c7.b(4)",
+   "label": "7.b(4)",
+   "at": "58|(4) in the event",
+   "parent": "c7.b"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of the Air Force",
+   "kind": "public_body",
+   "at": "3|Secretary of the Air Force",
+   "role": "Air Force",
+   "aliases": [
+    "Air Force",
+    "United States Air Force",
+    "UNITED STATES AIR FORCE",
+    "United States of America",
+    "United States",
+    "Government"
+   ],
+   "not_in": [
+    "Warbucks Air Force Base",
+    "Air Force Instruction",
+    "Deputy Assistant Secretary of the Air Force",
+    "Treasurer of the United States of America",
+    "Secretary of the Treasury of the United States",
+    "Congress of the United States"
+   ],
+   "note": "Signs for and on behalf of the United States of America, and the label covers both. Its Base Civil Engineer and Control Tower are treated as the Air Force.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Sponsor",
+   "kind": "public_body",
+   "at": "3|airport sponsor",
+   "role": "Sponsor",
+   "aliases": [
+    "Sponsor",
+    "airport sponsor",
+    "Airport Sponsor"
+   ],
+   "not_in": [
+    "WAFB-Sponsor Fire Mutual Aid Agreement"
+   ],
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Air Force",
+   "meaning": "3|the Secretary of the Air Force",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "3|Sponsor",
+   "meaning": "3|an airport sponsor",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "4|flying facilities",
+   "meaning": "4|the runways and associated flight facilities"
+  },
+  {
+   "id": "d4",
+   "term": "4|WAFB",
+   "meaning": "4|Warbucks Air Force Base, USA"
+  },
+  {
+   "id": "d5",
+   "term": "11|FAR",
+   "meaning": "11|Federal Aviation Regulations"
+  },
+  {
+   "id": "d6",
+   "term": "12|operation",
+   "meaning": "12|a landing or a takeoff"
+  },
+  {
+   "id": "d7",
+   "term": "12|AFI",
+   "meaning": "12|Air Force Instruction"
+  },
+  {
+   "id": "d8",
+   "term": "24|AICUZ",
+   "meaning": "24|Air Installation Compatible Use Zone"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "26|other than identification signs attached to buildings"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "26|without prior written approval from the WAFB Base Civil Engineer"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "27|without the prior written consent of the Air Force"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "31|that is not paid within ten (10) days after the date on which such payment is due"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "34|If Air Force assistance is required to repair an aircraft"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "37|only at the request of Sponsor"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "45|only so long as a fire fighting >> operations at WAFB",
+   "note": "Stated in 4.f, and limits the commitment in 4.a."
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "43|with concurrence of the National Transportation Safety Board"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "44|Failure to comply with the above conditions upon reasonable notice to cure",
+   "note": "Either this or termination."
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "44|termination of this Agreement under the provisions of paragraph 7"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "51|on the occasion of policy renewal or change in coverage"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "56|If significant change in circumstances or conditions relevant to this Agreement should occur"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "58|provided that the Secretary >> joint use be terminated",
+   "note": "Any of (1) to (4)."
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "58|at any time during any national emergency >> Congress of the United States"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "58|in the event that Sponsor ceases >> one (1) year"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "58|in the event Sponsor violates >> cure such violation"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "59|if violations of its terms >> environment at WAFB"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "3|____ day of ____ 19__"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "30|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "31|December 31"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": "31|March 31"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": "31|June 30"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "other",
+   "at": "31|September 30"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "31|ten (10) days",
+   "value": "10",
+   "unit": "day"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "notice",
+   "at": "52|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "term",
+   "at": "54|25 years",
+   "value": "25",
+   "unit": "year"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "notice",
+   "at": "56|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "role": "notice",
+   "at": "58|ninety (90) days",
+   "value": "90",
+   "unit": "day"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "period",
+   "at": "58|one (1) year",
+   "value": "1",
+   "unit": "year"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "58|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": "70|Date"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": "73|Date"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "17|not less frequently than quarterly"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "29|quarterly"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "30|within thirty (30) days after each quarter",
+   "times": [
+    "t2"
+   ],
+   "anchor": "30|each quarter"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "31|promptly when due"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "31|within ten (10) days after the date on which such payment is due",
+   "times": [
+    "t7"
+   ],
+   "anchor": "31|the date on which such payment is due"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "at": "31|end on the day payment is received by the Air Force",
+   "anchor": "31|payment is received by the Air Force"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "34|not less frequently than quarterly"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": "52|until at least thirty (30) days >> commander at WAFB",
+   "times": [
+    "t8"
+   ],
+   "anchor": "52|receipt of notice >> commander at WAFB",
+   "note": "A term the policy must contain."
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "at": "56|upon sixty (60) days written notice to the other party",
+   "times": [
+    "t10"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "at": "58|giving ninety (90) days written notice to Sponsor",
+   "times": [
+    "t11"
+   ],
+   "note": "Attached to ground (1) only."
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "58|for thirty (30) days after written notification to cure such violation",
+   "times": [
+    "t13"
+   ],
+   "anchor": "58|written notification to cure such violation"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "58|for a period of one (1) year",
+   "times": [
+    "t12"
+   ],
+   "note": "How long operations must have stopped under ground (3)."
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": "29|(specify sum) annually",
+   "per": "year",
+   "role": "annual charge"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "at": "31|rate prescribed by the Secretary of the Treasury of the United States",
+   "role": "interest"
+  },
+  {
+   "id": "a3",
+   "kind": "floor",
+   "at": "50|(specify sum)",
+   "role": "minimum insurance"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": "11|permit aircraft equipped >> flying facilities at WAFB",
+   "trigger": "11|hereby authorizes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "12|20,000 per calendar year",
+   "trigger": "12|are limited to",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A cap on civil aircraft operations, which the Sponsor permits."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "action": "13|use those for landings, takeoffs, and movement of aircraft",
+   "trigger": "13|shall be entitled to",
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Held by aircraft using the facilities under the Sponsor's authority. Their operators are not a party."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "13|normally park only in the area >> for that purpose",
+   "trigger": "13|will",
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Falls on the aircraft using the facilities under the Sponsor's authority. Their operators are not a party."
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "action": "14|priority over all civil aircraft at all times",
+   "trigger": "14|will have",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "15|be controlled by the WAFB Control Tower",
+   "trigger": "15|will",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The Control Tower is part of the Air Force."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "16|coincide with the WAFB Control Tower hours of operation",
+   "trigger": "16|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Stated of civil aircraft activity, which the Sponsor permits."
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": "16|be arranged and funded (or reimbursed) by Sponsor",
+   "trigger": "16|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "action": "18|use the flying facilities for training",
+   "trigger": "18|may",
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'No civil aircraft' carries the negative. Civil aircraft operators are not a party."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "19|snow removal only as required for Government mission accomplishment",
+   "trigger": "19|will be responsible for",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "20|be corrected by Sponsor >> methods and procedures",
+   "trigger": "20|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "21|be coordinated with the WAFB Base Civil Engineer",
+   "trigger": "21|must",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Base Civil Engineer is on the Air Force staff."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "21|be designed to support >> transient through WAFB",
+   "trigger": "21|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "22|Coordination with the WAFB Base Civil Engineer",
+   "trigger": "22|is required",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The action stands before the trigger. The Base Civil Engineer is on the Air Force staff."
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "23|comply with the procedural >> hazardous materials management",
+   "trigger": "23|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "24|implement civil aircraft noise >> operations at WAFB",
+   "trigger": "24|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "25|comply, at no expense >> Security Program for WAFB",
+   "trigger": "25|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "action": "26|post any notices or erect any billboards or signs",
+   "trigger": "26|shall not",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "action": "26|authorize the posting >> of any nature whatsoever",
+   "trigger": "26|shall not",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "note": "Introduced by 'nor'."
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "action": "27|transfer nor assign this Agreement",
+   "trigger": "27|shall neither",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "29|pay, with respect to civil aircraft >> (specify sum) annually",
+   "trigger": "29#1|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Its second sentence, 'Payment shall be made quarterly, in equal installments', says when the same sum is paid, so it is not a second norm."
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "30|be payable to the order of the Treasurer of the United States of America",
+   "trigger": "30#1|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "30|be made to the Accounting and Finance Officer, WAFB",
+   "trigger": "30#2|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "31|be made promptly when due, without any deduction or setoff",
+   "trigger": "31#1|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": "31|be due and payable on any payment required to be made under this Agreement",
+   "trigger": "31#2|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "The subject is 'Interest at the rate prescribed'."
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": "33|providing services, maintenance >> no cost to the Air Force",
+   "trigger": "33|shall be responsible for",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": "34|reimburse the Air Force for all expenses of such services",
+   "trigger": "34#1|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": "37|respond to fire, crash >> available personnel",
+   "trigger": "37|agrees to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "action": "38|be routinely located in >> landings by civil aircraft",
+   "trigger": "38|shall not",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": "39|installing, operating, and maintaining >> procedures and standards",
+   "trigger": "39|shall be responsible for",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "40|release, acquit, and forever discharge >> pursuant to this Agreement",
+   "trigger": "40|agrees to",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": "41|indemnify, defend, and hold harmless >> equipment or personnel",
+   "trigger": "41|agrees to",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": "42|reimburse the Air Force for expenses >> service to civil aircraft",
+   "trigger": "42|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "action": "43|remove crashed civil aircraft from Air Force-owned pavements or property",
+   "trigger": "43|may",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": "43|follow existing Air Force directives >> cost of such removal",
+   "trigger": "43|shall",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "action": "44|termination of fire protection and crash and rescue response by the Air Force",
+   "trigger": "44|may result in",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "action": "46|maintain or provide a fire fighting >> rescue equipment",
+   "trigger": "46|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "exemption",
+   "action": "46|provide any increase in >> equipment or personnel",
+   "trigger": "46|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "exemption",
+   "action": "46|conduct training or inspections >> with fire protection",
+   "trigger": "46|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": "48|assume all risk of loss >> user under this Agreement",
+   "trigger": "48|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": "49|indemnify and hold harmless >> absolute liability, or otherwise",
+   "trigger": "49|agrees to",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": "50|carry a policy of liability >> any one accident",
+   "trigger": "50|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": "51|provide the Air Force with a certificate of insurance evidencing such coverage",
+   "trigger": "51|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": "51|be provided",
+   "trigger": "51|must",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The subject is 'A new certificate'.",
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": "52|provide that: (1) >> against the United States",
+   "trigger": "52#1|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "action": "56|enter into negotiations to revise >> insurance provisions",
+   "trigger": "56|may",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "action": "58|terminate this Agreement",
+   "trigger": "58|may",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12",
+    "x13",
+    "x14",
+    "x15"
+   ],
+   "deadlines": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "note": "Any one of the four grounds is enough."
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "action": "59|suspend this agreement",
+   "trigger": "59|may",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": "64|be delivered or mailed to Sponsor >> Airport Blvd, USA",
+   "trigger": "64|shall",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": "65|be delivered or mailed to the Air Force >> WAFB, USA",
+   "trigger": "65|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "17|paragraph 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "35|paragraph 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "at": "37|subparagraphs b, c, and d",
+   "targets": [
+    "c4.b",
+    "c4.c",
+    "c4.d"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "44|paragraph 7",
+   "targets": [
+    "c7"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "54|paragraph 7",
+   "targets": [
+    "c7"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "57|this section",
+   "targets": [
+    "c7"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "n26",
+   "at": "31|not paid within ten (10) days after the date on which such payment is due",
+   "duty": "n25",
+   "note": "Covers 'any payment required to be made under this Agreement', so linked to the duty to pay promptly when due."
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "norm": "n37",
+   "at": "44|Failure to comply with the above conditions",
+   "clause": "c4"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n48",
+   "at": "58|Sponsor violates any of the terms and conditions of this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n49",
+   "at": "59|violations of its terms and conditions by Sponsor"
+  }
+ ],
+ "end": "68|IN WITNESS WHEREOF"
+}

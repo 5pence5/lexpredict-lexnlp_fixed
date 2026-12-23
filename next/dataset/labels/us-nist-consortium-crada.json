@@ -1,0 +1,4989 @@
+{
+ "format": "1.0",
+ "id": "us-nist-consortium-crada",
+ "language": "en",
+ "title": "NCCoE Consortium Cooperative Research and Development Agreement (example)",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "research collaboration",
+ "split": "dev",
+ "group": "nist-consortium-crada",
+ "publisher": "US National Institute of Standards and Technology",
+ "page": "https://www.nist.gov/copyrights-disclaimers",
+ "url": "https://www.nccoe.nist.gov/sites/default/files/legacy-files/nccoe-consortium-crada-example.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "5909496ea5bd67d6ef7ad66b054f0c3b8d4675484ea976229b8580b207e5dc4d",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "heading": "Introduction",
+   "at": {
+    "start": 108,
+    "end": 530,
+    "quote": "Article 1. Introduction\n\n1.1 This Cooperative Research and Development Agreement (“Agreement”) is entered into by and between __________________________________________________________ (“Collaborator”) and the National Institute of Standards and Technology (“NIST”) (individually or collectively known as “Party” or “Parties,” as appropriate). The Agreement will be effective when signed by all Parties (“Effective Date”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 133,
+    "end": 530,
+    "quote": "1.1 This Cooperative Research and Development Agreement (“Agreement”) is entered into by and between __________________________________________________________ (“Collaborator”) and the National Institute of Standards and Technology (“NIST”) (individually or collectively known as “Party” or “Parties,” as appropriate). The Agreement will be effective when signed by all Parties (“Effective Date”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "heading": "Purpose and Authority",
+   "at": {
+    "start": 532,
+    "end": 1189,
+    "quote": "Article 2. Purpose and Authority\n\n2.1 The purpose of the National Cybersecurity Center of Excellence (“NCCoE”) Title of Consortium (“Consortium”) is to description of the consortium’s objective. (“Purpose”). NIST does not evaluate commercial products under this Agreement and will not endorse any product or service used pursuant to this Agreement. Collaborator understands and agrees that NIST intends to enter into identical agreements with all participants (“Consortium Members”) in order to achieve the Consortium’s Purpose.\n\n2.2 The Parties enter into this Agreement pursuant to the authority granted to NIST under Title 15, United States Code, §3710a."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 566,
+    "end": 1060,
+    "quote": "2.1 The purpose of the National Cybersecurity Center of Excellence (“NCCoE”) Title of Consortium (“Consortium”) is to description of the consortium’s objective. (“Purpose”). NIST does not evaluate commercial products under this Agreement and will not endorse any product or service used pursuant to this Agreement. Collaborator understands and agrees that NIST intends to enter into identical agreements with all participants (“Consortium Members”) in order to achieve the Consortium’s Purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 1062,
+    "end": 1189,
+    "quote": "2.2 The Parties enter into this Agreement pursuant to the authority granted to NIST under Title 15, United States Code, §3710a."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "heading": "Research Plan",
+   "at": {
+    "start": 1191,
+    "end": 3020,
+    "quote": "Article 3. Research Plan\n\n3.1 The research and development project which will be undertaken by this Consortium is detailed in the Statement of Work (“SoW”) which is included as part of Appendix A, incorporated herein by reference. The Consortium will be managed by NIST’s Principal Investigator (“Consortium Manager”) as identified in Appendix A.\n\n3.2 Collaborator agrees to dedicate resources, as necessary, for the installation and configuration of its product, in addition to resources needed for any integration of its product with other Consortium Members’ products to support the Purpose. The research under this Agreement shall be performed on a reasonable efforts basis.\n\n3.3 Each Party’s contribution to this Agreement, including personnel (“Project Team”) is listed in Appendix A. NIST cannot contribute funds under this Agreement. Collaborator agrees that each member of its Project Team will abide by all applicable regulations, policies and procedures applicable to NIST personnel relating to safety, security, and conduct while on NIST premises, and will adhere to applicable building and restricted area access controls.\n\n3.4 NIST Contractors. Collaborator acknowledges and agrees that non-federal researchers (“NIST Contractors”), who are not employees of NIST, may work with NIST to perform research activities described in the SoW. The NIST Contractor(s) are identified in Appendix A. The specific contractor staff may vary throughout the duration of the project. The NIST consortium manager will periodically request an updated list of the contractor’s team members and will make that information available to Consortium Members upon request. NIST shall only be responsible for NIST employees to the extent permitted by the Federal Torts Claims Act. NIST is not responsible for the conduct of NIST Contractors."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 1217,
+    "end": 1537,
+    "quote": "3.1 The research and development project which will be undertaken by this Consortium is detailed in the Statement of Work (“SoW”) which is included as part of Appendix A, incorporated herein by reference. The Consortium will be managed by NIST’s Principal Investigator (“Consortium Manager”) as identified in Appendix A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 1539,
+    "end": 1869,
+    "quote": "3.2 Collaborator agrees to dedicate resources, as necessary, for the installation and configuration of its product, in addition to resources needed for any integration of its product with other Consortium Members’ products to support the Purpose. The research under this Agreement shall be performed on a reasonable efforts basis."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 1871,
+    "end": 2326,
+    "quote": "3.3 Each Party’s contribution to this Agreement, including personnel (“Project Team”) is listed in Appendix A. NIST cannot contribute funds under this Agreement. Collaborator agrees that each member of its Project Team will abide by all applicable regulations, policies and procedures applicable to NIST personnel relating to safety, security, and conduct while on NIST premises, and will adhere to applicable building and restricted area access controls."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "heading": "NIST Contractors",
+   "parent": "c3",
+   "at": {
+    "start": 2328,
+    "end": 3020,
+    "quote": "3.4 NIST Contractors. Collaborator acknowledges and agrees that non-federal researchers (“NIST Contractors”), who are not employees of NIST, may work with NIST to perform research activities described in the SoW. The NIST Contractor(s) are identified in Appendix A. The specific contractor staff may vary throughout the duration of the project. The NIST consortium manager will periodically request an updated list of the contractor’s team members and will make that information available to Consortium Members upon request. NIST shall only be responsible for NIST employees to the extent permitted by the Federal Torts Claims Act. NIST is not responsible for the conduct of NIST Contractors."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "heading": "Proprietary Information and Publication",
+   "at": {
+    "start": 3022,
+    "end": 4065,
+    "quote": "Article 4. Proprietary Information and Publication\n\n4.1 “Proprietary Information” means scientific, business, or financial information, including data created under this Agreement solely by Collaborator at Collaborator’s research facilities, which may embody trade secrets provided by Collaborator to NIST during this CRADA, and developed exclusively at private expense, except if such information:\n\ni. was in NIST’s possession before receipt from Collaborator; or\n\nii. is or becomes a matter of public knowledge through no fault of NIST; or\n\niii. is received by NIST from a third party without a duty of confidentiality; or\n\niv. is disclosed by Collaborator to a third party without a duty of confidentiality on the third party; or\n\nv. is independently disclosed by NIST with Collaborator’s prior written approval; or\n\nvi. is independently developed by NIST without reference to information disclosed hereunder.;\n\n4.2 The Parties agree that no Proprietary Information will be disclosed by either Party to the other Party under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 3074,
+    "end": 3935,
+    "quote": "4.1 “Proprietary Information” means scientific, business, or financial information, including data created under this Agreement solely by Collaborator at Collaborator’s research facilities, which may embody trade secrets provided by Collaborator to NIST during this CRADA, and developed exclusively at private expense, except if such information:\n\ni. was in NIST’s possession before receipt from Collaborator; or\n\nii. is or becomes a matter of public knowledge through no fault of NIST; or\n\niii. is received by NIST from a third party without a duty of confidentiality; or\n\niv. is disclosed by Collaborator to a third party without a duty of confidentiality on the third party; or\n\nv. is independently disclosed by NIST with Collaborator’s prior written approval; or\n\nvi. is independently developed by NIST without reference to information disclosed hereunder.;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1i",
+   "label": "4.1.i",
+   "parent": "c4.1",
+   "at": {
+    "start": 3422,
+    "end": 3486,
+    "quote": "i. was in NIST’s possession before receipt from Collaborator; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1ii",
+   "label": "4.1.ii",
+   "parent": "c4.1",
+   "at": {
+    "start": 3488,
+    "end": 3563,
+    "quote": "ii. is or becomes a matter of public knowledge through no fault of NIST; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1iii",
+   "label": "4.1.iii",
+   "parent": "c4.1",
+   "at": {
+    "start": 3565,
+    "end": 3646,
+    "quote": "iii. is received by NIST from a third party without a duty of confidentiality; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1iv",
+   "label": "4.1.iv",
+   "parent": "c4.1",
+   "at": {
+    "start": 3648,
+    "end": 3754,
+    "quote": "iv. is disclosed by Collaborator to a third party without a duty of confidentiality on the third party; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1v",
+   "label": "4.1.v",
+   "parent": "c4.1",
+   "at": {
+    "start": 3756,
+    "end": 3840,
+    "quote": "v. is independently disclosed by NIST with Collaborator’s prior written approval; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1vi",
+   "label": "4.1.vi",
+   "parent": "c4.1",
+   "at": {
+    "start": 3842,
+    "end": 3935,
+    "quote": "vi. is independently developed by NIST without reference to information disclosed hereunder.;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 3937,
+    "end": 4065,
+    "quote": "4.2 The Parties agree that no Proprietary Information will be disclosed by either Party to the other Party under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "heading": "Intellectual Property",
+   "at": {
+    "start": 4067,
+    "end": 6296,
+    "quote": "Article 5. Intellectual Property\n\n5.1 The Parties do not intend to conceive of any intellectual property under this Agreement. The Parties agree that all intellectual property conceived (“CRADA Inventions”) in the performance of the attached SoW shall be dedicated to the public domain to be freely used by all. Neither Party shall seek patent protection for CRADA Inventions nor copyright protection for any works authored in the performance of the SoW. Collaborator affirmatively declines the option to license or to acquire other interests in CRADA Inventions conceived by NIST’s employees under this Agreement. Although neither Party shall seek patent protection for any CRADA Invention, Collaborator grants to NIST, on behalf of the U.S. Government a nonexclusive, nontransferable, irrevocable, paid-up license to practice or have practiced any CRADA Invention conceived solely by Collaborator’s Project Team, throughout the world by or on behalf of the U.S. Government. Pursuant to Chapter 18 of Title 35, United States Code (commonly referred to as the Bayh-Dole Act), a NIST Contractor may elect to retain title to any subject invention conceived by the NIST Contractor under the NIST Contractor’s funding agreement. An ownership right devolving from a NIST Contractor’s election is not subject to the provisions of this Agreement.\n\n5.2 Collaborator grants NIST the right to use the Collaborator’s materials, equipment, software, or cloud services, as listed in Appendix A (“Collaborator Contribution”) for the Purpose of this Consortium. Collaborator agrees to work with the other Consortium Members if necessary to achieve the Consortium’s Purpose. Except for the right granted to NIST under this Agreement to use Collaborator Contribution, no other rights or licenses are granted herein by Collaborator. Collaborator Contribution provided to NIST is and shall remain at all times the property of Collaborator. NIST shall return or Collaborator shall retrieve Collaborator Contribution at Collaborator’s expense and risk as soon as practical upon expiration or termination of the Agreement, upon amendment of Appendix A, or upon receipt of subsequent updates of any Collaborator Contribution as described in Appendix A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 4101,
+    "end": 5406,
+    "quote": "5.1 The Parties do not intend to conceive of any intellectual property under this Agreement. The Parties agree that all intellectual property conceived (“CRADA Inventions”) in the performance of the attached SoW shall be dedicated to the public domain to be freely used by all. Neither Party shall seek patent protection for CRADA Inventions nor copyright protection for any works authored in the performance of the SoW. Collaborator affirmatively declines the option to license or to acquire other interests in CRADA Inventions conceived by NIST’s employees under this Agreement. Although neither Party shall seek patent protection for any CRADA Invention, Collaborator grants to NIST, on behalf of the U.S. Government a nonexclusive, nontransferable, irrevocable, paid-up license to practice or have practiced any CRADA Invention conceived solely by Collaborator’s Project Team, throughout the world by or on behalf of the U.S. Government. Pursuant to Chapter 18 of Title 35, United States Code (commonly referred to as the Bayh-Dole Act), a NIST Contractor may elect to retain title to any subject invention conceived by the NIST Contractor under the NIST Contractor’s funding agreement. An ownership right devolving from a NIST Contractor’s election is not subject to the provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 5408,
+    "end": 6296,
+    "quote": "5.2 Collaborator grants NIST the right to use the Collaborator’s materials, equipment, software, or cloud services, as listed in Appendix A (“Collaborator Contribution”) for the Purpose of this Consortium. Collaborator agrees to work with the other Consortium Members if necessary to achieve the Consortium’s Purpose. Except for the right granted to NIST under this Agreement to use Collaborator Contribution, no other rights or licenses are granted herein by Collaborator. Collaborator Contribution provided to NIST is and shall remain at all times the property of Collaborator. NIST shall return or Collaborator shall retrieve Collaborator Contribution at Collaborator’s expense and risk as soon as practical upon expiration or termination of the Agreement, upon amendment of Appendix A, or upon receipt of subsequent updates of any Collaborator Contribution as described in Appendix A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "heading": "Termination and Amendments",
+   "at": {
+    "start": 6298,
+    "end": 7528,
+    "quote": "Article 6. Termination and Amendments\n\n6.1 Termination Notices. Collaborator and NIST each have the right to terminate this Agreement upon thirty\n\n(30) days written notice to the other Party. NIST may terminate this Agreement immediately if direct or indirect control of the Collaborator is transferred to a foreign company or government or, if Collaborator is already controlled by a foreign company or government, that control is transferred to another foreign company or government.\n\n6.2 Amendments. Should a need arise to modify the Collaborator Project Team, description of Collaborator’s contribution or Collaborator’s contact information, Collaborator shall notify the Consortium Manager of the need for such modifications so that NIST may prepare an amendment. NIST may propose to each Consortium Member identical modifications to the terms and conditions of this Agreement or to the SoW. NIST will require all Consortium Members to adopt the same modifications to the Agreement. NIST may terminate this Agreement immediately if an amendment for such modification by NIST is not signed by Collaborator within the time prescribed by NIST. No amendment to this Agreement will be effective until fully signed by both Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "heading": "Termination Notices",
+   "parent": "c6",
+   "at": {
+    "start": 6337,
+    "end": 6783,
+    "quote": "6.1 Termination Notices. Collaborator and NIST each have the right to terminate this Agreement upon thirty\n\n(30) days written notice to the other Party. NIST may terminate this Agreement immediately if direct or indirect control of the Collaborator is transferred to a foreign company or government or, if Collaborator is already controlled by a foreign company or government, that control is transferred to another foreign company or government."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "heading": "Amendments",
+   "parent": "c6",
+   "at": {
+    "start": 6785,
+    "end": 7528,
+    "quote": "6.2 Amendments. Should a need arise to modify the Collaborator Project Team, description of Collaborator’s contribution or Collaborator’s contact information, Collaborator shall notify the Consortium Manager of the need for such modifications so that NIST may prepare an amendment. NIST may propose to each Consortium Member identical modifications to the terms and conditions of this Agreement or to the SoW. NIST will require all Consortium Members to adopt the same modifications to the Agreement. NIST may terminate this Agreement immediately if an amendment for such modification by NIST is not signed by Collaborator within the time prescribed by NIST. No amendment to this Agreement will be effective until fully signed by both Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 7530,
+    "end": 11106,
+    "quote": "Article 7. Miscellaneous\n\n7.1 This Agreement constitutes the entire agreement of the parties with respect to matters set forth in this Agreement, and supersedes and replaces in the entirety any prior understanding, written or oral, between the Parties concerning such matters. The Parties understand and agree that this Agreement supersedes and replaces in the entirety any subsequent software license or other type of license or evaluation agreement, including but not limited to any end-user license agreement (EULA), “shrink wrap,” or any other type of license or other agreement provided with, or required by Collaborator in connection with the use of, Collaborator Equipment, as defined above in Article 5.2.\n\n7.2 Collaborator and NIST agree not to sell, distribute, sublicense, modify, translate, disassemble, reverse engineer, or otherwise alter the Collaborator Equipment belonging to and provided by other Consortium Members. The U.S. Government shall not be responsible for damage to Collaborator Equipment or other property acquired by NIST pursuant to this Agreement.\n\n7.3 NO WARRANTY. ALL MATERIALS, EQUIPMENT, SOFTWARE OR SERVICE PROVIDED BY EACH PARTY UNDER THIS AGREEMENT ARE PROVIDED “AS IS” WITHOUT EXPRESS OR IMPLIED WARRANTY AS TO ANY MATTER WHATSOEVER, INCLUDING THE CONDITIONS OF ANY RESEARCH OR PRODUCT, WHETHER TANGIBLE OR INTANGIBLE, MADE OR DEVELOPED UNDER THIS AGREEMENT, OR THE OWNERSHIP, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.\n\n7.4 Advertising and Use of Name.\n\n7.4.1 Collaborator shall not use the names of NIST, the NCCoE or the Department of Commerce on any advertisement, product or service, which is directly or indirectly related to this Agreement without prior written approval by NIST. Nothing in this section prohibits Collaborator from referencing or referring to any publicly available NIST or NCCoE reports and materials provided Collaborator does not imply an endorsement of any product or service.\n\n7.4.2 Collaborator may use the following text on its websites, publications and promotional material without further approval by NIST.\n\n“[Collaborator] is collaborating with the National Cybersecurity Center of Excellence (NCCoE) in Title of Consortium to Purpose. NIST does not evaluate commercial products under this Consortium and does not endorse any product or service used. Additional information on this Consortium can be found at: Hyperlink to project.\n\n7.5 Collaborator agrees to comply with United States export laws and regulations, including but not limited to the International Traffic in Arms Regulations (22 C.F.R. Part 121 et seq.) and the Department of Commerce Export Administration Regulations (15 C.F.R. Part 730 et seq.). Collaborator agrees that during the performance of work under this Agreement, no technical data created under this Agreement which is controlled by U.S. export laws and regulations shall be disclosed to any foreign national, firm, or country, including foreign nationals employed by Collaborator, without Collaborator first obtaining the appropriate licenses or approvals, if necessary.\n\n7.6 Neither this Agreement nor any rights or obligations of any Party hereunder shall be assigned or otherwise transferred by either Party without the prior written consent of the other Party.\n\n7.7 IN NO EVENT WILL THE PARTIES BE LIABLE FOR ANY LOST REVENUES, LOST PROFITS, INCIDENTAL, INDIRECT, CONSEQUENTIAL, SPECIAL OR PUNITIVE DAMAGES. Collaborator has entered into this Agreement with the understanding that each Consortium Member will agree to the preceding sentence in this Article."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 7556,
+    "end": 8243,
+    "quote": "7.1 This Agreement constitutes the entire agreement of the parties with respect to matters set forth in this Agreement, and supersedes and replaces in the entirety any prior understanding, written or oral, between the Parties concerning such matters. The Parties understand and agree that this Agreement supersedes and replaces in the entirety any subsequent software license or other type of license or evaluation agreement, including but not limited to any end-user license agreement (EULA), “shrink wrap,” or any other type of license or other agreement provided with, or required by Collaborator in connection with the use of, Collaborator Equipment, as defined above in Article 5.2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 8245,
+    "end": 8609,
+    "quote": "7.2 Collaborator and NIST agree not to sell, distribute, sublicense, modify, translate, disassemble, reverse engineer, or otherwise alter the Collaborator Equipment belonging to and provided by other Consortium Members. The U.S. Government shall not be responsible for damage to Collaborator Equipment or other property acquired by NIST pursuant to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "heading": "NO WARRANTY",
+   "parent": "c7",
+   "at": {
+    "start": 8611,
+    "end": 8999,
+    "quote": "7.3 NO WARRANTY. ALL MATERIALS, EQUIPMENT, SOFTWARE OR SERVICE PROVIDED BY EACH PARTY UNDER THIS AGREEMENT ARE PROVIDED “AS IS” WITHOUT EXPRESS OR IMPLIED WARRANTY AS TO ANY MATTER WHATSOEVER, INCLUDING THE CONDITIONS OF ANY RESEARCH OR PRODUCT, WHETHER TANGIBLE OR INTANGIBLE, MADE OR DEVELOPED UNDER THIS AGREEMENT, OR THE OWNERSHIP, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "heading": "Advertising and Use of Name",
+   "parent": "c7",
+   "at": {
+    "start": 9001,
+    "end": 9946,
+    "quote": "7.4 Advertising and Use of Name.\n\n7.4.1 Collaborator shall not use the names of NIST, the NCCoE or the Department of Commerce on any advertisement, product or service, which is directly or indirectly related to this Agreement without prior written approval by NIST. Nothing in this section prohibits Collaborator from referencing or referring to any publicly available NIST or NCCoE reports and materials provided Collaborator does not imply an endorsement of any product or service.\n\n7.4.2 Collaborator may use the following text on its websites, publications and promotional material without further approval by NIST.\n\n“[Collaborator] is collaborating with the National Cybersecurity Center of Excellence (NCCoE) in Title of Consortium to Purpose. NIST does not evaluate commercial products under this Consortium and does not endorse any product or service used. Additional information on this Consortium can be found at: Hyperlink to project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4.1",
+   "label": "7.4.1",
+   "parent": "c7.4",
+   "at": {
+    "start": 9035,
+    "end": 9484,
+    "quote": "7.4.1 Collaborator shall not use the names of NIST, the NCCoE or the Department of Commerce on any advertisement, product or service, which is directly or indirectly related to this Agreement without prior written approval by NIST. Nothing in this section prohibits Collaborator from referencing or referring to any publicly available NIST or NCCoE reports and materials provided Collaborator does not imply an endorsement of any product or service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4.2",
+   "label": "7.4.2",
+   "parent": "c7.4",
+   "at": {
+    "start": 9486,
+    "end": 9946,
+    "quote": "7.4.2 Collaborator may use the following text on its websites, publications and promotional material without further approval by NIST.\n\n“[Collaborator] is collaborating with the National Cybersecurity Center of Excellence (NCCoE) in Title of Consortium to Purpose. NIST does not evaluate commercial products under this Consortium and does not endorse any product or service used. Additional information on this Consortium can be found at: Hyperlink to project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "parent": "c7",
+   "at": {
+    "start": 9948,
+    "end": 10615,
+    "quote": "7.5 Collaborator agrees to comply with United States export laws and regulations, including but not limited to the International Traffic in Arms Regulations (22 C.F.R. Part 121 et seq.) and the Department of Commerce Export Administration Regulations (15 C.F.R. Part 730 et seq.). Collaborator agrees that during the performance of work under this Agreement, no technical data created under this Agreement which is controlled by U.S. export laws and regulations shall be disclosed to any foreign national, firm, or country, including foreign nationals employed by Collaborator, without Collaborator first obtaining the appropriate licenses or approvals, if necessary."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "parent": "c7",
+   "at": {
+    "start": 10617,
+    "end": 10809,
+    "quote": "7.6 Neither this Agreement nor any rights or obligations of any Party hereunder shall be assigned or otherwise transferred by either Party without the prior written consent of the other Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "parent": "c7",
+   "at": {
+    "start": 10811,
+    "end": 11106,
+    "quote": "7.7 IN NO EVENT WILL THE PARTIES BE LIABLE FOR ANY LOST REVENUES, LOST PROFITS, INCIDENTAL, INDIRECT, CONSEQUENTIAL, SPECIAL OR PUNITIVE DAMAGES. Collaborator has entered into this Agreement with the understanding that each Consortium Member will agree to the preceding sentence in this Article."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Appendix A",
+   "at": {
+    "start": 11631,
+    "end": 16424,
+    "quote": "Appendix A\n\nPART I. Project Details\n\n1. Title: NCCOE Title of Consortium. (Parties may use this title for public disclosure and management reporting.)\n\n2. NIST’s Principal Investigator(s) (PI) and Consortium Manager(s): (The NIST PI may change at NIST management’s sole discretion.) Consortium Manager National Cybersecurity Center of Excellence 9700 Great Seneca Highway Rockville, Maryland 20850 Telephone: E-mail:\n\n3. Duration of the Agreement: From the Effective Date to END DATE.\n\n4. NIST Personnel, Services, Facilities, Intellectual Property, and/or Equipment Contributions: (NIST management reserves the right to replace its personnel at NIST’s sole discretion.) NIST Personnel: •\n\nNIST will contribute:\n\n• Access to ITL facilities located at 9700 Great Seneca Highway, Rockville, MD, 20850.\n\n• Hardware: devices, servers, switches, disks, racks, power units, UPS, and connectivity to the internet and server capacity to accomplish goals; and\n\n• Software: virtualization, operating systems, and appropriate software applications.\n\n5. Other Participants:\n\nNIST Contractors: •\n\nPart II. Collaborator Information\n\nPLEASE CHECK ALL THE APPROPRIATE BOX(ES) BELOW.\n\n1. Collaborator Eligibility. Collaborator certifies the following to NIST, and the Collaborator agrees to notify NIST within thirty (30) days of any change in the following:\n\nCollaborator certifies that it is incorporated or organized under the laws of one of the states or territories of the United States.\n\nCollaborator certifies that it is not subject to the control of any foreign government or foreign comcompany.\n\nCollaborator certifies that it is partially or wholly owned by the following foreign government:\n\n________________________ Collaborator certifies that it is not owned by any government, but organized under the laws the follfollowing foreign country: ________________________ Collaborator certifies that it is subject to the control of the following foreign parent company (please also specify country): ___________________________ Collaborator certifies that it has a manufacturing presence in the United States.\n\n2. Participation in other Federally Funded Projects: Collaborator certifies that:\n\nCollaborator’s participation in this Consortium is not related to any research supported by other FedFederal or NIST Funds.\n\nCollaborator’s participation in this Consortium is related to research supported by Federal funfunding, which is identified as follows: ___________________________________ (attach additional pages if necessary).\n\n3. Collaborator’s DUNs: ___________________________________\n\n4. Collaborator’s Principal Investigator(s):\n\n5. Collaborator Project Team, Services, Facilities, Intellectual Property, and Equipment: (This section may be amended as necessary in accordance with Article 6.2.) Collaborator Project Team (names):\n\nCollaborator Contribution:\n\nPart III. Statement of Work\n\nConsortium Objective: Expanded Purpose\n\nProject Plan: Consortium specific details as found in the Federal Register Notice The NCCoE will provide a project schedule to all Consortium Members at the outset of the project which will provide a baseline of activities with commensurate timelines for completion. It is important to note the project schedule is subject to modification—at the NCCoE’s discretion and after consultation with the Consortium Members—over the course of the build. Therefore, flexibility on the part of Collaborators is required as the project progresses.\n\nCollaborators will train NCCoE personnel, as necessary, to operate Collaborator’s contribution in capability demonstrations. Delivery logistics for any contributions will be determined on a per-collaborator basis. Collaborator will dedicate necessary resources for the installation and configuration of their contributions. Collaborator will provide the necessary licenses, interface functionality, connection and set-up capabilities and procedures, demonstration harnesses, environmental, safety, and security conditions for use, and integrated platform user instructions. Collaborator will commit to assisting, as necessary the integration of their contribution with other Collaborators’ contributions. Collaborator will provide demonstration plans and scripts necessary to demonstrate the desired capabilities.\n\nNIST will support development of interfaces among participants' products by providing IT infrastructure, laboratory facilities, office facilities, collaboration facilities, and staff support to component composition, security platform documentation, and demonstration activities.\n\nOutcome: This project will result in a publicly available NIST Cybersecurity Practice Guide, a detailed implementation guide of the practical steps needed to implement a cybersecurity reference design that addresses this challenge."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1",
+   "label": "Part I",
+   "heading": "Project Details",
+   "parent": "cA",
+   "at": {
+    "start": 11643,
+    "end": 12713,
+    "quote": "PART I. Project Details\n\n1. Title: NCCOE Title of Consortium. (Parties may use this title for public disclosure and management reporting.)\n\n2. NIST’s Principal Investigator(s) (PI) and Consortium Manager(s): (The NIST PI may change at NIST management’s sole discretion.) Consortium Manager National Cybersecurity Center of Excellence 9700 Great Seneca Highway Rockville, Maryland 20850 Telephone: E-mail:\n\n3. Duration of the Agreement: From the Effective Date to END DATE.\n\n4. NIST Personnel, Services, Facilities, Intellectual Property, and/or Equipment Contributions: (NIST management reserves the right to replace its personnel at NIST’s sole discretion.) NIST Personnel: •\n\nNIST will contribute:\n\n• Access to ITL facilities located at 9700 Great Seneca Highway, Rockville, MD, 20850.\n\n• Hardware: devices, servers, switches, disks, racks, power units, UPS, and connectivity to the internet and server capacity to accomplish goals; and\n\n• Software: virtualization, operating systems, and appropriate software applications.\n\n5. Other Participants:\n\nNIST Contractors: •"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1.1",
+   "label": "Part I.1",
+   "heading": "Title",
+   "parent": "cP1",
+   "at": {
+    "start": 11668,
+    "end": 11781,
+    "quote": "1. Title: NCCOE Title of Consortium. (Parties may use this title for public disclosure and management reporting.)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1.2",
+   "label": "Part I.2",
+   "heading": "NIST’s Principal Investigator(s) (PI) and Consortium Manager(s)",
+   "parent": "cP1",
+   "at": {
+    "start": 11783,
+    "end": 12047,
+    "quote": "2. NIST’s Principal Investigator(s) (PI) and Consortium Manager(s): (The NIST PI may change at NIST management’s sole discretion.) Consortium Manager National Cybersecurity Center of Excellence 9700 Great Seneca Highway Rockville, Maryland 20850 Telephone: E-mail:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1.3",
+   "label": "Part I.3",
+   "heading": "Duration of the Agreement",
+   "parent": "cP1",
+   "at": {
+    "start": 12049,
+    "end": 12115,
+    "quote": "3. Duration of the Agreement: From the Effective Date to END DATE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1.4",
+   "label": "Part I.4",
+   "heading": "NIST Personnel, Services, Facilities, Intellectual Property, and/or Equipment Contributions",
+   "parent": "cP1",
+   "at": {
+    "start": 12117,
+    "end": 12668,
+    "quote": "4. NIST Personnel, Services, Facilities, Intellectual Property, and/or Equipment Contributions: (NIST management reserves the right to replace its personnel at NIST’s sole discretion.) NIST Personnel: •\n\nNIST will contribute:\n\n• Access to ITL facilities located at 9700 Great Seneca Highway, Rockville, MD, 20850.\n\n• Hardware: devices, servers, switches, disks, racks, power units, UPS, and connectivity to the internet and server capacity to accomplish goals; and\n\n• Software: virtualization, operating systems, and appropriate software applications."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP1.5",
+   "label": "Part I.5",
+   "heading": "Other Participants",
+   "parent": "cP1",
+   "at": {
+    "start": 12670,
+    "end": 12713,
+    "quote": "5. Other Participants:\n\nNIST Contractors: •"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2",
+   "label": "Part II",
+   "heading": "Collaborator Information",
+   "parent": "cA",
+   "at": {
+    "start": 12715,
+    "end": 14488,
+    "quote": "Part II. Collaborator Information\n\nPLEASE CHECK ALL THE APPROPRIATE BOX(ES) BELOW.\n\n1. Collaborator Eligibility. Collaborator certifies the following to NIST, and the Collaborator agrees to notify NIST within thirty (30) days of any change in the following:\n\nCollaborator certifies that it is incorporated or organized under the laws of one of the states or territories of the United States.\n\nCollaborator certifies that it is not subject to the control of any foreign government or foreign comcompany.\n\nCollaborator certifies that it is partially or wholly owned by the following foreign government:\n\n________________________ Collaborator certifies that it is not owned by any government, but organized under the laws the follfollowing foreign country: ________________________ Collaborator certifies that it is subject to the control of the following foreign parent company (please also specify country): ___________________________ Collaborator certifies that it has a manufacturing presence in the United States.\n\n2. Participation in other Federally Funded Projects: Collaborator certifies that:\n\nCollaborator’s participation in this Consortium is not related to any research supported by other FedFederal or NIST Funds.\n\nCollaborator’s participation in this Consortium is related to research supported by Federal funfunding, which is identified as follows: ___________________________________ (attach additional pages if necessary).\n\n3. Collaborator’s DUNs: ___________________________________\n\n4. Collaborator’s Principal Investigator(s):\n\n5. Collaborator Project Team, Services, Facilities, Intellectual Property, and Equipment: (This section may be amended as necessary in accordance with Article 6.2.) Collaborator Project Team (names):\n\nCollaborator Contribution:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2.1",
+   "label": "Part II.1",
+   "heading": "Collaborator Eligibility",
+   "parent": "cP2",
+   "at": {
+    "start": 12799,
+    "end": 13731,
+    "quote": "1. Collaborator Eligibility. Collaborator certifies the following to NIST, and the Collaborator agrees to notify NIST within thirty (30) days of any change in the following:\n\nCollaborator certifies that it is incorporated or organized under the laws of one of the states or territories of the United States.\n\nCollaborator certifies that it is not subject to the control of any foreign government or foreign comcompany.\n\nCollaborator certifies that it is partially or wholly owned by the following foreign government:\n\n________________________ Collaborator certifies that it is not owned by any government, but organized under the laws the follfollowing foreign country: ________________________ Collaborator certifies that it is subject to the control of the following foreign parent company (please also specify country): ___________________________ Collaborator certifies that it has a manufacturing presence in the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2.2",
+   "label": "Part II.2",
+   "heading": "Participation in other Federally Funded Projects",
+   "parent": "cP2",
+   "at": {
+    "start": 13733,
+    "end": 14152,
+    "quote": "2. Participation in other Federally Funded Projects: Collaborator certifies that:\n\nCollaborator’s participation in this Consortium is not related to any research supported by other FedFederal or NIST Funds.\n\nCollaborator’s participation in this Consortium is related to research supported by Federal funfunding, which is identified as follows: ___________________________________ (attach additional pages if necessary)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2.3",
+   "label": "Part II.3",
+   "heading": "Collaborator’s DUNs",
+   "parent": "cP2",
+   "at": {
+    "start": 14154,
+    "end": 14213,
+    "quote": "3. Collaborator’s DUNs: ___________________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2.4",
+   "label": "Part II.4",
+   "heading": "Collaborator’s Principal Investigator(s)",
+   "parent": "cP2",
+   "at": {
+    "start": 14215,
+    "end": 14259,
+    "quote": "4. Collaborator’s Principal Investigator(s):"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP2.5",
+   "label": "Part II.5",
+   "heading": "Collaborator Project Team, Services, Facilities, Intellectual Property, and Equipment",
+   "parent": "cP2",
+   "at": {
+    "start": 14261,
+    "end": 14488,
+    "quote": "5. Collaborator Project Team, Services, Facilities, Intellectual Property, and Equipment: (This section may be amended as necessary in accordance with Article 6.2.) Collaborator Project Team (names):\n\nCollaborator Contribution:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP3",
+   "label": "Part III",
+   "heading": "Statement of Work",
+   "parent": "cA",
+   "at": {
+    "start": 14490,
+    "end": 16424,
+    "quote": "Part III. Statement of Work\n\nConsortium Objective: Expanded Purpose\n\nProject Plan: Consortium specific details as found in the Federal Register Notice The NCCoE will provide a project schedule to all Consortium Members at the outset of the project which will provide a baseline of activities with commensurate timelines for completion. It is important to note the project schedule is subject to modification—at the NCCoE’s discretion and after consultation with the Consortium Members—over the course of the build. Therefore, flexibility on the part of Collaborators is required as the project progresses.\n\nCollaborators will train NCCoE personnel, as necessary, to operate Collaborator’s contribution in capability demonstrations. Delivery logistics for any contributions will be determined on a per-collaborator basis. Collaborator will dedicate necessary resources for the installation and configuration of their contributions. Collaborator will provide the necessary licenses, interface functionality, connection and set-up capabilities and procedures, demonstration harnesses, environmental, safety, and security conditions for use, and integrated platform user instructions. Collaborator will commit to assisting, as necessary the integration of their contribution with other Collaborators’ contributions. Collaborator will provide demonstration plans and scripts necessary to demonstrate the desired capabilities.\n\nNIST will support development of interfaces among participants' products by providing IT infrastructure, laboratory facilities, office facilities, collaboration facilities, and staff support to component composition, security platform documentation, and demonstration activities.\n\nOutcome: This project will result in a publicly available NIST Cybersecurity Practice Guide, a detailed implementation guide of the practical steps needed to implement a cybersecurity reference design that addresses this challenge."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP3a",
+   "label": "Consortium Objective",
+   "heading": "Consortium Objective",
+   "parent": "cP3",
+   "at": {
+    "start": 14519,
+    "end": 14557,
+    "quote": "Consortium Objective: Expanded Purpose"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP3b",
+   "label": "Project Plan",
+   "heading": "Project Plan",
+   "parent": "cP3",
+   "at": {
+    "start": 14559,
+    "end": 16191,
+    "quote": "Project Plan: Consortium specific details as found in the Federal Register Notice The NCCoE will provide a project schedule to all Consortium Members at the outset of the project which will provide a baseline of activities with commensurate timelines for completion. It is important to note the project schedule is subject to modification—at the NCCoE’s discretion and after consultation with the Consortium Members—over the course of the build. Therefore, flexibility on the part of Collaborators is required as the project progresses.\n\nCollaborators will train NCCoE personnel, as necessary, to operate Collaborator’s contribution in capability demonstrations. Delivery logistics for any contributions will be determined on a per-collaborator basis. Collaborator will dedicate necessary resources for the installation and configuration of their contributions. Collaborator will provide the necessary licenses, interface functionality, connection and set-up capabilities and procedures, demonstration harnesses, environmental, safety, and security conditions for use, and integrated platform user instructions. Collaborator will commit to assisting, as necessary the integration of their contribution with other Collaborators’ contributions. Collaborator will provide demonstration plans and scripts necessary to demonstrate the desired capabilities.\n\nNIST will support development of interfaces among participants' products by providing IT infrastructure, laboratory facilities, office facilities, collaboration facilities, and staff support to component composition, security platform documentation, and demonstration activities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP3c",
+   "label": "Outcome",
+   "heading": "Outcome",
+   "parent": "cP3",
+   "at": {
+    "start": 16193,
+    "end": 16424,
+    "quote": "Outcome: This project will result in a publicly available NIST Cybersecurity Practice Guide, a detailed implementation guide of the practical steps needed to implement a cybersecurity reference design that addresses this challenge."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Collaborator",
+   "kind": "company",
+   "role": "Collaborator",
+   "at": {
+    "start": 295,
+    "end": 307,
+    "quote": "Collaborator"
+   },
+   "note": "Name is blank. \"Collaborators\" in Part III means all the participants, so it is not an alias; duties placed on \"Collaborators\" are given to this party",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 295,
+     "end": 307,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 881,
+     "end": 893,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 1543,
+     "end": 1555,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 2033,
+     "end": 2045,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 2350,
+     "end": 2362,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3212,
+     "end": 3224,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3228,
+     "end": 3240,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3307,
+     "end": 3319,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3470,
+     "end": 3482,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3668,
+     "end": 3680,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3799,
+     "end": 3811,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 4522,
+     "end": 4534,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 4759,
+     "end": 4771,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 4953,
+     "end": 4965,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5412,
+     "end": 5424,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5458,
+     "end": 5470,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5550,
+     "end": 5562,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5614,
+     "end": 5626,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5791,
+     "end": 5803,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5868,
+     "end": 5880,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5882,
+     "end": 5894,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5974,
+     "end": 5986,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6009,
+     "end": 6021,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6037,
+     "end": 6049,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6066,
+     "end": 6078,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6243,
+     "end": 6255,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6362,
+     "end": 6374,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6573,
+     "end": 6585,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6643,
+     "end": 6655,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6835,
+     "end": 6847,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6877,
+     "end": 6889,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6908,
+     "end": 6920,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6944,
+     "end": 6956,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 7395,
+     "end": 7407,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8143,
+     "end": 8155,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8187,
+     "end": 8199,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8249,
+     "end": 8261,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8387,
+     "end": 8399,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8524,
+     "end": 8536,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9041,
+     "end": 9053,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9301,
+     "end": 9313,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9415,
+     "end": 9427,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9492,
+     "end": 9504,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9624,
+     "end": 9636,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9952,
+     "end": 9964,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10229,
+     "end": 10241,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10512,
+     "end": 10524,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10534,
+     "end": 10546,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10957,
+     "end": 10969,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 11250,
+     "end": 11262,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12724,
+     "end": 12736,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12802,
+     "end": 12814,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12828,
+     "end": 12840,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12882,
+     "end": 12894,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12974,
+     "end": 12986,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13108,
+     "end": 13120,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13219,
+     "end": 13231,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13342,
+     "end": 13354,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13494,
+     "end": 13506,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13650,
+     "end": 13662,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13786,
+     "end": 13798,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13816,
+     "end": 13828,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13941,
+     "end": 13953,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14157,
+     "end": 14169,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14218,
+     "end": 14230,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14264,
+     "end": 14276,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14426,
+     "end": 14438,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14462,
+     "end": 14474,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15164,
+     "end": 15176,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15311,
+     "end": 15323,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15421,
+     "end": 15433,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15671,
+     "end": 15683,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15802,
+     "end": 15814,
+     "quote": "Collaborator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "National Institute of Standards and Technology",
+   "kind": "public_body",
+   "role": "NIST",
+   "aliases": [
+    "NIST"
+   ],
+   "not_in": [
+    "NIST Cybersecurity Practice Guide"
+   ],
+   "at": {
+    "start": 318,
+    "end": 364,
+    "quote": "National Institute of Standards and Technology"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 318,
+     "end": 364,
+     "quote": "National Institute of Standards and Technology"
+    },
+    {
+     "start": 367,
+     "end": 371,
+     "quote": "NIST"
+    },
+    {
+     "start": 740,
+     "end": 744,
+     "quote": "NIST"
+    },
+    {
+     "start": 922,
+     "end": 926,
+     "quote": "NIST"
+    },
+    {
+     "start": 1141,
+     "end": 1145,
+     "quote": "NIST"
+    },
+    {
+     "start": 1982,
+     "end": 1986,
+     "quote": "NIST"
+    },
+    {
+     "start": 2170,
+     "end": 2174,
+     "quote": "NIST"
+    },
+    {
+     "start": 2236,
+     "end": 2240,
+     "quote": "NIST"
+    },
+    {
+     "start": 2463,
+     "end": 2467,
+     "quote": "NIST"
+    },
+    {
+     "start": 2483,
+     "end": 2487,
+     "quote": "NIST"
+    },
+    {
+     "start": 2853,
+     "end": 2857,
+     "quote": "NIST"
+    },
+    {
+     "start": 2888,
+     "end": 2892,
+     "quote": "NIST"
+    },
+    {
+     "start": 2960,
+     "end": 2964,
+     "quote": "NIST"
+    },
+    {
+     "start": 3323,
+     "end": 3327,
+     "quote": "NIST"
+    },
+    {
+     "start": 3432,
+     "end": 3436,
+     "quote": "NIST"
+    },
+    {
+     "start": 3555,
+     "end": 3559,
+     "quote": "NIST"
+    },
+    {
+     "start": 3585,
+     "end": 3589,
+     "quote": "NIST"
+    },
+    {
+     "start": 3789,
+     "end": 3793,
+     "quote": "NIST"
+    },
+    {
+     "start": 3876,
+     "end": 3880,
+     "quote": "NIST"
+    },
+    {
+     "start": 4643,
+     "end": 4647,
+     "quote": "NIST"
+    },
+    {
+     "start": 4782,
+     "end": 4786,
+     "quote": "NIST"
+    },
+    {
+     "start": 5432,
+     "end": 5436,
+     "quote": "NIST"
+    },
+    {
+     "start": 5758,
+     "end": 5762,
+     "quote": "NIST"
+    },
+    {
+     "start": 5920,
+     "end": 5924,
+     "quote": "NIST"
+    },
+    {
+     "start": 5988,
+     "end": 5992,
+     "quote": "NIST"
+    },
+    {
+     "start": 6379,
+     "end": 6383,
+     "quote": "NIST"
+    },
+    {
+     "start": 6490,
+     "end": 6494,
+     "quote": "NIST"
+    },
+    {
+     "start": 7036,
+     "end": 7040,
+     "quote": "NIST"
+    },
+    {
+     "start": 7067,
+     "end": 7071,
+     "quote": "NIST"
+    },
+    {
+     "start": 7195,
+     "end": 7199,
+     "quote": "NIST"
+    },
+    {
+     "start": 7286,
+     "end": 7290,
+     "quote": "NIST"
+    },
+    {
+     "start": 7373,
+     "end": 7377,
+     "quote": "NIST"
+    },
+    {
+     "start": 7438,
+     "end": 7442,
+     "quote": "NIST"
+    },
+    {
+     "start": 8266,
+     "end": 8270,
+     "quote": "NIST"
+    },
+    {
+     "start": 8577,
+     "end": 8581,
+     "quote": "NIST"
+    },
+    {
+     "start": 9081,
+     "end": 9085,
+     "quote": "NIST"
+    },
+    {
+     "start": 9261,
+     "end": 9265,
+     "quote": "NIST"
+    },
+    {
+     "start": 9370,
+     "end": 9374,
+     "quote": "NIST"
+    },
+    {
+     "start": 9615,
+     "end": 9619,
+     "quote": "NIST"
+    },
+    {
+     "start": 9751,
+     "end": 9755,
+     "quote": "NIST"
+    },
+    {
+     "start": 11365,
+     "end": 11369,
+     "quote": "NIST"
+    },
+    {
+     "start": 11492,
+     "end": 11496,
+     "quote": "NIST"
+    },
+    {
+     "start": 11529,
+     "end": 11533,
+     "quote": "NIST"
+    },
+    {
+     "start": 11878,
+     "end": 11882,
+     "quote": "NIST"
+    },
+    {
+     "start": 12120,
+     "end": 12124,
+     "quote": "NIST"
+    },
+    {
+     "start": 12214,
+     "end": 12218,
+     "quote": "NIST"
+    },
+    {
+     "start": 12277,
+     "end": 12281,
+     "quote": "NIST"
+    },
+    {
+     "start": 12302,
+     "end": 12306,
+     "quote": "NIST"
+    },
+    {
+     "start": 12321,
+     "end": 12325,
+     "quote": "NIST"
+    },
+    {
+     "start": 12868,
+     "end": 12872,
+     "quote": "NIST"
+    },
+    {
+     "start": 12912,
+     "end": 12916,
+     "quote": "NIST"
+    },
+    {
+     "start": 13928,
+     "end": 13932,
+     "quote": "NIST"
+    },
+    {
+     "start": 15912,
+     "end": 15916,
+     "quote": "NIST"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "National Cybersecurity Center of Excellence",
+   "kind": "public_body",
+   "role": "NCCoE",
+   "aliases": [
+    "NCCoE"
+   ],
+   "at": {
+    "start": 589,
+    "end": 632,
+    "quote": "National Cybersecurity Center of Excellence"
+   },
+   "note": "Part of NIST, but given duties by name in Part III",
+   "not_in": [
+    "NATIONAL CYBERSECURITY CENTER OF EXCELLENCE CONSORTIUM",
+    "NCCOE Title of Consortium"
+   ],
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 589,
+     "end": 632,
+     "quote": "National Cybersecurity Center of Excellence"
+    },
+    {
+     "start": 635,
+     "end": 640,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 9091,
+     "end": 9096,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 9378,
+     "end": 9383,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 9664,
+     "end": 9707,
+     "quote": "National Cybersecurity Center of Excellence"
+    },
+    {
+     "start": 9709,
+     "end": 9714,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 11933,
+     "end": 11976,
+     "quote": "National Cybersecurity Center of Excellence"
+    },
+    {
+     "start": 14645,
+     "end": 14650,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 14905,
+     "end": 14910,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 15122,
+     "end": 15127,
+     "quote": "NCCoE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Consortium Members",
+   "kind": "class",
+   "role": "Consortium Members",
+   "aliases": [
+    "Consortium Member"
+   ],
+   "at": {
+    "start": 994,
+    "end": 1012,
+    "quote": "Consortium Members"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 994,
+     "end": 1012,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 1733,
+     "end": 1751,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 2820,
+     "end": 2838,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 5657,
+     "end": 5675,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 7092,
+     "end": 7109,
+     "quote": "Consortium Member"
+    },
+    {
+     "start": 7217,
+     "end": 7235,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 8445,
+     "end": 8463,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 11035,
+     "end": 11052,
+     "quote": "Consortium Member"
+    },
+    {
+     "start": 14690,
+     "end": 14708,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 14956,
+     "end": 14974,
+     "quote": "Consortium Members"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Consortium Manager",
+   "kind": "person",
+   "role": "Consortium Manager",
+   "aliases": [
+    "NIST’s Principal Investigator",
+    "NIST consortium manager",
+    "NIST PI"
+   ],
+   "at": {
+    "start": 1488,
+    "end": 1506,
+    "quote": "Consortium Manager"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1456,
+     "end": 1485,
+     "quote": "NIST’s Principal Investigator"
+    },
+    {
+     "start": 1488,
+     "end": 1506,
+     "quote": "Consortium Manager"
+    },
+    {
+     "start": 2677,
+     "end": 2700,
+     "quote": "NIST consortium manager"
+    },
+    {
+     "start": 6974,
+     "end": 6992,
+     "quote": "Consortium Manager"
+    },
+    {
+     "start": 11786,
+     "end": 11815,
+     "quote": "NIST’s Principal Investigator"
+    },
+    {
+     "start": 11828,
+     "end": 11846,
+     "quote": "Consortium Manager"
+    },
+    {
+     "start": 11856,
+     "end": 11863,
+     "quote": "NIST PI"
+    },
+    {
+     "start": 11914,
+     "end": 11932,
+     "quote": "Consortium Manager"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "NIST Contractors",
+   "kind": "class",
+   "role": "NIST Contractors",
+   "aliases": [
+    "NIST Contractor",
+    "NIST Contractor(s)"
+   ],
+   "at": {
+    "start": 2418,
+    "end": 2434,
+    "quote": "NIST Contractors"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 2332,
+     "end": 2348,
+     "quote": "NIST Contractors"
+    },
+    {
+     "start": 2418,
+     "end": 2434,
+     "quote": "NIST Contractors"
+    },
+    {
+     "start": 2545,
+     "end": 2563,
+     "quote": "NIST Contractor(s)"
+    },
+    {
+     "start": 3003,
+     "end": 3019,
+     "quote": "NIST Contractors"
+    },
+    {
+     "start": 5145,
+     "end": 5160,
+     "quote": "NIST Contractor"
+    },
+    {
+     "start": 5229,
+     "end": 5244,
+     "quote": "NIST Contractor"
+    },
+    {
+     "start": 5255,
+     "end": 5270,
+     "quote": "NIST Contractor"
+    },
+    {
+     "start": 5328,
+     "end": 5343,
+     "quote": "NIST Contractor"
+    },
+    {
+     "start": 12694,
+     "end": 12710,
+     "quote": "NIST Contractors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "U.S. Government",
+   "kind": "public_body",
+   "at": {
+    "start": 4805,
+    "end": 4820,
+    "quote": "U.S. Government"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4805,
+     "end": 4820,
+     "quote": "U.S. Government"
+    },
+    {
+     "start": 5026,
+     "end": 5041,
+     "quote": "U.S. Government"
+    },
+    {
+     "start": 8469,
+     "end": 8484,
+     "quote": "U.S. Government"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 191,
+    "end": 200,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 137,
+    "end": 188,
+    "quote": "This Cooperative Research and Development Agreement"
+   },
+   "uses": [
+    {
+     "start": 179,
+     "end": 188,
+     "quote": "Agreement"
+    },
+    {
+     "start": 191,
+     "end": 200,
+     "quote": "Agreement"
+    },
+    {
+     "start": 456,
+     "end": 465,
+     "quote": "Agreement"
+    },
+    {
+     "start": 794,
+     "end": 803,
+     "quote": "Agreement"
+    },
+    {
+     "start": 870,
+     "end": 879,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1094,
+     "end": 1103,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1810,
+     "end": 1819,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1909,
+     "end": 1918,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2022,
+     "end": 2031,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3192,
+     "end": 3201,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4055,
+     "end": 4064,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4183,
+     "end": 4192,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4671,
+     "end": 4680,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5396,
+     "end": 5405,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5774,
+     "end": 5783,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6157,
+     "end": 6166,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6422,
+     "end": 6431,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6514,
+     "end": 6523,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7170,
+     "end": 7179,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7275,
+     "end": 7284,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7310,
+     "end": 7319,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7465,
+     "end": 7474,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7565,
+     "end": 7574,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7665,
+     "end": 7674,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7850,
+     "end": 7859,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8599,
+     "end": 8608,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9217,
+     "end": 9226,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10296,
+     "end": 10305,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10344,
+     "end": 10353,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10634,
+     "end": 10643,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10992,
+     "end": 11001,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11157,
+     "end": 11166,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12068,
+     "end": 12077,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 295,
+    "end": 307,
+    "quote": "Collaborator"
+   },
+   "meaning": {
+    "start": 234,
+    "end": 292,
+    "quote": "__________________________________________________________"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 295,
+     "end": 307,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 881,
+     "end": 893,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 1543,
+     "end": 1555,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 2033,
+     "end": 2045,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 2350,
+     "end": 2362,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3212,
+     "end": 3224,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3228,
+     "end": 3240,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3307,
+     "end": 3319,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3470,
+     "end": 3482,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3668,
+     "end": 3680,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 3799,
+     "end": 3811,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 4522,
+     "end": 4534,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 4759,
+     "end": 4771,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 4953,
+     "end": 4965,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5412,
+     "end": 5424,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5458,
+     "end": 5470,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5614,
+     "end": 5626,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5868,
+     "end": 5880,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 5974,
+     "end": 5986,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6009,
+     "end": 6021,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6066,
+     "end": 6078,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6362,
+     "end": 6374,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6573,
+     "end": 6585,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6643,
+     "end": 6655,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6835,
+     "end": 6847,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6877,
+     "end": 6889,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6908,
+     "end": 6920,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 6944,
+     "end": 6956,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 7395,
+     "end": 7407,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8143,
+     "end": 8155,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8187,
+     "end": 8199,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8249,
+     "end": 8261,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8387,
+     "end": 8399,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 8524,
+     "end": 8536,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9041,
+     "end": 9053,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9301,
+     "end": 9313,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9415,
+     "end": 9427,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9492,
+     "end": 9504,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9624,
+     "end": 9636,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 9952,
+     "end": 9964,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10229,
+     "end": 10241,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10512,
+     "end": 10524,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10534,
+     "end": 10546,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 10957,
+     "end": 10969,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 11250,
+     "end": 11262,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12724,
+     "end": 12736,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12802,
+     "end": 12814,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12828,
+     "end": 12840,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12882,
+     "end": 12894,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 12974,
+     "end": 12986,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13108,
+     "end": 13120,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13219,
+     "end": 13231,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13342,
+     "end": 13354,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13494,
+     "end": 13506,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13650,
+     "end": 13662,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13786,
+     "end": 13798,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13816,
+     "end": 13828,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 13941,
+     "end": 13953,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14157,
+     "end": 14169,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14218,
+     "end": 14230,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14264,
+     "end": 14276,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 14426,
+     "end": 14438,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15164,
+     "end": 15176,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15311,
+     "end": 15323,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15421,
+     "end": 15433,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15671,
+     "end": 15683,
+     "quote": "Collaborator"
+    },
+    {
+     "start": 15802,
+     "end": 15814,
+     "quote": "Collaborator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 367,
+    "end": 371,
+    "quote": "NIST"
+   },
+   "meaning": {
+    "start": 318,
+    "end": 364,
+    "quote": "National Institute of Standards and Technology"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 367,
+     "end": 371,
+     "quote": "NIST"
+    },
+    {
+     "start": 740,
+     "end": 744,
+     "quote": "NIST"
+    },
+    {
+     "start": 922,
+     "end": 926,
+     "quote": "NIST"
+    },
+    {
+     "start": 1141,
+     "end": 1145,
+     "quote": "NIST"
+    },
+    {
+     "start": 1456,
+     "end": 1460,
+     "quote": "NIST"
+    },
+    {
+     "start": 1982,
+     "end": 1986,
+     "quote": "NIST"
+    },
+    {
+     "start": 2170,
+     "end": 2174,
+     "quote": "NIST"
+    },
+    {
+     "start": 2236,
+     "end": 2240,
+     "quote": "NIST"
+    },
+    {
+     "start": 2463,
+     "end": 2467,
+     "quote": "NIST"
+    },
+    {
+     "start": 2483,
+     "end": 2487,
+     "quote": "NIST"
+    },
+    {
+     "start": 2545,
+     "end": 2549,
+     "quote": "NIST"
+    },
+    {
+     "start": 2677,
+     "end": 2681,
+     "quote": "NIST"
+    },
+    {
+     "start": 2853,
+     "end": 2857,
+     "quote": "NIST"
+    },
+    {
+     "start": 2888,
+     "end": 2892,
+     "quote": "NIST"
+    },
+    {
+     "start": 2960,
+     "end": 2964,
+     "quote": "NIST"
+    },
+    {
+     "start": 3323,
+     "end": 3327,
+     "quote": "NIST"
+    },
+    {
+     "start": 3432,
+     "end": 3436,
+     "quote": "NIST"
+    },
+    {
+     "start": 3555,
+     "end": 3559,
+     "quote": "NIST"
+    },
+    {
+     "start": 3585,
+     "end": 3589,
+     "quote": "NIST"
+    },
+    {
+     "start": 3789,
+     "end": 3793,
+     "quote": "NIST"
+    },
+    {
+     "start": 3876,
+     "end": 3880,
+     "quote": "NIST"
+    },
+    {
+     "start": 4643,
+     "end": 4647,
+     "quote": "NIST"
+    },
+    {
+     "start": 4782,
+     "end": 4786,
+     "quote": "NIST"
+    },
+    {
+     "start": 5145,
+     "end": 5149,
+     "quote": "NIST"
+    },
+    {
+     "start": 5229,
+     "end": 5233,
+     "quote": "NIST"
+    },
+    {
+     "start": 5255,
+     "end": 5259,
+     "quote": "NIST"
+    },
+    {
+     "start": 5328,
+     "end": 5332,
+     "quote": "NIST"
+    },
+    {
+     "start": 5432,
+     "end": 5436,
+     "quote": "NIST"
+    },
+    {
+     "start": 5758,
+     "end": 5762,
+     "quote": "NIST"
+    },
+    {
+     "start": 5920,
+     "end": 5924,
+     "quote": "NIST"
+    },
+    {
+     "start": 5988,
+     "end": 5992,
+     "quote": "NIST"
+    },
+    {
+     "start": 6379,
+     "end": 6383,
+     "quote": "NIST"
+    },
+    {
+     "start": 6490,
+     "end": 6494,
+     "quote": "NIST"
+    },
+    {
+     "start": 7036,
+     "end": 7040,
+     "quote": "NIST"
+    },
+    {
+     "start": 7067,
+     "end": 7071,
+     "quote": "NIST"
+    },
+    {
+     "start": 7195,
+     "end": 7199,
+     "quote": "NIST"
+    },
+    {
+     "start": 7286,
+     "end": 7290,
+     "quote": "NIST"
+    },
+    {
+     "start": 7373,
+     "end": 7377,
+     "quote": "NIST"
+    },
+    {
+     "start": 7438,
+     "end": 7442,
+     "quote": "NIST"
+    },
+    {
+     "start": 8266,
+     "end": 8270,
+     "quote": "NIST"
+    },
+    {
+     "start": 8577,
+     "end": 8581,
+     "quote": "NIST"
+    },
+    {
+     "start": 9081,
+     "end": 9085,
+     "quote": "NIST"
+    },
+    {
+     "start": 9261,
+     "end": 9265,
+     "quote": "NIST"
+    },
+    {
+     "start": 9370,
+     "end": 9374,
+     "quote": "NIST"
+    },
+    {
+     "start": 9615,
+     "end": 9619,
+     "quote": "NIST"
+    },
+    {
+     "start": 9751,
+     "end": 9755,
+     "quote": "NIST"
+    },
+    {
+     "start": 11365,
+     "end": 11369,
+     "quote": "NIST"
+    },
+    {
+     "start": 11492,
+     "end": 11496,
+     "quote": "NIST"
+    },
+    {
+     "start": 11529,
+     "end": 11533,
+     "quote": "NIST"
+    },
+    {
+     "start": 11786,
+     "end": 11790,
+     "quote": "NIST"
+    },
+    {
+     "start": 11856,
+     "end": 11860,
+     "quote": "NIST"
+    },
+    {
+     "start": 11878,
+     "end": 11882,
+     "quote": "NIST"
+    },
+    {
+     "start": 12120,
+     "end": 12124,
+     "quote": "NIST"
+    },
+    {
+     "start": 12214,
+     "end": 12218,
+     "quote": "NIST"
+    },
+    {
+     "start": 12277,
+     "end": 12281,
+     "quote": "NIST"
+    },
+    {
+     "start": 12302,
+     "end": 12306,
+     "quote": "NIST"
+    },
+    {
+     "start": 12321,
+     "end": 12325,
+     "quote": "NIST"
+    },
+    {
+     "start": 12868,
+     "end": 12872,
+     "quote": "NIST"
+    },
+    {
+     "start": 12912,
+     "end": 12916,
+     "quote": "NIST"
+    },
+    {
+     "start": 13928,
+     "end": 13932,
+     "quote": "NIST"
+    },
+    {
+     "start": 15912,
+     "end": 15916,
+     "quote": "NIST"
+    },
+    {
+     "start": 16251,
+     "end": 16255,
+     "quote": "NIST"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 414,
+    "end": 419,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 234,
+    "end": 373,
+    "quote": "__________________________________________________________ (“Collaborator”) and the National Institute of Standards and Technology (“NIST”)"
+   },
+   "uses": [
+    {
+     "start": 414,
+     "end": 419,
+     "quote": "Party"
+    },
+    {
+     "start": 1880,
+     "end": 1885,
+     "quote": "Party"
+    },
+    {
+     "start": 4019,
+     "end": 4024,
+     "quote": "Party"
+    },
+    {
+     "start": 4038,
+     "end": 4043,
+     "quote": "Party"
+    },
+    {
+     "start": 4387,
+     "end": 4392,
+     "quote": "Party"
+    },
+    {
+     "start": 4699,
+     "end": 4704,
+     "quote": "Party"
+    },
+    {
+     "start": 6483,
+     "end": 6488,
+     "quote": "Party"
+    },
+    {
+     "start": 10681,
+     "end": 10686,
+     "quote": "Party"
+    },
+    {
+     "start": 10750,
+     "end": 10755,
+     "quote": "Party"
+    },
+    {
+     "start": 10803,
+     "end": 10808,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 425,
+    "end": 432,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 234,
+    "end": 373,
+    "quote": "__________________________________________________________ (“Collaborator”) and the National Institute of Standards and Technology (“NIST”)"
+   },
+   "uses": [
+    {
+     "start": 425,
+     "end": 432,
+     "quote": "Parties"
+    },
+    {
+     "start": 503,
+     "end": 510,
+     "quote": "Parties"
+    },
+    {
+     "start": 1070,
+     "end": 1077,
+     "quote": "Parties"
+    },
+    {
+     "start": 3945,
+     "end": 3952,
+     "quote": "Parties"
+    },
+    {
+     "start": 4109,
+     "end": 4116,
+     "quote": "Parties"
+    },
+    {
+     "start": 4198,
+     "end": 4205,
+     "quote": "Parties"
+    },
+    {
+     "start": 7520,
+     "end": 7527,
+     "quote": "Parties"
+    },
+    {
+     "start": 7774,
+     "end": 7781,
+     "quote": "Parties"
+    },
+    {
+     "start": 7811,
+     "end": 7818,
+     "quote": "Parties"
+    },
+    {
+     "start": 11132,
+     "end": 11139,
+     "quote": "Parties"
+    },
+    {
+     "start": 11706,
+     "end": 11713,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 513,
+    "end": 527,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 484,
+    "end": 510,
+    "quote": "when signed by all Parties"
+   },
+   "uses": [
+    {
+     "start": 513,
+     "end": 527,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 12088,
+     "end": 12102,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 635,
+    "end": 640,
+    "quote": "NCCoE"
+   },
+   "meaning": {
+    "start": 589,
+    "end": 632,
+    "quote": "National Cybersecurity Center of Excellence"
+   },
+   "party": "p6",
+   "uses": [
+    {
+     "start": 635,
+     "end": 640,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 14645,
+     "end": 14650,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 14905,
+     "end": 14910,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 15122,
+     "end": 15127,
+     "quote": "NCCoE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 665,
+    "end": 675,
+    "quote": "Consortium"
+   },
+   "meaning": {
+    "start": 585,
+    "end": 662,
+    "quote": "the National Cybersecurity Center of Excellence (“NCCoE”) Title of Consortium"
+   },
+   "uses": [
+    {
+     "start": 652,
+     "end": 662,
+     "quote": "Consortium"
+    },
+    {
+     "start": 665,
+     "end": 675,
+     "quote": "Consortium"
+    },
+    {
+     "start": 1039,
+     "end": 1049,
+     "quote": "Consortium"
+    },
+    {
+     "start": 1291,
+     "end": 1301,
+     "quote": "Consortium"
+    },
+    {
+     "start": 1426,
+     "end": 1436,
+     "quote": "Consortium"
+    },
+    {
+     "start": 5602,
+     "end": 5612,
+     "quote": "Consortium"
+    },
+    {
+     "start": 5704,
+     "end": 5714,
+     "quote": "Consortium"
+    },
+    {
+     "start": 7092,
+     "end": 7102,
+     "quote": "Consortium"
+    },
+    {
+     "start": 9728,
+     "end": 9738,
+     "quote": "Consortium"
+    },
+    {
+     "start": 9805,
+     "end": 9815,
+     "quote": "Consortium"
+    },
+    {
+     "start": 9897,
+     "end": 9907,
+     "quote": "Consortium"
+    },
+    {
+     "start": 11035,
+     "end": 11045,
+     "quote": "Consortium"
+    },
+    {
+     "start": 11693,
+     "end": 11703,
+     "quote": "Consortium"
+    },
+    {
+     "start": 13853,
+     "end": 13863,
+     "quote": "Consortium"
+    },
+    {
+     "start": 13978,
+     "end": 13988,
+     "quote": "Consortium"
+    },
+    {
+     "start": 14519,
+     "end": 14529,
+     "quote": "Consortium"
+    },
+    {
+     "start": 14573,
+     "end": 14583,
+     "quote": "Consortium"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 729,
+    "end": 736,
+    "quote": "Purpose"
+   },
+   "meaning": {
+    "start": 684,
+    "end": 725,
+    "quote": "description of the consortium’s objective"
+   },
+   "uses": [
+    {
+     "start": 543,
+     "end": 550,
+     "quote": "Purpose"
+    },
+    {
+     "start": 729,
+     "end": 736,
+     "quote": "Purpose"
+    },
+    {
+     "start": 1052,
+     "end": 1059,
+     "quote": "Purpose"
+    },
+    {
+     "start": 1777,
+     "end": 1784,
+     "quote": "Purpose"
+    },
+    {
+     "start": 5586,
+     "end": 5593,
+     "quote": "Purpose"
+    },
+    {
+     "start": 5717,
+     "end": 5724,
+     "quote": "Purpose"
+    },
+    {
+     "start": 9742,
+     "end": 9749,
+     "quote": "Purpose"
+    },
+    {
+     "start": 14550,
+     "end": 14557,
+     "quote": "Purpose"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 994,
+    "end": 1012,
+    "quote": "Consortium Members"
+   },
+   "meaning": {
+    "start": 975,
+    "end": 991,
+    "quote": "all participants"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 994,
+     "end": 1012,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 1733,
+     "end": 1751,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 2820,
+     "end": 2838,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 5657,
+     "end": 5675,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 7217,
+     "end": 7235,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 8445,
+     "end": 8463,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 14690,
+     "end": 14708,
+     "quote": "Consortium Members"
+    },
+    {
+     "start": 14956,
+     "end": 14974,
+     "quote": "Consortium Members"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1341,
+    "end": 1344,
+    "quote": "SoW"
+   },
+   "meaning": {
+    "start": 1321,
+    "end": 1338,
+    "quote": "Statement of Work"
+   },
+   "uses": [
+    {
+     "start": 1341,
+     "end": 1344,
+     "quote": "SoW"
+    },
+    {
+     "start": 2536,
+     "end": 2539,
+     "quote": "SoW"
+    },
+    {
+     "start": 4309,
+     "end": 4312,
+     "quote": "SoW"
+    },
+    {
+     "start": 4517,
+     "end": 4520,
+     "quote": "SoW"
+    },
+    {
+     "start": 7190,
+     "end": 7193,
+     "quote": "SoW"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 1488,
+    "end": 1506,
+    "quote": "Consortium Manager"
+   },
+   "meaning": {
+    "start": 1456,
+    "end": 1485,
+    "quote": "NIST’s Principal Investigator"
+   },
+   "party": "p5",
+   "uses": [
+    {
+     "start": 1488,
+     "end": 1506,
+     "quote": "Consortium Manager"
+    },
+    {
+     "start": 6974,
+     "end": 6992,
+     "quote": "Consortium Manager"
+    },
+    {
+     "start": 11828,
+     "end": 11846,
+     "quote": "Consortium Manager"
+    },
+    {
+     "start": 11914,
+     "end": 11932,
+     "quote": "Consortium Manager"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 1942,
+    "end": 1954,
+    "quote": "Project Team"
+   },
+   "meaning": {
+    "start": 1930,
+    "end": 1939,
+    "quote": "personnel"
+   },
+   "uses": [
+    {
+     "start": 1942,
+     "end": 1954,
+     "quote": "Project Team"
+    },
+    {
+     "start": 2077,
+     "end": 2089,
+     "quote": "Project Team"
+    },
+    {
+     "start": 4968,
+     "end": 4980,
+     "quote": "Project Team"
+    },
+    {
+     "start": 6848,
+     "end": 6860,
+     "quote": "Project Team"
+    },
+    {
+     "start": 14277,
+     "end": 14289,
+     "quote": "Project Team"
+    },
+    {
+     "start": 14439,
+     "end": 14451,
+     "quote": "Project Team"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2418,
+    "end": 2434,
+    "quote": "NIST Contractors"
+   },
+   "meaning": {
+    "start": 2392,
+    "end": 2415,
+    "quote": "non-federal researchers"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 2332,
+     "end": 2348,
+     "quote": "NIST Contractors"
+    },
+    {
+     "start": 2418,
+     "end": 2434,
+     "quote": "NIST Contractors"
+    },
+    {
+     "start": 3003,
+     "end": 3019,
+     "quote": "NIST Contractors"
+    },
+    {
+     "start": 12694,
+     "end": 12710,
+     "quote": "NIST Contractors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 3079,
+    "end": 3102,
+    "quote": "Proprietary Information"
+   },
+   "meaning": {
+    "start": 3110,
+    "end": 3933,
+    "quote": "scientific, business, or financial information, including data created under this Agreement solely by Collaborator at Collaborator’s research facilities, which may embody trade secrets provided by Collaborator to NIST during this CRADA, and developed exclusively at private expense, except if such information:\n\ni. was in NIST’s possession before receipt from Collaborator; or\n\nii. is or becomes a matter of public knowledge through no fault of NIST; or\n\niii. is received by NIST from a third party without a duty of confidentiality; or\n\niv. is disclosed by Collaborator to a third party without a duty of confidentiality on the third party; or\n\nv. is independently disclosed by NIST with Collaborator’s prior written approval; or\n\nvi. is independently developed by NIST without reference to information disclosed hereunder"
+   },
+   "uses": [
+    {
+     "start": 3033,
+     "end": 3056,
+     "quote": "Proprietary Information"
+    },
+    {
+     "start": 3079,
+     "end": 3102,
+     "quote": "Proprietary Information"
+    },
+    {
+     "start": 3967,
+     "end": 3990,
+     "quote": "Proprietary Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 4255,
+    "end": 4271,
+    "quote": "CRADA Inventions"
+   },
+   "meaning": {
+    "start": 4217,
+    "end": 4312,
+    "quote": "all intellectual property conceived (“CRADA Inventions”) in the performance of the attached SoW"
+   },
+   "uses": [
+    {
+     "start": 4255,
+     "end": 4271,
+     "quote": "CRADA Inventions"
+    },
+    {
+     "start": 4426,
+     "end": 4442,
+     "quote": "CRADA Inventions"
+    },
+    {
+     "start": 4613,
+     "end": 4629,
+     "quote": "CRADA Inventions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 5127,
+    "end": 5140,
+    "quote": "Bayh-Dole Act"
+   },
+   "meaning": {
+    "start": 5055,
+    "end": 5097,
+    "quote": "Chapter 18 of Title 35, United States Code"
+   },
+   "uses": [
+    {
+     "start": 5127,
+     "end": 5140,
+     "quote": "Bayh-Dole Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 5550,
+    "end": 5575,
+    "quote": "Collaborator Contribution"
+   },
+   "meaning": {
+    "start": 5454,
+    "end": 5547,
+    "quote": "the Collaborator’s materials, equipment, software, or cloud services, as listed in Appendix A"
+   },
+   "uses": [
+    {
+     "start": 5550,
+     "end": 5575,
+     "quote": "Collaborator Contribution"
+    },
+    {
+     "start": 5791,
+     "end": 5816,
+     "quote": "Collaborator Contribution"
+    },
+    {
+     "start": 5882,
+     "end": 5907,
+     "quote": "Collaborator Contribution"
+    },
+    {
+     "start": 6037,
+     "end": 6062,
+     "quote": "Collaborator Contribution"
+    },
+    {
+     "start": 6243,
+     "end": 6268,
+     "quote": "Collaborator Contribution"
+    },
+    {
+     "start": 14462,
+     "end": 14487,
+     "quote": "Collaborator Contribution"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 8043,
+    "end": 8047,
+    "quote": "EULA"
+   },
+   "meaning": {
+    "start": 8015,
+    "end": 8041,
+    "quote": "end-user license agreement"
+   },
+   "uses": [
+    {
+     "start": 8043,
+     "end": 8047,
+     "quote": "EULA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 9709,
+    "end": 9714,
+    "quote": "NCCoE"
+   },
+   "meaning": {
+    "start": 9664,
+    "end": 9707,
+    "quote": "National Cybersecurity Center of Excellence"
+   },
+   "party": "p6",
+   "uses": [
+    {
+     "start": 9091,
+     "end": 9096,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 9378,
+     "end": 9383,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 9709,
+     "end": 9714,
+     "quote": "NCCoE"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 11820,
+    "end": 11822,
+    "quote": "PI"
+   },
+   "meaning": {
+    "start": 11793,
+    "end": 11818,
+    "quote": "Principal Investigator(s)"
+   },
+   "uses": [
+    {
+     "start": 11820,
+     "end": 11822,
+     "quote": "PI"
+    },
+    {
+     "start": 11861,
+     "end": 11863,
+     "quote": "PI"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2839,
+    "end": 2851,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 2903,
+    "end": 2958,
+    "quote": "to the extent permitted by the Federal Torts Claims Act"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5676,
+    "end": 5724,
+    "quote": "if necessary to achieve the Consortium’s Purpose"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 6119,
+    "end": 6295,
+    "quote": "upon expiration or termination of the Agreement, upon amendment of Appendix A, or upon receipt of subsequent updates of any Collaborator Contribution as described in Appendix A"
+   },
+   "note": "Any of these events",
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6536,
+    "end": 6782,
+    "quote": "if direct or indirect control of the Collaborator is transferred to a foreign company or government or, if Collaborator is already controlled by a foreign company or government, that control is transferred to another foreign company or government"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6801,
+    "end": 6942,
+    "quote": "Should a need arise to modify the Collaborator Project Team, description of Collaborator’s contribution or Collaborator’s contact information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7332,
+    "end": 7442,
+    "quote": "if an amendment for such modification by NIST is not signed by Collaborator within the time prescribed by NIST"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 9227,
+    "end": 9265,
+    "quote": "without prior written approval by NIST"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9406,
+    "end": 9483,
+    "quote": "provided Collaborator does not imply an endorsement of any product or service"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 10526,
+    "end": 10614,
+    "quote": "without Collaborator first obtaining the appropriate licenses or approvals, if necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 10756,
+    "end": 10808,
+    "quote": "without the prior written consent of the other Party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6437,
+    "end": 6454,
+    "quote": "thirty\n\n(30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 11297,
+    "end": 11315,
+    "quote": "__________________"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 11404,
+    "end": 11422,
+    "quote": "__________________"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 12106,
+    "end": 12114,
+    "quote": "END DATE"
+   },
+   "note": "Placeholder",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 12924,
+    "end": 12940,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 6098,
+    "end": 6118,
+    "quote": "as soon as practical"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": {
+    "start": 6432,
+    "end": 6488,
+    "quote": "upon thirty\n\n(30) days written notice to the other Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 6524,
+    "end": 6535,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 7320,
+    "end": 7331,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 7408,
+    "end": 7442,
+    "quote": "within the time prescribed by NIST"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": {
+    "start": 10265,
+    "end": 10305,
+    "quote": "performance of work under this Agreement"
+   },
+   "at": {
+    "start": 10254,
+    "end": 10305,
+    "quote": "during the performance of work under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 12944,
+    "end": 12971,
+    "quote": "any change in the following"
+   },
+   "at": {
+    "start": 12917,
+    "end": 12971,
+    "quote": "within thirty (30) days of any change in the following"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "anchor": {
+    "start": 14716,
+    "end": 14737,
+    "quote": "outset of the project"
+   },
+   "at": {
+    "start": 14709,
+    "end": 14737,
+    "quote": "at the outset of the project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "anchor": {
+    "start": 14934,
+    "end": 14974,
+    "quote": "consultation with the Consortium Members"
+   },
+   "at": {
+    "start": 14928,
+    "end": 14974,
+    "quote": "after consultation with the Consortium Members"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "anchor": {
+    "start": 14984,
+    "end": 15003,
+    "quote": "course of the build"
+   },
+   "at": {
+    "start": 14975,
+    "end": 15003,
+    "quote": "over the course of the build"
+   },
+   "found_by": "b"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": {
+    "start": 808,
+    "end": 816,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 817,
+    "end": 879,
+    "quote": "endorse any product or service used pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1437,
+    "end": 1441,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1442,
+    "end": 1485,
+    "quote": "be managed by NIST’s Principal Investigator"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1556,
+    "end": 1565,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1566,
+    "end": 1784,
+    "quote": "dedicate resources, as necessary, for the installation and configuration of its product, in addition to resources needed for any integration of its product with other Consortium Members’ products to support the Purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1820,
+    "end": 1825,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1826,
+    "end": 1868,
+    "quote": "be performed on a reasonable efforts basis"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1987,
+    "end": 1993,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 1994,
+    "end": 2031,
+    "quote": "contribute funds under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2090,
+    "end": 2094,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2095,
+    "end": 2249,
+    "quote": "abide by all applicable regulations, policies and procedures applicable to NIST personnel relating to safety, security, and conduct while on NIST premises"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The act is that of its Project Team",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2255,
+    "end": 2259,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2260,
+    "end": 2325,
+    "quote": "adhere to applicable building and restricted area access controls"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 2469,
+    "end": 2472,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2473,
+    "end": 2539,
+    "quote": "work with NIST to perform research activities described in the SoW"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2701,
+    "end": 2705,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2706,
+    "end": 2775,
+    "quote": "periodically request an updated list of the contractor’s team members"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2780,
+    "end": 2784,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2785,
+    "end": 2838,
+    "quote": "make that information available to Consortium Members"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "trigger": {
+    "start": 2858,
+    "end": 2887,
+    "quote": "shall only be responsible for"
+   },
+   "action": {
+    "start": 2888,
+    "end": 2902,
+    "quote": "NIST employees"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "\"Only\" makes this a limit on what NIST answers for, not a duty",
+   "found_by": "a"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": {
+    "start": 2965,
+    "end": 2987,
+    "quote": "is not responsible for"
+   },
+   "action": {
+    "start": 2988,
+    "end": 3019,
+    "quote": "the conduct of NIST Contractors"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3991,
+    "end": 3995,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3996,
+    "end": 4064,
+    "quote": "be disclosed by either Party to the other Party under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"no Proprietary Information\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4313,
+    "end": 4318,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4319,
+    "end": 4377,
+    "quote": "be dedicated to the public domain to be freely used by all"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4393,
+    "end": 4398,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4399,
+    "end": 4442,
+    "quote": "seek patent protection for CRADA Inventions"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"Neither Party\"",
+   "found_by": "settling"
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4393,
+    "end": 4398,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4447,
+    "end": 4520,
+    "quote": "copyright protection for any works authored in the performance of the SoW"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"Neither Party\"; the verb \"seek\" is shared with n15",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 4772,
+    "end": 4778,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 4821,
+    "end": 5041,
+    "quote": "a nonexclusive, nontransferable, irrevocable, paid-up license to practice or have practiced any CRADA Invention conceived solely by Collaborator’s Project Team, throughout the world by or on behalf of the U.S. Government"
+   },
+   "bearers": [
+    "p2",
+    "p7"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Granted to NIST on behalf of the U.S. Government",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 5161,
+    "end": 5164,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5165,
+    "end": 5290,
+    "quote": "elect to retain title to any subject invention conceived by the NIST Contractor under the NIST Contractor’s funding agreement"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "note": "The text does not say who the right is held against",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 5437,
+    "end": 5449,
+    "quote": "the right to"
+   },
+   "action": {
+    "start": 5450,
+    "end": 5612,
+    "quote": "use the Collaborator’s materials, equipment, software, or cloud services, as listed in Appendix A (“Collaborator Contribution”) for the Purpose of this Consortium"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5627,
+    "end": 5636,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5637,
+    "end": 5675,
+    "quote": "work with the other Consortium Members"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5993,
+    "end": 5998,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5999,
+    "end": 6097,
+    "quote": "return or Collaborator shall retrieve Collaborator Contribution at Collaborator’s expense and risk"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Alternative to n21. The object comes after the words for Collaborator, so the span takes those in",
+   "found_by": "a"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6022,
+    "end": 6027,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6028,
+    "end": 6097,
+    "quote": "retrieve Collaborator Contribution at Collaborator’s expense and risk"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Alternative to n20",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 6389,
+    "end": 6406,
+    "quote": "have the right to"
+   },
+   "action": {
+    "start": 6407,
+    "end": 6431,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 6495,
+    "end": 6498,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6499,
+    "end": 6523,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 6957,
+    "end": 6962,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6963,
+    "end": 7027,
+    "quote": "notify the Consortium Manager of the need for such modifications"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 7072,
+    "end": 7075,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7076,
+    "end": 7193,
+    "quote": "propose to each Consortium Member identical modifications to the terms and conditions of this Agreement or to the SoW"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7200,
+    "end": 7204,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7205,
+    "end": 7284,
+    "quote": "require all Consortium Members to adopt the same modifications to the Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 7291,
+    "end": 7294,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7295,
+    "end": 7319,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8271,
+    "end": 8283,
+    "quote": "agree not to"
+   },
+   "action": {
+    "start": 8284,
+    "end": 8463,
+    "quote": "sell, distribute, sublicense, modify, translate, disassemble, reverse engineer, or otherwise alter the Collaborator Equipment belonging to and provided by other Consortium Members"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "trigger": {
+    "start": 8485,
+    "end": 8513,
+    "quote": "shall not be responsible for"
+   },
+   "action": {
+    "start": 8514,
+    "end": 8608,
+    "quote": "damage to Collaborator Equipment or other property acquired by NIST pursuant to this Agreement"
+   },
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9054,
+    "end": 9063,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9064,
+    "end": 9226,
+    "quote": "use the names of NIST, the NCCoE or the Department of Commerce on any advertisement, product or service, which is directly or indirectly related to this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 9267,
+    "end": 9300,
+    "quote": "Nothing in this section prohibits"
+   },
+   "action": {
+    "start": 9319,
+    "end": 9405,
+    "quote": "referencing or referring to any publicly available NIST or NCCoE reports and materials"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "The only place that gives this right",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 9505,
+    "end": 9508,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9509,
+    "end": 9619,
+    "quote": "use the following text on its websites, publications and promotional material without further approval by NIST"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 9965,
+    "end": 9974,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9975,
+    "end": 10227,
+    "quote": "comply with United States export laws and regulations, including but not limited to the International Traffic in Arms Regulations (22 C.F.R. Part 121 et seq.) and the Department of Commerce Export Administration Regulations (15 C.F.R. Part 730 et seq.)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10410,
+    "end": 10415,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10416,
+    "end": 10524,
+    "quote": "be disclosed to any foreign national, firm, or country, including foreign nationals employed by Collaborator"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The negative is in \"no technical data\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10697,
+    "end": 10702,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10703,
+    "end": 10755,
+    "quote": "be assigned or otherwise transferred by either Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "The negative is in \"Neither\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "exemption",
+   "trigger": {
+    "start": 10827,
+    "end": 10831,
+    "quote": "WILL"
+   },
+   "action": {
+    "start": 10844,
+    "end": 10955,
+    "quote": "BE LIABLE FOR ANY LOST REVENUES, LOST PROFITS, INCIDENTAL, INDIRECT, CONSEQUENTIAL, SPECIAL OR PUNITIVE DAMAGES"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"IN NO EVENT\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 11714,
+    "end": 11717,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11718,
+    "end": 11779,
+    "quote": "use this title for public disclosure and management reporting"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 11864,
+    "end": 11867,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11868,
+    "end": 11911,
+    "quote": "change at NIST management’s sole discretion"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 12230,
+    "end": 12251,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 12252,
+    "end": 12299,
+    "quote": "replace its personnel at NIST’s sole discretion"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 12326,
+    "end": 12330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12346,
+    "end": 12429,
+    "quote": "Access to ITL facilities located at 9700 Great Seneca Highway, Rockville, MD, 20850"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb \"contribute\" is in the lead-in",
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 12326,
+    "end": 12330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12434,
+    "end": 12576,
+    "quote": "Hardware: devices, servers, switches, disks, racks, power units, UPS, and connectivity to the internet and server capacity to accomplish goals"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb \"contribute\" is in the lead-in",
+   "found_by": "a"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 12326,
+    "end": 12330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12585,
+    "end": 12667,
+    "quote": "Software: virtualization, operating systems, and appropriate software applications"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb \"contribute\" is in the lead-in",
+   "found_by": "a"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 12895,
+    "end": 12904,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 12905,
+    "end": 12916,
+    "quote": "notify NIST"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 14651,
+    "end": 14655,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14656,
+    "end": 14708,
+    "quote": "provide a project schedule to all Consortium Members"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": {
+    "start": 14871,
+    "end": 14884,
+    "quote": "is subject to"
+   },
+   "action": {
+    "start": 14885,
+    "end": 14923,
+    "quote": "modification—at the NCCoE’s discretion"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 15057,
+    "end": 15068,
+    "quote": "is required"
+   },
+   "action": {
+    "start": 15016,
+    "end": 15056,
+    "quote": "flexibility on the part of Collaborators"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 15111,
+    "end": 15115,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15116,
+    "end": 15220,
+    "quote": "train NCCoE personnel, as necessary, to operate Collaborator’s contribution in capability demonstrations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "note": "The text says \"Collaborators\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 15324,
+    "end": 15328,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15329,
+    "end": 15419,
+    "quote": "dedicate necessary resources for the installation and configuration of their contributions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 15434,
+    "end": 15438,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15439,
+    "end": 15669,
+    "quote": "provide the necessary licenses, interface functionality, connection and set-up capabilities and procedures, demonstration harnesses, environmental, safety, and security conditions for use, and integrated platform user instructions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 15684,
+    "end": 15698,
+    "quote": "will commit to"
+   },
+   "action": {
+    "start": 15699,
+    "end": 15800,
+    "quote": "assisting, as necessary the integration of their contribution with other Collaborators’ contributions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 15815,
+    "end": 15819,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15820,
+    "end": 15909,
+    "quote": "provide demonstration plans and scripts necessary to demonstrate the desired capabilities"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 15917,
+    "end": 15921,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15922,
+    "end": 16190,
+    "quote": "support development of interfaces among participants' products by providing IT infrastructure, laboratory facilities, office facilities, collaboration facilities, and staff support to component composition, security platform documentation, and demonstration activities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": {
+    "start": 1321,
+    "end": 1338,
+    "quote": "Statement of Work"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1376,
+    "end": 1386,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1526,
+    "end": 1536,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1970,
+    "end": 1980,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": {
+    "start": 2536,
+    "end": 2539,
+    "quote": "SoW"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 2582,
+    "end": 2592,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": {
+    "start": 4309,
+    "end": 4312,
+    "quote": "SoW"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": {
+    "start": 4517,
+    "end": 4520,
+    "quote": "SoW"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 5537,
+    "end": 5547,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 6186,
+    "end": 6196,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 6285,
+    "end": 6295,
+    "quote": "Appendix A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": {
+    "start": 7190,
+    "end": 7193,
+    "quote": "SoW"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c5.2"
+   ],
+   "at": {
+    "start": 8231,
+    "end": 8242,
+    "quote": "Article 5.2"
+   },
+   "note": "The text says \"Collaborator Equipment\", but Article 5.2 defines \"Collaborator Contribution\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c7.4"
+   ],
+   "at": {
+    "start": 9278,
+    "end": 9290,
+    "quote": "this section"
+   },
+   "note": "Read as 7.4, since the top level is called Article",
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": {
+    "start": 11093,
+    "end": 11105,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cP2.5"
+   ],
+   "at": {
+    "start": 14352,
+    "end": 14364,
+    "quote": "This section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c6.2"
+   ],
+   "at": {
+    "start": 14412,
+    "end": 14423,
+    "quote": "Article 6.2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

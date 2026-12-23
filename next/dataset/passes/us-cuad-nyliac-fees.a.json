@@ -1,0 +1,558 @@
+{
+ "end": "31|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Information to be Provided to Company",
+   "at": "11|1. Information"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Use of Information by Company",
+   "at": "14|2. Use"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Compensation to Company",
+   "at": "18|3. Compensation"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Termination",
+   "at": "26|4. Termination"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Applicable Law",
+   "at": "29|5. Applicable"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Assignment",
+   "at": "30|6. Assignment"
+  }
+ ],
+ "parties": [
+  {
+   "id": "f",
+   "name": "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC.",
+   "kind": "company",
+   "role": "FIIOC",
+   "aliases": [
+    "FIIOC"
+   ],
+   "at": "3|FIDELITY INVESTMENTS >> INC."
+  },
+  {
+   "id": "c",
+   "name": "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "at": "3|NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION"
+  },
+  {
+   "id": "v1",
+   "name": "Variable Insurance Products Fund",
+   "kind": "company",
+   "at": "4#1|Variable Insurance Products Fund",
+   "note": "Not a signatory. Included because clause 2 gives the Funds the right to receive sales pieces for review; 'Funds' is the group label."
+  },
+  {
+   "id": "v2",
+   "name": "Variable Insurance Products Fund II",
+   "kind": "company",
+   "at": "4|Variable Insurance Products Fund II",
+   "note": "Not a signatory. Included because clause 2 gives the Funds the right to receive sales pieces for review; 'Funds' is the group label."
+  },
+  {
+   "id": "v3",
+   "name": "Variable Insurance Products Fund III",
+   "kind": "company",
+   "at": "4|Variable Insurance Products Fund III",
+   "note": "Not a signatory. Included because clause 2 gives the Funds the right to receive sales pieces for review; 'Funds' is the group label."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d_1",
+   "term": "3|FIIOC",
+   "meaning": "3|FIDELITY INVESTMENTS >> INC.",
+   "party": "f"
+  },
+  {
+   "id": "d_2",
+   "term": "3|Company",
+   "meaning": "3|NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION",
+   "party": "c"
+  },
+  {
+   "id": "d_3",
+   "term": "4|Funds",
+   "meaning": "4|Fidelity's Variable >> Fund III"
+  },
+  {
+   "id": "d_4",
+   "term": "19#2|Average Daily Assets",
+   "meaning": "19|the sum of the daily assets >> days in the quarter",
+   "note": "Unit 22 gives a variant of the meaning for a stub quarter."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x_1",
+   "kind": "condition",
+   "at": "15|If such information is contained >> advertising, etc."
+  },
+  {
+   "id": "x_2",
+   "kind": "condition",
+   "at": "21|Should any Participation Agreement(s) >> last day of a quarter"
+  },
+  {
+   "id": "x_3",
+   "kind": "exception",
+   "at": "21|unless such termination >> of the Company"
+  },
+  {
+   "id": "x_4",
+   "kind": "condition",
+   "at": "26|upon written notice to FIIOC"
+  },
+  {
+   "id": "x_5",
+   "kind": "condition",
+   "at": "27|if Company engages in any material breach of this Agreement",
+   "note": "any of these"
+  },
+  {
+   "id": "x_6",
+   "kind": "condition",
+   "at": "27|upon written notice to Company"
+  },
+  {
+   "id": "x_7",
+   "kind": "condition",
+   "at": "27|if required by any applicable law or regulation",
+   "note": "any of these"
+  },
+  {
+   "id": "x_8",
+   "kind": "condition",
+   "at": "27|if so required by action of the Fund(s) Board of Trustees",
+   "note": "any of these"
+  },
+  {
+   "id": "x_9",
+   "kind": "condition",
+   "at": "28|upon the termination of Company's Participation Agreement(s) with the Funds"
+  },
+  {
+   "id": "x_10",
+   "kind": "exception",
+   "at": "30|without the written consent of the other party"
+  },
+  {
+   "id": "x_11",
+   "kind": "exception",
+   "at": "30|except that it shall be assigned >> transfer agent"
+  }
+ ],
+ "times": [
+  {
+   "id": "t_1",
+   "kind": "date",
+   "value": "1998-01-01",
+   "role": "effective",
+   "at": "3|1st day of January, 1998",
+   "note": "Both the date made and the effective date."
+  },
+  {
+   "id": "t_2",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": "26|ninety (90) days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l_1",
+   "relation": "during",
+   "at": "20|during the following month",
+   "note": "Counted from the end of the quarter."
+  },
+  {
+   "id": "l_2",
+   "relation": "on",
+   "anchor": "19|close of each calendar quarter",
+   "at": "19|At the close of each calendar quarter"
+  },
+  {
+   "id": "l_3",
+   "relation": "during",
+   "at": "24|during the following month"
+  },
+  {
+   "id": "l_4",
+   "relation": "at_least_before",
+   "times": [
+    "t_2"
+   ],
+   "at": "26|upon ninety (90) days' written notice to Company"
+  },
+  {
+   "id": "l_5",
+   "relation": "within",
+   "at": "27|immediately"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a_1",
+   "kind": "percent",
+   "base": "20|Average Daily Assets",
+   "role": "fee",
+   "at": "20|[ ] ([ ] basis points)",
+   "note": "Rate left blank.",
+   "cap": "a_5"
+  },
+  {
+   "id": "a_2",
+   "kind": "formula",
+   "role": "fee",
+   "at": "20|The Average Daily Assets shall be multiplied >> divided by four",
+   "note": "Average Daily Assets is worked out in unit 19.",
+   "cap": "a_5"
+  },
+  {
+   "id": "a_3",
+   "kind": "percent",
+   "base": "23|Average Daily Assets",
+   "role": "fee",
+   "at": "23|[ ] ([ ] basis points)",
+   "note": "Rate left blank.",
+   "cap": "a_5"
+  },
+  {
+   "id": "a_4",
+   "kind": "formula",
+   "role": "fee",
+   "at": "23|Such Average Daily Assets >> three hundred sixty-five",
+   "note": "Average Daily Assets for a stub quarter is worked out in unit 22.",
+   "cap": "a_5"
+  },
+  {
+   "id": "a_5",
+   "kind": "cap",
+   "role": "fee",
+   "at": "25|[ ]",
+   "note": "Blank. Limits the compensation for each calendar quarter."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n_1",
+   "type": "obligation",
+   "trigger": "11|agrees to",
+   "action": "11|provide to Company, on a periodic basis >> performance, etc",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ]
+  },
+  {
+   "id": "n_2",
+   "type": "right",
+   "trigger": "12|in its sole discretion",
+   "action": "12#1|The content and format of such information",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "note": "'shall be as FIIOC, in its sole discretion, shall choose': a power to choose, so a right."
+  },
+  {
+   "id": "n_3",
+   "type": "right",
+   "trigger": "12|may",
+   "action": "12|change the format >> information is provided",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ]
+  },
+  {
+   "id": "n_4",
+   "type": "right",
+   "trigger": "13|may",
+   "action": "13|use the information >> from the Funds",
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ]
+  },
+  {
+   "id": "n_5",
+   "type": "right",
+   "trigger": "14|may",
+   "action": "14|use the information >> interests thereunder",
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ]
+  },
+  {
+   "id": "n_6",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|be furnished for review >> Participation Agreements with the Funds",
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "conditions": [
+    "x_1"
+   ]
+  },
+  {
+   "id": "n_7",
+   "type": "prohibition",
+   "trigger": "16|Nothing herein shall give the Company the right to",
+   "action": "16|expand upon >> provided by FIIOC",
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ],
+   "note": "Worded as the absence of a right."
+  },
+  {
+   "id": "n_8",
+   "type": "obligation",
+   "trigger": "18|agrees to",
+   "action": "18|pay Company a quarterly fee",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "deadlines": [
+    "l_1"
+   ],
+   "amounts": [
+    "a_2",
+    "a_1",
+    "a_5"
+   ],
+   "note": "Payment is stated again in unit 20 with its timing."
+  },
+  {
+   "id": "n_9",
+   "type": "obligation",
+   "trigger": "19|will",
+   "action": "19|determine the Average Daily Assets held in the Funds by the Company",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "deadlines": [
+    "l_2"
+   ]
+  },
+  {
+   "id": "n_10",
+   "type": "obligation",
+   "trigger": "21|shall be entitled to",
+   "action": "21|a fee for that portion >> still in effect",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "conditions": [
+    "x_2",
+    "x_3"
+   ],
+   "deadlines": [
+    "l_3"
+   ],
+   "amounts": [
+    "a_4",
+    "a_3",
+    "a_5"
+   ],
+   "note": "Entitlement plus payment terms in unit 24, taken as one obligation of the payer."
+  },
+  {
+   "id": "n_11",
+   "type": "exemption",
+   "trigger": "25|will not",
+   "action": "25|exceed [ ]",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "amounts": [
+    "a_5"
+   ]
+  },
+  {
+   "id": "n_12",
+   "type": "right",
+   "trigger": "26#1|may",
+   "action": "26|be terminated by Company at any time",
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ],
+   "conditions": [
+    "x_4"
+   ]
+  },
+  {
+   "id": "n_13",
+   "type": "right",
+   "trigger": "26#2|may",
+   "action": "26|terminate this Agreement at any time",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "deadlines": [
+    "l_4"
+   ]
+  },
+  {
+   "id": "n_14",
+   "type": "right",
+   "trigger": "27|may",
+   "action": "27|terminate this Agreement",
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "conditions": [
+    "x_6",
+    "x_7",
+    "x_8",
+    "x_5"
+   ],
+   "deadlines": [
+    "l_5"
+   ]
+  },
+  {
+   "id": "n_15",
+   "type": "exemption",
+   "trigger": "28|no notice need be",
+   "action": "28|given hereunder",
+   "bearers": [
+    "f",
+    "c"
+   ],
+   "counterparties": [
+    "c",
+    "f"
+   ],
+   "conditions": [
+    "x_9"
+   ]
+  },
+  {
+   "id": "n_16",
+   "type": "prohibition",
+   "trigger": "30|may not",
+   "action": "30#1|be assigned",
+   "bearers": [
+    "f",
+    "c"
+   ],
+   "counterparties": [
+    "c",
+    "f"
+   ],
+   "conditions": [
+    "x_10",
+    "x_11"
+   ]
+  },
+  {
+   "id": "n_17",
+   "type": "prohibition",
+   "trigger": "30|shall not",
+   "action": "30|be unreasonably withheld",
+   "bearers": [
+    "f",
+    "c"
+   ],
+   "counterparties": [
+    "c",
+    "f"
+   ]
+  },
+  {
+   "id": "n_18",
+   "type": "obligation",
+   "trigger": "30#2|shall",
+   "action": "30|be bound by the terms of this Agreement",
+   "counterparties": [
+    "f",
+    "c"
+   ],
+   "note": "Falls on a future successor to FIIOC as transfer agent, who is not a party."
+  }
+ ],
+ "references": [
+  {
+   "id": "r_1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "13|Section 4.2 of each of the Company's Participation Agreement(s) with the Funds"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q_1",
+   "scope": "agreement",
+   "norm": "n_14",
+   "at": "27|if Company engages in any material breach of this Agreement"
+  }
+ ]
+}

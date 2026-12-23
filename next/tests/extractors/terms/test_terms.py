@@ -384,3 +384,29 @@ def test_faults_in_a_document_that_word_numbers() -> None:
         ("misplaced_definition", "2"),
         ("duplicate_number", "The rest is free."),
     ]
+
+
+def test_clauses_and_a_list_of_schedules_with_the_same_numbers() -> None:
+    rest = "It is agreed that both sides do this in good time and at their own cost. " * 4
+    text = (
+        "1. Services\n2. Prices\n3. Staff\n\nTERMS\n\n1. Meaning\nThe words mean what they say. "
+        f"{rest}\n2. Secrets\nEach keeps them. {rest}\n3. End\nIt ends, but clause 2 (Secrets) "
+        f"and clause 2 go on. {rest}\n"
+    )
+    result = analyze(text)
+    goal = text.index("2. Secrets")
+    starts = {c.id: c.start for c in result.clauses}
+    assert [starts[t] for r in result.references for t in r.targets] == [goal, goal]
+    assert "reference_title_mismatch" not in {f.kind for f in result.findings}
+
+
+def test_a_readers_list_of_schedules_is_not_the_schedules() -> None:
+    body = "The buyer pays ten dollars for each box that it takes. " * 25
+    lines = ("Schedule 1 Prices", "Schedule 2 Law", "Schedule 1 Prices\n" + body, "Schedule 2 Law")
+    text = "\n".join(lines)
+    starts = [0, 18, 33, 33 + len(lines[2]) + 1]
+    blocks = tuple(
+        Block(f"b{i}", "clause", at, at + len(line), label=Label(line[:10], line[:10], (n,)))
+        for i, (at, line, n) in enumerate(zip(starts, lines, (1, 2, 1, 2), strict=True))
+    )
+    assert [c.id for c in analyze(Document(text, blocks=blocks)).clauses] == ["b2", "b3"]

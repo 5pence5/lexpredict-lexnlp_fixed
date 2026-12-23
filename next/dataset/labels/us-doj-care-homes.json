@@ -1,0 +1,4414 @@
+{
+ "format": "1.0",
+ "id": "us-doj-care-homes",
+ "language": "en",
+ "title": "Settlement Agreement, Unified Care Services, LLC and fifteen other defendants (Paycheck Protection Program loans, January 2025)",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-care-homes",
+ "publisher": "US Department of Justice",
+ "page": "https://www.justice.gov/legalpolicies",
+ "url": "https://www.justice.gov/opa/media/1385146/dl",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "7ef3264cea07fe556951b9a3ea976a576365c51bdb1bba67694b14e4668f5f88",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cTerms-and-Conditions",
+   "label": "Terms and Conditions",
+   "heading": "TERMS AND CONDITIONS",
+   "at": {
+    "start": 5624,
+    "end": 16876,
+    "quote": "TERMS AND CONDITIONS\n\n1. Defendants shall pay to the United States $18,000,000, of which $12,181,868 is restitution, plus 4 percent simple interest, compounded monthly, from August 1, 2024, through the Effective Date of this Agreement (the “Settlement Amount”). The Settlement Amount shall be paid by electronic funds transfer, pursuant to written instructions to be provided by the Civil Division of the Department of Justice no later than thirty (30) days after the Effective Date of this Agreement.\n\n2. Defendants agree to not seek loan forgiveness for the Unforgiven PPP Loans, and shall extinguish the SBA guarantee on those loans by repaying them according to their terms.\n\n3. Conditioned upon the United States receiving the Settlement Amount, the United States agrees that it shall pay to Relator by electronic funds transfer 11.5 percent of the Settlement Amount (“Relator’s Share”) as soon as feasible after receipt of the payment.\n\n4. Defendants agree to pay a total of $90,000.00 to Relator pursuant to 31 U.S.C. §3730(d) in satisfaction of attorneys’ fees, expenses, and costs incurred by the Relator in connection with the Civil Action, no later than thirty (30) days after the Effective Date. Payment under this Paragraph shall be made by electronic funds transfer pursuant to written instructions provided by Relator’s counsel.\n\n5. Subject to the exceptions in Paragraph 8 (concerning reserved claims) below, and upon the United States’ receipt of the Settlement Amount, the United States releases Defendants from any civil or administrative monetary claim the United States has for the Covered Conduct under the False Claims Act, 31 U.S.C. §§ 3729-3733; the Program Fraud Civil Remedies Act, 31 U.S.C. §§3801-3812; or the common law theories of breach of contract, payment by mistake, unjust enrichment, and fraud.\n\n6. Subject to the exceptions in Paragraph 8 (concerning reserved claims) below, and upon the United States’ receipt of the Settlement Amount, Relator, for himself and for his heirs, successors, attorneys, agents, and assigns, releases Defendants, together with their current and former parent corporations; direct and indirect subsidiaries; brother or sister corporations; divisions; current or former owners; and the successors and assigns of any of them; and all of their current and former shareholders, members, directors, officers, employees and other agents, and the predecessors, successors and assigns of each of them, from any civil monetary claim the Relator has on behalf of the United States for the Covered Conduct or any claim asserted in the Civil Action.\n\n7. Subject to the exceptions in Paragraph 8 (concerning reserved claims) below, and upon Relator’s receipt of the payment described in Paragraph 4, Relator, for himself, and for his heirs, successors, attorneys, agents, and assigns, releases Defendants, and all of their current and former shareholders, members, directors, officers, employees and other agents, and the predecessors, successors and assigns of each of them, from any liability to Relator arising from the filing of or the conduct alleged in the Civil Action, or under 31 U.S.C. § 3730(d) for expenses or attorneys’ fees and costs, and from any other conduct on or before the Effective Date of this Agreement, including any and all causes of action, in law or in equity, suits, debts, liens, liabilities, obligations, claims, demands, qui tam relator shares, rights of subrogation, contribution and indemnity, damages, losses, costs or expenses, direct or indirect, of any kind or nature whatsoever, whether known prior to or after the Effective Date of this Agreement, fixed or contingent, based on state, or federal, common law, statute or regulation, liquidated or unliquidated, claimed or concealed, including but not limited to claims under the False Claims Act, 31 U.S.C. §§\n\n3729-3733.\n\n8. Notwithstanding the releases given in Paragraph 5 of this Agreement, or any other term of this Agreement, the following claims and rights of the United States are specifically reserved and are not released:\n\na. Any liability arising under Title 26, U.S. Code (Internal Revenue Code);\n\nb. Any criminal liability;\n\nc. Except as explicitly stated in the Agreement, any administrative liability or enforcement right, or any administrative remedy, including the suspension and debarment rights of any federal\n\nagency;\n\nd. Any liability to the United States (or its agencies) for any conduct other than the Covered Conduct;\n\ne. Any liability based upon obligations created by this Agreement;\n\nand\n\nf. Any liability of individuals other than Emanuel David.\n\n9. Relator and his heirs, successors, attorneys, agents, and assigns shall not object to this Agreement but agree and confirm that this Agreement is fair, adequate, and reasonable under all the circumstances, pursuant to 31 U.S.C. § 3730(c)(2)(B).\n\nConditioned upon Relator’s receipt of the Relator’s Share, Relator and his heirs, successors, attorneys, agents, and assigns fully and finally release, waive, and forever discharge the United States, its agencies, officers, agents, employees, and servants, from any claims arising from the filing of the Civil Action or under 31 U.S.C. § 3730, and from any claims to a share of the proceeds of this Agreement and/or the Civil Action.\n\n10. Defendants waive and shall not assert any defenses Defendants may have to any criminal prosecution or administrative action relating to the Covered Conduct that may be based in whole or in part on a contention that, under the Double Jeopardy Clause in the Fifth Amendment of the Constitution, or under the Excessive Fines Clause in the Eighth Amendment of the Constitution, this Agreement bars a remedy sought in such criminal prosecution or administrative action.\n\n11. Defendants fully and finally release the United States, its agencies, officers, agents, employees, and servants, from any claims (including attorneys’ fees, costs, and expenses of every kind and however denominated) that Defendants have asserted, could have asserted, or may assert in the future against the United States, its agencies, officers, agents, employees, and servants, related to the Covered Conduct or the United States’ investigation or prosecution thereof.\n\n12. a. Unallowable Costs Defined: All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendants, and their present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement;\n\n(2) the United States’ audit(s) and civil investigation(s) of the matters covered by this Agreement;\n\n(3) Defendants’ investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil investigation(s) in connection with the matters covered by this Agreement (including attorneys’ fees);\n\n(4) the negotiation and performance of this Agreement;\n\n(5) the payment Defendants make to the United States pursuant to this Agreement and any payments that Defendants may make to Relator, including costs and attorneys fees, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs).\n\nb. Future Treatment of Unallowable Costs: Unallowable Costs will be separately determined and accounted for by Defendants, and Defendants shall not charge such Unallowable Costs directly or indirectly to any contract with the United States.\n\nc. Treatment of Unallowable Costs Previously Submitted for Payment: Within 90 days of the Effective Date of this Agreement, Defendants shall identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendants or any of their subsidiaries or affiliates from the United States. Defendants agree that the United States, at a minimum, shall be entitled to recoup from Defendants any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment. The United States, including the Department of Justice and/or the affected agencies, reserves its rights to audit, examine, or re-examine Defendants’ books and records and to disagree with any calculations submitted by Defendants or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendants, or the effect of any such Unallowable Costs on the amount of such payments.\n\n13. In the event that Defendants fail to repay the Unforgiven PPP Loans according to their terms, Defendants agree to pay to the United States three times the total amount paid by SBA as a result of that failure, plus interest of 4% per annum, compounded daily from the date SBA makes payment in connection with the Unforgiven PPP Loans.\n\n14. This Agreement is intended to be for the benefit of the Parties only.\n\n15. Upon receipt of the payment described in Paragraphs 1 and 4, above, the United States and Relator shall promptly sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1). The dismissal shall be (a) with prejudice to Relator as to all claims against the Defendants in the Civil Action, (b) with prejudice to the United States only as to the Covered Conduct, and (c) without prejudice to the United States as to all other claims or allegations in the Civil Action.\n\n16. Subject to Paragraph 4, each Party shall bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement.\n\n17. Each Party and signatory to this Agreement represents that it freely and voluntarily enters into this Agreement without any degree of duress or compulsion.\n\n18. This Agreement is governed by the laws of the United States. The exclusive jurisdiction and venue for any dispute relating to this Agreement is the United States District Court for the Central District of California. For purposes of construing this Agreement, this Agreement shall be deemed to have been drafted by all Parties to this Agreement and shall not, therefore, be construed against any Party for that reason in any subsequent dispute.\n\n19. This Agreement constitutes the complete agreement between the Parties.\n\nThis Agreement may not be amended except by written consent of the Parties.\n\n20. The undersigned counsel represent and warrant that they are fully authorized to execute this Agreement on behalf of the persons and entities indicated below.\n\n21. This Agreement may be executed in counterparts, each of which constitutes an original and all of which constitute one and the same Agreement.\n\n22. This Agreement is binding on Defendants’ successors, transferees, heirs, and assigns.\n\n23. This Agreement is binding on Relator’s successors, transferees, heirs, and assigns.\n\n24. All parties consent to the United States’ disclosure of this Agreement, and information about this Agreement, to the public.\n\n25. This Agreement is effective on the date of signature of the last signatory to the Agreement (Effective Date of this Agreement). Facsimiles of signatures shall constitute acceptable, binding signatures for purposes of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 5646,
+    "end": 6125,
+    "quote": "1. Defendants shall pay to the United States $18,000,000, of which $12,181,868 is restitution, plus 4 percent simple interest, compounded monthly, from August 1, 2024, through the Effective Date of this Agreement (the “Settlement Amount”). The Settlement Amount shall be paid by electronic funds transfer, pursuant to written instructions to be provided by the Civil Division of the Department of Justice no later than thirty (30) days after the Effective Date of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 6127,
+    "end": 6302,
+    "quote": "2. Defendants agree to not seek loan forgiveness for the Unforgiven PPP Loans, and shall extinguish the SBA guarantee on those loans by repaying them according to their terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 6304,
+    "end": 6565,
+    "quote": "3. Conditioned upon the United States receiving the Settlement Amount, the United States agrees that it shall pay to Relator by electronic funds transfer 11.5 percent of the Settlement Amount (“Relator’s Share”) as soon as feasible after receipt of the payment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 6567,
+    "end": 6967,
+    "quote": "4. Defendants agree to pay a total of $90,000.00 to Relator pursuant to 31 U.S.C. §3730(d) in satisfaction of attorneys’ fees, expenses, and costs incurred by the Relator in connection with the Civil Action, no later than thirty (30) days after the Effective Date. Payment under this Paragraph shall be made by electronic funds transfer pursuant to written instructions provided by Relator’s counsel."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 6969,
+    "end": 7455,
+    "quote": "5. Subject to the exceptions in Paragraph 8 (concerning reserved claims) below, and upon the United States’ receipt of the Settlement Amount, the United States releases Defendants from any civil or administrative monetary claim the United States has for the Covered Conduct under the False Claims Act, 31 U.S.C. §§ 3729-3733; the Program Fraud Civil Remedies Act, 31 U.S.C. §§3801-3812; or the common law theories of breach of contract, payment by mistake, unjust enrichment, and fraud."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 7457,
+    "end": 8227,
+    "quote": "6. Subject to the exceptions in Paragraph 8 (concerning reserved claims) below, and upon the United States’ receipt of the Settlement Amount, Relator, for himself and for his heirs, successors, attorneys, agents, and assigns, releases Defendants, together with their current and former parent corporations; direct and indirect subsidiaries; brother or sister corporations; divisions; current or former owners; and the successors and assigns of any of them; and all of their current and former shareholders, members, directors, officers, employees and other agents, and the predecessors, successors and assigns of each of them, from any civil monetary claim the Relator has on behalf of the United States for the Covered Conduct or any claim asserted in the Civil Action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 8229,
+    "end": 9486,
+    "quote": "7. Subject to the exceptions in Paragraph 8 (concerning reserved claims) below, and upon Relator’s receipt of the payment described in Paragraph 4, Relator, for himself, and for his heirs, successors, attorneys, agents, and assigns, releases Defendants, and all of their current and former shareholders, members, directors, officers, employees and other agents, and the predecessors, successors and assigns of each of them, from any liability to Relator arising from the filing of or the conduct alleged in the Civil Action, or under 31 U.S.C. § 3730(d) for expenses or attorneys’ fees and costs, and from any other conduct on or before the Effective Date of this Agreement, including any and all causes of action, in law or in equity, suits, debts, liens, liabilities, obligations, claims, demands, qui tam relator shares, rights of subrogation, contribution and indemnity, damages, losses, costs or expenses, direct or indirect, of any kind or nature whatsoever, whether known prior to or after the Effective Date of this Agreement, fixed or contingent, based on state, or federal, common law, statute or regulation, liquidated or unliquidated, claimed or concealed, including but not limited to claims under the False Claims Act, 31 U.S.C. §§\n\n3729-3733."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 9488,
+    "end": 10240,
+    "quote": "8. Notwithstanding the releases given in Paragraph 5 of this Agreement, or any other term of this Agreement, the following claims and rights of the United States are specifically reserved and are not released:\n\na. Any liability arising under Title 26, U.S. Code (Internal Revenue Code);\n\nb. Any criminal liability;\n\nc. Except as explicitly stated in the Agreement, any administrative liability or enforcement right, or any administrative remedy, including the suspension and debarment rights of any federal\n\nagency;\n\nd. Any liability to the United States (or its agencies) for any conduct other than the Covered Conduct;\n\ne. Any liability based upon obligations created by this Agreement;\n\nand\n\nf. Any liability of individuals other than Emanuel David."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "parent": "c8",
+   "at": {
+    "start": 9699,
+    "end": 9774,
+    "quote": "a. Any liability arising under Title 26, U.S. Code (Internal Revenue Code);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "parent": "c8",
+   "at": {
+    "start": 9776,
+    "end": 9802,
+    "quote": "b. Any criminal liability;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c",
+   "label": "8.c",
+   "parent": "c8",
+   "at": {
+    "start": 9804,
+    "end": 10003,
+    "quote": "c. Except as explicitly stated in the Agreement, any administrative liability or enforcement right, or any administrative remedy, including the suspension and debarment rights of any federal\n\nagency;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.d",
+   "label": "8.d",
+   "parent": "c8",
+   "at": {
+    "start": 10005,
+    "end": 10108,
+    "quote": "d. Any liability to the United States (or its agencies) for any conduct other than the Covered Conduct;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.e",
+   "label": "8.e",
+   "parent": "c8",
+   "at": {
+    "start": 10110,
+    "end": 10181,
+    "quote": "e. Any liability based upon obligations created by this Agreement;\n\nand"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.f",
+   "label": "8.f",
+   "parent": "c8",
+   "at": {
+    "start": 10183,
+    "end": 10240,
+    "quote": "f. Any liability of individuals other than Emanuel David."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 10242,
+    "end": 10924,
+    "quote": "9. Relator and his heirs, successors, attorneys, agents, and assigns shall not object to this Agreement but agree and confirm that this Agreement is fair, adequate, and reasonable under all the circumstances, pursuant to 31 U.S.C. § 3730(c)(2)(B).\n\nConditioned upon Relator’s receipt of the Relator’s Share, Relator and his heirs, successors, attorneys, agents, and assigns fully and finally release, waive, and forever discharge the United States, its agencies, officers, agents, employees, and servants, from any claims arising from the filing of the Civil Action or under 31 U.S.C. § 3730, and from any claims to a share of the proceeds of this Agreement and/or the Civil Action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 10926,
+    "end": 11394,
+    "quote": "10. Defendants waive and shall not assert any defenses Defendants may have to any criminal prosecution or administrative action relating to the Covered Conduct that may be based in whole or in part on a contention that, under the Double Jeopardy Clause in the Fifth Amendment of the Constitution, or under the Excessive Fines Clause in the Eighth Amendment of the Constitution, this Agreement bars a remedy sought in such criminal prosecution or administrative action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 11396,
+    "end": 11870,
+    "quote": "11. Defendants fully and finally release the United States, its agencies, officers, agents, employees, and servants, from any claims (including attorneys’ fees, costs, and expenses of every kind and however denominated) that Defendants have asserted, could have asserted, or may assert in the future against the United States, its agencies, officers, agents, employees, and servants, related to the Covered Conduct or the United States’ investigation or prosecution thereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 11872,
+    "end": 14133,
+    "quote": "12. a. Unallowable Costs Defined: All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendants, and their present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement;\n\n(2) the United States’ audit(s) and civil investigation(s) of the matters covered by this Agreement;\n\n(3) Defendants’ investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil investigation(s) in connection with the matters covered by this Agreement (including attorneys’ fees);\n\n(4) the negotiation and performance of this Agreement;\n\n(5) the payment Defendants make to the United States pursuant to this Agreement and any payments that Defendants may make to Relator, including costs and attorneys fees, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs).\n\nb. Future Treatment of Unallowable Costs: Unallowable Costs will be separately determined and accounted for by Defendants, and Defendants shall not charge such Unallowable Costs directly or indirectly to any contract with the United States.\n\nc. Treatment of Unallowable Costs Previously Submitted for Payment: Within 90 days of the Effective Date of this Agreement, Defendants shall identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendants or any of their subsidiaries or affiliates from the United States. Defendants agree that the United States, at a minimum, shall be entitled to recoup from Defendants any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment. The United States, including the Department of Justice and/or the affected agencies, reserves its rights to audit, examine, or re-examine Defendants’ books and records and to disagree with any calculations submitted by Defendants or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendants, or the effect of any such Unallowable Costs on the amount of such payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a",
+   "label": "12.a",
+   "heading": "Unallowable Costs Defined",
+   "parent": "c12",
+   "at": {
+    "start": 11876,
+    "end": 12844,
+    "quote": "a. Unallowable Costs Defined: All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendants, and their present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement;\n\n(2) the United States’ audit(s) and civil investigation(s) of the matters covered by this Agreement;\n\n(3) Defendants’ investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil investigation(s) in connection with the matters covered by this Agreement (including attorneys’ fees);\n\n(4) the negotiation and performance of this Agreement;\n\n(5) the payment Defendants make to the United States pursuant to this Agreement and any payments that Defendants may make to Relator, including costs and attorneys fees, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.1",
+   "label": "12.a(1)",
+   "parent": "c12.a",
+   "at": {
+    "start": 12136,
+    "end": 12178,
+    "quote": "(1) the matters covered by this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.2",
+   "label": "12.a(2)",
+   "parent": "c12.a",
+   "at": {
+    "start": 12180,
+    "end": 12280,
+    "quote": "(2) the United States’ audit(s) and civil investigation(s) of the matters covered by this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.3",
+   "label": "12.a(3)",
+   "parent": "c12.a",
+   "at": {
+    "start": 12282,
+    "end": 12511,
+    "quote": "(3) Defendants’ investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil investigation(s) in connection with the matters covered by this Agreement (including attorneys’ fees);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.4",
+   "label": "12.a(4)",
+   "parent": "c12.a",
+   "at": {
+    "start": 12513,
+    "end": 12567,
+    "quote": "(4) the negotiation and performance of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.5",
+   "label": "12.a(5)",
+   "parent": "c12.a",
+   "at": {
+    "start": 12569,
+    "end": 12844,
+    "quote": "(5) the payment Defendants make to the United States pursuant to this Agreement and any payments that Defendants may make to Relator, including costs and attorneys fees, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.b",
+   "label": "12.b",
+   "heading": "Future Treatment of Unallowable Costs",
+   "parent": "c12",
+   "at": {
+    "start": 12846,
+    "end": 13086,
+    "quote": "b. Future Treatment of Unallowable Costs: Unallowable Costs will be separately determined and accounted for by Defendants, and Defendants shall not charge such Unallowable Costs directly or indirectly to any contract with the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.c",
+   "label": "12.c",
+   "heading": "Treatment of Unallowable Costs Previously Submitted for Payment",
+   "parent": "c12",
+   "at": {
+    "start": 13088,
+    "end": 14133,
+    "quote": "c. Treatment of Unallowable Costs Previously Submitted for Payment: Within 90 days of the Effective Date of this Agreement, Defendants shall identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendants or any of their subsidiaries or affiliates from the United States. Defendants agree that the United States, at a minimum, shall be entitled to recoup from Defendants any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment. The United States, including the Department of Justice and/or the affected agencies, reserves its rights to audit, examine, or re-examine Defendants’ books and records and to disagree with any calculations submitted by Defendants or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendants, or the effect of any such Unallowable Costs on the amount of such payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 14135,
+    "end": 14472,
+    "quote": "13. In the event that Defendants fail to repay the Unforgiven PPP Loans according to their terms, Defendants agree to pay to the United States three times the total amount paid by SBA as a result of that failure, plus interest of 4% per annum, compounded daily from the date SBA makes payment in connection with the Unforgiven PPP Loans."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 14474,
+    "end": 14547,
+    "quote": "14. This Agreement is intended to be for the benefit of the Parties only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 14549,
+    "end": 15071,
+    "quote": "15. Upon receipt of the payment described in Paragraphs 1 and 4, above, the United States and Relator shall promptly sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1). The dismissal shall be (a) with prejudice to Relator as to all claims against the Defendants in the Civil Action, (b) with prejudice to the United States only as to the Covered Conduct, and (c) without prejudice to the United States as to all other claims or allegations in the Civil Action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.a",
+   "label": "15(a)",
+   "parent": "c15",
+   "at": {
+    "start": 14803,
+    "end": 14893,
+    "quote": "(a) with prejudice to Relator as to all claims against the Defendants in the Civil Action,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.b",
+   "label": "15(b)",
+   "parent": "c15",
+   "at": {
+    "start": 14894,
+    "end": 14969,
+    "quote": "(b) with prejudice to the United States only as to the Covered Conduct, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.c",
+   "label": "15(c)",
+   "parent": "c15",
+   "at": {
+    "start": 14970,
+    "end": 15071,
+    "quote": "(c) without prejudice to the United States as to all other claims or allegations in the Civil Action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 15073,
+    "end": 15254,
+    "quote": "16. Subject to Paragraph 4, each Party shall bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 15256,
+    "end": 15415,
+    "quote": "17. Each Party and signatory to this Agreement represents that it freely and voluntarily enters into this Agreement without any degree of duress or compulsion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 15417,
+    "end": 15865,
+    "quote": "18. This Agreement is governed by the laws of the United States. The exclusive jurisdiction and venue for any dispute relating to this Agreement is the United States District Court for the Central District of California. For purposes of construing this Agreement, this Agreement shall be deemed to have been drafted by all Parties to this Agreement and shall not, therefore, be construed against any Party for that reason in any subsequent dispute."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 15867,
+    "end": 16018,
+    "quote": "19. This Agreement constitutes the complete agreement between the Parties.\n\nThis Agreement may not be amended except by written consent of the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 16020,
+    "end": 16181,
+    "quote": "20. The undersigned counsel represent and warrant that they are fully authorized to execute this Agreement on behalf of the persons and entities indicated below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 16183,
+    "end": 16328,
+    "quote": "21. This Agreement may be executed in counterparts, each of which constitutes an original and all of which constitute one and the same Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 16330,
+    "end": 16419,
+    "quote": "22. This Agreement is binding on Defendants’ successors, transferees, heirs, and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 16421,
+    "end": 16508,
+    "quote": "23. This Agreement is binding on Relator’s successors, transferees, heirs, and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 16510,
+    "end": 16638,
+    "quote": "24. All parties consent to the United States’ disclosure of this Agreement, and information about this Agreement, to the public."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 16640,
+    "end": 16876,
+    "quote": "25. This Agreement is effective on the date of signature of the last signatory to the Agreement (Effective Date of this Agreement). Facsimiles of signatures shall constitute acceptable, binding signatures for purposes of this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "role": "United States",
+   "aliases": [
+    "United States",
+    "UNITED STATES OF AMERICA"
+   ],
+   "not_in": [
+    "United States Department of Justice",
+    "United States District Court",
+    "United States Attorney",
+    "laws of the United States"
+   ],
+   "at": {
+    "start": 88,
+    "end": 112,
+    "quote": "United States of America"
+   },
+   "note": "Acts through the Department of Justice and on behalf of the SBA. Neither is given its own duties, so neither is a party",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 88,
+     "end": 112,
+     "quote": "United States of America"
+    },
+    {
+     "start": 239,
+     "end": 252,
+     "quote": "United States"
+    },
+    {
+     "start": 2262,
+     "end": 2275,
+     "quote": "United States"
+    },
+    {
+     "start": 4304,
+     "end": 4317,
+     "quote": "United States"
+    },
+    {
+     "start": 4536,
+     "end": 4549,
+     "quote": "United States"
+    },
+    {
+     "start": 4850,
+     "end": 4863,
+     "quote": "United States"
+    },
+    {
+     "start": 5313,
+     "end": 5326,
+     "quote": "United States"
+    },
+    {
+     "start": 5677,
+     "end": 5690,
+     "quote": "United States"
+    },
+    {
+     "start": 6328,
+     "end": 6341,
+     "quote": "United States"
+    },
+    {
+     "start": 6379,
+     "end": 6392,
+     "quote": "United States"
+    },
+    {
+     "start": 7062,
+     "end": 7075,
+     "quote": "United States"
+    },
+    {
+     "start": 7115,
+     "end": 7128,
+     "quote": "United States"
+    },
+    {
+     "start": 7201,
+     "end": 7214,
+     "quote": "United States"
+    },
+    {
+     "start": 7550,
+     "end": 7563,
+     "quote": "United States"
+    },
+    {
+     "start": 8147,
+     "end": 8160,
+     "quote": "United States"
+    },
+    {
+     "start": 9636,
+     "end": 9649,
+     "quote": "United States"
+    },
+    {
+     "start": 10029,
+     "end": 10042,
+     "quote": "United States"
+    },
+    {
+     "start": 10676,
+     "end": 10689,
+     "quote": "United States"
+    },
+    {
+     "start": 11441,
+     "end": 11454,
+     "quote": "United States"
+    },
+    {
+     "start": 11708,
+     "end": 11721,
+     "quote": "United States"
+    },
+    {
+     "start": 11818,
+     "end": 11831,
+     "quote": "United States"
+    },
+    {
+     "start": 12188,
+     "end": 12201,
+     "quote": "United States"
+    },
+    {
+     "start": 12375,
+     "end": 12388,
+     "quote": "United States"
+    },
+    {
+     "start": 12608,
+     "end": 12621,
+     "quote": "United States"
+    },
+    {
+     "start": 13072,
+     "end": 13085,
+     "quote": "United States"
+    },
+    {
+     "start": 13431,
+     "end": 13444,
+     "quote": "United States"
+    },
+    {
+     "start": 13472,
+     "end": 13485,
+     "quote": "United States"
+    },
+    {
+     "start": 13705,
+     "end": 13718,
+     "quote": "United States"
+    },
+    {
+     "start": 14264,
+     "end": 14277,
+     "quote": "United States"
+    },
+    {
+     "start": 14625,
+     "end": 14638,
+     "quote": "United States"
+    },
+    {
+     "start": 14920,
+     "end": 14933,
+     "quote": "United States"
+    },
+    {
+     "start": 14999,
+     "end": 15012,
+     "quote": "United States"
+    },
+    {
+     "start": 16541,
+     "end": 16554,
+     "quote": "United States"
+    },
+    {
+     "start": 16908,
+     "end": 16932,
+     "quote": "UNITED STATES OF AMERICA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Emmanuel David",
+   "kind": "person",
+   "aliases": [
+    "Emanuel David"
+   ],
+   "at": {
+    "start": 256,
+    "end": 270,
+    "quote": "Emmanuel David"
+   },
+   "note": "Unit 46 spells it Emanuel David",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 256,
+     "end": 270,
+     "quote": "Emmanuel David"
+    },
+    {
+     "start": 10226,
+     "end": 10239,
+     "quote": "Emanuel David"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Unified Care Services, LLC",
+   "kind": "company",
+   "at": {
+    "start": 272,
+    "end": 298,
+    "quote": "Unified Care Services, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 272,
+     "end": 298,
+     "quote": "Unified Care Services, LLC"
+    },
+    {
+     "start": 3242,
+     "end": 3268,
+     "quote": "Unified Care Services, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Casa Montana, LLC",
+   "kind": "company",
+   "at": {
+    "start": 300,
+    "end": 317,
+    "quote": "Casa Montana, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 300,
+     "end": 317,
+     "quote": "Casa Montana, LLC"
+    },
+    {
+     "start": 3422,
+     "end": 3439,
+     "quote": "Casa Montana, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Geri-Care, Inc.",
+   "kind": "company",
+   "at": {
+    "start": 319,
+    "end": 334,
+    "quote": "Geri-Care, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 319,
+     "end": 334,
+     "quote": "Geri-Care, Inc."
+    },
+    {
+     "start": 2999,
+     "end": 3014,
+     "quote": "Geri-Care, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "Geri Care V, LLC",
+   "kind": "company",
+   "at": {
+    "start": 336,
+    "end": 352,
+    "quote": "Geri Care V, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 336,
+     "end": 352,
+     "quote": "Geri Care V, LLC"
+    },
+    {
+     "start": 3303,
+     "end": 3319,
+     "quote": "Geri Care V, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "Pacific Palms Healthcare, LLC",
+   "kind": "company",
+   "aliases": [
+    "Pacific Palms Healthcare"
+   ],
+   "at": {
+    "start": 354,
+    "end": 383,
+    "quote": "Pacific Palms Healthcare, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 354,
+     "end": 383,
+     "quote": "Pacific Palms Healthcare, LLC"
+    },
+    {
+     "start": 3356,
+     "end": 3380,
+     "quote": "Pacific Palms Healthcare"
+    },
+    {
+     "start": 4021,
+     "end": 4045,
+     "quote": "Pacific Palms Healthcare"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p8",
+   "name": "Foothill Care Center, Inc.",
+   "kind": "company",
+   "at": {
+    "start": 385,
+    "end": 411,
+    "quote": "Foothill Care Center, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 385,
+     "end": 411,
+     "quote": "Foothill Care Center, Inc."
+    },
+    {
+     "start": 2936,
+     "end": 2962,
+     "quote": "Foothill Care Center, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p9",
+   "name": "Mount Megiddo, LLC",
+   "kind": "company",
+   "at": {
+    "start": 413,
+    "end": 431,
+    "quote": "Mount Megiddo, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 413,
+     "end": 431,
+     "quote": "Mount Megiddo, LLC"
+    },
+    {
+     "start": 2884,
+     "end": 2902,
+     "quote": "Mount Megiddo, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p10",
+   "name": "Canyon Properties III, LLC",
+   "kind": "company",
+   "at": {
+    "start": 434,
+    "end": 460,
+    "quote": "Canyon Properties III, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 434,
+     "end": 460,
+     "quote": "Canyon Properties III, LLC"
+    },
+    {
+     "start": 3958,
+     "end": 3984,
+     "quote": "Canyon Properties III, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p11",
+   "name": "Cloverleaf Enterprises, Inc.",
+   "kind": "company",
+   "at": {
+    "start": 462,
+    "end": 490,
+    "quote": "Cloverleaf Enterprises, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 462,
+     "end": 490,
+     "quote": "Cloverleaf Enterprises, Inc."
+    },
+    {
+     "start": 2763,
+     "end": 2791,
+     "quote": "Cloverleaf Enterprises, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p12",
+   "name": "Foothill Care Center, LLC",
+   "kind": "company",
+   "at": {
+    "start": 492,
+    "end": 517,
+    "quote": "Foothill Care Center, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 492,
+     "end": 517,
+     "quote": "Foothill Care Center, LLC"
+    },
+    {
+     "start": 3051,
+     "end": 3076,
+     "quote": "Foothill Care Center, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p13",
+   "name": "Foothill Care Center II, LLC",
+   "kind": "company",
+   "at": {
+    "start": 520,
+    "end": 548,
+    "quote": "Foothill Care Center II, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 520,
+     "end": 548,
+     "quote": "Foothill Care Center II, LLC"
+    },
+    {
+     "start": 3179,
+     "end": 3207,
+     "quote": "Foothill Care Center II, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p14",
+   "name": "David Kleis III, LLC",
+   "kind": "company",
+   "at": {
+    "start": 550,
+    "end": 570,
+    "quote": "David Kleis III, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 550,
+     "end": 570,
+     "quote": "David Kleis III, LLC"
+    },
+    {
+     "start": 2829,
+     "end": 2849,
+     "quote": "David Kleis III, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p15",
+   "name": "David Kleis II, LLC",
+   "kind": "company",
+   "at": {
+    "start": 572,
+    "end": 591,
+    "quote": "David Kleis II, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 572,
+     "end": 591,
+     "quote": "David Kleis II, LLC"
+    },
+    {
+     "start": 2709,
+     "end": 2728,
+     "quote": "David Kleis II, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p16",
+   "name": "Miramonte Enterprises, LLC",
+   "kind": "company",
+   "at": {
+    "start": 593,
+    "end": 619,
+    "quote": "Miramonte Enterprises, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 593,
+     "end": 619,
+     "quote": "Miramonte Enterprises, LLC"
+    },
+    {
+     "start": 3897,
+     "end": 3923,
+     "quote": "Miramonte Enterprises, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p17",
+   "name": "Washington Enterprises III, LLC",
+   "kind": "company",
+   "aliases": [
+    "Washington Enterprises III"
+   ],
+   "at": {
+    "start": 625,
+    "end": 656,
+    "quote": "Washington Enterprises III, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 625,
+     "end": 656,
+     "quote": "Washington Enterprises III, LLC"
+    },
+    {
+     "start": 3113,
+     "end": 3139,
+     "quote": "Washington Enterprises III"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p18",
+   "name": "Ashwani Chawla",
+   "kind": "person",
+   "role": "Relator",
+   "aliases": [
+    "Relator",
+    "RELATOR"
+   ],
+   "at": {
+    "start": 695,
+    "end": 709,
+    "quote": "Ashwani Chawla"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 695,
+     "end": 709,
+     "quote": "Ashwani Chawla"
+    },
+    {
+     "start": 716,
+     "end": 723,
+     "quote": "Relator"
+    },
+    {
+     "start": 2146,
+     "end": 2153,
+     "quote": "Relator"
+    },
+    {
+     "start": 2285,
+     "end": 2299,
+     "quote": "Ashwani Chawla"
+    },
+    {
+     "start": 2452,
+     "end": 2459,
+     "quote": "Relator"
+    },
+    {
+     "start": 5045,
+     "end": 5052,
+     "quote": "Relator"
+    },
+    {
+     "start": 5161,
+     "end": 5168,
+     "quote": "Relator"
+    },
+    {
+     "start": 5335,
+     "end": 5342,
+     "quote": "Relator"
+    },
+    {
+     "start": 6421,
+     "end": 6428,
+     "quote": "Relator"
+    },
+    {
+     "start": 6498,
+     "end": 6505,
+     "quote": "Relator"
+    },
+    {
+     "start": 6619,
+     "end": 6626,
+     "quote": "Relator"
+    },
+    {
+     "start": 6730,
+     "end": 6737,
+     "quote": "Relator"
+    },
+    {
+     "start": 6949,
+     "end": 6956,
+     "quote": "Relator"
+    },
+    {
+     "start": 7599,
+     "end": 7606,
+     "quote": "Relator"
+    },
+    {
+     "start": 8118,
+     "end": 8125,
+     "quote": "Relator"
+    },
+    {
+     "start": 8318,
+     "end": 8325,
+     "quote": "Relator"
+    },
+    {
+     "start": 8377,
+     "end": 8384,
+     "quote": "Relator"
+    },
+    {
+     "start": 8675,
+     "end": 8682,
+     "quote": "Relator"
+    },
+    {
+     "start": 10245,
+     "end": 10252,
+     "quote": "Relator"
+    },
+    {
+     "start": 10508,
+     "end": 10515,
+     "quote": "Relator"
+    },
+    {
+     "start": 10533,
+     "end": 10540,
+     "quote": "Relator"
+    },
+    {
+     "start": 10550,
+     "end": 10557,
+     "quote": "Relator"
+    },
+    {
+     "start": 12694,
+     "end": 12701,
+     "quote": "Relator"
+    },
+    {
+     "start": 14643,
+     "end": 14650,
+     "quote": "Relator"
+    },
+    {
+     "start": 14825,
+     "end": 14832,
+     "quote": "Relator"
+    },
+    {
+     "start": 16454,
+     "end": 16461,
+     "quote": "Relator"
+    },
+    {
+     "start": 17318,
+     "end": 17325,
+     "quote": "RELATOR"
+    },
+    {
+     "start": 17378,
+     "end": 17392,
+     "quote": "Ashwani Chawla"
+    },
+    {
+     "start": 17507,
+     "end": 17514,
+     "quote": "Relator"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 50,
+    "end": 59,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 22,
+    "end": 47,
+    "quote": "This Settlement Agreement"
+   },
+   "uses": [
+    {
+     "start": 38,
+     "end": 47,
+     "quote": "Agreement"
+    },
+    {
+     "start": 50,
+     "end": 59,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5144,
+     "end": 5153,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5228,
+     "end": 5237,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5569,
+     "end": 5578,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9549,
+     "end": 9558,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9586,
+     "end": 9595,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9842,
+     "end": 9851,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10166,
+     "end": 10175,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10336,
+     "end": 10345,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10378,
+     "end": 10387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10890,
+     "end": 10899,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11309,
+     "end": 11318,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12168,
+     "end": 12177,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12270,
+     "end": 12279,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12473,
+     "end": 12482,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12557,
+     "end": 12566,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12639,
+     "end": 12648,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14483,
+     "end": 14492,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15244,
+     "end": 15253,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15293,
+     "end": 15302,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15362,
+     "end": 15371,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15426,
+     "end": 15435,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15552,
+     "end": 15561,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15670,
+     "end": 15679,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15686,
+     "end": 15695,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15756,
+     "end": 15765,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15876,
+     "end": 15885,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15948,
+     "end": 15957,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16117,
+     "end": 16126,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16192,
+     "end": 16201,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16318,
+     "end": 16327,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16339,
+     "end": 16348,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16430,
+     "end": 16439,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16575,
+     "end": 16584,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16613,
+     "end": 16622,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16649,
+     "end": 16658,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16726,
+     "end": 16735,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16866,
+     "end": 16875,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 239,
+    "end": 252,
+    "quote": "United States"
+   },
+   "meaning": {
+    "start": 88,
+    "end": 112,
+    "quote": "United States of America"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 88,
+     "end": 101,
+     "quote": "United States"
+    },
+    {
+     "start": 133,
+     "end": 146,
+     "quote": "United States"
+    },
+    {
+     "start": 239,
+     "end": 252,
+     "quote": "United States"
+    },
+    {
+     "start": 2184,
+     "end": 2197,
+     "quote": "United States"
+    },
+    {
+     "start": 2262,
+     "end": 2275,
+     "quote": "United States"
+    },
+    {
+     "start": 4304,
+     "end": 4317,
+     "quote": "United States"
+    },
+    {
+     "start": 4536,
+     "end": 4549,
+     "quote": "United States"
+    },
+    {
+     "start": 4850,
+     "end": 4863,
+     "quote": "United States"
+    },
+    {
+     "start": 5313,
+     "end": 5326,
+     "quote": "United States"
+    },
+    {
+     "start": 5677,
+     "end": 5690,
+     "quote": "United States"
+    },
+    {
+     "start": 6328,
+     "end": 6341,
+     "quote": "United States"
+    },
+    {
+     "start": 6379,
+     "end": 6392,
+     "quote": "United States"
+    },
+    {
+     "start": 7062,
+     "end": 7075,
+     "quote": "United States"
+    },
+    {
+     "start": 7115,
+     "end": 7128,
+     "quote": "United States"
+    },
+    {
+     "start": 7201,
+     "end": 7214,
+     "quote": "United States"
+    },
+    {
+     "start": 7550,
+     "end": 7563,
+     "quote": "United States"
+    },
+    {
+     "start": 8147,
+     "end": 8160,
+     "quote": "United States"
+    },
+    {
+     "start": 9636,
+     "end": 9649,
+     "quote": "United States"
+    },
+    {
+     "start": 10029,
+     "end": 10042,
+     "quote": "United States"
+    },
+    {
+     "start": 10676,
+     "end": 10689,
+     "quote": "United States"
+    },
+    {
+     "start": 11441,
+     "end": 11454,
+     "quote": "United States"
+    },
+    {
+     "start": 11708,
+     "end": 11721,
+     "quote": "United States"
+    },
+    {
+     "start": 11818,
+     "end": 11831,
+     "quote": "United States"
+    },
+    {
+     "start": 12188,
+     "end": 12201,
+     "quote": "United States"
+    },
+    {
+     "start": 12375,
+     "end": 12388,
+     "quote": "United States"
+    },
+    {
+     "start": 12608,
+     "end": 12621,
+     "quote": "United States"
+    },
+    {
+     "start": 13072,
+     "end": 13085,
+     "quote": "United States"
+    },
+    {
+     "start": 13431,
+     "end": 13444,
+     "quote": "United States"
+    },
+    {
+     "start": 13472,
+     "end": 13485,
+     "quote": "United States"
+    },
+    {
+     "start": 13705,
+     "end": 13718,
+     "quote": "United States"
+    },
+    {
+     "start": 14264,
+     "end": 14277,
+     "quote": "United States"
+    },
+    {
+     "start": 14625,
+     "end": 14638,
+     "quote": "United States"
+    },
+    {
+     "start": 14920,
+     "end": 14933,
+     "quote": "United States"
+    },
+    {
+     "start": 14999,
+     "end": 15012,
+     "quote": "United States"
+    },
+    {
+     "start": 15467,
+     "end": 15480,
+     "quote": "United States"
+    },
+    {
+     "start": 15569,
+     "end": 15582,
+     "quote": "United States"
+    },
+    {
+     "start": 16541,
+     "end": 16554,
+     "quote": "United States"
+    },
+    {
+     "start": 17054,
+     "end": 17067,
+     "quote": "United States"
+    },
+    {
+     "start": 17172,
+     "end": 17185,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 676,
+    "end": 686,
+    "quote": "Defendants"
+   },
+   "meaning": {
+    "start": 256,
+    "end": 656,
+    "quote": "Emmanuel David, Unified Care Services, LLC; Casa Montana, LLC; Geri-Care, Inc.; Geri Care V, LLC; Pacific Palms Healthcare, LLC; Foothill Care Center, Inc.; Mount Megiddo, LLC;\n\nCanyon Properties III, LLC; Cloverleaf Enterprises, Inc.; Foothill Care Center, LLC;\n\nFoothill Care Center II, LLC; David Kleis III, LLC; David Kleis II, LLC; Miramonte Enterprises, LLC; and Washington Enterprises III, LLC"
+   },
+   "uses": [
+    {
+     "start": 676,
+     "end": 686,
+     "quote": "Defendants"
+    },
+    {
+     "start": 837,
+     "end": 847,
+     "quote": "Defendants"
+    },
+    {
+     "start": 2473,
+     "end": 2483,
+     "quote": "Defendants"
+    },
+    {
+     "start": 2591,
+     "end": 2601,
+     "quote": "Defendants"
+    },
+    {
+     "start": 3790,
+     "end": 3800,
+     "quote": "Defendants"
+    },
+    {
+     "start": 4186,
+     "end": 4196,
+     "quote": "Defendants"
+    },
+    {
+     "start": 4368,
+     "end": 4378,
+     "quote": "Defendants"
+    },
+    {
+     "start": 4564,
+     "end": 4574,
+     "quote": "Defendants"
+    },
+    {
+     "start": 4776,
+     "end": 4786,
+     "quote": "Defendants"
+    },
+    {
+     "start": 4886,
+     "end": 4896,
+     "quote": "Defendants"
+    },
+    {
+     "start": 5278,
+     "end": 5288,
+     "quote": "Defendants"
+    },
+    {
+     "start": 5649,
+     "end": 5659,
+     "quote": "Defendants"
+    },
+    {
+     "start": 6130,
+     "end": 6140,
+     "quote": "Defendants"
+    },
+    {
+     "start": 6570,
+     "end": 6580,
+     "quote": "Defendants"
+    },
+    {
+     "start": 7138,
+     "end": 7148,
+     "quote": "Defendants"
+    },
+    {
+     "start": 7692,
+     "end": 7702,
+     "quote": "Defendants"
+    },
+    {
+     "start": 8471,
+     "end": 8481,
+     "quote": "Defendants"
+    },
+    {
+     "start": 10930,
+     "end": 10940,
+     "quote": "Defendants"
+    },
+    {
+     "start": 10981,
+     "end": 10991,
+     "quote": "Defendants"
+    },
+    {
+     "start": 11400,
+     "end": 11410,
+     "quote": "Defendants"
+    },
+    {
+     "start": 11621,
+     "end": 11631,
+     "quote": "Defendants"
+    },
+    {
+     "start": 12018,
+     "end": 12028,
+     "quote": "Defendants"
+    },
+    {
+     "start": 12286,
+     "end": 12296,
+     "quote": "Defendants"
+    },
+    {
+     "start": 12585,
+     "end": 12595,
+     "quote": "Defendants"
+    },
+    {
+     "start": 12671,
+     "end": 12681,
+     "quote": "Defendants"
+    },
+    {
+     "start": 12957,
+     "end": 12967,
+     "quote": "Defendants"
+    },
+    {
+     "start": 12973,
+     "end": 12983,
+     "quote": "Defendants"
+    },
+    {
+     "start": 13212,
+     "end": 13222,
+     "quote": "Defendants"
+    },
+    {
+     "start": 13368,
+     "end": 13378,
+     "quote": "Defendants"
+    },
+    {
+     "start": 13446,
+     "end": 13456,
+     "quote": "Defendants"
+    },
+    {
+     "start": 13534,
+     "end": 13544,
+     "quote": "Defendants"
+    },
+    {
+     "start": 13839,
+     "end": 13849,
+     "quote": "Defendants"
+    },
+    {
+     "start": 13920,
+     "end": 13930,
+     "quote": "Defendants"
+    },
+    {
+     "start": 14046,
+     "end": 14056,
+     "quote": "Defendants"
+    },
+    {
+     "start": 14157,
+     "end": 14167,
+     "quote": "Defendants"
+    },
+    {
+     "start": 14233,
+     "end": 14243,
+     "quote": "Defendants"
+    },
+    {
+     "start": 14862,
+     "end": 14872,
+     "quote": "Defendants"
+    },
+    {
+     "start": 16363,
+     "end": 16373,
+     "quote": "Defendants"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 716,
+    "end": 723,
+    "quote": "Relator"
+   },
+   "meaning": {
+    "start": 695,
+    "end": 709,
+    "quote": "Ashwani Chawla"
+   },
+   "party": "p18",
+   "uses": [
+    {
+     "start": 716,
+     "end": 723,
+     "quote": "Relator"
+    },
+    {
+     "start": 2146,
+     "end": 2153,
+     "quote": "Relator"
+    },
+    {
+     "start": 2452,
+     "end": 2459,
+     "quote": "Relator"
+    },
+    {
+     "start": 5045,
+     "end": 5052,
+     "quote": "Relator"
+    },
+    {
+     "start": 5161,
+     "end": 5168,
+     "quote": "Relator"
+    },
+    {
+     "start": 5335,
+     "end": 5342,
+     "quote": "Relator"
+    },
+    {
+     "start": 6421,
+     "end": 6428,
+     "quote": "Relator"
+    },
+    {
+     "start": 6619,
+     "end": 6626,
+     "quote": "Relator"
+    },
+    {
+     "start": 6730,
+     "end": 6737,
+     "quote": "Relator"
+    },
+    {
+     "start": 6949,
+     "end": 6956,
+     "quote": "Relator"
+    },
+    {
+     "start": 7599,
+     "end": 7606,
+     "quote": "Relator"
+    },
+    {
+     "start": 8118,
+     "end": 8125,
+     "quote": "Relator"
+    },
+    {
+     "start": 8318,
+     "end": 8325,
+     "quote": "Relator"
+    },
+    {
+     "start": 8377,
+     "end": 8384,
+     "quote": "Relator"
+    },
+    {
+     "start": 8675,
+     "end": 8682,
+     "quote": "Relator"
+    },
+    {
+     "start": 10245,
+     "end": 10252,
+     "quote": "Relator"
+    },
+    {
+     "start": 10508,
+     "end": 10515,
+     "quote": "Relator"
+    },
+    {
+     "start": 10550,
+     "end": 10557,
+     "quote": "Relator"
+    },
+    {
+     "start": 12694,
+     "end": 12701,
+     "quote": "Relator"
+    },
+    {
+     "start": 14643,
+     "end": 14650,
+     "quote": "Relator"
+    },
+    {
+     "start": 14825,
+     "end": 14832,
+     "quote": "Relator"
+    },
+    {
+     "start": 16454,
+     "end": 16461,
+     "quote": "Relator"
+    },
+    {
+     "start": 17507,
+     "end": 17514,
+     "quote": "Relator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 770,
+    "end": 777,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 84,
+    "end": 725,
+    "quote": "the United States of America, acting through the United States Department of Justice and on behalf of the Small Business Administration (collectively the “United States”); Emmanuel David, Unified Care Services, LLC; Casa Montana, LLC; Geri-Care, Inc.; Geri Care V, LLC; Pacific Palms Healthcare, LLC; Foothill Care Center, Inc.; Mount Megiddo, LLC;\n\nCanyon Properties III, LLC; Cloverleaf Enterprises, Inc.; Foothill Care Center, LLC;\n\nFoothill Care Center II, LLC; David Kleis III, LLC; David Kleis II, LLC; Miramonte Enterprises, LLC; and Washington Enterprises III, LLC (collectively the “Defendants”);\n\nand Ashwani Chawla (the “Relator”)"
+   },
+   "uses": [
+    {
+     "start": 770,
+     "end": 777,
+     "quote": "Parties"
+    },
+    {
+     "start": 5584,
+     "end": 5591,
+     "quote": "Parties"
+    },
+    {
+     "start": 14534,
+     "end": 14541,
+     "quote": "Parties"
+    },
+    {
+     "start": 15740,
+     "end": 15747,
+     "quote": "Parties"
+    },
+    {
+     "start": 15933,
+     "end": 15940,
+     "quote": "Parties"
+    },
+    {
+     "start": 16010,
+     "end": 16017,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1032,
+    "end": 1035,
+    "quote": "PPP"
+   },
+   "meaning": {
+    "start": 998,
+    "end": 1029,
+    "quote": "The Paycheck Protection Program"
+   },
+   "uses": [
+    {
+     "start": 1032,
+     "end": 1035,
+     "quote": "PPP"
+    },
+    {
+     "start": 1490,
+     "end": 1493,
+     "quote": "PPP"
+    },
+    {
+     "start": 1507,
+     "end": 1510,
+     "quote": "PPP"
+    },
+    {
+     "start": 1561,
+     "end": 1564,
+     "quote": "PPP"
+    },
+    {
+     "start": 1848,
+     "end": 1851,
+     "quote": "PPP"
+    },
+    {
+     "start": 1860,
+     "end": 1863,
+     "quote": "PPP"
+    },
+    {
+     "start": 2504,
+     "end": 2507,
+     "quote": "PPP"
+    },
+    {
+     "start": 2641,
+     "end": 2644,
+     "quote": "PPP"
+    },
+    {
+     "start": 3662,
+     "end": 3665,
+     "quote": "PPP"
+    },
+    {
+     "start": 3829,
+     "end": 3832,
+     "quote": "PPP"
+    },
+    {
+     "start": 4609,
+     "end": 4612,
+     "quote": "PPP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1119,
+    "end": 1124,
+    "quote": "CARES"
+   },
+   "meaning": {
+    "start": 1070,
+    "end": 1116,
+    "quote": "Coronavirus Aid, Relief, and Economic Security"
+   },
+   "uses": [
+    {
+     "start": 1119,
+     "end": 1124,
+     "quote": "CARES"
+    },
+    {
+     "start": 1136,
+     "end": 1141,
+     "quote": "CARES"
+    },
+    {
+     "start": 1357,
+     "end": 1362,
+     "quote": "CARES"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1995,
+    "end": 1998,
+    "quote": "SBA"
+   },
+   "meaning": {
+    "start": 1963,
+    "end": 1992,
+    "quote": "Small Business Administration"
+   },
+   "uses": [
+    {
+     "start": 1995,
+     "end": 1998,
+     "quote": "SBA"
+    },
+    {
+     "start": 2110,
+     "end": 2113,
+     "quote": "SBA"
+    },
+    {
+     "start": 3606,
+     "end": 3609,
+     "quote": "SBA"
+    },
+    {
+     "start": 4157,
+     "end": 4160,
+     "quote": "SBA"
+    },
+    {
+     "start": 6231,
+     "end": 6234,
+     "quote": "SBA"
+    },
+    {
+     "start": 14315,
+     "end": 14318,
+     "quote": "SBA"
+    },
+    {
+     "start": 14410,
+     "end": 14413,
+     "quote": "SBA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2435,
+    "end": 2447,
+    "quote": "Civil Action"
+   },
+   "meaning": {
+    "start": 2160,
+    "end": 2428,
+    "quote": "a qui tam action in the United States District Court for the Central District of California captioned United States ex rel.\n\nAshwani Chawla v. Unified Care Services, et al., CV 21-5935-GW, pursuant to the qui tam provisions of the False Claims Act, 31 U.S.C. § 3730(b)"
+   },
+   "uses": [
+    {
+     "start": 2435,
+     "end": 2447,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 6761,
+     "end": 6773,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 8214,
+     "end": 8226,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 8740,
+     "end": 8752,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 10795,
+     "end": 10807,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 10911,
+     "end": 10923,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 14687,
+     "end": 14699,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 14740,
+     "end": 14752,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 14880,
+     "end": 14892,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 15058,
+     "end": 15070,
+     "quote": "Civil Action"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 3765,
+    "end": 3783,
+    "quote": "Forgiven PPP Loans"
+   },
+   "meaning": {
+    "start": 3729,
+    "end": 3740,
+    "quote": "these loans"
+   },
+   "note": "The thirteen loans in the table in units 16 and 17",
+   "uses": [
+    {
+     "start": 3765,
+     "end": 3783,
+     "quote": "Forgiven PPP Loans"
+    },
+    {
+     "start": 4473,
+     "end": 4491,
+     "quote": "Forgiven PPP Loans"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 4273,
+    "end": 4293,
+    "quote": "Unforgiven PPP Loans"
+   },
+   "meaning": {
+    "start": 4237,
+    "end": 4248,
+    "quote": "these loans"
+   },
+   "note": "The three loans in the table in unit 20",
+   "uses": [
+    {
+     "start": 4273,
+     "end": 4293,
+     "quote": "Unforgiven PPP Loans"
+    },
+    {
+     "start": 4496,
+     "end": 4516,
+     "quote": "Unforgiven PPP Loans"
+    },
+    {
+     "start": 6184,
+     "end": 6204,
+     "quote": "Unforgiven PPP Loans"
+    },
+    {
+     "start": 14186,
+     "end": 14206,
+     "quote": "Unforgiven PPP Loans"
+    },
+    {
+     "start": 14451,
+     "end": 14471,
+     "quote": "Unforgiven PPP Loans"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 5023,
+    "end": 5038,
+    "quote": "Covered Conduct"
+   },
+   "meaning": {
+    "start": 4981,
+    "end": 4993,
+    "quote": "This conduct"
+   },
+   "note": "The conduct described in units 22 to 24",
+   "uses": [
+    {
+     "start": 5023,
+     "end": 5038,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 7227,
+     "end": 7242,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 8169,
+     "end": 8184,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 10092,
+     "end": 10107,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 11070,
+     "end": 11085,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 11795,
+     "end": 11810,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 14949,
+     "end": 14964,
+     "quote": "Covered Conduct"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 5865,
+    "end": 5882,
+    "quote": "Settlement Amount"
+   },
+   "meaning": {
+    "start": 5691,
+    "end": 5858,
+    "quote": "$18,000,000, of which $12,181,868 is restitution, plus 4 percent simple interest, compounded monthly, from August 1, 2024, through the Effective Date of this Agreement"
+   },
+   "uses": [
+    {
+     "start": 5865,
+     "end": 5882,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 5890,
+     "end": 5907,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 6356,
+     "end": 6373,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 6478,
+     "end": 6495,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 7092,
+     "end": 7109,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 7580,
+     "end": 7597,
+     "quote": "Settlement Amount"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 6498,
+    "end": 6513,
+    "quote": "Relator’s Share"
+   },
+   "meaning": {
+    "start": 6458,
+    "end": 6495,
+    "quote": "11.5 percent of the Settlement Amount"
+   },
+   "uses": [
+    {
+     "start": 6498,
+     "end": 6513,
+     "quote": "Relator’s Share"
+    },
+    {
+     "start": 10533,
+     "end": 10548,
+     "quote": "Relator’s Share"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 12825,
+    "end": 12842,
+    "quote": "Unallowable Costs"
+   },
+   "meaning": {
+    "start": 11906,
+    "end": 12737,
+    "quote": "All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendants, and their present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement;\n\n(2) the United States’ audit(s) and civil investigation(s) of the matters covered by this Agreement;\n\n(3) Defendants’ investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil investigation(s) in connection with the matters covered by this Agreement (including attorneys’ fees);\n\n(4) the negotiation and performance of this Agreement;\n\n(5) the payment Defendants make to the United States pursuant to this Agreement and any payments that Defendants may make to Relator, including costs and attorneys fees"
+   },
+   "uses": [
+    {
+     "start": 11879,
+     "end": 11896,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 12825,
+     "end": 12842,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 12869,
+     "end": 12886,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 12888,
+     "end": 12905,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13006,
+     "end": 13023,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13104,
+     "end": 13121,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13308,
+     "end": 13325,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13637,
+     "end": 13654,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13986,
+     "end": 14003,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 14084,
+     "end": 14101,
+     "quote": "Unallowable Costs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 16737,
+    "end": 16769,
+    "quote": "Effective Date of this Agreement"
+   },
+   "meaning": {
+    "start": 16675,
+    "end": 16735,
+    "quote": "the date of signature of the last signatory to the Agreement"
+   },
+   "uses": [
+    {
+     "start": 5826,
+     "end": 5858,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 6092,
+     "end": 6124,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 8870,
+     "end": 8902,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 9230,
+     "end": 9262,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 13178,
+     "end": 13210,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 16737,
+     "end": 16769,
+     "quote": "Effective Date of this Agreement"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 6307,
+    "end": 6373,
+    "quote": "Conditioned upon the United States receiving the Settlement Amount"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 14139,
+    "end": 14231,
+    "quote": "In the event that Defendants fail to repay the Unforgiven PPP Loans according to their terms"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 14553,
+    "end": 14619,
+    "quote": "Upon receipt of the payment described in Paragraphs 1 and 4, above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 15977,
+    "end": 16017,
+    "quote": "except by written consent of the Parties"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1168,
+    "end": 1178,
+    "quote": "March 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2021-07-22",
+   "role": "other",
+   "at": {
+    "start": 2131,
+    "end": 2144,
+    "quote": "July 22, 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2024-08-01",
+   "role": "other",
+   "at": {
+    "start": 5798,
+    "end": 5812,
+    "quote": "August 1, 2024"
+   },
+   "note": "Interest runs from this date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6065,
+    "end": 6081,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6789,
+    "end": 6805,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13163,
+    "end": 13170,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 16934,
+    "end": 16939,
+    "quote": "DATED"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2025-01-14",
+   "role": "signature",
+   "at": {
+    "start": 17097,
+    "end": 17113,
+    "quote": "January 14, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 17337,
+    "end": 17342,
+    "quote": "DATED"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2025-01-13",
+   "role": "signature",
+   "at": {
+    "start": 17400,
+    "end": 17416,
+    "quote": "January 13, 2025"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 6088,
+    "end": 6124,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 6051,
+    "end": 6124,
+    "quote": "no later than thirty (30) days after the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "anchor": {
+    "start": 6542,
+    "end": 6564,
+    "quote": "receipt of the payment"
+   },
+   "at": {
+    "start": 6516,
+    "end": 6564,
+    "quote": "as soon as feasible after receipt of the payment"
+   },
+   "note": "No length is given; read as promptly after receipt",
+   "found_by": "ab",
+   "disputed": "Later readers split on relation: \"as soon as feasible after receipt\" is counted from an event / \"after receipt of the payment\": counted after that event Should be: within"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 6812,
+    "end": 6830,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 6775,
+    "end": 6830,
+    "quote": "no later than thirty (30) days after the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 13174,
+    "end": 13210,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 13156,
+    "end": 13210,
+    "quote": "Within 90 days of the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 14657,
+    "end": 14665,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "100",
+   "base": {
+    "start": 2068,
+    "end": 2076,
+    "quote": "the loan"
+   },
+   "role": "loan guarantee",
+   "at": {
+    "start": 2087,
+    "end": 2091,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "688190",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 2740,
+    "end": 2751,
+    "quote": "$688,190.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "20645.70",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 2752,
+    "end": 2762,
+    "quote": "$20,645.70"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "1411991",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 2804,
+    "end": 2817,
+    "quote": "$1,411,991.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "42359.73",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 2818,
+    "end": 2828,
+    "quote": "$42,359.73"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "656477",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 2861,
+    "end": 2872,
+    "quote": "$656,477.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "19694.31",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 2873,
+    "end": 2883,
+    "quote": "$19,694.31"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "693634",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 2914,
+    "end": 2925,
+    "quote": "$693,634.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "20809.02",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 2926,
+    "end": 2935,
+    "quote": "20,809.02"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "1097172",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 2974,
+    "end": 2987,
+    "quote": "$1,097,172.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "32915.16",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 2988,
+    "end": 2998,
+    "quote": "$32,915.16"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "1099458",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3026,
+    "end": 3039,
+    "quote": "$1,099,458.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "32983.74",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3040,
+    "end": 3050,
+    "quote": "$32,983.74"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "value": "1172418",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3088,
+    "end": 3101,
+    "quote": "$1,172,418.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "value": "35172.54",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3102,
+    "end": 3112,
+    "quote": "$35,172.54"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "598325",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3152,
+    "end": 3163,
+    "quote": "$598,325.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "17949.75",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3164,
+    "end": 3174,
+    "quote": "$17,949.75"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "value": "214470",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3219,
+    "end": 3230,
+    "quote": "$214,470.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "value": "10723.50",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3231,
+    "end": 3241,
+    "quote": "$10,723.50"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "value": "456262",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3280,
+    "end": 3291,
+    "quote": "$456,262.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "value": "13687.86",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3292,
+    "end": 3302,
+    "quote": "$13,687.86"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "value": "2435342",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3331,
+    "end": 3344,
+    "quote": "$2,435,342.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "value": "24353.42",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3345,
+    "end": 3355,
+    "quote": "$24,353.42"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "value": "1076659",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3393,
+    "end": 3406,
+    "quote": "$1,076,659.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "32299.77",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3407,
+    "end": 3417,
+    "quote": "$32,299.77"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "value": "48491",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3451,
+    "end": 3461,
+    "quote": "$48,491.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a27",
+   "kind": "fixed",
+   "value": "2424.55",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3462,
+    "end": 3471,
+    "quote": "$2,424.55"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "value": "11648889",
+   "currency": "USD",
+   "role": "loan total",
+   "at": {
+    "start": 3504,
+    "end": 3515,
+    "quote": "$11,648,889"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "value": "131062",
+   "currency": "USD",
+   "role": "interest",
+   "at": {
+    "start": 3525,
+    "end": 3533,
+    "quote": "$131,062"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "value": "401917",
+   "currency": "USD",
+   "role": "processing fee total",
+   "at": {
+    "start": 3572,
+    "end": 3580,
+    "quote": "$401,917"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a28",
+   "kind": "fixed",
+   "value": "946715",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3935,
+    "end": 3946,
+    "quote": "$946,715.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "value": "28401.45",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 3947,
+    "end": 3957,
+    "quote": "$28,401.45"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "value": "1108720",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 3996,
+    "end": 4009,
+    "quote": "$1,108,720.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a31",
+   "kind": "fixed",
+   "value": "33261.60",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 4010,
+    "end": 4020,
+    "quote": "$33,261.60"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a32",
+   "kind": "fixed",
+   "value": "1141177",
+   "currency": "USD",
+   "role": "loan",
+   "at": {
+    "start": 4058,
+    "end": 4071,
+    "quote": "$1,141,177.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a33",
+   "kind": "fixed",
+   "value": "34235.31",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": {
+    "start": 4072,
+    "end": 4082,
+    "quote": "$34,235.31"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "value": "3196612",
+   "currency": "USD",
+   "role": "loan total",
+   "at": {
+    "start": 4115,
+    "end": 4125,
+    "quote": "$3,196,612"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a38",
+   "kind": "fixed",
+   "value": "18000000",
+   "currency": "USD",
+   "role": "settlement",
+   "at": {
+    "start": 5691,
+    "end": 5702,
+    "quote": "$18,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a39",
+   "kind": "fixed",
+   "value": "12181868",
+   "currency": "USD",
+   "role": "restitution",
+   "at": {
+    "start": 5713,
+    "end": 5724,
+    "quote": "$12,181,868"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a40",
+   "kind": "rate",
+   "value": "4",
+   "base": {
+    "start": 5691,
+    "end": 5702,
+    "quote": "$18,000,000"
+   },
+   "role": "interest",
+   "at": {
+    "start": 5746,
+    "end": 5755,
+    "quote": "4 percent"
+   },
+   "note": "No period is stated, only simple interest, compounded monthly",
+   "found_by": "ab"
+  },
+  {
+   "id": "a41",
+   "kind": "percent",
+   "value": "11.5",
+   "base": {
+    "start": 6474,
+    "end": 6495,
+    "quote": "the Settlement Amount"
+   },
+   "role": "relator share",
+   "at": {
+    "start": 6458,
+    "end": 6470,
+    "quote": "11.5 percent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "value": "90000",
+   "currency": "USD",
+   "role": "attorney fees",
+   "at": {
+    "start": 6605,
+    "end": 6615,
+    "quote": "$90,000.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a43",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "damages",
+   "at": {
+    "start": 14278,
+    "end": 14346,
+    "quote": "three times the total amount paid by SBA as a result of that failure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a44",
+   "kind": "rate",
+   "value": "4",
+   "per": "year",
+   "role": "interest",
+   "at": {
+    "start": 14365,
+    "end": 14377,
+    "quote": "4% per annum"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 5660,
+    "end": 5665,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5666,
+    "end": 5858,
+    "quote": "pay to the United States $18,000,000, of which $12,181,868 is restitution, plus 4 percent simple interest, compounded monthly, from August 1, 2024, through the Effective Date of this Agreement"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a38",
+    "a39",
+    "a40"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 5908,
+    "end": 5913,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5914,
+    "end": 6050,
+    "quote": "be paid by electronic funds transfer, pursuant to written instructions to be provided by the Civil Division of the Department of Justice"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a38",
+    "a39",
+    "a40"
+   ],
+   "note": "A second sentence on how to pay, so a second norm beside the duty to pay the sum",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6141,
+    "end": 6153,
+    "quote": "agree to not"
+   },
+   "action": {
+    "start": 6154,
+    "end": 6204,
+    "quote": "seek loan forgiveness for the Unforgiven PPP Loans"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 6210,
+    "end": 6215,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6216,
+    "end": 6301,
+    "quote": "extinguish the SBA guarantee on those loans by repaying them according to their terms"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 6408,
+    "end": 6413,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6414,
+    "end": 6495,
+    "quote": "pay to Relator by electronic funds transfer 11.5 percent of the Settlement Amount"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p18"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a41"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 6581,
+    "end": 6589,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 6590,
+    "end": 6773,
+    "quote": "pay a total of $90,000.00 to Relator pursuant to 31 U.S.C. §3730(d) in satisfaction of attorneys’ fees, expenses, and costs incurred by the Relator in connection with the Civil Action"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p18"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a42"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 6861,
+    "end": 6866,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6867,
+    "end": 6966,
+    "quote": "be made by electronic funds transfer pursuant to written instructions provided by Relator’s counsel"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p18"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a42"
+   ],
+   "note": "A second sentence on how to pay, so a second norm beside the duty to pay the sum",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10311,
+    "end": 10320,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 10321,
+    "end": 10345,
+    "quote": "object to this Agreement"
+   },
+   "bearers": [
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "Also binds the Relator's heirs, successors, attorneys, agents and assigns",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10951,
+    "end": 10960,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 10961,
+    "end": 11393,
+    "quote": "assert any defenses Defendants may have to any criminal prosecution or administrative action relating to the Covered Conduct that may be based in whole or in part on a contention that, under the Double Jeopardy Clause in the Fifth Amendment of the Constitution, or under the Excessive Fines Clause in the Eighth Amendment of the Constitution, this Agreement bars a remedy sought in such criminal prosecution or administrative action"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 12906,
+    "end": 12910,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12911,
+    "end": 12967,
+    "quote": "be separately determined and accounted for by Defendants"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12984,
+    "end": 12993,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12994,
+    "end": 13085,
+    "quote": "charge such Unallowable Costs directly or indirectly to any contract with the United States"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 13223,
+    "end": 13228,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13229,
+    "end": 13444,
+    "quote": "identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendants or any of their subsidiaries or affiliates from the United States"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "Identifying and repaying are read as one act with one object",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 13501,
+    "end": 13521,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 13522,
+    "end": 13699,
+    "quote": "recoup from Defendants any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 13786,
+    "end": 13808,
+    "quote": "reserves its rights to"
+   },
+   "action": {
+    "start": 13809,
+    "end": 13868,
+    "quote": "audit, examine, or re-examine Defendants’ books and records"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "The United States acts here, including through the Department of Justice, so the right is its own",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 13786,
+    "end": 13808,
+    "quote": "reserves its rights to"
+   },
+   "action": {
+    "start": 13876,
+    "end": 14132,
+    "quote": "disagree with any calculations submitted by Defendants or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendants, or the effect of any such Unallowable Costs on the amount of such payments"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "The United States acts here, including through the Department of Justice, so the right is its own",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 14244,
+    "end": 14252,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 14253,
+    "end": 14471,
+    "quote": "pay to the United States three times the total amount paid by SBA as a result of that failure, plus interest of 4% per annum, compounded daily from the date SBA makes payment in connection with the Unforgiven PPP Loans"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a43",
+    "a44"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 14651,
+    "end": 14656,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14666,
+    "end": 14778,
+    "quote": "sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1)"
+   },
+   "bearers": [
+    "p1",
+    "p18"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 14794,
+    "end": 14799,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14800,
+    "end": 15070,
+    "quote": "be (a) with prejudice to Relator as to all claims against the Defendants in the Civil Action, (b) with prejudice to the United States only as to the Covered Conduct, and (c) without prejudice to the United States as to all other claims or allegations in the Civil Action"
+   },
+   "bearers": [
+    "p1",
+    "p18"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "Describes the dismissal the United States and Relator must file; one act, so one norm",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 15112,
+    "end": 15117,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15118,
+    "end": 15253,
+    "quote": "bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": {
+    "start": 15486,
+    "end": 15636,
+    "quote": "exclusive jurisdiction and venue for any dispute relating to this Agreement is the United States District Court for the Central District of California"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15958,
+    "end": 15965,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 15966,
+    "end": 15976,
+    "quote": "be amended"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 6846,
+    "end": 6860,
+    "quote": "this Paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 7001,
+    "end": 7012,
+    "quote": "Paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 7489,
+    "end": 7500,
+    "quote": "Paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 8261,
+    "end": 8272,
+    "quote": "Paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 8364,
+    "end": 8375,
+    "quote": "Paragraph 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "notwithstanding",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 9529,
+    "end": 9540,
+    "quote": "Paragraph 5"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1",
+    "c4"
+   ],
+   "at": {
+    "start": 14594,
+    "end": 14612,
+    "quote": "Paragraphs 1 and 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 15088,
+    "end": 15099,
+    "quote": "Paragraph 4"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n16",
+   "at": {
+    "start": 14157,
+    "end": 14231,
+    "quote": "Defendants fail to repay the Unforgiven PPP Loans according to their terms"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

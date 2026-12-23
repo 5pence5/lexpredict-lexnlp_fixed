@@ -1,0 +1,21 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 105,
+ "not_shown": [
+  "a13",
+  "a2",
+  "a31",
+  "a4",
+  "l3",
+  "r5",
+  "t11",
+  "x4"
+ ],
+ "disputed": {
+  "n5": {
+   "why": "\"Kubient will be working with and introducing certain third-party advertisers\" reads as background to the non-circumvent covenant as much as a promise.",
+   "should": "no norm"
+  }
+ }
+}

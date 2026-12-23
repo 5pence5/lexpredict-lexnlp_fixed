@@ -1,0 +1,2530 @@
+{
+ "format": "1.0",
+ "id": "us-fed-ts-banking",
+ "language": "en",
+ "title": "Written Agreement, TS Banking Group, TS Contrarian Bancshares and Federal Reserve Bank of Chicago (2026)",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "regulatory agreement",
+ "split": "test",
+ "group": "fed-ts-banking",
+ "publisher": "Federal Reserve Board",
+ "page": "https://www.federalreserve.gov/disclaimer.htm",
+ "url": "https://www.federalreserve.gov/newsevents/pressreleases/files/enf20260709a1.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "7b7fb8ebae1af651c0555bfd5abd29dc19f713e2d6ae83647643e05237f6dcde",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "h1",
+   "label": "Source of Strength",
+   "heading": "Source of Strength",
+   "at": {
+    "start": 2031,
+    "end": 2992,
+    "quote": "Source of Strength\n\n1. The boards of directors of the Companies shall take appropriate steps to fully utilize the Companies’ financial and managerial resources, pursuant to section 38A of the Federal Deposit Insurance Act, as amended (the “FDI Act”) (12 U.S.C. § 1831o-1) and section 225.4(a) of Regulation Y of the Board of Governors of the Federal Reserve System (the “Board of Governors”) (12 C.F.R. § 225.4(a)), to serve as a source of financial and managerial strength to the Banks, including, but not limited to, demonstrating the ability to provide financial assistance to the Banks as required by 12 U.S.C. § 1831o-1(a) and (f) by, for example, raising additional capital or taking other steps to improve the financial condition of the Banks in the event of the financial distress of the Banks, and taking steps to ensure that FNBTC complies with 2\n\nthe Formal Agreement, and any other supervisory action taken by the Banks’ federal or state regulators."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "h1",
+   "at": {
+    "start": 2051,
+    "end": 2992,
+    "quote": "1. The boards of directors of the Companies shall take appropriate steps to fully utilize the Companies’ financial and managerial resources, pursuant to section 38A of the Federal Deposit Insurance Act, as amended (the “FDI Act”) (12 U.S.C. § 1831o-1) and section 225.4(a) of Regulation Y of the Board of Governors of the Federal Reserve System (the “Board of Governors”) (12 C.F.R. § 225.4(a)), to serve as a source of financial and managerial strength to the Banks, including, but not limited to, demonstrating the ability to provide financial assistance to the Banks as required by 12 U.S.C. § 1831o-1(a) and (f) by, for example, raising additional capital or taking other steps to improve the financial condition of the Banks in the event of the financial distress of the Banks, and taking steps to ensure that FNBTC complies with 2\n\nthe Formal Agreement, and any other supervisory action taken by the Banks’ federal or state regulators."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h2",
+   "label": "Capital Plan",
+   "heading": "Capital Plan",
+   "at": {
+    "start": 2994,
+    "end": 3821,
+    "quote": "Capital Plan\n\n2. Within 60 days of the effective date of this Agreement, the Companies shall submit a written plan that is acceptable to the Reserve Bank to maintain sufficient capital (the\n\n“Capital Plan”) at the Companies on a consolidated basis and to provide financial assistance to the Banks. The Capital Plan shall include the following three items:\n\n(a) an assessment of the adequacy of the Banks’ capital, considering the current and anticipated sources of capital;\n\n(b) an action plan to raise additional capital or take other steps to improve the financial conditions of the Banks which may include contributing assets to the Banks up to the amount of the Companies’ capital; and\n\n(c) an enhanced capital contingency plan that fully addresses both the Companies’ and the Banks’ short-term and long-term capital needs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "h2",
+   "at": {
+    "start": 3008,
+    "end": 3821,
+    "quote": "2. Within 60 days of the effective date of this Agreement, the Companies shall submit a written plan that is acceptable to the Reserve Bank to maintain sufficient capital (the\n\n“Capital Plan”) at the Companies on a consolidated basis and to provide financial assistance to the Banks. The Capital Plan shall include the following three items:\n\n(a) an assessment of the adequacy of the Banks’ capital, considering the current and anticipated sources of capital;\n\n(b) an action plan to raise additional capital or take other steps to improve the financial conditions of the Banks which may include contributing assets to the Banks up to the amount of the Companies’ capital; and\n\n(c) an enhanced capital contingency plan that fully addresses both the Companies’ and the Banks’ short-term and long-term capital needs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 3351,
+    "end": 3467,
+    "quote": "(a) an assessment of the adequacy of the Banks’ capital, considering the current and anticipated sources of capital;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 3469,
+    "end": 3683,
+    "quote": "(b) an action plan to raise additional capital or take other steps to improve the financial conditions of the Banks which may include contributing assets to the Banks up to the amount of the Companies’ capital; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2c",
+   "label": "2(c)",
+   "parent": "c2",
+   "at": {
+    "start": 3685,
+    "end": 3821,
+    "quote": "(c) an enhanced capital contingency plan that fully addresses both the Companies’ and the Banks’ short-term and long-term capital needs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h3",
+   "label": "Cash Flow Projections",
+   "heading": "Cash Flow Projections",
+   "at": {
+    "start": 3823,
+    "end": 4318,
+    "quote": "Cash Flow Projections\n\n3. Within 30 days of the effective date of this Agreement, each of the Companies shall submit to the Reserve Bank a written statement of their planned sources and uses of cash for debt service, operating expenses, and other purposes (“Cash Flow Projection”) for the remainder of 2026. Each of the Companies shall submit to the Reserve Bank a Cash Flow Projection for each calendar year subsequent to 2026 at least one month prior to the beginning of that calendar year.\n\n3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "h3",
+   "at": {
+    "start": 3846,
+    "end": 4318,
+    "quote": "3. Within 30 days of the effective date of this Agreement, each of the Companies shall submit to the Reserve Bank a written statement of their planned sources and uses of cash for debt service, operating expenses, and other purposes (“Cash Flow Projection”) for the remainder of 2026. Each of the Companies shall submit to the Reserve Bank a Cash Flow Projection for each calendar year subsequent to 2026 at least one month prior to the beginning of that calendar year.\n\n3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h4",
+   "label": "Capital Conservation",
+   "heading": "Capital Conservation",
+   "at": {
+    "start": 4320,
+    "end": 5866,
+    "quote": "Capital Conservation\n\n4. (a) Effective immediately, the Companies shall not, directly or indirectly, declare or pay dividends, engage in share repurchases, or make any other capital distribution in respect of common shares, preferred shares, or other capital instruments, including, without limitation, any interest payments due on subordinated debentures, without the prior written approval of the Reserve Bank and the Director of Supervision and Regulation of the Board of Governors (the “Director”). All requests for prior approval shall be received in writing at least 30 days prior to the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral, and shall contain, at a minimum, current and projected information, as appropriate, on the Companies’ and Banks’ respective capital, earnings, and cash flow; the Banks’ asset quality, earnings, and allowance for credit losses; and identification of the source(s) of funding for the proposed payment or distribution.\n\n(b) Effective immediately, the Companies shall not, directly or indirectly, incur, increase, prepay, or guarantee any debt without the prior written approval of the Reserve Bank and the Director. All requests for prior approval shall be received at least 30 days prior to the proposed transaction date and contain, but not be limited to, a statement regarding the purpose of the debt, the terms of the debt, and the planned source(s) for debt repayment, and an analysis of the cash flow resources available to meet such debt repayment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "h4",
+   "at": {
+    "start": 4342,
+    "end": 5866,
+    "quote": "4. (a) Effective immediately, the Companies shall not, directly or indirectly, declare or pay dividends, engage in share repurchases, or make any other capital distribution in respect of common shares, preferred shares, or other capital instruments, including, without limitation, any interest payments due on subordinated debentures, without the prior written approval of the Reserve Bank and the Director of Supervision and Regulation of the Board of Governors (the “Director”). All requests for prior approval shall be received in writing at least 30 days prior to the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral, and shall contain, at a minimum, current and projected information, as appropriate, on the Companies’ and Banks’ respective capital, earnings, and cash flow; the Banks’ asset quality, earnings, and allowance for credit losses; and identification of the source(s) of funding for the proposed payment or distribution.\n\n(b) Effective immediately, the Companies shall not, directly or indirectly, incur, increase, prepay, or guarantee any debt without the prior written approval of the Reserve Bank and the Director. All requests for prior approval shall be received at least 30 days prior to the proposed transaction date and contain, but not be limited to, a statement regarding the purpose of the debt, the terms of the debt, and the planned source(s) for debt repayment, and an analysis of the cash flow resources available to meet such debt repayment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 4345,
+    "end": 5329,
+    "quote": "(a) Effective immediately, the Companies shall not, directly or indirectly, declare or pay dividends, engage in share repurchases, or make any other capital distribution in respect of common shares, preferred shares, or other capital instruments, including, without limitation, any interest payments due on subordinated debentures, without the prior written approval of the Reserve Bank and the Director of Supervision and Regulation of the Board of Governors (the “Director”). All requests for prior approval shall be received in writing at least 30 days prior to the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral, and shall contain, at a minimum, current and projected information, as appropriate, on the Companies’ and Banks’ respective capital, earnings, and cash flow; the Banks’ asset quality, earnings, and allowance for credit losses; and identification of the source(s) of funding for the proposed payment or distribution."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 5331,
+    "end": 5866,
+    "quote": "(b) Effective immediately, the Companies shall not, directly or indirectly, incur, increase, prepay, or guarantee any debt without the prior written approval of the Reserve Bank and the Director. All requests for prior approval shall be received at least 30 days prior to the proposed transaction date and contain, but not be limited to, a statement regarding the purpose of the debt, the terms of the debt, and the planned source(s) for debt repayment, and an analysis of the cash flow resources available to meet such debt repayment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h5",
+   "label": "Compliance with Laws and Regulations",
+   "heading": "Compliance with Laws and Regulations",
+   "at": {
+    "start": 5868,
+    "end": 6554,
+    "quote": "Compliance with Laws and Regulations\n\n5. (a) In appointing any new director or senior executive officer, or changing the responsibilities of any senior executive officer so that the officer would assume a different senior executive officer position, the Companies shall comply with the notice provisions of section 32 4\n\nof the FDI Act (12 U.S.C. § 1831i) and Subpart H of Regulation Y of the Board of Governors (12 C.F.R. §§ 225.71 et seq.).\n\n(b) The Companies shall comply with the restrictions on indemnification and severance payments of section 18(k) of the FDI Act (12 U.S.C. § 1828(k)) and Part 359 of the Federal Deposit Insurance Corporation’s regulations (12 C.F.R. Part 359)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "h5",
+   "at": {
+    "start": 5906,
+    "end": 6554,
+    "quote": "5. (a) In appointing any new director or senior executive officer, or changing the responsibilities of any senior executive officer so that the officer would assume a different senior executive officer position, the Companies shall comply with the notice provisions of section 32 4\n\nof the FDI Act (12 U.S.C. § 1831i) and Subpart H of Regulation Y of the Board of Governors (12 C.F.R. §§ 225.71 et seq.).\n\n(b) The Companies shall comply with the restrictions on indemnification and severance payments of section 18(k) of the FDI Act (12 U.S.C. § 1828(k)) and Part 359 of the Federal Deposit Insurance Corporation’s regulations (12 C.F.R. Part 359)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 5909,
+    "end": 6310,
+    "quote": "(a) In appointing any new director or senior executive officer, or changing the responsibilities of any senior executive officer so that the officer would assume a different senior executive officer position, the Companies shall comply with the notice provisions of section 32 4\n\nof the FDI Act (12 U.S.C. § 1831i) and Subpart H of Regulation Y of the Board of Governors (12 C.F.R. §§ 225.71 et seq.)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 6312,
+    "end": 6554,
+    "quote": "(b) The Companies shall comply with the restrictions on indemnification and severance payments of section 18(k) of the FDI Act (12 U.S.C. § 1828(k)) and Part 359 of the Federal Deposit Insurance Corporation’s regulations (12 C.F.R. Part 359)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h6",
+   "label": "Progress Reports",
+   "heading": "Progress Reports",
+   "at": {
+    "start": 6556,
+    "end": 6896,
+    "quote": "Progress Reports\n\n6. Within 30 days after the end of each calendar quarter following the date of this Agreement, the Companies’ boards of directors shall submit to the Reserve Bank written progress reports detailing the form and manner of all actions taken to secure compliance with the provisions of this Agreement and the results thereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "h6",
+   "at": {
+    "start": 6574,
+    "end": 6896,
+    "quote": "6. Within 30 days after the end of each calendar quarter following the date of this Agreement, the Companies’ boards of directors shall submit to the Reserve Bank written progress reports detailing the form and manner of all actions taken to secure compliance with the provisions of this Agreement and the results thereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h7",
+   "label": "Approval and Implementation of Plans and Statements",
+   "heading": "Approval and Implementation of Plans and Statements",
+   "at": {
+    "start": 6898,
+    "end": 7676,
+    "quote": "Approval and Implementation of Plans and Statements\n\n7. (a) The Companies shall submit the written plans and statements to the Reserve Bank as set forth in paragraphs 2 and 3 of this Agreement. Each plan or statement shall contain a timeline for full implementation of the plan or statement with specific deadlines for completion of each component of the plan or statement.\n\n(b) Within 10 days of approval by the Reserve Bank of the written plan set forth in paragraph 2, the Companies shall adopt the approved plan. Upon adoption, the Companies shall promptly implement the approved plan and thereafter fully comply with them.\n\n(c) During the term of this Agreement, the approved plan shall not be amended or rescinded without the prior written approval of the Reserve Bank.\n\n5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "h7",
+   "at": {
+    "start": 6951,
+    "end": 7676,
+    "quote": "7. (a) The Companies shall submit the written plans and statements to the Reserve Bank as set forth in paragraphs 2 and 3 of this Agreement. Each plan or statement shall contain a timeline for full implementation of the plan or statement with specific deadlines for completion of each component of the plan or statement.\n\n(b) Within 10 days of approval by the Reserve Bank of the written plan set forth in paragraph 2, the Companies shall adopt the approved plan. Upon adoption, the Companies shall promptly implement the approved plan and thereafter fully comply with them.\n\n(c) During the term of this Agreement, the approved plan shall not be amended or rescinded without the prior written approval of the Reserve Bank.\n\n5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "parent": "c7",
+   "at": {
+    "start": 6954,
+    "end": 7271,
+    "quote": "(a) The Companies shall submit the written plans and statements to the Reserve Bank as set forth in paragraphs 2 and 3 of this Agreement. Each plan or statement shall contain a timeline for full implementation of the plan or statement with specific deadlines for completion of each component of the plan or statement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "parent": "c7",
+   "at": {
+    "start": 7273,
+    "end": 7525,
+    "quote": "(b) Within 10 days of approval by the Reserve Bank of the written plan set forth in paragraph 2, the Companies shall adopt the approved plan. Upon adoption, the Companies shall promptly implement the approved plan and thereafter fully comply with them."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "parent": "c7",
+   "at": {
+    "start": 7527,
+    "end": 7676,
+    "quote": "(c) During the term of this Agreement, the approved plan shall not be amended or rescinded without the prior written approval of the Reserve Bank.\n\n5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h8",
+   "label": "Communications",
+   "heading": "Communications",
+   "at": {
+    "start": 7678,
+    "end": 8167,
+    "quote": "Communications\n\n8. All communications regarding this Agreement shall be sent to:\n\n(a) Corey Gabel Assistant Vice President, Regional Director – Iowa Federal Reserve Bank of Chicago 7601 Office Plaza Drive North #150 West Des Moines, IA 50266\n\n(b) Joshua M. Guttau Chairman and Chief Executive Officer TS Banking Group, Inc. 15 East Main Street Treynor, IA 51575\n\n(c) Joshua M. Guttau Chairman and Chief Executive Officer TS Contrarian Bancshares, Inc. 15 East Main Street Treynor, IA 51575"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "h8",
+   "at": {
+    "start": 7694,
+    "end": 8167,
+    "quote": "8. All communications regarding this Agreement shall be sent to:\n\n(a) Corey Gabel Assistant Vice President, Regional Director – Iowa Federal Reserve Bank of Chicago 7601 Office Plaza Drive North #150 West Des Moines, IA 50266\n\n(b) Joshua M. Guttau Chairman and Chief Executive Officer TS Banking Group, Inc. 15 East Main Street Treynor, IA 51575\n\n(c) Joshua M. Guttau Chairman and Chief Executive Officer TS Contrarian Bancshares, Inc. 15 East Main Street Treynor, IA 51575"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 7760,
+    "end": 7919,
+    "quote": "(a) Corey Gabel Assistant Vice President, Regional Director – Iowa Federal Reserve Bank of Chicago 7601 Office Plaza Drive North #150 West Des Moines, IA 50266"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 7921,
+    "end": 8039,
+    "quote": "(b) Joshua M. Guttau Chairman and Chief Executive Officer TS Banking Group, Inc. 15 East Main Street Treynor, IA 51575"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 8041,
+    "end": 8167,
+    "quote": "(c) Joshua M. Guttau Chairman and Chief Executive Officer TS Contrarian Bancshares, Inc. 15 East Main Street Treynor, IA 51575"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h9",
+   "label": "Miscellaneous",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 8168,
+    "end": 9350,
+    "quote": "Miscellaneous\n\n9. Notwithstanding any provision of this Agreement, the Reserve Bank may, in its sole discretion, grant written extensions of time to the Companies to comply with any provision of this Agreement.\n\n10. The provisions of this Agreement shall be binding upon the Companies and their institution-affiliated parties, as defined in sections 3(u) and 8(b)(3) of the FDI Act (12 U.S.C.\n\n§§ 1813(u) and 1818(b)(3)), in their capacities as such, and their successors and assigns.\n\n11. Each provision of this Agreement shall remain effective and enforceable until stayed, modified, terminated, or suspended in writing by the Reserve Bank.\n\n12. The provisions of this Agreement shall not bar, estop, or otherwise prevent the Board of Governors, the Reserve Bank, or any other federal or state agency from taking any 6\n\nother action affecting the Companies, the Banks, any nonbank subsidiary of the Companies, or any of their current or former institution-affiliated parties and their successors and assigns.\n\n13. Pursuant to section 50 of the FDI Act (12 U.S.C. § 1831aa), this Agreement is enforceable by the Board of Governors under section 8 of the FDI Act (12 U.S.C. § 1818)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "h9",
+   "at": {
+    "start": 8183,
+    "end": 8378,
+    "quote": "9. Notwithstanding any provision of this Agreement, the Reserve Bank may, in its sole discretion, grant written extensions of time to the Companies to comply with any provision of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "h9",
+   "at": {
+    "start": 8380,
+    "end": 8652,
+    "quote": "10. The provisions of this Agreement shall be binding upon the Companies and their institution-affiliated parties, as defined in sections 3(u) and 8(b)(3) of the FDI Act (12 U.S.C.\n\n§§ 1813(u) and 1818(b)(3)), in their capacities as such, and their successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "h9",
+   "at": {
+    "start": 8654,
+    "end": 8810,
+    "quote": "11. Each provision of this Agreement shall remain effective and enforceable until stayed, modified, terminated, or suspended in writing by the Reserve Bank."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "h9",
+   "at": {
+    "start": 8812,
+    "end": 9178,
+    "quote": "12. The provisions of this Agreement shall not bar, estop, or otherwise prevent the Board of Governors, the Reserve Bank, or any other federal or state agency from taking any 6\n\nother action affecting the Companies, the Banks, any nonbank subsidiary of the Companies, or any of their current or former institution-affiliated parties and their successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "h9",
+   "at": {
+    "start": 9180,
+    "end": 9350,
+    "quote": "13. Pursuant to section 50 of the FDI Act (12 U.S.C. § 1831aa), this Agreement is enforceable by the Board of Governors under section 8 of the FDI Act (12 U.S.C. § 1818)."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "TS Banking Group, Inc.",
+   "kind": "company",
+   "role": "TSBG",
+   "aliases": [
+    "TSBG",
+    "TS BANKING GROUP, INC.",
+    "TS BANKING GROUP"
+   ],
+   "at": {
+    "start": 161,
+    "end": 183,
+    "quote": "TS BANKING GROUP, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 161,
+     "end": 183,
+     "quote": "TS BANKING GROUP, INC."
+    },
+    {
+     "start": 311,
+     "end": 333,
+     "quote": "TS Banking Group, Inc."
+    },
+    {
+     "start": 351,
+     "end": 355,
+     "quote": "TSBG"
+    },
+    {
+     "start": 1377,
+     "end": 1381,
+     "quote": "TSBG"
+    },
+    {
+     "start": 1973,
+     "end": 1977,
+     "quote": "TSBG"
+    },
+    {
+     "start": 7979,
+     "end": 8001,
+     "quote": "TS Banking Group, Inc."
+    },
+    {
+     "start": 9460,
+     "end": 9476,
+     "quote": "TS BANKING GROUP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "TS Contrarian Bancshares, Inc.",
+   "kind": "company",
+   "role": "Bancshares",
+   "aliases": [
+    "Bancshares",
+    "TS CONTRARIAN BANCSHARES, INC."
+   ],
+   "at": {
+    "start": 199,
+    "end": 229,
+    "quote": "TS CONTRARIAN BANCSHARES, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 199,
+     "end": 229,
+     "quote": "TS CONTRARIAN BANCSHARES, INC."
+    },
+    {
+     "start": 419,
+     "end": 449,
+     "quote": "TS Contrarian Bancshares, Inc."
+    },
+    {
+     "start": 467,
+     "end": 477,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 687,
+     "end": 697,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 1383,
+     "end": 1393,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 1979,
+     "end": 1989,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 8099,
+     "end": 8129,
+     "quote": "TS Contrarian Bancshares, Inc."
+    },
+    {
+     "start": 9656,
+     "end": 9686,
+     "quote": "TS CONTRARIAN BANCSHARES, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Federal Reserve Bank of Chicago",
+   "kind": "public_body",
+   "role": "Reserve Bank",
+   "aliases": [
+    "FEDERAL RESERVE BANK OF CHICAGO",
+    "Reserve Bank"
+   ],
+   "at": {
+    "start": 251,
+    "end": 282,
+    "quote": "FEDERAL RESERVE BANK OF CHICAGO"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 251,
+     "end": 282,
+     "quote": "FEDERAL RESERVE BANK OF CHICAGO"
+    },
+    {
+     "start": 1436,
+     "end": 1467,
+     "quote": "Federal Reserve Bank of Chicago"
+    },
+    {
+     "start": 1474,
+     "end": 1486,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 1635,
+     "end": 1647,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 1999,
+     "end": 2011,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 3135,
+     "end": 3147,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 3947,
+     "end": 3959,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 4173,
+     "end": 4185,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 4719,
+     "end": 4731,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 5496,
+     "end": 5508,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 6724,
+     "end": 6736,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7025,
+     "end": 7037,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7311,
+     "end": 7323,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7660,
+     "end": 7672,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7827,
+     "end": 7858,
+     "quote": "Federal Reserve Bank of Chicago"
+    },
+    {
+     "start": 8239,
+     "end": 8251,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 8797,
+     "end": 8809,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 8920,
+     "end": 8932,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 9477,
+     "end": 9508,
+     "quote": "FEDERAL RESERVE BANK OF CHICAGO"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Board of Governors of the Federal Reserve System",
+   "kind": "public_body",
+   "role": "Board of Governors",
+   "aliases": [
+    "Board of Governors",
+    "BOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM"
+   ],
+   "at": {
+    "start": 2347,
+    "end": 2395,
+    "quote": "Board of Governors of the Federal Reserve System"
+   },
+   "note": "Not a signatory. Paragraph 13 lets it enforce the agreement",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 36,
+     "end": 84,
+     "quote": "BOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM"
+    },
+    {
+     "start": 2347,
+     "end": 2395,
+     "quote": "Board of Governors of the Federal Reserve System"
+    },
+    {
+     "start": 2402,
+     "end": 2420,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 6261,
+     "end": 6279,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 8896,
+     "end": 8914,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 9281,
+     "end": 9299,
+     "quote": "Board of Governors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Director of Supervision and Regulation of the Board of Governors",
+   "kind": "person",
+   "role": "Director",
+   "aliases": [
+    "Director"
+   ],
+   "not_in": [
+    "Regional Director"
+   ],
+   "at": {
+    "start": 4740,
+    "end": 4804,
+    "quote": "Director of Supervision and Regulation of the Board of Governors"
+   },
+   "note": "Not a signatory. Named only as one whose approval is needed under paragraph 4",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4740,
+     "end": 4804,
+     "quote": "Director of Supervision and Regulation of the Board of Governors"
+    },
+    {
+     "start": 4811,
+     "end": 4819,
+     "quote": "Director"
+    },
+    {
+     "start": 5517,
+     "end": 5525,
+     "quote": "Director"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 351,
+    "end": 355,
+    "quote": "TSBG"
+   },
+   "meaning": {
+    "start": 311,
+    "end": 333,
+    "quote": "TS Banking Group, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 351,
+     "end": 355,
+     "quote": "TSBG"
+    },
+    {
+     "start": 1377,
+     "end": 1381,
+     "quote": "TSBG"
+    },
+    {
+     "start": 1973,
+     "end": 1977,
+     "quote": "TSBG"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 467,
+    "end": 477,
+    "quote": "Bancshares"
+   },
+   "meaning": {
+    "start": 419,
+    "end": 449,
+    "quote": "TS Contrarian Bancshares, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 433,
+     "end": 443,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 467,
+     "end": 477,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 687,
+     "end": 697,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 1383,
+     "end": 1393,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 1979,
+     "end": 1989,
+     "quote": "Bancshares"
+    },
+    {
+     "start": 8113,
+     "end": 8123,
+     "quote": "Bancshares"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 636,
+    "end": 640,
+    "quote": "FDIC"
+   },
+   "meaning": {
+    "start": 592,
+    "end": 633,
+    "quote": "the Federal Deposit Insurance Corporation"
+   },
+   "uses": [
+    {
+     "start": 636,
+     "end": 640,
+     "quote": "FDIC"
+    },
+    {
+     "start": 813,
+     "end": 817,
+     "quote": "FDIC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1014,
+    "end": 1017,
+    "quote": "OCC"
+   },
+   "meaning": {
+    "start": 966,
+    "end": 1011,
+    "quote": "the Office of the Comptroller of the Currency"
+   },
+   "uses": [
+    {
+     "start": 1014,
+     "end": 1017,
+     "quote": "OCC"
+    },
+    {
+     "start": 1129,
+     "end": 1132,
+     "quote": "OCC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1022,
+    "end": 1027,
+    "quote": "FNBTC"
+   },
+   "meaning": {
+    "start": 881,
+    "end": 916,
+    "quote": "First National Bank & Trust Company"
+   },
+   "uses": [
+    {
+     "start": 1022,
+     "end": 1027,
+     "quote": "FNBTC"
+    },
+    {
+     "start": 1195,
+     "end": 1200,
+     "quote": "FNBTC"
+    },
+    {
+     "start": 2866,
+     "end": 2871,
+     "quote": "FNBTC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1088,
+    "end": 1093,
+    "quote": "Banks"
+   },
+   "meaning": {
+    "start": 881,
+    "end": 1081,
+    "quote": "First National Bank & Trust Company, Clinton, Illinois, a national bank regulated by the Office of the Comptroller of the Currency (“OCC”) (“FNBTC,” and collectively with TS Bank and The Bank of Tioga"
+   },
+   "uses": [
+    {
+     "start": 1088,
+     "end": 1093,
+     "quote": "Banks"
+    },
+    {
+     "start": 1596,
+     "end": 1601,
+     "quote": "Banks"
+    },
+    {
+     "start": 2512,
+     "end": 2517,
+     "quote": "Banks"
+    },
+    {
+     "start": 2615,
+     "end": 2620,
+     "quote": "Banks"
+    },
+    {
+     "start": 2775,
+     "end": 2780,
+     "quote": "Banks"
+    },
+    {
+     "start": 2827,
+     "end": 2832,
+     "quote": "Banks"
+    },
+    {
+     "start": 2957,
+     "end": 2962,
+     "quote": "Banks"
+    },
+    {
+     "start": 3285,
+     "end": 3290,
+     "quote": "Banks"
+    },
+    {
+     "start": 3392,
+     "end": 3397,
+     "quote": "Banks"
+    },
+    {
+     "start": 3579,
+     "end": 3584,
+     "quote": "Banks"
+    },
+    {
+     "start": 3630,
+     "end": 3635,
+     "quote": "Banks"
+    },
+    {
+     "start": 3775,
+     "end": 3780,
+     "quote": "Banks"
+    },
+    {
+     "start": 5120,
+     "end": 5125,
+     "quote": "Banks"
+    },
+    {
+     "start": 5176,
+     "end": 5181,
+     "quote": "Banks"
+    },
+    {
+     "start": 9032,
+     "end": 9037,
+     "quote": "Banks"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1171,
+    "end": 1187,
+    "quote": "Formal Agreement"
+   },
+   "meaning": {
+    "start": 1146,
+    "end": 1164,
+    "quote": "a Formal Agreement"
+   },
+   "uses": [
+    {
+     "start": 1148,
+     "end": 1164,
+     "quote": "Formal Agreement"
+    },
+    {
+     "start": 1171,
+     "end": 1187,
+     "quote": "Formal Agreement"
+    },
+    {
+     "start": 2893,
+     "end": 2909,
+     "quote": "Formal Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1415,
+    "end": 1424,
+    "quote": "Companies"
+   },
+   "meaning": {
+    "start": 1377,
+    "end": 1393,
+    "quote": "TSBG, Bancshares"
+   },
+   "uses": [
+    {
+     "start": 1415,
+     "end": 1424,
+     "quote": "Companies"
+    },
+    {
+     "start": 1532,
+     "end": 1541,
+     "quote": "Companies"
+    },
+    {
+     "start": 1617,
+     "end": 1626,
+     "quote": "Companies"
+    },
+    {
+     "start": 1765,
+     "end": 1774,
+     "quote": "Companies"
+    },
+    {
+     "start": 1853,
+     "end": 1862,
+     "quote": "Companies"
+    },
+    {
+     "start": 1945,
+     "end": 1954,
+     "quote": "Companies"
+    },
+    {
+     "start": 2085,
+     "end": 2094,
+     "quote": "Companies"
+    },
+    {
+     "start": 2145,
+     "end": 2154,
+     "quote": "Companies"
+    },
+    {
+     "start": 3071,
+     "end": 3080,
+     "quote": "Companies"
+    },
+    {
+     "start": 3208,
+     "end": 3217,
+     "quote": "Companies"
+    },
+    {
+     "start": 3660,
+     "end": 3669,
+     "quote": "Companies"
+    },
+    {
+     "start": 3756,
+     "end": 3765,
+     "quote": "Companies"
+    },
+    {
+     "start": 3917,
+     "end": 3926,
+     "quote": "Companies"
+    },
+    {
+     "start": 4143,
+     "end": 4152,
+     "quote": "Companies"
+    },
+    {
+     "start": 4376,
+     "end": 4385,
+     "quote": "Companies"
+    },
+    {
+     "start": 5105,
+     "end": 5114,
+     "quote": "Companies"
+    },
+    {
+     "start": 5362,
+     "end": 5371,
+     "quote": "Companies"
+    },
+    {
+     "start": 6122,
+     "end": 6131,
+     "quote": "Companies"
+    },
+    {
+     "start": 6320,
+     "end": 6329,
+     "quote": "Companies"
+    },
+    {
+     "start": 6673,
+     "end": 6682,
+     "quote": "Companies"
+    },
+    {
+     "start": 6962,
+     "end": 6971,
+     "quote": "Companies"
+    },
+    {
+     "start": 7374,
+     "end": 7383,
+     "quote": "Companies"
+    },
+    {
+     "start": 7434,
+     "end": 7443,
+     "quote": "Companies"
+    },
+    {
+     "start": 8321,
+     "end": 8330,
+     "quote": "Companies"
+    },
+    {
+     "start": 8443,
+     "end": 8452,
+     "quote": "Companies"
+    },
+    {
+     "start": 9017,
+     "end": 9026,
+     "quote": "Companies"
+    },
+    {
+     "start": 9069,
+     "end": 9078,
+     "quote": "Companies"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1474,
+    "end": 1486,
+    "quote": "Reserve Bank"
+   },
+   "meaning": {
+    "start": 1436,
+    "end": 1467,
+    "quote": "Federal Reserve Bank of Chicago"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 1444,
+     "end": 1456,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 1474,
+     "end": 1486,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 1635,
+     "end": 1647,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 1999,
+     "end": 2011,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 3135,
+     "end": 3147,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 3947,
+     "end": 3959,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 4173,
+     "end": 4185,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 4719,
+     "end": 4731,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 5496,
+     "end": 5508,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 6724,
+     "end": 6736,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7025,
+     "end": 7037,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7311,
+     "end": 7323,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7660,
+     "end": 7672,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 7835,
+     "end": 7847,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 8239,
+     "end": 8251,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 8797,
+     "end": 8809,
+     "quote": "Reserve Bank"
+    },
+    {
+     "start": 8920,
+     "end": 8932,
+     "quote": "Reserve Bank"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1712,
+    "end": 1721,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 1683,
+    "end": 1705,
+    "quote": "this Written Agreement"
+   },
+   "uses": [
+    {
+     "start": 111,
+     "end": 120,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1696,
+     "end": 1705,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1712,
+     "end": 1721,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1826,
+     "end": 1835,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1928,
+     "end": 1937,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3056,
+     "end": 3065,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3894,
+     "end": 3903,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6658,
+     "end": 6667,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6862,
+     "end": 6871,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7081,
+     "end": 7090,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7555,
+     "end": 7564,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7731,
+     "end": 7740,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8224,
+     "end": 8233,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8368,
+     "end": 8377,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8407,
+     "end": 8416,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8681,
+     "end": 8690,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8839,
+     "end": 8848,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9249,
+     "end": 9258,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9401,
+     "end": 9410,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2271,
+    "end": 2278,
+    "quote": "FDI Act"
+   },
+   "meaning": {
+    "start": 2219,
+    "end": 2264,
+    "quote": "the Federal Deposit Insurance Act, as amended"
+   },
+   "uses": [
+    {
+     "start": 2271,
+     "end": 2278,
+     "quote": "FDI Act"
+    },
+    {
+     "start": 6196,
+     "end": 6203,
+     "quote": "FDI Act"
+    },
+    {
+     "start": 6431,
+     "end": 6438,
+     "quote": "FDI Act"
+    },
+    {
+     "start": 8542,
+     "end": 8549,
+     "quote": "FDI Act"
+    },
+    {
+     "start": 9214,
+     "end": 9221,
+     "quote": "FDI Act"
+    },
+    {
+     "start": 9323,
+     "end": 9330,
+     "quote": "FDI Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2402,
+    "end": 2420,
+    "quote": "Board of Governors"
+   },
+   "meaning": {
+    "start": 2347,
+    "end": 2395,
+    "quote": "Board of Governors of the Federal Reserve System"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 2347,
+     "end": 2365,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 2402,
+     "end": 2420,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 4786,
+     "end": 4804,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 6261,
+     "end": 6279,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 8896,
+     "end": 8914,
+     "quote": "Board of Governors"
+    },
+    {
+     "start": 9281,
+     "end": 9299,
+     "quote": "Board of Governors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3186,
+    "end": 3198,
+    "quote": "Capital Plan"
+   },
+   "meaning": {
+    "start": 3094,
+    "end": 3178,
+    "quote": "a written plan that is acceptable to the Reserve Bank to maintain sufficient capital"
+   },
+   "uses": [
+    {
+     "start": 2994,
+     "end": 3006,
+     "quote": "Capital Plan"
+    },
+    {
+     "start": 3186,
+     "end": 3198,
+     "quote": "Capital Plan"
+    },
+    {
+     "start": 3296,
+     "end": 3308,
+     "quote": "Capital Plan"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 4081,
+    "end": 4101,
+    "quote": "Cash Flow Projection"
+   },
+   "meaning": {
+    "start": 3960,
+    "end": 4078,
+    "quote": "a written statement of their planned sources and uses of cash for debt service, operating expenses, and other purposes"
+   },
+   "uses": [
+    {
+     "start": 4081,
+     "end": 4101,
+     "quote": "Cash Flow Projection"
+    },
+    {
+     "start": 4188,
+     "end": 4208,
+     "quote": "Cash Flow Projection"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 4811,
+    "end": 4819,
+    "quote": "Director"
+   },
+   "meaning": {
+    "start": 4736,
+    "end": 4804,
+    "quote": "the Director of Supervision and Regulation of the Board of Governors"
+   },
+   "party": "p5",
+   "uses": [
+    {
+     "start": 4740,
+     "end": 4748,
+     "quote": "Director"
+    },
+    {
+     "start": 4811,
+     "end": 4819,
+     "quote": "Director"
+    },
+    {
+     "start": 5517,
+     "end": 5525,
+     "quote": "Director"
+    },
+    {
+     "start": 7811,
+     "end": 7819,
+     "quote": "Director"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 4677,
+    "end": 4804,
+    "quote": "without the prior written approval of the Reserve Bank and the Director of Supervision and Regulation of the Board of Governors"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 5454,
+    "end": 5525,
+    "quote": "without the prior written approval of the Reserve Bank and the Director"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5913,
+    "end": 6116,
+    "quote": "In appointing any new director or senior executive officer, or changing the responsibilities of any senior executive officer so that the officer would assume a different senior executive officer position"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 7415,
+    "end": 7428,
+    "quote": "Upon adoption"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 7618,
+    "end": 7672,
+    "quote": "without the prior written approval of the Reserve Bank"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2025-07-16",
+   "role": "other",
+   "at": {
+    "start": 1110,
+    "end": 1123,
+    "quote": "July 16, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3018,
+    "end": 3025,
+    "quote": "60 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3856,
+    "end": 3863,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4260,
+    "end": 4269,
+    "quote": "one month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 4893,
+    "end": 4900,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 5586,
+    "end": 5593,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6584,
+    "end": 6591,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7284,
+    "end": 7291,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2026-07-06",
+   "role": "agreement",
+   "at": {
+    "start": 9436,
+    "end": 9457,
+    "quote": "6th day of July, 2026"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 3029,
+    "end": 3065,
+    "quote": "the effective date of this Agreement"
+   },
+   "at": {
+    "start": 3011,
+    "end": 3065,
+    "quote": "Within 60 days of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3867,
+    "end": 3903,
+    "quote": "the effective date of this Agreement"
+   },
+   "at": {
+    "start": 3849,
+    "end": 3903,
+    "quote": "Within 30 days of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 4279,
+    "end": 4314,
+    "quote": "the beginning of that calendar year"
+   },
+   "at": {
+    "start": 4251,
+    "end": 4314,
+    "quote": "at least one month prior to the beginning of that calendar year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": {
+    "start": 4349,
+    "end": 4370,
+    "quote": "Effective immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4910,
+    "end": 5012,
+    "quote": "the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral"
+   },
+   "at": {
+    "start": 4884,
+    "end": 5012,
+    "quote": "at least 30 days prior to the earlier of the proposed declaration, payment, or distribution date, or required notice of deferral"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": {
+    "start": 5335,
+    "end": 5356,
+    "quote": "Effective immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 5603,
+    "end": 5632,
+    "quote": "the proposed transaction date"
+   },
+   "at": {
+    "start": 5577,
+    "end": 5632,
+    "quote": "at least 30 days prior to the proposed transaction date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 6598,
+    "end": 6667,
+    "quote": "the end of each calendar quarter following the date of this Agreement"
+   },
+   "at": {
+    "start": 6577,
+    "end": 6667,
+    "quote": "Within 30 days after the end of each calendar quarter following the date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 7295,
+    "end": 7368,
+    "quote": "approval by the Reserve Bank of the written plan set forth in paragraph 2"
+   },
+   "at": {
+    "start": 7277,
+    "end": 7368,
+    "quote": "Within 10 days of approval by the Reserve Bank of the written plan set forth in paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 7450,
+    "end": 7458,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "after",
+   "at": {
+    "start": 7491,
+    "end": 7501,
+    "quote": "thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "anchor": {
+    "start": 7538,
+    "end": 7564,
+    "quote": "the term of this Agreement"
+   },
+   "at": {
+    "start": 7531,
+    "end": 7564,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "role": "capital contribution",
+   "at": {
+    "start": 3636,
+    "end": 3678,
+    "quote": "up to the amount of the Companies’ capital"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2095,
+    "end": 2100,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2101,
+    "end": 2991,
+    "quote": "take appropriate steps to fully utilize the Companies’ financial and managerial resources, pursuant to section 38A of the Federal Deposit Insurance Act, as amended (the “FDI Act”) (12 U.S.C. § 1831o-1) and section 225.4(a) of Regulation Y of the Board of Governors of the Federal Reserve System (the “Board of Governors”) (12 C.F.R. § 225.4(a)), to serve as a source of financial and managerial strength to the Banks, including, but not limited to, demonstrating the ability to provide financial assistance to the Banks as required by 12 U.S.C. § 1831o-1(a) and (f) by, for example, raising additional capital or taking other steps to improve the financial condition of the Banks in the event of the financial distress of the Banks, and taking steps to ensure that FNBTC complies with 2\n\nthe Formal Agreement, and any other supervisory action taken by the Banks’ federal or state regulators"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "The duty is on the Companies' boards of directors",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3081,
+    "end": 3086,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3087,
+    "end": 3290,
+    "quote": "submit a written plan that is acceptable to the Reserve Bank to maintain sufficient capital (the\n\n“Capital Plan”) at the Companies on a consolidated basis and to provide financial assistance to the Banks"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3309,
+    "end": 3314,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3315,
+    "end": 3820,
+    "quote": "include the following three items:\n\n(a) an assessment of the adequacy of the Banks’ capital, considering the current and anticipated sources of capital;\n\n(b) an action plan to raise additional capital or take other steps to improve the financial conditions of the Banks which may include contributing assets to the Banks up to the amount of the Companies’ capital; and\n\n(c) an enhanced capital contingency plan that fully addresses both the Companies’ and the Banks’ short-term and long-term capital needs"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Items (a) to (c) describe one plan",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3927,
+    "end": 3932,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3933,
+    "end": 4129,
+    "quote": "submit to the Reserve Bank a written statement of their planned sources and uses of cash for debt service, operating expenses, and other purposes (“Cash Flow Projection”) for the remainder of 2026"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 4153,
+    "end": 4158,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4159,
+    "end": 4250,
+    "quote": "submit to the Reserve Bank a Cash Flow Projection for each calendar year subsequent to 2026"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4386,
+    "end": 4395,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4421,
+    "end": 4675,
+    "quote": "declare or pay dividends, engage in share repurchases, or make any other capital distribution in respect of common shares, preferred shares, or other capital instruments, including, without limitation, any interest payments due on subordinated debentures"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4855,
+    "end": 4860,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4861,
+    "end": 4883,
+    "quote": "be received in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 5018,
+    "end": 5023,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5024,
+    "end": 5328,
+    "quote": "contain, at a minimum, current and projected information, as appropriate, on the Companies’ and Banks’ respective capital, earnings, and cash flow; the Banks’ asset quality, earnings, and allowance for credit losses; and identification of the source(s) of funding for the proposed payment or distribution"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5372,
+    "end": 5381,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5407,
+    "end": 5453,
+    "quote": "incur, increase, prepay, or guarantee any debt"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 5559,
+    "end": 5564,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5565,
+    "end": 5576,
+    "quote": "be received"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5559,
+    "end": 5564,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5637,
+    "end": 5865,
+    "quote": "contain, but not be limited to, a statement regarding the purpose of the debt, the terms of the debt, and the planned source(s) for debt repayment, and an analysis of the cash flow resources available to meet such debt repayment"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 6132,
+    "end": 6137,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6138,
+    "end": 6309,
+    "quote": "comply with the notice provisions of section 32 4\n\nof the FDI Act (12 U.S.C. § 1831i) and Subpart H of Regulation Y of the Board of Governors (12 C.F.R. §§ 225.71 et seq.)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6330,
+    "end": 6335,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6336,
+    "end": 6553,
+    "quote": "comply with the restrictions on indemnification and severance payments of section 18(k) of the FDI Act (12 U.S.C. § 1828(k)) and Part 359 of the Federal Deposit Insurance Corporation’s regulations (12 C.F.R. Part 359)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 6704,
+    "end": 6709,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6710,
+    "end": 6895,
+    "quote": "submit to the Reserve Bank written progress reports detailing the form and manner of all actions taken to secure compliance with the provisions of this Agreement and the results thereof"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The duty is on the Companies' boards of directors",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6972,
+    "end": 6977,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6978,
+    "end": 7090,
+    "quote": "submit the written plans and statements to the Reserve Bank as set forth in paragraphs 2 and 3 of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7115,
+    "end": 7120,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7121,
+    "end": 7270,
+    "quote": "contain a timeline for full implementation of the plan or statement with specific deadlines for completion of each component of the plan or statement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 7384,
+    "end": 7389,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7390,
+    "end": 7413,
+    "quote": "adopt the approved plan"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 7444,
+    "end": 7449,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7459,
+    "end": 7486,
+    "quote": "implement the approved plan"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 7444,
+    "end": 7449,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7502,
+    "end": 7524,
+    "quote": "fully comply with them"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7584,
+    "end": 7593,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7594,
+    "end": 7617,
+    "quote": "be amended or rescinded"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7741,
+    "end": 7746,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7747,
+    "end": 8039,
+    "quote": "be sent to:\n\n(a) Corey Gabel Assistant Vice President, Regional Director – Iowa Federal Reserve Bank of Chicago 7601 Office Plaza Drive North #150 West Des Moines, IA 50266\n\n(b) Joshua M. Guttau Chairman and Chief Executive Officer TS Banking Group, Inc. 15 East Main Street Treynor, IA 51575"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "All parties send. The three addressees are part of the act",
+   "found_by": "b"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 8252,
+    "end": 8255,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8281,
+    "end": 8377,
+    "quote": "grant written extensions of time to the Companies to comply with any provision of this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "action": {
+    "start": 8736,
+    "end": 8809,
+    "quote": "stayed, modified, terminated, or suspended in writing by the Reserve Bank"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "No trigger. Read like \"until terminated by notice\"",
+   "found_by": "settling"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": {
+    "start": 7054,
+    "end": 7072,
+    "quote": "paragraphs 2 and 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 7357,
+    "end": 7368,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

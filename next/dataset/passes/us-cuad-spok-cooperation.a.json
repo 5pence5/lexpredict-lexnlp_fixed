@@ -1,0 +1,1259 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Board Nominations; Certain Information",
+   "at": "8|1. Board Nominations"
+  },
+  {
+   "id": "c1a",
+   "label": "1(a)",
+   "parent": "c1",
+   "at": "9|(a) Brett Shockley"
+  },
+  {
+   "id": "c1b",
+   "label": "1(b)",
+   "parent": "c1",
+   "at": "10|(b) Based on"
+  },
+  {
+   "id": "c1c",
+   "label": "1(c)",
+   "parent": "c1",
+   "at": "11|(c) Concurrently"
+  },
+  {
+   "id": "c1d",
+   "label": "1(d)",
+   "parent": "c1",
+   "at": "12|(d) Concurrently"
+  },
+  {
+   "id": "c1e",
+   "label": "1(e)",
+   "parent": "c1",
+   "at": "13|(e) The Nominating"
+  },
+  {
+   "id": "c1f",
+   "label": "1(f)",
+   "parent": "c1",
+   "at": "14|(f) Nothing in"
+  },
+  {
+   "id": "c1di",
+   "label": "1(d)(i)",
+   "parent": "c1d",
+   "at": "12|(i) the nomination letter"
+  },
+  {
+   "id": "c1dii",
+   "label": "1(d)(ii)",
+   "parent": "c1d",
+   "at": "12|(ii) their nomination"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Representations of the White Hat Parties",
+   "at": "14|2. Representations of"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": "15|(a) The White Hat"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": "16|(b) Each of"
+  },
+  {
+   "id": "c2bi",
+   "label": "2(b)(i)",
+   "parent": "c2b",
+   "at": "16|(i) has been"
+  },
+  {
+   "id": "c2bii",
+   "label": "2(b)(ii)",
+   "parent": "c2b",
+   "at": "16|(ii) does not require"
+  },
+  {
+   "id": "c2biii",
+   "label": "2(b)(iii)",
+   "parent": "c2b",
+   "at": "16|(iii) does not violate"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Representations of the Company",
+   "at": "19|3. Representations"
+  },
+  {
+   "id": "c3i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": "20|(i) has been"
+  },
+  {
+   "id": "c3ii",
+   "label": "3(ii)",
+   "parent": "c3",
+   "at": "20|(ii) does not"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Voting Commitments",
+   "at": "21|4. Voting"
+  },
+  {
+   "id": "c4i",
+   "label": "4(i)",
+   "parent": "c4",
+   "at": "21|(i) in favor"
+  },
+  {
+   "id": "c4ii",
+   "label": "4(ii)",
+   "parent": "c4",
+   "at": "21|(ii) against the"
+  },
+  {
+   "id": "c4iii",
+   "label": "4(iii)",
+   "parent": "c4",
+   "at": "21|(iii) to ratify"
+  },
+  {
+   "id": "c4iv",
+   "label": "4(iv)",
+   "parent": "c4",
+   "at": "21|(iv) in accordance"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Support Period Covenants",
+   "at": "23|5. Support"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": "24|(a) attempt"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": "24|(b) make"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Press Release",
+   "at": "25|6. Press"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Miscellaneous",
+   "at": "27|7. Miscellaneous"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "heading": "Specific Enforcement; Special Remedy",
+   "parent": "c7",
+   "at": "27|(a) Specific Enforcement"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "heading": "Amendments; Waiver",
+   "parent": "c7",
+   "at": "29|(b) Amendments"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "heading": "Successors and Assigns",
+   "parent": "c7",
+   "at": "31|(c) Successors and Assigns"
+  },
+  {
+   "id": "c7d",
+   "label": "7(d)",
+   "heading": "No Third Party Beneficiaries",
+   "parent": "c7",
+   "at": "32|(d) No Third Party Beneficiaries"
+  },
+  {
+   "id": "c7e",
+   "label": "7(e)",
+   "heading": "Counterparts",
+   "parent": "c7",
+   "at": "34|(e) Counterparts"
+  },
+  {
+   "id": "c7f",
+   "label": "7(f)",
+   "heading": "Headings",
+   "parent": "c7",
+   "at": "36|(f) Headings"
+  },
+  {
+   "id": "c7g",
+   "label": "7(g)",
+   "heading": "Governing Law; Choice of Venue",
+   "parent": "c7",
+   "at": "36|(g) Governing Law"
+  },
+  {
+   "id": "c7h",
+   "label": "7(h)",
+   "heading": "Reimbursement",
+   "parent": "c7",
+   "at": "39|(h) Reimbursement"
+  },
+  {
+   "id": "c7i",
+   "label": "7(i)",
+   "heading": "Severability",
+   "parent": "c7",
+   "at": "40|(i) Severability"
+  },
+  {
+   "id": "c7j",
+   "label": "7(j)",
+   "heading": "Interpretation and Construction",
+   "parent": "c7",
+   "at": "41|(j) Interpretation and Construction"
+  },
+  {
+   "id": "c7k",
+   "label": "7(k)",
+   "heading": "Entire Agreement",
+   "parent": "c7",
+   "at": "44|(k) Entire Agreement"
+  },
+  {
+   "id": "c7l",
+   "label": "7(l)",
+   "heading": "Notices",
+   "parent": "c7",
+   "at": "44|(l) Notices"
+  },
+  {
+   "id": "c7m",
+   "label": "7(m)",
+   "heading": "Termination",
+   "parent": "c7",
+   "at": "56|(m) Termination"
+  },
+  {
+   "id": "c7gi",
+   "label": "7(g)(i)",
+   "parent": "c7g",
+   "at": "37|(i) This Agreement"
+  },
+  {
+   "id": "c7gii",
+   "label": "7(g)(ii)",
+   "parent": "c7g",
+   "at": "38|(ii) Each Party"
+  },
+  {
+   "id": "c7giiA",
+   "label": "7(g)(ii)(A)",
+   "parent": "c7gii",
+   "at": "38|(A) consents to"
+  },
+  {
+   "id": "c7giiB",
+   "label": "7(g)(ii)(B)",
+   "parent": "c7gii",
+   "at": "38|(B) agrees that it"
+  },
+  {
+   "id": "c7giiC",
+   "label": "7(g)(ii)(C)",
+   "parent": "c7gii",
+   "at": "38|(C) agrees that it"
+  },
+  {
+   "id": "c7giiD",
+   "label": "7(g)(ii)(D)",
+   "parent": "c7gii",
+   "at": "38|(D) each Party"
+  },
+  {
+   "id": "c7li",
+   "label": "7(l)(i)",
+   "parent": "c7l",
+   "at": "45|(i) upon"
+  },
+  {
+   "id": "c7lii",
+   "label": "7(l)(ii)",
+   "parent": "c7l",
+   "at": "45|(ii) upon"
+  },
+  {
+   "id": "c7liii",
+   "label": "7(l)(iii)",
+   "parent": "c7l",
+   "at": "45|(iii) one"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Spôk Holdings, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Spōk Holdings, Inc."
+   ],
+   "at": "3|Spôk Holdings, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "White Hat Strategic Partners LP",
+   "kind": "company",
+   "at": "3|White Hat Strategic Partners LP",
+   "note": "One of the \"White Hat Parties\", a label shared by four parties, so it is a definition and not an alias."
+  },
+  {
+   "id": "p3",
+   "name": "White Hat SP GP LLC",
+   "kind": "company",
+   "at": "3|White Hat SP GP LLC"
+  },
+  {
+   "id": "p4",
+   "name": "White Hat Capital Partners LP",
+   "kind": "company",
+   "at": "3|White Hat Capital Partners LP"
+  },
+  {
+   "id": "p5",
+   "name": "White Hat Capital Partners GP LLC",
+   "kind": "company",
+   "at": "3|White Hat Capital Partners GP LLC",
+   "note": "The signature block prints White Hat Capital Partners LP twice; the second is probably this party."
+  },
+  {
+   "id": "p6",
+   "name": "Board of Directors",
+   "kind": "other",
+   "role": "Board",
+   "aliases": [
+    "Board"
+   ],
+   "at": "10|Board of Directors",
+   "note": "A unit of the Company given duties by name."
+  },
+  {
+   "id": "p7",
+   "name": "Nominating and Governance Committee",
+   "kind": "other",
+   "role": "Nominating Committee",
+   "aliases": [
+    "Nominating Committee"
+   ],
+   "at": "10|Nominating and Governance Committee",
+   "note": "A unit of the Company given duties by name."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Agreement",
+   "meaning": "3|This Cooperation Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3#1|Company",
+   "meaning": "3|Spôk Holdings, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3#1|White Hat Parties",
+   "meaning": "3|White Hat Strategic Partners LP >> White Hat Capital Partners GP LLC, a Delaware limited liability company"
+  },
+  {
+   "id": "d4",
+   "term": "3|Party",
+   "meaning": "3|each of the Company and the White Hat Parties"
+  },
+  {
+   "id": "d5",
+   "term": "3#3|Parties",
+   "meaning": "3|each of the Company and the White Hat Parties"
+  },
+  {
+   "id": "d6",
+   "term": "5|Current Position",
+   "meaning": "5|319,708 shares"
+  },
+  {
+   "id": "d7",
+   "term": "5|Common Stock",
+   "meaning": "5|the common stock, par value $0.0001 per share, of the Company"
+  },
+  {
+   "id": "d8",
+   "term": "9|New Director",
+   "meaning": "9|Brett Shockley"
+  },
+  {
+   "id": "d9",
+   "term": "9|SEC",
+   "meaning": "9|the Securities and Exchange Commission"
+  },
+  {
+   "id": "d10",
+   "term": "9|Information",
+   "meaning": "9|responses to a Director >> Securities and Exchange Commission"
+  },
+  {
+   "id": "d11",
+   "term": "10|Nominating Committee",
+   "meaning": "10|the Nominating and Governance Committee",
+   "party": "p7"
+  },
+  {
+   "id": "d12",
+   "term": "10#2|Board",
+   "meaning": "10|the Board of Directors",
+   "party": "p6"
+  },
+  {
+   "id": "d13",
+   "term": "10|SEC",
+   "meaning": "10|the Securities Exchange Commission",
+   "note": "Defined a second time."
+  },
+  {
+   "id": "d14",
+   "term": "12|Nominations",
+   "meaning": "12|their nomination"
+  },
+  {
+   "id": "d15",
+   "term": "12#2|2020 Annual Meeting",
+   "meaning": "12|the Company's 2020 Annual Meeting of Stockholders"
+  },
+  {
+   "id": "d16",
+   "term": "21|2020 Proposals",
+   "meaning": "21|in favor of all persons >> new equity compensation plan"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "21|if the 2020 Annual Meeting is within thirty (30) days of the anniversary of the Company's 2019 Annual Meeting of Stockholders"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "21|to the extent such recommendation differs from the voting commitments set forth herein"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "21|provided that the White Hat Parties do not publicly disclose >> differs from the Board's recommendation"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "23|Except as otherwise contemplated in this Agreement"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "25|without the prior review and good faith consideration of any comments made by the White Hat Parties"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "28|with respect to each and any breach or purported repudiation of this Agreement by the other"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "29|without a writing signed by the Parties"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "31|without the prior written consent of the other Party hereto"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "38|other than the Court of Chancery or other federal or state courts of the State of Delaware"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2020-06-18",
+   "role": "agreement",
+   "at": "3|June 18, 2020"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2020-05-26",
+   "role": "other",
+   "at": "12|May 26, 2020"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "21|thirty (30) days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "22|ten business days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "23|thirty (30) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "26|three (3) months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "other",
+   "at": "45|one (1) business day"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": "11|the execution of this Agreement",
+   "at": "11|Concurrently with the execution of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": "12#1|the execution of this Agreement",
+   "at": "12#1|Concurrently with the execution of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "12#2|the execution of this Agreement",
+   "at": "12#2|Concurrently with the execution of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": "22|the 2020 Annual Meeting",
+   "at": "22|no later than ten business days before the 2020 Annual Meeting"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": "23|expiration of the advance notice period >> as set forth in the Bylaws",
+   "at": "23|at all times during the period commencing >> as set forth in the Bylaws"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "anchor": "25|the execution and delivery of this Agreement by the Parties",
+   "at": "25|promptly following the execution and delivery of this Agreement by the Parties"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "anchor": "26|the date of this Agreement",
+   "at": "26|for a period of three (3) months after the date of this Agreement"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "0.0001",
+   "currency": "USD",
+   "role": "par value",
+   "at": "5|$0.0001 per share",
+   "per": "share"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "90",
+   "role": "minimum shares voted",
+   "at": "21|90%",
+   "base": "21|the Current Position"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "value": "55000",
+   "currency": "USD",
+   "role": "reimbursement cap",
+   "at": "39|$55,000"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "11#1|shall",
+   "action": "11|increase the size of the Board by one",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "11#1|shall",
+   "action": "11|appoint the New Director to the Board to fill the resulting vacancy",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "12#1|shall",
+   "action": "12|appoint the New Director to the Nominating Committee",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "12#2|shall",
+   "action": "12|send a letter to the Corporate Secretary >> (including any adjournments or postponements thereof",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|take all necessary action to nominate Brett Shockley for election to the Board at the 2020 Annual Meeting",
+   "bearers": [
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|recommend his election",
+   "bearers": [
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|support and solicit proxies in the same manner >> 2020 Annual Meeting",
+   "bearers": [
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "21#1|shall",
+   "action": "21|appear in person or by proxy for quorum purposes at the 2020 Annual Meeting, including any adjournment or postponement thereof",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "21#1|shall",
+   "action": "21|in favor of all persons nominated >> not endorsed by the Board",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Item of the duty \"to vote all of the shares\"."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "21#1|shall",
+   "action": "21|against the stockholder proposal >> prior to the execution of this Agreement",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "21#1|shall",
+   "action": "21|to ratify the appointment of the Company's independent registered public accounting firm",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "21#1|shall",
+   "action": "21|in accordance with the Board's recommendation with respect to >> new equity compensation plan",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "21#2|shall",
+   "action": "21|be no less than 90% of the Current Position",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "21#1|may",
+   "action": "21|vote in accordance with the recommendation of Institutional Shareholders Services",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "21#1|shall have the right to",
+   "action": "21|vote the shares of Common Stock >> all other proposals brought before the 2020 Annual Meeting",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "22#1|shall",
+   "action": "22|provide written evidence of the votes made in accordance with the foregoing sentence to the Company",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "23#1|shall not",
+   "action": "24|attempt to call a special meeting of stockholders of the Company",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Also a duty to cause the White Hat Representatives not to."
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "23#1|shall not",
+   "action": "24|make a request for any stockholder list >> or otherwise",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Also a duty to cause the White Hat Representatives not to."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "25#1|shall",
+   "action": "25|issue a press release",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "25#1|shall",
+   "action": "25|file a Current Report on Form 8-K in substantially the forms agreed to between the Parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "25#1|shall not",
+   "action": "25|make any other public disclosure relating to this Agreement or the transactions contemplated herein",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "26#1|shall not",
+   "action": "26|issue a press release regarding the subject matter of this Agreement",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "28#1|shall be entitled to",
+   "action": "28|temporary and permanent injunctive relief",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "28#1|shall be entitled to",
+   "action": "28|specifically enforce strict adherence >> court of competent jurisdiction",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": "29|may",
+   "action": "29|be changed, waived, discharged or terminated orally or in writing",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "\"Neither\" is printed away from \"may\"."
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "31#1|may not",
+   "action": "31|be assigned",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": "38#1|shall not",
+   "action": "38|attempt to deny or defeat such personal jurisdiction >> any such court",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "38#2|shall not",
+   "action": "38|bring any action relating to this Agreement or the transactions contemplated by this Agreement in any court",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "39#1|shall",
+   "action": "39|reimburse the White Hat Parties for their out-of-pocket expenses >> arising under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "39#1|shall not",
+   "action": "39|exceed $55,000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "44#1|must",
+   "action": "44|be in writing",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c4ii",
+    "c4iii",
+    "c4iv"
+   ],
+   "at": "21|clauses (ii) through (iv) of this Section 4"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "56|Section 4",
+   "note": "Probably meant Section 5, which sets the Support Period."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n23",
+   "at": "28|each and any breach or purported repudiation of this Agreement by the other"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n24",
+   "at": "28|each and any breach or purported repudiation of this Agreement by the other"
+  }
+ ],
+ "end": "58|IN WITNESS WHEREOF"
+}

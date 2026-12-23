@@ -1,0 +1,3571 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "16|1. Definitions",
+   "heading": "Definitions"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "17|1.1",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "18|1.2",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "21|1.3",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "22|2. Contract",
+   "heading": "Contract Period"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "23|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "24|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2(i)",
+   "label": "2.2(i)",
+   "at": "25|(i)",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2(ii)",
+   "label": "2.2(ii)",
+   "at": "26|(ii)",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2(iii)",
+   "label": "2.2(iii)",
+   "at": "27|(iii)",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2(iv)",
+   "label": "2.2(iv)",
+   "at": "28|(iv)",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "29|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "30|3. Amendments",
+   "heading": "Amendments to the Standard Terms for Providers"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "31|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c25.3",
+   "label": "25.3",
+   "at": "32|25.3",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c25.3(a)",
+   "label": "25.3(a)",
+   "at": "33#1|(a)",
+   "parent": "c25.3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "34|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "cConditions",
+   "label": "Conditions",
+   "at": "35|Conditions",
+   "heading": "Conditions",
+   "parent": "c3.2"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "38|4. Predecessor",
+   "heading": "Predecessor Bodies"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "39|5.1",
+   "parent": "c4",
+   "note": "Printed 5.1 inside clause 4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "41|5. Annex",
+   "heading": "Annex"
+  },
+  {
+   "id": "c5.1 (alternative)",
+   "label": "5.1 (alternative)",
+   "at": "42|5.1",
+   "parent": "c5"
+  },
+  {
+   "id": "cAnnex",
+   "label": "Annex",
+   "at": "53|Annex to the Contract",
+   "heading": "Annex to the Contract for Signature"
+  },
+  {
+   "id": "cA",
+   "label": "A",
+   "at": "57|A Contact",
+   "heading": "Contact Details",
+   "parent": "cAnnex"
+  },
+  {
+   "id": "cB",
+   "label": "B",
+   "at": "81|B Quality",
+   "heading": "Quality Standard",
+   "parent": "cAnnex"
+  },
+  {
+   "id": "cSchedule",
+   "label": "Schedule",
+   "at": "84|Schedule",
+   "heading": "Schedule"
+  },
+  {
+   "id": "cTABLE 1",
+   "label": "TABLE 1",
+   "at": "91|TABLE 1",
+   "heading": "START DATE, END DATE",
+   "parent": "cSchedule"
+  },
+  {
+   "id": "cSpecification",
+   "label": "Specification",
+   "at": "96|Specification",
+   "heading": "Specification"
+  },
+  {
+   "id": "cSpecification 1",
+   "label": "Specification 1",
+   "at": "113|1 Preliminary",
+   "heading": "Preliminary",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cSpecification 1.1",
+   "label": "Specification 1.1",
+   "at": "114|1.1",
+   "parent": "cSpecification 1"
+  },
+  {
+   "id": "cSpecification 1.2",
+   "label": "Specification 1.2",
+   "at": "115|1.2",
+   "parent": "cSpecification 1"
+  },
+  {
+   "id": "cSpecification 1.3",
+   "label": "Specification 1.3",
+   "at": "116|1.3",
+   "parent": "cSpecification 1"
+  },
+  {
+   "id": "cSpecification 2",
+   "label": "Specification 2",
+   "at": "117|2 Interpretation",
+   "heading": "Interpretation",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cSpecification 2.1",
+   "label": "Specification 2.1",
+   "at": "118|2.1",
+   "parent": "cSpecification 2"
+  },
+  {
+   "id": "cSpecification 3",
+   "label": "Specification 3",
+   "at": "130|3 Service",
+   "heading": "Service Standards - General",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cSpecification 3.1",
+   "label": "Specification 3.1",
+   "at": "131|3.1",
+   "parent": "cSpecification 3"
+  },
+  {
+   "id": "cSpecification 3.2",
+   "label": "Specification 3.2",
+   "at": "132|3.2",
+   "parent": "cSpecification 3"
+  },
+  {
+   "id": "cSpecification 3.3",
+   "label": "Specification 3.3",
+   "at": "133|3.3",
+   "parent": "cSpecification 3"
+  },
+  {
+   "id": "cSpecification 3.4",
+   "label": "Specification 3.4",
+   "at": "134|3.4",
+   "parent": "cSpecification 3"
+  },
+  {
+   "id": "cSpecification 4",
+   "label": "Specification 4",
+   "at": "135|4 Carrying",
+   "heading": "Carrying out Contract Work - General",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cSpecification 4.1",
+   "label": "Specification 4.1",
+   "at": "136|4.1",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.2",
+   "label": "Specification 4.2",
+   "at": "137|4.2",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.3",
+   "label": "Specification 4.3",
+   "at": "138|4.3",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.4",
+   "label": "Specification 4.4",
+   "at": "142|4.4",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.5",
+   "label": "Specification 4.5",
+   "at": "145|4.5",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.6",
+   "label": "Specification 4.6",
+   "at": "148|4.6",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.7",
+   "label": "Specification 4.7",
+   "at": "150|4.7",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.8",
+   "label": "Specification 4.8",
+   "at": "151|4.8",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.9",
+   "label": "Specification 4.9",
+   "at": "152|4.9",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 4.10",
+   "label": "Specification 4.10",
+   "at": "153|4.10",
+   "parent": "cSpecification 4"
+  },
+  {
+   "id": "cSpecification 5",
+   "label": "Specification 5",
+   "at": "154|5 Claims",
+   "heading": "Claims, Assessment and remuneration",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cSpecification 5.1",
+   "label": "Specification 5.1",
+   "at": "155|5.1",
+   "parent": "cSpecification 5"
+  },
+  {
+   "id": "cPayments on account",
+   "label": "Payments on account",
+   "at": "156|Payments on account",
+   "heading": "Payments on account",
+   "parent": "cSpecification 5"
+  },
+  {
+   "id": "cSpecification 5.2",
+   "label": "Specification 5.2",
+   "at": "157|5.2",
+   "parent": "cPayments on account"
+  },
+  {
+   "id": "cFinal payment choice",
+   "label": "Final payment choice",
+   "at": "161|Final payment choice",
+   "heading": "Final payment choice",
+   "parent": "cSpecification 5"
+  },
+  {
+   "id": "cSpecification 5.3",
+   "label": "Specification 5.3",
+   "at": "162|5.3",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.4",
+   "label": "Specification 5.4",
+   "at": "164|5.4",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.5",
+   "label": "Specification 5.5",
+   "at": "166|5.5",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.6",
+   "label": "Specification 5.6",
+   "at": "168|5.6",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.7",
+   "label": "Specification 5.7",
+   "at": "169|5.7",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.8",
+   "label": "Specification 5.8",
+   "at": "170|5.8",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.9",
+   "label": "Specification 5.9",
+   "at": "174|5.9",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.10",
+   "label": "Specification 5.10",
+   "at": "181|5.10",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cSpecification 5.11",
+   "label": "Specification 5.11",
+   "at": "184|5.11",
+   "parent": "cFinal payment choice"
+  },
+  {
+   "id": "cAssessments and final payment",
+   "label": "Assessments and final payment",
+   "at": "188|Assessments and final payment",
+   "heading": "Assessments and final payment",
+   "parent": "cSpecification 5"
+  },
+  {
+   "id": "cSpecification 5.12",
+   "label": "Specification 5.12",
+   "at": "189|5.12",
+   "parent": "cAssessments and final payment"
+  },
+  {
+   "id": "cSpecification 5.13",
+   "label": "Specification 5.13",
+   "at": "191|5.13",
+   "parent": "cAssessments and final payment"
+  },
+  {
+   "id": "cSpecification 5.14",
+   "label": "Specification 5.14",
+   "at": "193|5.14",
+   "parent": "cAssessments and final payment"
+  },
+  {
+   "id": "cSpecification 5.15",
+   "label": "Specification 5.15",
+   "at": "194|5.15",
+   "parent": "cAssessments and final payment"
+  },
+  {
+   "id": "cSpecification 5.8(a)",
+   "label": "Specification 5.8(a)",
+   "at": "171|(a)",
+   "parent": "cSpecification 5.8"
+  },
+  {
+   "id": "cSpecification 5.8(b)",
+   "label": "Specification 5.8(b)",
+   "at": "172|(b)",
+   "parent": "cSpecification 5.8"
+  },
+  {
+   "id": "cSpecification 5.8(c)",
+   "label": "Specification 5.8(c)",
+   "at": "173|(c)",
+   "parent": "cSpecification 5.8"
+  },
+  {
+   "id": "cSpecification 5.9(a)",
+   "label": "Specification 5.9(a)",
+   "at": "175|(a)",
+   "parent": "cSpecification 5.9"
+  },
+  {
+   "id": "cSpecification 5.9(a)(i)",
+   "label": "Specification 5.9(a)(i)",
+   "at": "176|(i)",
+   "parent": "cSpecification 5.9(a)"
+  },
+  {
+   "id": "cSpecification 5.9(a)(ii)",
+   "label": "Specification 5.9(a)(ii)",
+   "at": "177|(ii)",
+   "parent": "cSpecification 5.9(a)"
+  },
+  {
+   "id": "cSpecification 5.9(a)(iii)",
+   "label": "Specification 5.9(a)(iii)",
+   "at": "178|(iii)",
+   "parent": "cSpecification 5.9(a)"
+  },
+  {
+   "id": "cSpecification 5.9(a)(iv)",
+   "label": "Specification 5.9(a)(iv)",
+   "at": "179|(iv)",
+   "parent": "cSpecification 5.9(a)"
+  },
+  {
+   "id": "cSpecification 5.9(b)",
+   "label": "Specification 5.9(b)",
+   "at": "180|(b)",
+   "parent": "cSpecification 5.9"
+  },
+  {
+   "id": "cSpecification 5.10(a)",
+   "label": "Specification 5.10(a)",
+   "at": "182|(a)",
+   "parent": "cSpecification 5.10"
+  },
+  {
+   "id": "cSpecification 5.10(b)",
+   "label": "Specification 5.10(b)",
+   "at": "183|(b)",
+   "parent": "cSpecification 5.10"
+  },
+  {
+   "id": "cSpecification 5.11(a)",
+   "label": "Specification 5.11(a)",
+   "at": "185|(a)",
+   "parent": "cSpecification 5.11"
+  },
+  {
+   "id": "cSpecification 5.11(b)",
+   "label": "Specification 5.11(b)",
+   "at": "186|(b)",
+   "parent": "cSpecification 5.11"
+  },
+  {
+   "id": "cSpecification 5.11(c)",
+   "label": "Specification 5.11(c)",
+   "at": "187|(c)",
+   "parent": "cSpecification 5.11"
+  },
+  {
+   "id": "cSpecification 6",
+   "label": "Specification 6",
+   "at": "195|6 Appeals",
+   "heading": "Appeals and reviews",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cSpecification 6.1",
+   "label": "Specification 6.1",
+   "at": "196|6.1",
+   "parent": "cSpecification 6"
+  },
+  {
+   "id": "cSpecification 6.2",
+   "label": "Specification 6.2",
+   "at": "197|6.2",
+   "parent": "cSpecification 6"
+  },
+  {
+   "id": "cSpecification 7",
+   "label": "Specification 7",
+   "at": "199|7 Payment Rates",
+   "heading": "Payment Rates Civil work",
+   "parent": "cSpecification"
+  },
+  {
+   "id": "cPayment",
+   "label": "Payment",
+   "at": "200|Payment",
+   "heading": "Payment",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cRisk rates",
+   "label": "Risk rates",
+   "at": "202|Risk rates",
+   "heading": "Risk rates",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cBorderline Legal Aid cases and risk rates",
+   "label": "Borderline Legal Aid cases and risk rates",
+   "at": "204|Borderline",
+   "heading": "Borderline Legal Aid cases and risk rates",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cNon-party and party cost cases",
+   "label": "Non-party and party cost cases",
+   "at": "206|Non-party",
+   "heading": "Non-party and party cost cases",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cRing-fence",
+   "label": "Ring-fence",
+   "at": "208|Ring-fence",
+   "heading": "Ring-fence",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cFunding checklists",
+   "label": "Funding checklists",
+   "at": "211|Funding checklists",
+   "heading": "Funding checklists",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cFamily work",
+   "label": "Family work",
+   "at": "213|Family work",
+   "heading": "Family work",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cPayment on Family courts",
+   "label": "Payment on Family courts",
+   "at": "214|Payment on Family",
+   "heading": "Payment on Family courts",
+   "parent": "cFamily work"
+  },
+  {
+   "id": "cSpecification 7.1",
+   "label": "Specification 7.1",
+   "at": "201|7.1",
+   "parent": "cPayment"
+  },
+  {
+   "id": "cSpecification 7.2",
+   "label": "Specification 7.2",
+   "at": "203#1|7.2",
+   "parent": "cRisk rates"
+  },
+  {
+   "id": "cSpecification 7.3",
+   "label": "Specification 7.3",
+   "at": "205|7.3",
+   "parent": "cBorderline Legal Aid cases and risk rates"
+  },
+  {
+   "id": "cSpecification 7.4",
+   "label": "Specification 7.4",
+   "at": "207|7.4",
+   "parent": "cNon-party and party cost cases"
+  },
+  {
+   "id": "cSpecification 7.5",
+   "label": "Specification 7.5",
+   "at": "209|7.5",
+   "parent": "cRing-fence"
+  },
+  {
+   "id": "cSpecification 7.6",
+   "label": "Specification 7.6",
+   "at": "212|7.6",
+   "parent": "cFunding checklists"
+  },
+  {
+   "id": "cSpecification 7.7",
+   "label": "Specification 7.7",
+   "at": "215|7.7",
+   "parent": "cPayment on Family courts"
+  },
+  {
+   "id": "cSpecification 7.1(a)",
+   "label": "Specification 7.1(a)",
+   "at": "201|(a)",
+   "parent": "cSpecification 7.1"
+  },
+  {
+   "id": "cSpecification 7.1(b)",
+   "label": "Specification 7.1(b)",
+   "at": "201|(b)",
+   "parent": "cSpecification 7.1"
+  },
+  {
+   "id": "cSpecification 7.1(c)",
+   "label": "Specification 7.1(c)",
+   "at": "201|(c)",
+   "parent": "cSpecification 7.1"
+  },
+  {
+   "id": "cSpecification 7.2(a)",
+   "label": "Specification 7.2(a)",
+   "at": "203|(a)",
+   "parent": "cSpecification 7.2"
+  },
+  {
+   "id": "cSpecification 7.2(b)",
+   "label": "Specification 7.2(b)",
+   "at": "203|(b)",
+   "parent": "cSpecification 7.2"
+  },
+  {
+   "id": "cSpecification 7.2(c)",
+   "label": "Specification 7.2(c)",
+   "at": "203|(c)",
+   "parent": "cSpecification 7.2"
+  },
+  {
+   "id": "cSpecification 7.2(d)",
+   "label": "Specification 7.2(d)",
+   "at": "203|(d)",
+   "parent": "cSpecification 7.2"
+  },
+  {
+   "id": "cSpecification 7.7(a)",
+   "label": "Specification 7.7(a)",
+   "at": "216|(a)",
+   "parent": "cSpecification 7.7"
+  },
+  {
+   "id": "cSpecification 7.7(b)",
+   "label": "Specification 7.7(b)",
+   "at": "217|(b)",
+   "parent": "cSpecification 7.7"
+  },
+  {
+   "id": "cSpecification 7.7(b)(i)",
+   "label": "Specification 7.7(b)(i)",
+   "at": "218|(i)",
+   "parent": "cSpecification 7.7(b)"
+  },
+  {
+   "id": "cSpecification 7.7(b)(ii)",
+   "label": "Specification 7.7(b)(ii)",
+   "at": "219|(ii)",
+   "parent": "cSpecification 7.7(b)"
+  },
+  {
+   "id": "cSpecification 7.7(b)(iii)",
+   "label": "Specification 7.7(b)(iii)",
+   "at": "220|(iii)",
+   "parent": "cSpecification 7.7(b)"
+  },
+  {
+   "id": "cSpecification 7.7(b)(iv)",
+   "label": "Specification 7.7(b)(iv)",
+   "at": "221|(iv)",
+   "parent": "cSpecification 7.7(b)"
+  },
+  {
+   "id": "cSpecification 7.7(b)(v)",
+   "label": "Specification 7.7(b)(v)",
+   "at": "222|(v)",
+   "parent": "cSpecification 7.7(b)"
+  },
+  {
+   "id": "cSpecification 7.7(b)(vi)",
+   "label": "Specification 7.7(b)(vi)",
+   "at": "223|(vi)",
+   "parent": "cSpecification 7.7(b)"
+  },
+  {
+   "id": "cSpecification 7.7(c)",
+   "label": "Specification 7.7(c)",
+   "at": "224|(c)",
+   "parent": "cSpecification 7.7"
+  },
+  {
+   "id": "c'Events Model' for Legal Aid cases with single Counsel instructed",
+   "label": "'Events Model' for Legal Aid cases with single Counsel instructed",
+   "at": "225|'Events Model'",
+   "heading": "'Events Model' for Legal Aid cases with single Counsel instructed",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cSpecification 7.8",
+   "label": "Specification 7.8",
+   "at": "226|7.8",
+   "parent": "c'Events Model' for Legal Aid cases with single Counsel instructed"
+  },
+  {
+   "id": "cSpecification 7.9",
+   "label": "Specification 7.9",
+   "at": "227|7.9",
+   "parent": "c'Events Model' for Legal Aid cases with single Counsel instructed"
+  },
+  {
+   "id": "cSpecification 7.10",
+   "label": "Specification 7.10",
+   "at": "243|7.10",
+   "parent": "c'Events Model' for Legal Aid cases with single Counsel instructed"
+  },
+  {
+   "id": "cSpecification 7.10(a)",
+   "label": "Specification 7.10(a)",
+   "at": "244|(a)",
+   "parent": "cSpecification 7.10"
+  },
+  {
+   "id": "cSpecification 7.10(b)",
+   "label": "Specification 7.10(b)",
+   "at": "245|(b)",
+   "parent": "cSpecification 7.10"
+  },
+  {
+   "id": "cCases where 2 Counsel are approved with a main hearing above 10 days",
+   "label": "Cases where 2 Counsel are approved with a main hearing above 10 days",
+   "at": "246|Cases where 2",
+   "heading": "Cases where 2 Counsel are approved with a main hearing above 10 days",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cSpecification 7.11",
+   "label": "Specification 7.11",
+   "at": "247|7.11",
+   "parent": "cCases where 2 Counsel are approved with a main hearing above 10 days"
+  },
+  {
+   "id": "cPayment for Counsel in the Court of Appeal or Supreme Court",
+   "label": "Payment for Counsel in the Court of Appeal or Supreme Court",
+   "at": "289|Payment for Counsel",
+   "heading": "Payment for Counsel in the Court of Appeal or Supreme Court",
+   "parent": "cSpecification 7"
+  },
+  {
+   "id": "cSpecification 7.12",
+   "label": "Specification 7.12",
+   "at": "290|7.12",
+   "parent": "cPayment for Counsel in the Court of Appeal or Supreme Court"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Lord Chancellor",
+   "kind": "public_body",
+   "at": "8|Lord Chancellor",
+   "not_in": [
+    "Lord Chancellor's Guidance",
+    "Lord Chancellor’s Guidance"
+   ],
+   "note": "Written as 'we/us/our'; acts through the Legal Aid Agency."
+  },
+  {
+   "id": "p2",
+   "name": "Provider",
+   "kind": "company",
+   "at": "8|[insert firm name here]",
+   "note": "Blank firm name; written as 'you/your'."
+  },
+  {
+   "id": "p3",
+   "name": "Counsel",
+   "kind": "class",
+   "at": "120|Counsel"
+  },
+  {
+   "id": "p4",
+   "name": "Client",
+   "kind": "person",
+   "at": "151|Client"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "8|we/us/our",
+   "meaning": "8|The Lord Chancellor",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "9|you/your",
+   "meaning": "8|[insert firm name here]",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "17#1|Standard Terms",
+   "meaning": "17|the standard terms to the 2018 Standard Civil Contract, as amended from time to time"
+  },
+  {
+   "id": "d4",
+   "term": "19|2018 Standard Civil Contract",
+   "meaning": "19|the contract of that name as published on our website"
+  },
+  {
+   "id": "d5",
+   "term": "20#1|Contract",
+   "meaning": "20|this Individual Case Contract >> Contract Documents"
+  },
+  {
+   "id": "d6",
+   "term": "23|Contract Start Date",
+   "meaning": "23|the date when we first limit >> Costed Case Plan"
+  },
+  {
+   "id": "d7",
+   "term": "24#1|Contract Period",
+   "meaning": "24|the period from the Contract Start Date >> no longer in force"
+  },
+  {
+   "id": "d8",
+   "term": "119|Costed Case Plan",
+   "meaning": "119|as described in regulation 55 >> your Schedule"
+  },
+  {
+   "id": "d9",
+   "term": "120|Counsel",
+   "meaning": "120|either a barrister >> higher court advocacy rights"
+  },
+  {
+   "id": "d10",
+   "term": "122|Junior Counsel",
+   "meaning": "122|the meaning given in regulation 7(5) >> Regulations 2013"
+  },
+  {
+   "id": "d11",
+   "term": "124#1|Key Stage",
+   "meaning": "124|a stage of a Costed Case Plan >> about six months)"
+  },
+  {
+   "id": "d12",
+   "term": "125|Legal Aid Only Costs",
+   "meaning": "125|the meaning given at paragraph 5.7 of this Specification"
+  },
+  {
+   "id": "d13",
+   "term": "126#1|Payment Rates",
+   "meaning": "126|the scale of payment rates >> this Specification"
+  },
+  {
+   "id": "d14",
+   "term": "127|Practising Certificate",
+   "meaning": "127|a document issued by the Relevant Professional Body entitling you to provide legal services"
+  },
+  {
+   "id": "d15",
+   "term": "128|SCU Case Manager",
+   "meaning": "128|an individual nominated by us >> this Contract"
+  },
+  {
+   "id": "d16",
+   "term": "129|Senior Counsel",
+   "meaning": "129|the meaning given in regulation 7(5) >> Regulations 2013"
+  },
+  {
+   "id": "d17",
+   "term": "162|payment from the other side",
+   "meaning": "162|payment under that order or agreement"
+  },
+  {
+   "id": "d18",
+   "term": "162|payment from us",
+   "meaning": "162|payment under the Certificate"
+  },
+  {
+   "id": "d19",
+   "term": "203|risk rates",
+   "meaning": "203|the following rates"
+  },
+  {
+   "id": "d20",
+   "term": "218|FAS",
+   "meaning": "218|the Family Advocacy Scheme"
+  },
+  {
+   "id": "d21",
+   "term": "219|FGF",
+   "meaning": "219|Family Graduated Fee"
+  },
+  {
+   "id": "d22",
+   "term": "244#1|event",
+   "meaning": "244|any hearing day >> advocates meetings",
+   "note": "Meaning for solicitors."
+  },
+  {
+   "id": "d23",
+   "term": "245#1|event",
+   "meaning": "245|any hearing day, >> substantive conferences",
+   "note": "Meaning for Counsel."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "32|where: >> applies"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "37|if you fail to meet any of such conditions"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "42|In such a case"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "131|unless we agree otherwise"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "133|if you no longer meet any of the Service Standards"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "138|If we agree your proposals"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "139|If we agree only a modified form of your proposals"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "139|If any step becomes unnecessary"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "140#1|If the actual cost of completing a Key Stage >> of the specified payment"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "140|If the actual cost is between >> specified payment"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "141|If the actual cost is 50% >> specified payment"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "142|If an extra tranche of work has to be done before the end of a Key Stage"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "143|only if the extra tranche of work was not reasonably foreseeable >> exceptional circumstances",
+   "note": "Either ground."
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "143|only if the cost of the extra tranche of work will exceed 5% of the specified payment"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "145|When you initially instruct Counsel >> in accordance with this Contract"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "149|If we consider that the change means >> no longer satisfactory"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "151|If the Client has more than one Certificate in the case"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "153|If this Contract ends before the case ends"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "157|unless we specifically require otherwise"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "157|When this Contract starts"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "158|Whenever you incur, or are about to incur, >> £100 or more"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "159|If a Key Stage lasts for more than six months"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "159|unless we specifically require otherwise"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "160|when we receive forms CIVCLAIM4 or CIVCLAIM1"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "162|unless we agree otherwise"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "162|If another person is ordered, or agrees, to pay some or all of your costs"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "164|where the work was reasonably undertaken >> litigation"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "165|If the Certificate is for litigation support"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "166|If you choose to take payment from the other side"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "166|If you choose to take payment from us"
+  },
+  {
+   "id": "x31",
+   "kind": "exception",
+   "at": "166|except that, where any of the costs are a success fee, >> with the other costs"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "167|If you choose to take payment from us"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": "169|If you wish to choose to take payment from the other side"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": "174|where: >> statutory charge in advance",
+   "note": "All of (i) to (iv); or ground (b)."
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": "180|an order or part order for costs, >> another party"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": "181|where, for any other reason, >> between the parties; or",
+   "note": "Ground (a) or (b)."
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": "183|where the work was undertaken, >> Costed Case Plan"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": "185|you have failed to submit a Costed Case Plan >> in the proceedings",
+   "note": "Any of (a) to (c)."
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": "186|you have included or propose to include >> partial costs order"
+  },
+  {
+   "id": "x40",
+   "kind": "exception",
+   "at": "186|save where to do so >> overall success"
+  },
+  {
+   "id": "x41",
+   "kind": "condition",
+   "at": "187|due to your conduct >> 100% basis"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": "190|If, at the end of the case, you do not choose to take payment from the other side"
+  },
+  {
+   "id": "x43",
+   "kind": "condition",
+   "at": "193|If you choose to take costs from the other side >> Regulations 2013 applies"
+  },
+  {
+   "id": "x44",
+   "kind": "condition",
+   "at": "193|provided you have been given notice of the former solicitor's interest"
+  },
+  {
+   "id": "x45",
+   "kind": "condition",
+   "at": "203|where we consider that 'party and party' costs can be expected to be ordered"
+  },
+  {
+   "id": "x46",
+   "kind": "condition",
+   "at": "207|Where we consider that 'party and party' costs cannot be expected to be ordered",
+   "note": "Either ground."
+  },
+  {
+   "id": "x47",
+   "kind": "condition",
+   "at": "207|where the Client is defending a win on appeal"
+  },
+  {
+   "id": "x48",
+   "kind": "condition",
+   "at": "209|If the first £25,000 >> in Counsel's fees"
+  },
+  {
+   "id": "x49",
+   "kind": "condition",
+   "at": "210|If there are 2 Counsel instructed"
+  },
+  {
+   "id": "x50",
+   "kind": "condition",
+   "at": "222|If we consider the case to be exceptional"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "5|[ ]"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": "6|[ ]"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": "47|Date"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "signature",
+   "at": "50|Date"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": "55|today's date",
+   "note": "Date of issue of the Annex."
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "effective",
+   "at": "93|certificate date"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "expiry",
+   "at": "94|Schedule end date"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "124|six months"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "153|21 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "159#1|six months"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "162|3 months"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": "190|28 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "218|10 days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "219|10 days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "230|10 days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "233|10 days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "236|10 days"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "239|10 days"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "246|10 days"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": "247|10 days"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "role": "other",
+   "at": "244|five minute",
+   "note": "Minutes are not a listed unit."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": "36|in advance of the work being undertaken or such other timeframe as agreed with the Legal Aid Agency",
+   "anchor": "36|the work being undertaken"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "133|immediately"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "at": "137|Before you perform Contract Work",
+   "anchor": "137|you perform Contract Work"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "153|without delay"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "153|within 21 days of any such transfer",
+   "times": [
+    "t9"
+   ],
+   "anchor": "153|any such transfer"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "157|within a reasonable period"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "at": "159|At the end of each Key Stage",
+   "anchor": "159|end of each Key Stage"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "159|within a reasonable period"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "162|Within 3 months of the end of the case",
+   "times": [
+    "t11"
+   ],
+   "anchor": "162|end of the case"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "166|immediately when you receive a payment from them",
+   "anchor": "166|you receive a payment from them"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "at": "168|upon receipt",
+   "anchor": "168|receipt"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "177|within a reasonable time of delivery of the Costed Case Plan",
+   "anchor": "177|delivery of the Costed Case Plan"
+  },
+  {
+   "id": "l13",
+   "relation": "after",
+   "at": "190|28 days after assessment",
+   "times": [
+    "t12"
+   ],
+   "anchor": "190#2|assessment"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "140#1|95%",
+   "value": "95",
+   "role": "threshold",
+   "base": "140#1|the specified payment"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "140|50%",
+   "value": "50",
+   "role": "threshold"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": "140#2|95%",
+   "value": "95",
+   "role": "threshold"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": "140|5%",
+   "value": "5",
+   "role": "addition",
+   "base": "140#4|specified payment"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": "141|50%",
+   "value": "50",
+   "role": "threshold"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "at": "143|5%",
+   "value": "5",
+   "role": "minimum excess",
+   "base": "143#2|specified payment"
+  },
+  {
+   "id": "a7",
+   "kind": "floor",
+   "at": "158|£100",
+   "value": "100",
+   "currency": "GBP",
+   "role": "minimum disbursement"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "at": "169|100%",
+   "value": "100",
+   "role": "costs recovery"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "at": "181|100%",
+   "value": "100",
+   "role": "costs recovery"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "at": "187|100%",
+   "value": "100",
+   "role": "costs basis"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "at": "201|£25,000",
+   "value": "25000",
+   "currency": "GBP",
+   "role": "threshold"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "at": "203|£25,000",
+   "value": "25000",
+   "currency": "GBP",
+   "role": "threshold"
+  },
+  {
+   "id": "a13",
+   "kind": "rate",
+   "at": "203|£70/hr",
+   "value": "70",
+   "currency": "GBP",
+   "role": "risk rate",
+   "per": "hour"
+  },
+  {
+   "id": "a14",
+   "kind": "rate",
+   "at": "203|£50/hr",
+   "value": "50",
+   "currency": "GBP",
+   "role": "risk rate",
+   "per": "hour"
+  },
+  {
+   "id": "a15",
+   "kind": "rate",
+   "at": "203|£90/hr",
+   "value": "90",
+   "currency": "GBP",
+   "role": "risk rate",
+   "per": "hour"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "at": "203|1/4qtr",
+   "value": "25",
+   "role": "travel rate",
+   "base": "203|the relevant rate"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "at": "205|30%",
+   "value": "30",
+   "role": "premium",
+   "base": "205|the risk rates"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "at": "209|£25,000",
+   "value": "25000",
+   "currency": "GBP",
+   "role": "threshold"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "at": "209#1|£5,000",
+   "value": "5000",
+   "currency": "GBP",
+   "role": "threshold"
+  },
+  {
+   "id": "a20",
+   "kind": "cap",
+   "at": "209#2|£5,000",
+   "value": "5000",
+   "currency": "GBP",
+   "role": "ring-fence"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "at": "210|£2,500",
+   "value": "2500",
+   "currency": "GBP",
+   "role": "ring-fence share"
+  },
+  {
+   "id": "a22",
+   "kind": "percent",
+   "at": "212|5%",
+   "value": "5",
+   "role": "margin rule"
+  },
+  {
+   "id": "a23",
+   "kind": "percent",
+   "at": "219|10%",
+   "value": "10",
+   "role": "reduction"
+  },
+  {
+   "id": "a24",
+   "kind": "percent",
+   "at": "220|10%",
+   "value": "10",
+   "role": "reduction"
+  },
+  {
+   "id": "a25",
+   "kind": "rate",
+   "at": "223|£150/hr",
+   "value": "150",
+   "currency": "GBP",
+   "role": "hourly rate",
+   "per": "hour"
+  },
+  {
+   "id": "a26",
+   "kind": "rate",
+   "at": "223|£120/hr",
+   "value": "120",
+   "currency": "GBP",
+   "role": "hourly rate",
+   "per": "hour"
+  },
+  {
+   "id": "a27",
+   "kind": "rate",
+   "at": "223|£110/hr",
+   "value": "110",
+   "currency": "GBP",
+   "role": "hourly rate",
+   "per": "hour"
+  },
+  {
+   "id": "a28",
+   "kind": "percent",
+   "at": "226|5%",
+   "value": "5",
+   "role": "margin rule"
+  },
+  {
+   "id": "a29",
+   "kind": "percent",
+   "at": "247|5%",
+   "value": "5",
+   "role": "margin rule"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "at": "231|£774",
+   "value": "774",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a31",
+   "kind": "fixed",
+   "at": "234|£531",
+   "value": "531",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a32",
+   "kind": "fixed",
+   "at": "235|£981",
+   "value": "981",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a33",
+   "kind": "fixed",
+   "at": "237|£1,053",
+   "value": "1053",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "at": "240|£801",
+   "value": "801",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "at": "241|£1,026",
+   "value": "1026",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "at": "255|£2,079",
+   "value": "2079",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "at": "256|£1,188",
+   "value": "1188",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a38",
+   "kind": "fixed",
+   "at": "257|£1,107",
+   "value": "1107",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a39",
+   "kind": "fixed",
+   "at": "259|£1,350",
+   "value": "1350",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a40",
+   "kind": "fixed",
+   "at": "260|£720",
+   "value": "720",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a41",
+   "kind": "fixed",
+   "at": "261|£450",
+   "value": "450",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "at": "264|£1,188",
+   "value": "1188",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a43",
+   "kind": "fixed",
+   "at": "265|£1,107",
+   "value": "1107",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a44",
+   "kind": "fixed",
+   "at": "267|£720",
+   "value": "720",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a45",
+   "kind": "fixed",
+   "at": "268|£450",
+   "value": "450",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a46",
+   "kind": "fixed",
+   "at": "273|£2,079",
+   "value": "2079",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a47",
+   "kind": "fixed",
+   "at": "274|£1,800",
+   "value": "1800",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a48",
+   "kind": "fixed",
+   "at": "276|£1,350",
+   "value": "1350",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a49",
+   "kind": "fixed",
+   "at": "277|£1,125",
+   "value": "1125",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a50",
+   "kind": "fixed",
+   "at": "282|£1,655",
+   "value": "1655",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a51",
+   "kind": "fixed",
+   "at": "283|£1,188",
+   "value": "1188",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a52",
+   "kind": "fixed",
+   "at": "284|£1,107",
+   "value": "1107",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a53",
+   "kind": "fixed",
+   "at": "286|£1,035",
+   "value": "1035",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a54",
+   "kind": "fixed",
+   "at": "287|£720",
+   "value": "720",
+   "currency": "GBP",
+   "role": "event fee"
+  },
+  {
+   "id": "a55",
+   "kind": "fixed",
+   "at": "288|£450",
+   "value": "450",
+   "currency": "GBP",
+   "role": "event fee"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|serve a written notice on you >> specified in the notice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "36|must",
+   "action": "36|be provided in advance of the work being undertaken >> Legal Aid Agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The case plan setting out the work in key stages."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "37|may",
+   "action": "37|terminate this Contract pursuant to Clause 25.4(b) of the Standard Terms",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "42#2|may",
+   "action": "42|issue you with an updated Annex which shall form part of this Contract for Signature",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "82|must",
+   "action": "82|hold Lexcel or the SQM",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "115#1|must",
+   "action": "115|be permitted by Legal Aid Legislation and the scope of this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The work you carry out."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "115#2|must",
+   "action": "115|have regard to any Contract Guide in respect of Contract Work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "115|may",
+   "action": "115|issue",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Right to issue a Contract Guide from time to time."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "131|must",
+   "action": "131|be complied with by you as a whole organisation and by each of your Offices",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "132|must only",
+   "action": "132|use appropriately qualified and skilled personnel on Contract Work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "133|must",
+   "action": "133|notify us",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "137#1|must",
+   "action": "137|send us a Costed Case Plan >> Lord Chancellor's Guidance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "137#2|must",
+   "action": "137|include a Key Stage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "137#3|must",
+   "action": "137|identify any work for which you Claim enhanced rates",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "138#1|will",
+   "action": "138|approve a Key Stage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "138#1|will",
+   "action": "138|specify the payment for it",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "138#1|will",
+   "action": "138|apply a (further) corresponding costs limitation to the Certificate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "139|will",
+   "action": "139|set this out in the Costed Case Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "139#1|must",
+   "action": "139|be completed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "All the work specified in a Key Stage."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "139#2|must",
+   "action": "139|apply to us to amend the Key Stage (the specified payment and the costs limitation)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "140#1|is payable",
+   "action": "140#1|the specified payment (only)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "140#2|is payable",
+   "action": "140|the actual cost plus 5% of the specified payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "amounts": [
+    "a2",
+    "a3",
+    "a4"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "141|is payable",
+   "action": "141|only the actual cost",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "142|may",
+   "action": "142|ask us to increase the specified payment and the costs limitation (and to amend the Key Stage)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "143#1|will",
+   "action": "143|increase the specified payment and costs limitation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": "144|will not",
+   "action": "144|pay for any work after the Contract Start Date that is not included in a Key Stage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "145|must",
+   "action": "145|give them either a copy >> Costed Case Plans and/or Key Stages)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "145|must",
+   "action": "145|obtain their signature to our Counsel Acceptance Form",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "146|must",
+   "action": "146|refer Counsel to the Standard Terms and Specification which can be found on our website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "146|must",
+   "action": "146|provide Counsel with information about any changes to your Contract that may affect them",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "147|will",
+   "action": "147|pay Counsel direct for any Contract Work they perform",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "148|must",
+   "action": "148|notify us of any material change >> responsible for Contract Work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "149|may",
+   "action": "149|amend the Certificate to prevent further work",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "151|may",
+   "action": "151|amend this Contract to cover both, or all, of them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "152|must",
+   "action": "152|send your Client copies of all Costed Case Plans and Key Stages",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "152|must",
+   "action": "152|explain to them how your costs may affect >> statutory charge",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "153#1|must",
+   "action": "153|transfer all case papers to such other organisation as we may nominate",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "153#2|must",
+   "action": "153|provide a copy (which may include an electronic version) of your Schedule (or the information in it)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "155|is payable",
+   "action": "155|at the Payment Rates",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": "157|may",
+   "action": "157|send us form CIVCLAIM1 >> (if any)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20",
+    "x19"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "158|will",
+   "action": "158|pay these costs in accordance with the Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "158|may",
+   "action": "158|send us form CIVCLAIM4",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "159#1|may",
+   "action": "159|send us form CIVCLAIM4 every six months from its start",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "159#2|may",
+   "action": "159|send us form CIVCLAIM1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l7",
+    "l8"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "160|will",
+   "action": "160|make a payment on account >> as appropriate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "162#1|must",
+   "action": "162|send us form CIVCLAIM1 or CIVCLAIM2",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "162#2|must",
+   "action": "162|indicate on form CIVCLAIM2 >> (\"payment from us\")",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "163|must",
+   "action": "163|be notified to us in accordance with this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Your choice and the claim form."
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "164|are entitled to",
+   "action": "164|payment of whichever, for them, is higher",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "note": "Previous solicitors under the Certificate have the same right."
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "164|are responsible for",
+   "action": "164|paying them any shortfall between the two amounts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x27"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "165|obligation to",
+   "action": "165|pay us a share of any success fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "166|are repayable",
+   "action": "166#1|to us",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "All payments under the Certificate."
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "166|must",
+   "action": "166|pay us any costs you receive as a result of any order or agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x30",
+    "x31"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "167|must",
+   "action": "167|take any reasonable enforcement and costs recovery proceedings >> instruct you to take",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x32"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "168|must",
+   "action": "168|be paid to us",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Costs received before the choice is made."
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "169|may",
+   "action": "169|apply to us for our agreement >> settlement or final court order)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "174|will",
+   "action": "174|grant an application made under paragraph 5.7 of this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x34",
+    "x35"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "177|to be",
+   "action": "177|given",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Our agreement to the Costed Case Plan."
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "181|may",
+   "action": "181|grant an application made under paragraph 5.7 of this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "183|will",
+   "action": "183|be granted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x37"
+   ],
+   "note": "The application."
+  },
+  {
+   "id": "n61",
+   "type": "prohibition",
+   "trigger": "184|will not",
+   "action": "184|grant an application made under paragraph 5.7 of this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x38",
+    "x39",
+    "x40",
+    "x41"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "189|will",
+   "action": "189|be assessed by us and not by the court",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "190|will",
+   "action": "190|make a final assessment of the balance of costs due from, or to, us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x42"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "190|is due",
+   "action": "190|Payment from us in respect of claims",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "193|are responsible for",
+   "action": "193|paying any former solicitor",
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x43",
+    "x44"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "196|will",
+   "action": "196|be dealt with in accordance with Clause 27 and Clause 28 of the Standard Terms",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "prohibition",
+   "trigger": "197|no",
+   "action": "197|to appeal to the Special Controls Review Panel >> cannot take effect",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Text has lost a word, apparently 'right'."
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "201|will",
+   "action": "201|be made in accordance with the Civil Legal Aid (Remuneration) Regulations 2013",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a11"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "203|will",
+   "action": "203|be paid at the following rates >> paragraph 7.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x45"
+   ],
+   "amounts": [
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "207|will",
+   "action": "207|be made in line with the regulatory rates >> this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x46",
+    "x47"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "209|will",
+   "action": "209|be 'ring-fenced' and paid >> this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x48"
+   ],
+   "amounts": [
+    "a18",
+    "a19",
+    "a20"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "210|will",
+   "action": "210|be shared £2,500 to each Counsel",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x49"
+   ],
+   "amounts": [
+    "a21"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "215|will",
+   "action": "215|be made in accordance with the Civil Legal Aid (Remuneration) Regulations 2013",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "218|will",
+   "action": "218|be paid under the Family Advocacy Scheme >> Regulations 2013",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "219|will",
+   "action": "219|be paid by reference to Family Graduated Fee >> this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a23"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "220|will",
+   "action": "220|be paid by reference to FGF (reduced by 10%) or hourly rates under paragraph 7.7(b)(v) of this Specification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a24"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "221|will",
+   "action": "221|be paid in accordance with schedule 2 >> Regulations 2013",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "222|will",
+   "action": "222|be paid at hourly rates under a Costed Case Plan at the following rates",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x50"
+   ],
+   "amounts": [
+    "a25",
+    "a26",
+    "a27"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "right",
+   "trigger": "226|may",
+   "action": "226|opt for payment under the 'events scheme'",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "226#1|will",
+   "action": "226|be paid on FAS, events or hourly rates under paragraph 7.7(b)(vi)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a30",
+    "a31",
+    "a32",
+    "a33",
+    "a34",
+    "a35"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "right",
+   "trigger": "247|may",
+   "action": "247|opt for payment under the events scheme",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "obligation",
+   "trigger": "247#1|will",
+   "action": "247|be paid on cases with hearing above 10 days on the events model",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a36",
+    "a37",
+    "a38",
+    "a39",
+    "a40",
+    "a41",
+    "a42",
+    "a43",
+    "a44",
+    "a45",
+    "a46",
+    "a47",
+    "a48",
+    "a49",
+    "a50",
+    "a51",
+    "a52",
+    "a53",
+    "a54",
+    "a55"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": "290|will",
+   "action": "290|be made in accordance with Schedule 2 >> Regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "17|Clause 1.3",
+   "relation": "subject_to",
+   "targets": [
+    "c1.3"
+   ]
+  },
+  {
+   "id": "r2",
+   "at": "21|Clause 12.1",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "at": "24|Clause 2.1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1"
+   ]
+  },
+  {
+   "id": "r4",
+   "at": "29|Clause 2",
+   "relation": "subject_to",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r5",
+   "at": "31|Clause 25.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r6",
+   "at": "33|Clause 25.4(a)",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "at": "37|Clause 25.4(b)",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r8",
+   "at": "39|Clause 1.27",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r9",
+   "at": "42#1|Annex",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex"
+   ]
+  },
+  {
+   "id": "r10",
+   "at": "42#2|Annex",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex"
+   ]
+  },
+  {
+   "id": "r11",
+   "at": "58|Clause 2.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "at": "60|Clause 20.5(a)",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r13",
+   "at": "67|Clause 2.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "at": "70|Clause 20.5(b)",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r15",
+   "at": "89|this Schedule",
+   "relation": "refers_to",
+   "targets": [
+    "cSchedule"
+   ]
+  },
+  {
+   "id": "r16",
+   "at": "114|Sections 1 to 6",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r17",
+   "at": "114|this Specification",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification"
+   ]
+  },
+  {
+   "id": "r18",
+   "at": "119|your Schedule",
+   "relation": "refers_to",
+   "targets": [
+    "cSchedule"
+   ]
+  },
+  {
+   "id": "r19",
+   "at": "124|your Schedule",
+   "relation": "refers_to",
+   "targets": [
+    "cSchedule"
+   ]
+  },
+  {
+   "id": "r20",
+   "at": "125|paragraph 5.7",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.7"
+   ]
+  },
+  {
+   "id": "r21",
+   "at": "126|section 7",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7"
+   ]
+  },
+  {
+   "id": "r22",
+   "at": "145|Schedule",
+   "relation": "refers_to",
+   "targets": [
+    "cSchedule"
+   ]
+  },
+  {
+   "id": "r23",
+   "at": "146|Specification",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification"
+   ]
+  },
+  {
+   "id": "r24",
+   "at": "147|paragraph 5.4",
+   "relation": "subject_to",
+   "targets": [
+    "cSpecification 5.4"
+   ]
+  },
+  {
+   "id": "r25",
+   "at": "153|your Schedule",
+   "relation": "refers_to",
+   "targets": [
+    "cSchedule"
+   ]
+  },
+  {
+   "id": "r26",
+   "at": "155|your Schedule",
+   "relation": "refers_to",
+   "targets": [
+    "cSchedule"
+   ]
+  },
+  {
+   "id": "r27",
+   "at": "158|paragraph 5.12",
+   "relation": "subject_to",
+   "targets": [
+    "cSpecification 5.12"
+   ]
+  },
+  {
+   "id": "r28",
+   "at": "160|paragraph 5.12",
+   "relation": "subject_to",
+   "targets": [
+    "cSpecification 5.12"
+   ]
+  },
+  {
+   "id": "r29",
+   "at": "163|paragraphs 5.7 to 5.11",
+   "relation": "subject_to",
+   "targets": [
+    "cSpecification 5.7",
+    "cSpecification 5.8",
+    "cSpecification 5.9",
+    "cSpecification 5.10",
+    "cSpecification 5.11"
+   ]
+  },
+  {
+   "id": "r30",
+   "at": "168|paragraph 5.3",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.3"
+   ]
+  },
+  {
+   "id": "r31",
+   "at": "169|paragraph 5.12",
+   "relation": "subject_to",
+   "targets": [
+    "cSpecification 5.12"
+   ]
+  },
+  {
+   "id": "r32",
+   "at": "170|paragraph 5.7",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.7"
+   ]
+  },
+  {
+   "id": "r33",
+   "at": "174|paragraph 5.7",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.7"
+   ]
+  },
+  {
+   "id": "r34",
+   "at": "181|paragraph 5.7",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.7"
+   ]
+  },
+  {
+   "id": "r35",
+   "at": "184|paragraph 5.7",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.7"
+   ]
+  },
+  {
+   "id": "r36",
+   "at": "191|Paragraph 6.37 (b)",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r37",
+   "at": "192|6.39 (b)",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r38",
+   "at": "194|Clause 14.11",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r39",
+   "at": "194|paragraphs 5.3 to 5.14",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.3",
+    "cSpecification 5.4",
+    "cSpecification 5.5",
+    "cSpecification 5.6",
+    "cSpecification 5.7",
+    "cSpecification 5.8",
+    "cSpecification 5.9",
+    "cSpecification 5.10",
+    "cSpecification 5.11",
+    "cSpecification 5.12",
+    "cSpecification 5.13",
+    "cSpecification 5.14"
+   ]
+  },
+  {
+   "id": "r40",
+   "at": "194|paragraph 5.3",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 5.3"
+   ]
+  },
+  {
+   "id": "r41",
+   "at": "196|paragraph 6.2",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 6.2"
+   ]
+  },
+  {
+   "id": "r42",
+   "at": "196|Clause 27",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r43",
+   "at": "196|Clause 28",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r44",
+   "at": "203|paragraph 7.2",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.2"
+   ]
+  },
+  {
+   "id": "r45",
+   "at": "205|paragraph 7.2",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.2"
+   ]
+  },
+  {
+   "id": "r46",
+   "at": "207|paragraph 7.1",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.1"
+   ]
+  },
+  {
+   "id": "r47",
+   "at": "209|paragraph 7.1",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.1"
+   ]
+  },
+  {
+   "id": "r48",
+   "at": "219|paragraph 7.7(b)(v)",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.7(b)(v)"
+   ]
+  },
+  {
+   "id": "r49",
+   "at": "220|paragraph 7.7(b)(v)",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.7(b)(v)"
+   ]
+  },
+  {
+   "id": "r50",
+   "at": "226|paragraph 7.7(b)(vi)",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.7(b)(vi)"
+   ]
+  },
+  {
+   "id": "r51",
+   "at": "243|paragraphs 7.9 to",
+   "relation": "refers_to",
+   "targets": [
+    "cSpecification 7.9"
+   ],
+   "note": "The second paragraph number is missing."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "at": "37|if you fail to meet any of such conditions",
+   "norm": "n3",
+   "scope": "duty",
+   "duty": "n2"
+  },
+  {
+   "id": "q2",
+   "at": "185|you have failed to submit a Costed Case Plan",
+   "norm": "n61",
+   "scope": "duty",
+   "duty": "n12"
+  }
+ ],
+ "end": "47|Signed by",
+ "notes": "Written as 'we' (Lord Chancellor) and 'you' (Provider). Specification paragraph labels carry 'Specification' because numbering restarts."
+}

@@ -1008,12 +1008,12 @@ dependencies = [
     { name = "courts-db" },
     { name = "dateparser" },
     { name = "elasticsearch" },
-    { name = "gensim", marker = "python_full_version < '3.14'" },
     { name = "joblib" },
     { name = "lxml" },
     { name = "nltk" },
     { name = "num2words" },
     { name = "numpy" },
+    { name = "nupunkt" },
     { name = "pandas" },
     { name = "phonenumbers" },
     { name = "psutil" },
@@ -1053,6 +1053,9 @@ dev = [
     { name = "sphinx" },
     { name = "twine" },
     { name = "ty" },
+]
+doc2vec-training = [
+    { name = "gensim", marker = "python_full_version < '3.14'" },
 ]
 docs = [
     { name = "sphinx" },
@@ -1111,9 +1114,9 @@ requires-dist = [
     { name = "courts-db", specifier = ">=0.10.29,<1" },
     { name = "dateparser", specifier = ">=1.2,<2" },
     { name = "elasticsearch", specifier = ">=8.17,<10" },
-    { name = "eyecite", marker = "extra == 'citations'", specifier = ">=2.7.8,<3" },
-    { name = "eyecite", marker = "extra == 'test'", specifier = ">=2.7.8,<3" },
-    { name = "gensim", marker = "python_full_version < '3.14'", specifier = ">=4.3.3,<5" },
+    { name = "eyecite", marker = "extra == 'citations'", specifier = ">=2.7.8,<2.8" },
+    { name = "eyecite", marker = "extra == 'test'", specifier = ">=2.7.8,<2.8" },
+    { name = "gensim", marker = "python_full_version < '3.14' and extra == 'doc2vec-training'", specifier = ">=4.3.3,<5" },
     { name = "gliner2", extras = ["local"], marker = "extra == 'gliner'", specifier = ">=2.2,<3" },
     { name = "huggingface-hub", marker = "extra == 'hub'", specifier = ">=0.25" },
     { name = "joblib", specifier = ">=1.5,<2" },
@@ -1122,6 +1125,7 @@ requires-dist = [
     { name = "nltk", specifier = ">=3.10.4,<4" },
     { name = "num2words", specifier = ">=0.5.13,<1" },
     { name = "numpy", specifier = ">=2.3,<3" },
+    { name = "nupunkt", specifier = ">=0.8,<0.9" },
     { name = "pandas", specifier = ">=2.2.0,<3" },
     { name = "phonenumbers", specifier = ">=9.0,<10" },
     { name = "pip-audit", marker = "extra == 'audit'", specifier = ">=2.7" },
@@ -1157,12 +1161,12 @@ requires-dist = [
     { name = "us", specifier = ">=2.0.2,<4" },
     { name = "zahlwort2num", specifier = ">=0.4.3,<1" },
 ]
-provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "tika", "hub", "arrow", "ner", "gliner"]
+provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "doc2vec-training", "tika", "hub", "arrow", "ner", "gliner"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "build", specifier = ">=1.2.2" },
-    { name = "eyecite", specifier = ">=2.7.8,<3" },
+    { name = "eyecite", specifier = ">=2.7.8,<2.8" },
     { name = "memory-profiler", specifier = ">=0.61.0" },
     { name = "pylint", specifier = ">=3.3.0" },
     { name = "pytest", specifier = ">=8.3.0" },
@@ -1178,7 +1182,7 @@ lint = [
     { name = "ty", specifier = ">=0.0.1a5" },
 ]
 test = [
-    { name = "eyecite", specifier = ">=2.7.8,<3" },
+    { name = "eyecite", specifier = ">=2.7.8,<2.8" },
     { name = "pytest", specifier = ">=8.3.0" },
     { name = "pytest-cov", specifier = ">=5.0.0" },
     { name = "pytest-xdist", specifier = ">=3.6.0" },
@@ -1578,6 +1582,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/ad/483d9e262f4b831000062e5d8a45e342166ec8aaa1195264982bca267e62/numpy-2.4.4-cp314-cp314t-win32.whl", hash = "sha256:dddbbd259598d7240b18c9d87c56a9d2fb3b02fe266f49a7c101532e78c1d871", size = 6155500, upload-time = "2026-03-29T13:21:28.205Z" },
     { url = "https://files.pythonhosted.org/packages/c7/03/2fc4e14c7bd4ff2964b74ba90ecb8552540b6315f201df70f137faa5c589/numpy-2.4.4-cp314-cp314t-win_amd64.whl", hash = "sha256:a7164afb23be6e37ad90b2f10426149fd75aee07ca55653d2aa41e66c4ef697e", size = 12637755, upload-time = "2026-03-29T13:21:31.107Z" },
     { url = "https://files.pythonhosted.org/packages/58/78/548fb8e07b1a341746bfbecb32f2c268470f45fa028aacdbd10d9bc73aab/numpy-2.4.4-cp314-cp314t-win_arm64.whl", hash = "sha256:ba203255017337d39f89bdd58417f03c4426f12beed0440cfd933cb15f8669c7", size = 10566643, upload-time = "2026-03-29T13:21:34.339Z" },
+]
+
+[[package]]
+name = "nupunkt"
+version = "0.8.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bb/28/8daac6d8a466c74ed13784014f93c321613b0d58f43a0f9888156ce74663/nupunkt-0.8.0.tar.gz", hash = "sha256:d38168c549aa1eeb8161d828084a5785e2fad749a22c4517be371f55002e2e91", size = 146534, upload-time = "2026-09-28T11:19:18.999Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fd/e1/33da54f6939280c53b39a7f4257f8b145e0671a2528aae53299de47fcc2f/nupunkt-0.8.0-py3-none-any.whl", hash = "sha256:339e4b017eded7a060a17a55300854c35eb067c05857da0843cd93b5c1d85f9b", size = 148375, upload-time = "2026-09-28T11:19:17.742Z" },
 ]
 
 [[package]]

@@ -1,0 +1,5790 @@
+{
+ "format": "1.0",
+ "id": "uk-ni-rural-grant",
+ "language": "en",
+ "title": "Rural Micro Capital Grant Scheme 2026/27: Letter of Offer terms and conditions",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "grant",
+ "split": "test",
+ "group": "ni-rural-grant",
+ "publisher": "Department of Agriculture, Environment and Rural Affairs, Northern Ireland",
+ "page": "https://www.daera-ni.gov.uk/articles/crown-copyright-daera",
+ "url": "https://www.daera-ni.gov.uk/articles/rural-micro-capital-grant-scheme-rmcgs-202627-letter-offer-terms-and-conditions",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "31c17531831ec8e8b0f1e09b3b8f688188b2a39cf1b78ac802d51428e7490214",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definition of Words and Expressions used in your Letter of Offer",
+   "at": {
+    "start": 269,
+    "end": 2064,
+    "quote": "1. Definition of Words and Expressions used in your Letter of Offer\n\n“Agent” means an organisation working on behalf of the Department of Agriculture, Environment and Rural Affairs (DAERA) (NI).\n\n“Applicant Organisation” means your organisation.\n\n“DAERA” means the Department of Agriculture, Environment and Rural Affairs (NI).\n\n“The Scheme” means the Rural Micro Capital Grant Scheme 2026/27 which operates as one element of DAERA’s Tackling Rural Poverty and Social Isolation Framework.\n\n“Grant Aid” means the Rural Micro Capital Grant Scheme 2026/27 financial assistance specified in your Letter of Offer.\n\n“Letter of Offer” means the letter which these terms and conditions apply to, setting out the Project for which all financial assistance received by the ‘Applicant Organisation’ from DAERA will be expended.\n\n“Asset” means any asset (item of financial value) of the Applicant Organisation in respect of which any payment of Grant Aid has been made under your Letter of Offer.\n\n“Eligible Expenditure” means the sums expended by the Applicant Organisation in carrying out the Project and agreed by DAERA for the purpose of payment of Grant Aid and as detailed in the Schedule of Eligible Expenditure attached at Annex 1 of your Letter of Offer.\n\n“Schedule of Eligible Expenditure” means the items approved for grant aid, as detailed in Annex 1 of your Letter of Offer.\n\n“Project” means the Project as set out in the Applicant Organisation’s application for Grant Aid under the Rural Micro Capital Grant Scheme 2026/27.\n\n“Property” means all the buildings, equipment, furniture, and other assets owned or used by the Applicant Organisation in connection with the Project.\n\n“Irregularity” means any departure from the operation of any agreement between the Applicant Organisation and DAERA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Pre-Payment Conditions",
+   "at": {
+    "start": 2066,
+    "end": 2536,
+    "quote": "2. Pre-Payment Conditions\n\nDAERA shall be under no obligation to make any payment of Grant Aid under your Letter of Offer until the Applicant Organisation has:\n\n2.1 Accepted your Letter of Offer;\n\n2.2 If applying for the first time to the Scheme, attended a Letter of Offer Workshop;\n\n2.3 Complied with the guidance set out in respect of claiming grant aid including submitting a complete online claim form and submitted a satisfactorily completed End of Project report."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 2227,
+    "end": 2261,
+    "quote": "2.1 Accepted your Letter of Offer;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2263,
+    "end": 2349,
+    "quote": "2.2 If applying for the first time to the Scheme, attended a Letter of Offer Workshop;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2351,
+    "end": 2536,
+    "quote": "2.3 Complied with the guidance set out in respect of claiming grant aid including submitting a complete online claim form and submitted a satisfactorily completed End of Project report."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Payment of Grant Aid",
+   "at": {
+    "start": 2538,
+    "end": 7933,
+    "quote": "3. Payment of Grant Aid\n\n3.1 DAERA agrees in principle to provide from 50% to a maximum of 85% of total eligible expenditure between £500 and £2,500 to deliver the Project as detailed in your approved application. The actual value of grant awarded is detailed in your Letter of Offer.\n\n3.2 Any expenditure incurred must be eligible to the Rural Micro Capital Grant Scheme 2026/27 and in accordance with Article 4 of The Agriculture (Miscellaneous Provisions) (Northern Ireland) Order 1994. The onus is on the Applicant Organisation to ensure that costs claimed are eligible and correct.\n\n3.3 The start date for the Project will be the date of this Letter of Offer, provided DAERA has received your completed Acceptance Form, within 28 days from this date. Only eligible expenditure incurred by the Applicant Organisation after the project start date will be considered for Grant Aid. Any items purchased before the Project Start Date, shall be deemed ineligible for payment of grant aid.\n\n3.4 Following issue of the Letter of Offer, for any project where an applicant is, for any reason, unable to follow procurement guidelines, expenditure can only be considered eligible if Rural Affairs TRPSI Health and Wellbeing Branch were consulted before the goods are purchased.\n\n3.5 The Applicant Organisation must inform DAERA should any Conflict of Interest, however arising, occur between the Applicant Organisation and any other organisation, person or employee associated in any way with the delivery of the Project. The onus to disclose any such Conflict of Interest, in writing, to DAERA is solely the responsibility of the Applicant Organisation and failure to do so may lead to the withdrawal of this Letter of Offer and/or the recovery of any monies paid.\n\n3.6 You must complete your project and submit your grant claim by 26 November 2026. You must have paid for all costs associated with your project within this period and the items to which grant was allocated has been received by your organisation and is operational.\n\n3.7 Only in exceptional circumstances, and where DAERA’s approval has been sought, will consideration be given to the project end date being extended. DAERA will advise on whether an extension is approved and on the issuing of a Letter of Variation.\n\n3.8 Subject to compliance with the conditions of this Letter of Offer, DAERA shall make available to the Applicant Organisation, Grant Aid from 50% to a maximum of 85% of total eligible expenditure between £500 and £2,500.\n\n3.9 Grant Aid will be paid retrospectively, following submission of an appropriately completed official Claim Form, satisfactory supporting documentation, i.e. upload invoices or receipts, relevant original bank statement(s) and photographs of the project item(s)/ works completed and operational.\n\n3.10 Please note all Project expenditure must be paid for by debit /credit card, electronic bank transaction, or cheque – cash expenditure will NOT be accepted under any circumstances.\n\n3.11 DAERA will make all payments via Bankers Automated Clearing System (BACS) to the Applicant Organisation’s bank account. DAERA may use these account details for other legitimate purposes, including preventing and detecting crime and in line with the Data Protection Act 2018 and the Freedom of Information Act 2000.\n\n3.12 Claims for Grant Aid must be submitted by 26 November 2026 for this Scheme. DAERA shall be under no obligation to make payment of Grant Aid in respect of any claim for payment of Grant Aid received after this date or for items to which grant was allocated which have not been received by your organisation and / or are not yet operational.\n\n3.13 You must provide original Bank or Building Society statement(s) with your claim as proof that the expenditure has cleared through your organisation’s bank account. Where a personal Debit/Credit card has been used for payment the organisation’s and the individual’s original bank statements should be supplied with the claim as proof that the expenditure has cleared through both bank accounts. These statement(s) must include evidence of payment for the goods/items purchased and also the payment from the organisation’s account back into the person(s) account to demonstrate full traceability. All other transactions on the relevant statements can be redacted.\n\n3.14 If items are paid by using a Credit Union account, the claim must be accompanied with a statement from the Credit Union confirming that the payment was made by BACS/cheque.\n\n3.15 Grant Aid shall only be used for the purposes of implementing the Project as per the items detailed within your original application form and as detailed on the Schedule of Eligible Expenditure, Annex 1 of your Letter of Offer. In the event that the grant aid up to the amount detailed in the Letter of Offer is not fully spent, the unspent balance will not be made available to the Project.\n\n3.16 Payments made by DAERA under the Scheme are subject to the availability of National funding. Should such funding be suspended or terminated DAERA may accordingly suspend or terminate payments to Applicant Organisations.\n\n3.17 Any over-payment of Grant Aid shall be repaid by the Applicant Organisation to DAERA immediately on receipt of a written demand from DAERA, or immediately upon the Applicant Organisation becoming aware that the Grant Aid has been over-paid, whichever first occurs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 2563,
+    "end": 2822,
+    "quote": "3.1 DAERA agrees in principle to provide from 50% to a maximum of 85% of total eligible expenditure between £500 and £2,500 to deliver the Project as detailed in your approved application. The actual value of grant awarded is detailed in your Letter of Offer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 2824,
+    "end": 3124,
+    "quote": "3.2 Any expenditure incurred must be eligible to the Rural Micro Capital Grant Scheme 2026/27 and in accordance with Article 4 of The Agriculture (Miscellaneous Provisions) (Northern Ireland) Order 1994. The onus is on the Applicant Organisation to ensure that costs claimed are eligible and correct."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 3126,
+    "end": 3525,
+    "quote": "3.3 The start date for the Project will be the date of this Letter of Offer, provided DAERA has received your completed Acceptance Form, within 28 days from this date. Only eligible expenditure incurred by the Applicant Organisation after the project start date will be considered for Grant Aid. Any items purchased before the Project Start Date, shall be deemed ineligible for payment of grant aid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": {
+    "start": 3527,
+    "end": 3808,
+    "quote": "3.4 Following issue of the Letter of Offer, for any project where an applicant is, for any reason, unable to follow procurement guidelines, expenditure can only be considered eligible if Rural Affairs TRPSI Health and Wellbeing Branch were consulted before the goods are purchased."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "parent": "c3",
+   "at": {
+    "start": 3810,
+    "end": 4296,
+    "quote": "3.5 The Applicant Organisation must inform DAERA should any Conflict of Interest, however arising, occur between the Applicant Organisation and any other organisation, person or employee associated in any way with the delivery of the Project. The onus to disclose any such Conflict of Interest, in writing, to DAERA is solely the responsibility of the Applicant Organisation and failure to do so may lead to the withdrawal of this Letter of Offer and/or the recovery of any monies paid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "parent": "c3",
+   "at": {
+    "start": 4298,
+    "end": 4564,
+    "quote": "3.6 You must complete your project and submit your grant claim by 26 November 2026. You must have paid for all costs associated with your project within this period and the items to which grant was allocated has been received by your organisation and is operational."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "parent": "c3",
+   "at": {
+    "start": 4566,
+    "end": 4815,
+    "quote": "3.7 Only in exceptional circumstances, and where DAERA’s approval has been sought, will consideration be given to the project end date being extended. DAERA will advise on whether an extension is approved and on the issuing of a Letter of Variation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "parent": "c3",
+   "at": {
+    "start": 4817,
+    "end": 5039,
+    "quote": "3.8 Subject to compliance with the conditions of this Letter of Offer, DAERA shall make available to the Applicant Organisation, Grant Aid from 50% to a maximum of 85% of total eligible expenditure between £500 and £2,500."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "parent": "c3",
+   "at": {
+    "start": 5041,
+    "end": 5338,
+    "quote": "3.9 Grant Aid will be paid retrospectively, following submission of an appropriately completed official Claim Form, satisfactory supporting documentation, i.e. upload invoices or receipts, relevant original bank statement(s) and photographs of the project item(s)/ works completed and operational."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "parent": "c3",
+   "at": {
+    "start": 5340,
+    "end": 5524,
+    "quote": "3.10 Please note all Project expenditure must be paid for by debit /credit card, electronic bank transaction, or cheque – cash expenditure will NOT be accepted under any circumstances."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "parent": "c3",
+   "at": {
+    "start": 5526,
+    "end": 5845,
+    "quote": "3.11 DAERA will make all payments via Bankers Automated Clearing System (BACS) to the Applicant Organisation’s bank account. DAERA may use these account details for other legitimate purposes, including preventing and detecting crime and in line with the Data Protection Act 2018 and the Freedom of Information Act 2000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "parent": "c3",
+   "at": {
+    "start": 5847,
+    "end": 6191,
+    "quote": "3.12 Claims for Grant Aid must be submitted by 26 November 2026 for this Scheme. DAERA shall be under no obligation to make payment of Grant Aid in respect of any claim for payment of Grant Aid received after this date or for items to which grant was allocated which have not been received by your organisation and / or are not yet operational."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.13",
+   "label": "3.13",
+   "parent": "c3",
+   "at": {
+    "start": 6193,
+    "end": 6859,
+    "quote": "3.13 You must provide original Bank or Building Society statement(s) with your claim as proof that the expenditure has cleared through your organisation’s bank account. Where a personal Debit/Credit card has been used for payment the organisation’s and the individual’s original bank statements should be supplied with the claim as proof that the expenditure has cleared through both bank accounts. These statement(s) must include evidence of payment for the goods/items purchased and also the payment from the organisation’s account back into the person(s) account to demonstrate full traceability. All other transactions on the relevant statements can be redacted."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.14",
+   "label": "3.14",
+   "parent": "c3",
+   "at": {
+    "start": 6861,
+    "end": 7038,
+    "quote": "3.14 If items are paid by using a Credit Union account, the claim must be accompanied with a statement from the Credit Union confirming that the payment was made by BACS/cheque."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.15",
+   "label": "3.15",
+   "parent": "c3",
+   "at": {
+    "start": 7040,
+    "end": 7436,
+    "quote": "3.15 Grant Aid shall only be used for the purposes of implementing the Project as per the items detailed within your original application form and as detailed on the Schedule of Eligible Expenditure, Annex 1 of your Letter of Offer. In the event that the grant aid up to the amount detailed in the Letter of Offer is not fully spent, the unspent balance will not be made available to the Project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.16",
+   "label": "3.16",
+   "parent": "c3",
+   "at": {
+    "start": 7438,
+    "end": 7662,
+    "quote": "3.16 Payments made by DAERA under the Scheme are subject to the availability of National funding. Should such funding be suspended or terminated DAERA may accordingly suspend or terminate payments to Applicant Organisations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.17",
+   "label": "3.17",
+   "parent": "c3",
+   "at": {
+    "start": 7664,
+    "end": 7933,
+    "quote": "3.17 Any over-payment of Grant Aid shall be repaid by the Applicant Organisation to DAERA immediately on receipt of a written demand from DAERA, or immediately upon the Applicant Organisation becoming aware that the Grant Aid has been over-paid, whichever first occurs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "General Conditions",
+   "at": {
+    "start": 7935,
+    "end": 10875,
+    "quote": "4. General Conditions\n\nThe Applicant Organisation shall:-\n\n4.1 have procured all items for the Project on the basis of comparable quotes.\n\n4.2 not make any alterations to the Project without the prior written approval of DAERA\n\n4.3 not seek or make application for any Grant Aid from any other Government Department, public body, or agency in respect of expenditure for which Grant Aid is or may become payable under the terms of this Letter of Offer;\n\n4.4 be aware that if you have received grant aid from another funder including DAERA, this grant must NOT duplicate funds claimed under that grant;\n\n4.5 maintain its records (financial and otherwise) in such a way as to clearly identify all expenditure and income related to the Project;\n\n4.6 in the case of any dispute arising on the interpretations of the conditions contained within this Letter of Offer, accept that the decision of DAERA shall be final and binding;\n\n4.7 allow DAERA, its Agent(s), DAERA Internal Audit and their agents / representatives the right to inspect the Project at any time, for two years after the year in which the final payment of Grant Aid was made, and to require such further information to be supplied as they think fit and to be provided with such documents or items as they shall require.\n\n4.8 the Applicant Organisation shall ensure that all original vouchers and documents relating to expenditure on the Project are retained and kept safely for six years after the year in which the final payment of Grant Aid was made.\n\n4.9 provide DAERA with such documents, information and papers relating to the Project as DAERA may from time-to-time request and afford DAERA, its servants or agents, DAERA Internal Audit, such facilities for the purpose of inspecting the Project and all invoices, receipts, accounting records and any other documents relating to expenditure of Grant Aid as DAERA may from time to time require for audit purposes;\n\n4.10 maintain in good condition all property, equipment, machinery, furniture, and assets of every kind owned or used by the Applicant Organisation in connection with the Project;\n\n4.11 fully insure and keep insured the Project and all assets associated with it against all risks appropriate to the business of the Applicant Organisation including public and employer liability;\n\n4.12 acknowledge the DAERA Rural Micro Capital Grants Scheme 2026/27 and its administration by its Agent for this Scheme in all publicity, publications or events arising from your project using DAERA and its Agent for this Scheme’s logos, if appropriate.\n\n4.13 comply with all relevant UK and NI legislation;\n\n4.14 indemnify DAERA and its Agent for this Scheme against all actions, proceedings, costs, claims, demands, and liabilities whatsoever arising from all or any activities associated with the Project;\n\n4.15 indemnify DAERA and its Agent for this Scheme against any misuse or negligence in the use of the funds grant aided;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 7994,
+    "end": 8072,
+    "quote": "4.1 have procured all items for the Project on the basis of comparable quotes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 8074,
+    "end": 8161,
+    "quote": "4.2 not make any alterations to the Project without the prior written approval of DAERA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 8163,
+    "end": 8386,
+    "quote": "4.3 not seek or make application for any Grant Aid from any other Government Department, public body, or agency in respect of expenditure for which Grant Aid is or may become payable under the terms of this Letter of Offer;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 8388,
+    "end": 8535,
+    "quote": "4.4 be aware that if you have received grant aid from another funder including DAERA, this grant must NOT duplicate funds claimed under that grant;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": {
+    "start": 8537,
+    "end": 8675,
+    "quote": "4.5 maintain its records (financial and otherwise) in such a way as to clearly identify all expenditure and income related to the Project;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "parent": "c4",
+   "at": {
+    "start": 8677,
+    "end": 8857,
+    "quote": "4.6 in the case of any dispute arising on the interpretations of the conditions contained within this Letter of Offer, accept that the decision of DAERA shall be final and binding;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "parent": "c4",
+   "at": {
+    "start": 8859,
+    "end": 9214,
+    "quote": "4.7 allow DAERA, its Agent(s), DAERA Internal Audit and their agents / representatives the right to inspect the Project at any time, for two years after the year in which the final payment of Grant Aid was made, and to require such further information to be supplied as they think fit and to be provided with such documents or items as they shall require."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "parent": "c4",
+   "at": {
+    "start": 9216,
+    "end": 9447,
+    "quote": "4.8 the Applicant Organisation shall ensure that all original vouchers and documents relating to expenditure on the Project are retained and kept safely for six years after the year in which the final payment of Grant Aid was made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.9",
+   "label": "4.9",
+   "parent": "c4",
+   "at": {
+    "start": 9449,
+    "end": 9862,
+    "quote": "4.9 provide DAERA with such documents, information and papers relating to the Project as DAERA may from time-to-time request and afford DAERA, its servants or agents, DAERA Internal Audit, such facilities for the purpose of inspecting the Project and all invoices, receipts, accounting records and any other documents relating to expenditure of Grant Aid as DAERA may from time to time require for audit purposes;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.10",
+   "label": "4.10",
+   "parent": "c4",
+   "at": {
+    "start": 9864,
+    "end": 10043,
+    "quote": "4.10 maintain in good condition all property, equipment, machinery, furniture, and assets of every kind owned or used by the Applicant Organisation in connection with the Project;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.11",
+   "label": "4.11",
+   "parent": "c4",
+   "at": {
+    "start": 10045,
+    "end": 10242,
+    "quote": "4.11 fully insure and keep insured the Project and all assets associated with it against all risks appropriate to the business of the Applicant Organisation including public and employer liability;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.12",
+   "label": "4.12",
+   "parent": "c4",
+   "at": {
+    "start": 10244,
+    "end": 10498,
+    "quote": "4.12 acknowledge the DAERA Rural Micro Capital Grants Scheme 2026/27 and its administration by its Agent for this Scheme in all publicity, publications or events arising from your project using DAERA and its Agent for this Scheme’s logos, if appropriate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.13",
+   "label": "4.13",
+   "parent": "c4",
+   "at": {
+    "start": 10500,
+    "end": 10552,
+    "quote": "4.13 comply with all relevant UK and NI legislation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.14",
+   "label": "4.14",
+   "parent": "c4",
+   "at": {
+    "start": 10554,
+    "end": 10753,
+    "quote": "4.14 indemnify DAERA and its Agent for this Scheme against all actions, proceedings, costs, claims, demands, and liabilities whatsoever arising from all or any activities associated with the Project;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.15",
+   "label": "4.15",
+   "parent": "c4",
+   "at": {
+    "start": 10755,
+    "end": 10875,
+    "quote": "4.15 indemnify DAERA and its Agent for this Scheme against any misuse or negligence in the use of the funds grant aided;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Disposal of Assets",
+   "at": {
+    "start": 10877,
+    "end": 11686,
+    "quote": "5. Disposal of Assets\n\n5.1 If any Grant Aided assets are sold, leased or changed from the purpose intended within the control period of two years from the date of the last grant payment, the Grant Aid must be repaid in full or in part to be determined by the Department; the amount repaid to be proportionate to the value of the aided assets sold, leased or changed and to the unexpired part of the control period.\n\n5.2 Recovery is based on:\n\nthe value of the asset affected; and the remaining unexpired portion of the 2-year control period.\n\n5.3 During this period, grant-funded assets remain subject to these Terms and Conditions. Specifically:\n\nAssets must continue to be used for their approved purpose.\n\nAssets should not be sold.\n\nAssets should not be leased.\n\nAssets should not undergo a change of use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 10900,
+    "end": 11291,
+    "quote": "5.1 If any Grant Aided assets are sold, leased or changed from the purpose intended within the control period of two years from the date of the last grant payment, the Grant Aid must be repaid in full or in part to be determined by the Department; the amount repaid to be proportionate to the value of the aided assets sold, leased or changed and to the unexpired part of the control period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 11293,
+    "end": 11418,
+    "quote": "5.2 Recovery is based on:\n\nthe value of the asset affected; and the remaining unexpired portion of the 2-year control period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 11420,
+    "end": 11686,
+    "quote": "5.3 During this period, grant-funded assets remain subject to these Terms and Conditions. Specifically:\n\nAssets must continue to be used for their approved purpose.\n\nAssets should not be sold.\n\nAssets should not be leased.\n\nAssets should not undergo a change of use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Repayment of Financial assistance on Default if:-",
+   "at": {
+    "start": 11688,
+    "end": 13824,
+    "quote": "6. Repayment of Financial assistance on Default if:-\n\n6.1 the Applicant Organisation fails to comply with any of the terms and conditions contained in this Letter of Offer and any such breach is incapable of remedy or if capable of remedy remains unremedied for more than thirty days after written notice by DAERA;\n\n6.2 the Applicant Organisation passes an effective resolution, or an Order of the Court is made for the winding-up of the Applicant Organisation; being an individual(s) becoming bankrupt;\n\n6.3 the Applicant Organisation is for any reason no longer able to implement the Scheme;\n\n6.4 an administration order or petition for bankruptcy order is presented in respect of the Applicant Organisation;\n\n6.5 the Applicant Organisation, being a Company, is unable to pay its debts within the meaning of Article 103 of the Insolvency (Northern Ireland) Order 1989 or being an individual, is unable to pay his debts within the meaning of Article 242 of the Insolvency (Northern Ireland) Order 1989;\n\n6.6 any information given to DAERA by or on behalf of the Applicant Organisation in connection with the application for Grant Aid is found to be false or misleading or there has been a failure to disclose any material fact which may have had a bearing on DAERA’s consideration of the application;\n\nthen on the happening of any such event or events, DAERA shall be under no obligation to make any further payment(s) of Grant Aid, and the Applicant Organisation shall, forthwith on written demand by DAERA, repay to DAERA the full amount of Grant Aid made to the Applicant Organisation hereunder.\n\n6.7 Any failure, delay, or omission by DAERA to exercise any right or remedy to which it is entitled by virtue of this paragraph shall not be construed as a waiver of such right or remedy.\n\n6.8 In any application for Grant Aid were DAERA deemed the Applicant Organisation to have provided false or misleading information or has failed to disclose any material fact which may have had a bearing on DAERA’s consideration of their application, the Applicant Organisation will not be eligible to apply to any DAERA Schemes in future years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 11742,
+    "end": 12002,
+    "quote": "6.1 the Applicant Organisation fails to comply with any of the terms and conditions contained in this Letter of Offer and any such breach is incapable of remedy or if capable of remedy remains unremedied for more than thirty days after written notice by DAERA;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 12004,
+    "end": 12191,
+    "quote": "6.2 the Applicant Organisation passes an effective resolution, or an Order of the Court is made for the winding-up of the Applicant Organisation; being an individual(s) becoming bankrupt;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 12193,
+    "end": 12281,
+    "quote": "6.3 the Applicant Organisation is for any reason no longer able to implement the Scheme;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": {
+    "start": 12283,
+    "end": 12398,
+    "quote": "6.4 an administration order or petition for bankruptcy order is presented in respect of the Applicant Organisation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "parent": "c6",
+   "at": {
+    "start": 12400,
+    "end": 12691,
+    "quote": "6.5 the Applicant Organisation, being a Company, is unable to pay its debts within the meaning of Article 103 of the Insolvency (Northern Ireland) Order 1989 or being an individual, is unable to pay his debts within the meaning of Article 242 of the Insolvency (Northern Ireland) Order 1989;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.6",
+   "label": "6.6",
+   "parent": "c6",
+   "at": {
+    "start": 12693,
+    "end": 13287,
+    "quote": "6.6 any information given to DAERA by or on behalf of the Applicant Organisation in connection with the application for Grant Aid is found to be false or misleading or there has been a failure to disclose any material fact which may have had a bearing on DAERA’s consideration of the application;\n\nthen on the happening of any such event or events, DAERA shall be under no obligation to make any further payment(s) of Grant Aid, and the Applicant Organisation shall, forthwith on written demand by DAERA, repay to DAERA the full amount of Grant Aid made to the Applicant Organisation hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.7",
+   "label": "6.7",
+   "parent": "c6",
+   "at": {
+    "start": 13289,
+    "end": 13477,
+    "quote": "6.7 Any failure, delay, or omission by DAERA to exercise any right or remedy to which it is entitled by virtue of this paragraph shall not be construed as a waiver of such right or remedy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.8",
+   "label": "6.8",
+   "parent": "c6",
+   "at": {
+    "start": 13479,
+    "end": 13824,
+    "quote": "6.8 In any application for Grant Aid were DAERA deemed the Applicant Organisation to have provided false or misleading information or has failed to disclose any material fact which may have had a bearing on DAERA’s consideration of their application, the Applicant Organisation will not be eligible to apply to any DAERA Schemes in future years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Monitoring and Evaluation Requirements",
+   "at": {
+    "start": 13826,
+    "end": 14405,
+    "quote": "7. Monitoring and Evaluation Requirements\n\n7.1 Performance of the Project will be monitored by an End of Project Report which must be submitted with the claim for Grant Aid. The number of people you estimate your project will contribute to improving the lives of (beneficiaries) will be based on the number of people you forecast on your application whom you believed where likely to benefit from the completed project.\n\n7.2 Failure to provide an End of Project Report and / or failure to demonstrate satisfactory completion of the project may result in non-payment of Grant Aid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 13869,
+    "end": 14245,
+    "quote": "7.1 Performance of the Project will be monitored by an End of Project Report which must be submitted with the claim for Grant Aid. The number of people you estimate your project will contribute to improving the lives of (beneficiaries) will be based on the number of people you forecast on your application whom you believed where likely to benefit from the completed project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 14247,
+    "end": 14405,
+    "quote": "7.2 Failure to provide an End of Project Report and / or failure to demonstrate satisfactory completion of the project may result in non-payment of Grant Aid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Equality Legislation",
+   "at": {
+    "start": 14407,
+    "end": 15189,
+    "quote": "8. Equality Legislation\n\n8.1 Section 75 of the Northern Ireland Act 1998 places statutory equality duties on public authorities. These duties require DAERA to have due regard to the need to promote equality of opportunity between persons of a different religious belief, political opinion, racial group, age, marital status, gender, sexual orientation, persons with a disability and persons without. DAERA is also required to have due regard to the desirability of promoting good relations between persons of different religious belief, political opinion, or racial group.\n\n8.2 Applicant Organisations are also required to comply with the equality duties as set out in Section 75 of the Northern Ireland Act 1998 and as required, demonstrate to DAERA how these duties have been met."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 14432,
+    "end": 14979,
+    "quote": "8.1 Section 75 of the Northern Ireland Act 1998 places statutory equality duties on public authorities. These duties require DAERA to have due regard to the need to promote equality of opportunity between persons of a different religious belief, political opinion, racial group, age, marital status, gender, sexual orientation, persons with a disability and persons without. DAERA is also required to have due regard to the desirability of promoting good relations between persons of different religious belief, political opinion, or racial group."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 14981,
+    "end": 15189,
+    "quote": "8.2 Applicant Organisations are also required to comply with the equality duties as set out in Section 75 of the Northern Ireland Act 1998 and as required, demonstrate to DAERA how these duties have been met."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Fraud",
+   "at": {
+    "start": 15191,
+    "end": 15535,
+    "quote": "9. Fraud\n\n9.1 Applicant Organisations must inform DAERA immediately if fraud or attempted fraud is suspected.\n\n9.2 All incidents of fraud or attempted fraud either reported to DAERA or discovered by their staff or agents through the monitoring and verification process will be reported to DAERA for full investigation and possible legal action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 15201,
+    "end": 15300,
+    "quote": "9.1 Applicant Organisations must inform DAERA immediately if fraud or attempted fraud is suspected."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": {
+    "start": 15302,
+    "end": 15535,
+    "quote": "9.2 All incidents of fraud or attempted fraud either reported to DAERA or discovered by their staff or agents through the monitoring and verification process will be reported to DAERA for full investigation and possible legal action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Data Protection and Freedom of Information Issues",
+   "at": {
+    "start": 15537,
+    "end": 16697,
+    "quote": "10. Data Protection and Freedom of Information Issues\n\nDAERA and our delivery agents take data protection and freedom of information issues seriously. We take care to ensure that any personal information supplied is dealt with in a way which complies with the requirements of the Data Protection Act 2018 and the General Data Protection Regulation.\n\nThis means that any personal information you supply will be processed principally for the purpose for which it has been provided.\n\nHowever, DAERA may also use it for other legitimate purposes in line with the Data Protection Act 2018 and Freedom of Information legislation. These include:\n\nOccupational health and welfare;\n\nCompilation of statistics;\n\nDisclosure to other organisations when required by law to do so;\n\nDisclosure under the Freedom of Information Act 2000 or the Environmental Information Regulations 2004 where such disclosure is in the public interest;\n\nThe prevention and detection of fraud or maladministration (e.g., The Comptroller Auditor General and HM Revenue & Customs).\n\nFor further details on your privacy see the DAERA Privacy Statement (www.daera-ni.gov.uk/daera-privacy-statement)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Other Conditions",
+   "at": {
+    "start": 16699,
+    "end": 18886,
+    "quote": "11. Other Conditions\n\n11.1 The Applicant Organisation shall not, without the prior written consent of DAERA, transfer any of its rights or obligations under this Letter of Offer, within a period of two years from the date on which the last payment of Grant Aid was made.\n\n11.2 The Applicant Organisation must consult with DAERA about any publicity or public announcements associated with the Project. DAERA reserves the right to publicise details of financial assistance. Also, where reasonably feasible, acknowledgement of the financial contribution from DAERA should be included in any brochures, leaflets, advertisements, or any other publicity material produced by the Applicant Organisation in connection with the Project.\n\n11.3 Any letter, notice or demand by DAERA shall be sufficiently served on the Applicant Organisation if it is delivered by hand and left at the Applicant Organisation’s last known address or sent by post addressed to the Applicant Organisation at that last known address.\n\n11.4 The Applicant Organisation shall comply with and, in the letting of any contract to which the Project relates, implement the provisions of all enactments, regulations, statutory provisions and any other laws applicable in Northern Ireland including, and without prejudice to the generality of the foregoing, those relating to equal opportunities, fair employment, health and safety and European Community legislation in existence during the lifetime of the project.\n\n11.5 No aspect of the Project being funded shall be party political in intention, use or presentation; or be likely to be perceived as discriminatory, for example, on grounds of religion, colour, race, gender, or disability.\n\n11.6 The Applicant Organisation is required as a condition of Grant Aid to participate fully in DAERA’s networking arrangements, most commonly by permitting visits to their Projects.\n\n11.7 DAERA may make available to other Departments / Agencies, any information provided in this application to other Departments / Agencies, for legitimate purposes, including the prevention and detection of crime and in accordance with the Data Protection Act 2018 and Freedom of Information Act 2000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 16721,
+    "end": 16969,
+    "quote": "11.1 The Applicant Organisation shall not, without the prior written consent of DAERA, transfer any of its rights or obligations under this Letter of Offer, within a period of two years from the date on which the last payment of Grant Aid was made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "parent": "c11",
+   "at": {
+    "start": 16971,
+    "end": 17426,
+    "quote": "11.2 The Applicant Organisation must consult with DAERA about any publicity or public announcements associated with the Project. DAERA reserves the right to publicise details of financial assistance. Also, where reasonably feasible, acknowledgement of the financial contribution from DAERA should be included in any brochures, leaflets, advertisements, or any other publicity material produced by the Applicant Organisation in connection with the Project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "parent": "c11",
+   "at": {
+    "start": 17428,
+    "end": 17700,
+    "quote": "11.3 Any letter, notice or demand by DAERA shall be sufficiently served on the Applicant Organisation if it is delivered by hand and left at the Applicant Organisation’s last known address or sent by post addressed to the Applicant Organisation at that last known address."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.4",
+   "label": "11.4",
+   "parent": "c11",
+   "at": {
+    "start": 17702,
+    "end": 18172,
+    "quote": "11.4 The Applicant Organisation shall comply with and, in the letting of any contract to which the Project relates, implement the provisions of all enactments, regulations, statutory provisions and any other laws applicable in Northern Ireland including, and without prejudice to the generality of the foregoing, those relating to equal opportunities, fair employment, health and safety and European Community legislation in existence during the lifetime of the project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.5",
+   "label": "11.5",
+   "parent": "c11",
+   "at": {
+    "start": 18174,
+    "end": 18398,
+    "quote": "11.5 No aspect of the Project being funded shall be party political in intention, use or presentation; or be likely to be perceived as discriminatory, for example, on grounds of religion, colour, race, gender, or disability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.6",
+   "label": "11.6",
+   "parent": "c11",
+   "at": {
+    "start": 18400,
+    "end": 18582,
+    "quote": "11.6 The Applicant Organisation is required as a condition of Grant Aid to participate fully in DAERA’s networking arrangements, most commonly by permitting visits to their Projects."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.7",
+   "label": "11.7",
+   "parent": "c11",
+   "at": {
+    "start": 18584,
+    "end": 18886,
+    "quote": "11.7 DAERA may make available to other Departments / Agencies, any information provided in this application to other Departments / Agencies, for legitimate purposes, including the prevention and detection of crime and in accordance with the Data Protection Act 2018 and Freedom of Information Act 2000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Withdrawal of application",
+   "at": {
+    "start": 18888,
+    "end": 19654,
+    "quote": "12. Withdrawal of application\n\n12.1 The Applicant Organisation can withdraw their application for financial assistance at any time unless Condition 12.2 below applies. The notice of withdrawal must be made in writing to DAERA. A withdrawal will put the Applicant Organisation into the position they were in before they submitted their application. Consequently, the Applicant Organisation must repay any financial assistance already paid by DAERA in respect of the Project.\n\n12.2 However, where the Applicant Organisation either\n\na) has already been informed of an irregularity, or,\n\nb) has been given notice of the intention to carry out an inspection (see Condition 4.7) and the subsequent inspection reveals irregularities, then withdrawal will not be authorised."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": {
+    "start": 18919,
+    "end": 19361,
+    "quote": "12.1 The Applicant Organisation can withdraw their application for financial assistance at any time unless Condition 12.2 below applies. The notice of withdrawal must be made in writing to DAERA. A withdrawal will put the Applicant Organisation into the position they were in before they submitted their application. Consequently, the Applicant Organisation must repay any financial assistance already paid by DAERA in respect of the Project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12",
+   "at": {
+    "start": 19363,
+    "end": 19654,
+    "quote": "12.2 However, where the Applicant Organisation either\n\na) has already been informed of an irregularity, or,\n\nb) has been given notice of the intention to carry out an inspection (see Condition 4.7) and the subsequent inspection reveals irregularities, then withdrawal will not be authorised."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2.a",
+   "label": "12.2(a)",
+   "parent": "c12.2",
+   "at": {
+    "start": 19418,
+    "end": 19470,
+    "quote": "a) has already been informed of an irregularity, or,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2.b",
+   "label": "12.2(b)",
+   "parent": "c12.2",
+   "at": {
+    "start": 19472,
+    "end": 19654,
+    "quote": "b) has been given notice of the intention to carry out an inspection (see Condition 4.7) and the subsequent inspection reveals irregularities, then withdrawal will not be authorised."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p3",
+   "name": "Agent",
+   "kind": "company",
+   "role": "Agent",
+   "aliases": [
+    "Agent(s)"
+   ],
+   "at": {
+    "start": 339,
+    "end": 344,
+    "quote": "Agent"
+   },
+   "note": "An organisation working on behalf of DAERA, not named.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 339,
+     "end": 344,
+     "quote": "Agent"
+    },
+    {
+     "start": 8880,
+     "end": 8888,
+     "quote": "Agent(s)"
+    },
+    {
+     "start": 10343,
+     "end": 10348,
+     "quote": "Agent"
+    },
+    {
+     "start": 10452,
+     "end": 10457,
+     "quote": "Agent"
+    },
+    {
+     "start": 10583,
+     "end": 10588,
+     "quote": "Agent"
+    },
+    {
+     "start": 10784,
+     "end": 10789,
+     "quote": "Agent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Applicant Organisation",
+   "kind": "company",
+   "role": "Applicant Organisation",
+   "aliases": [
+    "Applicant Organisations",
+    "your organisation",
+    "applicant"
+   ],
+   "at": {
+    "start": 466,
+    "end": 488,
+    "quote": "Applicant Organisation"
+   },
+   "note": "A template label; no organisation is named.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 466,
+     "end": 488,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 496,
+     "end": 513,
+     "quote": "your organisation"
+    },
+    {
+     "start": 1033,
+     "end": 1055,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1144,
+     "end": 1166,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1309,
+     "end": 1331,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1692,
+     "end": 1714,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1892,
+     "end": 1914,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 2031,
+     "end": 2053,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 2198,
+     "end": 2220,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3047,
+     "end": 3069,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3336,
+     "end": 3358,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3596,
+     "end": 3605,
+     "quote": "applicant"
+    },
+    {
+     "start": 3818,
+     "end": 3840,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3927,
+     "end": 3949,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 4162,
+     "end": 4184,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 4527,
+     "end": 4544,
+     "quote": "your organisation"
+    },
+    {
+     "start": 4922,
+     "end": 4944,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 5612,
+     "end": 5634,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 6140,
+     "end": 6157,
+     "quote": "your organisation"
+    },
+    {
+     "start": 6328,
+     "end": 6345,
+     "quote": "your organisation"
+    },
+    {
+     "start": 7638,
+     "end": 7661,
+     "quote": "Applicant Organisations"
+    },
+    {
+     "start": 7722,
+     "end": 7744,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 7833,
+     "end": 7855,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 7962,
+     "end": 7984,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 9224,
+     "end": 9246,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 9989,
+     "end": 10011,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 10179,
+     "end": 10201,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 11750,
+     "end": 11772,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12012,
+     "end": 12034,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12126,
+     "end": 12148,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12201,
+     "end": 12223,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12375,
+     "end": 12397,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12408,
+     "end": 12430,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12751,
+     "end": 12773,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13130,
+     "end": 13152,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13254,
+     "end": 13276,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13538,
+     "end": 13560,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13734,
+     "end": 13756,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 14985,
+     "end": 15008,
+     "quote": "Applicant Organisations"
+    },
+    {
+     "start": 15205,
+     "end": 15228,
+     "quote": "Applicant Organisations"
+    },
+    {
+     "start": 16730,
+     "end": 16752,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 16980,
+     "end": 17002,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17372,
+     "end": 17394,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17507,
+     "end": 17529,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17573,
+     "end": 17595,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17650,
+     "end": 17672,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17711,
+     "end": 17733,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 18409,
+     "end": 18431,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 18928,
+     "end": 18950,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 19141,
+     "end": 19163,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 19254,
+     "end": 19276,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 19387,
+     "end": 19409,
+     "quote": "Applicant Organisation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Department of Agriculture, Environment and Rural Affairs (NI)",
+   "kind": "public_body",
+   "role": "DAERA",
+   "aliases": [
+    "DAERA",
+    "Department of Agriculture, Environment and Rural Affairs (DAERA) (NI)",
+    "Department"
+   ],
+   "not_in": [
+    "Government Department"
+   ],
+   "at": {
+    "start": 534,
+    "end": 595,
+    "quote": "Department of Agriculture, Environment and Rural Affairs (NI)"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 393,
+     "end": 462,
+     "quote": "Department of Agriculture, Environment and Rural Affairs (DAERA) (NI)"
+    },
+    {
+     "start": 517,
+     "end": 522,
+     "quote": "DAERA"
+    },
+    {
+     "start": 534,
+     "end": 595,
+     "quote": "Department of Agriculture, Environment and Rural Affairs (NI)"
+    },
+    {
+     "start": 695,
+     "end": 700,
+     "quote": "DAERA"
+    },
+    {
+     "start": 1062,
+     "end": 1067,
+     "quote": "DAERA"
+    },
+    {
+     "start": 1374,
+     "end": 1379,
+     "quote": "DAERA"
+    },
+    {
+     "start": 2058,
+     "end": 2063,
+     "quote": "DAERA"
+    },
+    {
+     "start": 2093,
+     "end": 2098,
+     "quote": "DAERA"
+    },
+    {
+     "start": 2567,
+     "end": 2572,
+     "quote": "DAERA"
+    },
+    {
+     "start": 3212,
+     "end": 3217,
+     "quote": "DAERA"
+    },
+    {
+     "start": 3853,
+     "end": 3858,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4120,
+     "end": 4125,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4615,
+     "end": 4620,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4717,
+     "end": 4722,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4888,
+     "end": 4893,
+     "quote": "DAERA"
+    },
+    {
+     "start": 5531,
+     "end": 5536,
+     "quote": "DAERA"
+    },
+    {
+     "start": 5651,
+     "end": 5656,
+     "quote": "DAERA"
+    },
+    {
+     "start": 5928,
+     "end": 5933,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7460,
+     "end": 7465,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7583,
+     "end": 7588,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7748,
+     "end": 7753,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7802,
+     "end": 7807,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8156,
+     "end": 8161,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8467,
+     "end": 8472,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8824,
+     "end": 8829,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8869,
+     "end": 8874,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9461,
+     "end": 9466,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9538,
+     "end": 9543,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9585,
+     "end": 9590,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9807,
+     "end": 9812,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10265,
+     "end": 10270,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10438,
+     "end": 10443,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10569,
+     "end": 10574,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10770,
+     "end": 10775,
+     "quote": "DAERA"
+    },
+    {
+     "start": 11136,
+     "end": 11146,
+     "quote": "Department"
+    },
+    {
+     "start": 11996,
+     "end": 12001,
+     "quote": "DAERA"
+    },
+    {
+     "start": 12722,
+     "end": 12727,
+     "quote": "DAERA"
+    },
+    {
+     "start": 12948,
+     "end": 12953,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13042,
+     "end": 13047,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13191,
+     "end": 13196,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13207,
+     "end": 13212,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13328,
+     "end": 13333,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13521,
+     "end": 13526,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13686,
+     "end": 13691,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13794,
+     "end": 13799,
+     "quote": "DAERA"
+    },
+    {
+     "start": 14557,
+     "end": 14562,
+     "quote": "DAERA"
+    },
+    {
+     "start": 14807,
+     "end": 14812,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15152,
+     "end": 15157,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15241,
+     "end": 15246,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15367,
+     "end": 15372,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15480,
+     "end": 15485,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15592,
+     "end": 15597,
+     "quote": "DAERA"
+    },
+    {
+     "start": 16027,
+     "end": 16032,
+     "quote": "DAERA"
+    },
+    {
+     "start": 16628,
+     "end": 16633,
+     "quote": "DAERA"
+    },
+    {
+     "start": 16801,
+     "end": 16806,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17021,
+     "end": 17026,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17100,
+     "end": 17105,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17255,
+     "end": 17260,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17465,
+     "end": 17470,
+     "quote": "DAERA"
+    },
+    {
+     "start": 18496,
+     "end": 18501,
+     "quote": "DAERA"
+    },
+    {
+     "start": 18589,
+     "end": 18594,
+     "quote": "DAERA"
+    },
+    {
+     "start": 19108,
+     "end": 19113,
+     "quote": "DAERA"
+    },
+    {
+     "start": 19329,
+     "end": 19334,
+     "quote": "DAERA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "DAERA Internal Audit",
+   "kind": "public_body",
+   "at": {
+    "start": 8890,
+    "end": 8910,
+    "quote": "DAERA Internal Audit"
+   },
+   "note": "A unit inside DAERA, given inspection rights by name.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 8890,
+     "end": 8910,
+     "quote": "DAERA Internal Audit"
+    },
+    {
+     "start": 9616,
+     "end": 9636,
+     "quote": "DAERA Internal Audit"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 35,
+    "end": 40,
+    "quote": "RMCGS"
+   },
+   "meaning": {
+    "start": 0,
+    "end": 33,
+    "quote": "Rural Micro Capital Grants Scheme"
+   },
+   "uses": [
+    {
+     "start": 35,
+     "end": 40,
+     "quote": "RMCGS"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 339,
+    "end": 344,
+    "quote": "Agent"
+   },
+   "meaning": {
+    "start": 352,
+    "end": 462,
+    "quote": "an organisation working on behalf of the Department of Agriculture, Environment and Rural Affairs (DAERA) (NI)"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 339,
+     "end": 344,
+     "quote": "Agent"
+    },
+    {
+     "start": 8880,
+     "end": 8885,
+     "quote": "Agent"
+    },
+    {
+     "start": 10343,
+     "end": 10348,
+     "quote": "Agent"
+    },
+    {
+     "start": 10452,
+     "end": 10457,
+     "quote": "Agent"
+    },
+    {
+     "start": 10583,
+     "end": 10588,
+     "quote": "Agent"
+    },
+    {
+     "start": 10784,
+     "end": 10789,
+     "quote": "Agent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 466,
+    "end": 488,
+    "quote": "Applicant Organisation"
+   },
+   "meaning": {
+    "start": 496,
+    "end": 513,
+    "quote": "your organisation"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 466,
+     "end": 488,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1033,
+     "end": 1055,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1144,
+     "end": 1166,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1309,
+     "end": 1331,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1692,
+     "end": 1714,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 1892,
+     "end": 1914,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 2031,
+     "end": 2053,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 2198,
+     "end": 2220,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3047,
+     "end": 3069,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3336,
+     "end": 3358,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3818,
+     "end": 3840,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 3927,
+     "end": 3949,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 4162,
+     "end": 4184,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 4922,
+     "end": 4944,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 5612,
+     "end": 5634,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 7722,
+     "end": 7744,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 7833,
+     "end": 7855,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 7962,
+     "end": 7984,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 9224,
+     "end": 9246,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 9989,
+     "end": 10011,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 10179,
+     "end": 10201,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 11750,
+     "end": 11772,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12012,
+     "end": 12034,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12126,
+     "end": 12148,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12201,
+     "end": 12223,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12375,
+     "end": 12397,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12408,
+     "end": 12430,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 12751,
+     "end": 12773,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13130,
+     "end": 13152,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13254,
+     "end": 13276,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13538,
+     "end": 13560,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 13734,
+     "end": 13756,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 16730,
+     "end": 16752,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 16980,
+     "end": 17002,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17372,
+     "end": 17394,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17507,
+     "end": 17529,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17573,
+     "end": 17595,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17650,
+     "end": 17672,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 17711,
+     "end": 17733,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 18409,
+     "end": 18431,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 18928,
+     "end": 18950,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 19141,
+     "end": 19163,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 19254,
+     "end": 19276,
+     "quote": "Applicant Organisation"
+    },
+    {
+     "start": 19387,
+     "end": 19409,
+     "quote": "Applicant Organisation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 517,
+    "end": 522,
+    "quote": "DAERA"
+   },
+   "meaning": {
+    "start": 530,
+    "end": 595,
+    "quote": "the Department of Agriculture, Environment and Rural Affairs (NI)"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 451,
+     "end": 456,
+     "quote": "DAERA"
+    },
+    {
+     "start": 517,
+     "end": 522,
+     "quote": "DAERA"
+    },
+    {
+     "start": 695,
+     "end": 700,
+     "quote": "DAERA"
+    },
+    {
+     "start": 1062,
+     "end": 1067,
+     "quote": "DAERA"
+    },
+    {
+     "start": 1374,
+     "end": 1379,
+     "quote": "DAERA"
+    },
+    {
+     "start": 2058,
+     "end": 2063,
+     "quote": "DAERA"
+    },
+    {
+     "start": 2093,
+     "end": 2098,
+     "quote": "DAERA"
+    },
+    {
+     "start": 2567,
+     "end": 2572,
+     "quote": "DAERA"
+    },
+    {
+     "start": 3212,
+     "end": 3217,
+     "quote": "DAERA"
+    },
+    {
+     "start": 3853,
+     "end": 3858,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4120,
+     "end": 4125,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4615,
+     "end": 4620,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4717,
+     "end": 4722,
+     "quote": "DAERA"
+    },
+    {
+     "start": 4888,
+     "end": 4893,
+     "quote": "DAERA"
+    },
+    {
+     "start": 5531,
+     "end": 5536,
+     "quote": "DAERA"
+    },
+    {
+     "start": 5651,
+     "end": 5656,
+     "quote": "DAERA"
+    },
+    {
+     "start": 5928,
+     "end": 5933,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7460,
+     "end": 7465,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7583,
+     "end": 7588,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7748,
+     "end": 7753,
+     "quote": "DAERA"
+    },
+    {
+     "start": 7802,
+     "end": 7807,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8156,
+     "end": 8161,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8467,
+     "end": 8472,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8824,
+     "end": 8829,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8869,
+     "end": 8874,
+     "quote": "DAERA"
+    },
+    {
+     "start": 8890,
+     "end": 8895,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9461,
+     "end": 9466,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9538,
+     "end": 9543,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9585,
+     "end": 9590,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9616,
+     "end": 9621,
+     "quote": "DAERA"
+    },
+    {
+     "start": 9807,
+     "end": 9812,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10265,
+     "end": 10270,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10438,
+     "end": 10443,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10569,
+     "end": 10574,
+     "quote": "DAERA"
+    },
+    {
+     "start": 10770,
+     "end": 10775,
+     "quote": "DAERA"
+    },
+    {
+     "start": 11996,
+     "end": 12001,
+     "quote": "DAERA"
+    },
+    {
+     "start": 12722,
+     "end": 12727,
+     "quote": "DAERA"
+    },
+    {
+     "start": 12948,
+     "end": 12953,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13042,
+     "end": 13047,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13191,
+     "end": 13196,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13207,
+     "end": 13212,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13328,
+     "end": 13333,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13521,
+     "end": 13526,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13686,
+     "end": 13691,
+     "quote": "DAERA"
+    },
+    {
+     "start": 13794,
+     "end": 13799,
+     "quote": "DAERA"
+    },
+    {
+     "start": 14557,
+     "end": 14562,
+     "quote": "DAERA"
+    },
+    {
+     "start": 14807,
+     "end": 14812,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15152,
+     "end": 15157,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15241,
+     "end": 15246,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15367,
+     "end": 15372,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15480,
+     "end": 15485,
+     "quote": "DAERA"
+    },
+    {
+     "start": 15592,
+     "end": 15597,
+     "quote": "DAERA"
+    },
+    {
+     "start": 16027,
+     "end": 16032,
+     "quote": "DAERA"
+    },
+    {
+     "start": 16628,
+     "end": 16633,
+     "quote": "DAERA"
+    },
+    {
+     "start": 16801,
+     "end": 16806,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17021,
+     "end": 17026,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17100,
+     "end": 17105,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17255,
+     "end": 17260,
+     "quote": "DAERA"
+    },
+    {
+     "start": 17465,
+     "end": 17470,
+     "quote": "DAERA"
+    },
+    {
+     "start": 18496,
+     "end": 18501,
+     "quote": "DAERA"
+    },
+    {
+     "start": 18589,
+     "end": 18594,
+     "quote": "DAERA"
+    },
+    {
+     "start": 19108,
+     "end": 19113,
+     "quote": "DAERA"
+    },
+    {
+     "start": 19329,
+     "end": 19334,
+     "quote": "DAERA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 603,
+    "end": 609,
+    "quote": "Scheme"
+   },
+   "meaning": {
+    "start": 617,
+    "end": 756,
+    "quote": "the Rural Micro Capital Grant Scheme 2026/27 which operates as one element of DAERA’s Tackling Rural Poverty and Social Isolation Framework"
+   },
+   "uses": [
+    {
+     "start": 27,
+     "end": 33,
+     "quote": "Scheme"
+    },
+    {
+     "start": 603,
+     "end": 609,
+     "quote": "Scheme"
+    },
+    {
+     "start": 647,
+     "end": 653,
+     "quote": "Scheme"
+    },
+    {
+     "start": 807,
+     "end": 813,
+     "quote": "Scheme"
+    },
+    {
+     "start": 1779,
+     "end": 1785,
+     "quote": "Scheme"
+    },
+    {
+     "start": 2305,
+     "end": 2311,
+     "quote": "Scheme"
+    },
+    {
+     "start": 2903,
+     "end": 2909,
+     "quote": "Scheme"
+    },
+    {
+     "start": 5920,
+     "end": 5926,
+     "quote": "Scheme"
+    },
+    {
+     "start": 7476,
+     "end": 7482,
+     "quote": "Scheme"
+    },
+    {
+     "start": 10298,
+     "end": 10304,
+     "quote": "Scheme"
+    },
+    {
+     "start": 10358,
+     "end": 10364,
+     "quote": "Scheme"
+    },
+    {
+     "start": 10467,
+     "end": 10473,
+     "quote": "Scheme"
+    },
+    {
+     "start": 10598,
+     "end": 10604,
+     "quote": "Scheme"
+    },
+    {
+     "start": 10799,
+     "end": 10805,
+     "quote": "Scheme"
+    },
+    {
+     "start": 12274,
+     "end": 12280,
+     "quote": "Scheme"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 760,
+    "end": 769,
+    "quote": "Grant Aid"
+   },
+   "meaning": {
+    "start": 777,
+    "end": 876,
+    "quote": "the Rural Micro Capital Grant Scheme 2026/27 financial assistance specified in your Letter of Offer"
+   },
+   "uses": [
+    {
+     "start": 760,
+     "end": 769,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 1202,
+     "end": 1211,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 1410,
+     "end": 1419,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 1733,
+     "end": 1742,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 2151,
+     "end": 2160,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 2552,
+     "end": 2561,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 3411,
+     "end": 3420,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 4946,
+     "end": 4955,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 5045,
+     "end": 5054,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 5863,
+     "end": 5872,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 5982,
+     "end": 5991,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 6031,
+     "end": 6040,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 7045,
+     "end": 7054,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 7689,
+     "end": 7698,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 7880,
+     "end": 7889,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 8204,
+     "end": 8213,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 8311,
+     "end": 8320,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 9051,
+     "end": 9060,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 9428,
+     "end": 9437,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 9794,
+     "end": 9803,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 11068,
+     "end": 11077,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 12813,
+     "end": 12822,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 13111,
+     "end": 13120,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 13232,
+     "end": 13241,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 13506,
+     "end": 13515,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 13989,
+     "end": 13998,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 14395,
+     "end": 14404,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 16950,
+     "end": 16959,
+     "quote": "Grant Aid"
+    },
+    {
+     "start": 18462,
+     "end": 18471,
+     "quote": "Grant Aid"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 880,
+    "end": 895,
+    "quote": "Letter of Offer"
+   },
+   "meaning": {
+    "start": 903,
+    "end": 1084,
+    "quote": "the letter which these terms and conditions apply to, setting out the Project for which all financial assistance received by the ‘Applicant Organisation’ from DAERA will be expended"
+   },
+   "uses": [
+    {
+     "start": 148,
+     "end": 163,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 184,
+     "end": 199,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 321,
+     "end": 336,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 861,
+     "end": 876,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 880,
+     "end": 895,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 1237,
+     "end": 1252,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 1504,
+     "end": 1519,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 1628,
+     "end": 1643,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 2172,
+     "end": 2187,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 2245,
+     "end": 2260,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 2324,
+     "end": 2339,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 2806,
+     "end": 2821,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 3186,
+     "end": 3201,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 3554,
+     "end": 3569,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 4241,
+     "end": 4256,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 4871,
+     "end": 4886,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 7256,
+     "end": 7271,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 7338,
+     "end": 7353,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 8370,
+     "end": 8385,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 8779,
+     "end": 8794,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 11844,
+     "end": 11859,
+     "quote": "Letter of Offer"
+    },
+    {
+     "start": 16861,
+     "end": 16876,
+     "quote": "Letter of Offer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1088,
+    "end": 1093,
+    "quote": "Asset"
+   },
+   "meaning": {
+    "start": 1101,
+    "end": 1252,
+    "quote": "any asset (item of financial value) of the Applicant Organisation in respect of which any payment of Grant Aid has been made under your Letter of Offer"
+   },
+   "uses": [
+    {
+     "start": 1088,
+     "end": 1093,
+     "quote": "Asset"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1256,
+    "end": 1276,
+    "quote": "Eligible Expenditure"
+   },
+   "meaning": {
+    "start": 1284,
+    "end": 1519,
+    "quote": "the sums expended by the Applicant Organisation in carrying out the Project and agreed by DAERA for the purpose of payment of Grant Aid and as detailed in the Schedule of Eligible Expenditure attached at Annex 1 of your Letter of Offer"
+   },
+   "uses": [
+    {
+     "start": 1256,
+     "end": 1276,
+     "quote": "Eligible Expenditure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1523,
+    "end": 1555,
+    "quote": "Schedule of Eligible Expenditure"
+   },
+   "meaning": {
+    "start": 1563,
+    "end": 1643,
+    "quote": "the items approved for grant aid, as detailed in Annex 1 of your Letter of Offer"
+   },
+   "uses": [
+    {
+     "start": 1443,
+     "end": 1475,
+     "quote": "Schedule of Eligible Expenditure"
+    },
+    {
+     "start": 1523,
+     "end": 1555,
+     "quote": "Schedule of Eligible Expenditure"
+    },
+    {
+     "start": 7206,
+     "end": 7238,
+     "quote": "Schedule of Eligible Expenditure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1647,
+    "end": 1654,
+    "quote": "Project"
+   },
+   "meaning": {
+    "start": 1662,
+    "end": 1793,
+    "quote": "the Project as set out in the Applicant Organisation’s application for Grant Aid under the Rural Micro Capital Grant Scheme 2026/27"
+   },
+   "uses": [
+    {
+     "start": 973,
+     "end": 980,
+     "quote": "Project"
+    },
+    {
+     "start": 1352,
+     "end": 1359,
+     "quote": "Project"
+    },
+    {
+     "start": 1647,
+     "end": 1654,
+     "quote": "Project"
+    },
+    {
+     "start": 1666,
+     "end": 1673,
+     "quote": "Project"
+    },
+    {
+     "start": 1938,
+     "end": 1945,
+     "quote": "Project"
+    },
+    {
+     "start": 2521,
+     "end": 2528,
+     "quote": "Project"
+    },
+    {
+     "start": 2702,
+     "end": 2709,
+     "quote": "Project"
+    },
+    {
+     "start": 3153,
+     "end": 3160,
+     "quote": "Project"
+    },
+    {
+     "start": 3453,
+     "end": 3460,
+     "quote": "Project"
+    },
+    {
+     "start": 4044,
+     "end": 4051,
+     "quote": "Project"
+    },
+    {
+     "start": 5361,
+     "end": 5368,
+     "quote": "Project"
+    },
+    {
+     "start": 7111,
+     "end": 7118,
+     "quote": "Project"
+    },
+    {
+     "start": 7428,
+     "end": 7435,
+     "quote": "Project"
+    },
+    {
+     "start": 8030,
+     "end": 8037,
+     "quote": "Project"
+    },
+    {
+     "start": 8110,
+     "end": 8117,
+     "quote": "Project"
+    },
+    {
+     "start": 8667,
+     "end": 8674,
+     "quote": "Project"
+    },
+    {
+     "start": 8971,
+     "end": 8978,
+     "quote": "Project"
+    },
+    {
+     "start": 9332,
+     "end": 9339,
+     "quote": "Project"
+    },
+    {
+     "start": 9527,
+     "end": 9534,
+     "quote": "Project"
+    },
+    {
+     "start": 9688,
+     "end": 9695,
+     "quote": "Project"
+    },
+    {
+     "start": 10035,
+     "end": 10042,
+     "quote": "Project"
+    },
+    {
+     "start": 10084,
+     "end": 10091,
+     "quote": "Project"
+    },
+    {
+     "start": 10745,
+     "end": 10752,
+     "quote": "Project"
+    },
+    {
+     "start": 13892,
+     "end": 13899,
+     "quote": "Project"
+    },
+    {
+     "start": 13931,
+     "end": 13938,
+     "quote": "Project"
+    },
+    {
+     "start": 14280,
+     "end": 14287,
+     "quote": "Project"
+    },
+    {
+     "start": 17091,
+     "end": 17098,
+     "quote": "Project"
+    },
+    {
+     "start": 17418,
+     "end": 17425,
+     "quote": "Project"
+    },
+    {
+     "start": 17801,
+     "end": 17808,
+     "quote": "Project"
+    },
+    {
+     "start": 18196,
+     "end": 18203,
+     "quote": "Project"
+    },
+    {
+     "start": 19353,
+     "end": 19360,
+     "quote": "Project"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 1797,
+    "end": 1805,
+    "quote": "Property"
+   },
+   "meaning": {
+    "start": 1813,
+    "end": 1945,
+    "quote": "all the buildings, equipment, furniture, and other assets owned or used by the Applicant Organisation in connection with the Project"
+   },
+   "uses": [
+    {
+     "start": 1797,
+     "end": 1805,
+     "quote": "Property"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 1949,
+    "end": 1961,
+    "quote": "Irregularity"
+   },
+   "meaning": {
+    "start": 1969,
+    "end": 2063,
+    "quote": "any departure from the operation of any agreement between the Applicant Organisation and DAERA"
+   },
+   "uses": [
+    {
+     "start": 1949,
+     "end": 1961,
+     "quote": "Irregularity"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 5599,
+    "end": 5603,
+    "quote": "BACS"
+   },
+   "meaning": {
+    "start": 5564,
+    "end": 5597,
+    "quote": "Bankers Automated Clearing System"
+   },
+   "uses": [
+    {
+     "start": 5599,
+     "end": 5603,
+     "quote": "BACS"
+    },
+    {
+     "start": 7026,
+     "end": 7030,
+     "quote": "BACS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 14090,
+    "end": 14103,
+    "quote": "beneficiaries"
+   },
+   "meaning": {
+    "start": 14014,
+    "end": 14088,
+    "quote": "people you estimate your project will contribute to improving the lives of"
+   },
+   "uses": [
+    {
+     "start": 14090,
+     "end": 14103,
+     "quote": "beneficiaries"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 2188,
+    "end": 2535,
+    "quote": "until the Applicant Organisation has:\n\n2.1 Accepted your Letter of Offer;\n\n2.2 If applying for the first time to the Scheme, attended a Letter of Offer Workshop;\n\n2.3 Complied with the guidance set out in respect of claiming grant aid including submitting a complete online claim form and submitted a satisfactorily completed End of Project report"
+   },
+   "note": "Runs until 2.1, 2.2 and 2.3 are all met.",
+   "found_by": "b"
+  },
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3587,
+    "end": 3665,
+    "quote": "where an applicant is, for any reason, unable to follow procurement guidelines"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3711,
+    "end": 3807,
+    "quote": "if Rural Affairs TRPSI Health and Wellbeing Branch were consulted before the goods are purchased"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3859,
+    "end": 4051,
+    "quote": "should any Conflict of Interest, however arising, occur between the Applicant Organisation and any other organisation, person or employee associated in any way with the delivery of the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4570,
+    "end": 4603,
+    "quote": "Only in exceptional circumstances"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4609,
+    "end": 4647,
+    "quote": "where DAERA’s approval has been sought"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4821,
+    "end": 4886,
+    "quote": "Subject to compliance with the conditions of this Letter of Offer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 5992,
+    "end": 6065,
+    "quote": "in respect of any claim for payment of Grant Aid received after this date"
+   },
+   "note": "Either this or the next ground.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6069,
+    "end": 6190,
+    "quote": "for items to which grant was allocated which have not been received by your organisation and / or are not yet operational"
+   },
+   "note": "Opens with 'for items ... which have not been received'.",
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6362,
+    "end": 6422,
+    "quote": "Where a personal Debit/Credit card has been used for payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6866,
+    "end": 6915,
+    "quote": "If items are paid by using a Credit Union account"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7273,
+    "end": 7372,
+    "quote": "In the event that the grant aid up to the amount detailed in the Letter of Offer is not fully spent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 7536,
+    "end": 7582,
+    "quote": "Should such funding be suspended or terminated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 8118,
+    "end": 8161,
+    "quote": "without the prior written approval of DAERA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 8406,
+    "end": 8472,
+    "quote": "if you have received grant aid from another funder including DAERA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 8681,
+    "end": 8794,
+    "quote": "in the case of any dispute arising on the interpretations of the conditions contained within this Letter of Offer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 10483,
+    "end": 10497,
+    "quote": "if appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 10904,
+    "end": 11062,
+    "quote": "If any Grant Aided assets are sold, leased or changed from the purpose intended within the control period of two years from the date of the last grant payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 11746,
+    "end": 12001,
+    "quote": "the Applicant Organisation fails to comply with any of the terms and conditions contained in this Letter of Offer and any such breach is incapable of remedy or if capable of remedy remains unremedied for more than thirty days after written notice by DAERA"
+   },
+   "note": "Any of 6.1 to 6.6 is enough. The opening 'if' is in the heading.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 12008,
+    "end": 12190,
+    "quote": "the Applicant Organisation passes an effective resolution, or an Order of the Court is made for the winding-up of the Applicant Organisation; being an individual(s) becoming bankrupt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 12197,
+    "end": 12280,
+    "quote": "the Applicant Organisation is for any reason no longer able to implement the Scheme"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 12287,
+    "end": 12397,
+    "quote": "an administration order or petition for bankruptcy order is presented in respect of the Applicant Organisation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 12404,
+    "end": 12690,
+    "quote": "the Applicant Organisation, being a Company, is unable to pay its debts within the meaning of Article 103 of the Insolvency (Northern Ireland) Order 1989 or being an individual, is unable to pay his debts within the meaning of Article 242 of the Insolvency (Northern Ireland) Order 1989"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 12697,
+    "end": 12988,
+    "quote": "any information given to DAERA by or on behalf of the Applicant Organisation in connection with the application for Grant Aid is found to be false or misleading or there has been a failure to disclose any material fact which may have had a bearing on DAERA’s consideration of the application"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 13516,
+    "end": 13728,
+    "quote": "were DAERA deemed the Applicant Organisation to have provided false or misleading information or has failed to disclose any material fact which may have had a bearing on DAERA’s consideration of their application"
+   },
+   "note": "'were' is a slip for 'where'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 15124,
+    "end": 15135,
+    "quote": "as required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 15259,
+    "end": 15299,
+    "quote": "if fraud or attempted fraud is suspected"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": {
+    "start": 16764,
+    "end": 16806,
+    "quote": "without the prior written consent of DAERA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 17177,
+    "end": 17202,
+    "quote": "where reasonably feasible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "exception",
+   "at": {
+    "start": 19019,
+    "end": 19054,
+    "quote": "unless Condition 12.2 below applies"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 19377,
+    "end": 19465,
+    "quote": "where the Applicant Organisation either\n\na) has already been informed of an irregularity"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 19475,
+    "end": 19613,
+    "quote": "has been given notice of the intention to carry out an inspection (see Condition 4.7) and the subsequent inspection reveals irregularities"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3270,
+    "end": 3277,
+    "quote": "28 days"
+   },
+   "note": "In a proviso on the project start date, not on a norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2026-11-26",
+   "role": "deadline",
+   "at": {
+    "start": 4364,
+    "end": 4380,
+    "quote": "26 November 2026"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2026-11-26",
+   "role": "deadline",
+   "at": {
+    "start": 5894,
+    "end": 5910,
+    "quote": "26 November 2026"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 8996,
+    "end": 9005,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 9373,
+    "end": 9382,
+    "quote": "six years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 11013,
+    "end": 11022,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 11396,
+    "end": 11402,
+    "quote": "2-year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11960,
+    "end": 11971,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 16897,
+    "end": 16906,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": {
+    "start": 3453,
+    "end": 3471,
+    "quote": "Project Start Date"
+   },
+   "at": {
+    "start": 3442,
+    "end": 3471,
+    "quote": "before the Project Start Date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "anchor": {
+    "start": 3784,
+    "end": 3807,
+    "quote": "the goods are purchased"
+   },
+   "at": {
+    "start": 3777,
+    "end": 3807,
+    "quote": "before the goods are purchased"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t2"
+   ],
+   "at": {
+    "start": 4361,
+    "end": 4380,
+    "quote": "by 26 November 2026"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 4444,
+    "end": 4462,
+    "quote": "within this period"
+   },
+   "note": "The period ending 26 November 2026.",
+   "times": [
+    "t2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "anchor": {
+    "start": 5095,
+    "end": 5337,
+    "quote": "submission of an appropriately completed official Claim Form, satisfactory supporting documentation, i.e. upload invoices or receipts, relevant original bank statement(s) and photographs of the project item(s)/ works completed and operational"
+   },
+   "at": {
+    "start": 5085,
+    "end": 5337,
+    "quote": "following submission of an appropriately completed official Claim Form, satisfactory supporting documentation, i.e. upload invoices or receipts, relevant original bank statement(s) and photographs of the project item(s)/ works completed and operational"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 5891,
+    "end": 5910,
+    "quote": "by 26 November 2026"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 6056,
+    "end": 6065,
+    "quote": "this date"
+   },
+   "at": {
+    "start": 6050,
+    "end": 6065,
+    "quote": "after this date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "anchor": {
+    "start": 7769,
+    "end": 7807,
+    "quote": "receipt of a written demand from DAERA"
+   },
+   "at": {
+    "start": 7754,
+    "end": 7807,
+    "quote": "immediately on receipt of a written demand from DAERA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "anchor": {
+    "start": 7829,
+    "end": 7908,
+    "quote": "the Applicant Organisation becoming aware that the Grant Aid has been over-paid"
+   },
+   "at": {
+    "start": 7812,
+    "end": 7908,
+    "quote": "immediately upon the Applicant Organisation becoming aware that the Grant Aid has been over-paid"
+   },
+   "note": "Whichever of the two first occurs.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 9012,
+    "end": 9069,
+    "quote": "the year in which the final payment of Grant Aid was made"
+   },
+   "at": {
+    "start": 8992,
+    "end": 9069,
+    "quote": "for two years after the year in which the final payment of Grant Aid was made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 9389,
+    "end": 9446,
+    "quote": "the year in which the final payment of Grant Aid was made"
+   },
+   "at": {
+    "start": 9369,
+    "end": 9446,
+    "quote": "for six years after the year in which the final payment of Grant Aid was made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 11028,
+    "end": 11062,
+    "quote": "the date of the last grant payment"
+   },
+   "at": {
+    "start": 10984,
+    "end": 11062,
+    "quote": "within the control period of two years from the date of the last grant payment"
+   },
+   "note": "Limits when the sale, lease or change happens, not the repayment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 11424,
+    "end": 11442,
+    "quote": "During this period"
+   },
+   "note": "The two-year control period in 5.1.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 11978,
+    "end": 12001,
+    "quote": "written notice by DAERA"
+   },
+   "at": {
+    "start": 11946,
+    "end": 12001,
+    "quote": "for more than thirty days after written notice by DAERA"
+   },
+   "note": "The time to remedy, inside the condition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "anchor": {
+    "start": 13173,
+    "end": 13196,
+    "quote": "written demand by DAERA"
+   },
+   "at": {
+    "start": 13160,
+    "end": 13196,
+    "quote": "forthwith on written demand by DAERA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": {
+    "start": 15247,
+    "end": 15258,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 16912,
+    "end": 16968,
+    "quote": "the date on which the last payment of Grant Aid was made"
+   },
+   "at": {
+    "start": 16878,
+    "end": 16968,
+    "quote": "within a period of two years from the date on which the last payment of Grant Aid was made"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "50",
+   "role": "minimum grant rate",
+   "at": {
+    "start": 2609,
+    "end": 2612,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 2636,
+    "end": 2662,
+    "quote": "total eligible expenditure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "85",
+   "role": "maximum grant rate",
+   "at": {
+    "start": 2629,
+    "end": 2632,
+    "quote": "85%"
+   },
+   "base": {
+    "start": 2636,
+    "end": 2662,
+    "quote": "total eligible expenditure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "floor",
+   "value": "500",
+   "currency": "GBP",
+   "role": "minimum eligible expenditure",
+   "at": {
+    "start": 2671,
+    "end": 2675,
+    "quote": "£500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "value": "2500",
+   "currency": "GBP",
+   "role": "maximum eligible expenditure",
+   "at": {
+    "start": 2680,
+    "end": 2686,
+    "quote": "£2,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "50",
+   "role": "minimum grant rate",
+   "at": {
+    "start": 4961,
+    "end": 4964,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 4988,
+    "end": 5014,
+    "quote": "total eligible expenditure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "85",
+   "role": "maximum grant rate",
+   "at": {
+    "start": 4981,
+    "end": 4984,
+    "quote": "85%"
+   },
+   "base": {
+    "start": 4988,
+    "end": 5014,
+    "quote": "total eligible expenditure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "floor",
+   "value": "500",
+   "currency": "GBP",
+   "role": "minimum eligible expenditure",
+   "at": {
+    "start": 5023,
+    "end": 5027,
+    "quote": "£500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "cap",
+   "value": "2500",
+   "currency": "GBP",
+   "role": "maximum eligible expenditure",
+   "at": {
+    "start": 5032,
+    "end": 5038,
+    "quote": "£2,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "repayment",
+   "at": {
+    "start": 11172,
+    "end": 11290,
+    "quote": "proportionate to the value of the aided assets sold, leased or changed and to the unexpired part of the control period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "repayment",
+   "at": {
+    "start": 11320,
+    "end": 11417,
+    "quote": "the value of the asset affected; and the remaining unexpired portion of the 2-year control period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "role": "repayment",
+   "at": {
+    "start": 13213,
+    "end": 13286,
+    "quote": "the full amount of Grant Aid made to the Applicant Organisation hereunder"
+   },
+   "found_by": "b"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "exemption",
+   "trigger": {
+    "start": 2099,
+    "end": 2130,
+    "quote": "shall be under no obligation to"
+   },
+   "action": {
+    "start": 2131,
+    "end": 2187,
+    "quote": "make any payment of Grant Aid under your Letter of Offer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2573,
+    "end": 2595,
+    "quote": "agrees in principle to"
+   },
+   "action": {
+    "start": 2596,
+    "end": 2750,
+    "quote": "provide from 50% to a maximum of 85% of total eligible expenditure between £500 and £2,500 to deliver the Project as detailed in your approved application"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2853,
+    "end": 2857,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2858,
+    "end": 3026,
+    "quote": "be eligible to the Rural Micro Capital Grant Scheme 2026/27 and in accordance with Article 4 of The Agriculture (Miscellaneous Provisions) (Northern Ireland) Order 1994"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3032,
+    "end": 3042,
+    "quote": "onus is on"
+   },
+   "action": {
+    "start": 3073,
+    "end": 3123,
+    "quote": "ensure that costs claimed are eligible and correct"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": {
+    "start": 3473,
+    "end": 3478,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3479,
+    "end": 3524,
+    "quote": "be deemed ineligible for payment of grant aid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Same rule as the sentence before it, that only expenditure after the start date is considered.",
+   "found_by": "b"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 3679,
+    "end": 3687,
+    "quote": "can only"
+   },
+   "action": {
+    "start": 3688,
+    "end": 3710,
+    "quote": "be considered eligible"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3841,
+    "end": 3845,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3846,
+    "end": 3858,
+    "quote": "inform DAERA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4126,
+    "end": 4157,
+    "quote": "is solely the responsibility of"
+   },
+   "action": {
+    "start": 4065,
+    "end": 4125,
+    "quote": "disclose any such Conflict of Interest, in writing, to DAERA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 4206,
+    "end": 4217,
+    "quote": "may lead to"
+   },
+   "action": {
+    "start": 4222,
+    "end": 4256,
+    "quote": "withdrawal of this Letter of Offer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 4206,
+    "end": 4217,
+    "quote": "may lead to"
+   },
+   "action": {
+    "start": 4268,
+    "end": 4295,
+    "quote": "recovery of any monies paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4306,
+    "end": 4310,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4311,
+    "end": 4332,
+    "quote": "complete your project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4306,
+    "end": 4310,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4337,
+    "end": 4360,
+    "quote": "submit your grant claim"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4386,
+    "end": 4390,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4391,
+    "end": 4443,
+    "quote": "have paid for all costs associated with your project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4386,
+    "end": 4390,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4467,
+    "end": 4563,
+    "quote": "the items to which grant was allocated has been received by your organisation and is operational"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Drafting slips from 'must have' to 'has been'; read as part of the same duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4649,
+    "end": 4653,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4654,
+    "end": 4715,
+    "quote": "consideration be given to the project end date being extended"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4723,
+    "end": 4727,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4728,
+    "end": 4814,
+    "quote": "advise on whether an extension is approved and on the issuing of a Letter of Variation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4894,
+    "end": 4899,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4900,
+    "end": 5038,
+    "quote": "make available to the Applicant Organisation, Grant Aid from 50% to a maximum of 85% of total eligible expenditure between £500 and £2,500"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "amounts": [
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5055,
+    "end": 5059,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5060,
+    "end": 5083,
+    "quote": "be paid retrospectively"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5381,
+    "end": 5385,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5386,
+    "end": 5459,
+    "quote": "be paid for by debit /credit card, electronic bank transaction, or cheque"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "exemption",
+   "trigger": {
+    "start": 5479,
+    "end": 5487,
+    "quote": "will NOT"
+   },
+   "action": {
+    "start": 5488,
+    "end": 5499,
+    "quote": "be accepted"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Cash expenditure.",
+   "found_by": "b"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5537,
+    "end": 5541,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5542,
+    "end": 5649,
+    "quote": "make all payments via Bankers Automated Clearing System (BACS) to the Applicant Organisation’s bank account"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 5657,
+    "end": 5660,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5661,
+    "end": 5844,
+    "quote": "use these account details for other legitimate purposes, including preventing and detecting crime and in line with the Data Protection Act 2018 and the Freedom of Information Act 2000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 5873,
+    "end": 5877,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5878,
+    "end": 5890,
+    "quote": "be submitted"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "exemption",
+   "trigger": {
+    "start": 5934,
+    "end": 5965,
+    "quote": "shall be under no obligation to"
+   },
+   "action": {
+    "start": 5966,
+    "end": 5991,
+    "quote": "make payment of Grant Aid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "conditions": [
+    "x32",
+    "x7"
+   ],
+   "note": "Two grounds, either is enough.",
+   "found_by": "a"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6202,
+    "end": 6206,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6207,
+    "end": 6360,
+    "quote": "provide original Bank or Building Society statement(s) with your claim as proof that the expenditure has cleared through your organisation’s bank account"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 6488,
+    "end": 6494,
+    "quote": "should"
+   },
+   "action": {
+    "start": 6495,
+    "end": 6590,
+    "quote": "be supplied with the claim as proof that the expenditure has cleared through both bank accounts"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6611,
+    "end": 6615,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6616,
+    "end": 6791,
+    "quote": "include evidence of payment for the goods/items purchased and also the payment from the organisation’s account back into the person(s) account to demonstrate full traceability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 6843,
+    "end": 6846,
+    "quote": "can"
+   },
+   "action": {
+    "start": 6847,
+    "end": 6858,
+    "quote": "be redacted"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 6927,
+    "end": 6931,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6932,
+    "end": 7037,
+    "quote": "be accompanied with a statement from the Credit Union confirming that the payment was made by BACS/cheque"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 7055,
+    "end": 7060,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7061,
+    "end": 7271,
+    "quote": "only be used for the purposes of implementing the Project as per the items detailed within your original application form and as detailed on the Schedule of Eligible Expenditure, Annex 1 of your Letter of Offer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "trigger": {
+    "start": 7394,
+    "end": 7402,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 7403,
+    "end": 7435,
+    "quote": "be made available to the Project"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 7589,
+    "end": 7592,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7605,
+    "end": 7661,
+    "quote": "suspend or terminate payments to Applicant Organisations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 7699,
+    "end": 7704,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7705,
+    "end": 7753,
+    "quote": "be repaid by the Applicant Organisation to DAERA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7998,
+    "end": 8071,
+    "quote": "have procured all items for the Project on the basis of comparable quotes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8082,
+    "end": 8117,
+    "quote": "make any alterations to the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8171,
+    "end": 8385,
+    "quote": "seek or make application for any Grant Aid from any other Government Department, public body, or agency in respect of expenditure for which Grant Aid is or may become payable under the terms of this Letter of Offer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8485,
+    "end": 8493,
+    "quote": "must NOT"
+   },
+   "action": {
+    "start": 8494,
+    "end": 8534,
+    "quote": "duplicate funds claimed under that grant"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8541,
+    "end": 8674,
+    "quote": "maintain its records (financial and otherwise) in such a way as to clearly identify all expenditure and income related to the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8796,
+    "end": 8856,
+    "quote": "accept that the decision of DAERA shall be final and binding"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8863,
+    "end": 9213,
+    "quote": "allow DAERA, its Agent(s), DAERA Internal Audit and their agents / representatives the right to inspect the Project at any time, for two years after the year in which the final payment of Grant Aid was made, and to require such further information to be supplied as they think fit and to be provided with such documents or items as they shall require"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4"
+   ],
+   "note": "One duty to allow inspection and requests for information. \"At any time, for two years\" sits in the middle.",
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 9247,
+    "end": 9252,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9253,
+    "end": 9368,
+    "quote": "ensure that all original vouchers and documents relating to expenditure on the Project are retained and kept safely"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9453,
+    "end": 9573,
+    "quote": "provide DAERA with such documents, information and papers relating to the Project as DAERA may from time-to-time request"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9578,
+    "end": 9861,
+    "quote": "afford DAERA, its servants or agents, DAERA Internal Audit, such facilities for the purpose of inspecting the Project and all invoices, receipts, accounting records and any other documents relating to expenditure of Grant Aid as DAERA may from time to time require for audit purposes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9869,
+    "end": 10042,
+    "quote": "maintain in good condition all property, equipment, machinery, furniture, and assets of every kind owned or used by the Applicant Organisation in connection with the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10050,
+    "end": 10241,
+    "quote": "fully insure and keep insured the Project and all assets associated with it against all risks appropriate to the business of the Applicant Organisation including public and employer liability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10249,
+    "end": 10481,
+    "quote": "acknowledge the DAERA Rural Micro Capital Grants Scheme 2026/27 and its administration by its Agent for this Scheme in all publicity, publications or events arising from your project using DAERA and its Agent for this Scheme’s logos"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10505,
+    "end": 10551,
+    "quote": "comply with all relevant UK and NI legislation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10559,
+    "end": 10752,
+    "quote": "indemnify DAERA and its Agent for this Scheme against all actions, proceedings, costs, claims, demands, and liabilities whatsoever arising from all or any activities associated with the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10760,
+    "end": 10874,
+    "quote": "indemnify DAERA and its Agent for this Scheme against any misuse or negligence in the use of the funds grant aided"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 11078,
+    "end": 11082,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11083,
+    "end": 11146,
+    "quote": "be repaid in full or in part to be determined by the Department"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a9",
+    "a10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 11532,
+    "end": 11536,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11537,
+    "end": 11583,
+    "quote": "continue to be used for their approved purpose"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11593,
+    "end": 11603,
+    "quote": "should not"
+   },
+   "action": {
+    "start": 11604,
+    "end": 11611,
+    "quote": "be sold"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11621,
+    "end": 11631,
+    "quote": "should not"
+   },
+   "action": {
+    "start": 11632,
+    "end": 11641,
+    "quote": "be leased"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11651,
+    "end": 11661,
+    "quote": "should not"
+   },
+   "action": {
+    "start": 11662,
+    "end": 11685,
+    "quote": "undergo a change of use"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 13048,
+    "end": 13079,
+    "quote": "shall be under no obligation to"
+   },
+   "action": {
+    "start": 13080,
+    "end": 13120,
+    "quote": "make any further payment(s) of Grant Aid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 13153,
+    "end": 13158,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13198,
+    "end": 13286,
+    "quote": "repay to DAERA the full amount of Grant Aid made to the Applicant Organisation hereunder"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22"
+   ],
+   "deadlines": [
+    "l15",
+    "l16"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13757,
+    "end": 13780,
+    "quote": "will not be eligible to"
+   },
+   "action": {
+    "start": 13781,
+    "end": 13823,
+    "quote": "apply to any DAERA Schemes in future years"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 13952,
+    "end": 13956,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13957,
+    "end": 13998,
+    "quote": "be submitted with the claim for Grant Aid"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 14366,
+    "end": 14379,
+    "quote": "may result in"
+   },
+   "action": {
+    "start": 14380,
+    "end": 14404,
+    "quote": "non-payment of Grant Aid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 15009,
+    "end": 15029,
+    "quote": "are also required to"
+   },
+   "action": {
+    "start": 15030,
+    "end": 15119,
+    "quote": "comply with the equality duties as set out in Section 75 of the Northern Ireland Act 1998"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 15009,
+    "end": 15029,
+    "quote": "are also required to"
+   },
+   "action": {
+    "start": 15137,
+    "end": 15188,
+    "quote": "demonstrate to DAERA how these duties have been met"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 15229,
+    "end": 15233,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15234,
+    "end": 15246,
+    "quote": "inform DAERA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 15460,
+    "end": 15464,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15465,
+    "end": 15534,
+    "quote": "be reported to DAERA for full investigation and possible legal action"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The text does not say who reports.",
+   "found_by": "a"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 15939,
+    "end": 15943,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15944,
+    "end": 16015,
+    "quote": "be processed principally for the purpose for which it has been provided"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'DAERA and our delivery agents'; the delivery agents are loosely described, so the duty is DAERA's.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "trigger": {
+    "start": 16033,
+    "end": 16036,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16037,
+    "end": 16159,
+    "quote": "also use it for other legitimate purposes in line with the Data Protection Act 2018 and Freedom of Information legislation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The lines that follow are examples of the purposes.",
+   "found_by": "a"
+  },
+  {
+   "id": "n68",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16753,
+    "end": 16762,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 16808,
+    "end": 16876,
+    "quote": "transfer any of its rights or obligations under this Letter of Offer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 17003,
+    "end": 17007,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17008,
+    "end": 17098,
+    "quote": "consult with DAERA about any publicity or public announcements associated with the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": {
+    "start": 17106,
+    "end": 17127,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 17128,
+    "end": 17169,
+    "quote": "publicise details of financial assistance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 17261,
+    "end": 17267,
+    "quote": "should"
+   },
+   "action": {
+    "start": 17268,
+    "end": 17425,
+    "quote": "be included in any brochures, leaflets, advertisements, or any other publicity material produced by the Applicant Organisation in connection with the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 17734,
+    "end": 17739,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17740,
+    "end": 18171,
+    "quote": "comply with and, in the letting of any contract to which the Project relates, implement the provisions of all enactments, regulations, statutory provisions and any other laws applicable in Northern Ireland including, and without prejudice to the generality of the foregoing, those relating to equal opportunities, fair employment, health and safety and European Community legislation in existence during the lifetime of the project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18217,
+    "end": 18222,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18223,
+    "end": 18397,
+    "quote": "be party political in intention, use or presentation; or be likely to be perceived as discriminatory, for example, on grounds of religion, colour, race, gender, or disability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The negative is in 'No aspect'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 18432,
+    "end": 18443,
+    "quote": "is required"
+   },
+   "action": {
+    "start": 18475,
+    "end": 18581,
+    "quote": "participate fully in DAERA’s networking arrangements, most commonly by permitting visits to their Projects"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "right",
+   "trigger": {
+    "start": 18595,
+    "end": 18598,
+    "quote": "may"
+   },
+   "action": {
+    "start": 18599,
+    "end": 18885,
+    "quote": "make available to other Departments / Agencies, any information provided in this application to other Departments / Agencies, for legitimate purposes, including the prevention and detection of crime and in accordance with the Data Protection Act 2018 and Freedom of Information Act 2000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "right",
+   "trigger": {
+    "start": 18951,
+    "end": 18954,
+    "quote": "can"
+   },
+   "action": {
+    "start": 18955,
+    "end": 19006,
+    "quote": "withdraw their application for financial assistance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 19081,
+    "end": 19085,
+    "quote": "must"
+   },
+   "action": {
+    "start": 19086,
+    "end": 19113,
+    "quote": "be made in writing to DAERA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 19277,
+    "end": 19281,
+    "quote": "must"
+   },
+   "action": {
+    "start": 19282,
+    "end": 19360,
+    "quote": "repay any financial assistance already paid by DAERA in respect of the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Applies on a withdrawal under the sentence before.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "prohibition",
+   "trigger": {
+    "start": 19631,
+    "end": 19639,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 19640,
+    "end": 19653,
+    "quote": "be authorised"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29",
+    "x30"
+   ],
+   "note": "Either (a) or (b).",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1488,
+    "end": 1519,
+    "quote": "Annex 1 of your Letter of Offer"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1612,
+    "end": 1643,
+    "quote": "Annex 1 of your Letter of Offer"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 7240,
+    "end": 7271,
+    "quote": "Annex 1 of your Letter of Offer"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c6.7"
+   ],
+   "at": {
+    "start": 13403,
+    "end": 13417,
+    "quote": "this paragraph"
+   },
+   "note": "By the rule, the item it is in. The rights meant are those in the whole of clause 6.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c12.2"
+   ],
+   "at": {
+    "start": 19026,
+    "end": 19040,
+    "quote": "Condition 12.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4.7"
+   ],
+   "at": {
+    "start": 19546,
+    "end": 19559,
+    "quote": "Condition 4.7"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n9",
+   "at": {
+    "start": 4189,
+    "end": 4205,
+    "quote": "failure to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n10",
+   "at": {
+    "start": 4189,
+    "end": 4205,
+    "quote": "failure to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n23",
+   "norm": "n24",
+   "at": {
+    "start": 6041,
+    "end": 6065,
+    "quote": "received after this date"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n14",
+   "norm": "n24",
+   "at": {
+    "start": 6114,
+    "end": 6190,
+    "quote": "have not been received by your organisation and / or are not yet operational"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n31",
+   "norm": "n51",
+   "at": {
+    "start": 10814,
+    "end": 10874,
+    "quote": "any misuse or negligence in the use of the funds grant aided"
+   },
+   "note": "An indemnity for misuse; read as failing the duty to use the grant only for the Project.",
+   "found_by": "a"
+  },
+  {
+   "id": "q11",
+   "scope": "duty",
+   "duty": "n55",
+   "norm": "n52",
+   "at": {
+    "start": 10904,
+    "end": 10983,
+    "quote": "If any Grant Aided assets are sold, leased or changed from the purpose intended"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q12",
+   "scope": "duty",
+   "duty": "n56",
+   "norm": "n52",
+   "at": {
+    "start": 10904,
+    "end": 10983,
+    "quote": "If any Grant Aided assets are sold, leased or changed from the purpose intended"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n54",
+   "norm": "n52",
+   "at": {
+    "start": 10904,
+    "end": 10983,
+    "quote": "If any Grant Aided assets are sold, leased or changed from the purpose intended"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n57",
+   "at": {
+    "start": 11746,
+    "end": 11859,
+    "quote": "the Applicant Organisation fails to comply with any of the terms and conditions contained in this Letter of Offer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "norm": "n58",
+   "at": {
+    "start": 11746,
+    "end": 11859,
+    "quote": "the Applicant Organisation fails to comply with any of the terms and conditions contained in this Letter of Offer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n60",
+   "norm": "n61",
+   "at": {
+    "start": 14251,
+    "end": 14294,
+    "quote": "Failure to provide an End of Project Report"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n11",
+   "norm": "n61",
+   "at": {
+    "start": 14304,
+    "end": 14365,
+    "quote": "failure to demonstrate satisfactory completion of the project"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

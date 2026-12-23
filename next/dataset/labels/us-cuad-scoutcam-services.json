@@ -226,6 +226,7 @@
    "aliases": [
     "Maimon"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 106,
@@ -399,6 +400,7 @@
     "Company",
     "INTELLISENSE SOLUTIONS, INC."
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 133,

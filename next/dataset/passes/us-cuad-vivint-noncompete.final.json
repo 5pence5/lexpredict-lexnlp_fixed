@@ -54,7 +54,8 @@
    "at": "1|VIVINT SOLAR, INC.",
    "not_in": [
     "Vivint Solar Developer"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -68,7 +69,8 @@
    "at": "1|VIVINT, INC.",
    "not_in": [
     "Vivint Solar Developer"
-   ]
+   ],
+   "standing": "contracting"
   }
  ],
  "definitions": [

@@ -1,0 +1,4856 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-emerald-development",
+ "language": "en",
+ "title": "EmeraldHealthBioceuticalsInc 20200218 1-A EX1A-6 MAT CTRCT 11987205 EX1A-6 MAT CTRCT Development Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "research and development",
+ "split": "test",
+ "group": "cuad-emeraldhealthbioceuticalsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "f8472bc64b1f468b78c21ca5b25c62ef86336701da1629cd3d498971d6c97ae2",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "heading": "PREAMBLE",
+   "at": {
+    "start": 46,
+    "end": 493,
+    "quote": "ARTICLE 1 -- PREAMBLE This Consulting and Licensing Agreement (\"Agreement\") is entered into this 1st day of September 2016 (\"Effective Date\") by and between Emerald Health Sciences Inc. (\"EHS\"), Emerald Health Nutraceuticals Inc. (\"EHN\"), and Michael T. Murray, N.D. (\"Dr. Murray\"). This Agreement sets forth a description of those responsibilities of EHS, EHN, and Dr. Murray, of certain rights granted to EHS and EHN, and of certain other terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "heading": "RESPONSIBILITIES",
+   "at": {
+    "start": 495,
+    "end": 1954,
+    "quote": "ARTICLE 2 -- RESPONSIBILITIES 2.1 EHS and EHN shall bear all costs associated with the development, inventory, sales, and marketing of any product (\"Products\") which EHS or EHN sells. 2.2 EHS: During any Services Term (defined below), Dr. Murray shall provide the following ongoing services to EHS for the compensation set forth in Article 5: (a) Provide guidance and/or lead initiatives related to the development of pharmaceutical forms of the EHS cannabinoid portfolio including methods to enhance bioavailability or delivery of these compounds. (b) Provide guidance and/or lead initiatives related to the scientific or clinical validation of the pharmaceutical forms of the EHS cannabinoid portfolio. (c) Provide such other services related to the foregoing as EHS may reasonably request from time to time. 2.3 EHN: During any Services Term (defined below), Dr. Murray shall provide the following ongoing services to EHN for the compensation set forth in Article 5: (a) Provide advice and general assistance in EHN's business efforts primarily involving product development, but also including guidance on marketing, sales, and product education. (b) Dr. Murray will act as public and private advocate for EHN at appropriate opportunities, including mutually agreed upon EHN educational events, public relations opportunities, and marketing efforts. (c) Provide such other services related to the foregoing as EHN may reasonably request from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 525,
+    "end": 678,
+    "quote": "2.1 EHS and EHN shall bear all costs associated with the development, inventory, sales, and marketing of any product (\"Products\") which EHS or EHN sells."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "EHS",
+   "parent": "c2",
+   "at": {
+    "start": 679,
+    "end": 1305,
+    "quote": "2.2 EHS: During any Services Term (defined below), Dr. Murray shall provide the following ongoing services to EHS for the compensation set forth in Article 5: (a) Provide guidance and/or lead initiatives related to the development of pharmaceutical forms of the EHS cannabinoid portfolio including methods to enhance bioavailability or delivery of these compounds. (b) Provide guidance and/or lead initiatives related to the scientific or clinical validation of the pharmaceutical forms of the EHS cannabinoid portfolio. (c) Provide such other services related to the foregoing as EHS may reasonably request from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2a",
+   "label": "2.2(a)",
+   "parent": "c2.2",
+   "at": {
+    "start": 838,
+    "end": 1043,
+    "quote": "(a) Provide guidance and/or lead initiatives related to the development of pharmaceutical forms of the EHS cannabinoid portfolio including methods to enhance bioavailability or delivery of these compounds."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2b",
+   "label": "2.2(b)",
+   "parent": "c2.2",
+   "at": {
+    "start": 1044,
+    "end": 1199,
+    "quote": "(b) Provide guidance and/or lead initiatives related to the scientific or clinical validation of the pharmaceutical forms of the EHS cannabinoid portfolio."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2c",
+   "label": "2.2(c)",
+   "parent": "c2.2",
+   "at": {
+    "start": 1200,
+    "end": 1305,
+    "quote": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "EHN",
+   "parent": "c2",
+   "at": {
+    "start": 1306,
+    "end": 1954,
+    "quote": "2.3 EHN: During any Services Term (defined below), Dr. Murray shall provide the following ongoing services to EHN for the compensation set forth in Article 5: (a) Provide advice and general assistance in EHN's business efforts primarily involving product development, but also including guidance on marketing, sales, and product education. (b) Dr. Murray will act as public and private advocate for EHN at appropriate opportunities, including mutually agreed upon EHN educational events, public relations opportunities, and marketing efforts. (c) Provide such other services related to the foregoing as EHN may reasonably request from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3a",
+   "label": "2.3(a)",
+   "parent": "c2.3",
+   "at": {
+    "start": 1465,
+    "end": 1645,
+    "quote": "(a) Provide advice and general assistance in EHN's business efforts primarily involving product development, but also including guidance on marketing, sales, and product education."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3b",
+   "label": "2.3(b)",
+   "parent": "c2.3",
+   "at": {
+    "start": 1646,
+    "end": 1848,
+    "quote": "(b) Dr. Murray will act as public and private advocate for EHN at appropriate opportunities, including mutually agreed upon EHN educational events, public relations opportunities, and marketing efforts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3c",
+   "label": "2.3(c)",
+   "parent": "c2.3",
+   "at": {
+    "start": 1849,
+    "end": 1954,
+    "quote": "(c) Provide such other services related to the foregoing as EHN may reasonably request from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "heading": "DEFINITION OF SCOPE",
+   "at": {
+    "start": 1956,
+    "end": 2583,
+    "quote": "ARTICLE 3 -- DEFINITION OF SCOPE 3.1 Licensing rights. EHS and EHN agree that they shall not use Dr. Murray's name or likeness on its products or product marketing materials unless specifically approved by Dr. Murray by written acknowledgement including emails and facsimile transmissions of his approval. 3.2 Exclusivity. Dr. Murray shall not directly assist in the development of any product competitive to products developed by EHS or EHN. 3.3 Additional Services. Compensation for any other mutually agreed upon project that is outside the scope of this Agreement will be negotiated and mutually agreed upon by the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "Licensing rights",
+   "parent": "c3",
+   "at": {
+    "start": 1989,
+    "end": 2261,
+    "quote": "3.1 Licensing rights. EHS and EHN agree that they shall not use Dr. Murray's name or likeness on its products or product marketing materials unless specifically approved by Dr. Murray by written acknowledgement including emails and facsimile transmissions of his approval."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "Exclusivity",
+   "parent": "c3",
+   "at": {
+    "start": 2262,
+    "end": 2398,
+    "quote": "3.2 Exclusivity. Dr. Murray shall not directly assist in the development of any product competitive to products developed by EHS or EHN."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "Additional Services",
+   "parent": "c3",
+   "at": {
+    "start": 2399,
+    "end": 2583,
+    "quote": "3.3 Additional Services. Compensation for any other mutually agreed upon project that is outside the scope of this Agreement will be negotiated and mutually agreed upon by the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "heading": "PROPERTY RIGHTS",
+   "at": {
+    "start": 2585,
+    "end": 3231,
+    "quote": "ARTICLE 4 -- PROPERTY RIGHTS 4.1 EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s); provided, however, that EHS and EHN shall not have any rights in or to Dr. Murray's name or likeness except as expressly granted in writing herein or via electronic transmission by Dr. Murray. Neither shall Dr. Murray have any rights or interest whatsoever in any intellectual property, trademarks, trade names, service marks, or other names or marks owned or used by EHS.\n\n1\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 2614,
+    "end": 3231,
+    "quote": "4.1 EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s); provided, however, that EHS and EHN shall not have any rights in or to Dr. Murray's name or likeness except as expressly granted in writing herein or via electronic transmission by Dr. Murray. Neither shall Dr. Murray have any rights or interest whatsoever in any intellectual property, trademarks, trade names, service marks, or other names or marks owned or used by EHS.\n\n1\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "heading": "COMPENSATION",
+   "at": {
+    "start": 3237,
+    "end": 6190,
+    "quote": "ARTICLE 5 -- COMPENSATION 5.1 Payment for Services. EHN will pay Dr. Murray $8,333 per month at the end of each month during the first twelve months that this agreement is in effect. 5.2 Options. Upon execution of this Agreement and on each anniversary date of this Agreement for as long as this Agreement is active, EHS will grant Dr. Murray options to purchase 25,000 shares of EHS common stock at their then fair market value (the \"Options\"). The Options will vest immediately on the date of grant. 5.3 Royalty/Commission Payments. Dr. Murray will receive an annual royalty on net sales (defined as gross sales minus returns) for any products (the \"Dr. Murray Products\") developed by Dr. Murray for EHN for as long as the Dr. Murray Products are being sold. The Dr. Murray Products will be listed on Schedule A attached hereto as they are developed and added to product portfolio. During each year of this agreement, Dr. Murray will be paid no later than the 30st day of January based on the cumulative Net Sales of the Dr. Murray Products for the preceding 12 months based upon the following scale:\n\nNet Sales per 12 Months Royalty $2,000,001 to $3,500,000 $150,000 $3,500,001 to $5,000,000 $250,000 $5,000,001 to $10,000,000 $350,000 $10,000,001 to $25,000,000 $500,000 $25,000,001 to $50,000,000 $1,000,000 $50,000,001 to $75,000,000 $1,500,000 $75,000,001 to $100,000,000 $2,000,000 Greater than $100,000,000 $2,500,000\n\n5.4 Ownership in EHN. Upon execution of this agreement, EHN will issue to Dr. Murray sufficient shares to represent a 5% equity ownership in EHN. 5.5 Expenses and Travel. Any pre-approved expenses incurred by Dr. Murray on behalf of EHS or EHN during any Services Term will be reimbursed, including but not limited to travel expenses incurred for air travel, car rental, hotels and meals, subject to prior approval in each case. EHS or EHN agrees to reimburse Dr. Murray for all reasonable expenses (air travel, hotel, car rental, meals, materials, etc.) relating to EHS or EHN directed activities, subject to prior approval in each case. 5.6 Withholdings and Taxes. Dr. Murray shall be responsible for all federal or state withholdings and taxes, and shall indemnify EHS or EHN for any actions brought against EHS or EHN with respect thereto. 5.7 Instructions for Payment. All payments due and payable to Dr. Murray hereunder shall be paid to:\n\nMichael T. Murray, N.D. [intentionally omitted] Or via electronic transfer as directed by Dr. Murray\n\n2\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020\n\n\n\n\n\n5.8. EHS or EHN Benefits. Dr. Murray and Dr. Murray acknowledge and agree and it is the intent of the parties hereto that except as set forth in Section 5, neither Dr. Murray nor any employees or contractors of Dr. Murray receive any EHS-sponsored benefits, either as a consultant or employee. Such benefits include, but are not limited to, paid vacation, sick leave, medical insurance, and 401(k) participation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "heading": "Payment for Services",
+   "parent": "c5",
+   "at": {
+    "start": 3263,
+    "end": 3419,
+    "quote": "5.1 Payment for Services. EHN will pay Dr. Murray $8,333 per month at the end of each month during the first twelve months that this agreement is in effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "heading": "Options",
+   "parent": "c5",
+   "at": {
+    "start": 3420,
+    "end": 3738,
+    "quote": "5.2 Options. Upon execution of this Agreement and on each anniversary date of this Agreement for as long as this Agreement is active, EHS will grant Dr. Murray options to purchase 25,000 shares of EHS common stock at their then fair market value (the \"Options\"). The Options will vest immediately on the date of grant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "heading": "Royalty/Commission Payments",
+   "parent": "c5",
+   "at": {
+    "start": 3739,
+    "end": 4663,
+    "quote": "5.3 Royalty/Commission Payments. Dr. Murray will receive an annual royalty on net sales (defined as gross sales minus returns) for any products (the \"Dr. Murray Products\") developed by Dr. Murray for EHN for as long as the Dr. Murray Products are being sold. The Dr. Murray Products will be listed on Schedule A attached hereto as they are developed and added to product portfolio. During each year of this agreement, Dr. Murray will be paid no later than the 30st day of January based on the cumulative Net Sales of the Dr. Murray Products for the preceding 12 months based upon the following scale:\n\nNet Sales per 12 Months Royalty $2,000,001 to $3,500,000 $150,000 $3,500,001 to $5,000,000 $250,000 $5,000,001 to $10,000,000 $350,000 $10,000,001 to $25,000,000 $500,000 $25,000,001 to $50,000,000 $1,000,000 $50,000,001 to $75,000,000 $1,500,000 $75,000,001 to $100,000,000 $2,000,000 Greater than $100,000,000 $2,500,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "heading": "Ownership in EHN",
+   "parent": "c5",
+   "at": {
+    "start": 4665,
+    "end": 4810,
+    "quote": "5.4 Ownership in EHN. Upon execution of this agreement, EHN will issue to Dr. Murray sufficient shares to represent a 5% equity ownership in EHN."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "heading": "Expenses and Travel",
+   "parent": "c5",
+   "at": {
+    "start": 4811,
+    "end": 5303,
+    "quote": "5.5 Expenses and Travel. Any pre-approved expenses incurred by Dr. Murray on behalf of EHS or EHN during any Services Term will be reimbursed, including but not limited to travel expenses incurred for air travel, car rental, hotels and meals, subject to prior approval in each case. EHS or EHN agrees to reimburse Dr. Murray for all reasonable expenses (air travel, hotel, car rental, meals, materials, etc.) relating to EHS or EHN directed activities, subject to prior approval in each case."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "heading": "Withholdings and Taxes",
+   "parent": "c5",
+   "at": {
+    "start": 5304,
+    "end": 5508,
+    "quote": "5.6 Withholdings and Taxes. Dr. Murray shall be responsible for all federal or state withholdings and taxes, and shall indemnify EHS or EHN for any actions brought against EHS or EHN with respect thereto."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "heading": "Instructions for Payment",
+   "parent": "c5",
+   "at": {
+    "start": 5509,
+    "end": 5772,
+    "quote": "5.7 Instructions for Payment. All payments due and payable to Dr. Murray hereunder shall be paid to:\n\nMichael T. Murray, N.D. [intentionally omitted] Or via electronic transfer as directed by Dr. Murray\n\n2\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "heading": "EHS or EHN Benefits",
+   "parent": "c5",
+   "at": {
+    "start": 5778,
+    "end": 6190,
+    "quote": "5.8. EHS or EHN Benefits. Dr. Murray and Dr. Murray acknowledge and agree and it is the intent of the parties hereto that except as set forth in Section 5, neither Dr. Murray nor any employees or contractors of Dr. Murray receive any EHS-sponsored benefits, either as a consultant or employee. Such benefits include, but are not limited to, paid vacation, sick leave, medical insurance, and 401(k) participation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "heading": "TERM and TERMINATION of AGREEMENT",
+   "at": {
+    "start": 6192,
+    "end": 8509,
+    "quote": "ARTICLE 6 - TERM and TERMINATION of AGREEMENT 6.1 Term. This Agreement shall become effective as of the Effective Date and shall remain in effect as follows. (a) Dr. Murray's obligations set out herein shall be performed from the Effective Date until December 31, 2018 (the initial \"Services Term\"). The Services Term of this Agreement shall be automatically renewed for successive two-year terms thereafter unless written notice is given by either party to the other, indicating that party's intention not to renew the Services Term of this Agreement, at least ninety (90) days prior to the end of the initial Services Term or any renewed Services Term. (b) Except as otherwise stated herein as pertaining only to a Services Term, this Agreement shall remain in effect for ten years, unless terminated in accordance with Sections 6.1 (a) or 6.2(b). For the avoidance of doubt, it is the intent of the parties that subject to the terms and conditions set forth herein, the royalty payments set out above shall continue in perpetuity for as long as the Dr. Murray Products are being sold. 6.2 Termination EHS or EHN, on the one hand, and Dr. Murray, on the other, may terminate any Services Term of this Agreement by delivering 60 days written notice to the other party. Notwithstanding the foregoing, EHS or EHN may immediately terminate the Services Term without notice should Dr. Murray be in breach of this Agreement. 6.3 Effect of Termination. (a) If a Services Term is terminated or expires but this Agreement is not otherwise terminated in accordance with Section 6.2, all other rights and obligations shall remain in effect following the termination or expiration of the Services Term. These include without limitation Sections 2.1, 3.1, 3.2, 4.1, 5.2, 5.3, 7, 8 and 9. (b) If this Agreement is termination in accordance with Section 6.2 by Dr. Murray, all of the rights and obligations hereunder shall cease and be of no further force or effect, except that Sections 4, 5 (to the extent obligations have accrued prior to termination), 7, 8 and 9 shall survive. (c) If this Agreement is termination in accordance with Section 6.2 by EHS or EHN, all of the rights and obligations hereunder shall cease and be of no further force or effect, except that Sections 2.1, 3.1, 3.2, 4.1, 5.3, 7, 8 and 9 shall survive."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "heading": "Term",
+   "parent": "c6",
+   "at": {
+    "start": 6238,
+    "end": 7279,
+    "quote": "6.1 Term. This Agreement shall become effective as of the Effective Date and shall remain in effect as follows. (a) Dr. Murray's obligations set out herein shall be performed from the Effective Date until December 31, 2018 (the initial \"Services Term\"). The Services Term of this Agreement shall be automatically renewed for successive two-year terms thereafter unless written notice is given by either party to the other, indicating that party's intention not to renew the Services Term of this Agreement, at least ninety (90) days prior to the end of the initial Services Term or any renewed Services Term. (b) Except as otherwise stated herein as pertaining only to a Services Term, this Agreement shall remain in effect for ten years, unless terminated in accordance with Sections 6.1 (a) or 6.2(b). For the avoidance of doubt, it is the intent of the parties that subject to the terms and conditions set forth herein, the royalty payments set out above shall continue in perpetuity for as long as the Dr. Murray Products are being sold."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1a",
+   "label": "6.1(a)",
+   "parent": "c6.1",
+   "at": {
+    "start": 6350,
+    "end": 6846,
+    "quote": "(a) Dr. Murray's obligations set out herein shall be performed from the Effective Date until December 31, 2018 (the initial \"Services Term\"). The Services Term of this Agreement shall be automatically renewed for successive two-year terms thereafter unless written notice is given by either party to the other, indicating that party's intention not to renew the Services Term of this Agreement, at least ninety (90) days prior to the end of the initial Services Term or any renewed Services Term."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1b",
+   "label": "6.1(b)",
+   "parent": "c6.1",
+   "at": {
+    "start": 6847,
+    "end": 7279,
+    "quote": "(b) Except as otherwise stated herein as pertaining only to a Services Term, this Agreement shall remain in effect for ten years, unless terminated in accordance with Sections 6.1 (a) or 6.2(b). For the avoidance of doubt, it is the intent of the parties that subject to the terms and conditions set forth herein, the royalty payments set out above shall continue in perpetuity for as long as the Dr. Murray Products are being sold."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "heading": "Termination",
+   "parent": "c6",
+   "at": {
+    "start": 7280,
+    "end": 7612,
+    "quote": "6.2 Termination EHS or EHN, on the one hand, and Dr. Murray, on the other, may terminate any Services Term of this Agreement by delivering 60 days written notice to the other party. Notwithstanding the foregoing, EHS or EHN may immediately terminate the Services Term without notice should Dr. Murray be in breach of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "heading": "Effect of Termination",
+   "parent": "c6",
+   "at": {
+    "start": 7613,
+    "end": 8509,
+    "quote": "6.3 Effect of Termination. (a) If a Services Term is terminated or expires but this Agreement is not otherwise terminated in accordance with Section 6.2, all other rights and obligations shall remain in effect following the termination or expiration of the Services Term. These include without limitation Sections 2.1, 3.1, 3.2, 4.1, 5.2, 5.3, 7, 8 and 9. (b) If this Agreement is termination in accordance with Section 6.2 by Dr. Murray, all of the rights and obligations hereunder shall cease and be of no further force or effect, except that Sections 4, 5 (to the extent obligations have accrued prior to termination), 7, 8 and 9 shall survive. (c) If this Agreement is termination in accordance with Section 6.2 by EHS or EHN, all of the rights and obligations hereunder shall cease and be of no further force or effect, except that Sections 2.1, 3.1, 3.2, 4.1, 5.3, 7, 8 and 9 shall survive."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3a",
+   "label": "6.3(a)",
+   "parent": "c6.3",
+   "at": {
+    "start": 7640,
+    "end": 7968,
+    "quote": "(a) If a Services Term is terminated or expires but this Agreement is not otherwise terminated in accordance with Section 6.2, all other rights and obligations shall remain in effect following the termination or expiration of the Services Term. These include without limitation Sections 2.1, 3.1, 3.2, 4.1, 5.2, 5.3, 7, 8 and 9."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3b",
+   "label": "6.3(b)",
+   "parent": "c6.3",
+   "at": {
+    "start": 7969,
+    "end": 8260,
+    "quote": "(b) If this Agreement is termination in accordance with Section 6.2 by Dr. Murray, all of the rights and obligations hereunder shall cease and be of no further force or effect, except that Sections 4, 5 (to the extent obligations have accrued prior to termination), 7, 8 and 9 shall survive."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3c",
+   "label": "6.3(c)",
+   "parent": "c6.3",
+   "at": {
+    "start": 8261,
+    "end": 8509,
+    "quote": "(c) If this Agreement is termination in accordance with Section 6.2 by EHS or EHN, all of the rights and obligations hereunder shall cease and be of no further force or effect, except that Sections 2.1, 3.1, 3.2, 4.1, 5.3, 7, 8 and 9 shall survive."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "heading": "CONFIDENTIAL INFORMATION",
+   "at": {
+    "start": 8511,
+    "end": 10332,
+    "quote": "ARTICLE 7 -CONFIDENTIAL INFORMATION Neither EHS, EHN nor Dr. Murray shall disclose to any third parties, except as required by law, at any time during or subsequent to the term of this Agreement, any Confidential Information. \"Confidential Information: includes proprietary information, technical data, trade secrets or know-how, including, but not limited to, the terms and conditions of this Agreement, research, product plans, products, services, suppliers, customer lists and customers, prices and costs, markets, inventions, technology, formulas, specifications, designs, drawings, marketing, licenses, finances, budgets and other business information. Confidential information does not include information that (i) is or becomes generally known to the public, through no wrongful act of the receiving party; (ii) is lawfully obtained by the receiving party from a third party which has no obligation to maintain the information as confidential; (iii) was known prior to its disclosure to the receiving party without any obligation to keep it confidential as evidenced by tangible records kept by the receiving party\n\n3\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020\n\n\n\n\n\nin the ordinary course of its business; (iv) is independently developed by the receiving party without reference to the disclosing party's Confidential Information; or (v) is the subject of a written agreement whereby the disclosing party consents to the use or disclosure of such Confidential Information. If the disclosure of any such confidential information by EHS or Dr. Murray to any third party is required in order to carry out the purpose and intent of this Agreement, then EHS and Dr. Murray shall cause such third party to enter into a non-disclosure Agreement with EHS and/or Dr. Murray as a condition to such disclosure."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7i",
+   "label": "7(i)",
+   "parent": "c7",
+   "at": {
+    "start": 9228,
+    "end": 9324,
+    "quote": "(i) is or becomes generally known to the public, through no wrongful act of the receiving party;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7ii",
+   "label": "7(ii)",
+   "parent": "c7",
+   "at": {
+    "start": 9325,
+    "end": 9461,
+    "quote": "(ii) is lawfully obtained by the receiving party from a third party which has no obligation to maintain the information as confidential;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7iii",
+   "label": "7(iii)",
+   "parent": "c7",
+   "at": {
+    "start": 9462,
+    "end": 9738,
+    "quote": "(iii) was known prior to its disclosure to the receiving party without any obligation to keep it confidential as evidenced by tangible records kept by the receiving party\n\n3\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020\n\n\n\n\n\nin the ordinary course of its business;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7iv",
+   "label": "7(iv)",
+   "parent": "c7",
+   "at": {
+    "start": 9739,
+    "end": 9866,
+    "quote": "(iv) is independently developed by the receiving party without reference to the disclosing party's Confidential Information; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7v",
+   "label": "7(v)",
+   "parent": "c7",
+   "at": {
+    "start": 9867,
+    "end": 10332,
+    "quote": "(v) is the subject of a written agreement whereby the disclosing party consents to the use or disclosure of such Confidential Information. If the disclosure of any such confidential information by EHS or Dr. Murray to any third party is required in order to carry out the purpose and intent of this Agreement, then EHS and Dr. Murray shall cause such third party to enter into a non-disclosure Agreement with EHS and/or Dr. Murray as a condition to such disclosure."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "Article 8",
+   "heading": "NOTICES",
+   "at": {
+    "start": 10334,
+    "end": 11175,
+    "quote": "ARTICLE 8 -- NOTICES All notices, communications, payments or other correspondence required to be given or made under this Agreement shall be in writing and shall be deemed received (a) on the same day if delivered in person, courier service, confirmed e-mail delivery, or facsimile transmission, (b) on the next day if delivered by next day Federal Express, UPS, or other reputable overnight carrier, or (c) within three (3) days if delivered by mail. All notices shall be given to the parties at the following addresses, or such other addresses as may be the subject of a notice given hereunder:\n\nEmerald Health Sciences Inc. Dr. Avtar Dhillon XXXXXXXXXXXXXX\n\nEmerald Health Nutraceuticals Inc. Dr. Gaetano Morello XXXXXXXXXXXXXXX\n\nMichael T. Murray, N.D. XXXX XX XXXXXXXXX XXXXX Paradise Valley, AZ 85253 XXXXX XXXXXXXX Fax XXXXX XXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 10516,
+    "end": 10630,
+    "quote": "(a) on the same day if delivered in person, courier service, confirmed e-mail delivery, or facsimile transmission,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 10631,
+    "end": 10738,
+    "quote": "(b) on the next day if delivered by next day Federal Express, UPS, or other reputable overnight carrier, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 10739,
+    "end": 11175,
+    "quote": "(c) within three (3) days if delivered by mail. All notices shall be given to the parties at the following addresses, or such other addresses as may be the subject of a notice given hereunder:\n\nEmerald Health Sciences Inc. Dr. Avtar Dhillon XXXXXXXXXXXXXX\n\nEmerald Health Nutraceuticals Inc. Dr. Gaetano Morello XXXXXXXXXXXXXXX\n\nMichael T. Murray, N.D. XXXX XX XXXXXXXXX XXXXX Paradise Valley, AZ 85253 XXXXX XXXXXXXX Fax XXXXX XXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "Article 9",
+   "heading": "GENERAL LEGAL MATTERS",
+   "at": {
+    "start": 11177,
+    "end": 15997,
+    "quote": "ARTICLE 9 - GENERAL LEGAL MATTERS (1) Governing Law, Venue, Amendments and Merger: This Agreement shall be governed by and construed and enforced in accordance with the laws of the State of Arizona without regard to conflict of law principles, may not be amended except by a writing signed by both parties, and shall supersede any and all prior discussions and writings between the parties concerning the subject matter. The parties hereby unconditionally consent to the federal courts located in Arizona as the venue in any action arising out of or relating to this Agreement.\n\n(2) Waiver: No waiver by either party of a right on any one occasion shall constitute a waiver of such right on another occasion, and all such claimed waivers must be in writing signed by the party against whom the waiver is claimed.\n\n(3) Enforceability of Clauses: If any provision of this Agreement violates any law or is unenforceable for any other reason, it shall be severed from this Agreement without affecting the rest of the Agreement.\n\n(4) Consent Required: Neither party is the agent or franchisee of the other party, and neither party, under any circumstances, may bind the other party to any agreement or obligation to any third person without the written consent of the party being bound.\n\n4\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020\n\n\n\n\n\nIn all matters relating to thisAgreement, both parties shall be acting solely as independent contractors and shall be solely responsible for the acts of their respective employees, contractors and agents. Employees, agents and contractors of one party shall not be considered employees, agents or contractors of the other party. Any consent or approval by a party to this Agreement shall be made only by a duly authorized officer of that party.\n\n(5) Warranty of Authority: Each party represents and warrants that it has the full right and authority to enter into this Agreement without violating the rights of any third party or violating any applicable law or court order.\n\n(6) Disputes: The parties shall first attempt to resolve any dispute related to this Agreement in an amicable manner by mediation conducted in Phoenix, Arizona. The mediation shall take place no more than sixty (60) days after written notice from the party requesting such mediation. Any disputes remaining unresolved after mediation shall be settled by binding arbitration conducted in Phoenix, Arizona under the Commercial Arbitration Rules of the American Arbitration Association (AAA). Notwithstanding the foregoing, (i) the AAA shall not mediate or arbitrate the dispute, and the parties shall agree upon a mediator and arbitrator, if necessary, but if the parties cannot agree upon such mediator or arbitrator, Judicial Dispute Resolution of Phoenix, AZ shall select one of its mediators/arbitrators to serve pursuant to this Agreement, and (ii) either party may apply to any court of competent jurisdiction in Maricopa County, Arizona for such equitable, extraordinary or injunctive relief as may be necessary to enforce the respective rights of the parties under this Agreement. The prevailing party in arbitration or litigation shall be entitled to recover its costs and reasonable attorney's fees and expenses, as determined by the arbitrator or judge, as applicable.\n\n(7) Entire Agreement: This Agreement contains the entire agreement of the parties.\n\n(8) Force Majeure: A party shall not be responsible for any failure to timely perform due to a \"Force Majeure\" event, which is an event that is beyond the reasonable control of a party and not reasonably foreseeable with the exercise of reasonable care, nor avoidable through the payment of nonmaterial additional sums (nor due the negligence, inattention, misconduct or inexperience of the affected party). In such event, the party affected shall give prompt written notice to the other party of the cause and shall take whatever reasonable steps are necessary to relieve the effect of such cause as rapidly as possible.\n\n(9) Counterparts: This Agreement may be executed in any number of counterparts, each of which shall be an original, but all of which together shall be deemed to constitute one instrument.\n\n(10) Electronic Means: Delivery of an executed copy of this Agreement by electronic facsimile transmission or other means of electronic communication capable of providing a printed copy will be deemed to be execution and delivery of this Agreement as of the Effective Date. A confirming copy of the same shall be sent by mail to the above address\n\n(11) Assignment: Dr. Murray has unique qualifications to provide the services contemplated herein, and shall not assign any of its or his rights or obligations to any other person or entity without EHS's written consent, which may be withheld or granted in EHS's discretion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9(1)",
+   "heading": "Governing Law, Venue, Amendments and Merger",
+   "parent": "c9",
+   "at": {
+    "start": 11211,
+    "end": 11754,
+    "quote": "(1) Governing Law, Venue, Amendments and Merger: This Agreement shall be governed by and construed and enforced in accordance with the laws of the State of Arizona without regard to conflict of law principles, may not be amended except by a writing signed by both parties, and shall supersede any and all prior discussions and writings between the parties concerning the subject matter. The parties hereby unconditionally consent to the federal courts located in Arizona as the venue in any action arising out of or relating to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9(2)",
+   "heading": "Waiver",
+   "parent": "c9",
+   "at": {
+    "start": 11756,
+    "end": 11989,
+    "quote": "(2) Waiver: No waiver by either party of a right on any one occasion shall constitute a waiver of such right on another occasion, and all such claimed waivers must be in writing signed by the party against whom the waiver is claimed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.3",
+   "label": "9(3)",
+   "heading": "Enforceability of Clauses",
+   "parent": "c9",
+   "at": {
+    "start": 11991,
+    "end": 12200,
+    "quote": "(3) Enforceability of Clauses: If any provision of this Agreement violates any law or is unenforceable for any other reason, it shall be severed from this Agreement without affecting the rest of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.4",
+   "label": "9(4)",
+   "heading": "Consent Required",
+   "parent": "c9",
+   "at": {
+    "start": 12202,
+    "end": 12969,
+    "quote": "(4) Consent Required: Neither party is the agent or franchisee of the other party, and neither party, under any circumstances, may bind the other party to any agreement or obligation to any third person without the written consent of the party being bound.\n\n4\n\nSource: EMERALD HEALTH BIOCEUTICALS INC., 1-A, 2/18/2020\n\n\n\n\n\nIn all matters relating to thisAgreement, both parties shall be acting solely as independent contractors and shall be solely responsible for the acts of their respective employees, contractors and agents. Employees, agents and contractors of one party shall not be considered employees, agents or contractors of the other party. Any consent or approval by a party to this Agreement shall be made only by a duly authorized officer of that party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.5",
+   "label": "9(5)",
+   "heading": "Warranty of Authority",
+   "parent": "c9",
+   "at": {
+    "start": 12971,
+    "end": 13198,
+    "quote": "(5) Warranty of Authority: Each party represents and warrants that it has the full right and authority to enter into this Agreement without violating the rights of any third party or violating any applicable law or court order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.6",
+   "label": "9(6)",
+   "heading": "Disputes",
+   "parent": "c9",
+   "at": {
+    "start": 13200,
+    "end": 14477,
+    "quote": "(6) Disputes: The parties shall first attempt to resolve any dispute related to this Agreement in an amicable manner by mediation conducted in Phoenix, Arizona. The mediation shall take place no more than sixty (60) days after written notice from the party requesting such mediation. Any disputes remaining unresolved after mediation shall be settled by binding arbitration conducted in Phoenix, Arizona under the Commercial Arbitration Rules of the American Arbitration Association (AAA). Notwithstanding the foregoing, (i) the AAA shall not mediate or arbitrate the dispute, and the parties shall agree upon a mediator and arbitrator, if necessary, but if the parties cannot agree upon such mediator or arbitrator, Judicial Dispute Resolution of Phoenix, AZ shall select one of its mediators/arbitrators to serve pursuant to this Agreement, and (ii) either party may apply to any court of competent jurisdiction in Maricopa County, Arizona for such equitable, extraordinary or injunctive relief as may be necessary to enforce the respective rights of the parties under this Agreement. The prevailing party in arbitration or litigation shall be entitled to recover its costs and reasonable attorney's fees and expenses, as determined by the arbitrator or judge, as applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.6i",
+   "label": "9(6)(i)",
+   "parent": "c9.6",
+   "at": {
+    "start": 13721,
+    "end": 14046,
+    "quote": "(i) the AAA shall not mediate or arbitrate the dispute, and the parties shall agree upon a mediator and arbitrator, if necessary, but if the parties cannot agree upon such mediator or arbitrator, Judicial Dispute Resolution of Phoenix, AZ shall select one of its mediators/arbitrators to serve pursuant to this Agreement, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.6ii",
+   "label": "9(6)(ii)",
+   "parent": "c9.6",
+   "at": {
+    "start": 14047,
+    "end": 14477,
+    "quote": "(ii) either party may apply to any court of competent jurisdiction in Maricopa County, Arizona for such equitable, extraordinary or injunctive relief as may be necessary to enforce the respective rights of the parties under this Agreement. The prevailing party in arbitration or litigation shall be entitled to recover its costs and reasonable attorney's fees and expenses, as determined by the arbitrator or judge, as applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.7",
+   "label": "9(7)",
+   "heading": "Entire Agreement",
+   "parent": "c9",
+   "at": {
+    "start": 14479,
+    "end": 14561,
+    "quote": "(7) Entire Agreement: This Agreement contains the entire agreement of the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.8",
+   "label": "9(8)",
+   "heading": "Force Majeure",
+   "parent": "c9",
+   "at": {
+    "start": 14563,
+    "end": 15184,
+    "quote": "(8) Force Majeure: A party shall not be responsible for any failure to timely perform due to a \"Force Majeure\" event, which is an event that is beyond the reasonable control of a party and not reasonably foreseeable with the exercise of reasonable care, nor avoidable through the payment of nonmaterial additional sums (nor due the negligence, inattention, misconduct or inexperience of the affected party). In such event, the party affected shall give prompt written notice to the other party of the cause and shall take whatever reasonable steps are necessary to relieve the effect of such cause as rapidly as possible."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.9",
+   "label": "9(9)",
+   "heading": "Counterparts",
+   "parent": "c9",
+   "at": {
+    "start": 15186,
+    "end": 15373,
+    "quote": "(9) Counterparts: This Agreement may be executed in any number of counterparts, each of which shall be an original, but all of which together shall be deemed to constitute one instrument."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.10",
+   "label": "9(10)",
+   "heading": "Electronic Means",
+   "parent": "c9",
+   "at": {
+    "start": 15375,
+    "end": 15721,
+    "quote": "(10) Electronic Means: Delivery of an executed copy of this Agreement by electronic facsimile transmission or other means of electronic communication capable of providing a printed copy will be deemed to be execution and delivery of this Agreement as of the Effective Date. A confirming copy of the same shall be sent by mail to the above address"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.11",
+   "label": "9(11)",
+   "heading": "Assignment",
+   "parent": "c9",
+   "at": {
+    "start": 15723,
+    "end": 15997,
+    "quote": "(11) Assignment: Dr. Murray has unique qualifications to provide the services contemplated herein, and shall not assign any of its or his rights or obligations to any other person or entity without EHS's written consent, which may be withheld or granted in EHS's discretion."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Emerald Health Sciences Inc.",
+   "kind": "company",
+   "role": "EHS",
+   "aliases": [
+    "EHS"
+   ],
+   "at": {
+    "start": 203,
+    "end": 231,
+    "quote": "Emerald Health Sciences Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 203,
+     "end": 231,
+     "quote": "Emerald Health Sciences Inc."
+    },
+    {
+     "start": 234,
+     "end": 237,
+     "quote": "EHS"
+    },
+    {
+     "start": 398,
+     "end": 401,
+     "quote": "EHS"
+    },
+    {
+     "start": 453,
+     "end": 456,
+     "quote": "EHS"
+    },
+    {
+     "start": 529,
+     "end": 532,
+     "quote": "EHS"
+    },
+    {
+     "start": 661,
+     "end": 664,
+     "quote": "EHS"
+    },
+    {
+     "start": 683,
+     "end": 686,
+     "quote": "EHS"
+    },
+    {
+     "start": 789,
+     "end": 792,
+     "quote": "EHS"
+    },
+    {
+     "start": 941,
+     "end": 944,
+     "quote": "EHS"
+    },
+    {
+     "start": 1173,
+     "end": 1176,
+     "quote": "EHS"
+    },
+    {
+     "start": 1260,
+     "end": 1263,
+     "quote": "EHS"
+    },
+    {
+     "start": 2011,
+     "end": 2014,
+     "quote": "EHS"
+    },
+    {
+     "start": 2387,
+     "end": 2390,
+     "quote": "EHS"
+    },
+    {
+     "start": 2618,
+     "end": 2621,
+     "quote": "EHS"
+    },
+    {
+     "start": 2822,
+     "end": 2825,
+     "quote": "EHS"
+    },
+    {
+     "start": 3166,
+     "end": 3169,
+     "quote": "EHS"
+    },
+    {
+     "start": 3554,
+     "end": 3557,
+     "quote": "EHS"
+    },
+    {
+     "start": 3617,
+     "end": 3620,
+     "quote": "EHS"
+    },
+    {
+     "start": 4898,
+     "end": 4901,
+     "quote": "EHS"
+    },
+    {
+     "start": 5094,
+     "end": 5097,
+     "quote": "EHS"
+    },
+    {
+     "start": 5232,
+     "end": 5235,
+     "quote": "EHS"
+    },
+    {
+     "start": 5433,
+     "end": 5436,
+     "quote": "EHS"
+    },
+    {
+     "start": 5476,
+     "end": 5479,
+     "quote": "EHS"
+    },
+    {
+     "start": 5783,
+     "end": 5786,
+     "quote": "EHS"
+    },
+    {
+     "start": 6012,
+     "end": 6015,
+     "quote": "EHS"
+    },
+    {
+     "start": 7296,
+     "end": 7299,
+     "quote": "EHS"
+    },
+    {
+     "start": 7493,
+     "end": 7496,
+     "quote": "EHS"
+    },
+    {
+     "start": 8332,
+     "end": 8335,
+     "quote": "EHS"
+    },
+    {
+     "start": 8555,
+     "end": 8558,
+     "quote": "EHS"
+    },
+    {
+     "start": 10064,
+     "end": 10067,
+     "quote": "EHS"
+    },
+    {
+     "start": 10182,
+     "end": 10185,
+     "quote": "EHS"
+    },
+    {
+     "start": 10276,
+     "end": 10279,
+     "quote": "EHS"
+    },
+    {
+     "start": 10933,
+     "end": 10961,
+     "quote": "Emerald Health Sciences Inc."
+    },
+    {
+     "start": 15921,
+     "end": 15924,
+     "quote": "EHS"
+    },
+    {
+     "start": 15980,
+     "end": 15983,
+     "quote": "EHS"
+    },
+    {
+     "start": 16241,
+     "end": 16269,
+     "quote": "Emerald Health Sciences Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Emerald Health Nutraceuticals Inc.",
+   "kind": "company",
+   "role": "EHN",
+   "aliases": [
+    "EHN"
+   ],
+   "at": {
+    "start": 241,
+    "end": 275,
+    "quote": "Emerald Health Nutraceuticals Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 241,
+     "end": 275,
+     "quote": "Emerald Health Nutraceuticals Inc."
+    },
+    {
+     "start": 278,
+     "end": 281,
+     "quote": "EHN"
+    },
+    {
+     "start": 403,
+     "end": 406,
+     "quote": "EHN"
+    },
+    {
+     "start": 461,
+     "end": 464,
+     "quote": "EHN"
+    },
+    {
+     "start": 537,
+     "end": 540,
+     "quote": "EHN"
+    },
+    {
+     "start": 668,
+     "end": 671,
+     "quote": "EHN"
+    },
+    {
+     "start": 1310,
+     "end": 1313,
+     "quote": "EHN"
+    },
+    {
+     "start": 1416,
+     "end": 1419,
+     "quote": "EHN"
+    },
+    {
+     "start": 1510,
+     "end": 1513,
+     "quote": "EHN"
+    },
+    {
+     "start": 1705,
+     "end": 1708,
+     "quote": "EHN"
+    },
+    {
+     "start": 1770,
+     "end": 1773,
+     "quote": "EHN"
+    },
+    {
+     "start": 1909,
+     "end": 1912,
+     "quote": "EHN"
+    },
+    {
+     "start": 2019,
+     "end": 2022,
+     "quote": "EHN"
+    },
+    {
+     "start": 2394,
+     "end": 2397,
+     "quote": "EHN"
+    },
+    {
+     "start": 2626,
+     "end": 2629,
+     "quote": "EHN"
+    },
+    {
+     "start": 2830,
+     "end": 2833,
+     "quote": "EHN"
+    },
+    {
+     "start": 3289,
+     "end": 3292,
+     "quote": "EHN"
+    },
+    {
+     "start": 3939,
+     "end": 3942,
+     "quote": "EHN"
+    },
+    {
+     "start": 4682,
+     "end": 4685,
+     "quote": "EHN"
+    },
+    {
+     "start": 4721,
+     "end": 4724,
+     "quote": "EHN"
+    },
+    {
+     "start": 4806,
+     "end": 4809,
+     "quote": "EHN"
+    },
+    {
+     "start": 4905,
+     "end": 4908,
+     "quote": "EHN"
+    },
+    {
+     "start": 5101,
+     "end": 5104,
+     "quote": "EHN"
+    },
+    {
+     "start": 5239,
+     "end": 5242,
+     "quote": "EHN"
+    },
+    {
+     "start": 5440,
+     "end": 5443,
+     "quote": "EHN"
+    },
+    {
+     "start": 5483,
+     "end": 5486,
+     "quote": "EHN"
+    },
+    {
+     "start": 5790,
+     "end": 5793,
+     "quote": "EHN"
+    },
+    {
+     "start": 7303,
+     "end": 7306,
+     "quote": "EHN"
+    },
+    {
+     "start": 7500,
+     "end": 7503,
+     "quote": "EHN"
+    },
+    {
+     "start": 8339,
+     "end": 8342,
+     "quote": "EHN"
+    },
+    {
+     "start": 8560,
+     "end": 8563,
+     "quote": "EHN"
+    },
+    {
+     "start": 10996,
+     "end": 11030,
+     "quote": "Emerald Health Nutraceuticals Inc."
+    },
+    {
+     "start": 16342,
+     "end": 16376,
+     "quote": "Emerald Health Nutraceuticals Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Michael T. Murray, N.D.",
+   "kind": "person",
+   "role": "Dr. Murray",
+   "aliases": [
+    "Dr. Murray",
+    "Michael T. Murray, N.D"
+   ],
+   "not_in": [
+    "Dr. Murray Products"
+   ],
+   "at": {
+    "start": 289,
+    "end": 312,
+    "quote": "Michael T. Murray, N.D."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 289,
+     "end": 312,
+     "quote": "Michael T. Murray, N.D."
+    },
+    {
+     "start": 315,
+     "end": 325,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 412,
+     "end": 422,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 730,
+     "end": 740,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 1357,
+     "end": 1367,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 1650,
+     "end": 1660,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2053,
+     "end": 2063,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2162,
+     "end": 2172,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2279,
+     "end": 2289,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2869,
+     "end": 2879,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2979,
+     "end": 2989,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3005,
+     "end": 3015,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3302,
+     "end": 3312,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3569,
+     "end": 3579,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3772,
+     "end": 3782,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3924,
+     "end": 3934,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 4157,
+     "end": 4167,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 4739,
+     "end": 4749,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 4874,
+     "end": 4884,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5125,
+     "end": 5135,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5332,
+     "end": 5342,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5571,
+     "end": 5581,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5611,
+     "end": 5634,
+     "quote": "Michael T. Murray, N.D."
+    },
+    {
+     "start": 5701,
+     "end": 5711,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5804,
+     "end": 5814,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5819,
+     "end": 5829,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5942,
+     "end": 5952,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5989,
+     "end": 5999,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 6354,
+     "end": 6364,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 7329,
+     "end": 7339,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 7570,
+     "end": 7580,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 8040,
+     "end": 8050,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 8568,
+     "end": 8578,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 10071,
+     "end": 10081,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 10190,
+     "end": 10200,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 10287,
+     "end": 10297,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 11068,
+     "end": 11091,
+     "quote": "Michael T. Murray, N.D."
+    },
+    {
+     "start": 15740,
+     "end": 15750,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 16230,
+     "end": 16240,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 16274,
+     "end": 16296,
+     "quote": "Michael T. Murray, N.D"
+    },
+    {
+     "start": 16318,
+     "end": 16340,
+     "quote": "Michael T. Murray, N.D"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "American Arbitration Association",
+   "kind": "company",
+   "role": "AAA",
+   "aliases": [
+    "AAA"
+   ],
+   "at": {
+    "start": 13650,
+    "end": 13682,
+    "quote": "American Arbitration Association"
+   },
+   "note": "Not a signatory; barred by name from hearing the dispute.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 13650,
+     "end": 13682,
+     "quote": "American Arbitration Association"
+    },
+    {
+     "start": 13684,
+     "end": 13687,
+     "quote": "AAA"
+    },
+    {
+     "start": 13729,
+     "end": 13732,
+     "quote": "AAA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Judicial Dispute Resolution of Phoenix, AZ",
+   "kind": "company",
+   "at": {
+    "start": 13917,
+    "end": 13959,
+    "quote": "Judicial Dispute Resolution of Phoenix, AZ"
+   },
+   "note": "Not a signatory; given a task by name.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 13917,
+     "end": 13959,
+     "quote": "Judicial Dispute Resolution of Phoenix, AZ"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 110,
+    "end": 119,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 73,
+    "end": 107,
+    "quote": "Consulting and Licensing Agreement"
+   },
+   "note": "The title calls it a Consulting and Product Development Agreement.",
+   "uses": [
+    {
+     "start": 35,
+     "end": 44,
+     "quote": "Agreement"
+    },
+    {
+     "start": 98,
+     "end": 107,
+     "quote": "Agreement"
+    },
+    {
+     "start": 110,
+     "end": 119,
+     "quote": "Agreement"
+    },
+    {
+     "start": 334,
+     "end": 343,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2514,
+     "end": 2523,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3456,
+     "end": 3465,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3503,
+     "end": 3512,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3533,
+     "end": 3542,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6253,
+     "end": 6262,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6518,
+     "end": 6527,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6734,
+     "end": 6743,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6929,
+     "end": 6938,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7395,
+     "end": 7404,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7602,
+     "end": 7611,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7697,
+     "end": 7706,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7981,
+     "end": 7990,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8273,
+     "end": 8282,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8696,
+     "end": 8705,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8905,
+     "end": 8914,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10166,
+     "end": 10175,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10261,
+     "end": 10270,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10457,
+     "end": 10466,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11265,
+     "end": 11274,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11744,
+     "end": 11753,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12047,
+     "end": 12056,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12146,
+     "end": 12155,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12190,
+     "end": 12199,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12897,
+     "end": 12906,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13093,
+     "end": 13102,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13285,
+     "end": 13294,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14032,
+     "end": 14041,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14276,
+     "end": 14285,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14490,
+     "end": 14499,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14506,
+     "end": 14515,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15209,
+     "end": 15218,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15435,
+     "end": 15444,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15613,
+     "end": 15622,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16047,
+     "end": 16056,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 171,
+    "end": 185,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 143,
+    "end": 168,
+    "quote": "1st day of September 2016"
+   },
+   "uses": [
+    {
+     "start": 171,
+     "end": 185,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 6296,
+     "end": 6310,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 6422,
+     "end": 6436,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 15633,
+     "end": 15647,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 16148,
+     "end": 16162,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 234,
+    "end": 237,
+    "quote": "EHS"
+   },
+   "meaning": {
+    "start": 203,
+    "end": 231,
+    "quote": "Emerald Health Sciences Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 234,
+     "end": 237,
+     "quote": "EHS"
+    },
+    {
+     "start": 398,
+     "end": 401,
+     "quote": "EHS"
+    },
+    {
+     "start": 453,
+     "end": 456,
+     "quote": "EHS"
+    },
+    {
+     "start": 529,
+     "end": 532,
+     "quote": "EHS"
+    },
+    {
+     "start": 661,
+     "end": 664,
+     "quote": "EHS"
+    },
+    {
+     "start": 683,
+     "end": 686,
+     "quote": "EHS"
+    },
+    {
+     "start": 789,
+     "end": 792,
+     "quote": "EHS"
+    },
+    {
+     "start": 941,
+     "end": 944,
+     "quote": "EHS"
+    },
+    {
+     "start": 1173,
+     "end": 1176,
+     "quote": "EHS"
+    },
+    {
+     "start": 1260,
+     "end": 1263,
+     "quote": "EHS"
+    },
+    {
+     "start": 2011,
+     "end": 2014,
+     "quote": "EHS"
+    },
+    {
+     "start": 2387,
+     "end": 2390,
+     "quote": "EHS"
+    },
+    {
+     "start": 2618,
+     "end": 2621,
+     "quote": "EHS"
+    },
+    {
+     "start": 2822,
+     "end": 2825,
+     "quote": "EHS"
+    },
+    {
+     "start": 3166,
+     "end": 3169,
+     "quote": "EHS"
+    },
+    {
+     "start": 3554,
+     "end": 3557,
+     "quote": "EHS"
+    },
+    {
+     "start": 3617,
+     "end": 3620,
+     "quote": "EHS"
+    },
+    {
+     "start": 4898,
+     "end": 4901,
+     "quote": "EHS"
+    },
+    {
+     "start": 5094,
+     "end": 5097,
+     "quote": "EHS"
+    },
+    {
+     "start": 5232,
+     "end": 5235,
+     "quote": "EHS"
+    },
+    {
+     "start": 5433,
+     "end": 5436,
+     "quote": "EHS"
+    },
+    {
+     "start": 5476,
+     "end": 5479,
+     "quote": "EHS"
+    },
+    {
+     "start": 5783,
+     "end": 5786,
+     "quote": "EHS"
+    },
+    {
+     "start": 6012,
+     "end": 6015,
+     "quote": "EHS"
+    },
+    {
+     "start": 7296,
+     "end": 7299,
+     "quote": "EHS"
+    },
+    {
+     "start": 7493,
+     "end": 7496,
+     "quote": "EHS"
+    },
+    {
+     "start": 8332,
+     "end": 8335,
+     "quote": "EHS"
+    },
+    {
+     "start": 8555,
+     "end": 8558,
+     "quote": "EHS"
+    },
+    {
+     "start": 10064,
+     "end": 10067,
+     "quote": "EHS"
+    },
+    {
+     "start": 10182,
+     "end": 10185,
+     "quote": "EHS"
+    },
+    {
+     "start": 10276,
+     "end": 10279,
+     "quote": "EHS"
+    },
+    {
+     "start": 15921,
+     "end": 15924,
+     "quote": "EHS"
+    },
+    {
+     "start": 15980,
+     "end": 15983,
+     "quote": "EHS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 278,
+    "end": 281,
+    "quote": "EHN"
+   },
+   "meaning": {
+    "start": 241,
+    "end": 275,
+    "quote": "Emerald Health Nutraceuticals Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 278,
+     "end": 281,
+     "quote": "EHN"
+    },
+    {
+     "start": 403,
+     "end": 406,
+     "quote": "EHN"
+    },
+    {
+     "start": 461,
+     "end": 464,
+     "quote": "EHN"
+    },
+    {
+     "start": 537,
+     "end": 540,
+     "quote": "EHN"
+    },
+    {
+     "start": 668,
+     "end": 671,
+     "quote": "EHN"
+    },
+    {
+     "start": 1310,
+     "end": 1313,
+     "quote": "EHN"
+    },
+    {
+     "start": 1416,
+     "end": 1419,
+     "quote": "EHN"
+    },
+    {
+     "start": 1510,
+     "end": 1513,
+     "quote": "EHN"
+    },
+    {
+     "start": 1705,
+     "end": 1708,
+     "quote": "EHN"
+    },
+    {
+     "start": 1770,
+     "end": 1773,
+     "quote": "EHN"
+    },
+    {
+     "start": 1909,
+     "end": 1912,
+     "quote": "EHN"
+    },
+    {
+     "start": 2019,
+     "end": 2022,
+     "quote": "EHN"
+    },
+    {
+     "start": 2394,
+     "end": 2397,
+     "quote": "EHN"
+    },
+    {
+     "start": 2626,
+     "end": 2629,
+     "quote": "EHN"
+    },
+    {
+     "start": 2830,
+     "end": 2833,
+     "quote": "EHN"
+    },
+    {
+     "start": 3289,
+     "end": 3292,
+     "quote": "EHN"
+    },
+    {
+     "start": 3939,
+     "end": 3942,
+     "quote": "EHN"
+    },
+    {
+     "start": 4682,
+     "end": 4685,
+     "quote": "EHN"
+    },
+    {
+     "start": 4721,
+     "end": 4724,
+     "quote": "EHN"
+    },
+    {
+     "start": 4806,
+     "end": 4809,
+     "quote": "EHN"
+    },
+    {
+     "start": 4905,
+     "end": 4908,
+     "quote": "EHN"
+    },
+    {
+     "start": 5101,
+     "end": 5104,
+     "quote": "EHN"
+    },
+    {
+     "start": 5239,
+     "end": 5242,
+     "quote": "EHN"
+    },
+    {
+     "start": 5440,
+     "end": 5443,
+     "quote": "EHN"
+    },
+    {
+     "start": 5483,
+     "end": 5486,
+     "quote": "EHN"
+    },
+    {
+     "start": 5790,
+     "end": 5793,
+     "quote": "EHN"
+    },
+    {
+     "start": 7303,
+     "end": 7306,
+     "quote": "EHN"
+    },
+    {
+     "start": 7500,
+     "end": 7503,
+     "quote": "EHN"
+    },
+    {
+     "start": 8339,
+     "end": 8342,
+     "quote": "EHN"
+    },
+    {
+     "start": 8560,
+     "end": 8563,
+     "quote": "EHN"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 315,
+    "end": 325,
+    "quote": "Dr. Murray"
+   },
+   "meaning": {
+    "start": 289,
+    "end": 312,
+    "quote": "Michael T. Murray, N.D."
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 315,
+     "end": 325,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 412,
+     "end": 422,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 730,
+     "end": 740,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 1357,
+     "end": 1367,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 1650,
+     "end": 1660,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2053,
+     "end": 2063,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2162,
+     "end": 2172,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2279,
+     "end": 2289,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2869,
+     "end": 2879,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 2979,
+     "end": 2989,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3005,
+     "end": 3015,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3302,
+     "end": 3312,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3569,
+     "end": 3579,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3772,
+     "end": 3782,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 3924,
+     "end": 3934,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 4157,
+     "end": 4167,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 4739,
+     "end": 4749,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 4874,
+     "end": 4884,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5125,
+     "end": 5135,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5332,
+     "end": 5342,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5571,
+     "end": 5581,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5701,
+     "end": 5711,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5804,
+     "end": 5814,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5819,
+     "end": 5829,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5942,
+     "end": 5952,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 5989,
+     "end": 5999,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 6354,
+     "end": 6364,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 7329,
+     "end": 7339,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 7570,
+     "end": 7580,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 8040,
+     "end": 8050,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 8568,
+     "end": 8578,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 10071,
+     "end": 10081,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 10190,
+     "end": 10200,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 10287,
+     "end": 10297,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 15740,
+     "end": 15750,
+     "quote": "Dr. Murray"
+    },
+    {
+     "start": 16230,
+     "end": 16240,
+     "quote": "Dr. Murray"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 644,
+    "end": 652,
+    "quote": "Products"
+   },
+   "meaning": {
+    "start": 630,
+    "end": 677,
+    "quote": "any product (\"Products\") which EHS or EHN sells"
+   },
+   "uses": [
+    {
+     "start": 644,
+     "end": 652,
+     "quote": "Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3672,
+    "end": 3679,
+    "quote": "Options"
+   },
+   "meaning": {
+    "start": 3580,
+    "end": 3665,
+    "quote": "options to purchase 25,000 shares of EHS common stock at their then fair market value"
+   },
+   "uses": [
+    {
+     "start": 3424,
+     "end": 3431,
+     "quote": "Options"
+    },
+    {
+     "start": 3672,
+     "end": 3679,
+     "quote": "Options"
+    },
+    {
+     "start": 3687,
+     "end": 3694,
+     "quote": "Options"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3817,
+    "end": 3826,
+    "quote": "net sales"
+   },
+   "meaning": {
+    "start": 3839,
+    "end": 3864,
+    "quote": "gross sales minus returns"
+   },
+   "uses": [
+    {
+     "start": 3817,
+     "end": 3826,
+     "quote": "net sales"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3889,
+    "end": 3908,
+    "quote": "Dr. Murray Products"
+   },
+   "meaning": {
+    "start": 3870,
+    "end": 3942,
+    "quote": "any products (the \"Dr. Murray Products\") developed by Dr. Murray for EHN"
+   },
+   "uses": [
+    {
+     "start": 3889,
+     "end": 3908,
+     "quote": "Dr. Murray Products"
+    },
+    {
+     "start": 3962,
+     "end": 3981,
+     "quote": "Dr. Murray Products"
+    },
+    {
+     "start": 4002,
+     "end": 4021,
+     "quote": "Dr. Murray Products"
+    },
+    {
+     "start": 4260,
+     "end": 4279,
+     "quote": "Dr. Murray Products"
+    },
+    {
+     "start": 7244,
+     "end": 7263,
+     "quote": "Dr. Murray Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 6475,
+    "end": 6488,
+    "quote": "Services Term"
+   },
+   "meaning": {
+    "start": 6413,
+    "end": 6460,
+    "quote": "from the Effective Date until December 31, 2018"
+   },
+   "uses": [
+    {
+     "start": 699,
+     "end": 712,
+     "quote": "Services Term"
+    },
+    {
+     "start": 1326,
+     "end": 1339,
+     "quote": "Services Term"
+    },
+    {
+     "start": 4920,
+     "end": 4933,
+     "quote": "Services Term"
+    },
+    {
+     "start": 6475,
+     "end": 6488,
+     "quote": "Services Term"
+    },
+    {
+     "start": 6496,
+     "end": 6509,
+     "quote": "Services Term"
+    },
+    {
+     "start": 6712,
+     "end": 6725,
+     "quote": "Services Term"
+    },
+    {
+     "start": 6803,
+     "end": 6816,
+     "quote": "Services Term"
+    },
+    {
+     "start": 6832,
+     "end": 6845,
+     "quote": "Services Term"
+    },
+    {
+     "start": 6909,
+     "end": 6922,
+     "quote": "Services Term"
+    },
+    {
+     "start": 7373,
+     "end": 7386,
+     "quote": "Services Term"
+    },
+    {
+     "start": 7534,
+     "end": 7547,
+     "quote": "Services Term"
+    },
+    {
+     "start": 7649,
+     "end": 7662,
+     "quote": "Services Term"
+    },
+    {
+     "start": 7870,
+     "end": 7883,
+     "quote": "Services Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 8738,
+    "end": 8762,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 8773,
+    "end": 9167,
+    "quote": "proprietary information, technical data, trade secrets or know-how, including, but not limited to, the terms and conditions of this Agreement, research, product plans, products, services, suppliers, customer lists and customers, prices and costs, markets, inventions, technology, formulas, specifications, designs, drawings, marketing, licenses, finances, budgets and other business information"
+   },
+   "uses": [
+    {
+     "start": 8711,
+     "end": 8735,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 8738,
+     "end": 8762,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 9838,
+     "end": 9862,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 9980,
+     "end": 10004,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 13684,
+    "end": 13687,
+    "quote": "AAA"
+   },
+   "meaning": {
+    "start": 13650,
+    "end": 13682,
+    "quote": "American Arbitration Association"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 13684,
+     "end": 13687,
+     "quote": "AAA"
+    },
+    {
+     "start": 13729,
+     "end": 13732,
+     "quote": "AAA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 14659,
+    "end": 14672,
+    "quote": "Force Majeure"
+   },
+   "meaning": {
+    "start": 14690,
+    "end": 14969,
+    "quote": "an event that is beyond the reasonable control of a party and not reasonably foreseeable with the exercise of reasonable care, nor avoidable through the payment of nonmaterial additional sums (nor due the negligence, inattention, misconduct or inexperience of the affected party)"
+   },
+   "uses": [
+    {
+     "start": 14567,
+     "end": 14580,
+     "quote": "Force Majeure"
+    },
+    {
+     "start": 14659,
+     "end": 14672,
+     "quote": "Force Majeure"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1257,
+    "end": 1304,
+    "quote": "as EHS may reasonably request from time to time"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 1906,
+    "end": 1953,
+    "quote": "as EHN may reasonably request from time to time"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 2130,
+    "end": 2260,
+    "quote": "unless specifically approved by Dr. Murray by written acknowledgement including emails and facsimile transmissions of his approval"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 5054,
+    "end": 5092,
+    "quote": "subject to prior approval in each case"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5264,
+    "end": 5302,
+    "quote": "subject to prior approval in each case"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 5900,
+    "end": 5932,
+    "quote": "except as set forth in Section 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7563,
+    "end": 7611,
+    "quote": "should Dr. Murray be in breach of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 8616,
+    "end": 8641,
+    "quote": "except as required by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 10006,
+    "end": 10175,
+    "quote": "If the disclosure of any such confidential information by EHS or Dr. Murray to any third party is required in order to carry out the purpose and intent of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 11440,
+    "end": 11482,
+    "quote": "except by a writing signed by both parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 12405,
+    "end": 12457,
+    "quote": "without the written consent of the party being bound"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 13855,
+    "end": 13915,
+    "quote": "if the parties cannot agree upon such mediator or arbitrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 14971,
+    "end": 14984,
+    "quote": "In such event"
+   },
+   "note": "The event is Force Majeure, in the sentence before.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 15913,
+    "end": 15942,
+    "quote": "without EHS's written consent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-09-01",
+   "role": "agreement",
+   "at": {
+    "start": 143,
+    "end": 168,
+    "quote": "1st day of September 2016"
+   },
+   "note": "Also defined as the Effective Date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2020-02-18",
+   "role": "other",
+   "at": {
+    "start": 3222,
+    "end": 3231,
+    "quote": "2/18/2020"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3372,
+    "end": 3385,
+    "quote": "twelve months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 4199,
+    "end": 4218,
+    "quote": "30st day of January"
+   },
+   "note": "Printed '30st'. No year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 4298,
+    "end": 4307,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 4355,
+    "end": 4364,
+    "quote": "12 Months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2020-02-18",
+   "role": "other",
+   "at": {
+    "start": 5763,
+    "end": 5772,
+    "quote": "2/18/2020"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2018-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 6443,
+    "end": 6460,
+    "quote": "December 31, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 6574,
+    "end": 6582,
+    "quote": "two-year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6754,
+    "end": 6770,
+    "quote": "ninety (90) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 6966,
+    "end": 6975,
+    "quote": "ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 7419,
+    "end": 7426,
+    "quote": "60 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2020-02-18",
+   "role": "other",
+   "at": {
+    "start": 9684,
+    "end": 9693,
+    "quote": "2/18/2020"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 10750,
+    "end": 10764,
+    "quote": "three (3) days"
+   },
+   "note": "When mailed notices are deemed received.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2020-02-18",
+   "role": "other",
+   "at": {
+    "start": 12510,
+    "end": 12519,
+    "quote": "2/18/2020"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13405,
+    "end": 13420,
+    "quote": "sixty (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2020-02-18",
+   "role": "other",
+   "at": {
+    "start": 16215,
+    "end": 16224,
+    "quote": "2/18/2020"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2020-02-18",
+   "role": "other",
+   "at": {
+    "start": 16450,
+    "end": 16459,
+    "quote": "2/18/2020"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": {
+    "start": 695,
+    "end": 712,
+    "quote": "any Services Term"
+   },
+   "at": {
+    "start": 688,
+    "end": 712,
+    "quote": "During any Services Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": {
+    "start": 1322,
+    "end": 1339,
+    "quote": "any Services Term"
+   },
+   "at": {
+    "start": 1315,
+    "end": 1339,
+    "quote": "During any Services Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 3333,
+    "end": 3354,
+    "quote": "the end of each month"
+   },
+   "at": {
+    "start": 3330,
+    "end": 3354,
+    "quote": "at the end of each month"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 3355,
+    "end": 3418,
+    "quote": "during the first twelve months that this agreement is in effect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 3438,
+    "end": 3465,
+    "quote": "execution of this Agreement"
+   },
+   "at": {
+    "start": 3433,
+    "end": 3465,
+    "quote": "Upon execution of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": {
+    "start": 3473,
+    "end": 3512,
+    "quote": "each anniversary date of this Agreement"
+   },
+   "at": {
+    "start": 3470,
+    "end": 3512,
+    "quote": "on each anniversary date of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "anchor": {
+    "start": 3528,
+    "end": 3552,
+    "quote": "this Agreement is active"
+   },
+   "at": {
+    "start": 3513,
+    "end": 3552,
+    "quote": "for as long as this Agreement is active"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "anchor": {
+    "start": 3958,
+    "end": 3996,
+    "quote": "the Dr. Murray Products are being sold"
+   },
+   "at": {
+    "start": 3943,
+    "end": 3996,
+    "quote": "for as long as the Dr. Murray Products are being sold"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "anchor": {
+    "start": 4070,
+    "end": 4119,
+    "quote": "they are developed and added to product portfolio"
+   },
+   "at": {
+    "start": 4067,
+    "end": 4119,
+    "quote": "as they are developed and added to product portfolio"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l10",
+   "relation": "by",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 4181,
+    "end": 4218,
+    "quote": "no later than the 30st day of January"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "anchor": {
+    "start": 4692,
+    "end": 4719,
+    "quote": "execution of this agreement"
+   },
+   "at": {
+    "start": 4687,
+    "end": 4719,
+    "quote": "Upon execution of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "until",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 6418,
+    "end": 6436,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 6413,
+    "end": 6460,
+    "quote": "from the Effective Date until December 31, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "at_least_before",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 6780,
+    "end": 6845,
+    "quote": "the end of the initial Services Term or any renewed Services Term"
+   },
+   "at": {
+    "start": 6745,
+    "end": 6845,
+    "quote": "at least ninety (90) days prior to the end of the initial Services Term or any renewed Services Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "during",
+   "anchor": {
+    "start": 7240,
+    "end": 7278,
+    "quote": "the Dr. Murray Products are being sold"
+   },
+   "at": {
+    "start": 7225,
+    "end": 7278,
+    "quote": "for as long as the Dr. Murray Products are being sold"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l14",
+   "relation": "at_least_before",
+   "times": [
+    "t16"
+   ],
+   "at": {
+    "start": 7419,
+    "end": 7441,
+    "quote": "60 days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 7508,
+    "end": 7519,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "before",
+   "at": {
+    "start": 10298,
+    "end": 10331,
+    "quote": "as a condition to such disclosure"
+   },
+   "anchor": {
+    "start": 10316,
+    "end": 10331,
+    "quote": "such disclosure"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "anchor": {
+    "start": 13427,
+    "end": 13482,
+    "quote": "written notice from the party requesting such mediation"
+   },
+   "at": {
+    "start": 13392,
+    "end": 13482,
+    "quote": "no more than sixty (60) days after written notice from the party requesting such mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": {
+    "start": 15016,
+    "end": 15022,
+    "quote": "prompt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": {
+    "start": 15161,
+    "end": 15183,
+    "quote": "as rapidly as possible"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "8333",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 3313,
+    "end": 3329,
+    "quote": "$8,333 per month"
+   },
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "exercise price",
+   "at": {
+    "start": 3637,
+    "end": 3665,
+    "quote": "their then fair market value"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "2000001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4373,
+    "end": 4383,
+    "quote": "$2,000,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "3500000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4387,
+    "end": 4397,
+    "quote": "$3,500,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "150000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4398,
+    "end": 4406,
+    "quote": "$150,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "3500001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4407,
+    "end": 4417,
+    "quote": "$3,500,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4421,
+    "end": 4431,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "250000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4432,
+    "end": 4440,
+    "quote": "$250,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "5000001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4441,
+    "end": 4451,
+    "quote": "$5,000,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "10000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4455,
+    "end": 4466,
+    "quote": "$10,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "350000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4467,
+    "end": 4475,
+    "quote": "$350,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "10000001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4476,
+    "end": 4487,
+    "quote": "$10,000,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "25000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4491,
+    "end": 4502,
+    "quote": "$25,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4503,
+    "end": 4511,
+    "quote": "$500,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "value": "25000001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4512,
+    "end": 4523,
+    "quote": "$25,000,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "50000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4527,
+    "end": 4538,
+    "quote": "$50,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "1000000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4539,
+    "end": 4549,
+    "quote": "$1,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "value": "50000001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4550,
+    "end": 4561,
+    "quote": "$50,000,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "value": "75000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4565,
+    "end": 4576,
+    "quote": "$75,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "value": "1500000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4577,
+    "end": 4587,
+    "quote": "$1,500,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "value": "75000001",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4588,
+    "end": 4599,
+    "quote": "$75,000,001"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "value": "100000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4603,
+    "end": 4615,
+    "quote": "$100,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "value": "2000000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4616,
+    "end": 4626,
+    "quote": "$2,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "value": "100000000",
+   "currency": "USD",
+   "role": "net sales threshold",
+   "at": {
+    "start": 4640,
+    "end": 4652,
+    "quote": "$100,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "2500000",
+   "currency": "USD",
+   "role": "royalty",
+   "at": {
+    "start": 4653,
+    "end": 4663,
+    "quote": "$2,500,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a26",
+   "kind": "percent",
+   "value": "5",
+   "role": "equity share",
+   "at": {
+    "start": 4783,
+    "end": 4785,
+    "quote": "5%"
+   },
+   "base": {
+    "start": 4786,
+    "end": 4809,
+    "quote": "equity ownership in EHN"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 541,
+    "end": 546,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 547,
+    "end": 677,
+    "quote": "bear all costs associated with the development, inventory, sales, and marketing of any product (\"Products\") which EHS or EHN sells"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 741,
+    "end": 746,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 842,
+    "end": 1042,
+    "quote": "Provide guidance and/or lead initiatives related to the development of pharmaceutical forms of the EHS cannabinoid portfolio including methods to enhance bioavailability or delivery of these compounds"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 741,
+    "end": 746,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1048,
+    "end": 1198,
+    "quote": "Provide guidance and/or lead initiatives related to the scientific or clinical validation of the pharmaceutical forms of the EHS cannabinoid portfolio"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 741,
+    "end": 746,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1204,
+    "end": 1256,
+    "quote": "Provide such other services related to the foregoing"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1368,
+    "end": 1373,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1469,
+    "end": 1644,
+    "quote": "Provide advice and general assistance in EHN's business efforts primarily involving product development, but also including guidance on marketing, sales, and product education"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1661,
+    "end": 1665,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1666,
+    "end": 1847,
+    "quote": "act as public and private advocate for EHN at appropriate opportunities, including mutually agreed upon EHN educational events, public relations opportunities, and marketing efforts"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 1368,
+    "end": 1373,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1853,
+    "end": 1905,
+    "quote": "Provide such other services related to the foregoing"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2039,
+    "end": 2048,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 2049,
+    "end": 2129,
+    "quote": "use Dr. Murray's name or likeness on its products or product marketing materials"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2290,
+    "end": 2299,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 2300,
+    "end": 2397,
+    "quote": "directly assist in the development of any product competitive to products developed by EHS or EHN"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3293,
+    "end": 3297,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3298,
+    "end": 3329,
+    "quote": "pay Dr. Murray $8,333 per month"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3558,
+    "end": 3562,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3563,
+    "end": 3665,
+    "quote": "grant Dr. Murray options to purchase 25,000 shares of EHS common stock at their then fair market value"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l5",
+    "l6",
+    "l7"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3783,
+    "end": 3787,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3788,
+    "end": 3942,
+    "quote": "receive an annual royalty on net sales (defined as gross sales minus returns) for any products (the \"Dr. Murray Products\") developed by Dr. Murray for EHN"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l8",
+    "l10"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25"
+   ],
+   "note": "The payer is not named; read as EHN, for which the products are developed. The later sentence 'Dr. Murray will be paid no later than ...' gives the date and scale of the same payment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4022,
+    "end": 4026,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4027,
+    "end": 4066,
+    "quote": "be listed on Schedule A attached hereto"
+   },
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The text does not say who keeps the schedule.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4725,
+    "end": 4729,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4730,
+    "end": 4809,
+    "quote": "issue to Dr. Murray sufficient shares to represent a 5% equity ownership in EHN"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4934,
+    "end": 4938,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4939,
+    "end": 5052,
+    "quote": "be reimbursed, including but not limited to travel expenses incurred for air travel, car rental, hotels and meals"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5105,
+    "end": 5114,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5115,
+    "end": 5262,
+    "quote": "reimburse Dr. Murray for all reasonable expenses (air travel, hotel, car rental, meals, materials, etc.) relating to EHS or EHN directed activities"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5343,
+    "end": 5367,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 5368,
+    "end": 5411,
+    "quote": "all federal or state withholdings and taxes"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5417,
+    "end": 5422,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5423,
+    "end": 5507,
+    "quote": "indemnify EHS or EHN for any actions brought against EHS or EHN with respect thereto"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5592,
+    "end": 5597,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5598,
+    "end": 5711,
+    "quote": "be paid to:\n\nMichael T. Murray, N.D. [intentionally omitted] Or via electronic transfer as directed by Dr. Murray"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "action": {
+    "start": 6000,
+    "end": 6070,
+    "quote": "receive any EHS-sponsored benefits, either as a consultant or employee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "'Neither Dr. Murray nor any employees receive' benefits: EHS need not give them.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6394,
+    "end": 6399,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6400,
+    "end": 6412,
+    "quote": "be performed"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The subject is 'Dr. Murray's obligations set out herein'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "action": {
+    "start": 6607,
+    "end": 6743,
+    "quote": "written notice is given by either party to the other, indicating that party's intention not to renew the Services Term of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 7196,
+    "end": 7201,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7202,
+    "end": 7224,
+    "quote": "continue in perpetuity"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25"
+   ],
+   "note": "Repeats the royalty duty of 5.3 in another clause. Payer read as EHN.",
+   "found_by": "b"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 7355,
+    "end": 7358,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7359,
+    "end": 7460,
+    "quote": "terminate any Services Term of this Agreement by delivering 60 days written notice to the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 7504,
+    "end": 7507,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7520,
+    "end": 7562,
+    "quote": "terminate the Services Term without notice"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8579,
+    "end": 8584,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8585,
+    "end": 8735,
+    "quote": "disclose to any third parties, except as required by law, at any time during or subsequent to the term of this Agreement, any Confidential Information"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "'Neither ... nor' is printed away from 'shall'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 10201,
+    "end": 10206,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10207,
+    "end": 10297,
+    "quote": "cause such third party to enter into a non-disclosure Agreement with EHS and/or Dr. Murray"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "note": "Whose information is protected is not said, so all three parties are counterparties.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 10467,
+    "end": 10472,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10473,
+    "end": 10486,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 10799,
+    "end": 10804,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10805,
+    "end": 10930,
+    "quote": "be given to the parties at the following addresses, or such other addresses as may be the subject of a notice given hereunder"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11421,
+    "end": 11428,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 11429,
+    "end": 11439,
+    "quote": "be amended"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12329,
+    "end": 12332,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12333,
+    "end": 12404,
+    "quote": "bind the other party to any agreement or obligation to any third person"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "'Neither party' is printed away from 'may'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 12580,
+    "end": 12585,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12586,
+    "end": 12629,
+    "quote": "be acting solely as independent contractors"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 12634,
+    "end": 12665,
+    "quote": "shall be solely responsible for"
+   },
+   "action": {
+    "start": 12666,
+    "end": 12728,
+    "quote": "the acts of their respective employees, contractors and agents"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 12907,
+    "end": 12912,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12913,
+    "end": 12968,
+    "quote": "be made only by a duly authorized officer of that party"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 13226,
+    "end": 13231,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13232,
+    "end": 13359,
+    "quote": "first attempt to resolve any dispute related to this Agreement in an amicable manner by mediation conducted in Phoenix, Arizona"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 13534,
+    "end": 13539,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13540,
+    "end": 13688,
+    "quote": "be settled by binding arbitration conducted in Phoenix, Arizona under the Commercial Arbitration Rules of the American Arbitration Association (AAA)"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13733,
+    "end": 13742,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 13743,
+    "end": 13775,
+    "quote": "mediate or arbitrate the dispute"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 13960,
+    "end": 13965,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13966,
+    "end": 14041,
+    "quote": "select one of its mediators/arbitrators to serve pursuant to this Agreement"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": {
+    "start": 14065,
+    "end": 14068,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14069,
+    "end": 14285,
+    "quote": "apply to any court of competent jurisdiction in Maricopa County, Arizona for such equitable, extraordinary or injunctive relief as may be necessary to enforce the respective rights of the parties under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": {
+    "start": 14337,
+    "end": 14357,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 14358,
+    "end": 14419,
+    "quote": "recover its costs and reasonable attorney's fees and expenses"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Held by whichever party prevails.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "exemption",
+   "trigger": {
+    "start": 14590,
+    "end": 14599,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 14600,
+    "end": 14679,
+    "quote": "be responsible for any failure to timely perform due to a \"Force Majeure\" event"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 15005,
+    "end": 15010,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15011,
+    "end": 15069,
+    "quote": "give prompt written notice to the other party of the cause"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 15074,
+    "end": 15079,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15080,
+    "end": 15160,
+    "quote": "take whatever reasonable steps are necessary to relieve the effect of such cause"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 15679,
+    "end": 15684,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15685,
+    "end": 15721,
+    "quote": "be sent by mail to the above address"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "A confirming copy; sent by whichever party delivers electronically.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15826,
+    "end": 15835,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15836,
+    "end": 15912,
+    "quote": "assign any of its or his rights or obligations to any other person or entity"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": {
+    "start": 15950,
+    "end": 15953,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15954,
+    "end": 15996,
+    "quote": "be withheld or granted in EHS's discretion"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 827,
+    "end": 836,
+    "quote": "Article 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 1454,
+    "end": 1463,
+    "quote": "Article 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 4040,
+    "end": 4050,
+    "quote": "Schedule A"
+   },
+   "note": "Not attached.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 5923,
+    "end": 5932,
+    "quote": "Section 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c6.1a",
+    "c6.2"
+   ],
+   "at": {
+    "start": 7014,
+    "end": 7040,
+    "quote": "Sections 6.1 (a) or 6.2(b)"
+   },
+   "note": "There is no lettered 6.2(b), so it is linked to 6.2. 6.3(b) may be meant.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c6.2"
+   ],
+   "at": {
+    "start": 7754,
+    "end": 7765,
+    "quote": "Section 6.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1",
+    "c3.1",
+    "c3.2",
+    "c4.1",
+    "c5.2",
+    "c5.3",
+    "c7",
+    "c8",
+    "c9"
+   ],
+   "at": {
+    "start": 7918,
+    "end": 7967,
+    "quote": "Sections 2.1, 3.1, 3.2, 4.1, 5.2, 5.3, 7, 8 and 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c6.2"
+   ],
+   "at": {
+    "start": 8025,
+    "end": 8036,
+    "quote": "Section 6.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c4",
+    "c5",
+    "c7",
+    "c8",
+    "c9"
+   ],
+   "at": {
+    "start": 8158,
+    "end": 8245,
+    "quote": "Sections 4, 5 (to the extent obligations have accrued prior to termination), 7, 8 and 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c6.2"
+   ],
+   "at": {
+    "start": 8317,
+    "end": 8328,
+    "quote": "Section 6.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1",
+    "c3.1",
+    "c3.2",
+    "c4.1",
+    "c5.3",
+    "c7",
+    "c8",
+    "c9"
+   ],
+   "at": {
+    "start": 8450,
+    "end": 8494,
+    "quote": "Sections 2.1, 3.1, 3.2, 4.1, 5.3, 7, 8 and 9"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n25",
+   "at": {
+    "start": 7563,
+    "end": 7611,
+    "quote": "should Dr. Murray be in breach of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

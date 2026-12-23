@@ -1,0 +1,876 @@
+{
+ "clauses": [
+  {
+   "id": "cGeneral",
+   "label": "General",
+   "heading": "General",
+   "at": "6|General"
+  },
+  {
+   "id": "cFinancial_Interviews",
+   "label": "Financial Interviews",
+   "heading": "Financial Interviews",
+   "at": "15|Financial Interviews"
+  },
+  {
+   "id": "cMortgage_products",
+   "label": "Mortgage products",
+   "heading": "Mortgage products",
+   "at": "42|Mortgage products"
+  },
+  {
+   "id": "cMortgage_Arranging",
+   "label": "Mortgage Arranging",
+   "heading": "Mortgage Arranging",
+   "at": "45|Mortgage Arranging"
+  },
+  {
+   "id": "cLiaison",
+   "label": "Liaison",
+   "heading": "Liaison",
+   "at": "50|Liaison"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "IFA",
+   "kind": "company",
+   "role": "IFA",
+   "aliases": [
+    "IFA name",
+    "IFA Name",
+    "IFAs"
+   ],
+   "at": "2|IFA",
+   "not_in": [
+    "Sample IFA Service Level Agreement"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "RP/LHBA",
+   "kind": "company",
+   "role": "RP/LHBA",
+   "aliases": [
+    "RP/LHBA name",
+    "RP/LHBAs",
+    "RSL/LHBA",
+    "RSL/LHBA name",
+    "RSL/HBA name",
+    "LHBA",
+    "LHBAs"
+   ],
+   "at": "2|RP/LHBA",
+   "note": "The form also calls this party RSL/LHBA, RSL/HBA and LHBA."
+  }
+ ],
+ "definitions": [],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "4|as long as the supplier >> Capital Funding Guide"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "4|If the customer is interested >> arranging service"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "12|prior agreed with the RP/LHBA"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "21|If required to conduct all financial eligibility interviews/assessments"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "22|If required to produce a more in-depth financial assessment"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "49|if an applicant withdraws from a sale"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "14|24 hours"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "4",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "26|four working days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "8",
+   "unit": "day",
+   "role": "deadline",
+   "at": "26|eight days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "28|24 hours"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "30|24 hours"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "day",
+   "role": "deadline",
+   "at": "37|two days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "39|48 hours"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "deadline",
+   "at": "47|four weeks"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "period",
+   "at": "54|five days"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": "56|………………………….."
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": "58#2|………………………….."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": "10|the interview",
+   "at": "10|before the interview"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "11|within the timescales set out in (RP/LHBAs) Complaints Procedure"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": "14|receipt",
+   "at": "14|within 24 hours of receipt"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "at": "26|within an average of four working days"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "26|request",
+   "at": "26|within no more than eight days of request"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "28|request",
+   "at": "28|within 24 hours of request"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "28|immediately"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "at": "29|by 1 p.m. every Friday"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "30#1|the interview",
+   "at": "30|within 24 hours of the interview"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t6"
+   ],
+   "anchor": "37|the financial interview",
+   "at": "37|at least two days before the financial interview"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "at": "39|within 48 hours"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "47|application",
+   "at": "47|within four weeks of application"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "49|immediately"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "role": "housing costs share",
+   "at": "24|30 – 45%",
+   "base": "24#1|household income",
+   "note": "A range, so no value."
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "74",
+   "role": "disposable income share",
+   "at": "25|74%",
+   "base": "25|gross income"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "3#1|will",
+   "action": "3|provide an independent >> low cost home ownership",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "3#2|will",
+   "action": "3|include undertaking financial interviews >> without public assistance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "4|can",
+   "action": "4|choose where they get their mortgage from",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "The holder is the customer, who is not a named party."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "4|must",
+   "action": "4|advise (RP/LHBA name)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "7|agree to",
+   "action": "8|Maintain all necessary >> mortgage arranger",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "7|agree to",
+   "action": "8|act within them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "9|will",
+   "action": "9|offer impartial advice >> (RP/LHBA name)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "7|agree to",
+   "action": "10|Make clear in an introductory >> on their behalf",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "7|agree to",
+   "action": "11|Respond to complaints >> spirit of that procedure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "12|will",
+   "action": "12|No charges will be made >> aborted purchases",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The negative is \"No charges\"."
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "12|is chargeable",
+   "action": "12|a minimal charge >> small loans",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "7|agree to",
+   "action": "13|Operate with an Equal Opportunities Policy",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "7|agree to",
+   "action": "14|return all telephone messages",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "17|Carry out detailed >> ownership scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The party is not printed; the interviews are the IFA's service."
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "21|needs to",
+   "action": "21|be conversant >> affordability calculators",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "21|should",
+   "action": "21|involve using either >> comparable standard",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "22|are still required to",
+   "action": "22|use income multipliers >> associated guidance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "24|calculate mortgage ability >> single applications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "26|will",
+   "action": "26|endeavour to carry out financial interviews",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "27|Respond to feedback >> (RP/LHBA name)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "28|provide credit reference checks for applicants",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "28|inform (RP/LHBA name) immediately in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "29|Provide(RSL/HBA name) with a weekly >> mortgage application",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "16|Agree to",
+   "action": "30|Fill in the standard >> all financial interviews",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|be given to >> collected at the interview",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "32|Maintain quality standards >> Residency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "36|Send out written requests >> to the interview",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "37|Copy application form >> …..",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "38|Send out a customer >> offer letter",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "39|decide whether an applicant goes ahead with low cost home ownership",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "39|inform >> of the decision",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "40#1|are required to",
+   "action": "40|provide all applicants >> repayment levels",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "40#2|are required to",
+   "action": "40|ensure that applicants >> at the outset",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "41|are to be",
+   "action": "41|highlighted to RPs selling the units",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive; the paragraph before is about LHBAs."
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "43|agree to",
+   "action": "44|Keep (RP/LHBA name) >> products available",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "43|agree to",
+   "action": "46|‘Package’ mortgages >> supporting information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "43|agree to",
+   "action": "47|Endeavour to obtain mortgage offers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "48|agree to",
+   "action": "49|Inform >> ….",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "51|Agree to",
+   "action": "52|Attend regular >> staff",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The party is not printed; the duties are owed to the RP/LHBA staff."
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "51|Agree to",
+   "action": "53|Attend an annual >> performance standards",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The party is not printed; the duties are owed to the RP/LHBA staff."
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "51|Agree to",
+   "action": "54|Have staff available >> office hours",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The party is not printed; the duties are owed to the RP/LHBA staff."
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "55|should",
+   "action": "55|be included >> prospective clients",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [],
+ "consequences": [],
+ "end": "56|Signed",
+ "notes": "Income multipliers (unit 24) are neither sums nor percentages and are not labelled as amounts."
+}

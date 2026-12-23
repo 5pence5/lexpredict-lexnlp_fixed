@@ -1,0 +1,3724 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-glumobile-content",
+ "language": "en",
+ "title": "GluMobileInc 20070319 S-1A EX-10.09 436630 EX-10.09 Content License Agreement2",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "content licence",
+ "split": "dev",
+ "group": "cuad-glumobileinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "ab313de5385c0998e3242d39c567f21c4297e4f1c9eafbda33998f330deda36c",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "PARTIES",
+   "at": {
+    "start": 501,
+    "end": 1064,
+    "quote": "1. PARTIES\n\n(a) FOX ASSIGNMENT OF AGREEMENT: Pursuant to Twentieth Century Fox Licensing and Merchandising's assignment of rights and obligations through an assignment dated as of October 1, 2005 by and between Twentieth Century Fox Licensing and Merchandising and Fox Mobile Entertainment Inc., Fox Mobile Entertainment, Inc. is hereby substituted for Twentieth Century Fox Licensing and Merchandising as \"Fox\" under the Agreement.\n\n(b) LICENSEE CHANGE OF NAME: The parties hereby acknowledge that Licensee's change of name from Sorrent, Inc. to Glu Mobile, Inc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(a)",
+   "label": "1(a)",
+   "heading": "FOX ASSIGNMENT OF AGREEMENT",
+   "parent": "c1",
+   "at": {
+    "start": 513,
+    "end": 933,
+    "quote": "(a) FOX ASSIGNMENT OF AGREEMENT: Pursuant to Twentieth Century Fox Licensing and Merchandising's assignment of rights and obligations through an assignment dated as of October 1, 2005 by and between Twentieth Century Fox Licensing and Merchandising and Fox Mobile Entertainment Inc., Fox Mobile Entertainment, Inc. is hereby substituted for Twentieth Century Fox Licensing and Merchandising as \"Fox\" under the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)",
+   "label": "1(b)",
+   "heading": "LICENSEE CHANGE OF NAME",
+   "parent": "c1",
+   "at": {
+    "start": 935,
+    "end": 1064,
+    "quote": "(b) LICENSEE CHANGE OF NAME: The parties hereby acknowledge that Licensee's change of name from Sorrent, Inc. to Glu Mobile, Inc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "WIRELESS PRODUCTS",
+   "at": {
+    "start": 1068,
+    "end": 8734,
+    "quote": "2. WIRELESS PRODUCTS\n\n(a) \"IN HER SHOES\": Consistent with Paragraph 1(a)(ii), Exhibit A is amended to include the Property \"In Her Shoes\" as a Targeted Release. Subject to talent restrictions with respect to the use of likeness in merchandising and specifically excluding, without limitation, any use of the likeness of Cameron Diaz for any content intended for sale, Licensee shall develop the following Wireless Product in conjunction with \"In Her Shoes\": one (1) 2-D casual-style puzzle game. (\"IN HER SHOES Wireless Product\")\n\n(i) \"IN HER SHOES\" Porting: Licensee shall work with Fox's United Kingdom office to determine the appropriate porting and support a potential release of the Wireless Product developed in connection with \"IN HER SHOES\".\n\n(ii) \"IN HER SHOES\" GUARANTEE AND ROYALTY: There shall be no Individual Property Guarantee attributable to the Targeted Release \"IN HER SHOES\". Licensee may recoup the Guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IN HER SHOES Wireless Product. At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee, Fox shall earn and Licensee shall pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IN HER SHOES Wireless Product.\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\n(iii) FOX INTELLECTUAL PROPERTY: Consistent with Paragraph 11(b) of the Agreement all music developed and used in connection with the \"IN HER SHOES\" Wireless Product shall be owned exclusively by Fox.\n\n(b) \"IDIOCRACY\": Consistent with Paragraph 1(a)(ii), Exhibit A is amended to include the Property \"Idiocracy\" as a Targeted Release. Licensee shall develop the following Wireless Product in conjunction with \"Idiocracy\": one (1) game entitled \"OW, MY ##@@@s\" (\"IDIOCRACY Wireless Product\").\n\n(i) \"IDIOCRACY\" GUARANTEE AND ROYALTY: There shall be no Individual Property guarantee attributable to the targeted Release \"IDIOCRACY\". Licensee may recoup the guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IDIOCRACY Wireless Product. At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee, Fox shall earn and Licensee shall pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IDIOCRACY Wireless Product.\n\n(c) \"ICE AGE 2\":\n\n(i) \"ICE AGE 2\" WIRELESS PRODUCTS: Licensee shall develop and distribute the following Wireless Products in connection with the property \"ICE AGE 2\": (i) 1 Java Game; (ii) 1 Java Application ('Screensaver') where feasible; (iii) up to 5 MMS; (iv) up to 10 Wallpapers; (v) and up to 5 Voicetones (\"ICE AGE 2 Wireless Products\") in each of the following five (5) languages: English, French, German, Italian, Spanish, with Portuguese, Greek, Dutch and Swedish to be made available where practicable. Licensee shall have the non-exclusive right and license to develop and distribute ICE AGE 2 Wireless Products during the Term of the Agreement for all Wireless Products set forth in this Paragraph 2(c) except the Game, for which Licensee shall have the exclusive right and license to develop and distribute until December 31, 2006. For the avoidance of doubt, Licensee's right and license to develop and distribute the Game in connection with the Property \"ICE AGE 2\" shall become non-exclusive after December 31, 2006.\n\n(A) \"ICE AGE 2\" RESERVATION OF RIGHTS: Fox hereby reserves the right to develop, publish and/or distribute (or grant a third party the right to develop, publish, and/or distribute) any wireless products or wireless content or any nature which may be derived from the property \"ICE AGE 2\". Notwithstanding the foregoing, in no event will Fox develop, publish and/or distribute games derived from the Property \"ICE AGE 2\" prior to January 1, 2007.\n\n(ii) \"ICE AGE 2\" GUARANTEE AND ROYALTY: In addition to any outstanding Guarantee payments which Licensee shall pay to Fox as set forth in Paragraph 3 of this Amendment below, Licensee shall pay to Fox a minimum recoupable guarantee of ***** dollars (US$*****) on or before ***** (\"ICE AGE 2 Guarantee\"), and\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\nFox shall earn, and Licensee shall pay the applicable Major Release Royalties as set forth in Paragraph 7(a)(i) of the Agreement in connection with the property \"ICE AGE 2\". For the avoidance of doubt, there shall be no cross- collateralization of the Royalties collected from Licensee's sale, license, distribution or other exploitation of the Wireless Products derived from the Property \"ICE AGE 2\", with the Royalties collected from any other Wireless Products released by Licensee under this Agreement.\n\n(d) \"KINGDOM OF HEAVEN\" VIDEO RIGHTS:\n\n(i) Exhibits A and C are amended to replace \"Untitled Ridley Scott Film\" with \"KINGDOM OF HEAVEN.\" Exhibit C is further amended to include the KOH Video Clips as defined in Paragraph 3(b) below, with the minimum number of clips to be determined by Fox.\n\n(ii) Paragraph 1(a) of the Agreement is amended to provide that Fox grants Licensee a worldwide, exclusive (except as otherwise may be provided in the Agreement), non-transferable right and license to distribute video clips for the property \"KINGDOM OF HEAVEN\" (\"KOH Video Clips\"). Notwithstanding the foregoing, Fox retains the right to develop and distribute promotional KOH Video Clips for the purpose of marketing the Property and DVD, which shall consist of different video clips than those developed for Licensee's distribution. Licensee's term of exclusivity with respect to the KOH Video Clips shall expire on October 29, 2005, and Licensee's right and license to distribute the KOH Video Clips shall expire twelve (12) months after the initial theatrical release of the Property \"KINGDOM OF HEAVEN\". Fox shall produce the KOH Video Clips, and Licensee shall reimburse Fox for all production costs associated with such production of the KOH Video Clips, which costs may not be used by Licensee to recoup Licensee's Guarantee payable to Fox under the Agreement.\n\n(iii) Paragraph 7 of the Agreement is amended to provide that with respect to the KOH Video Clips, Fox shall be entitled to receive an amount equal to ***** percent (*****%) of ***** percent (*****%) of the Gross Receipts derived from the distribution of the KOH Video Clips from the first dollar Licensee earns (\"KOH Video Clips Revenue\"). With respect to KOH Video Clips which Licensee distributes to VGSL, VGSL will remit directly to Fox, Fox's contractual share (pursuant to the VGSL Agreement ) of such VGSL Revenue. Fox will remit all VGSL Revenue to Licensee and such VGSL Revenue shall be treated as Gross Receipts for the purpose of this Agreement, and pursuant to this Amendment, Licensee shall remit to Fox the KOH Video Clips Revenue derived from the VGSL Revenue. The KOH Video Clips Revenue remitted by Licensee to Fox may not be used by Licensee to recoup the Individual Property Guarantee for \"KINGDOM OF HEAVEN\" as set forth in Paragraph 6(b)(i) of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(a)",
+   "label": "2(a)",
+   "heading": "\"IN HER SHOES\"",
+   "parent": "c2",
+   "at": {
+    "start": 1090,
+    "end": 2915,
+    "quote": "(a) \"IN HER SHOES\": Consistent with Paragraph 1(a)(ii), Exhibit A is amended to include the Property \"In Her Shoes\" as a Targeted Release. Subject to talent restrictions with respect to the use of likeness in merchandising and specifically excluding, without limitation, any use of the likeness of Cameron Diaz for any content intended for sale, Licensee shall develop the following Wireless Product in conjunction with \"In Her Shoes\": one (1) 2-D casual-style puzzle game. (\"IN HER SHOES Wireless Product\")\n\n(i) \"IN HER SHOES\" Porting: Licensee shall work with Fox's United Kingdom office to determine the appropriate porting and support a potential release of the Wireless Product developed in connection with \"IN HER SHOES\".\n\n(ii) \"IN HER SHOES\" GUARANTEE AND ROYALTY: There shall be no Individual Property Guarantee attributable to the Targeted Release \"IN HER SHOES\". Licensee may recoup the Guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IN HER SHOES Wireless Product. At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee, Fox shall earn and Licensee shall pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IN HER SHOES Wireless Product.\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\n(iii) FOX INTELLECTUAL PROPERTY: Consistent with Paragraph 11(b) of the Agreement all music developed and used in connection with the \"IN HER SHOES\" Wireless Product shall be owned exclusively by Fox."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(a)(i)",
+   "label": "2(a)(i)",
+   "heading": "\"IN HER SHOES\" Porting",
+   "parent": "c2(a)",
+   "at": {
+    "start": 1599,
+    "end": 1817,
+    "quote": "(i) \"IN HER SHOES\" Porting: Licensee shall work with Fox's United Kingdom office to determine the appropriate porting and support a potential release of the Wireless Product developed in connection with \"IN HER SHOES\"."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(a)(ii)",
+   "label": "2(a)(ii)",
+   "heading": "\"IN HER SHOES\" GUARANTEE AND ROYALTY",
+   "parent": "c2(a)",
+   "at": {
+    "start": 1819,
+    "end": 2707,
+    "quote": "(ii) \"IN HER SHOES\" GUARANTEE AND ROYALTY: There shall be no Individual Property Guarantee attributable to the Targeted Release \"IN HER SHOES\". Licensee may recoup the Guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IN HER SHOES Wireless Product. At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee, Fox shall earn and Licensee shall pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IN HER SHOES Wireless Product.\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(a)(iii)",
+   "label": "2(a)(iii)",
+   "heading": "FOX INTELLECTUAL PROPERTY",
+   "parent": "c2(a)",
+   "at": {
+    "start": 2715,
+    "end": 2915,
+    "quote": "(iii) FOX INTELLECTUAL PROPERTY: Consistent with Paragraph 11(b) of the Agreement all music developed and used in connection with the \"IN HER SHOES\" Wireless Product shall be owned exclusively by Fox."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(b)",
+   "label": "2(b)",
+   "heading": "\"IDIOCRACY\"",
+   "parent": "c2",
+   "at": {
+    "start": 2917,
+    "end": 3824,
+    "quote": "(b) \"IDIOCRACY\": Consistent with Paragraph 1(a)(ii), Exhibit A is amended to include the Property \"Idiocracy\" as a Targeted Release. Licensee shall develop the following Wireless Product in conjunction with \"Idiocracy\": one (1) game entitled \"OW, MY ##@@@s\" (\"IDIOCRACY Wireless Product\").\n\n(i) \"IDIOCRACY\" GUARANTEE AND ROYALTY: There shall be no Individual Property guarantee attributable to the targeted Release \"IDIOCRACY\". Licensee may recoup the guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IDIOCRACY Wireless Product. At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee, Fox shall earn and Licensee shall pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IDIOCRACY Wireless Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(b)(i)",
+   "label": "2(b)(i)",
+   "heading": "\"IDIOCRACY\" GUARANTEE AND ROYALTY",
+   "parent": "c2(b)",
+   "at": {
+    "start": 3208,
+    "end": 3824,
+    "quote": "(i) \"IDIOCRACY\" GUARANTEE AND ROYALTY: There shall be no Individual Property guarantee attributable to the targeted Release \"IDIOCRACY\". Licensee may recoup the guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IDIOCRACY Wireless Product. At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee, Fox shall earn and Licensee shall pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IDIOCRACY Wireless Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)",
+   "label": "2(c)",
+   "heading": "\"ICE AGE 2\"",
+   "parent": "c2",
+   "at": {
+    "start": 3826,
+    "end": 6389,
+    "quote": "(c) \"ICE AGE 2\":\n\n(i) \"ICE AGE 2\" WIRELESS PRODUCTS: Licensee shall develop and distribute the following Wireless Products in connection with the property \"ICE AGE 2\": (i) 1 Java Game; (ii) 1 Java Application ('Screensaver') where feasible; (iii) up to 5 MMS; (iv) up to 10 Wallpapers; (v) and up to 5 Voicetones (\"ICE AGE 2 Wireless Products\") in each of the following five (5) languages: English, French, German, Italian, Spanish, with Portuguese, Greek, Dutch and Swedish to be made available where practicable. Licensee shall have the non-exclusive right and license to develop and distribute ICE AGE 2 Wireless Products during the Term of the Agreement for all Wireless Products set forth in this Paragraph 2(c) except the Game, for which Licensee shall have the exclusive right and license to develop and distribute until December 31, 2006. For the avoidance of doubt, Licensee's right and license to develop and distribute the Game in connection with the Property \"ICE AGE 2\" shall become non-exclusive after December 31, 2006.\n\n(A) \"ICE AGE 2\" RESERVATION OF RIGHTS: Fox hereby reserves the right to develop, publish and/or distribute (or grant a third party the right to develop, publish, and/or distribute) any wireless products or wireless content or any nature which may be derived from the property \"ICE AGE 2\". Notwithstanding the foregoing, in no event will Fox develop, publish and/or distribute games derived from the Property \"ICE AGE 2\" prior to January 1, 2007.\n\n(ii) \"ICE AGE 2\" GUARANTEE AND ROYALTY: In addition to any outstanding Guarantee payments which Licensee shall pay to Fox as set forth in Paragraph 3 of this Amendment below, Licensee shall pay to Fox a minimum recoupable guarantee of ***** dollars (US$*****) on or before ***** (\"ICE AGE 2 Guarantee\"), and\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\nFox shall earn, and Licensee shall pay the applicable Major Release Royalties as set forth in Paragraph 7(a)(i) of the Agreement in connection with the property \"ICE AGE 2\". For the avoidance of doubt, there shall be no cross- collateralization of the Royalties collected from Licensee's sale, license, distribution or other exploitation of the Wireless Products derived from the Property \"ICE AGE 2\", with the Royalties collected from any other Wireless Products released by Licensee under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)",
+   "label": "2(c)(i)",
+   "heading": "\"ICE AGE 2\" WIRELESS PRODUCTS",
+   "parent": "c2(c)",
+   "at": {
+    "start": 3844,
+    "end": 5307,
+    "quote": "(i) \"ICE AGE 2\" WIRELESS PRODUCTS: Licensee shall develop and distribute the following Wireless Products in connection with the property \"ICE AGE 2\": (i) 1 Java Game; (ii) 1 Java Application ('Screensaver') where feasible; (iii) up to 5 MMS; (iv) up to 10 Wallpapers; (v) and up to 5 Voicetones (\"ICE AGE 2 Wireless Products\") in each of the following five (5) languages: English, French, German, Italian, Spanish, with Portuguese, Greek, Dutch and Swedish to be made available where practicable. Licensee shall have the non-exclusive right and license to develop and distribute ICE AGE 2 Wireless Products during the Term of the Agreement for all Wireless Products set forth in this Paragraph 2(c) except the Game, for which Licensee shall have the exclusive right and license to develop and distribute until December 31, 2006. For the avoidance of doubt, Licensee's right and license to develop and distribute the Game in connection with the Property \"ICE AGE 2\" shall become non-exclusive after December 31, 2006.\n\n(A) \"ICE AGE 2\" RESERVATION OF RIGHTS: Fox hereby reserves the right to develop, publish and/or distribute (or grant a third party the right to develop, publish, and/or distribute) any wireless products or wireless content or any nature which may be derived from the property \"ICE AGE 2\". Notwithstanding the foregoing, in no event will Fox develop, publish and/or distribute games derived from the Property \"ICE AGE 2\" prior to January 1, 2007."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)(i)",
+   "label": "2(c)(i)(i)",
+   "parent": "c2(c)(i)",
+   "at": {
+    "start": 3994,
+    "end": 4010,
+    "quote": "(i) 1 Java Game;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)(ii)",
+   "label": "2(c)(i)(ii)",
+   "parent": "c2(c)(i)",
+   "at": {
+    "start": 4011,
+    "end": 4066,
+    "quote": "(ii) 1 Java Application ('Screensaver') where feasible;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)(iii)",
+   "label": "2(c)(i)(iii)",
+   "parent": "c2(c)(i)",
+   "at": {
+    "start": 4067,
+    "end": 4085,
+    "quote": "(iii) up to 5 MMS;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)(iv)",
+   "label": "2(c)(i)(iv)",
+   "parent": "c2(c)(i)",
+   "at": {
+    "start": 4086,
+    "end": 4111,
+    "quote": "(iv) up to 10 Wallpapers;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)(v)",
+   "label": "2(c)(i)(v)",
+   "parent": "c2(c)(i)",
+   "at": {
+    "start": 4112,
+    "end": 4860,
+    "quote": "(v) and up to 5 Voicetones (\"ICE AGE 2 Wireless Products\") in each of the following five (5) languages: English, French, German, Italian, Spanish, with Portuguese, Greek, Dutch and Swedish to be made available where practicable. Licensee shall have the non-exclusive right and license to develop and distribute ICE AGE 2 Wireless Products during the Term of the Agreement for all Wireless Products set forth in this Paragraph 2(c) except the Game, for which Licensee shall have the exclusive right and license to develop and distribute until December 31, 2006. For the avoidance of doubt, Licensee's right and license to develop and distribute the Game in connection with the Property \"ICE AGE 2\" shall become non-exclusive after December 31, 2006."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(i)(A)",
+   "label": "2(c)(i)(A)",
+   "heading": "\"ICE AGE 2\" RESERVATION OF RIGHTS",
+   "parent": "c2(c)(i)",
+   "at": {
+    "start": 4862,
+    "end": 5307,
+    "quote": "(A) \"ICE AGE 2\" RESERVATION OF RIGHTS: Fox hereby reserves the right to develop, publish and/or distribute (or grant a third party the right to develop, publish, and/or distribute) any wireless products or wireless content or any nature which may be derived from the property \"ICE AGE 2\". Notwithstanding the foregoing, in no event will Fox develop, publish and/or distribute games derived from the Property \"ICE AGE 2\" prior to January 1, 2007."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(c)(ii)",
+   "label": "2(c)(ii)",
+   "heading": "\"ICE AGE 2\" GUARANTEE AND ROYALTY",
+   "parent": "c2(c)",
+   "at": {
+    "start": 5309,
+    "end": 6389,
+    "quote": "(ii) \"ICE AGE 2\" GUARANTEE AND ROYALTY: In addition to any outstanding Guarantee payments which Licensee shall pay to Fox as set forth in Paragraph 3 of this Amendment below, Licensee shall pay to Fox a minimum recoupable guarantee of ***** dollars (US$*****) on or before ***** (\"ICE AGE 2 Guarantee\"), and\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\nFox shall earn, and Licensee shall pay the applicable Major Release Royalties as set forth in Paragraph 7(a)(i) of the Agreement in connection with the property \"ICE AGE 2\". For the avoidance of doubt, there shall be no cross- collateralization of the Royalties collected from Licensee's sale, license, distribution or other exploitation of the Wireless Products derived from the Property \"ICE AGE 2\", with the Royalties collected from any other Wireless Products released by Licensee under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(d)",
+   "label": "2(d)",
+   "heading": "\"KINGDOM OF HEAVEN\" VIDEO RIGHTS",
+   "parent": "c2",
+   "at": {
+    "start": 6391,
+    "end": 8734,
+    "quote": "(d) \"KINGDOM OF HEAVEN\" VIDEO RIGHTS:\n\n(i) Exhibits A and C are amended to replace \"Untitled Ridley Scott Film\" with \"KINGDOM OF HEAVEN.\" Exhibit C is further amended to include the KOH Video Clips as defined in Paragraph 3(b) below, with the minimum number of clips to be determined by Fox.\n\n(ii) Paragraph 1(a) of the Agreement is amended to provide that Fox grants Licensee a worldwide, exclusive (except as otherwise may be provided in the Agreement), non-transferable right and license to distribute video clips for the property \"KINGDOM OF HEAVEN\" (\"KOH Video Clips\"). Notwithstanding the foregoing, Fox retains the right to develop and distribute promotional KOH Video Clips for the purpose of marketing the Property and DVD, which shall consist of different video clips than those developed for Licensee's distribution. Licensee's term of exclusivity with respect to the KOH Video Clips shall expire on October 29, 2005, and Licensee's right and license to distribute the KOH Video Clips shall expire twelve (12) months after the initial theatrical release of the Property \"KINGDOM OF HEAVEN\". Fox shall produce the KOH Video Clips, and Licensee shall reimburse Fox for all production costs associated with such production of the KOH Video Clips, which costs may not be used by Licensee to recoup Licensee's Guarantee payable to Fox under the Agreement.\n\n(iii) Paragraph 7 of the Agreement is amended to provide that with respect to the KOH Video Clips, Fox shall be entitled to receive an amount equal to ***** percent (*****%) of ***** percent (*****%) of the Gross Receipts derived from the distribution of the KOH Video Clips from the first dollar Licensee earns (\"KOH Video Clips Revenue\"). With respect to KOH Video Clips which Licensee distributes to VGSL, VGSL will remit directly to Fox, Fox's contractual share (pursuant to the VGSL Agreement ) of such VGSL Revenue. Fox will remit all VGSL Revenue to Licensee and such VGSL Revenue shall be treated as Gross Receipts for the purpose of this Agreement, and pursuant to this Amendment, Licensee shall remit to Fox the KOH Video Clips Revenue derived from the VGSL Revenue. The KOH Video Clips Revenue remitted by Licensee to Fox may not be used by Licensee to recoup the Individual Property Guarantee for \"KINGDOM OF HEAVEN\" as set forth in Paragraph 6(b)(i) of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(d)(i)",
+   "label": "2(d)(i)",
+   "parent": "c2(d)",
+   "at": {
+    "start": 6430,
+    "end": 6682,
+    "quote": "(i) Exhibits A and C are amended to replace \"Untitled Ridley Scott Film\" with \"KINGDOM OF HEAVEN.\" Exhibit C is further amended to include the KOH Video Clips as defined in Paragraph 3(b) below, with the minimum number of clips to be determined by Fox."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(d)(ii)",
+   "label": "2(d)(ii)",
+   "parent": "c2(d)",
+   "at": {
+    "start": 6684,
+    "end": 7752,
+    "quote": "(ii) Paragraph 1(a) of the Agreement is amended to provide that Fox grants Licensee a worldwide, exclusive (except as otherwise may be provided in the Agreement), non-transferable right and license to distribute video clips for the property \"KINGDOM OF HEAVEN\" (\"KOH Video Clips\"). Notwithstanding the foregoing, Fox retains the right to develop and distribute promotional KOH Video Clips for the purpose of marketing the Property and DVD, which shall consist of different video clips than those developed for Licensee's distribution. Licensee's term of exclusivity with respect to the KOH Video Clips shall expire on October 29, 2005, and Licensee's right and license to distribute the KOH Video Clips shall expire twelve (12) months after the initial theatrical release of the Property \"KINGDOM OF HEAVEN\". Fox shall produce the KOH Video Clips, and Licensee shall reimburse Fox for all production costs associated with such production of the KOH Video Clips, which costs may not be used by Licensee to recoup Licensee's Guarantee payable to Fox under the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2(d)(iii)",
+   "label": "2(d)(iii)",
+   "parent": "c2(d)",
+   "at": {
+    "start": 7754,
+    "end": 8734,
+    "quote": "(iii) Paragraph 7 of the Agreement is amended to provide that with respect to the KOH Video Clips, Fox shall be entitled to receive an amount equal to ***** percent (*****%) of ***** percent (*****%) of the Gross Receipts derived from the distribution of the KOH Video Clips from the first dollar Licensee earns (\"KOH Video Clips Revenue\"). With respect to KOH Video Clips which Licensee distributes to VGSL, VGSL will remit directly to Fox, Fox's contractual share (pursuant to the VGSL Agreement ) of such VGSL Revenue. Fox will remit all VGSL Revenue to Licensee and such VGSL Revenue shall be treated as Gross Receipts for the purpose of this Agreement, and pursuant to this Amendment, Licensee shall remit to Fox the KOH Video Clips Revenue derived from the VGSL Revenue. The KOH Video Clips Revenue remitted by Licensee to Fox may not be used by Licensee to recoup the Individual Property Guarantee for \"KINGDOM OF HEAVEN\" as set forth in Paragraph 6(b)(i) of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "GUARANTEE PAYMENT",
+   "at": {
+    "start": 8736,
+    "end": 9719,
+    "quote": "3. GUARANTEE PAYMENT: Consistent with paragraph 15(c) of the Agreement, Licensee shall forfeit the Guarantee paid to date of ***** dollars\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\n(US$*****), and shall immediately pay the remaining Guarantee of ***** dollars (US$*****), equaling a total Guarantee payment by Licensee to Fox of ***** dollars (US$*****) (\"Guarantee Forfeiture Payment\"). The Guarantee Forfeiture Payment may be recouped from Licensee's sales of the IN HER SHOES Wireless Product and the IDIOCRACY Wireless Product, as set forth in Paragraphs 2(a)(ii) and 2(b)(i) of this Amendment. Furthermore, pursuant to Paragraph 2(c)(ii) of this Amendment, Licensee shall pay to Fox an additional minimum recoupable guarantee of ***** dollars (US$*****)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "DIRECT-TO-CONSUMER DISTRIBUTION",
+   "at": {
+    "start": 9721,
+    "end": 10907,
+    "quote": "4. DIRECT-TO-CONSUMER DISTRIBUTION: Fox hereby reserves the right to distribute all Wireless Products through Fox's direct-to-consumer distribution channels, for which Fox shall retain a Distribution Fee as defined in Paragraph 4(a) of this Amendment.\n\n(a) DISTRIBUTION FEE FOR DIRECT-TO-CONSUMER DISTRIBUTION: Should Fox or its assigns choose to distribute the Wireless Products through Fox's and its assigns' direct-to-consumer distribution channels, Fox or its assigns shall deduct a percentage of Fox's Gross Receipts (defined as monies received by or credited to Fox or its assigns from Fox's or its assigns' direct-to-consumer distribution channels, for the download of the Wireless Products by end users, or the sale or download of Wireless Products to end users) collected from the sale of such Wireless Products (\"Distribution Fee\") in the amount of ***** percent (*****%) of Fox's Gross Receipts. After Fox or its assigns deducts its Distribution Fee, it shall remit the remainder to Licensee and Licensee shall pay to Fox or its assigns or such other party as Fox or its assigns may designate in writing, Royalties in the amounts set forth in the Agreement or this Amendment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4(a)",
+   "label": "4(a)",
+   "heading": "DISTRIBUTION FEE FOR DIRECT-TO-CONSUMER DISTRIBUTION",
+   "parent": "c4",
+   "at": {
+    "start": 9974,
+    "end": 10907,
+    "quote": "(a) DISTRIBUTION FEE FOR DIRECT-TO-CONSUMER DISTRIBUTION: Should Fox or its assigns choose to distribute the Wireless Products through Fox's and its assigns' direct-to-consumer distribution channels, Fox or its assigns shall deduct a percentage of Fox's Gross Receipts (defined as monies received by or credited to Fox or its assigns from Fox's or its assigns' direct-to-consumer distribution channels, for the download of the Wireless Products by end users, or the sale or download of Wireless Products to end users) collected from the sale of such Wireless Products (\"Distribution Fee\") in the amount of ***** percent (*****%) of Fox's Gross Receipts. After Fox or its assigns deducts its Distribution Fee, it shall remit the remainder to Licensee and Licensee shall pay to Fox or its assigns or such other party as Fox or its assigns may designate in writing, Royalties in the amounts set forth in the Agreement or this Amendment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "MUTUTAL RELEASE",
+   "at": {
+    "start": 10909,
+    "end": 11520,
+    "quote": "5. MUTUTAL RELEASE: With the exception of Licensee's Royalties payment obligations with respect to all Wireless Products released as of the date of this Amendment, and the obligations set forth in this Amendment, neither party shall have any further obligation under the Agreement, and all claims arising under the Agreement shall be mutually released.\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p2",
+   "name": "Glu Mobile, Inc.",
+   "kind": "company",
+   "role": "Licensee",
+   "aliases": [
+    "Licensee",
+    "Sorrent, Inc.",
+    "GLU MOBILE INC",
+    "LICENSEE"
+   ],
+   "at": {
+    "start": 392,
+    "end": 408,
+    "quote": "Glu Mobile, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 392,
+     "end": 408,
+     "quote": "Glu Mobile, Inc."
+    },
+    {
+     "start": 415,
+     "end": 428,
+     "quote": "Sorrent, Inc."
+    },
+    {
+     "start": 431,
+     "end": 439,
+     "quote": "Licensee"
+    },
+    {
+     "start": 939,
+     "end": 947,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 1000,
+     "end": 1008,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1031,
+     "end": 1044,
+     "quote": "Sorrent, Inc."
+    },
+    {
+     "start": 1048,
+     "end": 1064,
+     "quote": "Glu Mobile, Inc."
+    },
+    {
+     "start": 1436,
+     "end": 1444,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1627,
+     "end": 1635,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1963,
+     "end": 1971,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2213,
+     "end": 2221,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2242,
+     "end": 2250,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2319,
+     "end": 2327,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2350,
+     "end": 2358,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2675,
+     "end": 2689,
+     "quote": "GLU MOBILE INC"
+    },
+    {
+     "start": 3050,
+     "end": 3058,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3345,
+     "end": 3353,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3592,
+     "end": 3600,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3621,
+     "end": 3629,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3698,
+     "end": 3706,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3729,
+     "end": 3737,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3879,
+     "end": 3887,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4341,
+     "end": 4349,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4570,
+     "end": 4578,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4701,
+     "end": 4709,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5405,
+     "end": 5413,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5484,
+     "end": 5492,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5843,
+     "end": 5857,
+     "quote": "GLU MOBILE INC"
+    },
+    {
+     "start": 5903,
+     "end": 5911,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6160,
+     "end": 6168,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6359,
+     "end": 6367,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6759,
+     "end": 6767,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7194,
+     "end": 7202,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7219,
+     "end": 7227,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7324,
+     "end": 7332,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7536,
+     "end": 7544,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7677,
+     "end": 7685,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7696,
+     "end": 7704,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8051,
+     "end": 8059,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8133,
+     "end": 8141,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8311,
+     "end": 8319,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8444,
+     "end": 8452,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8571,
+     "end": 8579,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8606,
+     "end": 8614,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8808,
+     "end": 8816,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9101,
+     "end": 9115,
+     "quote": "GLU MOBILE INC"
+    },
+    {
+     "start": 9270,
+     "end": 9278,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9402,
+     "end": 9410,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9622,
+     "end": 9630,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10715,
+     "end": 10723,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10728,
+     "end": 10736,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10951,
+     "end": 10959,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11488,
+     "end": 11502,
+     "quote": "GLU MOBILE INC"
+    },
+    {
+     "start": 11652,
+     "end": 11668,
+     "quote": "Glu Mobile, Inc."
+    },
+    {
+     "start": 11675,
+     "end": 11688,
+     "quote": "Sorrent, Inc."
+    },
+    {
+     "start": 11730,
+     "end": 11738,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11922,
+     "end": 11936,
+     "quote": "GLU MOBILE INC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Fox Mobile Entertainment, Inc.",
+   "kind": "company",
+   "role": "Fox",
+   "aliases": [
+    "Fox Mobile Entertainment Inc.",
+    "Fox",
+    "FOX"
+   ],
+   "not_in": [
+    "TWENTIETH CENTURY FOX LICENSING & MERCHANDISING",
+    "Twentieth Century Fox Licensing and Merchandising",
+    "Fox Entertainment Group, Inc.",
+    "Twentieth Century Fox Film Corporation"
+   ],
+   "at": {
+    "start": 797,
+    "end": 827,
+    "quote": "Fox Mobile Entertainment, Inc."
+   },
+   "note": "Substituted for Twentieth Century Fox Licensing and Merchandising by 1(a)",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 298,
+     "end": 301,
+     "quote": "Fox"
+    },
+    {
+     "start": 517,
+     "end": 520,
+     "quote": "FOX"
+    },
+    {
+     "start": 766,
+     "end": 795,
+     "quote": "Fox Mobile Entertainment Inc."
+    },
+    {
+     "start": 797,
+     "end": 827,
+     "quote": "Fox Mobile Entertainment, Inc."
+    },
+    {
+     "start": 908,
+     "end": 911,
+     "quote": "Fox"
+    },
+    {
+     "start": 1652,
+     "end": 1655,
+     "quote": "Fox"
+    },
+    {
+     "start": 2223,
+     "end": 2226,
+     "quote": "Fox"
+    },
+    {
+     "start": 2264,
+     "end": 2267,
+     "quote": "Fox"
+    },
+    {
+     "start": 2721,
+     "end": 2724,
+     "quote": "FOX"
+    },
+    {
+     "start": 2911,
+     "end": 2914,
+     "quote": "Fox"
+    },
+    {
+     "start": 3602,
+     "end": 3605,
+     "quote": "Fox"
+    },
+    {
+     "start": 3643,
+     "end": 3646,
+     "quote": "Fox"
+    },
+    {
+     "start": 4901,
+     "end": 4904,
+     "quote": "Fox"
+    },
+    {
+     "start": 5199,
+     "end": 5202,
+     "quote": "Fox"
+    },
+    {
+     "start": 5427,
+     "end": 5430,
+     "quote": "Fox"
+    },
+    {
+     "start": 5506,
+     "end": 5509,
+     "quote": "Fox"
+    },
+    {
+     "start": 5883,
+     "end": 5886,
+     "quote": "Fox"
+    },
+    {
+     "start": 6678,
+     "end": 6681,
+     "quote": "Fox"
+    },
+    {
+     "start": 6748,
+     "end": 6751,
+     "quote": "Fox"
+    },
+    {
+     "start": 6997,
+     "end": 7000,
+     "quote": "Fox"
+    },
+    {
+     "start": 7493,
+     "end": 7496,
+     "quote": "Fox"
+    },
+    {
+     "start": 7561,
+     "end": 7564,
+     "quote": "Fox"
+    },
+    {
+     "start": 7728,
+     "end": 7731,
+     "quote": "Fox"
+    },
+    {
+     "start": 7853,
+     "end": 7856,
+     "quote": "Fox"
+    },
+    {
+     "start": 8191,
+     "end": 8194,
+     "quote": "Fox"
+    },
+    {
+     "start": 8196,
+     "end": 8199,
+     "quote": "Fox"
+    },
+    {
+     "start": 8276,
+     "end": 8279,
+     "quote": "Fox"
+    },
+    {
+     "start": 8468,
+     "end": 8471,
+     "quote": "Fox"
+    },
+    {
+     "start": 8583,
+     "end": 8586,
+     "quote": "Fox"
+    },
+    {
+     "start": 9282,
+     "end": 9285,
+     "quote": "Fox"
+    },
+    {
+     "start": 9644,
+     "end": 9647,
+     "quote": "Fox"
+    },
+    {
+     "start": 9757,
+     "end": 9760,
+     "quote": "Fox"
+    },
+    {
+     "start": 9831,
+     "end": 9834,
+     "quote": "Fox"
+    },
+    {
+     "start": 9889,
+     "end": 9892,
+     "quote": "Fox"
+    },
+    {
+     "start": 10039,
+     "end": 10042,
+     "quote": "Fox"
+    },
+    {
+     "start": 10109,
+     "end": 10112,
+     "quote": "Fox"
+    },
+    {
+     "start": 10174,
+     "end": 10177,
+     "quote": "Fox"
+    },
+    {
+     "start": 10222,
+     "end": 10225,
+     "quote": "Fox"
+    },
+    {
+     "start": 10289,
+     "end": 10292,
+     "quote": "Fox"
+    },
+    {
+     "start": 10313,
+     "end": 10316,
+     "quote": "Fox"
+    },
+    {
+     "start": 10606,
+     "end": 10609,
+     "quote": "Fox"
+    },
+    {
+     "start": 10634,
+     "end": 10637,
+     "quote": "Fox"
+    },
+    {
+     "start": 10750,
+     "end": 10753,
+     "quote": "Fox"
+    },
+    {
+     "start": 10792,
+     "end": 10795,
+     "quote": "Fox"
+    },
+    {
+     "start": 11689,
+     "end": 11719,
+     "quote": "Fox Mobile Entertainment, Inc."
+    },
+    {
+     "start": 11722,
+     "end": 11725,
+     "quote": "Fox"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "VGSL",
+   "kind": "company",
+   "not_in": [
+    "VGSL Agreement",
+    "VGSL Revenue"
+   ],
+   "at": {
+    "start": 8157,
+    "end": 8161,
+    "quote": "VGSL"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 8157,
+     "end": 8161,
+     "quote": "VGSL"
+    },
+    {
+     "start": 8163,
+     "end": 8167,
+     "quote": "VGSL"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 184,
+    "end": 193,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 104,
+    "end": 181,
+    "quote": "Wireless Content License Agreement Number 12965 dated as of December 16, 2004"
+   },
+   "uses": [
+    {
+     "start": 129,
+     "end": 138,
+     "quote": "Agreement"
+    },
+    {
+     "start": 184,
+     "end": 193,
+     "quote": "Agreement"
+    },
+    {
+     "start": 476,
+     "end": 485,
+     "quote": "Agreement"
+    },
+    {
+     "start": 923,
+     "end": 932,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2787,
+     "end": 2796,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4474,
+     "end": 4483,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6002,
+     "end": 6011,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6379,
+     "end": 6388,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6711,
+     "end": 6720,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6835,
+     "end": 6844,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7742,
+     "end": 7751,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7779,
+     "end": 7788,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8242,
+     "end": 8251,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8401,
+     "end": 8410,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8724,
+     "end": 8733,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8797,
+     "end": 8806,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10879,
+     "end": 10888,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11180,
+     "end": 11189,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11224,
+     "end": 11233,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 298,
+    "end": 301,
+    "quote": "Fox"
+   },
+   "meaning": {
+    "start": 205,
+    "end": 252,
+    "quote": "TWENTIETH CENTURY FOX LICENSING & MERCHANDISING"
+   },
+   "note": "The original Fox, replaced by 1(a)",
+   "uses": [
+    {
+     "start": 266,
+     "end": 269,
+     "quote": "Fox"
+    },
+    {
+     "start": 298,
+     "end": 301,
+     "quote": "Fox"
+    },
+    {
+     "start": 344,
+     "end": 347,
+     "quote": "Fox"
+    },
+    {
+     "start": 1652,
+     "end": 1655,
+     "quote": "Fox"
+    },
+    {
+     "start": 2223,
+     "end": 2226,
+     "quote": "Fox"
+    },
+    {
+     "start": 2264,
+     "end": 2267,
+     "quote": "Fox"
+    },
+    {
+     "start": 2911,
+     "end": 2914,
+     "quote": "Fox"
+    },
+    {
+     "start": 3602,
+     "end": 3605,
+     "quote": "Fox"
+    },
+    {
+     "start": 3643,
+     "end": 3646,
+     "quote": "Fox"
+    },
+    {
+     "start": 4901,
+     "end": 4904,
+     "quote": "Fox"
+    },
+    {
+     "start": 5199,
+     "end": 5202,
+     "quote": "Fox"
+    },
+    {
+     "start": 5427,
+     "end": 5430,
+     "quote": "Fox"
+    },
+    {
+     "start": 5506,
+     "end": 5509,
+     "quote": "Fox"
+    },
+    {
+     "start": 5883,
+     "end": 5886,
+     "quote": "Fox"
+    },
+    {
+     "start": 6678,
+     "end": 6681,
+     "quote": "Fox"
+    },
+    {
+     "start": 6748,
+     "end": 6751,
+     "quote": "Fox"
+    },
+    {
+     "start": 6997,
+     "end": 7000,
+     "quote": "Fox"
+    },
+    {
+     "start": 7493,
+     "end": 7496,
+     "quote": "Fox"
+    },
+    {
+     "start": 7561,
+     "end": 7564,
+     "quote": "Fox"
+    },
+    {
+     "start": 7728,
+     "end": 7731,
+     "quote": "Fox"
+    },
+    {
+     "start": 7853,
+     "end": 7856,
+     "quote": "Fox"
+    },
+    {
+     "start": 8191,
+     "end": 8194,
+     "quote": "Fox"
+    },
+    {
+     "start": 8196,
+     "end": 8199,
+     "quote": "Fox"
+    },
+    {
+     "start": 8276,
+     "end": 8279,
+     "quote": "Fox"
+    },
+    {
+     "start": 8468,
+     "end": 8471,
+     "quote": "Fox"
+    },
+    {
+     "start": 8583,
+     "end": 8586,
+     "quote": "Fox"
+    },
+    {
+     "start": 9282,
+     "end": 9285,
+     "quote": "Fox"
+    },
+    {
+     "start": 9644,
+     "end": 9647,
+     "quote": "Fox"
+    },
+    {
+     "start": 9757,
+     "end": 9760,
+     "quote": "Fox"
+    },
+    {
+     "start": 9831,
+     "end": 9834,
+     "quote": "Fox"
+    },
+    {
+     "start": 9889,
+     "end": 9892,
+     "quote": "Fox"
+    },
+    {
+     "start": 10039,
+     "end": 10042,
+     "quote": "Fox"
+    },
+    {
+     "start": 10109,
+     "end": 10112,
+     "quote": "Fox"
+    },
+    {
+     "start": 10174,
+     "end": 10177,
+     "quote": "Fox"
+    },
+    {
+     "start": 10289,
+     "end": 10292,
+     "quote": "Fox"
+    },
+    {
+     "start": 10313,
+     "end": 10316,
+     "quote": "Fox"
+    },
+    {
+     "start": 10634,
+     "end": 10637,
+     "quote": "Fox"
+    },
+    {
+     "start": 10750,
+     "end": 10753,
+     "quote": "Fox"
+    },
+    {
+     "start": 10792,
+     "end": 10795,
+     "quote": "Fox"
+    },
+    {
+     "start": 11689,
+     "end": 11692,
+     "quote": "Fox"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 367,
+    "end": 385,
+    "quote": "Trademark Licensor"
+   },
+   "meaning": {
+    "start": 326,
+    "end": 364,
+    "quote": "Twentieth Century Fox Film Corporation"
+   },
+   "uses": [
+    {
+     "start": 367,
+     "end": 385,
+     "quote": "Trademark Licensor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 431,
+    "end": 439,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 392,
+    "end": 408,
+    "quote": "Glu Mobile, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 431,
+     "end": 439,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1000,
+     "end": 1008,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1436,
+     "end": 1444,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1627,
+     "end": 1635,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1963,
+     "end": 1971,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2213,
+     "end": 2221,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2242,
+     "end": 2250,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2319,
+     "end": 2327,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2350,
+     "end": 2358,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3050,
+     "end": 3058,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3345,
+     "end": 3353,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3592,
+     "end": 3600,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3621,
+     "end": 3629,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3698,
+     "end": 3706,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3729,
+     "end": 3737,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3879,
+     "end": 3887,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4341,
+     "end": 4349,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4570,
+     "end": 4578,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4701,
+     "end": 4709,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5405,
+     "end": 5413,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5484,
+     "end": 5492,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5903,
+     "end": 5911,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6160,
+     "end": 6168,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6359,
+     "end": 6367,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6759,
+     "end": 6767,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7194,
+     "end": 7202,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7219,
+     "end": 7227,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7324,
+     "end": 7332,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7536,
+     "end": 7544,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7677,
+     "end": 7685,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7696,
+     "end": 7704,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8051,
+     "end": 8059,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8133,
+     "end": 8141,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8311,
+     "end": 8319,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8444,
+     "end": 8452,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8571,
+     "end": 8579,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8606,
+     "end": 8614,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8808,
+     "end": 8816,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9270,
+     "end": 9278,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9402,
+     "end": 9410,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9622,
+     "end": 9630,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10715,
+     "end": 10723,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10728,
+     "end": 10736,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10951,
+     "end": 10959,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 908,
+    "end": 911,
+    "quote": "Fox"
+   },
+   "meaning": {
+    "start": 797,
+    "end": 827,
+    "quote": "Fox Mobile Entertainment, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 576,
+     "end": 579,
+     "quote": "Fox"
+    },
+    {
+     "start": 730,
+     "end": 733,
+     "quote": "Fox"
+    },
+    {
+     "start": 766,
+     "end": 769,
+     "quote": "Fox"
+    },
+    {
+     "start": 797,
+     "end": 800,
+     "quote": "Fox"
+    },
+    {
+     "start": 872,
+     "end": 875,
+     "quote": "Fox"
+    },
+    {
+     "start": 908,
+     "end": 911,
+     "quote": "Fox"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1566,
+    "end": 1595,
+    "quote": "IN HER SHOES Wireless Product"
+   },
+   "meaning": {
+    "start": 1526,
+    "end": 1562,
+    "quote": "one (1) 2-D casual-style puzzle game"
+   },
+   "uses": [
+    {
+     "start": 1566,
+     "end": 1595,
+     "quote": "IN HER SHOES Wireless Product"
+    },
+    {
+     "start": 2090,
+     "end": 2119,
+     "quote": "IN HER SHOES Wireless Product"
+    },
+    {
+     "start": 2418,
+     "end": 2447,
+     "quote": "IN HER SHOES Wireless Product"
+    },
+    {
+     "start": 9426,
+     "end": 9455,
+     "quote": "IN HER SHOES Wireless Product"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3177,
+    "end": 3203,
+    "quote": "IDIOCRACY Wireless Product"
+   },
+   "meaning": {
+    "start": 3137,
+    "end": 3174,
+    "quote": "one (1) game entitled \"OW, MY ##@@@s\""
+   },
+   "uses": [
+    {
+     "start": 3177,
+     "end": 3203,
+     "quote": "IDIOCRACY Wireless Product"
+    },
+    {
+     "start": 3472,
+     "end": 3498,
+     "quote": "IDIOCRACY Wireless Product"
+    },
+    {
+     "start": 3797,
+     "end": 3823,
+     "quote": "IDIOCRACY Wireless Product"
+    },
+    {
+     "start": 9464,
+     "end": 9490,
+     "quote": "IDIOCRACY Wireless Product"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4037,
+    "end": 4048,
+    "quote": "Screensaver"
+   },
+   "meaning": {
+    "start": 4016,
+    "end": 4034,
+    "quote": "1 Java Application"
+   },
+   "uses": [
+    {
+     "start": 4037,
+     "end": 4048,
+     "quote": "Screensaver"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 4141,
+    "end": 4168,
+    "quote": "ICE AGE 2 Wireless Products"
+   },
+   "meaning": {
+    "start": 3998,
+    "end": 4138,
+    "quote": "1 Java Game; (ii) 1 Java Application ('Screensaver') where feasible; (iii) up to 5 MMS; (iv) up to 10 Wallpapers; (v) and up to 5 Voicetones"
+   },
+   "uses": [
+    {
+     "start": 4141,
+     "end": 4168,
+     "quote": "ICE AGE 2 Wireless Products"
+    },
+    {
+     "start": 4423,
+     "end": 4450,
+     "quote": "ICE AGE 2 Wireless Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5590,
+    "end": 5609,
+    "quote": "ICE AGE 2 Guarantee"
+   },
+   "meaning": {
+    "start": 5510,
+    "end": 5568,
+    "quote": "a minimum recoupable guarantee of ***** dollars (US$*****)"
+   },
+   "uses": [
+    {
+     "start": 5590,
+     "end": 5609,
+     "quote": "ICE AGE 2 Guarantee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 6947,
+    "end": 6962,
+    "quote": "KOH Video Clips"
+   },
+   "meaning": {
+    "start": 6896,
+    "end": 6944,
+    "quote": "video clips for the property \"KINGDOM OF HEAVEN\""
+   },
+   "uses": [
+    {
+     "start": 6573,
+     "end": 6588,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 6947,
+     "end": 6962,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 7057,
+     "end": 7072,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 7270,
+     "end": 7285,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 7371,
+     "end": 7386,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 7515,
+     "end": 7530,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 7629,
+     "end": 7644,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 7836,
+     "end": 7851,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 8013,
+     "end": 8028,
+     "quote": "KOH Video Clips"
+    },
+    {
+     "start": 8111,
+     "end": 8126,
+     "quote": "KOH Video Clips"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 8068,
+    "end": 8091,
+    "quote": "KOH Video Clips Revenue"
+   },
+   "meaning": {
+    "start": 7886,
+    "end": 8065,
+    "quote": "an amount equal to ***** percent (*****%) of ***** percent (*****%) of the Gross Receipts derived from the distribution of the KOH Video Clips from the first dollar Licensee earns"
+   },
+   "uses": [
+    {
+     "start": 8068,
+     "end": 8091,
+     "quote": "KOH Video Clips Revenue"
+    },
+    {
+     "start": 8476,
+     "end": 8499,
+     "quote": "KOH Video Clips Revenue"
+    },
+    {
+     "start": 8535,
+     "end": 8558,
+     "quote": "KOH Video Clips Revenue"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 9316,
+    "end": 9344,
+    "quote": "Guarantee Forfeiture Payment"
+   },
+   "meaning": {
+    "start": 9241,
+    "end": 9313,
+    "quote": "a total Guarantee payment by Licensee to Fox of ***** dollars (US$*****)"
+   },
+   "uses": [
+    {
+     "start": 1987,
+     "end": 2015,
+     "quote": "Guarantee Forfeiture Payment"
+    },
+    {
+     "start": 2169,
+     "end": 2197,
+     "quote": "Guarantee Forfeiture Payment"
+    },
+    {
+     "start": 3548,
+     "end": 3576,
+     "quote": "Guarantee Forfeiture Payment"
+    },
+    {
+     "start": 9316,
+     "end": 9344,
+     "quote": "Guarantee Forfeiture Payment"
+    },
+    {
+     "start": 9352,
+     "end": 9380,
+     "quote": "Guarantee Forfeiture Payment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 10222,
+    "end": 10242,
+    "quote": "Fox's Gross Receipts"
+   },
+   "meaning": {
+    "start": 10255,
+    "end": 10490,
+    "quote": "monies received by or credited to Fox or its assigns from Fox's or its assigns' direct-to-consumer distribution channels, for the download of the Wireless Products by end users, or the sale or download of Wireless Products to end users"
+   },
+   "uses": [
+    {
+     "start": 10222,
+     "end": 10242,
+     "quote": "Fox's Gross Receipts"
+    },
+    {
+     "start": 10606,
+     "end": 10626,
+     "quote": "Fox's Gross Receipts"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 10544,
+    "end": 10560,
+    "quote": "Distribution Fee"
+   },
+   "meaning": {
+    "start": 10206,
+    "end": 10541,
+    "quote": "a percentage of Fox's Gross Receipts (defined as monies received by or credited to Fox or its assigns from Fox's or its assigns' direct-to-consumer distribution channels, for the download of the Wireless Products by end users, or the sale or download of Wireless Products to end users) collected from the sale of such Wireless Products"
+   },
+   "uses": [
+    {
+     "start": 9908,
+     "end": 9924,
+     "quote": "Distribution Fee"
+    },
+    {
+     "start": 10544,
+     "end": 10560,
+     "quote": "Distribution Fee"
+    },
+    {
+     "start": 10665,
+     "end": 10681,
+     "quote": "Distribution Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 11722,
+    "end": 11725,
+    "quote": "Fox"
+   },
+   "meaning": {
+    "start": 11689,
+    "end": 11719,
+    "quote": "Fox Mobile Entertainment, Inc."
+   },
+   "party": "p1",
+   "note": "two printed columns run together in the signature block",
+   "id": "dnew2",
+   "uses": [
+    {
+     "start": 11722,
+     "end": 11725,
+     "quote": "Fox"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "term": {
+    "start": 11730,
+    "end": 11738,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 11652,
+    "end": 11668,
+    "quote": "Glu Mobile, Inc."
+   },
+   "party": "p2",
+   "note": "two printed columns run together in the signature block",
+   "id": "dnew1",
+   "uses": [
+    {
+     "start": 11730,
+     "end": 11738,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "settling"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1229,
+    "end": 1312,
+    "quote": "Subject to talent restrictions with respect to the use of likeness in merchandising"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 1330,
+    "end": 1434,
+    "quote": "excluding, without limitation, any use of the likeness of Cameron Diaz for any content intended for sale"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2121,
+    "end": 2221,
+    "quote": "At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3500,
+    "end": 3600,
+    "quote": "At such time that ***** percent (*****%) of the Guarantee Forfeiture Payment is recouped by Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 4051,
+    "end": 4065,
+    "quote": "where feasible"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4322,
+    "end": 4339,
+    "quote": "where practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 4543,
+    "end": 4558,
+    "quote": "except the Game"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 6792,
+    "end": 6844,
+    "quote": "except as otherwise may be provided in the Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 10032,
+    "end": 10172,
+    "quote": "Should Fox or its assigns choose to distribute the Wireless Products through Fox's and its assigns' direct-to-consumer distribution channels"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 10929,
+    "end": 11120,
+    "quote": "With the exception of Licensee's Royalties payment obligations with respect to all Wireless Products released as of the date of this Amendment, and the obligations set forth in this Amendment"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2005-11-11",
+   "role": "agreement",
+   "at": {
+    "start": 29,
+    "end": 46,
+    "quote": "November 11, 2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2004-12-16",
+   "role": "other",
+   "at": {
+    "start": 164,
+    "end": 181,
+    "quote": "December 16, 2004"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2005-10-01",
+   "role": "other",
+   "at": {
+    "start": 681,
+    "end": 696,
+    "quote": "October 1, 2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2007-03-19",
+   "role": "other",
+   "at": {
+    "start": 2698,
+    "end": 2707,
+    "quote": "3/19/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2006-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 4654,
+    "end": 4671,
+    "quote": "December 31, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2006-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 4842,
+    "end": 4859,
+    "quote": "December 31, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2007-01-01",
+   "role": "deadline",
+   "at": {
+    "start": 5291,
+    "end": 5306,
+    "quote": "January 1, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 5582,
+    "end": 5587,
+    "quote": "*****"
+   },
+   "note": "Redacted date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2007-03-19",
+   "role": "other",
+   "at": {
+    "start": 5866,
+    "end": 5875,
+    "quote": "3/19/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2005-10-29",
+   "role": "expiry",
+   "at": {
+    "start": 7302,
+    "end": 7318,
+    "quote": "October 29, 2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 7400,
+    "end": 7418,
+    "quote": "twelve (12) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2007-03-19",
+   "role": "other",
+   "at": {
+    "start": 9124,
+    "end": 9133,
+    "quote": "3/19/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2007-03-19",
+   "role": "other",
+   "at": {
+    "start": 11511,
+    "end": 11520,
+    "quote": "3/19/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2005-11-18",
+   "role": "signature",
+   "at": {
+    "start": 11880,
+    "end": 11897,
+    "quote": "November 18, 2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2005-11-18",
+   "role": "signature",
+   "at": {
+    "start": 11904,
+    "end": 11912,
+    "quote": "11/18/05"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2007-03-19",
+   "role": "other",
+   "at": {
+    "start": 11945,
+    "end": 11954,
+    "quote": "3/19/2007"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 4451,
+    "end": 4483,
+    "quote": "during the Term of the Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 4648,
+    "end": 4671,
+    "quote": "until December 31, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "times": [
+    "t13"
+   ],
+   "at": {
+    "start": 5282,
+    "end": 5306,
+    "quote": "prior to January 1, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t14"
+   ],
+   "at": {
+    "start": 5569,
+    "end": 5587,
+    "quote": "on or before *****"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "times": [
+    "t15"
+   ],
+   "at": {
+    "start": 7292,
+    "end": 7318,
+    "quote": "expire on October 29, 2005"
+   },
+   "note": "End of exclusivity only",
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "until",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 7429,
+    "end": 7491,
+    "quote": "initial theatrical release of the Property \"KINGDOM OF HEAVEN\""
+   },
+   "at": {
+    "start": 7393,
+    "end": 7491,
+    "quote": "expire twelve (12) months after the initial theatrical release of the Property \"KINGDOM OF HEAVEN\""
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on relation: the licence lasts up to twelve months after release, then expires / \"expire twelve months after\" release: duration counted from event Should be: until"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 9163,
+    "end": 9174,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "anchor": {
+    "start": 10634,
+    "end": 10681,
+    "quote": "Fox or its assigns deducts its Distribution Fee"
+   },
+   "at": {
+    "start": 10628,
+    "end": 10681,
+    "quote": "After Fox or its assigns deducts its Distribution Fee"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "role": "recoupment threshold",
+   "at": {
+    "start": 2139,
+    "end": 2161,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 2165,
+    "end": 2197,
+    "quote": "the Guarantee Forfeiture Payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "role": "royalty",
+   "at": {
+    "start": 2293,
+    "end": 2315,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 2319,
+    "end": 2447,
+    "quote": "Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IN HER SHOES Wireless Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "role": "recoupment threshold",
+   "at": {
+    "start": 3518,
+    "end": 3540,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 3544,
+    "end": 3576,
+    "quote": "the Guarantee Forfeiture Payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "role": "royalty",
+   "at": {
+    "start": 3672,
+    "end": 3694,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 3698,
+    "end": 3823,
+    "quote": "Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IDIOCRACY Wireless Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "guarantee",
+   "at": {
+    "start": 5544,
+    "end": 5568,
+    "quote": "***** dollars (US$*****)"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "role": "revenue share",
+   "at": {
+    "start": 7905,
+    "end": 7927,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 7931,
+    "end": 7975,
+    "quote": "***** percent (*****%) of the Gross Receipts"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "role": "revenue share",
+   "at": {
+    "start": 7931,
+    "end": 7953,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 7957,
+    "end": 8028,
+    "quote": "the Gross Receipts derived from the distribution of the KOH Video Clips"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "formula",
+   "role": "revenue share",
+   "at": {
+    "start": 8196,
+    "end": 8274,
+    "quote": "Fox's contractual share (pursuant to the VGSL Agreement ) of such VGSL Revenue"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "role": "forfeited guarantee",
+   "at": {
+    "start": 8861,
+    "end": 9151,
+    "quote": "***** dollars\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\n(US$*****)"
+   },
+   "currency": "USD",
+   "note": "Broken by a page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "role": "remaining guarantee",
+   "at": {
+    "start": 9206,
+    "end": 9230,
+    "quote": "***** dollars (US$*****)"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "role": "total guarantee",
+   "at": {
+    "start": 9289,
+    "end": 9313,
+    "quote": "***** dollars (US$*****)"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "role": "guarantee",
+   "at": {
+    "start": 9694,
+    "end": 9718,
+    "quote": "***** dollars (US$*****)"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "role": "distribution fee",
+   "at": {
+    "start": 10580,
+    "end": 10602,
+    "quote": "***** percent (*****%)"
+   },
+   "base": {
+    "start": 10606,
+    "end": 10626,
+    "quote": "Fox's Gross Receipts"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1445,
+    "end": 1450,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1451,
+    "end": 1562,
+    "quote": "develop the following Wireless Product in conjunction with \"In Her Shoes\": one (1) 2-D casual-style puzzle game"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1636,
+    "end": 1641,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1642,
+    "end": 1816,
+    "quote": "work with Fox's United Kingdom office to determine the appropriate porting and support a potential release of the Wireless Product developed in connection with \"IN HER SHOES\""
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "trigger": {
+    "start": 1868,
+    "end": 1879,
+    "quote": "shall be no"
+   },
+   "action": {
+    "start": 1880,
+    "end": 1961,
+    "quote": "Individual Property Guarantee attributable to the Targeted Release \"IN HER SHOES\""
+   },
+   "type": "exemption",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Read as: Licensee owes no guarantee for this title",
+   "found_by": "b"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1972,
+    "end": 1975,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1976,
+    "end": 2119,
+    "quote": "recoup the Guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IN HER SHOES Wireless Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2251,
+    "end": 2256,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2257,
+    "end": 2447,
+    "quote": "pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IN HER SHOES Wireless Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3059,
+    "end": 3064,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3065,
+    "end": 3174,
+    "quote": "develop the following Wireless Product in conjunction with \"Idiocracy\": one (1) game entitled \"OW, MY ##@@@s\""
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "trigger": {
+    "start": 3253,
+    "end": 3264,
+    "quote": "shall be no"
+   },
+   "action": {
+    "start": 3265,
+    "end": 3343,
+    "quote": "Individual Property guarantee attributable to the targeted Release \"IDIOCRACY\""
+   },
+   "type": "exemption",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Read as: Licensee owes no guarantee for this title",
+   "found_by": "b"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 3354,
+    "end": 3357,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3358,
+    "end": 3498,
+    "quote": "recoup the guarantee Forfeiture Payment (as defined in Paragraph 3 of this Amendment below) from the sales of the IDIOCRACY Wireless Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3630,
+    "end": 3635,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3636,
+    "end": 3823,
+    "quote": "pay to Fox Royalties at the rate of ***** percent (*****%) of Licensee's gross receipts from Licensee's sale, license, distribution or other exploitation of the IDIOCRACY Wireless Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3888,
+    "end": 3893,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3894,
+    "end": 4257,
+    "quote": "develop and distribute the following Wireless Products in connection with the property \"ICE AGE 2\": (i) 1 Java Game; (ii) 1 Java Application ('Screensaver') where feasible; (iii) up to 5 MMS; (iv) up to 10 Wallpapers; (v) and up to 5 Voicetones (\"ICE AGE 2 Wireless Products\") in each of the following five (5) languages: English, French, German, Italian, Spanish"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The items list the products of one duty; 'where feasible' covers the Screensaver only",
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4301,
+    "end": 4306,
+    "quote": "to be"
+   },
+   "action": {
+    "start": 4307,
+    "end": 4321,
+    "quote": "made available"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 4350,
+    "end": 4399,
+    "quote": "shall have the non-exclusive right and license to"
+   },
+   "action": {
+    "start": 4400,
+    "end": 4450,
+    "quote": "develop and distribute ICE AGE 2 Wireless Products"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 4579,
+    "end": 4624,
+    "quote": "shall have the exclusive right and license to"
+   },
+   "action": {
+    "start": 4625,
+    "end": 4647,
+    "quote": "develop and distribute"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "The Game",
+   "found_by": "b"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 4912,
+    "end": 4933,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 4934,
+    "end": 5149,
+    "quote": "develop, publish and/or distribute (or grant a third party the right to develop, publish, and/or distribute) any wireless products or wireless content or any nature which may be derived from the property \"ICE AGE 2\""
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5182,
+    "end": 5198,
+    "quote": "in no event will"
+   },
+   "action": {
+    "start": 5203,
+    "end": 5281,
+    "quote": "develop, publish and/or distribute games derived from the Property \"ICE AGE 2\""
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5493,
+    "end": 5498,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5499,
+    "end": 5568,
+    "quote": "pay to Fox a minimum recoupable guarantee of ***** dollars (US$*****)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5912,
+    "end": 5917,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5918,
+    "end": 6055,
+    "quote": "pay the applicable Major Release Royalties as set forth in Paragraph 7(a)(i) of the Agreement in connection with the property \"ICE AGE 2\""
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6091,
+    "end": 6102,
+    "quote": "shall be no"
+   },
+   "action": {
+    "start": 6103,
+    "end": 6388,
+    "quote": "cross- collateralization of the Royalties collected from Licensee's sale, license, distribution or other exploitation of the Wireless Products derived from the Property \"ICE AGE 2\", with the Royalties collected from any other Wireless Products released by Licensee under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Judgement call: no one is named. Licensee is the one who would set off Royalties across titles",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 6658,
+    "end": 6663,
+    "quote": "to be"
+   },
+   "action": {
+    "start": 6664,
+    "end": 6681,
+    "quote": "determined by Fox"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 6752,
+    "end": 6758,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 6768,
+    "end": 6944,
+    "quote": "a worldwide, exclusive (except as otherwise may be provided in the Agreement), non-transferable right and license to distribute video clips for the property \"KINGDOM OF HEAVEN\""
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 7001,
+    "end": 7021,
+    "quote": "retains the right to"
+   },
+   "action": {
+    "start": 7022,
+    "end": 7122,
+    "quote": "develop and distribute promotional KOH Video Clips for the purpose of marketing the Property and DVD"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7130,
+    "end": 7135,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7136,
+    "end": 7217,
+    "quote": "consist of different video clips than those developed for Licensee's distribution"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7497,
+    "end": 7502,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7503,
+    "end": 7530,
+    "quote": "produce the KOH Video Clips"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7545,
+    "end": 7550,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7551,
+    "end": 7644,
+    "quote": "reimburse Fox for all production costs associated with such production of the KOH Video Clips"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7658,
+    "end": 7665,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7666,
+    "end": 7751,
+    "quote": "be used by Licensee to recoup Licensee's Guarantee payable to Fox under the Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7857,
+    "end": 7877,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 7878,
+    "end": 8065,
+    "quote": "receive an amount equal to ***** percent (*****%) of ***** percent (*****%) of the Gross Receipts derived from the distribution of the KOH Video Clips from the first dollar Licensee earns"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a6",
+    "a7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 8168,
+    "end": 8172,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8173,
+    "end": 8274,
+    "quote": "remit directly to Fox, Fox's contractual share (pursuant to the VGSL Agreement ) of such VGSL Revenue"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 8280,
+    "end": 8284,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8285,
+    "end": 8319,
+    "quote": "remit all VGSL Revenue to Licensee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 8453,
+    "end": 8458,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8459,
+    "end": 8529,
+    "quote": "remit to Fox the KOH Video Clips Revenue derived from the VGSL Revenue"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a6",
+    "a7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8587,
+    "end": 8594,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 8595,
+    "end": 8733,
+    "quote": "be used by Licensee to recoup the Individual Property Guarantee for \"KINGDOM OF HEAVEN\" as set forth in Paragraph 6(b)(i) of the Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 8817,
+    "end": 8822,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8823,
+    "end": 9151,
+    "quote": "forfeit the Guarantee paid to date of ***** dollars\n\n\n\n*****  The omitted portions of this exhibit have been filed with the Securities and Exchange Commission pursuant to a request for confidential treatment under Rule 406 promulgated under the Securities Act of 1933.\n\nSource: GLU MOBILE INC, S-1/A, 3/19/2007\n\n\n\n\n\n\n\n(US$*****)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 9157,
+    "end": 9162,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9175,
+    "end": 9230,
+    "quote": "pay the remaining Guarantee of ***** dollars (US$*****)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 9381,
+    "end": 9384,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9385,
+    "end": 9490,
+    "quote": "be recouped from Licensee's sales of the IN HER SHOES Wireless Product and the IDIOCRACY Wireless Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 9631,
+    "end": 9636,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9637,
+    "end": 9718,
+    "quote": "pay to Fox an additional minimum recoupable guarantee of ***** dollars (US$*****)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 9768,
+    "end": 9789,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 9790,
+    "end": 9877,
+    "quote": "distribute all Wireless Products through Fox's direct-to-consumer distribution channels"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 9893,
+    "end": 9898,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9899,
+    "end": 9924,
+    "quote": "retain a Distribution Fee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 10193,
+    "end": 10198,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10199,
+    "end": 10242,
+    "quote": "deduct a percentage of Fox's Gross Receipts"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a12"
+   ],
+   "note": "Fox keeping its own fee, so a right",
+   "found_by": "b"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 10686,
+    "end": 10691,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10692,
+    "end": 10723,
+    "quote": "remit the remainder to Licensee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 10737,
+    "end": 10742,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10743,
+    "end": 10906,
+    "quote": "pay to Fox or its assigns or such other party as Fox or its assigns may designate in writing, Royalties in the amounts set forth in the Agreement or this Amendment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "trigger": {
+    "start": 11122,
+    "end": 11141,
+    "quote": "neither party shall"
+   },
+   "action": {
+    "start": 11142,
+    "end": 11189,
+    "quote": "have any further obligation under the Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 1126,
+    "end": 1144,
+    "quote": "Paragraph 1(a)(ii)"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1146,
+    "end": 1155,
+    "quote": "Exhibit A"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 2031,
+    "end": 2042,
+    "quote": "Paragraph 3"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 2764,
+    "end": 2779,
+    "quote": "Paragraph 11(b)"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 2950,
+    "end": 2968,
+    "quote": "Paragraph 1(a)(ii)"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 2970,
+    "end": 2979,
+    "quote": "Exhibit A"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 3413,
+    "end": 3424,
+    "quote": "Paragraph 3"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c2(c)"
+   ],
+   "at": {
+    "start": 4523,
+    "end": 4542,
+    "quote": "this Paragraph 2(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 5447,
+    "end": 5458,
+    "quote": "Paragraph 3"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 5977,
+    "end": 5994,
+    "quote": "Paragraph 7(a)(i)"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 6434,
+    "end": 6450,
+    "quote": "Exhibits A and C"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 6529,
+    "end": 6538,
+    "quote": "Exhibit C"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 6603,
+    "end": 6617,
+    "quote": "Paragraph 3(b)"
+   },
+   "note": "There is no Paragraph 3(b) here",
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 6689,
+    "end": 6703,
+    "quote": "Paragraph 1(a)"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 7760,
+    "end": 7771,
+    "quote": "Paragraph 7"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": {
+    "start": 8699,
+    "end": 8716,
+    "quote": "Paragraph 6(b)(i)"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": {
+    "start": 8774,
+    "end": 8789,
+    "quote": "paragraph 15(c)"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c2(a)(ii)",
+    "c2(b)(i)"
+   ],
+   "at": {
+    "start": 9508,
+    "end": 9539,
+    "quote": "Paragraphs 2(a)(ii) and 2(b)(i)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c2(c)(ii)"
+   ],
+   "at": {
+    "start": 9584,
+    "end": 9602,
+    "quote": "Paragraph 2(c)(ii)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c4(a)"
+   ],
+   "at": {
+    "start": 9939,
+    "end": 9953,
+    "quote": "Paragraph 4(a)"
+   },
+   "found_by": "a"
+  }
+ ],
+ "consequences": []
+}

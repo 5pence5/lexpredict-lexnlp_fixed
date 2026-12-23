@@ -126,7 +126,8 @@
    "aliases": [
     "MMI"
    ],
-   "at": "5|MODUS MEDIA INTERNATIONAL"
+   "at": "5|MODUS MEDIA INTERNATIONAL",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -138,7 +139,8 @@
     "Dragon Systems",
     "Dragon"
    ],
-   "at": "7|DRAGON SYSTEMS, INC."
+   "at": "7|DRAGON SYSTEMS, INC.",
+   "standing": "contracting"
   }
  ],
  "definitions": [

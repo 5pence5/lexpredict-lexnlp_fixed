@@ -23,6 +23,10 @@ TEXTS = [
     "Smith v. Jones, 1 F.2d 3 (1st Cir. 1925).\nSmith at 5. Jones at 6. The Smith court said 2 Cal.4th 3 [4 Cal.Rptr.2d 5].",
     "vol. 12 F.3d 45§78 §§ §12-3 ¶ 7 id., at 5, IBID. ID. at 3 SUPRA note 5",
     "410" + " " * 300 + "U.S." + " " * 300 + "113 and 1 U.S." + "\n" * 200 + "3",
+    " 410 U.S. 113 (1973)",
+    "\n  Comm. Fut. L. Rep. ¶ 3; 93-4 WI App 12; 12-345 (La.App. 1 Cir. 5/6/1999)",
+    "17A N.Y.2d 5; 5 S. W. 2d 7; 12 S.w.(2d) 9; 2010-3 Ala. Adv. Legis. Serv. 4; Dallam 5; 2010 CO 5; 1999CO5M; 2010 ME 7",
+    "Cal. Penal Code § 5; N.Y. Penal Law § 1; Tex. Tax Code § 2.1; 402A Mich. 5; ١٢ U.S. 5; 5 days, 6 A. and 7 Or. more",
     "é — 410 U.S. 113 “quoted” 5 F.3d 6 🙂 7 F.3d 8",
 ]
 
@@ -55,10 +59,27 @@ def test_tokens_equal_eyecite(text):
     assert _describe_tokens(WindowedTokenizer(), text) == _describe_tokens(_ListOrderTokenizer(), text)
 
 
-@pytest.mark.parametrize("text", [*TEXTS[1:], " ".join(TEXTS)])
+@pytest.mark.parametrize("text", [*TEXTS[1:], pytest.param(" ".join(TEXTS), id="all")])
 def test_citations_equal_eyecite(text):
     expected = eyecite.get_citations(text, tokenizer=_ListOrderTokenizer())
     assert _describe_citations(find_citations(text)) == _describe_citations(expected)
+
+
+def test_every_reporter_spelling_is_found():
+    """Each spelling once, with and without a volume, so that none depends on what the search takes for granted."""
+    spellings = sorted({string for extractor in EXTRACTORS for string in extractor.strings if len(string) > 1})
+    assert len(spellings) > 4000
+    ours, theirs = WindowedTokenizer(), _ListOrderTokenizer()
+    for start in range(0, len(spellings), 100):
+        some = spellings[start : start + 100]
+        text = "; ".join(f"{number % 90 + 1} {spelling} {number % 7 + 1}" for number, spelling in enumerate(some))
+        text += "\n" + "; ".join(f"see 1999-{number % 9} {s} § 5, {s} at 3" for number, s in enumerate(some))
+        assert _describe_tokens(ours, text) == _describe_tokens(theirs, text)
+
+
+@pytest.mark.parametrize("text", ["No case, only § 5.\n\nAnd v. or __ here.", "12 months, 5 A. and 6 Or."])
+def test_text_without_citations_is_left_early(text):
+    assert find_citations(text, sections=False) == []
 
 
 def test_empty_text():

@@ -1,0 +1,4784 @@
+{
+ "format": "1.0",
+ "id": "uk-mooring-licence",
+ "language": "en",
+ "title": "Northampton Marina: full residential mooring licence terms",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "mooring licence",
+ "split": "test",
+ "group": "mooring-licence",
+ "publisher": "Environment Agency",
+ "page": "https://www.gov.uk/guidance/mooring-northampton-marina",
+ "url": "https://assets.publishing.service.gov.uk/media/6a87019c3d82f78d5c5145b9/Full_Residential_Mooring_Licence_T_Cs.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "5d21b66a92807c9a713ebc31fcddcc4d80fa2ab4e9dc4dbc819e7d93ad8eddd7",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS AND INTERPRETATION",
+   "at": {
+    "start": 67,
+    "end": 2820,
+    "quote": "1. DEFINITIONS AND INTERPRETATION In this Agreement:\n\n1.1 ‘Agency’ means the Environment Agency of Kingfisher House, Goldhay Way, Orton Goldhay, Peterborough PE2 5ZR\n\n1.2 ‘Agency’s Site Officer’ means the Agency’s supervisor of the Mooring Site (or the person undertaking this role on behalf of the Agency)\n\n1.3 ‘Boat’ means the specified boat/vessel authorised to moor at the Mooring Berth under the terms of this Agreement (or one that is substituted for it with the Agency’s prior written consent subject to payment of any additional mooring fees)\n\n1.4 ‘Licensee’ means the person(s) detailed on the front page of this Agreement\n\n1.5 ‘Licence Fee’ means the sum stated on the front page of this Agreement (plus VAT) payable in advance BUT exclusive of any other rates assessments taxes or outgoings that may be levied in respect of the Mooring Right AND a contribution towards Council Tax liability for full residential occupancy status at the Mooring Site\n\n1.6 ‘Mooring Berth’ means the mooring structure detailed on the front page of this Agreement at the Mooring Site or such other berth as may be allocated to the Licensee by the Agency during the Licence Period (the Licensee shall not be entitled to the exclusive use of any particular berth within the Mooring Site)\n\n1.7 ‘Mooring Site’ means the mooring location detailed on the front page of this Agreement\n\n1.8 ‘Site Rules and Regulations’ means the Agency’s rules and regulations which are displayed on the Agency’s public notice board or other prominent place at the Mooring Site (and annexed to this Agreement). The Agency reserves the right to introduce new rules and regulations on grounds of legal requirement or for the safety or security or good management of the Mooring Site and to amend such rules and regulations as shall from time to time be deemed necessary. Any new rules and regulations or any amendments to them shall become effective upon being displayed on the Agency’s notice board or other prominent place within the Mooring Site (and/or communicated to the Licensee in writing) and the Agency shall have the same rights against the Licensee for a breach of the Site Rules and Regulations as for a breach of the terms of this Agreement\n\n1.9 Any agreement by the Licensee not to do anything includes an obligation not to permit or suffer that thing to be done by another person under his direction\n\n1.10 Where any party to this Agreement comprises two or more persons obligations expressed or implied to be made by or with the persons comprising that party are deemed to be made by or with the persons comprising that party jointly and severally\n\n1.11 Words importing one gender include all other genders and words importing the singular include the plural and vice versa"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": {
+    "start": 121,
+    "end": 232,
+    "quote": "1.1 ‘Agency’ means the Environment Agency of Kingfisher House, Goldhay Way, Orton Goldhay, Peterborough PE2 5ZR"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": {
+    "start": 234,
+    "end": 373,
+    "quote": "1.2 ‘Agency’s Site Officer’ means the Agency’s supervisor of the Mooring Site (or the person undertaking this role on behalf of the Agency)"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": {
+    "start": 375,
+    "end": 617,
+    "quote": "1.3 ‘Boat’ means the specified boat/vessel authorised to moor at the Mooring Berth under the terms of this Agreement (or one that is substituted for it with the Agency’s prior written consent subject to payment of any additional mooring fees)"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "at": {
+    "start": 619,
+    "end": 698,
+    "quote": "1.4 ‘Licensee’ means the person(s) detailed on the front page of this Agreement"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "at": {
+    "start": 700,
+    "end": 1026,
+    "quote": "1.5 ‘Licence Fee’ means the sum stated on the front page of this Agreement (plus VAT) payable in advance BUT exclusive of any other rates assessments taxes or outgoings that may be levied in respect of the Mooring Right AND a contribution towards Council Tax liability for full residential occupancy status at the Mooring Site"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "at": {
+    "start": 1028,
+    "end": 1342,
+    "quote": "1.6 ‘Mooring Berth’ means the mooring structure detailed on the front page of this Agreement at the Mooring Site or such other berth as may be allocated to the Licensee by the Agency during the Licence Period (the Licensee shall not be entitled to the exclusive use of any particular berth within the Mooring Site)"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.7",
+   "label": "1.7",
+   "at": {
+    "start": 1344,
+    "end": 1434,
+    "quote": "1.7 ‘Mooring Site’ means the mooring location detailed on the front page of this Agreement"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.8",
+   "label": "1.8",
+   "at": {
+    "start": 1436,
+    "end": 2285,
+    "quote": "1.8 ‘Site Rules and Regulations’ means the Agency’s rules and regulations which are displayed on the Agency’s public notice board or other prominent place at the Mooring Site (and annexed to this Agreement). The Agency reserves the right to introduce new rules and regulations on grounds of legal requirement or for the safety or security or good management of the Mooring Site and to amend such rules and regulations as shall from time to time be deemed necessary. Any new rules and regulations or any amendments to them shall become effective upon being displayed on the Agency’s notice board or other prominent place within the Mooring Site (and/or communicated to the Licensee in writing) and the Agency shall have the same rights against the Licensee for a breach of the Site Rules and Regulations as for a breach of the terms of this Agreement"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.9",
+   "label": "1.9",
+   "at": {
+    "start": 2287,
+    "end": 2446,
+    "quote": "1.9 Any agreement by the Licensee not to do anything includes an obligation not to permit or suffer that thing to be done by another person under his direction"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.10",
+   "label": "1.10",
+   "at": {
+    "start": 2448,
+    "end": 2694,
+    "quote": "1.10 Where any party to this Agreement comprises two or more persons obligations expressed or implied to be made by or with the persons comprising that party are deemed to be made by or with the persons comprising that party jointly and severally"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.11",
+   "label": "1.11",
+   "at": {
+    "start": 2696,
+    "end": 2820,
+    "quote": "1.11 Words importing one gender include all other genders and words importing the singular include the plural and vice versa"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "LICENCE",
+   "at": {
+    "start": 2822,
+    "end": 3015,
+    "quote": "2. LICENCE\n\n2.1 The Agency hereby grants to the Licensee the right to moor the Boat at the Mooring Berth during the Licence Period (‘the Mooring Right’) SUBJECT TO to the Licensee’s Obligations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": {
+    "start": 2834,
+    "end": 3015,
+    "quote": "2.1 The Agency hereby grants to the Licensee the right to moor the Boat at the Mooring Berth during the Licence Period (‘the Mooring Right’) SUBJECT TO to the Licensee’s Obligations"
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "LICENSEE’S OBLIGATIONS",
+   "at": {
+    "start": 3017,
+    "end": 9519,
+    "quote": "3. LICENSEE’S OBLIGATIONS The Licensee agrees and undertakes with the Agency as follows:-\n\nPage 2 of 5\n\n3.1 to pay and discharge in addition to the Licence Fee all existing and future rates taxes assessments and all other outgoings which may be or become due in respect of the Mooring Berth and/or the Mooring Right\n\n3.2 to promptly pay for all electricity water telecommunications and any other services used at the Mooring Berth together with all other charges and costs which may arise as a result of this Agreement upon receiving demand for payment\n\n3.3 to comply at all times with the Site Rules and Regulations and all other reasonable directions given by the Agency’s Site Officer\n\n3.4 not to make any alterations whatsoever to the Mooring Berth and not to place on or attach or affix thereto any ‘For Sale’ signs, advertisements, cables, pipes, fencing, barrier, steps, pontoon, platform, staging gangway, loading stage, pylon, machinery or any other structures equipment or fixtures of any description\n\n3.5 to immediately make good and reinstate at his own expense and to the reasonable satisfaction of the Agency or pay proper compensation for any damage caused to the Mooring Berth or any property of the Agency resulting from the Licensee’s exercise or purported exercise of the Mooring Right AND in default the Agency may carry out such reinstatement and recover on demand the costs and expenses of so doing from the Licensee as a debt due and recoverable by action immediately\n\n3.6 to ensure that appropriate boat registration requirements are complied with and relevant navigation charges are paid in respect of the current year and to display the Boat’s registration licence in a prominent place at all times\n\n3.7 to keep the Boat at all times in a sound and watertight condition and at all times left secure and properly moored parallel to the Mooring Berth and to take all such other steps as may be necessary for the safety thereof particularly in times of flood frost ice storm tempest or other adverse conditions and to accept all responsibility with regard to such mooring including the safety thereof\n\n3.8 to ensure that any gas systems and appliances on or about the Boat are routinely inspected and maintained by a competent Gas Safe Registered BSS Examiner in compliance with the Gas Safety (Installation and Use) Regulations 1998 BUT not to permit any such work to be carried out without obtaining the prior written consent of the Agency AND ensuring that all contractors first register with the Agency’s Site Officer before commencing any works within the Mooring Site\n\n3.9 to provide and maintain at least one fire extinguisher which is approved and manufactured to EN3 standards for portable fire extinguishers and to ensure that it is fit for purpose for the Boat and ready for immediate use in case of fire\n\n3.10 to comply with the Environment Agency’s Land Drainage Sea Defence Navigation and Fisheries Byelaws so far as they relate to and affect the Mooring Right and to comply with all other legislation relevant to the Licensee’s use and occupation of the Mooring Berth\n\n3.11 to ensure that use of the Mooring Berth does not obstruct or interfere with any third party rights or impede public rights of navigation\n\n3.12 to keep the Mooring Berth in a clean and tidy condition and not to leave any rubbish at the Mooring Site (where waste bins are located at the Mooring Site all rubbish should be deposited in the containers provided)\n\n3.13 to ensure that any domestic pets are kept under proper control and supervision at all times and to clear up any fouling within the Mooring Site immediately. Dogs must be kept on a lead at all times when on or about the Mooring Site (except when aboard vessels) Page 3 of 5\n\n3.14 to indemnify and keep indemnified the Agency and its servants against all claims or demands for loss or damage or injury to third parties whomsoever or any other liability which may arise out of the exercise or purported exercise of the Mooring Right by the Licensee (or any persons authorised by the Licensee) or in connection with any matter relating to the Mooring Berth\n\n3.15 to effect and maintain insurance cover for the Boat for a minimum sum of £3 million or such other reasonable amount as the Agency from time to time requires in respect of the Licensee’s liability to indemnify the Agency against losses arising from the Licensee’s acts omissions or negligence and all liability to third parties arising out of or in connection with any matter involving or relating to the Mooring Berth and/or the Mooring Right AND to produce evidence of such insurance to the Agency within seven days of request\n\n3.16 to permit the Agency and any persons authorised by the Agency to have access to the Mooring Berth (by temporarily removing the Boat if necessary) in order to inspect it and to carry out repairs to the structure at all reasonable times upon giving 24 hours prior notice (or in the event of emergency at any time without notice) causing as little inconvenience to the Licensee as reasonably practicable\n\n3.17 to promptly notify the Agency in writing of any change of name to the Boat or change of postal or e-mail address or telephone number of the Licensee\n\n3.18 not to assign share or sub-licence the whole or any part of the Mooring Right which is personal to the Licensee (this licence is not transferable if the Boat is sold during the Licence Period)\n\n3.19 not to allow any vessel other than the Boat to have use of the Mooring Berth unless previously agreed in writing by the Agency\n\n3.20 not to use the Mooring Berth in connection with any trade or business whatsoever\n\n3.21 not to discharge any sewage waste overboard or pollute the watercourse by any other means (holding tanks must be pumped out at an appropriate sanitary station). In the event of accidental spillage of a pollutant to notify the Agency (24 hour incident hotline: 0800 80 70 60) immediately to minimise the environmental impact\n\n3.22 not to do anything which may cause a nuisance damage danger or annoyance to the Agency or to any persons on or about the Mooring Site\n\n3.23 not to impede in any way the Agency or its Servants or Agents in the exercise of the Agency’s right of possession and overall control of the Mooring Site and berth allocation\n\n3.24 not to fish either from the Mooring Berth or any vessel moored thereto or from any part of the Mooring Site (enquiries regarding fishing should be directed to the appropriate local Angling Association)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": {
+    "start": 3121,
+    "end": 3332,
+    "quote": "3.1 to pay and discharge in addition to the Licence Fee all existing and future rates taxes assessments and all other outgoings which may be or become due in respect of the Mooring Berth and/or the Mooring Right"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": {
+    "start": 3334,
+    "end": 3569,
+    "quote": "3.2 to promptly pay for all electricity water telecommunications and any other services used at the Mooring Berth together with all other charges and costs which may arise as a result of this Agreement upon receiving demand for payment"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": {
+    "start": 3571,
+    "end": 3704,
+    "quote": "3.3 to comply at all times with the Site Rules and Regulations and all other reasonable directions given by the Agency’s Site Officer"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": {
+    "start": 3706,
+    "end": 4027,
+    "quote": "3.4 not to make any alterations whatsoever to the Mooring Berth and not to place on or attach or affix thereto any ‘For Sale’ signs, advertisements, cables, pipes, fencing, barrier, steps, pontoon, platform, staging gangway, loading stage, pylon, machinery or any other structures equipment or fixtures of any description"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": {
+    "start": 4029,
+    "end": 4507,
+    "quote": "3.5 to immediately make good and reinstate at his own expense and to the reasonable satisfaction of the Agency or pay proper compensation for any damage caused to the Mooring Berth or any property of the Agency resulting from the Licensee’s exercise or purported exercise of the Mooring Right AND in default the Agency may carry out such reinstatement and recover on demand the costs and expenses of so doing from the Licensee as a debt due and recoverable by action immediately"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": {
+    "start": 4509,
+    "end": 4741,
+    "quote": "3.6 to ensure that appropriate boat registration requirements are complied with and relevant navigation charges are paid in respect of the current year and to display the Boat’s registration licence in a prominent place at all times"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "at": {
+    "start": 4743,
+    "end": 5140,
+    "quote": "3.7 to keep the Boat at all times in a sound and watertight condition and at all times left secure and properly moored parallel to the Mooring Berth and to take all such other steps as may be necessary for the safety thereof particularly in times of flood frost ice storm tempest or other adverse conditions and to accept all responsibility with regard to such mooring including the safety thereof"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "at": {
+    "start": 5142,
+    "end": 5613,
+    "quote": "3.8 to ensure that any gas systems and appliances on or about the Boat are routinely inspected and maintained by a competent Gas Safe Registered BSS Examiner in compliance with the Gas Safety (Installation and Use) Regulations 1998 BUT not to permit any such work to be carried out without obtaining the prior written consent of the Agency AND ensuring that all contractors first register with the Agency’s Site Officer before commencing any works within the Mooring Site"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "at": {
+    "start": 5615,
+    "end": 5855,
+    "quote": "3.9 to provide and maintain at least one fire extinguisher which is approved and manufactured to EN3 standards for portable fire extinguishers and to ensure that it is fit for purpose for the Boat and ready for immediate use in case of fire"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "at": {
+    "start": 5857,
+    "end": 6122,
+    "quote": "3.10 to comply with the Environment Agency’s Land Drainage Sea Defence Navigation and Fisheries Byelaws so far as they relate to and affect the Mooring Right and to comply with all other legislation relevant to the Licensee’s use and occupation of the Mooring Berth"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "at": {
+    "start": 6124,
+    "end": 6265,
+    "quote": "3.11 to ensure that use of the Mooring Berth does not obstruct or interfere with any third party rights or impede public rights of navigation"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "at": {
+    "start": 6267,
+    "end": 6486,
+    "quote": "3.12 to keep the Mooring Berth in a clean and tidy condition and not to leave any rubbish at the Mooring Site (where waste bins are located at the Mooring Site all rubbish should be deposited in the containers provided)"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.13",
+   "label": "3.13",
+   "at": {
+    "start": 6488,
+    "end": 6765,
+    "quote": "3.13 to ensure that any domestic pets are kept under proper control and supervision at all times and to clear up any fouling within the Mooring Site immediately. Dogs must be kept on a lead at all times when on or about the Mooring Site (except when aboard vessels) Page 3 of 5"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.14",
+   "label": "3.14",
+   "at": {
+    "start": 6767,
+    "end": 7145,
+    "quote": "3.14 to indemnify and keep indemnified the Agency and its servants against all claims or demands for loss or damage or injury to third parties whomsoever or any other liability which may arise out of the exercise or purported exercise of the Mooring Right by the Licensee (or any persons authorised by the Licensee) or in connection with any matter relating to the Mooring Berth"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.15",
+   "label": "3.15",
+   "at": {
+    "start": 7147,
+    "end": 7679,
+    "quote": "3.15 to effect and maintain insurance cover for the Boat for a minimum sum of £3 million or such other reasonable amount as the Agency from time to time requires in respect of the Licensee’s liability to indemnify the Agency against losses arising from the Licensee’s acts omissions or negligence and all liability to third parties arising out of or in connection with any matter involving or relating to the Mooring Berth and/or the Mooring Right AND to produce evidence of such insurance to the Agency within seven days of request"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.16",
+   "label": "3.16",
+   "at": {
+    "start": 7681,
+    "end": 8086,
+    "quote": "3.16 to permit the Agency and any persons authorised by the Agency to have access to the Mooring Berth (by temporarily removing the Boat if necessary) in order to inspect it and to carry out repairs to the structure at all reasonable times upon giving 24 hours prior notice (or in the event of emergency at any time without notice) causing as little inconvenience to the Licensee as reasonably practicable"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.17",
+   "label": "3.17",
+   "at": {
+    "start": 8088,
+    "end": 8241,
+    "quote": "3.17 to promptly notify the Agency in writing of any change of name to the Boat or change of postal or e-mail address or telephone number of the Licensee"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.18",
+   "label": "3.18",
+   "at": {
+    "start": 8243,
+    "end": 8440,
+    "quote": "3.18 not to assign share or sub-licence the whole or any part of the Mooring Right which is personal to the Licensee (this licence is not transferable if the Boat is sold during the Licence Period)"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.19",
+   "label": "3.19",
+   "at": {
+    "start": 8442,
+    "end": 8573,
+    "quote": "3.19 not to allow any vessel other than the Boat to have use of the Mooring Berth unless previously agreed in writing by the Agency"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.20",
+   "label": "3.20",
+   "at": {
+    "start": 8575,
+    "end": 8660,
+    "quote": "3.20 not to use the Mooring Berth in connection with any trade or business whatsoever"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.21",
+   "label": "3.21",
+   "at": {
+    "start": 8662,
+    "end": 8990,
+    "quote": "3.21 not to discharge any sewage waste overboard or pollute the watercourse by any other means (holding tanks must be pumped out at an appropriate sanitary station). In the event of accidental spillage of a pollutant to notify the Agency (24 hour incident hotline: 0800 80 70 60) immediately to minimise the environmental impact"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.22",
+   "label": "3.22",
+   "at": {
+    "start": 8992,
+    "end": 9130,
+    "quote": "3.22 not to do anything which may cause a nuisance damage danger or annoyance to the Agency or to any persons on or about the Mooring Site"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.23",
+   "label": "3.23",
+   "at": {
+    "start": 9132,
+    "end": 9311,
+    "quote": "3.23 not to impede in any way the Agency or its Servants or Agents in the exercise of the Agency’s right of possession and overall control of the Mooring Site and berth allocation"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.24",
+   "label": "3.24",
+   "at": {
+    "start": 9313,
+    "end": 9519,
+    "quote": "3.24 not to fish either from the Mooring Berth or any vessel moored thereto or from any part of the Mooring Site (enquiries regarding fishing should be directed to the appropriate local Angling Association)"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 9521,
+    "end": 9941,
+    "quote": "4. If there is any breach by the Licensee of any conditions set out in clause 3 of this Agreement which are either not remediable or have not been remedied by the Licensee within 28 days of receiving notice of the breach then this licence may immediately be determined by the Agency giving the Licensee written notice to that effect and the Licensee shall not be entitled to any refund in respect of the Licence Fee paid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 9943,
+    "end": 10622,
+    "quote": "5. Either party may terminate this Agreement for any reason by giving the other not less than eight weeks written notice and upon expiry of such notice this licence shall absolutely cease and determine but without prejudice to either party’s right in respect of any antecedent breach of the terms hereof. If the Mooring Right is terminated by the Licensee pursuant to this clause the Agency shall be entitled to recalculate the Licence Fee at the rate that would have been applicable to the actual period of mooring instead of the annual rate. If this recalculation results in a balance payable to either party then this shall be paid prior to the date of termination Page 4 of 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 10624,
+    "end": 11360,
+    "quote": "6. Upon termination or expiry of this Agreement the Licensee shall immediately remove the Boat from the Mooring Site and in default the Agency shall be entitled to charge the Licensee at the Agency’s 24 hour rate for overnight visitors for each day between termination or expiry of this Agreement and the actual date of removal. If the Boat has not been removed within fourteen days of termination or expiry the Agency shall be entitled (but not obliged) to remove the Boat from the Mooring Site (at the Licensee’s risk except for any loss or damage caused by the Agency’s negligence) and secure it elsewhere and to charge the Licensee with all reasonable costs and expenses arising from such removal including alternative berthing fees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 11362,
+    "end": 11924,
+    "quote": "7. The Agency reserves a general right (‘a general lien’) to detain the Boat pending payment by the Licensee of any outstanding sums due to the Agency pursuant to this Agreement and which remain unpaid for 21 days after the date upon which the same ought to have been paid AND if this Agreement is terminated or expires while the Agency is exercising this right of detention it shall be entitled to charge the Licensee at the Agency’s 24 hour rate for overnight visitors for each day between termination or expiry of this Agreement and the actual date of payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 11926,
+    "end": 12320,
+    "quote": "8. There is excepted and reserved unto the Agency the right to sublet the Mooring Berth on a daily or weekly basis if is not occupied by the Licensee for a continuous period of seven days at any time during the Licence Period EXCEPT that in the event that the Agency shall exercise this right then the Licensee will be provided with an alternative mooring berth during such period of subletting"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 12322,
+    "end": 12975,
+    "quote": "9. There is excepted and reserved unto the Agency the right at any time during the Licence Period to relocate the Mooring Berth to any alternative berth within the Mooring Site for any reason upon giving the Licensee reasonable notice (except in the case of emergency when no notice is required) and in the event that the Agency shall exercise the right contained in this clause the Licensee shall relocate the Boat to such alternative berth as may be specified by the Agency as soon as reasonably practicable and in default the Agency shall be entitled to relocate the Boat and charge the Licensee with all reasonable costs arising from such relocation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 12977,
+    "end": 13415,
+    "quote": "10. The Licensee acknowledges that the Mooring Berth is licensed entirely at his own risk and the Agency accepts no responsibility for the safety of the craft moored or for any damage to or the loss of property or for any losses or other liability whatsoever which shall or may occur to or be sustained by the Licensee during the exercise or purported exercise of the Mooring Right (except to the extent caused by the Agency’s negligence)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 13417,
+    "end": 13902,
+    "quote": "11. The Licensee must obtain the Agency’s written consent prior to undertaking works of any nature on the Boat while at the Mooring Site (including all works carried out to fuel electrical and gas systems and appliances). Copies of contractor’s third party liability insurance method statements and relevant risk assessments must be made available for inspection by the Agency for any work to be undertaken and all contractors on site must first register with the Agency’s Site Officer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 13904,
+    "end": 14255,
+    "quote": "12. The Agency shall not by its permission hereby granted be deemed to give the Licensee any warranty or condition as to the maintenance of a sufficient or any level of water at the Mooring Site or at the Mooring Berth and it is the Licensee’s responsibility to ensure that the Boat is secured in such a way as to cope with fluctuations in water level"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 14257,
+    "end": 14798,
+    "quote": "13. Notwithstanding the terms and provisions of this Agreement the legal possession and control of the Mooring Site shall at all times remain vested in the Agency and this Licence is not intended to confer exclusive possession of the Mooring Berth to the Licensee nor to create the relationship of landlord and tenant between the parties and this Licence shall not in any way confer or impose on either of them any of the rights or obligations of a landlord or tenant or any other rights or obligations save those expressed or implied by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 14800,
+    "end": 14987,
+    "quote": "14. The Contracts (Rights of Third Parties) Act 1999 shall not apply to this licence and nothing in this Agreement is intended to confer any benefit on any person who is not a party to it"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 14989,
+    "end": 15166,
+    "quote": "15. The provisions of Section 196 of the Law of Property Act 1925 as amended by the Recorded Delivery Service Act 1962 shall apply to any Notice under this Agreement Page 5 of 5"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Environment Agency",
+   "kind": "public_body",
+   "role": "Agency",
+   "aliases": [
+    "Agency"
+   ],
+   "at": {
+    "start": 144,
+    "end": 162,
+    "quote": "Environment Agency"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 126,
+     "end": 132,
+     "quote": "Agency"
+    },
+    {
+     "start": 144,
+     "end": 162,
+     "quote": "Environment Agency"
+    },
+    {
+     "start": 239,
+     "end": 245,
+     "quote": "Agency"
+    },
+    {
+     "start": 272,
+     "end": 278,
+     "quote": "Agency"
+    },
+    {
+     "start": 366,
+     "end": 372,
+     "quote": "Agency"
+    },
+    {
+     "start": 536,
+     "end": 542,
+     "quote": "Agency"
+    },
+    {
+     "start": 1204,
+     "end": 1210,
+     "quote": "Agency"
+    },
+    {
+     "start": 1479,
+     "end": 1485,
+     "quote": "Agency"
+    },
+    {
+     "start": 1537,
+     "end": 1543,
+     "quote": "Agency"
+    },
+    {
+     "start": 1648,
+     "end": 1654,
+     "quote": "Agency"
+    },
+    {
+     "start": 2009,
+     "end": 2015,
+     "quote": "Agency"
+    },
+    {
+     "start": 2137,
+     "end": 2143,
+     "quote": "Agency"
+    },
+    {
+     "start": 2842,
+     "end": 2848,
+     "quote": "Agency"
+    },
+    {
+     "start": 3087,
+     "end": 3093,
+     "quote": "Agency"
+    },
+    {
+     "start": 3683,
+     "end": 3689,
+     "quote": "Agency"
+    },
+    {
+     "start": 4133,
+     "end": 4139,
+     "quote": "Agency"
+    },
+    {
+     "start": 4233,
+     "end": 4239,
+     "quote": "Agency"
+    },
+    {
+     "start": 4341,
+     "end": 4347,
+     "quote": "Agency"
+    },
+    {
+     "start": 5475,
+     "end": 5481,
+     "quote": "Agency"
+    },
+    {
+     "start": 5540,
+     "end": 5546,
+     "quote": "Agency"
+    },
+    {
+     "start": 5881,
+     "end": 5899,
+     "quote": "Environment Agency"
+    },
+    {
+     "start": 6810,
+     "end": 6816,
+     "quote": "Agency"
+    },
+    {
+     "start": 7275,
+     "end": 7281,
+     "quote": "Agency"
+    },
+    {
+     "start": 7365,
+     "end": 7371,
+     "quote": "Agency"
+    },
+    {
+     "start": 7644,
+     "end": 7650,
+     "quote": "Agency"
+    },
+    {
+     "start": 7700,
+     "end": 7706,
+     "quote": "Agency"
+    },
+    {
+     "start": 7741,
+     "end": 7747,
+     "quote": "Agency"
+    },
+    {
+     "start": 8116,
+     "end": 8122,
+     "quote": "Agency"
+    },
+    {
+     "start": 8567,
+     "end": 8573,
+     "quote": "Agency"
+    },
+    {
+     "start": 8893,
+     "end": 8899,
+     "quote": "Agency"
+    },
+    {
+     "start": 9077,
+     "end": 9083,
+     "quote": "Agency"
+    },
+    {
+     "start": 9166,
+     "end": 9172,
+     "quote": "Agency"
+    },
+    {
+     "start": 9222,
+     "end": 9228,
+     "quote": "Agency"
+    },
+    {
+     "start": 9797,
+     "end": 9803,
+     "quote": "Agency"
+    },
+    {
+     "start": 10327,
+     "end": 10333,
+     "quote": "Agency"
+    },
+    {
+     "start": 10760,
+     "end": 10766,
+     "quote": "Agency"
+    },
+    {
+     "start": 10815,
+     "end": 10821,
+     "quote": "Agency"
+    },
+    {
+     "start": 11036,
+     "end": 11042,
+     "quote": "Agency"
+    },
+    {
+     "start": 11188,
+     "end": 11194,
+     "quote": "Agency"
+    },
+    {
+     "start": 11369,
+     "end": 11375,
+     "quote": "Agency"
+    },
+    {
+     "start": 11506,
+     "end": 11512,
+     "quote": "Agency"
+    },
+    {
+     "start": 11692,
+     "end": 11698,
+     "quote": "Agency"
+    },
+    {
+     "start": 11788,
+     "end": 11794,
+     "quote": "Agency"
+    },
+    {
+     "start": 11969,
+     "end": 11975,
+     "quote": "Agency"
+    },
+    {
+     "start": 12186,
+     "end": 12192,
+     "quote": "Agency"
+    },
+    {
+     "start": 12365,
+     "end": 12371,
+     "quote": "Agency"
+    },
+    {
+     "start": 12644,
+     "end": 12650,
+     "quote": "Agency"
+    },
+    {
+     "start": 12791,
+     "end": 12797,
+     "quote": "Agency"
+    },
+    {
+     "start": 12851,
+     "end": 12857,
+     "quote": "Agency"
+    },
+    {
+     "start": 13075,
+     "end": 13081,
+     "quote": "Agency"
+    },
+    {
+     "start": 13395,
+     "end": 13401,
+     "quote": "Agency"
+    },
+    {
+     "start": 13450,
+     "end": 13456,
+     "quote": "Agency"
+    },
+    {
+     "start": 13787,
+     "end": 13793,
+     "quote": "Agency"
+    },
+    {
+     "start": 13881,
+     "end": 13887,
+     "quote": "Agency"
+    },
+    {
+     "start": 13912,
+     "end": 13918,
+     "quote": "Agency"
+    },
+    {
+     "start": 14413,
+     "end": 14419,
+     "quote": "Agency"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Licensee",
+   "kind": "person",
+   "role": "Licensee",
+   "at": {
+    "start": 624,
+    "end": 632,
+    "quote": "Licensee"
+   },
+   "note": "Name is on a front page that isn't in the text. May be more than one person.",
+   "aliases": [
+    "LICENSEE"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 624,
+     "end": 632,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1188,
+     "end": 1196,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1242,
+     "end": 1250,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2108,
+     "end": 2116,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2183,
+     "end": 2191,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2312,
+     "end": 2320,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2870,
+     "end": 2878,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2993,
+     "end": 3001,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3020,
+     "end": 3028,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 3047,
+     "end": 3055,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4259,
+     "end": 4267,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4447,
+     "end": 4455,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6072,
+     "end": 6080,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7030,
+     "end": 7038,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7073,
+     "end": 7081,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7327,
+     "end": 7335,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7404,
+     "end": 7412,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8052,
+     "end": 8060,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8233,
+     "end": 8241,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8351,
+     "end": 8359,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9554,
+     "end": 9562,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9684,
+     "end": 9692,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9815,
+     "end": 9823,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9862,
+     "end": 9870,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10290,
+     "end": 10298,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10676,
+     "end": 10684,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10799,
+     "end": 10807,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11128,
+     "end": 11136,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11251,
+     "end": 11259,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11462,
+     "end": 11470,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11772,
+     "end": 11780,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12067,
+     "end": 12075,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12228,
+     "end": 12236,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12530,
+     "end": 12538,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12705,
+     "end": 12713,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12912,
+     "end": 12920,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12985,
+     "end": 12993,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13287,
+     "end": 13295,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13425,
+     "end": 13433,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13984,
+     "end": 13992,
+     "quote": "Licensee"
+    },
+    {
+     "start": 14137,
+     "end": 14145,
+     "quote": "Licensee"
+    },
+    {
+     "start": 14512,
+     "end": 14520,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 126,
+    "end": 132,
+    "quote": "Agency"
+   },
+   "meaning": {
+    "start": 140,
+    "end": 162,
+    "quote": "the Environment Agency"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 126,
+     "end": 132,
+     "quote": "Agency"
+    },
+    {
+     "start": 156,
+     "end": 162,
+     "quote": "Agency"
+    },
+    {
+     "start": 272,
+     "end": 278,
+     "quote": "Agency"
+    },
+    {
+     "start": 366,
+     "end": 372,
+     "quote": "Agency"
+    },
+    {
+     "start": 536,
+     "end": 542,
+     "quote": "Agency"
+    },
+    {
+     "start": 1204,
+     "end": 1210,
+     "quote": "Agency"
+    },
+    {
+     "start": 1479,
+     "end": 1485,
+     "quote": "Agency"
+    },
+    {
+     "start": 1537,
+     "end": 1543,
+     "quote": "Agency"
+    },
+    {
+     "start": 1648,
+     "end": 1654,
+     "quote": "Agency"
+    },
+    {
+     "start": 2009,
+     "end": 2015,
+     "quote": "Agency"
+    },
+    {
+     "start": 2137,
+     "end": 2143,
+     "quote": "Agency"
+    },
+    {
+     "start": 2842,
+     "end": 2848,
+     "quote": "Agency"
+    },
+    {
+     "start": 3087,
+     "end": 3093,
+     "quote": "Agency"
+    },
+    {
+     "start": 4133,
+     "end": 4139,
+     "quote": "Agency"
+    },
+    {
+     "start": 4233,
+     "end": 4239,
+     "quote": "Agency"
+    },
+    {
+     "start": 4341,
+     "end": 4347,
+     "quote": "Agency"
+    },
+    {
+     "start": 5475,
+     "end": 5481,
+     "quote": "Agency"
+    },
+    {
+     "start": 5893,
+     "end": 5899,
+     "quote": "Agency"
+    },
+    {
+     "start": 6810,
+     "end": 6816,
+     "quote": "Agency"
+    },
+    {
+     "start": 7275,
+     "end": 7281,
+     "quote": "Agency"
+    },
+    {
+     "start": 7365,
+     "end": 7371,
+     "quote": "Agency"
+    },
+    {
+     "start": 7644,
+     "end": 7650,
+     "quote": "Agency"
+    },
+    {
+     "start": 7700,
+     "end": 7706,
+     "quote": "Agency"
+    },
+    {
+     "start": 7741,
+     "end": 7747,
+     "quote": "Agency"
+    },
+    {
+     "start": 8116,
+     "end": 8122,
+     "quote": "Agency"
+    },
+    {
+     "start": 8567,
+     "end": 8573,
+     "quote": "Agency"
+    },
+    {
+     "start": 8893,
+     "end": 8899,
+     "quote": "Agency"
+    },
+    {
+     "start": 9077,
+     "end": 9083,
+     "quote": "Agency"
+    },
+    {
+     "start": 9166,
+     "end": 9172,
+     "quote": "Agency"
+    },
+    {
+     "start": 9222,
+     "end": 9228,
+     "quote": "Agency"
+    },
+    {
+     "start": 9797,
+     "end": 9803,
+     "quote": "Agency"
+    },
+    {
+     "start": 10327,
+     "end": 10333,
+     "quote": "Agency"
+    },
+    {
+     "start": 10760,
+     "end": 10766,
+     "quote": "Agency"
+    },
+    {
+     "start": 10815,
+     "end": 10821,
+     "quote": "Agency"
+    },
+    {
+     "start": 11036,
+     "end": 11042,
+     "quote": "Agency"
+    },
+    {
+     "start": 11188,
+     "end": 11194,
+     "quote": "Agency"
+    },
+    {
+     "start": 11369,
+     "end": 11375,
+     "quote": "Agency"
+    },
+    {
+     "start": 11506,
+     "end": 11512,
+     "quote": "Agency"
+    },
+    {
+     "start": 11692,
+     "end": 11698,
+     "quote": "Agency"
+    },
+    {
+     "start": 11788,
+     "end": 11794,
+     "quote": "Agency"
+    },
+    {
+     "start": 11969,
+     "end": 11975,
+     "quote": "Agency"
+    },
+    {
+     "start": 12186,
+     "end": 12192,
+     "quote": "Agency"
+    },
+    {
+     "start": 12365,
+     "end": 12371,
+     "quote": "Agency"
+    },
+    {
+     "start": 12644,
+     "end": 12650,
+     "quote": "Agency"
+    },
+    {
+     "start": 12791,
+     "end": 12797,
+     "quote": "Agency"
+    },
+    {
+     "start": 12851,
+     "end": 12857,
+     "quote": "Agency"
+    },
+    {
+     "start": 13075,
+     "end": 13081,
+     "quote": "Agency"
+    },
+    {
+     "start": 13395,
+     "end": 13401,
+     "quote": "Agency"
+    },
+    {
+     "start": 13450,
+     "end": 13456,
+     "quote": "Agency"
+    },
+    {
+     "start": 13787,
+     "end": 13793,
+     "quote": "Agency"
+    },
+    {
+     "start": 13912,
+     "end": 13918,
+     "quote": "Agency"
+    },
+    {
+     "start": 14413,
+     "end": 14419,
+     "quote": "Agency"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 239,
+    "end": 260,
+    "quote": "Agency’s Site Officer"
+   },
+   "meaning": {
+    "start": 268,
+    "end": 373,
+    "quote": "the Agency’s supervisor of the Mooring Site (or the person undertaking this role on behalf of the Agency)"
+   },
+   "uses": [
+    {
+     "start": 239,
+     "end": 260,
+     "quote": "Agency’s Site Officer"
+    },
+    {
+     "start": 3683,
+     "end": 3704,
+     "quote": "Agency’s Site Officer"
+    },
+    {
+     "start": 5540,
+     "end": 5561,
+     "quote": "Agency’s Site Officer"
+    },
+    {
+     "start": 13881,
+     "end": 13902,
+     "quote": "Agency’s Site Officer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 380,
+    "end": 384,
+    "quote": "Boat"
+   },
+   "meaning": {
+    "start": 392,
+    "end": 617,
+    "quote": "the specified boat/vessel authorised to moor at the Mooring Berth under the terms of this Agreement (or one that is substituted for it with the Agency’s prior written consent subject to payment of any additional mooring fees)"
+   },
+   "uses": [
+    {
+     "start": 380,
+     "end": 384,
+     "quote": "Boat"
+    },
+    {
+     "start": 2901,
+     "end": 2905,
+     "quote": "Boat"
+    },
+    {
+     "start": 4680,
+     "end": 4684,
+     "quote": "Boat"
+    },
+    {
+     "start": 4759,
+     "end": 4763,
+     "quote": "Boat"
+    },
+    {
+     "start": 5208,
+     "end": 5212,
+     "quote": "Boat"
+    },
+    {
+     "start": 5807,
+     "end": 5811,
+     "quote": "Boat"
+    },
+    {
+     "start": 7199,
+     "end": 7203,
+     "quote": "Boat"
+    },
+    {
+     "start": 7813,
+     "end": 7817,
+     "quote": "Boat"
+    },
+    {
+     "start": 8163,
+     "end": 8167,
+     "quote": "Boat"
+    },
+    {
+     "start": 8401,
+     "end": 8405,
+     "quote": "Boat"
+    },
+    {
+     "start": 8486,
+     "end": 8490,
+     "quote": "Boat"
+    },
+    {
+     "start": 10714,
+     "end": 10718,
+     "quote": "Boat"
+    },
+    {
+     "start": 10960,
+     "end": 10964,
+     "quote": "Boat"
+    },
+    {
+     "start": 11093,
+     "end": 11097,
+     "quote": "Boat"
+    },
+    {
+     "start": 11434,
+     "end": 11438,
+     "quote": "Boat"
+    },
+    {
+     "start": 12733,
+     "end": 12737,
+     "quote": "Boat"
+    },
+    {
+     "start": 12892,
+     "end": 12896,
+     "quote": "Boat"
+    },
+    {
+     "start": 13523,
+     "end": 13527,
+     "quote": "Boat"
+    },
+    {
+     "start": 14182,
+     "end": 14186,
+     "quote": "Boat"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 624,
+    "end": 632,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 640,
+    "end": 698,
+    "quote": "the person(s) detailed on the front page of this Agreement"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 624,
+     "end": 632,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1188,
+     "end": 1196,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1242,
+     "end": 1250,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2108,
+     "end": 2116,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2183,
+     "end": 2191,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2312,
+     "end": 2320,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2870,
+     "end": 2878,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2993,
+     "end": 3001,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3047,
+     "end": 3055,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4259,
+     "end": 4267,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4447,
+     "end": 4455,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6072,
+     "end": 6080,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7030,
+     "end": 7038,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7073,
+     "end": 7081,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7327,
+     "end": 7335,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7404,
+     "end": 7412,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8052,
+     "end": 8060,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8233,
+     "end": 8241,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8351,
+     "end": 8359,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9554,
+     "end": 9562,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9684,
+     "end": 9692,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9815,
+     "end": 9823,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9862,
+     "end": 9870,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10290,
+     "end": 10298,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10676,
+     "end": 10684,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10799,
+     "end": 10807,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11128,
+     "end": 11136,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11251,
+     "end": 11259,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11462,
+     "end": 11470,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11772,
+     "end": 11780,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12067,
+     "end": 12075,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12228,
+     "end": 12236,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12530,
+     "end": 12538,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12705,
+     "end": 12713,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12912,
+     "end": 12920,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12985,
+     "end": 12993,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13287,
+     "end": 13295,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13425,
+     "end": 13433,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13984,
+     "end": 13992,
+     "quote": "Licensee"
+    },
+    {
+     "start": 14137,
+     "end": 14145,
+     "quote": "Licensee"
+    },
+    {
+     "start": 14512,
+     "end": 14520,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 705,
+    "end": 716,
+    "quote": "Licence Fee"
+   },
+   "meaning": {
+    "start": 724,
+    "end": 1026,
+    "quote": "the sum stated on the front page of this Agreement (plus VAT) payable in advance BUT exclusive of any other rates assessments taxes or outgoings that may be levied in respect of the Mooring Right AND a contribution towards Council Tax liability for full residential occupancy status at the Mooring Site"
+   },
+   "uses": [
+    {
+     "start": 705,
+     "end": 716,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 3165,
+     "end": 3176,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 9925,
+     "end": 9936,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 10371,
+     "end": 10382,
+     "quote": "Licence Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1033,
+    "end": 1046,
+    "quote": "Mooring Berth"
+   },
+   "meaning": {
+    "start": 1054,
+    "end": 1236,
+    "quote": "the mooring structure detailed on the front page of this Agreement at the Mooring Site or such other berth as may be allocated to the Licensee by the Agency during the Licence Period"
+   },
+   "uses": [
+    {
+     "start": 444,
+     "end": 457,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 1033,
+     "end": 1046,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 2913,
+     "end": 2926,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 3294,
+     "end": 3307,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 3434,
+     "end": 3447,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 3756,
+     "end": 3769,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 4196,
+     "end": 4209,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 4878,
+     "end": 4891,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 6109,
+     "end": 6122,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 6155,
+     "end": 6168,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 6284,
+     "end": 6297,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 7132,
+     "end": 7145,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 7556,
+     "end": 7569,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 7770,
+     "end": 7783,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 8510,
+     "end": 8523,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 8595,
+     "end": 8608,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 9346,
+     "end": 9359,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 12000,
+     "end": 12013,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 12436,
+     "end": 12449,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 13016,
+     "end": 13029,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 14109,
+     "end": 14122,
+     "quote": "Mooring Berth"
+    },
+    {
+     "start": 14491,
+     "end": 14504,
+     "quote": "Mooring Berth"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1349,
+    "end": 1361,
+    "quote": "Mooring Site"
+   },
+   "meaning": {
+    "start": 1369,
+    "end": 1434,
+    "quote": "the mooring location detailed on the front page of this Agreement"
+   },
+   "uses": [
+    {
+     "start": 299,
+     "end": 311,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 1014,
+     "end": 1026,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 1128,
+     "end": 1140,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 1329,
+     "end": 1341,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 1349,
+     "end": 1361,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 1598,
+     "end": 1610,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 1801,
+     "end": 1813,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 2067,
+     "end": 2079,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 5601,
+     "end": 5613,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 6364,
+     "end": 6376,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 6414,
+     "end": 6426,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 6624,
+     "end": 6636,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 6712,
+     "end": 6724,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 9118,
+     "end": 9130,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 9278,
+     "end": 9290,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 9413,
+     "end": 9425,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 10728,
+     "end": 10740,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 11107,
+     "end": 11119,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 12486,
+     "end": 12498,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 13541,
+     "end": 13553,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 14086,
+     "end": 14098,
+     "quote": "Mooring Site"
+    },
+    {
+     "start": 14360,
+     "end": 14372,
+     "quote": "Mooring Site"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1441,
+    "end": 1467,
+    "quote": "Site Rules and Regulations"
+   },
+   "meaning": {
+    "start": 1475,
+    "end": 1642,
+    "quote": "the Agency’s rules and regulations which are displayed on the Agency’s public notice board or other prominent place at the Mooring Site (and annexed to this Agreement)"
+   },
+   "uses": [
+    {
+     "start": 1441,
+     "end": 1467,
+     "quote": "Site Rules and Regulations"
+    },
+    {
+     "start": 2212,
+     "end": 2238,
+     "quote": "Site Rules and Regulations"
+    },
+    {
+     "start": 3607,
+     "end": 3633,
+     "quote": "Site Rules and Regulations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2959,
+    "end": 2972,
+    "quote": "Mooring Right"
+   },
+   "meaning": {
+    "start": 2879,
+    "end": 2952,
+    "quote": "the right to moor the Boat at the Mooring Berth during the Licence Period"
+   },
+   "uses": [
+    {
+     "start": 906,
+     "end": 919,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 2959,
+     "end": 2972,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 3319,
+     "end": 3332,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 4308,
+     "end": 4321,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 6001,
+     "end": 6014,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 7009,
+     "end": 7022,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 7581,
+     "end": 7594,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 8312,
+     "end": 8325,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 10255,
+     "end": 10268,
+     "quote": "Mooring Right"
+    },
+    {
+     "start": 13345,
+     "end": 13358,
+     "quote": "Mooring Right"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 11405,
+    "end": 11417,
+    "quote": "general lien"
+   },
+   "meaning": {
+    "start": 11385,
+    "end": 11438,
+    "quote": "a general right (‘a general lien’) to detain the Boat"
+   },
+   "uses": [
+    {
+     "start": 11405,
+     "end": 11417,
+     "quote": "general lien"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4326,
+    "end": 4336,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4393,
+    "end": 4402,
+    "quote": "on demand"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 5424,
+    "end": 5481,
+    "quote": "without obtaining the prior written consent of the Agency"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6378,
+    "end": 6426,
+    "quote": "where waste bins are located at the Mooring Site"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 6726,
+    "end": 6752,
+    "quote": "except when aboard vessels"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 7959,
+    "end": 8011,
+    "quote": "in the event of emergency at any time without notice"
+   },
+   "found_by": "ab",
+   "disputed": "'in the event of emergency at any time without notice' only drops the notice; as an exception on n38 it reads as removing the duty to permit access. Should be: condition, or not linked to n38"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 8524,
+    "end": 8573,
+    "quote": "unless previously agreed in writing by the Agency"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 8828,
+    "end": 8878,
+    "quote": "In the event of accidental spillage of a pollutant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 9524,
+    "end": 9741,
+    "quote": "If there is any breach by the Licensee of any conditions set out in clause 3 of this Agreement which are either not remediable or have not been remedied by the Licensee within 28 days of receiving notice of the breach"
+   },
+   "note": "Two grounds: breach not remediable, or not remedied in 28 days.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 10248,
+    "end": 10322,
+    "quote": "If the Mooring Right is terminated by the Licensee pursuant to this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 10487,
+    "end": 10553,
+    "quote": "If this recalculation results in a balance payable to either party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 10627,
+    "end": 10671,
+    "quote": "Upon termination or expiry of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10745,
+    "end": 10755,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 10953,
+    "end": 11031,
+    "quote": "If the Boat has not been removed within fourteen days of termination or expiry"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 11544,
+    "end": 11634,
+    "quote": "which remain unpaid for 21 days after the date upon which the same ought to have been paid"
+   },
+   "note": "Worded as a description of the sums, but it decides when the Agency may detain the Boat.",
+   "found_by": "a"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 11639,
+    "end": 11736,
+    "quote": "if this Agreement is terminated or expires while the Agency is exercising this right of detention"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 12041,
+    "end": 12151,
+    "quote": "if is not occupied by the Licensee for a continuous period of seven days at any time during the Licence Period"
+   },
+   "note": "The word 'it' is missing after 'if'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 12164,
+    "end": 12218,
+    "quote": "in the event that the Agency shall exercise this right"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": {
+    "start": 12558,
+    "end": 12616,
+    "quote": "except in the case of emergency when no notice is required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 12622,
+    "end": 12700,
+    "quote": "in the event that the Agency shall exercise the right contained in this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 12836,
+    "end": 12846,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 13360,
+    "end": 13414,
+    "quote": "except to the extent caused by the Agency’s negligence"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7658,
+    "end": 7668,
+    "quote": "seven days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "notice",
+   "at": {
+    "start": 7933,
+    "end": 7941,
+    "quote": "24 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9700,
+    "end": 9707,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "8",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 10037,
+    "end": 10048,
+    "quote": "eight weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10993,
+    "end": 11006,
+    "quote": "fourteen days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11568,
+    "end": 11575,
+    "quote": "21 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 12103,
+    "end": 12113,
+    "quote": "seven days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l24",
+   "relation": "before",
+   "at": {
+    "start": 794,
+    "end": 804,
+    "quote": "in advance"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 2927,
+    "end": 2952,
+    "quote": "during the Licence Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 3341,
+    "end": 3349,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "on",
+   "anchor": {
+    "start": 3541,
+    "end": 3569,
+    "quote": "receiving demand for payment"
+   },
+   "at": {
+    "start": 3536,
+    "end": 3569,
+    "quote": "upon receiving demand for payment"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 4036,
+    "end": 4047,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": {
+    "start": 5569,
+    "end": 5613,
+    "quote": "commencing any works within the Mooring Site"
+   },
+   "at": {
+    "start": 5562,
+    "end": 5613,
+    "quote": "before commencing any works within the Mooring Site"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 6637,
+    "end": 6648,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 7672,
+    "end": 7679,
+    "quote": "request"
+   },
+   "at": {
+    "start": 7651,
+    "end": 7679,
+    "quote": "within seven days of request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t2"
+   ],
+   "at": {
+    "start": 7921,
+    "end": 7954,
+    "quote": "upon giving 24 hours prior notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 8096,
+    "end": 8104,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 8942,
+    "end": 8953,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 9711,
+    "end": 9741,
+    "quote": "receiving notice of the breach"
+   },
+   "at": {
+    "start": 9693,
+    "end": 9741,
+    "quote": "within 28 days of receiving notice of the breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 9764,
+    "end": 9775,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 10023,
+    "end": 10063,
+    "quote": "not less than eight weeks written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "anchor": {
+    "start": 10591,
+    "end": 10610,
+    "quote": "date of termination"
+   },
+   "at": {
+    "start": 10578,
+    "end": 10610,
+    "quote": "prior to the date of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 10691,
+    "end": 10702,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 11010,
+    "end": 11031,
+    "quote": "termination or expiry"
+   },
+   "at": {
+    "start": 10986,
+    "end": 11031,
+    "quote": "within fourteen days of termination or expiry"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "until",
+   "anchor": {
+    "start": 11447,
+    "end": 11539,
+    "quote": "payment by the Licensee of any outstanding sums due to the Agency pursuant to this Agreement"
+   },
+   "at": {
+    "start": 11439,
+    "end": 11539,
+    "quote": "pending payment by the Licensee of any outstanding sums due to the Agency pursuant to this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l17",
+   "relation": "after",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 11586,
+    "end": 11634,
+    "quote": "date upon which the same ought to have been paid"
+   },
+   "at": {
+    "start": 11564,
+    "end": 11634,
+    "quote": "for 21 days after the date upon which the same ought to have been paid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "during",
+   "at": {
+    "start": 12288,
+    "end": 12320,
+    "quote": "during such period of subletting"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l19",
+   "relation": "during",
+   "at": {
+    "start": 12394,
+    "end": 12419,
+    "quote": "during the Licence Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l23",
+   "relation": "at_least_before",
+   "at": {
+    "start": 12514,
+    "end": 12556,
+    "quote": "upon giving the Licensee reasonable notice"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": {
+    "start": 12798,
+    "end": 12831,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "before",
+   "anchor": {
+    "start": 13484,
+    "end": 13553,
+    "quote": "undertaking works of any nature on the Boat while at the Mooring Site"
+   },
+   "at": {
+    "start": 13475,
+    "end": 13553,
+    "quote": "prior to undertaking works of any nature on the Boat while at the Mooring Site"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": {
+    "start": 728,
+    "end": 774,
+    "quote": "sum stated on the front page of this Agreement"
+   },
+   "role": "licence fee",
+   "note": "Sum is on a front page that isn't in the text.",
+   "found_by": "a"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "at": {
+    "start": 7225,
+    "end": 7235,
+    "quote": "£3 million"
+   },
+   "value": "3000000",
+   "currency": "GBP",
+   "role": "insurance cover minimum",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": {
+    "start": 10390,
+    "end": 10458,
+    "quote": "rate that would have been applicable to the actual period of mooring"
+   },
+   "role": "licence fee",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "at": {
+    "start": 10815,
+    "end": 10859,
+    "quote": "Agency’s 24 hour rate for overnight visitors"
+   },
+   "per": "day",
+   "role": "overrun charge",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "at": {
+    "start": 11788,
+    "end": 11832,
+    "quote": "Agency’s 24 hour rate for overnight visitors"
+   },
+   "per": "day",
+   "role": "detention charge",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 786,
+    "end": 793,
+    "quote": "payable"
+   },
+   "action": {
+    "start": 786,
+    "end": 804,
+    "quote": "payable in advance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Stated only inside the definition of Licence Fee, but nothing else in the text makes the fee payable.",
+   "found_by": "b"
+  },
+  {
+   "id": "n1",
+   "type": "exemption",
+   "trigger": {
+    "start": 1251,
+    "end": 1275,
+    "quote": "shall not be entitled to"
+   },
+   "action": {
+    "start": 1276,
+    "end": 1341,
+    "quote": "the exclusive use of any particular berth within the Mooring Site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 1655,
+    "end": 1676,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 1677,
+    "end": 1813,
+    "quote": "introduce new rules and regulations on grounds of legal requirement or for the safety or security or good management of the Mooring Site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1655,
+    "end": 1676,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 1821,
+    "end": 1900,
+    "quote": "amend such rules and regulations as shall from time to time be deemed necessary"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 2144,
+    "end": 2154,
+    "quote": "shall have"
+   },
+   "action": {
+    "start": 2155,
+    "end": 2285,
+    "quote": "the same rights against the Licensee for a breach of the Site Rules and Regulations as for a breach of the terms of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 2856,
+    "end": 2891,
+    "quote": "grants to the Licensee the right to"
+   },
+   "action": {
+    "start": 2892,
+    "end": 2926,
+    "quote": "moor the Boat at the Mooring Berth"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 3128,
+    "end": 3332,
+    "quote": "pay and discharge in addition to the Licence Fee all existing and future rates taxes assessments and all other outgoings which may be or become due in respect of the Mooring Berth and/or the Mooring Right"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 3350,
+    "end": 3535,
+    "quote": "pay for all electricity water telecommunications and any other services used at the Mooring Berth together with all other charges and costs which may arise as a result of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 3578,
+    "end": 3704,
+    "quote": "comply at all times with the Site Rules and Regulations and all other reasonable directions given by the Agency’s Site Officer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3710,
+    "end": 3716,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 3717,
+    "end": 3769,
+    "quote": "make any alterations whatsoever to the Mooring Berth"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3774,
+    "end": 3780,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 3781,
+    "end": 4027,
+    "quote": "place on or attach or affix thereto any ‘For Sale’ signs, advertisements, cables, pipes, fencing, barrier, steps, pontoon, platform, staging gangway, loading stage, pylon, machinery or any other structures equipment or fixtures of any description"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4048,
+    "end": 4321,
+    "quote": "make good and reinstate at his own expense and to the reasonable satisfaction of the Agency or pay proper compensation for any damage caused to the Mooring Berth or any property of the Agency resulting from the Licensee’s exercise or purported exercise of the Mooring Right"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 4348,
+    "end": 4351,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4352,
+    "end": 4380,
+    "quote": "carry out such reinstatement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 4348,
+    "end": 4351,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4385,
+    "end": 4507,
+    "quote": "recover on demand the costs and expenses of so doing from the Licensee as a debt due and recoverable by action immediately"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4516,
+    "end": 4588,
+    "quote": "ensure that appropriate boat registration requirements are complied with"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4593,
+    "end": 4660,
+    "quote": "relevant navigation charges are paid in respect of the current year"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4668,
+    "end": 4741,
+    "quote": "display the Boat’s registration licence in a prominent place at all times"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4750,
+    "end": 4812,
+    "quote": "keep the Boat at all times in a sound and watertight condition"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4817,
+    "end": 4891,
+    "quote": "at all times left secure and properly moored parallel to the Mooring Berth"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 4899,
+    "end": 5050,
+    "quote": "take all such other steps as may be necessary for the safety thereof particularly in times of flood frost ice storm tempest or other adverse conditions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 5058,
+    "end": 5140,
+    "quote": "accept all responsibility with regard to such mooring including the safety thereof"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 5149,
+    "end": 5373,
+    "quote": "ensure that any gas systems and appliances on or about the Boat are routinely inspected and maintained by a competent Gas Safe Registered BSS Examiner in compliance with the Gas Safety (Installation and Use) Regulations 1998"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5378,
+    "end": 5384,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 5385,
+    "end": 5423,
+    "quote": "permit any such work to be carried out"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 5486,
+    "end": 5561,
+    "quote": "ensuring that all contractors first register with the Agency’s Site Officer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 5622,
+    "end": 5757,
+    "quote": "provide and maintain at least one fire extinguisher which is approved and manufactured to EN3 standards for portable fire extinguishers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 5765,
+    "end": 5855,
+    "quote": "ensure that it is fit for purpose for the Boat and ready for immediate use in case of fire"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 5865,
+    "end": 6014,
+    "quote": "comply with the Environment Agency’s Land Drainage Sea Defence Navigation and Fisheries Byelaws so far as they relate to and affect the Mooring Right"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 6022,
+    "end": 6122,
+    "quote": "comply with all other legislation relevant to the Licensee’s use and occupation of the Mooring Berth"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 6132,
+    "end": 6265,
+    "quote": "ensure that use of the Mooring Berth does not obstruct or interfere with any third party rights or impede public rights of navigation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 6275,
+    "end": 6327,
+    "quote": "keep the Mooring Berth in a clean and tidy condition"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6332,
+    "end": 6338,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 6339,
+    "end": 6376,
+    "quote": "leave any rubbish at the Mooring Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 6439,
+    "end": 6445,
+    "quote": "should"
+   },
+   "action": {
+    "start": 6446,
+    "end": 6485,
+    "quote": "be deposited in the containers provided"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 6496,
+    "end": 6584,
+    "quote": "ensure that any domestic pets are kept under proper control and supervision at all times"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 6592,
+    "end": 6636,
+    "quote": "clear up any fouling within the Mooring Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 6655,
+    "end": 6659,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6660,
+    "end": 6724,
+    "quote": "be kept on a lead at all times when on or about the Mooring Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 6775,
+    "end": 7145,
+    "quote": "indemnify and keep indemnified the Agency and its servants against all claims or demands for loss or damage or injury to third parties whomsoever or any other liability which may arise out of the exercise or purported exercise of the Mooring Right by the Licensee (or any persons authorised by the Licensee) or in connection with any matter relating to the Mooring Berth"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 7155,
+    "end": 7594,
+    "quote": "effect and maintain insurance cover for the Boat for a minimum sum of £3 million or such other reasonable amount as the Agency from time to time requires in respect of the Licensee’s liability to indemnify the Agency against losses arising from the Licensee’s acts omissions or negligence and all liability to third parties arising out of or in connection with any matter involving or relating to the Mooring Berth and/or the Mooring Right"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 7602,
+    "end": 7650,
+    "quote": "produce evidence of such insurance to the Agency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 7689,
+    "end": 7920,
+    "quote": "permit the Agency and any persons authorised by the Agency to have access to the Mooring Berth (by temporarily removing the Boat if necessary) in order to inspect it and to carry out repairs to the structure at all reasonable times"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "action": {
+    "start": 8013,
+    "end": 8086,
+    "quote": "causing as little inconvenience to the Licensee as reasonably practicable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A limit on how the Agency uses its access, printed with no duty word.",
+   "found_by": "b"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 8105,
+    "end": 8241,
+    "quote": "notify the Agency in writing of any change of name to the Boat or change of postal or e-mail address or telephone number of the Licensee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8248,
+    "end": 8254,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 8255,
+    "end": 8325,
+    "quote": "assign share or sub-licence the whole or any part of the Mooring Right"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8447,
+    "end": 8453,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 8454,
+    "end": 8523,
+    "quote": "allow any vessel other than the Boat to have use of the Mooring Berth"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8580,
+    "end": 8586,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 8587,
+    "end": 8660,
+    "quote": "use the Mooring Berth in connection with any trade or business whatsoever"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8667,
+    "end": 8673,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 8674,
+    "end": 8756,
+    "quote": "discharge any sewage waste overboard or pollute the watercourse by any other means"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 8772,
+    "end": 8776,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8777,
+    "end": 8825,
+    "quote": "be pumped out at an appropriate sanitary station"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 3056,
+    "end": 3077,
+    "quote": "agrees and undertakes"
+   },
+   "action": {
+    "start": 8882,
+    "end": 8899,
+    "quote": "notify the Agency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8997,
+    "end": 9003,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 9004,
+    "end": 9130,
+    "quote": "do anything which may cause a nuisance damage danger or annoyance to the Agency or to any persons on or about the Mooring Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9137,
+    "end": 9143,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 9144,
+    "end": 9311,
+    "quote": "impede in any way the Agency or its Servants or Agents in the exercise of the Agency’s right of possession and overall control of the Mooring Site and berth allocation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9318,
+    "end": 9324,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 9325,
+    "end": 9425,
+    "quote": "fish either from the Mooring Berth or any vessel moored thereto or from any part of the Mooring Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": {
+    "start": 9760,
+    "end": 9763,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9776,
+    "end": 9853,
+    "quote": "be determined by the Agency giving the Licensee written notice to that effect"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "exemption",
+   "trigger": {
+    "start": 9871,
+    "end": 9895,
+    "quote": "shall not be entitled to"
+   },
+   "action": {
+    "start": 9896,
+    "end": 9941,
+    "quote": "any refund in respect of the Licence Fee paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": {
+    "start": 9959,
+    "end": 9962,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9963,
+    "end": 10002,
+    "quote": "terminate this Agreement for any reason"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "trigger": {
+    "start": 10334,
+    "end": 10354,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 10355,
+    "end": 10485,
+    "quote": "recalculate the Licence Fee at the rate that would have been applicable to the actual period of mooring instead of the annual rate"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "amounts": [
+    "a1",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 10564,
+    "end": 10569,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10570,
+    "end": 10577,
+    "quote": "be paid"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "Whichever party owes the balance pays the other.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 10685,
+    "end": 10690,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10703,
+    "end": 10740,
+    "quote": "remove the Boat from the Mooring Site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": {
+    "start": 10767,
+    "end": 10787,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 10788,
+    "end": 10951,
+    "quote": "charge the Licensee at the Agency’s 24 hour rate for overnight visitors for each day between termination or expiry of this Agreement and the actual date of removal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "exemption",
+   "trigger": {
+    "start": 11066,
+    "end": 11077,
+    "quote": "not obliged"
+   },
+   "action": {
+    "start": 11082,
+    "end": 11119,
+    "quote": "remove the Boat from the Mooring Site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 11043,
+    "end": 11060,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 11082,
+    "end": 11232,
+    "quote": "remove the Boat from the Mooring Site (at the Licensee’s risk except for any loss or damage caused by the Agency’s negligence) and secure it elsewhere"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": {
+    "start": 11043,
+    "end": 11060,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 11240,
+    "end": 11360,
+    "quote": "charge the Licensee with all reasonable costs and expenses arising from such removal including alternative berthing fees"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": {
+    "start": 11376,
+    "end": 11400,
+    "quote": "reserves a general right"
+   },
+   "action": {
+    "start": 11423,
+    "end": 11438,
+    "quote": "detain the Boat"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l16",
+    "l17"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": {
+    "start": 11740,
+    "end": 11760,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 11761,
+    "end": 11924,
+    "quote": "charge the Licensee at the Agency’s 24 hour rate for overnight visitors for each day between termination or expiry of this Agreement and the actual date of payment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": {
+    "start": 11951,
+    "end": 11988,
+    "quote": "reserved unto the Agency the right to"
+   },
+   "action": {
+    "start": 11989,
+    "end": 12040,
+    "quote": "sublet the Mooring Berth on a daily or weekly basis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 12237,
+    "end": 12241,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12242,
+    "end": 12287,
+    "quote": "be provided with an alternative mooring berth"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "right",
+   "trigger": {
+    "start": 12347,
+    "end": 12381,
+    "quote": "reserved unto the Agency the right"
+   },
+   "action": {
+    "start": 12423,
+    "end": 12513,
+    "quote": "relocate the Mooring Berth to any alternative berth within the Mooring Site for any reason"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l19",
+    "l23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 12714,
+    "end": 12719,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12720,
+    "end": 12797,
+    "quote": "relocate the Boat to such alternative berth as may be specified by the Agency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 12858,
+    "end": 12878,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 12879,
+    "end": 12896,
+    "quote": "relocate the Boat"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": {
+    "start": 12858,
+    "end": 12878,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 12901,
+    "end": 12975,
+    "quote": "charge the Licensee with all reasonable costs arising from such relocation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "exemption",
+   "trigger": {
+    "start": 13082,
+    "end": 13111,
+    "quote": "accepts no responsibility for"
+   },
+   "action": {
+    "start": 13112,
+    "end": 13358,
+    "quote": "the safety of the craft moored or for any damage to or the loss of property or for any losses or other liability whatsoever which shall or may occur to or be sustained by the Licensee during the exercise or purported exercise of the Mooring Right"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 13434,
+    "end": 13438,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13439,
+    "end": 13474,
+    "quote": "obtain the Agency’s written consent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 13742,
+    "end": 13746,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13747,
+    "end": 13823,
+    "quote": "be made available for inspection by the Agency for any work to be undertaken"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 13852,
+    "end": 13856,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13857,
+    "end": 13902,
+    "quote": "first register with the Agency’s Site Officer"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A duty on contractors, who aren't parties. The Licensee's own duty to make them register is in 3.8.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 14127,
+    "end": 14165,
+    "quote": "it is the Licensee’s responsibility to"
+   },
+   "action": {
+    "start": 14166,
+    "end": 14255,
+    "quote": "ensure that the Boat is secured in such a way as to cope with fluctuations in water level"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 670,
+    "end": 680,
+    "quote": "front page"
+   },
+   "note": "The front page is not in the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 746,
+    "end": 756,
+    "quote": "front page"
+   },
+   "note": "The front page is not in the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 1092,
+    "end": 1102,
+    "quote": "front page"
+   },
+   "note": "The front page is not in the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 1406,
+    "end": 1416,
+    "quote": "front page"
+   },
+   "note": "The front page is not in the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 2993,
+    "end": 3015,
+    "quote": "Licensee’s Obligations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "breach_of",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 9592,
+    "end": 9600,
+    "quote": "clause 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 10311,
+    "end": 10322,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 12689,
+    "end": 12700,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n4",
+   "at": {
+    "start": 2196,
+    "end": 2238,
+    "quote": "a breach of the Site Rules and Regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n11",
+   "norm": "n12",
+   "at": {
+    "start": 4326,
+    "end": 4336,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n11",
+   "norm": "n13",
+   "at": {
+    "start": 4326,
+    "end": 4336,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c3",
+   "norm": "n49",
+   "at": {
+    "start": 9536,
+    "end": 9741,
+    "quote": "any breach by the Licensee of any conditions set out in clause 3 of this Agreement which are either not remediable or have not been remedied by the Licensee within 28 days of receiving notice of the breach"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "clause": "c3",
+   "norm": "n50",
+   "at": {
+    "start": 9536,
+    "end": 9741,
+    "quote": "any breach by the Licensee of any conditions set out in clause 3 of this Agreement which are either not remediable or have not been remedied by the Licensee within 28 days of receiving notice of the breach"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n54",
+   "norm": "n55",
+   "at": {
+    "start": 10745,
+    "end": 10755,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n54",
+   "norm": "n56",
+   "at": {
+    "start": 10953,
+    "end": 11031,
+    "quote": "If the Boat has not been removed within fourteen days of termination or expiry"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n54",
+   "norm": "n57",
+   "at": {
+    "start": 10953,
+    "end": 11031,
+    "quote": "If the Boat has not been removed within fourteen days of termination or expiry"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q9",
+   "scope": "agreement",
+   "norm": "n58",
+   "at": {
+    "start": 11478,
+    "end": 11634,
+    "quote": "outstanding sums due to the Agency pursuant to this Agreement and which remain unpaid for 21 days after the date upon which the same ought to have been paid"
+   },
+   "note": "Failure to pay any sum due under the agreement.",
+   "found_by": "a"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n63",
+   "norm": "n64",
+   "at": {
+    "start": 12836,
+    "end": 12846,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q11",
+   "scope": "duty",
+   "duty": "n63",
+   "norm": "n65",
+   "at": {
+    "start": 12836,
+    "end": 12846,
+    "quote": "in default"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

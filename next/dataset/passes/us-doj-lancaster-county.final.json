@@ -315,7 +315,8 @@
     "U.S. Department of Justice",
     "Department"
    ],
-   "at": "2|UNITED STATES OF AMERICA"
+   "at": "2|UNITED STATES OF AMERICA",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -332,7 +333,8 @@
    "not_in": [
     "Lancaster County Courthouse",
     "Lancaster County Magistrates' Offices"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -345,7 +347,9 @@
    "at": "19|United States Attorney General",
    "not_in": [
     "Assistant Attorney General"
-   ]
+   ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed."
   },
   {
    "id": "p4",
@@ -353,7 +357,8 @@
    "kind": "class",
    "role": "ADA Coordinator(s)",
    "at": "29#1|ADA Coordinator(s)",
-   "note": "Appointed or hired by the County"
+   "note": "Appointed or hired by the County",
+   "standing": "other"
   },
   {
    "id": "p5",
@@ -361,7 +366,8 @@
    "kind": "person",
    "role": "Complainant",
    "at": "49#1|Complainant",
-   "note": "Not named"
+   "note": "Not named",
+   "standing": "other"
   }
  ],
  "definitions": [

@@ -1,0 +1,1393 @@
+{
+ "end": "55|IN WITNESS",
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Universal Access, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "COMPANY",
+    "UNIVERSAL ACCESS, INC.",
+    "Buyer"
+   ],
+   "at": "1|Universal Access, Inc.",
+   "note": "'Buyer' in 3.2 is a slip for the Company. The notice address names Universal Access Global Holdings Inc., a different name."
+  },
+  {
+   "id": "p2",
+   "name": "CityNet Telecommunications, Inc.",
+   "kind": "company",
+   "role": "Provider",
+   "aliases": [
+    "Provider",
+    "PROVIDER",
+    "CITYNET TELECOMMUNICATIONS, INC.",
+    "Licensee"
+   ],
+   "at": "1|CityNet Telecommunications, Inc."
+  }
+ ],
+ "clauses": [
+  {
+   "id": "s1",
+   "label": "Section 1",
+   "heading": "TERM OF AGREEMENT",
+   "at": "5|SECTION 1 TERM"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "Initial Term",
+   "parent": "s1",
+   "at": "5|1.1. Initial Term"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "heading": "Extension of Term",
+   "parent": "s1",
+   "at": "6|1.2. Extension"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "heading": "Termination of Term",
+   "parent": "s1",
+   "at": "7|1.3 Termination"
+  },
+  {
+   "id": "s2",
+   "label": "Section 2",
+   "heading": "DESCRIPTION OF SERVICES AND FEES",
+   "at": "8|SECTION 2 DESCRIPTION"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "Services",
+   "parent": "s2",
+   "at": "8|2.1. Services"
+  },
+  {
+   "id": "c2.1a",
+   "label": "2.1(a)",
+   "parent": "c2.1",
+   "at": "8|(a) The Provider"
+  },
+  {
+   "id": "c2.1b",
+   "label": "2.1(b)",
+   "parent": "c2.1",
+   "at": "10|(b) The Services"
+  },
+  {
+   "id": "c2.1b1",
+   "label": "2.1(b)(i)",
+   "parent": "c2.1b",
+   "at": "10|(i) remedial"
+  },
+  {
+   "id": "c2.1b2",
+   "label": "2.1(b)(ii)",
+   "parent": "c2.1b",
+   "at": "11|(ii) repair"
+  },
+  {
+   "id": "c2.1b3",
+   "label": "2.1(b)(iii)",
+   "parent": "c2.1b",
+   "at": "12|(iii) making"
+  },
+  {
+   "id": "c2.1b4",
+   "label": "2.1(b)(iv)",
+   "parent": "c2.1b",
+   "at": "12|(iv) unless"
+  },
+  {
+   "id": "c2.1b5",
+   "label": "2.1(b)(v)",
+   "parent": "c2.1b",
+   "at": "12|(v) service calls"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Availability of the Services and Repairs",
+   "parent": "s2",
+   "at": "13|2.2. Availability"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "Fees",
+   "parent": "s2",
+   "at": "14|2.3. Fees"
+  },
+  {
+   "id": "s3",
+   "label": "Section 3",
+   "heading": "COVENANTS OF THE COMPANY",
+   "at": "17|SECTION 3 COVENANTS"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "Access to the Fiber Ring Assets",
+   "parent": "s3",
+   "at": "18|3.1. Access"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "Operation of the Fiber Ring Assets",
+   "parent": "s3",
+   "at": "18|3.2. Operation"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "Transfer of the Fiber Ring Assets",
+   "parent": "s3",
+   "at": "22|3.3. Transfer"
+  },
+  {
+   "id": "c3.3a",
+   "label": "3.3(a)",
+   "parent": "c3.3",
+   "at": "22|(a) the proposed"
+  },
+  {
+   "id": "c3.3b",
+   "label": "3.3(b)",
+   "parent": "c3.3",
+   "at": "22|(b) all governmental"
+  },
+  {
+   "id": "s4",
+   "label": "Section 4",
+   "heading": "COVENANTS OF THE PROVIDER",
+   "at": "23|SECTION 4 COVENANTS",
+   "note": "The opening words say 'the Company hereby agrees', plainly a slip for the Provider."
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "heading": "Commercially Reasonable Efforts",
+   "parent": "s4",
+   "at": "24|4.1. Commercially"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "heading": "Access to Information",
+   "parent": "s4",
+   "at": "25|4.2. Access"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "heading": "Maintenance of Insurance",
+   "parent": "s4",
+   "at": "26|4.3 Maintenance"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "heading": "Operation of the Fiber Ring Assets",
+   "parent": "s4",
+   "at": "29|4.4 Operation"
+  },
+  {
+   "id": "s5",
+   "label": "Section 5",
+   "heading": "MISCELLANEOUS",
+   "at": "30|SECTION 5 MISCELLANEOUS"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "heading": "Excused Non-Performance",
+   "parent": "s5",
+   "at": "30|5.1. Excused"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "heading": "Limited Warranty",
+   "parent": "s5",
+   "at": "31|5.2. Limited"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "heading": "Limitation of Liability",
+   "parent": "s5",
+   "at": "32|5.3 Limitation"
+  },
+  {
+   "id": "c5.3a",
+   "label": "5.3(a)",
+   "parent": "c5.3",
+   "at": "34|(a) FOR BODILY"
+  },
+  {
+   "id": "c5.3b",
+   "label": "5.3(b)",
+   "parent": "c5.3",
+   "at": "34|(b) FOR LOSS"
+  },
+  {
+   "id": "c5.3c",
+   "label": "5.3(c)",
+   "parent": "c5.3",
+   "at": "35|(c) FOR ANY"
+  },
+  {
+   "id": "c5.3d",
+   "label": "5.3(d)",
+   "parent": "c5.3",
+   "at": "35|(d) FOR ALL"
+  },
+  {
+   "id": "c5.3d1",
+   "label": "5.3(d)(i)",
+   "parent": "c5.3d",
+   "at": "35|(i) DIRECT"
+  },
+  {
+   "id": "c5.3d2",
+   "label": "5.3(d)(ii)",
+   "parent": "c5.3d",
+   "at": "35|(ii) THE AMOUNT"
+  },
+  {
+   "id": "c5.3alt",
+   "label": "5.3 (alternative)",
+   "heading": "Notices",
+   "parent": "s5",
+   "at": "38|5.3. Notices",
+   "note": "The number 5.3 is printed twice."
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "heading": "Amendments",
+   "parent": "s5",
+   "at": "42|5.4. Amendments"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "heading": "Assignment; Successors or Assigns",
+   "parent": "s5",
+   "at": "43|5.5. Assignment"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "heading": "Survival",
+   "parent": "s5",
+   "at": "44|5.6. Survival"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "heading": "Counterparts",
+   "parent": "s5",
+   "at": "45|5.7. Counterparts"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "heading": "Headings",
+   "parent": "s5",
+   "at": "46|5.8. Headings"
+  },
+  {
+   "id": "c5.9",
+   "label": "5.9",
+   "heading": "Governing Law; Submission To Jurisdiction; Venue",
+   "parent": "s5",
+   "at": "47|5.9. Governing"
+  },
+  {
+   "id": "c5.9a",
+   "label": "5.9(a)",
+   "parent": "c5.9",
+   "at": "47|(a) THIS"
+  },
+  {
+   "id": "c5.9b",
+   "label": "5.9(b)",
+   "parent": "c5.9",
+   "at": "48|(b) ANY"
+  },
+  {
+   "id": "c5.9c",
+   "label": "5.9(c)",
+   "parent": "c5.9",
+   "at": "51|(c) EACH"
+  },
+  {
+   "id": "c5.10",
+   "label": "5.10",
+   "heading": "Severability",
+   "parent": "s5",
+   "at": "53|5.10. Severability"
+  },
+  {
+   "id": "c5.11",
+   "label": "5.11",
+   "heading": "Entirety",
+   "parent": "s5",
+   "at": "54|5.11. Entirety"
+  },
+  {
+   "id": "sch",
+   "label": "Schedule 3.2",
+   "heading": "City Rights Agreements",
+   "at": "64|SCHEDULE 3.2"
+  },
+  {
+   "id": "sch1",
+   "label": "Schedule 3.2(1)",
+   "parent": "sch",
+   "at": "64|(1) Access"
+  },
+  {
+   "id": "sch2",
+   "label": "Schedule 3.2(2)",
+   "parent": "sch",
+   "at": "65|(2) License"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|Agreement",
+   "meaning": "1#2|MAINTENANCE AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "1|Company",
+   "meaning": "1|Universal Access, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1|Provider",
+   "meaning": "1|CityNet Telecommunications, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2#3|Purchase Agreement",
+   "meaning": "2|that certain Stock Purchase Agreement"
+  },
+  {
+   "id": "d5",
+   "term": "8|City Rights Agreement",
+   "meaning": "8|the Provider's license agreements >> Fiber Ring Assets are located"
+  },
+  {
+   "id": "d6",
+   "term": "8#2|Services",
+   "meaning": "8|all maintenance services >> emergency splicing"
+  },
+  {
+   "id": "d7",
+   "term": "11#1|Repairs",
+   "meaning": "11|repair of damage or loss >> was designed"
+  },
+  {
+   "id": "d8",
+   "term": "14|Service Fee",
+   "meaning": "14|$40,000 per month"
+  },
+  {
+   "id": "d9",
+   "term": "64#1|Licensor",
+   "meaning": "64|the Consolidated City of Indianapolis >> Department of Capital Asset Management"
+  },
+  {
+   "id": "d10",
+   "term": "64#1|Licensee",
+   "meaning": "64#1|CityNet Telecommunications, Inc.",
+   "party": "p2"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2003-07-23",
+   "role": "agreement",
+   "at": "1|July 23, 2003"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2003-04-07",
+   "role": "other",
+   "at": "2|April 7, 2003"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "5|five (5) years"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "6|thirty (30) days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "notice",
+   "at": "7|one hundred eighty (180) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "deadline",
+   "at": "12|one (1) day"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "14|twelve months"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "28|thirty days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "2",
+   "unit": "week",
+   "role": "period",
+   "at": "30|two (2) weeks"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "35#1|TWELVE (12) MONTH"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "35#2|TWELVE (12) MONTH"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "other",
+   "at": "38|one day"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "other",
+   "at": "38|three days"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2000-12-08",
+   "role": "other",
+   "at": "64|December 8, 2000"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2003-06-25",
+   "role": "other",
+   "at": "64|June 25, 2003"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2000-11-08",
+   "role": "other",
+   "at": "65|November 8, 2000"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "40000",
+   "role": "fee",
+   "at": "14|$40,000 per month",
+   "currency": "USD",
+   "per": "month"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "increase",
+   "at": "15|a percentage that reflects >> providing the Services",
+   "base": "15|the Service Fee"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "10",
+   "role": "fee",
+   "at": "16|10%",
+   "base": "16|the Provider's actual cost"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "price",
+   "at": "16|the Provider's actual cost plus 10% service/overhead fee"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "1000000",
+   "role": "insurance",
+   "at": "26|$1,000,000",
+   "currency": "USD",
+   "note": "A minimum."
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "refund",
+   "at": "30|a pro rata portion of the Service Fee"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "34#1|THE AMOUNT OF DIRECT DAMAGES PROVEN"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "34#2|THE AMOUNT OF DIRECT DAMAGES PROVEN"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "35|THE AMOUNT OF DIRECT DAMAGES PROVEN"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "35|THE LESSOR OF >> PRIOR TO THE CLAIM",
+   "note": "'LESSOR' is a slip for 'lesser'."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": "6|the expiration of the then current term",
+   "at": "6|at least thirty (30) days before the expiration of the then current term"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": "7|one hundred eighty (180) days written notice"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "anchor": "9|it becomes aware of the service affecting problem",
+   "at": "9|promptly after it becomes aware of the service affecting problem"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "12|the Company's knowledge of such need",
+   "at": "12|within one (1) day of the Company's knowledge of such need",
+   "note": "Printed as part of an exclusion from the Services; linked to the duty to notify in 2.1(a)."
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "13|Periodically during the term of this Agreement"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "at": "14|In each of the first twelve months of this Agreement"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": "28|without thirty days' prior written notice to the Company"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": "6|notifies the other party in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Notice that stops the automatic extension."
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "7|may",
+   "action": "7|terminate this Agreement at any time without liability",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "8#1|will",
+   "action": "8|provide the Company, with respect to >> emergency splicing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "9|will",
+   "action": "9|notify the Provider",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "13#1|will",
+   "action": "13|be available to provide the Services 24 hours per day, seven (7) days per week",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "13#2|will",
+   "action": "13|provide to the Company contact information >> performance of the Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "14|shall",
+   "action": "14|pay to the Provider $40,000 per month in exchange for the Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "16|shall",
+   "action": "16|be billed to the Company >> service/overhead fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "note": "Billing by the one being paid."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "18|will",
+   "action": "18|provide full and free access >> on a 24/7 basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|take any and all actions >> to which the Provider is a party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The next sentence only says what this duty includes."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "22|must",
+   "action": "22|agree to assume these obligations from Buyer",
+   "conditions": [
+    "x2"
+   ],
+   "note": "The duty is on a transferee, who is not a party."
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "22|shall not",
+   "action": "22|sell, transfer or otherwise >> of the Fiber Ring Assets",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "22|will not",
+   "action": "22|be withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "22|having the right",
+   "action": "22|coordinate such efforts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "22|pay the reasonable costs of doing so",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The trigger is only the word 'to' in 'with the Company to pay'."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "24#1|shall",
+   "action": "24|undertake commercially reasonable efforts to provide the Services and Repairs",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "24#2|shall",
+   "action": "24|provide the Services and Repairs in a professional and workmanlike manner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|make available any and all information >> of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "26|will",
+   "action": "26|obtain and maintain appropriate liability insurance >> performance of the Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "27|willname",
+   "action": "27|willname the Company as an additional insured",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'willname' is printed as one word."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|provide the Company with a certificate >> such coverage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "28|will",
+   "action": "28|provide that there shall be no cancellation, non-renewal, or modification of such coverage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "What the Provider's certificate must say."
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|take any and all actions >> of a City Rights Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "exemption",
+   "trigger": "30|shall not",
+   "action": "30|be liable nor deemed >> control of the Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "30#2|shall",
+   "action": "30|refund to the Company a pro rata portion of the Service Fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|provide maintenance under this Agreement for the fixed rate >> by the Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "exemption",
+   "trigger": "33|SHALL BE",
+   "action": "34|FOR BODILY INJURY >> DAMAGES PROVEN",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "exemption",
+   "trigger": "33|SHALL BE",
+   "action": "34|FOR LOSS OR DAMAGE >> DAMAGES PROVEN",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a8"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "trigger": "33|SHALL BE",
+   "action": "35|FOR ANY DAMAGES >> DAMAGES PROVEN",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "35|SHALL BE",
+   "action": "35|LIMITED TO THE LESSOR OF >> PRIOR TO THE CLAIM",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": "37|SHALL NOT",
+   "action": "37|BE LIABLE FOR ANY INCIDENTAL >> OR LOSS EXISTS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "39|will",
+   "action": "39|be sent to the addresses set forth below >> each other party hereunder",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "39|may",
+   "action": "39|designate",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "A party may name another address or person for notices."
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "41|must",
+   "action": "41|also be sent by one of the other means of delivery identified above",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "42#1|may",
+   "action": "42|be given on behalf of any party by his counsel or other authorized representatives",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "42#2|may",
+   "action": "42|be amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|be assigned by the Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "52|AGREES",
+   "action": "52|SHALL BE DECIDED BY COURT TRIAL WITHOUT A JURY",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "52|MAY",
+   "action": "52|FILE AN ORIGINAL COUNTERPART >> TRIAL BY JURY",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "8|If a >> restore the Fiber Ring Assets to good operating condition"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "22|In any sale of a fiber ring"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "22|other than sales and leases >> course of business"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "22|unless the Provider consents to such transaction"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "22|if, (a) the proposed >> have been obtained",
+   "note": "Both (a) and (b) must be met."
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "22|if it is the counterparty under such agreements requiring approval"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "30|for any period in excess >> under this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "36|do not apply to the Company's obligation to pay the Service Fees"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "39|by notice to each other party hereunder"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "41|If notice is sent by facsimile transmission"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "42|only in a writing signed by the Company and the Provider"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "43|upon written notice to the Company"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n25",
+   "at": "30|the Provider fails to or is unable >> under this Agreement"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1"
+   ],
+   "at": "10|Section 2.1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1a"
+   ],
+   "at": "16|Section 2.1(a)"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "sch"
+   ],
+   "at": "21|Schedule 3.2"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": "21|Section 3.2"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": "22|Section 3.3",
+   "note": "Plainly a misprint for Section 3.2."
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": "25|Section 3.3"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5.9"
+   ],
+   "at": "52|THIS SECTION"
+  }
+ ]
+}

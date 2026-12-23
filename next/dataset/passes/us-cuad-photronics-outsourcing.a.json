@@ -1,0 +1,2528 @@
+{
+ "clauses": [
+  {
+   "id": "c_Article_1",
+   "label": "Article 1",
+   "heading": "BACKGROUND",
+   "at": "8|ARTICLE 1."
+  },
+  {
+   "id": "c_Article_1_i",
+   "label": "Article 1(i)",
+   "parent": "c_Article_1",
+   "at": "11|(i) [***]"
+  },
+  {
+   "id": "c_1_1",
+   "label": "1.1",
+   "heading": "Defined Terms",
+   "parent": "c_Article_1",
+   "at": "13|1.1 Defined"
+  },
+  {
+   "id": "c_1_2",
+   "label": "1.2",
+   "heading": "Incorporation by Reference",
+   "parent": "c_Article_1",
+   "at": "15|1.2 Incorporation"
+  },
+  {
+   "id": "c_Article_2",
+   "label": "Article 2",
+   "heading": "PURCHASE ORDERS",
+   "at": "16|ARTICLE 2."
+  },
+  {
+   "id": "c_2_1",
+   "label": "2.1",
+   "heading": "Outsource and Issuance of Purchase Orders",
+   "parent": "c_Article_2",
+   "at": "17|2.1 Outsource"
+  },
+  {
+   "id": "c_2_1_A",
+   "label": "2.1.A",
+   "heading": "Outsource Transition Period",
+   "parent": "c_2_1",
+   "at": "21|A. Outsource"
+  },
+  {
+   "id": "c_2_1_A_a",
+   "label": "2.1.A(a)",
+   "parent": "c_2_1_A",
+   "at": "21|(a) [***]"
+  },
+  {
+   "id": "c_2_1_A_b",
+   "label": "2.1.A(b)",
+   "parent": "c_2_1_A",
+   "at": "21|(b) [***]"
+  },
+  {
+   "id": "c_2_1_A_c",
+   "label": "2.1.A(c)",
+   "parent": "c_2_1_A",
+   "at": "21|(c) [***]"
+  },
+  {
+   "id": "c_2_1_A_d",
+   "label": "2.1.A(d)",
+   "parent": "c_2_1_A",
+   "at": "22|(d) [***]"
+  },
+  {
+   "id": "c_2_1_A_e",
+   "label": "2.1.A(e)",
+   "parent": "c_2_1_A",
+   "at": "23|(e) [***]"
+  },
+  {
+   "id": "c_2_1_B",
+   "label": "2.1.B",
+   "heading": "Post Outsource Transition Period",
+   "parent": "c_2_1",
+   "at": "24|B. Post"
+  },
+  {
+   "id": "c_2_1_B_a",
+   "label": "2.1.B(a)",
+   "parent": "c_2_1_B",
+   "at": "24|(a) During"
+  },
+  {
+   "id": "c_2_1_B_b",
+   "label": "2.1.B(b)",
+   "parent": "c_2_1_B",
+   "at": "28|(b) If"
+  },
+  {
+   "id": "c_2_1_B_b_i",
+   "label": "2.1.B(b)(i)",
+   "parent": "c_2_1_B_b",
+   "at": "28|(i) if"
+  },
+  {
+   "id": "c_2_1_B_b_ii",
+   "label": "2.1.B(b)(ii)",
+   "parent": "c_2_1_B_b",
+   "at": "28|(ii) if"
+  },
+  {
+   "id": "c_2_1_C",
+   "label": "2.1.C",
+   "heading": "General",
+   "parent": "c_2_1",
+   "at": "29|C. General"
+  },
+  {
+   "id": "c_2_1_C_a",
+   "label": "2.1.C(a)",
+   "parent": "c_2_1_C",
+   "at": "29|(a) The"
+  },
+  {
+   "id": "c_2_1_C_b",
+   "label": "2.1.C(b)",
+   "parent": "c_2_1_C",
+   "at": "30|(b) PDMC"
+  },
+  {
+   "id": "c_2_1_C_c",
+   "label": "2.1.C(c)",
+   "parent": "c_2_1_C",
+   "at": "31|(c) For"
+  },
+  {
+   "id": "c_2_1_C_d",
+   "label": "2.1.C(d)",
+   "parent": "c_2_1_C",
+   "at": "32|(d) The"
+  },
+  {
+   "id": "c_2_2",
+   "label": "2.2",
+   "heading": "Purchase Orders",
+   "parent": "c_Article_2",
+   "at": "33|2.2 Purchase"
+  },
+  {
+   "id": "c_2_2_a",
+   "label": "2.2(a)",
+   "parent": "c_2_2",
+   "at": "35|(a) the"
+  },
+  {
+   "id": "c_2_2_b",
+   "label": "2.2(b)",
+   "parent": "c_2_2",
+   "at": "35|(b) identification"
+  },
+  {
+   "id": "c_2_2_c",
+   "label": "2.2(c)",
+   "parent": "c_2_2",
+   "at": "36|(c) the"
+  },
+  {
+   "id": "c_2_2_d",
+   "label": "2.2(d)",
+   "parent": "c_2_2",
+   "at": "36|(d) the"
+  },
+  {
+   "id": "c_2_2_e",
+   "label": "2.2(e)",
+   "parent": "c_2_2",
+   "at": "36|(e) any"
+  },
+  {
+   "id": "c_2_2_f",
+   "label": "2.2(f)",
+   "parent": "c_2_2",
+   "at": "36|(f) the"
+  },
+  {
+   "id": "c_2_3",
+   "label": "2.3",
+   "heading": "Purchase Order Terms",
+   "parent": "c_Article_2",
+   "at": "37|2.3 Purchase"
+  },
+  {
+   "id": "c_2_4",
+   "label": "2.4",
+   "heading": "Rescheduling and Cancellation",
+   "parent": "c_Article_2",
+   "at": "39|2.4 Rescheduling"
+  },
+  {
+   "id": "c_2_5",
+   "label": "2.5",
+   "heading": "End of Life",
+   "parent": "c_Article_2",
+   "at": "45|2.5 End"
+  },
+  {
+   "id": "c_2_5_a",
+   "label": "2.5(a)",
+   "parent": "c_2_5",
+   "at": "45|(a) the"
+  },
+  {
+   "id": "c_2_5_b",
+   "label": "2.5(b)",
+   "parent": "c_2_5",
+   "at": "45|(b) the"
+  },
+  {
+   "id": "c_2_5_i",
+   "label": "2.5(i)",
+   "parent": "c_2_5",
+   "at": "47|(i) has"
+  },
+  {
+   "id": "c_2_5_ii",
+   "label": "2.5(ii)",
+   "parent": "c_2_5",
+   "at": "47|(ii) are"
+  },
+  {
+   "id": "c_2_6",
+   "label": "2.6",
+   "heading": "Certain Claims",
+   "parent": "c_Article_2",
+   "at": "48|2.6 Certain"
+  },
+  {
+   "id": "c_2_6_i",
+   "label": "2.6(i)",
+   "parent": "c_2_6",
+   "at": "48|(i) relevant"
+  },
+  {
+   "id": "c_2_6_ii",
+   "label": "2.6(ii)",
+   "parent": "c_2_6",
+   "at": "48|(ii) at"
+  },
+  {
+   "id": "c_2_7",
+   "label": "2.7",
+   "heading": "Priority for New Products",
+   "parent": "c_Article_2",
+   "at": "50|2.7 Priority"
+  },
+  {
+   "id": "c_Article_3",
+   "label": "Article 3",
+   "heading": "PURCHASE ORDER ALLOCATION",
+   "at": "51|ARTICLE 3."
+  },
+  {
+   "id": "c_Article_4",
+   "label": "Article 4",
+   "heading": "PRODUCT PRICES AND PAYMENT",
+   "at": "57|ARTICLE 4."
+  },
+  {
+   "id": "c_4_1",
+   "label": "4.1",
+   "heading": "Prices",
+   "parent": "c_Article_4",
+   "at": "58|4.1 Prices"
+  },
+  {
+   "id": "c_4_2",
+   "label": "4.2",
+   "heading": "Invoices; Payments",
+   "parent": "c_Article_4",
+   "at": "59|4.2 Invoices"
+  },
+  {
+   "id": "c_4_3",
+   "label": "4.3",
+   "heading": "Taxes",
+   "parent": "c_Article_4",
+   "at": "61|4.3 Taxes"
+  },
+  {
+   "id": "c_Article_5",
+   "label": "Article 5",
+   "heading": "DELIVERY",
+   "at": "62|ARTICLE 5."
+  },
+  {
+   "id": "c_5_1",
+   "label": "5.1",
+   "heading": "Risk of Loss and Title",
+   "parent": "c_Article_5",
+   "at": "63|5.1 Risk"
+  },
+  {
+   "id": "c_5_2",
+   "label": "5.2",
+   "heading": "Delivery",
+   "parent": "c_Article_5",
+   "at": "64|5.2 Delivery"
+  },
+  {
+   "id": "c_Article_6",
+   "label": "Article 6",
+   "heading": "LIMITED WARRANTIES",
+   "at": "68|ARTICLE 6."
+  },
+  {
+   "id": "c_6_1",
+   "label": "6.1",
+   "heading": "Suppliers Limited Warranty",
+   "parent": "c_Article_6",
+   "at": "69|6.1 Suppliers"
+  },
+  {
+   "id": "c_6_2",
+   "label": "6.2",
+   "heading": "Disclaimer",
+   "parent": "c_Article_6",
+   "at": "73|6.2 Disclaimer"
+  },
+  {
+   "id": "c_Article_7",
+   "label": "Article 7",
+   "heading": "TERM AND TERMINATION",
+   "at": "74|ARTICLE 7."
+  },
+  {
+   "id": "c_7_1",
+   "label": "7.1",
+   "heading": "Term",
+   "parent": "c_Article_7",
+   "at": "75|7.1 Term"
+  },
+  {
+   "id": "c_7_2",
+   "label": "7.2",
+   "heading": "Termination for Cause",
+   "parent": "c_Article_7",
+   "at": "76|7.2 Termination"
+  },
+  {
+   "id": "c_7_3",
+   "label": "7.3",
+   "heading": "Survival",
+   "parent": "c_Article_7",
+   "at": "77|7.3 Survival"
+  },
+  {
+   "id": "c_Article_8",
+   "label": "Article 8",
+   "heading": "INDEMNIFICATION",
+   "at": "78|ARTICLE 8."
+  },
+  {
+   "id": "c_8_1",
+   "label": "8.1",
+   "heading": "Indemnification by the Suppliers",
+   "parent": "c_Article_8",
+   "at": "79|8.1 Indemnification"
+  },
+  {
+   "id": "c_8_1_a",
+   "label": "8.1(a)",
+   "parent": "c_8_1",
+   "at": "79|(a) alleging"
+  },
+  {
+   "id": "c_8_1_b",
+   "label": "8.1(b)",
+   "parent": "c_8_1",
+   "at": "79|(b) arising"
+  },
+  {
+   "id": "c_8_1_i",
+   "label": "8.1(i)",
+   "parent": "c_8_1",
+   "at": "80|(i) the"
+  },
+  {
+   "id": "c_8_1_ii",
+   "label": "8.1(ii)",
+   "parent": "c_8_1",
+   "at": "80|(ii) the"
+  },
+  {
+   "id": "c_8_1_iii",
+   "label": "8.1(iii)",
+   "parent": "c_8_1",
+   "at": "80|(iii) the"
+  },
+  {
+   "id": "c_8_2",
+   "label": "8.2",
+   "heading": "Indemnification by the Company",
+   "parent": "c_Article_8",
+   "at": "83|8.2 Indemnification"
+  },
+  {
+   "id": "c_8_2_a",
+   "label": "8.2(a)",
+   "parent": "c_8_2",
+   "at": "83|(a) alleging"
+  },
+  {
+   "id": "c_8_2_b",
+   "label": "8.2(b)",
+   "parent": "c_8_2",
+   "at": "83|(b) arising"
+  },
+  {
+   "id": "c_8_2_i",
+   "label": "8.2(i)",
+   "parent": "c_8_2",
+   "at": "84|(i) the"
+  },
+  {
+   "id": "c_8_2_ii",
+   "label": "8.2(ii)",
+   "parent": "c_8_2",
+   "at": "84|(ii) the"
+  },
+  {
+   "id": "c_8_3",
+   "label": "8.3",
+   "heading": "Procedure",
+   "parent": "c_Article_8",
+   "at": "85|8.3 Procedure"
+  },
+  {
+   "id": "c_Article_9",
+   "label": "Article 9",
+   "heading": "LIABILITY AND REMEDY",
+   "at": "88|ARTICLE 9."
+  },
+  {
+   "id": "c_9_1",
+   "label": "9.1",
+   "heading": "Limited Liability",
+   "parent": "c_Article_9",
+   "at": "89|9.1 Limited"
+  },
+  {
+   "id": "c_9_1_A",
+   "label": "9.1(A)",
+   "parent": "c_9_1",
+   "at": "89|(A) IN"
+  },
+  {
+   "id": "c_9_1_B",
+   "label": "9.1(B)",
+   "parent": "c_9_1",
+   "at": "90|(B) IN"
+  },
+  {
+   "id": "c_9_2",
+   "label": "9.2",
+   "heading": "Remedies",
+   "parent": "c_Article_9",
+   "at": "94|9.2 Remedies"
+  },
+  {
+   "id": "c_Article_10",
+   "label": "Article 10",
+   "heading": "OTHER ARRANGEMENT",
+   "at": "97|ARTICLE 10."
+  },
+  {
+   "id": "c_Schedule_1",
+   "label": "Schedule 1",
+   "heading": "Definitions",
+   "at": "106|Schedule 1"
+  },
+  {
+   "id": "c_1",
+   "label": "1",
+   "parent": "c_Schedule_1",
+   "at": "109|1. \"Affiliate\""
+  },
+  {
+   "id": "c_2",
+   "label": "2",
+   "parent": "c_Schedule_1",
+   "at": "111|2. \"Applicable"
+  },
+  {
+   "id": "c_2_i",
+   "label": "2(i)",
+   "parent": "c_2",
+   "at": "111|(i) for"
+  },
+  {
+   "id": "c_2_ii",
+   "label": "2(ii)",
+   "parent": "c_2",
+   "at": "111|(ii) for"
+  },
+  {
+   "id": "c_2_iii",
+   "label": "2(iii)",
+   "parent": "c_2",
+   "at": "111|(iii) for"
+  },
+  {
+   "id": "c_3",
+   "label": "3",
+   "parent": "c_Schedule_1",
+   "at": "112|3. \"Delivery"
+  },
+  {
+   "id": "c_4",
+   "label": "4",
+   "parent": "c_Schedule_1",
+   "at": "113|4. [***]"
+  },
+  {
+   "id": "c_5",
+   "label": "5",
+   "parent": "c_Schedule_1",
+   "at": "114|5. \"Intellectual"
+  },
+  {
+   "id": "c_5_a",
+   "label": "5(a)",
+   "parent": "c_5",
+   "at": "114|(a) U.S."
+  },
+  {
+   "id": "c_5_b",
+   "label": "5(b)",
+   "parent": "c_5",
+   "at": "114|(b) copyrights"
+  },
+  {
+   "id": "c_5_c",
+   "label": "5(c)",
+   "parent": "c_5",
+   "at": "114|(c) unpatented"
+  },
+  {
+   "id": "c_5_d",
+   "label": "5(d)",
+   "parent": "c_5",
+   "at": "114|(d) mask"
+  },
+  {
+   "id": "c_5_e",
+   "label": "5(e)",
+   "parent": "c_5",
+   "at": "114|(e) other"
+  },
+  {
+   "id": "c_6",
+   "label": "6",
+   "parent": "c_Schedule_1",
+   "at": "115|6. [***]"
+  },
+  {
+   "id": "c_7",
+   "label": "7",
+   "parent": "c_Schedule_1",
+   "at": "116|7. [***]"
+  },
+  {
+   "id": "c_8",
+   "label": "8",
+   "parent": "c_Schedule_1",
+   "at": "117|8. [***]"
+  },
+  {
+   "id": "c_9",
+   "label": "9",
+   "parent": "c_Schedule_1",
+   "at": "118|9. [***]"
+  },
+  {
+   "id": "c_10",
+   "label": "10",
+   "parent": "c_Schedule_1",
+   "at": "119|10. [***]"
+  },
+  {
+   "id": "c_11",
+   "label": "11",
+   "parent": "c_Schedule_1",
+   "at": "119|11. \"Product\""
+  },
+  {
+   "id": "c_12",
+   "label": "12",
+   "parent": "c_Schedule_1",
+   "at": "120|12. \"Purchase"
+  },
+  {
+   "id": "c_12_a",
+   "label": "12(a)",
+   "parent": "c_12",
+   "at": "120|(a) a"
+  },
+  {
+   "id": "c_12_b",
+   "label": "12(b)",
+   "parent": "c_12",
+   "at": "120|(b) a"
+  },
+  {
+   "id": "c_13",
+   "label": "13",
+   "parent": "c_Schedule_1",
+   "at": "121|13. \"Warranty"
+  },
+  {
+   "id": "c_Schedule_2",
+   "label": "Schedule 2",
+   "heading": "Product Prices",
+   "at": "123|Schedule 2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Photronics, Inc.",
+   "kind": "company",
+   "role": "Photronics",
+   "aliases": [
+    "Photronics",
+    "PHOTRONICS, INC.",
+    "PHOTRONICS INC"
+   ],
+   "at": "3|Photronics, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "Dai Nippon Printing Co., Ltd.",
+   "kind": "company",
+   "role": "DNP",
+   "aliases": [
+    "DNP",
+    "DAI NIPPON PRINTING CO., LTD."
+   ],
+   "at": "4|Dai Nippon Printing Co., Ltd."
+  },
+  {
+   "id": "p3",
+   "name": "Photronics DNP Photomask Corporation",
+   "kind": "company",
+   "role": "PDMC",
+   "aliases": [
+    "PDMC",
+    "Photronics DNP Mask Corporation"
+   ],
+   "at": "5|Photronics DNP Photomask Corporation",
+   "note": "Printed as 'Photronics DNP Mask Corporation' in the signature block"
+  },
+  {
+   "id": "p4",
+   "name": "Xiamen American Japan Photronics Mask Co., Ltd.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Photronics DNP Mask Corporation Xiamen"
+   ],
+   "not_in": [
+    "Company Act"
+   ],
+   "at": "6|Xiamen American Japan Photronics Mask Co., Ltd.",
+   "note": "Signs under a different name, 'Photronics DNP Mask Corporation Xiamen'"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|Agreement",
+   "meaning": "2|This OUTSOURCING AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "3#2|Photronics",
+   "meaning": "3|Photronics, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|DNP",
+   "meaning": "4|Dai Nippon Printing Co., Ltd.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "5|PDMC",
+   "meaning": "5|Photronics DNP Photomask Corporation",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "6|Company",
+   "meaning": "6|Xiamen American Japan Photronics Mask Co., Ltd.",
+   "party": "p4"
+  },
+  {
+   "id": "d6",
+   "term": "7|Shareholder",
+   "meaning": "7|Each of Photronics and DNP"
+  },
+  {
+   "id": "d7",
+   "term": "7#1|Shareholders",
+   "meaning": "7|Each of Photronics and DNP"
+  },
+  {
+   "id": "d8",
+   "term": "7|Supplier",
+   "meaning": "7|each of the Shareholders and PDMC"
+  },
+  {
+   "id": "d9",
+   "term": "7#1|Suppliers",
+   "meaning": "7|each of the Shareholders and PDMC"
+  },
+  {
+   "id": "d10",
+   "term": "7|Party",
+   "meaning": "7|each of the Suppliers and the Company"
+  },
+  {
+   "id": "d11",
+   "term": "7|Parties",
+   "meaning": "7|each of the Suppliers and the Company"
+  },
+  {
+   "id": "d12",
+   "term": "10|China JV Operating Agreement",
+   "meaning": "10|\"Joint Venture Operating Agreement\""
+  },
+  {
+   "id": "d13",
+   "term": "24|Outsource Stepdown Rules",
+   "meaning": "24|the following rules for outsourcing the Purchase Orders to the Suppliers"
+  },
+  {
+   "id": "d14",
+   "term": "45|Product EOL Notice",
+   "meaning": "45|written notice of the end of life >> such termination"
+  },
+  {
+   "id": "d15",
+   "term": "85|Indemnified Party",
+   "meaning": "85|The Party seeking indemnification hereunder"
+  },
+  {
+   "id": "d16",
+   "term": "85|Indemnifying Party",
+   "meaning": "85|the other Party"
+  },
+  {
+   "id": "d17",
+   "term": "109#1|Affiliate",
+   "meaning": "109|any other Person which >> such Person"
+  },
+  {
+   "id": "d18",
+   "term": "109#1|control",
+   "meaning": "109|the possession, directly or >> by contract or otherwise"
+  },
+  {
+   "id": "d19",
+   "term": "111|Applicable Currency",
+   "meaning": "111|(i) for payments in relation to Photronics >> PDMC, US Dollars"
+  },
+  {
+   "id": "d20",
+   "term": "112#1|Delivery Term",
+   "meaning": "112|DDP (Incoterms 2010) at delivery point in China"
+  },
+  {
+   "id": "d21",
+   "term": "114|Intellectual Property Rights",
+   "meaning": "114|all rights in and to >> goodwill associated therewith"
+  },
+  {
+   "id": "d22",
+   "term": "119|Product",
+   "meaning": "119|photolithographic integrated circuit photomasks for [***] and related services"
+  },
+  {
+   "id": "d23",
+   "term": "120|Purchase Order",
+   "meaning": "120|any of the following >> quantity of the Product"
+  },
+  {
+   "id": "d24",
+   "term": "121|Warranty Period",
+   "meaning": "121|a period of [***]from the relevant Supplier's shipment of the Product"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "19|subject to the prior notification to, and the instruction and the express approval of the customers"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "39|unless the Supplier fails to fulfill any material term of such accepted [***]"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "42|If a Supplier's ability to supply any Product is constrained for any reason"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "45|provided that (a) the relevant >> with respect to such Product"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "46|When the Company becomes aware that any of its customers will finish purchasing any type of the Products"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "47|if the Company has a long term >> such supply agreement"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "47|if a Shareholder terminates the [***]"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "48|provided that the relevant Supplier also [***] with respect to such Product"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "48|at the Company's request"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "48|if the Company will using the [***]"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "49|in the event the relevant Supplier resumes[***]"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "53|If at the end of each [***] >> Section 2.1 above"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "54|if a Supplier cannot provide Product to the Company because of [***]of the Company"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "61|excluding any taxes based on the Suppliers' income and any applicable withholding taxes"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "65|If the Company does not provide shipping instructions"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "70|does not apply to any Product failures >> relevant Supplier"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "71|If a Product fails to comply with the foregoing warranty"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "71|in the event the foregoing options are not commercially practicable"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "76|if the other Party materially breaches this Agreement"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "76|fails to cure such breach >> specifying such default"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "83|Other than claims for which the Suppliers are obligated to indemnify the Company under Section 8.1"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": "80|does not cover claims that solely arise from >> the fault of the Company"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "84|does not cover claims that solely arise from >> approved by the Company"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "86|without obtaining the Indemnified Party's prior written consent"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "87|at the Indemnifying Party's reasonable request"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": "89|EXCEPT FOR LIABILITY ARISING FROM BREACHES >> CONTAINED HEREIN"
+  },
+  {
+   "id": "x27",
+   "kind": "exception",
+   "at": "89|EXCEPT FOR AMOUNTS PAYABLE TO THIRD PARTIES TO FULFILL INDEMNITY OBLIGATIONS DESCRIBED IN ARTICLE 8"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "95|in the event of any breach or threatened breach >> China JV Operating Agreement"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "112|where delivery point is other place than China"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2017-05-16",
+   "role": "agreement",
+   "at": "2|16t h day of May, 2017"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2017-05-16",
+   "role": "other",
+   "at": "10|16t h day of May, 2017"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "14|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "27|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "44|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "56|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "67|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "82|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "93|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "101|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "105|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "122|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2017-12-19",
+   "role": "other",
+   "at": "127|12/19/2017",
+   "note": "Page footer"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "34#1|[***]hours",
+   "note": "Redacted"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "34#2|[***]hours",
+   "note": "Redacted"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "role": "period",
+   "at": "40#4|[***]",
+   "note": "Redacted"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "role": "notice",
+   "at": "45#1|[***]",
+   "note": "Redacted"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "unit": "day",
+   "role": "notice",
+   "at": "48|[***]calendar days",
+   "note": "Redacted"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "unit": "day",
+   "role": "period",
+   "at": "49|[***]calendar days",
+   "note": "Redacted"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "60|[***]",
+   "note": "Redacted"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": 30,
+   "unit": "day",
+   "role": "deadline",
+   "at": "76|thirty (30) days"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": 12,
+   "unit": "month",
+   "role": "period",
+   "at": "90|TWELVE (12) MONTHS"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "role": "period",
+   "at": "121#1|[***]",
+   "note": "Redacted"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "34|receipt of a [***]",
+   "at": "34|within [***]hours of receipt of a [***]"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": "38|issuance of such [***]to any of the [***]",
+   "at": "38|prior to issuance of such [***]to any of the [***]"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "42|immediately",
+   "note": "No set time"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t17"
+   ],
+   "anchor": "45#1|the effective date of such termination",
+   "at": "45|at least [***]before the effective date of such termination"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "anchor": "45#2|the effective date of such termination",
+   "at": "45|until the effective date of such termination"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "46|promptly",
+   "note": "No set time"
+  },
+  {
+   "id": "l7",
+   "relation": "until",
+   "at": "47|until such s[***]"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "47|immediately",
+   "note": "No set time"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "anchor": "48|Suppliers' receipt of a written [***] >> outside counsel",
+   "at": "48|after Suppliers' receipt of a written [***] >> outside counsel"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t18"
+   ],
+   "at": "48|at [***]calendar days prior written notice"
+  },
+  {
+   "id": "l11",
+   "relation": "until",
+   "anchor": "53|such Supplier has received [***]set forth in Section 2.1 above",
+   "at": "53|until such Supplier has received [***]set forth in Section 2.1 above"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "anchor": "59|shipment of the applicable Products to the Company",
+   "at": "59|upon shipment of the applicable Products to the Company"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "anchor": "60|the shipment of the applicable Products delivered",
+   "at": "60|within [***]from the shipment of the applicable Products delivered"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": "69|for the Warranty Period"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t21"
+   ],
+   "anchor": "76|its receipt of written notice of the breach specifying such default",
+   "at": "76|within thirty (30) days after its receipt of written notice of the breach specifying such default"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "85|promptly",
+   "note": "No set time"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "price",
+   "at": "125|[***]",
+   "note": "Redacted price table"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "90|THE AMOUNTS ACTUALLY PAID >> RECOVERS DAMAGES HEREUNDER"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "17|may",
+   "action": "17|add additional Products to this Agreement through additional Purchase Orders",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "19|could",
+   "action": "19|reasonably decide or change the outsource model at its own discretion in accordance with the China JV Operating Agreement",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Held by the Steering Committee, taken as a board of the Company"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "20|shall",
+   "action": "20|unreasonably [***] >> outsource relationship or [***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Partly redacted; 'none' is printed away from 'shall'"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|make best efforts to be [***]",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "note": "Redacted"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|make good faith efforts to accept all [***]from the Company >> (as defined below))",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "34#1|shall",
+   "action": "34|notify the Company of acceptance or rejection of a [***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|include the following: >> the specifications for the Product",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "A list of what each order must contain"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|mirror the terms and conditions >> Company's [***]",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "38|may",
+   "action": "38|be discussed and agreed between the Company and any of the Suppliers",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "39|may not",
+   "action": "39|[***]any portion of an accepted [***]",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|at all times use prudent material planning practices, including by way of example, [***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "40|will",
+   "action": "40|be provided on a [***] basis covering a rolling [***]period",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Partly redacted"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "41#1|will",
+   "action": "41|provide the Suppliers with >> planning purposes only",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|notify the Company of such supply constraint for the purpose of resolving the same",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "45|may",
+   "action": "45|terminate its obligations to supply a particular Product under this Agreement by giving written notice of the end of life of such Product to the Company",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "45#1|shall",
+   "action": "45|supply, and the Company shall purchase, such Product ordered pursuant to this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Extra words of the Company's duty sit inside the span"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "45#2|shall",
+   "action": "45|purchase, such Product ordered pursuant to this Agreement",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "46|shall",
+   "action": "46|notify the Supplier(s) thereof",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "47#1|can",
+   "action": "47|to supply the Company",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "A verb such as 'cease' seems to be lost; labelled as printed. 'Neither' is printed away from 'can'"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "47#2|can",
+   "action": "47|terminate [***]",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48#1|[***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The act is redacted, probably stopping supply"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "48|shall",
+   "action": "48|give the Company at [***]calendar days prior written notice of its intent to discontinue [***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "48#2|will",
+   "action": "48|provide the Company with all reasonable information >> have the [***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "49#1|shall",
+   "action": "49|be destroyed or returned",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "49#2|shall",
+   "action": "49|defend, indemnify and hold harmless >> granted in this Section 2.6",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "50#1|will",
+   "action": "50|be reviewed and discussed by the Steering Committee",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Falls on the Steering Committee, taken as a board of the Company"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "52|shall",
+   "action": "52|be at [***] pursuant to the [***]of the Company taking into account >> for the [***]",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Partly redacted; may be a discretion of the Company"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "52|will",
+   "action": "52|attempt to allocate the [***] with each Supplier pursuant to the [***]set forth in Section 2.1 above",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "53#1|will",
+   "action": "53|review the [***] of orders between Suppliers on a [***]",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "53#2|will",
+   "action": "53|attempt to [***]to the Suppliers with [***]for the [***]",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "54|will be",
+   "action": "54|[***] to seek the Product from the other Supplier >> between the Suppliers",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Trigger partly redacted; read as a freedom to buy elsewhere"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|issue invoices to the Company for any amounts payable to the Suppliers pursuant to this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|be made in the Applicable Currency",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "61|shall be responsible for and shall pay",
+   "action": "61|any applicable sales, use >> under this Agreement",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "63#1|shall",
+   "action": "63|be made pursuant to the Delivery Term",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|deliver the Product to the Company >> and carrier",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|select the carrier on a commercially reasonable basis",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "65|shall be responsible for",
+   "action": "65|paying freight, handling >> the Delivery Term",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "69|shall",
+   "action": "69|comply with the specifications >> applicable to such Products",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|[***]such Product",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "note": "Redacted, probably repair or replace; at the Supplier's option"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|[***]to the Company any amounts paid for the applicable Product",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "note": "Redacted, probably refund"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "76|shall have the right to",
+   "action": "76|terminate its obligations under this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x19",
+    "x20"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "79#1|shall",
+   "action": "79|defend, indemnify and hold harmless >> manufacturing defect",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "79#2|shall",
+   "action": "79|pay any judgments finally awarded >> arising from such claims",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "83#1|shall",
+   "action": "83|defend, indemnify and hold harmless >> manufacturing defect",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x21",
+    "x23"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "83#2|shall",
+   "action": "83|pay any judgments finally awarded >> arising from such claims",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x21",
+    "x23"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "85|agrees to",
+   "action": "85|inform the other Party (the \"Indemnifying Party\") in writing of such claim",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "85|agrees to",
+   "action": "85|furnish a copy of each communication >> alleged infringement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "86|shall",
+   "action": "86|permit the Indemnifying Party to have sole control over the defense and negotiations for a settlement or compromise",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "86|may not",
+   "action": "86|settle or compromise a claim in a manner >> on the Indemnified Party",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "87|agrees to",
+   "action": "87|give all reasonable authority, information and assistance necessary to defend or settle such suit or proceeding",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "note": "Falls on whichever party is seeking or giving the indemnity, at the Indemnifying Party's expense"
+  },
+  {
+   "id": "n52",
+   "type": "exemption",
+   "trigger": "89|IN NO EVENT SHALL",
+   "action": "89|ANY PARTY HAVE ANY LIABILITY >> POSSIBILITY OF SUCH DAMAGES",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x26",
+    "x27"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "exemption",
+   "trigger": "90|IN NO EVENT SHALL",
+   "action": "90|A PARTY'S CUMULATIVE LIABILITY >> RECOVERS DAMAGES HEREUNDER",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x26",
+    "x27"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "95|shall be entitled to",
+   "action": "95|injunctive relief and other equitable remedies",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x28"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": "96|shall be entitled",
+   "action": "96|reasonable attorney fees and costs of enforcement of this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "112|may",
+   "action": "112|be otherwise determined by the Company and the Supplier in the Purchase Order",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "12|Section 10.1",
+   "note": "Article 10 has no printed 10.1; its text is redacted"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "12|Section 5.15 of the China JV Operating Agreement"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c_Schedule_1"
+   ],
+   "at": "13|Schedule 1"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "15|Section 12 (Miscellaneous) of the China JV Operating Agreement"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c_Schedule_2"
+   ],
+   "at": "36|Schedule 2"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_6"
+   ],
+   "at": "49#1|this Section 2.6"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_6"
+   ],
+   "at": "49#2|this Section 2.6"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": "50|Section 5.15 of the China JV Operating Agreement"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_1"
+   ],
+   "at": "52|Section 2.1"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_1"
+   ],
+   "at": "53#1|Section 2.1"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c_2_1"
+   ],
+   "at": "53#2|Section 2.1"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c_Schedule_2"
+   ],
+   "at": "58|Schedule 2"
+  },
+  {
+   "id": "r13",
+   "relation": "notwithstanding",
+   "targets": [
+    "c_Article_8"
+   ],
+   "at": "72|Article 8"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c_9_2"
+   ],
+   "at": "72|Section 9.2"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c_6_1"
+   ],
+   "at": "72#1|this Section 6.1"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c_6_1"
+   ],
+   "at": "72#2|this Section 6.1"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_6"
+   ],
+   "at": "73|THIS ARTICLE 6"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_6"
+   ],
+   "at": "77|Article 6"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_7"
+   ],
+   "at": "77|Article 7"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_8"
+   ],
+   "at": "77|Article 8"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_9"
+   ],
+   "at": "77|Article 9"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c_8_1"
+   ],
+   "at": "83|Section 8.1"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "external": true,
+   "at": "89|SECTION 12.17 OF THE CHINA JV OPERATING AGREEMENT"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_8"
+   ],
+   "at": "89|ARTICLE 8"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_9"
+   ],
+   "at": "91#1|THIS ARTICLE 9"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c_Article_9"
+   ],
+   "at": "91#2|THIS ARTICLE 9"
+  },
+  {
+   "id": "r27",
+   "relation": "breach_of",
+   "targets": [
+    "c_2_5"
+   ],
+   "at": "94|Section 2.5"
+  },
+  {
+   "id": "r28",
+   "relation": "breach_of",
+   "external": true,
+   "at": "94|Section 12.17 of the China JV Operating Agreement"
+  },
+  {
+   "id": "r29",
+   "relation": "breach_of",
+   "targets": [
+    "c_2_5"
+   ],
+   "at": "95|Section 2.5"
+  },
+  {
+   "id": "r30",
+   "relation": "breach_of",
+   "external": true,
+   "at": "95|Section 12.17 of the China JV Operating Agreement"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n39",
+   "norm": "n40",
+   "at": "71|If a Product fails to comply with the foregoing warranty"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n39",
+   "norm": "n41",
+   "at": "71|If a Product fails to comply with the foregoing warranty"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n42",
+   "at": "76|if the other Party materially breaches this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c_2_5",
+   "norm": "n54",
+   "at": "95|any breach or threatened breach of Section 2.5 of this Agreement"
+  }
+ ],
+ "end": "102|IN WITNESS",
+ "notes": "Much of the text is redacted as [***]. Duties are labelled where the remaining words show one."
+}

@@ -1,0 +1,3791 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "TERM OF CONTRACT",
+   "at": "3|SEC. 1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "SERVICES AND OPERATIONS",
+   "at": "5|SEC. 2."
+  },
+  {
+   "id": "c3",
+   "label": "2(a)",
+   "heading": "Required and Authorized Visitor Services",
+   "parent": "c2",
+   "at": "6|(a) Required"
+  },
+  {
+   "id": "c4",
+   "label": "2(a)(1)",
+   "parent": "c3",
+   "at": "7|(1) The Concessioner"
+  },
+  {
+   "id": "c5",
+   "label": "2(a)(1)(i)",
+   "parent": "c4",
+   "at": "9|i. Canoe"
+  },
+  {
+   "id": "c6",
+   "label": "2(a)(1)(ii)",
+   "parent": "c4",
+   "at": "10|ii. Transportation"
+  },
+  {
+   "id": "c7",
+   "label": "2(a)(1)(viii)",
+   "parent": "c4",
+   "at": "11|viii."
+  },
+  {
+   "id": "c8",
+   "label": "2(a)(1)(iv)",
+   "parent": "c4",
+   "at": "12|iv."
+  },
+  {
+   "id": "c9",
+   "label": "2(a)(1)(v)",
+   "parent": "c4",
+   "at": "13|v."
+  },
+  {
+   "id": "c10",
+   "label": "2(a)(2)",
+   "heading": "Authorized Visitor Services",
+   "parent": "c3",
+   "at": "14|(2) Authorized"
+  },
+  {
+   "id": "c11",
+   "label": "2(a)(2)(i)",
+   "parent": "c10",
+   "at": "16|i. Transportation"
+  },
+  {
+   "id": "c12",
+   "label": "2(a)(2)(ii)",
+   "parent": "c10",
+   "at": "17|ii. Raft"
+  },
+  {
+   "id": "c13",
+   "label": "2(a)(2)(iii)",
+   "parent": "c10",
+   "at": "18|iii. Tube"
+  },
+  {
+   "id": "c14",
+   "label": "2(a)(2)(iv)",
+   "parent": "c10",
+   "at": "19|iv. Provide"
+  },
+  {
+   "id": "c15",
+   "label": "2(a)(2)(v)",
+   "parent": "c10",
+   "at": "20|v."
+  },
+  {
+   "id": "c16",
+   "label": "2(b)",
+   "heading": "Operation, Maintenance and Quality of Operation",
+   "parent": "c2",
+   "at": "21|(b) Operation"
+  },
+  {
+   "id": "c17",
+   "label": "2(b)(1)",
+   "parent": "c16",
+   "at": "22|(1) The"
+  },
+  {
+   "id": "c18",
+   "label": "2(b)(2)",
+   "parent": "c16",
+   "at": "24|(2) The"
+  },
+  {
+   "id": "c19",
+   "label": "2(c)",
+   "heading": "Operating Plan",
+   "parent": "c2",
+   "at": "25|(c) Operating"
+  },
+  {
+   "id": "c20",
+   "label": "2(d)",
+   "heading": "Rates",
+   "parent": "c2",
+   "at": "27|(d) Rates"
+  },
+  {
+   "id": "c21",
+   "label": "2(e)",
+   "heading": "No Capital Improvements",
+   "parent": "c2",
+   "at": "29|(e) No"
+  },
+  {
+   "id": "c22",
+   "label": "3",
+   "heading": "CONCESSIONER PERSONNEL",
+   "at": "31|SEC. 3."
+  },
+  {
+   "id": "c23",
+   "label": "3(a)",
+   "parent": "c22",
+   "at": "32|(a)"
+  },
+  {
+   "id": "c24",
+   "label": "3(b)",
+   "parent": "c22",
+   "at": "33|(b)"
+  },
+  {
+   "id": "c25",
+   "label": "3(c)",
+   "parent": "c22",
+   "at": "34|(c)"
+  },
+  {
+   "id": "c26",
+   "label": "3(d)",
+   "parent": "c22",
+   "at": "35|(d)"
+  },
+  {
+   "id": "c27",
+   "label": "4",
+   "heading": "ENVIRONMENTAL",
+   "at": "36|SEC. 4."
+  },
+  {
+   "id": "c28",
+   "label": "5",
+   "heading": "FEES",
+   "at": "38|SEC. 5."
+  },
+  {
+   "id": "c29",
+   "label": "5(a)",
+   "heading": "Franchise Fee",
+   "parent": "c28",
+   "at": "39|(a) Franchise"
+  },
+  {
+   "id": "c30",
+   "label": "5(a)(1)",
+   "parent": "c29",
+   "at": "40|(1)"
+  },
+  {
+   "id": "c31",
+   "label": "5(a)(2)",
+   "parent": "c29",
+   "at": "42|(2)"
+  },
+  {
+   "id": "c32",
+   "label": "5(b)",
+   "heading": "Payments Due",
+   "parent": "c28",
+   "at": "43|(b) Payments"
+  },
+  {
+   "id": "c33",
+   "label": "5(b)(1)",
+   "parent": "c32",
+   "at": "44|(1)"
+  },
+  {
+   "id": "c34",
+   "label": "5(b)(2)",
+   "parent": "c32",
+   "at": "45|(2)"
+  },
+  {
+   "id": "c35",
+   "label": "5(b)(3)",
+   "parent": "c32",
+   "at": "46|(3)"
+  },
+  {
+   "id": "c36",
+   "label": "5(c)",
+   "heading": "Interest",
+   "parent": "c28",
+   "at": "48|(c) Interest"
+  },
+  {
+   "id": "c37",
+   "label": "6",
+   "heading": "INSURANCE",
+   "at": "50|SEC. 6."
+  },
+  {
+   "id": "c38",
+   "label": "6(a)",
+   "heading": "Indemnification",
+   "parent": "c37",
+   "at": "51|a) Indemnification"
+  },
+  {
+   "id": "c39",
+   "label": "6(a)(1)",
+   "parent": "c38",
+   "at": "52|(1)"
+  },
+  {
+   "id": "c40",
+   "label": "6(b)",
+   "heading": "Insurance in General",
+   "parent": "c37",
+   "at": "54|(b) Insurance"
+  },
+  {
+   "id": "c41",
+   "label": "6(b)(2)",
+   "parent": "c40",
+   "at": "55|(2)"
+  },
+  {
+   "id": "c42",
+   "label": "6(b)(3)",
+   "parent": "c40",
+   "at": "58|(3)"
+  },
+  {
+   "id": "c43",
+   "label": "6(b)(4)",
+   "parent": "c40",
+   "at": "59|(4)"
+  },
+  {
+   "id": "c44",
+   "label": "6(c)",
+   "heading": "Commercial Public Liability",
+   "parent": "c37",
+   "at": "61|(c) Commercial"
+  },
+  {
+   "id": "c45",
+   "label": "6(c)(1)",
+   "parent": "c44",
+   "at": "62|(1)"
+  },
+  {
+   "id": "c46",
+   "label": "6(c)(2)",
+   "parent": "c44",
+   "at": "63|(2)"
+  },
+  {
+   "id": "c47",
+   "label": "6(c)(3)",
+   "parent": "c44",
+   "at": "64|(3)"
+  },
+  {
+   "id": "c48",
+   "label": "6(c)(4)",
+   "parent": "c44",
+   "at": "65|(4)"
+  },
+  {
+   "id": "c49",
+   "label": "7",
+   "heading": "RECORDS AND REPORTS",
+   "at": "66|SEC. 7."
+  },
+  {
+   "id": "c50",
+   "label": "7(a)",
+   "heading": "Accounting System",
+   "parent": "c49",
+   "at": "67|(a) Accounting"
+  },
+  {
+   "id": "c51",
+   "label": "7(a)(1)",
+   "parent": "c50",
+   "at": "68|(1)"
+  },
+  {
+   "id": "c52",
+   "label": "7(a)(2)",
+   "parent": "c50",
+   "at": "69|(2)"
+  },
+  {
+   "id": "c53",
+   "label": "7(a)(3)",
+   "parent": "c50",
+   "at": "70|(3)"
+  },
+  {
+   "id": "c54",
+   "label": "7(b)",
+   "heading": "Annual Financial Report",
+   "parent": "c49",
+   "at": "71|(b) Annual"
+  },
+  {
+   "id": "c55",
+   "label": "7(b)(1)",
+   "parent": "c54",
+   "at": "72|(1)"
+  },
+  {
+   "id": "c56",
+   "label": "7(b)(2)",
+   "parent": "c54",
+   "at": "73|(2)"
+  },
+  {
+   "id": "c57",
+   "label": "7(b)(3)",
+   "parent": "c54",
+   "at": "74|(3)"
+  },
+  {
+   "id": "c58",
+   "label": "7(b)(4)",
+   "parent": "c54",
+   "at": "75|(4)"
+  },
+  {
+   "id": "c59",
+   "label": "7(c)",
+   "heading": "Other Reports",
+   "parent": "c49",
+   "at": "76|(c) Other"
+  },
+  {
+   "id": "c60",
+   "label": "7(c)(1)",
+   "heading": "Balance Sheet",
+   "parent": "c59",
+   "at": "77|(1)"
+  },
+  {
+   "id": "c61",
+   "label": "7(c)(2)",
+   "parent": "c59",
+   "at": "78|(2)"
+  },
+  {
+   "id": "c62",
+   "label": "8",
+   "heading": "SUSPENSION, TERMINATION, OR EXPIRATION",
+   "at": "79|SEC. 8."
+  },
+  {
+   "id": "c63",
+   "label": "8(a)",
+   "heading": "Termination and Suspension",
+   "parent": "c62",
+   "at": "80|(a) Termination"
+  },
+  {
+   "id": "c64",
+   "label": "8(a)(1)",
+   "parent": "c63",
+   "at": "81|(1)"
+  },
+  {
+   "id": "c65",
+   "label": "8(a)(2)",
+   "parent": "c63",
+   "at": "82|(2)"
+  },
+  {
+   "id": "c66",
+   "label": "8(a)(3)",
+   "parent": "c63",
+   "at": "83|(3)"
+  },
+  {
+   "id": "c67",
+   "label": "8(b)",
+   "heading": "Requirements in the Event of Suspension, Termination or Expiration",
+   "parent": "c62",
+   "at": "88|(b) Requirements"
+  },
+  {
+   "id": "c68",
+   "label": "8(b)(1)",
+   "parent": "c67",
+   "at": "89|(1)"
+  },
+  {
+   "id": "c69",
+   "label": "8(b)(2)",
+   "parent": "c67",
+   "at": "90|(2)"
+  },
+  {
+   "id": "c70",
+   "label": "8(b)(3)",
+   "parent": "c67",
+   "at": "92|(3)"
+  },
+  {
+   "id": "c71",
+   "label": "9",
+   "heading": "ASSIGNMENT, SALE OR ENCUMBRANCE OF INTERESTS",
+   "at": "94|SEC. 9."
+  },
+  {
+   "id": "c72",
+   "label": "10",
+   "heading": "GENERAL PROVISIONS – SEE ADDENDUM 1",
+   "at": "96|SEC. 10."
+  },
+  {
+   "id": "c73",
+   "label": "Addendum 1",
+   "heading": "GENERAL PROVISIONS",
+   "at": "104|ADDENDUM 1 GENERAL PROVISIONS"
+  },
+  {
+   "id": "c74",
+   "label": "Addendum 1.1",
+   "heading": "DEFINITIONS",
+   "parent": "c73",
+   "at": "105|1.. DEFINITIONS"
+  },
+  {
+   "id": "c75",
+   "label": "Addendum 1.1(a)",
+   "parent": "c74",
+   "at": "107|(a)"
+  },
+  {
+   "id": "c76",
+   "label": "Addendum 1.1(b)",
+   "parent": "c74",
+   "at": "108|(b)"
+  },
+  {
+   "id": "c77",
+   "label": "Addendum 1.1(c)",
+   "parent": "c74",
+   "at": "109|(c)"
+  },
+  {
+   "id": "c78",
+   "label": "Addendum 1.1(d)",
+   "parent": "c74",
+   "at": "110|(d)"
+  },
+  {
+   "id": "c79",
+   "label": "Addendum 1.1(e)",
+   "parent": "c74",
+   "at": "111|(e)"
+  },
+  {
+   "id": "c80",
+   "label": "Addendum 1.1(f)",
+   "parent": "c74",
+   "at": "112|(f)"
+  },
+  {
+   "id": "c81",
+   "label": "Addendum 1.1(g)",
+   "parent": "c74",
+   "at": "125|(g)"
+  },
+  {
+   "id": "c82",
+   "label": "Addendum 1.1(h)",
+   "parent": "c74",
+   "at": "126|(h)"
+  },
+  {
+   "id": "c83",
+   "label": "Addendum 1.1(f)(1)",
+   "parent": "c80",
+   "at": "113|(1)"
+  },
+  {
+   "id": "c84",
+   "label": "Addendum 1.1(f)(2)",
+   "parent": "c80",
+   "at": "114|(2)"
+  },
+  {
+   "id": "c85",
+   "label": "Addendum 1.1(f)(3)",
+   "parent": "c80",
+   "at": "115|(3)"
+  },
+  {
+   "id": "c86",
+   "label": "Addendum 1.1(f)(4)",
+   "parent": "c80",
+   "at": "116|(4)"
+  },
+  {
+   "id": "c87",
+   "label": "Addendum 1.1(f)(5)",
+   "parent": "c80",
+   "at": "117|(5)"
+  },
+  {
+   "id": "c88",
+   "label": "Addendum 1.1(f)(6)",
+   "parent": "c80",
+   "at": "118|(6)"
+  },
+  {
+   "id": "c89",
+   "label": "Addendum 1.1(f)(7)",
+   "parent": "c80",
+   "at": "119|(7)"
+  },
+  {
+   "id": "c90",
+   "label": "Addendum 1.1(f)(8)",
+   "parent": "c80",
+   "at": "120|(8)"
+  },
+  {
+   "id": "c91",
+   "label": "Addendum 1.1(f)(9)",
+   "parent": "c80",
+   "at": "121|(9)"
+  },
+  {
+   "id": "c92",
+   "label": "Addendum 1.1(f)(10)",
+   "parent": "c80",
+   "at": "122|(10)"
+  },
+  {
+   "id": "c93",
+   "label": "Addendum 1.1(f)(11)",
+   "parent": "c80",
+   "at": "123|(11)"
+  },
+  {
+   "id": "c94",
+   "label": "Addendum 1.2",
+   "heading": "LEGAL AND REGULATORY COMPLIANCE",
+   "parent": "c73",
+   "at": "127|2. LEGAL"
+  },
+  {
+   "id": "c95",
+   "label": "Addendum 1.3",
+   "heading": "SERVICES AND OPERATIONS",
+   "parent": "c73",
+   "at": "130|3. SERVICES"
+  },
+  {
+   "id": "c96",
+   "label": "Addendum 1.3(a)",
+   "parent": "c95",
+   "at": "131|(a)"
+  },
+  {
+   "id": "c97",
+   "label": "Addendum 1.3(b)",
+   "parent": "c95",
+   "at": "132|(b)"
+  },
+  {
+   "id": "c98",
+   "label": "Addendum 1.3(c)",
+   "parent": "c95",
+   "at": "133|(c)"
+  },
+  {
+   "id": "c99",
+   "label": "Addendum 1.3(d)",
+   "parent": "c95",
+   "at": "134|(d)"
+  },
+  {
+   "id": "c100",
+   "label": "Addendum 1.3(e)",
+   "parent": "c95",
+   "at": "135|(e)"
+  },
+  {
+   "id": "c101",
+   "label": "Addendum 1.4",
+   "heading": "ENVIRONMENTAL DATA, REPORTS, NOTIFICATIONS, AND APPROVALS",
+   "parent": "c73",
+   "at": "136|4. ENVIRONMENTAL"
+  },
+  {
+   "id": "c102",
+   "label": "Addendum 1.4(a)",
+   "heading": "Inventory of Hazardous Substances and Inventory of Waste Streams",
+   "parent": "c101",
+   "at": "137|(a)"
+  },
+  {
+   "id": "c103",
+   "label": "Addendum 1.4(b)",
+   "heading": "Reports",
+   "parent": "c101",
+   "at": "140|(b)"
+  },
+  {
+   "id": "c104",
+   "label": "Addendum 1.4(c)",
+   "heading": "Notification of Releases",
+   "parent": "c101",
+   "at": "142|(c)"
+  },
+  {
+   "id": "c105",
+   "label": "Addendum 1.4(d)",
+   "heading": "Notice of Violation",
+   "parent": "c101",
+   "at": "144|(d)"
+  },
+  {
+   "id": "c106",
+   "label": "Addendum 1.4(e)",
+   "heading": "Communication with Regulatory Agencies",
+   "parent": "c101",
+   "at": "146|(e)"
+  },
+  {
+   "id": "c107",
+   "label": "Addendum 1.4(f)",
+   "heading": "Cost Recovery for Concessioner Environmental Activities",
+   "parent": "c101",
+   "at": "150|(f)"
+  },
+  {
+   "id": "c108",
+   "label": "Addendum 1.5",
+   "heading": "FEES",
+   "parent": "c73",
+   "at": "152|5. FEES"
+  },
+  {
+   "id": "c109",
+   "label": "Addendum 1.5(a)",
+   "heading": "Adjustment of Franchise Fee",
+   "parent": "c108",
+   "at": "153|(a) Adjustment"
+  },
+  {
+   "id": "c110",
+   "label": "Addendum 1.5(a)(1)",
+   "parent": "c109",
+   "at": "154|(1)"
+  },
+  {
+   "id": "c111",
+   "label": "Addendum 1.5(a)(2)",
+   "parent": "c109",
+   "at": "157|(2)"
+  },
+  {
+   "id": "c112",
+   "label": "Addendum 1.5(a)(3)",
+   "parent": "c109",
+   "at": "159|(3)"
+  },
+  {
+   "id": "c113",
+   "label": "Addendum 1.5(a)(4)",
+   "parent": "c109",
+   "at": "160|(4)"
+  },
+  {
+   "id": "c114",
+   "label": "Addendum 1.5(a)(5)",
+   "parent": "c109",
+   "at": "161|(5)"
+  },
+  {
+   "id": "c115",
+   "label": "Addendum 1.5(a)(6)",
+   "parent": "c109",
+   "at": "163|(6)"
+  },
+  {
+   "id": "c116",
+   "label": "Addendum 1.5(a)(7)",
+   "parent": "c109",
+   "at": "165|(7)"
+  },
+  {
+   "id": "c117",
+   "label": "Addendum 1.5(a)(8)",
+   "parent": "c109",
+   "at": "166|(8)"
+  },
+  {
+   "id": "c118",
+   "label": "Addendum 1.5(a)(9)",
+   "parent": "c109",
+   "at": "167|(9)"
+  },
+  {
+   "id": "c119",
+   "label": "Addendum 1.5(a)(10)",
+   "parent": "c109",
+   "at": "168|(10)"
+  },
+  {
+   "id": "c120",
+   "label": "Addendum 1.6",
+   "heading": "INDEMNIFICATION",
+   "parent": "c73",
+   "at": "169|6. INDEMNIFICATION"
+  },
+  {
+   "id": "c121",
+   "label": "Addendum 1.7",
+   "heading": "NOTICE OF BANKRUPTCY OR INSOLVENCY",
+   "parent": "c73",
+   "at": "172|7. NOTICE"
+  },
+  {
+   "id": "c122",
+   "label": "Addendum 1.8",
+   "heading": "ADDITIONAL PROVISIONS",
+   "parent": "c73",
+   "at": "177|8. ADDITIONAL"
+  },
+  {
+   "id": "c123",
+   "label": "Addendum 1.8(a)",
+   "parent": "c122",
+   "at": "178|(a)"
+  },
+  {
+   "id": "c124",
+   "label": "Addendum 1.8(b)",
+   "parent": "c122",
+   "at": "180|(b)"
+  },
+  {
+   "id": "c125",
+   "label": "Addendum 1.8(c)",
+   "parent": "c122",
+   "at": "181|(c)"
+  },
+  {
+   "id": "c126",
+   "label": "Addendum 1.8(d)",
+   "parent": "c122",
+   "at": "182|(d)"
+  },
+  {
+   "id": "c127",
+   "label": "Addendum 1.8(e)",
+   "parent": "c122",
+   "at": "184|(e)"
+  },
+  {
+   "id": "c128",
+   "label": "Addendum 1.8(f)",
+   "parent": "c122",
+   "at": "185|(f)"
+  },
+  {
+   "id": "c129",
+   "label": "Addendum 1.8(g)",
+   "parent": "c122",
+   "at": "186|(g)"
+  },
+  {
+   "id": "c130",
+   "label": "Addendum 1.9",
+   "heading": "NATIONAL PARK SERVICE TRADEMARK LICENSE",
+   "parent": "c73",
+   "at": "187|9. NATIONAL"
+  },
+  {
+   "id": "c131",
+   "label": "Addendum 1.9(a)",
+   "heading": "License Grant",
+   "parent": "c130",
+   "at": "188|(a)"
+  },
+  {
+   "id": "c132",
+   "label": "Addendum 1.9(b)",
+   "heading": "Quality Control and Goodwill",
+   "parent": "c130",
+   "at": "194|(b)"
+  },
+  {
+   "id": "c133",
+   "label": "Addendum 1.9(c)",
+   "heading": "Rights and Ownership",
+   "parent": "c130",
+   "at": "198|(c)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "role": "Director",
+   "aliases": [
+    "Director",
+    "National Park Service"
+   ],
+   "not_in": [
+    "National Park Service Regional Director"
+   ],
+   "at": "1|United States of America",
+   "note": "Acts through the Director of the National Park Service; NPS and Director treated as this party"
+  },
+  {
+   "id": "p2",
+   "name": "Concessioner",
+   "kind": "company",
+   "role": "Concessioner",
+   "aliases": [
+    "CONCESSIONER"
+   ],
+   "not_in": [
+    "New Concessioner"
+   ],
+   "at": "1#1|Concessioner",
+   "note": "Name is a blank in the template"
+  },
+  {
+   "id": "p3",
+   "name": "Comptroller General of the United States",
+   "kind": "public_body",
+   "aliases": [
+    "Comptroller General"
+   ],
+   "at": "133|Comptroller General of the United States"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1#1|Director",
+   "meaning": "1|United States of America, acting >> Interior Regions 3, 4 and 5",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "1#1|Concessioner",
+   "meaning": "1|[Concessioner Name]",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "26#1|Operating Plan",
+   "meaning": "26|specific requirements for the operations of the Concessioner under this Contract"
+  },
+  {
+   "id": "d4",
+   "term": "37|best management practices",
+   "meaning": "37|practices that apply >> conducted under this Contract"
+  },
+  {
+   "id": "d5",
+   "term": "72|Concessioner Annual Financial Report",
+   "meaning": "72|a financial statement >> prescribed by the Director"
+  },
+  {
+   "id": "d6",
+   "term": "107|Applicable Laws",
+   "meaning": "107|the laws of Congress >> public health and safety"
+  },
+  {
+   "id": "d7",
+   "term": "108|Area",
+   "meaning": "108|the property within the boundaries of Buffalo National River"
+  },
+  {
+   "id": "d8",
+   "term": "109|Days",
+   "meaning": "109|calendar days"
+  },
+  {
+   "id": "d9",
+   "term": "110#1|Director",
+   "meaning": "110|the Director of the National Park Service, and his duly authorized representatives",
+   "party": "p1"
+  },
+  {
+   "id": "d10",
+   "term": "111|Exhibit",
+   "meaning": "111|the various exhibits >> part of this Contract"
+  },
+  {
+   "id": "d11",
+   "term": "112|Gross Receipts",
+   "meaning": "112|the total amount received >> Native Hawaiian handicrafts"
+  },
+  {
+   "id": "d12",
+   "term": "125|Superintendent",
+   "meaning": "125|the manager of the Area"
+  },
+  {
+   "id": "d13",
+   "term": "126|Visitor Services",
+   "meaning": "126|the accommodations, facilities and services >> by this Contract"
+  },
+  {
+   "id": "d14",
+   "term": "155#1|extraordinary, unanticipated changes",
+   "meaning": "155#2|extraordinary, unanticipated changes >> by this Contract"
+  },
+  {
+   "id": "d15",
+   "term": "156|probable value",
+   "meaning": "156|a reasonable opportunity >> obligations of this Contract"
+  },
+  {
+   "id": "d16",
+   "term": "190|Marks",
+   "meaning": "190|the marks as listed in Exhibit F"
+  },
+  {
+   "id": "d17",
+   "term": "200|Ownership Rights",
+   "meaning": "200|right, title, interest or ownership"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "24|If the property ceases to be serviceable"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "47|In the event of termination or expiration of this Contract"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "58|in the event the insurance >> for any reason whatsoever"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "59|At the request of the Director"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "65|as conditions in the insurance industry warrant"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "65|provided that any additional requirements >> similar circumstances"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "69|If the Concessioner's annual gross receipts are $500,000 or more"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "73|If the annual gross receipts >> in excess of $1,000,000"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "74|If annual gross receipts are between $500,000, and $1,000,000"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "75|If annual gross receipts are less than $500,000"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "75|unless otherwise directed by the Director"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "77|If requested by the Director"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "82|if the Director determines >> requirement of this Contract"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "83|In the event of a breach of the Contract"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "84|In the event of a monetary breach"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "84|If the breach is not cured within that period"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "85|In the event of a nonmonetary breach"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "85|if the Director considers that the nature of the breach so permits"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "86|If the breach is not cured within this specified period of time"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "86|repeated breaches (two or more) of the same nature"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "87|In the event of a breach of any nature"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "89|In the event of suspension or termination >> expiration of this Contract"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "90|Upon termination of this Contract for any reason, or upon its expiration"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "90|except as otherwise provided in this section"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "91|unless the Director in particular circumstances otherwise determines"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "91|Personal property not removed from the Area"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "92|Prior to and upon the expiration or termination of this Contract for any reason"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "92|in the event that the Concessioner is not to continue >> expiration or termination"
+  },
+  {
+   "id": "x29",
+   "kind": "exception",
+   "at": "95|without the approval of the Director"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "132|when conducting necessary official business"
+  },
+  {
+   "id": "x31",
+   "kind": "exception",
+   "at": "132|except to the extent that they are equally available to the general public"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "137|upon request"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": "139|upon request"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": "150|If the Concessioner does not promptly contain >> with Applicable Laws"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": "151|upon demand"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": "154|in the event that either considers >> effective date of this Contract"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": "159|If the Concessioner and the Director agree >> have occurred"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": "161|If the negotiation does not result in agreement >> sixty (60) day period"
+  },
+  {
+   "id": "x39",
+   "kind": "exception",
+   "at": "164|Unless otherwise agreed by the parties"
+  },
+  {
+   "id": "x40",
+   "kind": "condition",
+   "at": "176|if the Director determines >> insolvency action"
+  },
+  {
+   "id": "x41",
+   "kind": "condition",
+   "at": "191|upon written approval of the Director"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": "191|under same or substantially similar terms as contained herein"
+  },
+  {
+   "id": "x43",
+   "kind": "condition",
+   "at": "197|on request of the National Park Service"
+  },
+  {
+   "id": "x44",
+   "kind": "condition",
+   "at": "201|Should any Ownership Rights become vested in the Concessioner"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "term",
+   "at": "4|ten years"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2025-01-01",
+   "role": "effective",
+   "at": "4|January 1, 2025"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2034-12-31",
+   "role": "expiry",
+   "at": "4|December 31, 2034"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "44|three-month"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "44|fifteen (15) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "49|thirty (30) day"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "72|ninety (90) days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "77|ninety (90) days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "notice",
+   "at": "84|fifteen (15) day",
+   "note": "cure period"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "85|thirty (30) days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "91|thirty (30) days"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "role": "signature",
+   "at": "99#1|_____________________, 20__"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "signature",
+   "at": "99#2|_____________________, 20__"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": "101|_____________________, 20__"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": "104|________________________, 20__"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": "104#2|______________________, 20__"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "157|sixty (60) days"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "period",
+   "at": "160|sixty (60) days"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "161|sixty (60) day"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "162|fifteen (15) days"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "period",
+   "at": "162|sixty (60) day"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "163#1|thirty (30) days"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "163#2|thirty (30) days"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "165|sixty (60) days"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": "173|five (5) days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "23|on at least an annual basis"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "times": [
+    "t4"
+   ],
+   "at": "44|at the end of each three-month period"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "44|the last day of each quarter",
+   "at": "44|within fifteen (15) days after >> Concessioner operates"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": "46|submission of the Concessioner's Annual Financial Report",
+   "at": "46|at the time of submission of the Concessioner's Annual Financial Report"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "55|during the entire term of this Contract"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": "59|insurance is first purchased",
+   "at": "59|at the time insurance is first purchased and annually thereafter"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "60|immediate"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "72|the last day of its fiscal year",
+   "at": "72|as soon as possible but not later than ninety (90) days after the last day of its fiscal year"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "77|the execution of this Contract or its effective date",
+   "at": "77|within ninety (90) days of the execution >> whichever is later"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "at": "84|within that period"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "at": "85|thirty (30) days"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "86|within this specified period of time"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "90|promptly"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "at": "91|within thirty (30) days"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": "129|immediate"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "129|promptly"
+  },
+  {
+   "id": "l17",
+   "relation": "before",
+   "anchor": "131|use",
+   "at": "131|prior to use"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "135|promptly"
+  },
+  {
+   "id": "l19",
+   "relation": "before",
+   "anchor": "138|using any extremely hazardous substance",
+   "at": "138|prior to using any extremely hazardous substance"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": "143|immediate"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "at": "145|immediate"
+  },
+  {
+   "id": "l22",
+   "relation": "before",
+   "at": "147|timely written advance"
+  },
+  {
+   "id": "l23",
+   "relation": "after",
+   "anchor": "149|any unplanned communications",
+   "at": "149|timely notice to the Director following any unplanned communications"
+  },
+  {
+   "id": "l24",
+   "relation": "after",
+   "anchor": "150|notice to the Concessioner",
+   "at": "150|after notice to the Concessioner"
+  },
+  {
+   "id": "l25",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "anchor": "158|the party becomes aware, or should have become aware",
+   "at": "157|within sixty >> extraordinary, unanticipated changes,"
+  },
+  {
+   "id": "l26",
+   "relation": "within",
+   "times": [
+    "t19"
+   ],
+   "at": "161|within this sixty (60) day period"
+  },
+  {
+   "id": "l27",
+   "relation": "within",
+   "times": [
+    "t20",
+    "t21"
+   ],
+   "anchor": "162|the expiration of the sixty (60) day period",
+   "at": "162|within fifteen (15) days of the expiration of the sixty (60) day period"
+  },
+  {
+   "id": "l28",
+   "relation": "within",
+   "times": [
+    "t22"
+   ],
+   "anchor": "163|receipt of such a written notice",
+   "at": "163|Within thirty (30) days of receipt of such a written notice"
+  },
+  {
+   "id": "l29",
+   "relation": "within",
+   "times": [
+    "t23"
+   ],
+   "anchor": "163#1|selection",
+   "at": "163|within thirty (30) days of selection"
+  },
+  {
+   "id": "l30",
+   "relation": "within",
+   "times": [
+    "t24"
+   ],
+   "anchor": "165|the presentations",
+   "at": "165|within sixty (60) days of the presentations"
+  },
+  {
+   "id": "l31",
+   "relation": "during",
+   "anchor": "168|the process described in this section",
+   "at": "168|During the pendency of the process described in this section"
+  },
+  {
+   "id": "l32",
+   "relation": "within",
+   "times": [
+    "t25"
+   ],
+   "anchor": "173|the filing",
+   "at": "173|immediate notice (within five (5) days) after the filing"
+  },
+  {
+   "id": "l33",
+   "relation": "within",
+   "at": "174|immediate"
+  },
+  {
+   "id": "l34",
+   "relation": "within",
+   "at": "197|immediately"
+  },
+  {
+   "id": "l35",
+   "relation": "within",
+   "at": "202|immediately"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "4",
+   "role": "fee",
+   "base": "41|first $250,000 of gross receipts",
+   "at": "41|4%",
+   "note": "slice: first band"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "250000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "41#1|$250,000"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "5",
+   "role": "fee",
+   "base": "41|gross receipts between $250-$500,000",
+   "at": "41|5%",
+   "note": "slice: middle band"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "250000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "41#2|$250",
+   "note": "printed '$250' in the range '$250-$500,000'"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "41#1|$500,000"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "6",
+   "role": "fee",
+   "base": "41|gross receipts over $500,000",
+   "at": "41|6%",
+   "note": "slice: top band"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "41#2|$500,000"
+  },
+  {
+   "id": "a8",
+   "kind": "rate",
+   "role": "interest",
+   "base": "49|overdue amounts",
+   "at": "49|current value of funds to the United States Treasury"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "69|$500,000"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "1000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "73|$1,000,000"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "74|$500,000"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "1000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "74|$1,000,000"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "75|$500,000"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "7|must",
+   "action": "9|Canoe & Kayak Rentals",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Shares 'must provide' from unit 7; the district column runs alongside"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "10|must",
+   "action": "10|provide the necessary transportation >> park-approved access points",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Item 2(a)(1)(ii)"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "16|is authorized",
+   "action": "16|provide service to these people",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "14|is authorized",
+   "action": "17|Raft Rental",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "14|is authorized",
+   "action": "18|Tube Rental",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "14|is authorized",
+   "action": "19|Provide Day Trip and/or Overnight Trip Guide",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "22|must",
+   "action": "22|provide, operate and maintain >> quality of the Visitor Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "23|will",
+   "action": "23|be evaluated on at least an annual basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Evaluator not named; taken to be the Director"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "24#1|must",
+   "action": "24|maintain the government owned personal property >> good and operable condition",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "24|must be",
+   "action": "24|returned to the Director for disposition",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "26|will",
+   "action": "26|establish and revise >> in the form of an Operating Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "28#1|must",
+   "action": "28|be reasonable and appropriate",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "28#2|must",
+   "action": "28|be approved by the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "30|may not",
+   "action": "30|construct any Capital Improvements upon Area lands",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "32|must",
+   "action": "32|ensure that its employees >> relations with the public",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "33|must",
+   "action": "33|establish appropriate screening, hiring >> policies and procedures",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "34#1|must",
+   "action": "34|review the conduct of any of its employees >> protection of visitors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "34#2|must",
+   "action": "34|take such actions as are necessary to correct the situation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "35|must",
+   "action": "35|maintain, to the greatest extent possible, a drug free work environment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "37|must",
+   "action": "37|utilize appropriate best management practices >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "In the provision of Visitor Services"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "40|pay a franchise fee to the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "44|must",
+   "action": "44|be paid by the Concessioner >> quarter that the Concessioner operates",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "42|has no right to",
+   "action": "42|waiver of the fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|be deposited electronically >> Applicable Laws",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|pay any additional fee amounts >> result of adjustments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "47#3|will",
+   "action": "47#1|be paid to the Concessioner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "49#1|will",
+   "action": "49|be assessed on overdue amounts >> payment is delayed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a8"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "49|may",
+   "action": "49|impose penalties for late payment >> Applicable Law",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "52|agrees to",
+   "action": "52|assume liability for >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|obtain and maintain >> determined by the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "56|must",
+   "action": "56|be reasonable and consistent >> similar circumstances",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Limits the Director's changed requirements"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|approve the types and amounts of insurance coverage purchased by the Concessioner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": "58|will not be",
+   "action": "58|responsible for any omissions or inadequacies of insurance coverages and amounts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|provide the Director with a Certificate of Insurance >> compliance with this section",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|provide the Director >> required insurance coverages",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "62|shall",
+   "action": "62|provide commercial general liability insurance >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "63#1|shall",
+   "action": "63|be in the amount commensurate >> set forth in Exhibit D",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "63#2|shall",
+   "action": "63|provide no less than the coverages and limits described in Exhibit D",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "64#1|shall",
+   "action": "64|specify that the insurance company >> United States of America",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Content of the liability policies"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "64#2|shall",
+   "action": "64|provide that the United States of America is named an additional insured",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "65|may",
+   "action": "65|modify Exhibit D >> additional types of insurance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "68#1|must",
+   "action": "68|maintain an accounting system >> system of accounts classification",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "68#1|must be",
+   "action": "68|capable of providing the information required by this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "68#2|must",
+   "action": "68|be directly related to the Concessioner >> issued by the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "69|must",
+   "action": "69|use the accrual accounting method",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "70|must",
+   "action": "70|keep its accounts >> by any other device",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "72|must",
+   "action": "72|submit annually >> (“Concessioner Annual Financial Report”)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "73|must",
+   "action": "73|be audited by an independent Certified Public Accountant >> Certified Public Accountants",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "74|shall",
+   "action": "74|be reviewed by an independent Certified Public Accountant >> Certified Public Accountants",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a11",
+    "a12"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": "75|may",
+   "action": "75|be prepared without involvement by an independent Certified Public Accountant",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "amounts": [
+    "a13"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "77#1|must",
+   "action": "77|submit to the Director a balance sheet >> term of this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "77#2|must",
+   "action": "77|be audited or reviewed >> Certified Public Accountant",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": "78|may",
+   "action": "78|require the Concessioner to submit other reports >> operational information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "81|may",
+   "action": "81|temporarily suspend operations under this Contract in whole or in part",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'in order to protect...' states the purpose"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": "81|may",
+   "action": "81|terminate this Contract in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "82|may",
+   "action": "82|terminate this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "83|will",
+   "action": "83|provide the Concessioner an opportunity to cure >> of the breach",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "84#1|will",
+   "action": "84|give the Concessioner a fifteen (15) day period to cure the breach",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "84|may",
+   "action": "84|terminate the Contract for default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "85|will",
+   "action": "85|give the Concessioner thirty (30) days >> specified period of time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "86|may",
+   "action": "86|terminate the Contract for default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "right",
+   "trigger": "86|will be grounds for",
+   "action": "86|termination for default without a cure period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": "87|may",
+   "action": "87|suspend the Concessioner's operations as appropriate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "exemption",
+   "trigger": "89|will be due",
+   "action": "89|no compensation of any nature",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "note": "Exempts the government from paying compensation"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "90|must",
+   "action": "90|vacate the Area",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "90|must",
+   "action": "90|remove all of the Concessioner's personal property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x24",
+    "x25"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "90|must",
+   "action": "90|repair any injury caused by removal of the property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": "91|will be considered",
+   "action": "91|abandoned property subject to disposition >> expense of the Concessioner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "92|shall",
+   "action": "92|comply with all applicable requirements >> New Concessioner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27",
+    "x28"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "prohibition",
+   "trigger": "95|may not",
+   "action": "95|be assigned [e.g. sold] or encumbered [e.g. mortgaged]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "124#1|must be",
+   "action": "124#1|included in gross receipts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Action subject: all monies paid into coin operated devices except telephones"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "124#2|must be",
+   "action": "124#2|included in gross receipts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Revenues actually received from coin-operated telephones"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "124#3|must be",
+   "action": "124#3|included in gross receipts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Revenues from in-room telephone or computer access"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "128|must",
+   "action": "128|comply with all Applicable Laws >> this Contract at the Concessioner's sole cost and expense",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "129#1|must",
+   "action": "129|give the Director immediate written notice >> agents or Contractors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "129#2|must",
+   "action": "129|correct any violation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "131|must",
+   "action": "131|be approved in writing by the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "131|will",
+   "action": "131|identify the Concessioner >> Department of the Interior",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "132|will",
+   "action": "132|provide Federal employees reduced rates, in accordance >> necessary official business",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "prohibition",
+   "trigger": "132|may otherwise not",
+   "action": "132|be provided to Federal employees by the Concessioner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "right",
+   "trigger": "133|will have",
+   "action": "133|access to the records of the Concessioner >> Applicable Laws",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "trigger": "134|are not permitted",
+   "action": "134|Subconcession or other third party agreements >> or otherwise",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": "135#1|will",
+   "action": "135|ensure that any protected sites >> Concessioner's activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": "135#2|will",
+   "action": "135|be promptly reported to the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": "137|must",
+   "action": "137|submit to the Director, upon request, an inventory of hazardous chemicals >> by the Concessioner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x32"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": "138|must",
+   "action": "138|obtain the Director's approval",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": "139|must",
+   "action": "139|also submit to the Director, upon request, an inventory of all waste streams >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "trigger": "141#1|must",
+   "action": "141|submit to the Director copies of all documents >> to regulatory agencies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": "141#2|must",
+   "action": "141|also submit to the Director any environmental plans >> Applicable Laws",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n90",
+   "type": "obligation",
+   "trigger": "143|must",
+   "action": "143|give the Director immediate written notice of any discharge >> petroleum by-product",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": "145|must",
+   "action": "145|give the Director in writing immediate notice >> agents or employees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n92",
+   "type": "obligation",
+   "trigger": "147|must",
+   "action": "147|provide timely written advance notice >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n93",
+   "type": "obligation",
+   "trigger": "148|must",
+   "action": "148|also provide to the Director any written materials >> any such communications",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n94",
+   "type": "obligation",
+   "trigger": "149#1|must",
+   "action": "149|allow the Director to participate in any such communications",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n95",
+   "type": "obligation",
+   "trigger": "149#2|must",
+   "action": "149|also provide timely notice >> and the Concessioner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n96",
+   "type": "right",
+   "trigger": "150|may",
+   "action": "150|take any such action >> environmental self-assessment finding",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n97",
+   "type": "obligation",
+   "trigger": "151|must",
+   "action": "151|pay to the Director any costs of the Director associated with such action",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x35"
+   ],
+   "note": "Also 'will be liable for'"
+  },
+  {
+   "id": "n98",
+   "type": "right",
+   "trigger": "151|precludes",
+   "action": "151|seeking to recover costs from a responsible third party",
+   "bearers": [
+    "p2"
+   ],
+   "note": "'Nothing ... precludes'"
+  },
+  {
+   "id": "n99",
+   "type": "right",
+   "trigger": "154|may",
+   "action": "154|request >> franchise fee established in this section",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x36"
+   ]
+  },
+  {
+   "id": "n100",
+   "type": "obligation",
+   "trigger": "157|must",
+   "action": "157|make a request for a reconsideration >> privileges granted by this Contract",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n101",
+   "type": "obligation",
+   "trigger": "159|will",
+   "action": "159|undertake good faith negotiations >> franchise fee",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x37"
+   ]
+  },
+  {
+   "id": "n102",
+   "type": "right",
+   "trigger": "161|may",
+   "action": "161|request binding arbitration >> in accordance with this section",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x38"
+   ],
+   "deadlines": [
+    "l26"
+   ]
+  },
+  {
+   "id": "n103",
+   "type": "obligation",
+   "trigger": "162|must",
+   "action": "162|be made by mailing written notice to the other party",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "deadlines": [
+    "l27"
+   ]
+  },
+  {
+   "id": "n104",
+   "type": "obligation",
+   "trigger": "163|will",
+   "action": "163|each select an arbiter",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "deadlines": [
+    "l28"
+   ]
+  },
+  {
+   "id": "n105",
+   "type": "obligation",
+   "trigger": "163|must",
+   "action": "163|agree to the selection of a third arbiter >> arbitration panel",
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "deadlines": [
+    "l29"
+   ],
+   "note": "Bearers are the two arbiters, not parties"
+  },
+  {
+   "id": "n106",
+   "type": "obligation",
+   "trigger": "164|will",
+   "action": "164|establish the procedures of the arbitration",
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x39"
+   ],
+   "note": "Arbitration panel is not a party"
+  },
+  {
+   "id": "n107",
+   "type": "obligation",
+   "trigger": "164|must",
+   "action": "164|provide each party a fair and equal opportunity >> arbitration panel",
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "note": "On the panel's procedures"
+  },
+  {
+   "id": "n108",
+   "type": "obligation",
+   "trigger": "165#1|will",
+   "action": "165|consider the written submissions >> Concessioner and the Director",
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "note": "Arbitration panel is not a party"
+  },
+  {
+   "id": "n109",
+   "type": "obligation",
+   "trigger": "165#1|will",
+   "action": "165|provide its decision on an adjusted franchise fee >> by this Contract",
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "deadlines": [
+    "l30"
+   ],
+   "note": "Arbitration panel is not a party"
+  },
+  {
+   "id": "n110",
+   "type": "obligation",
+   "trigger": "168|will",
+   "action": "168|continue to make the established franchise fee payments required by this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l31"
+   ]
+  },
+  {
+   "id": "n111",
+   "type": "obligation",
+   "trigger": "170|agrees to",
+   "action": "170|assume liability for >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n112",
+   "type": "obligation",
+   "trigger": "173|must",
+   "action": "173|give the Director immediate notice >> benefit of creditors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l32"
+   ]
+  },
+  {
+   "id": "n113",
+   "type": "obligation",
+   "trigger": "174|must",
+   "action": "174|also give the Director immediate notice >> process of law or equity",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l33"
+   ]
+  },
+  {
+   "id": "n114",
+   "type": "right",
+   "trigger": "176|may",
+   "action": "176|terminate this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x40"
+   ]
+  },
+  {
+   "id": "n115",
+   "type": "prohibition",
+   "trigger": "184|will be",
+   "action": "184|admitted to any share or part of this Contract >> arise from this Contract",
+   "note": "Bears on members of Congress and Resident Commissioner, not parties; trigger is 'No ... will be admitted'"
+  },
+  {
+   "id": "n116",
+   "type": "right",
+   "trigger": "185#1|may",
+   "action": "185|recommend that the Concessioner be debarred or suspended >> revised in the future",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n117",
+   "type": "exemption",
+   "trigger": "186|Nothing contained in this Contract shall be construed as binding",
+   "action": "186|the Director to expend >> excess of such appropriations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n118",
+   "type": "right",
+   "trigger": "190|hereby grants",
+   "action": "190|license to use the marks >> as stated herein",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n119",
+   "type": "right",
+   "trigger": "191|has the right to",
+   "action": "191|sub-license Marks >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x41",
+    "x42"
+   ]
+  },
+  {
+   "id": "n120",
+   "type": "obligation",
+   "trigger": "196|shall",
+   "action": "196|maintain the distinctiveness of the Marks >> Marks licensed herein",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n121",
+   "type": "right",
+   "trigger": "197|may",
+   "action": "197|be used and appear together with other marks >> goods and services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n122",
+   "type": "obligation",
+   "trigger": "197|must",
+   "action": "197|stand by themselves",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n123",
+   "type": "obligation",
+   "trigger": "197|shall",
+   "action": "197|cease use of a Mark >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x43"
+   ],
+   "deadlines": [
+    "l34"
+   ]
+  },
+  {
+   "id": "n124",
+   "type": "obligation",
+   "trigger": "199|must be",
+   "action": "199|approved by the Director",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Combinations, forms and derivatives of the Marks"
+  },
+  {
+   "id": "n125",
+   "type": "prohibition",
+   "trigger": "200|shall not",
+   "action": "200|acquire (whether by operation of law >> any part thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n126",
+   "type": "obligation",
+   "trigger": "201|agrees to",
+   "action": "201|assign",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x44"
+   ]
+  },
+  {
+   "id": "n127",
+   "type": "obligation",
+   "trigger": "202#1|shall",
+   "action": "202|provide and execute all documents >> each such assignment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l35"
+   ]
+  },
+  {
+   "id": "n128",
+   "type": "prohibition",
+   "trigger": "202|shall not",
+   "action": "202|do anything which >> subsistence of the Marks",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n129",
+   "type": "prohibition",
+   "trigger": "203#1|shall not",
+   "action": "203|attack, dispute, or challenge >> validity of this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n130",
+   "type": "prohibition",
+   "trigger": "203|nor shall",
+   "action": "203|assist others in so doing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "24|Exhibit C"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "26|Exhibit B"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "56|Exhibit D"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c37"
+   ],
+   "at": "59|this section"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "63#1|Exhibit D"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "63#2|Exhibit D"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "65|Exhibit D"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c63"
+   ],
+   "at": "87|Section 8(a)"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c62"
+   ],
+   "at": "90|this section"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "92|Exhibit E"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c62"
+   ],
+   "at": "93|This section"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "93|Exhibit E"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c73"
+   ],
+   "at": "96|ADDENDUM 1"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c73"
+   ],
+   "at": "97|Addendum 1"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c101"
+   ],
+   "at": "150|this section"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c101"
+   ],
+   "at": "151|this section"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "154|this section"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "155|this section"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "156|this section"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "161|this section"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "166|this section"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "168|this section"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "190|Exhibit F"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n22",
+   "norm": "n27",
+   "at": "49|that payment is delayed"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n22",
+   "norm": "n28",
+   "at": "49|late payment"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n56",
+   "at": "82|has materially breached any requirement of this Contract"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n59",
+   "at": "84|If the breach is not cured within that period",
+   "note": "monetary breach"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n61",
+   "at": "86|If the breach is not cured within this specified period of time",
+   "note": "nonmonetary breach"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n62",
+   "at": "86|repeated breaches (two or more) of the same nature"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n63",
+   "at": "87|a breach of any nature"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n66",
+   "norm": "n68",
+   "at": "91|Personal property not removed from the Area"
+  },
+  {
+   "id": "q9",
+   "scope": "clause",
+   "clause": "c101",
+   "norm": "n96",
+   "at": "150|If the Concessioner does not promptly contain >> with Applicable Laws"
+  },
+  {
+   "id": "q10",
+   "scope": "clause",
+   "clause": "c101",
+   "norm": "n97",
+   "at": "150|If the Concessioner does not promptly contain >> with Applicable Laws"
+  }
+ ],
+ "end": "98|IN WITNESS",
+ "notes": "Template. Unit 104 runs the signature block into the Addendum 1 title. Two printed columns run together in units 9-19. Addendum 1 numbering restarts, so its labels carry 'Addendum 1.'."
+}

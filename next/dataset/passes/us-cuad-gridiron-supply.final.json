@@ -134,7 +134,8 @@
         "SHI FARMS",
         "seller"
       ],
-      "at": "1|EWSD 1, LLC"
+      "at": "1|EWSD 1, LLC",
+      "standing": "contracting"
     },
     {
       "id": "p2",
@@ -147,7 +148,8 @@
         "Buyer"
       ],
       "at": "1|Gridiron BioNutrients, Inc",
-      "note": "\"Buyer\" is used in 1.C and 1.D without being defined; it can only be Gridiron."
+      "note": "\"Buyer\" is used in 1.C and 1.D without being defined; it can only be Gridiron.",
+      "standing": "contracting"
     }
   ],
   "definitions": [

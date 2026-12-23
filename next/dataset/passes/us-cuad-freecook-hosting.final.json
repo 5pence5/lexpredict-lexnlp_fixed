@@ -154,7 +154,8 @@
    "not_in": [
     "Client Website",
     "Client Submitted Content"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -169,7 +170,8 @@
    "note": "Written as \"Mitchell Vitalis, director of Mitchell's Web Advance, PLC (... \"Company\")\", read as the business.",
    "not_in": [
     "Company License"
-   ]
+   ],
+   "standing": "contracting"
   }
  ],
  "definitions": [

@@ -65,7 +65,8 @@
    "kind": "other",
    "role": "Recipient",
    "at": "5|[NAME OF INDIVIDUAL RECEIVING INFORMATION]",
-   "note": "Template: may be an individual or a company, with the name left blank."
+   "note": "Template: may be an individual or a company, with the name left blank.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -73,7 +74,8 @@
    "kind": "other",
    "role": "Discloser",
    "at": "10|[NAME OF INDIVIDUAL DISCLOSING INFORMATION]",
-   "note": "Template: may be an individual or a company, with the name left blank."
+   "note": "Template: may be an individual or a company, with the name left blank.",
+   "standing": "contracting"
   }
  ],
  "definitions": [

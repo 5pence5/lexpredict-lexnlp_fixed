@@ -144,20 +144,36 @@ def _around(text: str, span: Mapping[str, Any]) -> list[str]:
     ]
 
 
-def choose(files: Iterable[File], doubtful: int, at_random: int, seed: int = 1) -> list[tuple[File, str, File, str]]:
-    """The most doubtful labels, worst first, then a random draw from all the others."""
+def choose(
+    files: Iterable[File], doubtful: int, at_random: int, seed: int = 1, first: Iterable[tuple[str, str]] = ()
+) -> list[tuple[File, str, File, str]]:
+    """The most doubtful labels, worst first, then a random draw from all the others.
+
+    ``first`` names labels, as (contract, label), to use in place of the most doubtful.
+    """
     every = [(data, layer, r) for data in files for layer in LAYERS if layer != "clauses" for r in data[layer]]
     every = [item for item in every if not item[2].get("checked")]
     every.sort(key=lambda item: -doubt(item[1], item[2]))
+    if place := {name: n for n, name in enumerate(first)}:
+        where = lambda item: place.get((item[0]["id"], item[2]["id"]), len(place))  # noqa: E731
+        every.sort(key=where)
+        doubtful = sum(where(item) < len(place) for item in every)
     rest = every[doubtful:]
     drawn = random.Random(seed).sample(rest, min(at_random, len(rest)))
     return [(*item, "doubtful") for item in every[:doubtful]] + [(*item, "random") for item in drawn]
 
 
-def page(files: Mapping[str, tuple[File, str]], doubtful: int = 20, at_random: int = 20) -> str:
+def page(
+    files: Mapping[str, tuple[File, str]],
+    doubtful: int = 20,
+    at_random: int = 20,
+    first: Mapping[tuple[str, str], str] | None = None,
+) -> str:
+    """``first`` gives a question to show with each label it names."""
+    first = first or {}
     cards = []
     said = {name: (Plain(data), fingerprints(data)) for name, (data, _) in files.items()}
-    for data, layer, record, picked in choose([d for d, _ in files.values()], doubtful, at_random):
+    for data, layer, record, picked in choose([d for d, _ in files.values()], doubtful, at_random, first=first):
         plain, prints = said[data["id"]]
         claim, details = plain.claim(layer, record)
         cards.append(
@@ -168,6 +184,7 @@ def page(files: Mapping[str, tuple[File, str]], doubtful: int = 20, at_random: i
                 "record": record["id"],
                 "print": prints[record["id"]],
                 "picked": picked,
+                "ask": first.get((data["id"], record["id"]), ""),
                 "claim": claim,
                 "details": details,
                 "text": _around(files[data["id"]][1], main_span(layer, record)),

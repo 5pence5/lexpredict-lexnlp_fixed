@@ -9,5 +9,14 @@
   "l5",
   "x7"
  ],
- "disputed": {}
+ "disputed": {
+  "l2": {
+   "why": "Later readers split on relation: \"Starting with ... and in subsequent years\" runs from June 2004 onward / Identification is done in June, \"Starting with June 2004\"",
+   "should": "after"
+  },
+  "q1": {
+   "why": "Later readers split on real: sites can remain in 2010 even if 100 a year were done; no breach / [31] repeats cycle if ramps \"have not been retrofitted\"",
+   "should": "no"
+  }
+ }
 }

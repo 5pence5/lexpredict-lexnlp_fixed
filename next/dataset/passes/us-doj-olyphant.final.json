@@ -195,7 +195,8 @@
     "UNITED STATES OF AMERICA",
     "United States"
    ],
-   "at": "3|UNITED STATES OF AMERICA"
+   "at": "3|UNITED STATES OF AMERICA",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -209,7 +210,8 @@
     "U.S. Department of Justice"
    ],
    "at": "8|United States Department of Justice, Civil Rights Division, Coordination and Review Section",
-   "note": "The text uses \"Department\" and \"Department of Justice\" for the same body."
+   "note": "The text uses \"Department\" and \"Department of Justice\" for the same body.",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -220,7 +222,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
-   "note": "An office acting for the United States."
+   "note": "An office acting for the United States. Standing was a judgement call: two readers differed.",
+   "standing": "contracting"
   },
   {
    "id": "p4",
@@ -231,7 +234,8 @@
     "BOROUGH OF OLYPHANT, PENNSYLVANIA",
     "Borough"
    ],
-   "at": "5|BOROUGH OF OLYPHANT, PENNSYLVANIA"
+   "at": "5|BOROUGH OF OLYPHANT, PENNSYLVANIA",
+   "standing": "contracting"
   }
  ],
  "definitions": [

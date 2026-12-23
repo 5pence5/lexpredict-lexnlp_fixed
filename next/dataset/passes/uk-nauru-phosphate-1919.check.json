@@ -1,0 +1,17 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 68,
+ "not_shown": [
+  "a3",
+  "n18",
+  "n6",
+  "r1"
+ ],
+ "disputed": {
+  "n4": {
+   "why": "Later readers split on bearers: Commissioners sell the phosphates and hold the proceeds [25], [33] / Passive funding rule; sentence names nobody who defrays.",
+   "should": "Board of Commissioners"
+  }
+ }
+}

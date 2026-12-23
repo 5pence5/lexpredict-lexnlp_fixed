@@ -71,14 +71,16 @@
    "name": "First party",
    "kind": "other",
    "at": "5|[NAME OF INDIVIDUAL]",
-   "note": "Blank template, no label. May be an individual or, in unit 7, a company. Either party can be the Recipient."
+   "note": "Blank template, no label. May be an individual or, in unit 7, a company. Either party can be the Recipient.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
    "name": "Second party",
    "kind": "other",
    "at": "9|[NAME OF INDIVIDUAL]",
-   "note": "Blank template, no label. May be an individual or, in unit 11, a company. Either party can be the Recipient."
+   "note": "Blank template, no label. May be an individual or, in unit 11, a company. Either party can be the Recipient.",
+   "standing": "contracting"
   }
  ],
  "definitions": [

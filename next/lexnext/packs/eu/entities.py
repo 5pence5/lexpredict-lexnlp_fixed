@@ -6,16 +6,16 @@ from __future__ import annotations
 import re
 import tomllib
 from bisect import bisect_right
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, replace
-from functools import cache
+from functools import cache, partial
 from importlib.resources import files
 from typing import Any, Final
 
 from lexnext import IdentifierValue
 
 from .checks import CHECKS
-from .rules import MACRO, Names, Rules, any_of, expand, fold, rules
+from .rules import MACRO, Later, Names, Rules, any_of, expand, fold, rules
 from .scan import Finder, Places
 
 _SEPARATORS: Final = str.maketrans("", "", " \u00a0\u202f\u2009.-/\n\t‑–")
@@ -530,8 +530,12 @@ class CompanyReader:
 class IdentifierReader:
     """Finds registered numbers: VAT, company register, IBAN, LEI and the like."""
 
-    def __init__(self, items: list[dict[str, Any]], compile_: Any) -> None:
+    def __init__(self, items: list[dict[str, Any]], fill: Callable[[str], str]) -> None:
         self._items = []
+
+        def compile_(pattern: str) -> Later:
+            return Later(lambda: fill(pattern))
+
         labels: dict[str, list[str]] = {}
         for item in items:
             number, label, bare = item["pattern"], item.get("label"), item.get("bare")
@@ -548,7 +552,7 @@ class IdentifierReader:
                 else None
             )
             self._items.append((item, label or "", named, alone))
-        self._labels = _Labels(labels, compile_)
+        self._labels = _Labels(labels, fill)
         # Labels that many numbers share, such as "VAT", are tried once for all of them.
         self._shared = {
             label: compile_(rf"(?i:{_unnamed(label)})[\s:.]{{0,6}}(?:{'|'.join(numbers)})")
@@ -572,14 +576,16 @@ class IdentifierReader:
     def _find(self, text: str) -> Iterator[Identifier]:
         starts = self._labels.find(text)
         for label, pattern in self._shared.items():
-            starts[label] = [at for at in starts.get(label, ()) if pattern.match(text, at)]
+            if places := starts.get(label):
+                starts[label] = [at for at in places if pattern.get.match(text, at)]
         for item, label, named, alone in self._items:
             seen: set[int] = set()
-            for match in _labelled(named, text, starts.get(label, [])) if named else ():
+            places = starts.get(label)
+            for match in _labelled(named.get, text, places) if named and places else ():
                 if match.start("number") not in seen and (found := self._read(match, item, 1.0)):
                     seen.add(match.start("number"))
                     yield found
-            for match in _alone(alone, text) if alone else ():
+            for match in _alone(alone.get, text) if alone else ():
                 if match.start("number") not in seen and (found := self._read(match, item, 0.7)):
                     yield found
 
@@ -624,18 +630,22 @@ def _unnamed(pattern: str) -> str:
     return re.sub(r"\(\?P<\w+>", "(?:", pattern)
 
 
+def _joined(labels: tuple[str, ...], fill: Callable[[str], str]) -> str:
+    return fill(f"(?i:{'|'.join(f'(?:{_unnamed(label)})' for label in labels)})")
+
+
 class _Labels:
     """Finds every place where a label could start, in one pass for all numbers."""
 
-    def __init__(self, labels: Iterable[str], compile_: Any) -> None:
+    def __init__(self, labels: Iterable[str], fill: Callable[[str], str]) -> None:
         by_head: dict[str, list[str]] = {}
         for label in labels:
-            for head in _heads(compile_(_unnamed(label)).pattern):
+            for head in _heads(fill(_unnamed(label))):
                 by_head.setdefault(head, []).append(label)
         self._unknown = by_head.pop("", [])
         self._by_head = {head: [*found, *self._unknown] for head, found in by_head.items()}
         self._any = {
-            head: compile_(f"(?i:{'|'.join(f'(?:{_unnamed(label)})' for label in found)})")
+            head: Later(partial(_joined, tuple(found), fill))
             for head, found in [*self._by_head.items(), ("", self._unknown)]
         }
         heads = "".join(re.escape(c) for h in by_head for c in sorted({h, h.upper()[:1]}))
@@ -649,7 +659,7 @@ class _Labels:
         for match in self._scan.finditer(text) if self._scan else ():
             head = match[0].lower()
             head = head if head in self._by_head else ""
-            if (head or self._unknown) and self._any[head].match(text, match.start()):
+            if (head or self._unknown) and self._any[head].get.match(text, match.start()):
                 places.setdefault(head, []).append(match.start())
         out: dict[str, list[int]] = {}
         for head, found in places.items():
@@ -743,7 +753,9 @@ def identifiers(code: str | None = None) -> IdentifierReader:
     """Return the reader for one language, or the one for numbers that need no words."""
     if code is not None:
         language = rules(code)
-        return IdentifierReader(language.data.get("identifier", []), language.compile)
+        return IdentifierReader(
+            language.data.get("identifier", []), lambda p: language.fill(p.strip())
+        )
     path = files(__package__) / "data" / "identifiers.toml"
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     macros: dict[str, str] = {}
@@ -753,4 +765,4 @@ def identifiers(code: str | None = None) -> IdentifierReader:
 
     for name, value in data.get("macros", {}).items():
         macros[name] = fill(value)
-    return IdentifierReader(data["identifier"], lambda pattern: re.compile(fill(pattern)))
+    return IdentifierReader(data["identifier"], fill)

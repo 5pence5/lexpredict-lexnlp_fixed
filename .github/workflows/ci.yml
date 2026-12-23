@@ -87,13 +87,9 @@ jobs:
         run: .venv/bin/pytest lexnlp
 
   base-tests-py314:
-    # Advisory forward-regression job. Runs the base suite on Python
-    # 3.14 so we catch typing / deprecation regressions before 3.14
-    # becomes the default floor. Non-blocking.
     name: Base Tests (Python 3.14)
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    continue-on-error: true
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -126,16 +122,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: .venv/bin/python scripts/bootstrap_assets.py --nltk
 
-      - name: Run base suite (advisory, 3.14)
-        # gensim has no Python 3.14 build, so it is not installed here (see
-        # pyproject.toml). These files import it directly and cannot be collected;
-        # they run in the 3.13 job above. test_is_contract also needs it, through
-        # the published model, and is left to fail here: that is a real gap on 3.14.
-        run: |
-          .venv/bin/pytest lexnlp \
-            --ignore=lexnlp/ml/tests/test_gensim_utils_coverage.py \
-            --ignore=lexnlp/ml/tests/test_vectorizers_coverage.py \
-            --ignore=lexnlp/extract/en/contracts/tests/test_contract_type_detector_coverage.py
+      - name: Run base suite
+        run: .venv/bin/pytest lexnlp
 
   segmentation-quality:
     name: Lossless Segmentation Quality, Performance, and Scaling

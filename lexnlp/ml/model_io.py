@@ -243,10 +243,10 @@ def _load_legacy(path: Path) -> Any:
                 except Exception:
                     raise exc
     if suffix == ".cloudpickle":
-        from cloudpickle import load as cloudpickle_load
+        from lexnlp.ml.doc2vec import load_pickle
 
         with path.open("rb") as file:
-            return cloudpickle_load(file)
+            return load_pickle(file)
     if suffix == ".joblib":
         return _load_legacy_joblib(path)
     # Reject unknown suffixes instead of attempting unsafe deserialization

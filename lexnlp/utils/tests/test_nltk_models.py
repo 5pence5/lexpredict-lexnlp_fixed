@@ -41,3 +41,16 @@ def test_people_and_places_do_not_need_the_chunker() -> None:
     with patch.object(nltk.chunk, "ne_chunker", side_effect=AssertionError("loaded")):
         assert list(get_persons(text)) == ["John Smith"] * 5
         assert list(get_geopolitical(text)) == ["New York"] * 5
+
+
+def test_phrases_are_the_same_when_a_text_is_chunked_in_parts() -> None:
+    parser = nltk.RegexpParser("NP: {<DT>?<NN.*|JJ>*<NN.*>}")
+    tagged = nltk_models.pos_tag(["The", "holder", "sells", "common", "shares", "."] * 100)
+    assert nltk_models.chunk_phrases(parser, tagged) == parser.parse(tagged)
+    assert nltk_models.chunk_phrases(parser, []) == nltk.tree.Tree("S", [])
+
+
+def test_a_run_of_nouns_without_an_end_is_cut() -> None:
+    parser = nltk.RegexpParser("NP: {<NN|JJ>*<NN>}")
+    phrases = nltk_models.chunk_phrases(parser, [("x", "NN")] * 450)
+    assert [len(phrase) for phrase in phrases] == [200, 200, 50]

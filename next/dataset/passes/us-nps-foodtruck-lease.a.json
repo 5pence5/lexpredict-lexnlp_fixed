@@ -1,0 +1,3247 @@
+{
+ "end": "41|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Term of Lease",
+   "at": "13|1. Term of Lease"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Description of Premises",
+   "at": "15|2. Description of Premises"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Use of the Premises",
+   "at": "18|3. Use of the Premises"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Rent",
+   "at": "20|4. Rent"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Additional Rent",
+   "at": "22|5. Additional Rent"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Park Area Conditions",
+   "at": "23|6. Park Area Conditions"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "General Terms and Conditions",
+   "at": "40|7. General Terms and Conditions"
+  },
+  {
+   "id": "c6a",
+   "label": "6(a)",
+   "heading": "PARKING and VEHICLES",
+   "at": "24|(a) PARKING and VEHICLES",
+   "parent": "c6"
+  },
+  {
+   "id": "c6b",
+   "label": "6(b)",
+   "heading": "CONSUMPTION/SALE OF ALCOHOL",
+   "at": "27|(b) CONSUMPTION/SALE OF ALCOHOL",
+   "parent": "c6"
+  },
+  {
+   "id": "c6c",
+   "label": "6(c)",
+   "heading": "SALES OF FOOD and BEVERAGE",
+   "at": "28|(c) SALES OF FOOD and BEVERAGE",
+   "parent": "c6"
+  },
+  {
+   "id": "c6d",
+   "label": "6(d)",
+   "heading": "FOOD AND BEVERAGE SERVICE PRODUCTS",
+   "at": "34|(d) FOOD AND BEVERAGE SERVICE PRODUCTS",
+   "parent": "c6"
+  },
+  {
+   "id": "c6e",
+   "label": "6(e)",
+   "heading": "SIGNS",
+   "at": "35|(e) SIGNS",
+   "parent": "c6"
+  },
+  {
+   "id": "c6f",
+   "label": "6(f)",
+   "heading": "GENERATORS",
+   "at": "36|(f) GENERATORS",
+   "parent": "c6"
+  },
+  {
+   "id": "c6g",
+   "label": "6(g)",
+   "heading": "WATER",
+   "at": "37|(g) WATER",
+   "parent": "c6"
+  },
+  {
+   "id": "c6h",
+   "label": "6(h)",
+   "heading": "CLEAN UP/TRASH REMOVAL",
+   "at": "38|(h) CLEAN UP/TRASH REMOVAL",
+   "parent": "c6"
+  },
+  {
+   "id": "c6i",
+   "label": "6(i)",
+   "heading": "INCLEMENT WEATHER",
+   "at": "39|(i) INCLEMENT WEATHER",
+   "parent": "c6"
+  },
+  {
+   "id": "c6a1",
+   "label": "6(a).1",
+   "heading": "",
+   "at": "25|1. Parking",
+   "parent": "c6a"
+  },
+  {
+   "id": "c6a2",
+   "label": "6(a).2",
+   "heading": "",
+   "at": "26|2. Food",
+   "parent": "c6a"
+  },
+  {
+   "id": "c6c1",
+   "label": "6(c).1",
+   "heading": "",
+   "at": "31|1. The",
+   "parent": "c6c"
+  },
+  {
+   "id": "c6c2",
+   "label": "6(c).2",
+   "heading": "",
+   "at": "32|2. The",
+   "parent": "c6c"
+  },
+  {
+   "id": "c6c3",
+   "label": "6(c).3",
+   "heading": "",
+   "at": "33|3. Notwithstanding",
+   "parent": "c6c"
+  },
+  {
+   "id": "ca",
+   "label": "Exhibit A",
+   "heading": "GENERAL TERMS AND CONDITIONS",
+   "at": "46|EXHIBIT A: GENERAL"
+  },
+  {
+   "id": "ca1",
+   "label": "Exhibit A, Section 1",
+   "heading": "RESERVATION OF RIGHTS",
+   "at": "47|Section 1. RESERVATION OF RIGHTS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca2",
+   "label": "Exhibit A, Section 2",
+   "heading": "HISTORIC PROPERTY",
+   "at": "51|Section 2. HISTORIC PROPERTY",
+   "parent": "ca"
+  },
+  {
+   "id": "ca3",
+   "label": "Exhibit A, Section 3",
+   "heading": "SITE DISTURBANCE",
+   "at": "53|Section 3. SITE DISTURBANCE",
+   "parent": "ca"
+  },
+  {
+   "id": "ca4",
+   "label": "Exhibit A, Section 4",
+   "heading": "PERMITS AND IMPOSITIONS",
+   "at": "55|Section 4. PERMITS AND IMPOSITIONS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca5",
+   "label": "Exhibit A, Section 5",
+   "heading": "ALTERATIONS",
+   "at": "57|Section 5. ALTERATIONS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca6",
+   "label": "Exhibit A, Section 6",
+   "heading": "RECORDS AND AUDITS",
+   "at": "59|Section 6. RECORDS AND AUDITS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca7",
+   "label": "Exhibit A, Section 7",
+   "heading": "MAINTENANCE AND REPAIR",
+   "at": "63|Section 7. MAINTENANCE AND REPAIR",
+   "parent": "ca"
+  },
+  {
+   "id": "ca8",
+   "label": "Exhibit A, Section 8",
+   "heading": "UTILITIES",
+   "at": "68|Section 8. UTILITIES",
+   "parent": "ca"
+  },
+  {
+   "id": "ca9",
+   "label": "Exhibit A, Section 9",
+   "heading": "HAZARDOUS MATERIALS",
+   "at": "70|Section 9. HAZARDOUS MATERIALS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca10",
+   "label": "Exhibit A, Section 10",
+   "heading": "INSURANCE AND INDEMNIFICATION",
+   "at": "77|Section 10. INSURANCE AND INDEMNIFICATION",
+   "parent": "ca"
+  },
+  {
+   "id": "ca11",
+   "label": "Exhibit A, Section 11",
+   "heading": "DAMAGE OR DESTRUCTION",
+   "at": "85|Section 11. DAMAGE OR DESTRUCTION",
+   "parent": "ca"
+  },
+  {
+   "id": "ca12",
+   "label": "Exhibit A, Section 12",
+   "heading": "LIENS",
+   "at": "92|Section 12. LIENS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca13",
+   "label": "Exhibit A, Section 13",
+   "heading": "ASSIGNMENTS AND ENCUMBRANCES",
+   "at": "94|Section 13. ASSIGNMENTS AND ENCUMBRANCES",
+   "parent": "ca"
+  },
+  {
+   "id": "ca14",
+   "label": "Exhibit A, Section 14",
+   "heading": "DEFAULTS AND LESSOR’S REMEDIES",
+   "at": "96|Section 14. DEFAULTS AND LESSOR’S REMEDIES",
+   "parent": "ca"
+  },
+  {
+   "id": "ca15",
+   "label": "Exhibit A, Section 15",
+   "heading": "SURRENDER AND HOLDING OVER",
+   "at": "104|Section 15. SURRENDER AND HOLDING OVER",
+   "parent": "ca"
+  },
+  {
+   "id": "ca16",
+   "label": "Exhibit A, Section 16",
+   "heading": "EQUAL OPPORTUNITY LAWS",
+   "at": "109|Section 16. EQUAL OPPORTUNITY LAWS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca17",
+   "label": "Exhibit A, Section 17",
+   "heading": "INTEREST AND PENALTIES",
+   "at": "116|Section 17. INTEREST AND PENALTIES",
+   "parent": "ca"
+  },
+  {
+   "id": "ca18",
+   "label": "Exhibit A, Section 18",
+   "heading": "NOTICES",
+   "at": "118|Section 18. NOTICES",
+   "parent": "ca"
+  },
+  {
+   "id": "ca19",
+   "label": "Exhibit A, Section 19",
+   "heading": "OTHER PROVISIONS",
+   "at": "125|Section 19. OTHER PROVISIONS",
+   "parent": "ca"
+  },
+  {
+   "id": "ca1a",
+   "label": "Exhibit A, Section 1(a)",
+   "heading": "In General",
+   "at": "48|(a) In General",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca1ai",
+   "label": "Exhibit A, Section 1(a)(i)",
+   "heading": "",
+   "at": "48|(i) to enter",
+   "parent": "ca1a"
+  },
+  {
+   "id": "ca1aii",
+   "label": "Exhibit A, Section 1(a)(ii)",
+   "heading": "",
+   "at": "48|(ii) to restrict",
+   "parent": "ca1a"
+  },
+  {
+   "id": "ca1b",
+   "label": "Exhibit A, Section 1(b)",
+   "heading": "",
+   "at": "50|(b) Applicable Laws",
+   "parent": "ca1"
+  },
+  {
+   "id": "ca7a",
+   "label": "Exhibit A, Section 7(a)",
+   "heading": "In General",
+   "at": "64|(a) In General",
+   "parent": "ca7"
+  },
+  {
+   "id": "ca7b",
+   "label": "Exhibit A, Section 7(b)",
+   "heading": "Historic Property",
+   "at": "66|(b) Historic Property",
+   "parent": "ca7"
+  },
+  {
+   "id": "ca9a",
+   "label": "Exhibit A, Section 9(a)",
+   "heading": "In General",
+   "at": "72|(a) In General",
+   "parent": "ca9"
+  },
+  {
+   "id": "ca9b",
+   "label": "Exhibit A, Section 9(b)",
+   "heading": "",
+   "at": "73|(b) Hazardous Materials",
+   "parent": "ca9"
+  },
+  {
+   "id": "ca9ba",
+   "label": "Exhibit A, Section 9(b)(a)",
+   "heading": "",
+   "at": "73|(a) that requires",
+   "parent": "ca9b"
+  },
+  {
+   "id": "ca9bb",
+   "label": "Exhibit A, Section 9(b)(b)",
+   "heading": "",
+   "at": "73|(b) that is or",
+   "parent": "ca9b"
+  },
+  {
+   "id": "ca9bc",
+   "label": "Exhibit A, Section 9(b)(c)",
+   "heading": "",
+   "at": "74|(c) that is",
+   "parent": "ca9b"
+  },
+  {
+   "id": "ca9bd",
+   "label": "Exhibit A, Section 9(b)(d)",
+   "heading": "",
+   "at": "75|(d) that contains",
+   "parent": "ca9b"
+  },
+  {
+   "id": "ca9be",
+   "label": "Exhibit A, Section 9(b)(e)",
+   "heading": "",
+   "at": "76|(e) that contains polychlorinated",
+   "parent": "ca9b"
+  },
+  {
+   "id": "ca9bf",
+   "label": "Exhibit A, Section 9(b)(f)",
+   "heading": "",
+   "at": "76|(f) that contains radon",
+   "parent": "ca9b"
+  },
+  {
+   "id": "ca10a",
+   "label": "Exhibit A, Section 10(a)",
+   "heading": "Insurance",
+   "at": "78|(a) Insurance",
+   "parent": "ca10"
+  },
+  {
+   "id": "ca10b",
+   "label": "Exhibit A, Section 10(b)",
+   "heading": "Disposition of Insurance Proceeds",
+   "at": "79|(b) Disposition of Insurance Proceeds",
+   "parent": "ca10"
+  },
+  {
+   "id": "ca10c",
+   "label": "Exhibit A, Section 10(c)",
+   "heading": "Inadequate Insurance Coverage",
+   "at": "81|(c) Inadequate Insurance Coverage",
+   "parent": "ca10"
+  },
+  {
+   "id": "ca10d",
+   "label": "Exhibit A, Section 10(d)",
+   "heading": "Indemnity",
+   "at": "82|(d) Indemnity",
+   "parent": "ca10"
+  },
+  {
+   "id": "ca11a",
+   "label": "Exhibit A, Section 11(a)",
+   "heading": "Damage or Destruction; Duty to Restore",
+   "at": "86|(a) Damage or",
+   "parent": "ca11"
+  },
+  {
+   "id": "ca11a1",
+   "label": "Exhibit A, Section 11(a)(1)",
+   "heading": "",
+   "at": "87|(1) the Lessee",
+   "parent": "ca11a"
+  },
+  {
+   "id": "ca11a2",
+   "label": "Exhibit A, Section 11(a)(2)",
+   "heading": "",
+   "at": "88|(2) the Lessor",
+   "parent": "ca11a"
+  },
+  {
+   "id": "ca11b",
+   "label": "Exhibit A, Section 11(b)",
+   "heading": "No Termination; No Effect on Rental Obligation",
+   "at": "89|(b) No Termination",
+   "parent": "ca11"
+  },
+  {
+   "id": "ca12a",
+   "label": "Exhibit A, Section 12(a)",
+   "heading": "No Power in Lessee to Create",
+   "at": "93|(a) No Power",
+   "parent": "ca12"
+  },
+  {
+   "id": "ca14a",
+   "label": "Exhibit A, Section 14(a)",
+   "heading": "Termination for Default",
+   "at": "97|(a) Termination",
+   "parent": "ca14"
+  },
+  {
+   "id": "ca14b",
+   "label": "Exhibit A, Section 14(b)",
+   "heading": "No Waiver",
+   "at": "102|(b) No Waiver",
+   "parent": "ca14"
+  },
+  {
+   "id": "ca15a",
+   "label": "Exhibit A, Section 15(a)",
+   "heading": "Surrender of the Premises",
+   "at": "105|(a) Surrender",
+   "parent": "ca15"
+  },
+  {
+   "id": "ca15b",
+   "label": "Exhibit A, Section 15(b)",
+   "heading": "Holding Over",
+   "at": "108|(b) Holding",
+   "parent": "ca15"
+  },
+  {
+   "id": "ca16a",
+   "label": "Exhibit A, Section 16(a)",
+   "heading": "",
+   "at": "110|(a) Title VII",
+   "parent": "ca16"
+  },
+  {
+   "id": "ca16b",
+   "label": "Exhibit A, Section 16(b)",
+   "heading": "",
+   "at": "111|(b) Title V",
+   "parent": "ca16"
+  },
+  {
+   "id": "ca16c",
+   "label": "Exhibit A, Section 16(c)",
+   "heading": "",
+   "at": "112|(c) 41 C.F.R.",
+   "parent": "ca16"
+  },
+  {
+   "id": "ca16d",
+   "label": "Exhibit A, Section 16(d)",
+   "heading": "",
+   "at": "112|(d) the Age",
+   "parent": "ca16"
+  },
+  {
+   "id": "ca16e",
+   "label": "Exhibit A, Section 16(e)",
+   "heading": "",
+   "at": "113|(e) the Americans",
+   "parent": "ca16"
+  },
+  {
+   "id": "ca16f",
+   "label": "Exhibit A, Section 16(f)",
+   "heading": "",
+   "at": "113|(f) and all",
+   "parent": "ca16"
+  },
+  {
+   "id": "ca19a",
+   "label": "Exhibit A, Section 19(a)",
+   "heading": "",
+   "at": "126|(a) The Lessor",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19b",
+   "label": "Exhibit A, Section 19(b)",
+   "heading": "",
+   "at": "128|(b) This",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19c",
+   "label": "Exhibit A, Section 19(c)",
+   "heading": "",
+   "at": "129|(c) This",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19d",
+   "label": "Exhibit A, Section 19(d)",
+   "heading": "",
+   "at": "130|(d) The",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19e",
+   "label": "Exhibit A, Section 19(e)",
+   "heading": "",
+   "at": "131|(e) If",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19f",
+   "label": "Exhibit A, Section 19(f)",
+   "heading": "",
+   "at": "132|(f) All",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19g",
+   "label": "Exhibit A, Section 19(g)",
+   "heading": "",
+   "at": "133|(g) Time",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19h",
+   "label": "Exhibit A, Section 19(h)",
+   "heading": "",
+   "at": "134|(h) The",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19i",
+   "label": "Exhibit A, Section 19(i)",
+   "heading": "",
+   "at": "135|(i) This",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19j",
+   "label": "Exhibit A, Section 19(j)",
+   "heading": "",
+   "at": "136|(j) The",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19k",
+   "label": "Exhibit A, Section 19(k)",
+   "heading": "",
+   "at": "137|(k) If",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19l",
+   "label": "Exhibit A, Section 19(l)",
+   "heading": "",
+   "at": "138|(l) Any",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19m",
+   "label": "Exhibit A, Section 19(m)",
+   "heading": "",
+   "at": "140|(m) Nothing",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19n",
+   "label": "Exhibit A, Section 19(n)",
+   "heading": "",
+   "at": "142|(n) The",
+   "parent": "ca19"
+  },
+  {
+   "id": "ca19o",
+   "label": "Exhibit A, Section 19(o)",
+   "heading": "",
+   "at": "145|(o) The",
+   "parent": "ca19"
+  },
+  {
+   "id": "cb",
+   "label": "Exhibit B",
+   "heading": "Insurance Requirements",
+   "at": "146|EXHIBIT B: Insurance"
+  },
+  {
+   "id": "cb1",
+   "label": "Exhibit B, 1",
+   "heading": "Types of Insurance (Non-Construction)",
+   "at": "148|1. Types",
+   "parent": "cb"
+  },
+  {
+   "id": "cb2",
+   "label": "Exhibit B, 2",
+   "heading": "Conditions of Insurance",
+   "at": "153|2. Conditions",
+   "parent": "cb"
+  },
+  {
+   "id": "cb1a",
+   "label": "Exhibit B, 1(a)",
+   "heading": "Worker’s Compensation and Employer’s Liability Insurance",
+   "at": "149|(a) Worker",
+   "parent": "cb1"
+  },
+  {
+   "id": "cb1b",
+   "label": "Exhibit B, 1(b)",
+   "heading": "General Liability",
+   "at": "150|(b) General",
+   "parent": "cb1"
+  },
+  {
+   "id": "cb1c",
+   "label": "Exhibit B, 1(c)",
+   "heading": "Other",
+   "at": "152|(c) Other",
+   "parent": "cb1"
+  },
+  {
+   "id": "cb2a",
+   "label": "Exhibit B, 2(a)",
+   "heading": "",
+   "at": "154|(a) The policy",
+   "parent": "cb2"
+  },
+  {
+   "id": "cb2b",
+   "label": "Exhibit B, 2(b)",
+   "heading": "",
+   "at": "155|(b) All",
+   "parent": "cb2"
+  },
+  {
+   "id": "cb2c",
+   "label": "Exhibit B, 2(c)",
+   "heading": "",
+   "at": "156|(c) All",
+   "parent": "cb2"
+  },
+  {
+   "id": "cb2d",
+   "label": "Exhibit B, 2(d)",
+   "heading": "",
+   "at": "157|(d) All",
+   "parent": "cb2"
+  },
+  {
+   "id": "cb2e",
+   "label": "Exhibit B, 2(e)",
+   "heading": "",
+   "at": "160|(e) The Lessee",
+   "parent": "cb2"
+  },
+  {
+   "id": "cc",
+   "label": "Exhibit C",
+   "heading": "Lease Premises Map",
+   "at": "161|EXHIBIT C: Lease"
+  },
+  {
+   "id": "cd",
+   "label": "Exhibit D",
+   "heading": "Revenue Reporting Form",
+   "at": "162|EXHIBIT D: Revenue"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "Lessor",
+    "LESSOR"
+   ],
+   "at": "6|United States of America",
+   "role": "Lessor"
+  },
+  {
+   "id": "p2",
+   "name": "Lessee",
+   "kind": "company",
+   "aliases": [
+    "LESSEE"
+   ],
+   "at": "6|Lessee",
+   "role": "Lessee",
+   "note": "Name is blank."
+  },
+  {
+   "id": "p3",
+   "name": "National Park Service",
+   "kind": "public_body",
+   "aliases": [
+    "NPS",
+    "NATIONAL PARK SERVICE"
+   ],
+   "at": "6|National Park Service",
+   "role": "NPS",
+   "not_in": [
+    "NPS Organic Act",
+    "NPS Reference Manual",
+    "NPS 28",
+    "NPS Director’s Order",
+    "NPS Office of Public Health"
+   ],
+   "note": "The agency the Lessor acts through. Kept apart because it is given rights by name."
+  },
+  {
+   "id": "p4",
+   "name": "Superintendent",
+   "kind": "person",
+   "aliases": [
+    "park area Superintendent"
+   ],
+   "at": "61#1|Superintendent",
+   "role": "Superintendent",
+   "note": "An official of the Lessor, given reports and approvals by title."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6#1|Lease",
+   "meaning": "6|THIS LEASE"
+  },
+  {
+   "id": "d2",
+   "term": "6|Lessor",
+   "meaning": "6|the United States of America",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "6|NPS",
+   "meaning": "6|the National Park Service",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "6|Lessee",
+   "meaning": "3|[INSERT NAME OF LESSEE HERE]",
+   "party": "p2",
+   "note": "The name is missing before the label in unit 6, so this points at the title."
+  },
+  {
+   "id": "d5",
+   "term": "8|Park Area",
+   "meaning": "8|Boston National Historical Park"
+  },
+  {
+   "id": "d6",
+   "term": "13|Lease Term",
+   "meaning": "13|The term of this lease"
+  },
+  {
+   "id": "d7",
+   "term": "13|Commencement Date",
+   "meaning": "13|commencing on",
+   "note": "The date is blank."
+  },
+  {
+   "id": "d8",
+   "term": "13|Expiration Date",
+   "meaning": "13|expiring on",
+   "note": "The date is blank."
+  },
+  {
+   "id": "d9",
+   "term": "13|Termination Date",
+   "meaning": "13|such earlier date as this Lease may be terminated in accordance with its terms"
+  },
+  {
+   "id": "d10",
+   "term": "15#2|Premises",
+   "meaning": "15|The leased property",
+   "note": "Labelled again after the full description in unit 16."
+  },
+  {
+   "id": "d11",
+   "term": "30|FDA",
+   "meaning": "30|Food and Drug Administration"
+  },
+  {
+   "id": "d12",
+   "term": "50|Applicable Laws",
+   "meaning": "50|all present and future law >> activities on the Premises"
+  },
+  {
+   "id": "d13",
+   "term": "58#2|Alterations",
+   "meaning": "58|any construction, modifications, rehabilitation, reconstruction, or restoration of the Premises"
+  },
+  {
+   "id": "d14",
+   "term": "73|Hazardous Materials",
+   "meaning": "73|any material or other substance >> contains radon gas"
+  },
+  {
+   "id": "d15",
+   "term": "76|PCBs",
+   "meaning": "76|polychlorinated biphenyls"
+  },
+  {
+   "id": "d16",
+   "term": "117#1|Interest",
+   "meaning": "117|the percentage of interest charged >> or successor publication"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "18|only for the following purposes"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "33|if the NPS, in its sole discretion, determines >> public health requirements"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "35|absent prior written approval from the NPS"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "39|in the event of inclement weather"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "48|except in case of emergency"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "48|when necessary to administer this Lease or the Park Area"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "54|without the Lessor’s prior written approval"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "56|Except as otherwise may be provided in this Lease"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "58|without the Lessor’s prior written approval"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "61|upon request"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "64|ordinary wear and tear excepted"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "65|Subject to the availability of funds"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "66|If the Premises (or any part of the Premises) are historic property as indicated in Section 2 of this Exhibit A"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "72|except in compliance with >> in writing"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "80|if required by the Lessor"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "86|If the Premises or any portion thereof are damaged or destroyed at any time during the Lease Term"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "86|as directed by the Lessor"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "87|subject to the Lessor’s prior written approval"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "93|except as otherwise may be expressly approved >> terms of this Lease"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "95|without the Lessor’s prior written approval"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "97|if the Lessee fails to perform any of its responsibilities or obligations under this Lease"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "99|If the Lessee does not cure its default within the applicable cure period"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "100|If the Lessor has provided two (2) or more Notices of Default prior to a Notice of Default"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "101|If the Lessee fails to remove >> notice of termination"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "103|except by a written instrument executed by the Lessor"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": "105|ordinary wear and tear excepted"
+  },
+  {
+   "id": "x27",
+   "kind": "exception",
+   "at": "107|ordinary wear and tear excepted"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "107|at the election of the Lessor"
+  },
+  {
+   "id": "x29",
+   "kind": "exception",
+   "at": "119|Except as otherwise provided in this Lease"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "130|For breach or violation of this warranty"
+  },
+  {
+   "id": "x31",
+   "kind": "exception",
+   "at": "135|except by a written instrument executed by the Lessor and the Lessee"
+  },
+  {
+   "id": "x32",
+   "kind": "exception",
+   "at": "143|absent written authorization from the Lessor"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": "143|without prior, written approval of NPS"
+  },
+  {
+   "id": "x34",
+   "kind": "exception",
+   "at": "145|without prior written approval of the Superintendent"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": "147|where applicable as determined by the Lessor"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "role": "term",
+   "at": "13|days",
+   "unit": "day",
+   "note": "The number is blank."
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": "13|Commencement Date"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "expiry",
+   "at": "13|Expiration Date"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "other",
+   "at": "14|1 hour",
+   "value": "1",
+   "unit": "hour"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "deadline",
+   "at": "21|June 15, 2024",
+   "value": "2024-06-15"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": "21|September 15, 2024",
+   "value": "2024-09-15"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "period",
+   "at": "22#1|November 1, 2024",
+   "value": "2024-11-01"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "deadline",
+   "at": "22|December 15, 2024",
+   "value": "2024-12-15"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "period",
+   "at": "22#2|November 1, 2024",
+   "value": "2024-11-01"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": "43|Date"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": "45|Date"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "98#1|fifteen (15) calendar days",
+   "value": "15",
+   "unit": "day"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "98#2|fifteen (15) calendar days",
+   "value": "15",
+   "unit": "day"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "role": "notice",
+   "at": "157|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "14|During the Lease Term"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "14|between the hours of 8:00 AM and 6:00 PM"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "14|plus reasonable set-up time >> neither to exceed 1 hour",
+   "times": [
+    "t4"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "at": "21|by June 15, 2024",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "at": "21|by September 15, 2024",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": "22|by December 15, 2024",
+   "times": [
+    "t8"
+   ]
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "at": "22|by the Expiration Date",
+   "anchor": "22|the Expiration Date"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "32|at all times of operation"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "33|immediately"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": "48|at reasonable times"
+  },
+  {
+   "id": "l11",
+   "relation": "after",
+   "at": "48|following advance notice to the Lessee",
+   "anchor": "48|advance notice to the Lessee"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "at": "61|immediately after expiration of this authorization",
+   "anchor": "61|expiration of this authorization"
+  },
+  {
+   "id": "l13",
+   "relation": "during",
+   "at": "78|At all times during the Lease Term"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "87|as promptly as reasonably practicable and with all due diligence"
+  },
+  {
+   "id": "l15",
+   "relation": "before",
+   "at": "98|Before terminating this Lease for default",
+   "anchor": "98|terminating this Lease for default"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "98#1|fifteen (15) calendar days",
+   "times": [
+    "t12"
+   ]
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": "98#2|fifteen (15) calendar days",
+   "times": [
+    "t13"
+   ]
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "99|within the applicable cure period"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": "100|immediately"
+  },
+  {
+   "id": "l20",
+   "relation": "by",
+   "at": "101|by the Termination Date or a later date specified by the Lessor in the notice of termination",
+   "anchor": "101|the Termination Date or a later date specified by the Lessor in the notice of termination"
+  },
+  {
+   "id": "l21",
+   "relation": "by",
+   "at": "105|On or before the Expiration Date or Termination Date of this Lease",
+   "anchor": "105|the Expiration Date or Termination Date of this Lease"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "at": "130|immediately"
+  },
+  {
+   "id": "l23",
+   "relation": "on",
+   "at": "144|each time the Lessee closes its operations on the Premises",
+   "anchor": "144|the Lessee closes its operations on the Premises"
+  },
+  {
+   "id": "l24",
+   "relation": "during",
+   "at": "147|During the term of this Lease"
+  },
+  {
+   "id": "l25",
+   "relation": "at_least_before",
+   "at": "157|thirty (30) days prior written notice to the Lessor",
+   "times": [
+    "t14"
+   ]
+  },
+  {
+   "id": "l26",
+   "relation": "by",
+   "at": "158|on or before the Commencement Date",
+   "anchor": "158|the Commencement Date"
+  },
+  {
+   "id": "l27",
+   "relation": "after",
+   "at": "158|annually thereafter"
+  },
+  {
+   "id": "l28",
+   "relation": "during",
+   "at": "159|throughout the Lease Term"
+  },
+  {
+   "id": "l29",
+   "relation": "before",
+   "at": "159|before the expiration of the term of the policy",
+   "anchor": "159|the expiration of the term of the policy"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "rent",
+   "at": "21|$_________ per year",
+   "currency": "USD",
+   "per": "year"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "rent instalment",
+   "at": "21#1|$_____",
+   "currency": "USD"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "rent instalment",
+   "at": "21#2|$_____",
+   "currency": "USD"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "additional rent",
+   "at": "88|the insurance proceeds resulting from the damaged or destroyed Premises"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "reimbursement",
+   "at": "107|the then current market value thereof"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "interest",
+   "at": "117|the percentage of interest charged >> or successor publication"
+  },
+  {
+   "id": "a7",
+   "kind": "floor",
+   "role": "insurance limit",
+   "at": "149|One Million Dollars ($1,000,000)",
+   "value": "1000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a8",
+   "kind": "floor",
+   "role": "insurance limit",
+   "at": "150|One Million Dollars ($1,000,000)",
+   "value": "1000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a9",
+   "kind": "floor",
+   "role": "insurance limit",
+   "at": "150|Two Million Dollars ($2,000,000)",
+   "value": "2000000",
+   "currency": "USD"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": "14|access the Premises on [day(s) of the week] for the uses authorized herein",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "amounts": [],
+   "trigger": "14|may"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "action": "17|assign alternate locations authorized for use by the Lessee at the Lessor’s sole discretion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "17|may"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "17|be identified in an amended Exhibit C",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "17|will"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "action": "18|use the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "18|may"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": "20|pay to the Lessor rent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a1"
+   ],
+   "trigger": "20|must"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "21|be paid electronically via pay.gov",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a1"
+   ],
+   "trigger": "21#1|shall"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "21#1|be remitted to NPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "trigger": "21#2|shall"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": "21#2|be remitted to NPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "trigger": "21#3|shall"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "22#1|be remitted to the NPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [],
+   "trigger": "22#1|shall",
+   "note": "Covers Additional Rent incurred on or prior to November 1, 2024."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "22#2|be remitted to the NPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "22#2|shall",
+   "note": "Covers Additional Rent incurred after November 1, 2024."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "24|comply with parking and traffic determinations made by NPS staff",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "24|shall"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "action": "25|Parking on grass >> identified as restricted",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "25|is strictly prohibited"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "action": "26|be parked on National Park Service property overnight",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "26|may not"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "action": "27|Sale of alcoholic beverages",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "27|is PROHIBITED"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "30|be completed pursuant to guidelines >> food-code-2022",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "30|will",
+   "note": "Assessments are by the NPS Office of Public Health."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "31|provide proof that >> Certified Food Protection Manager",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "31|must"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "32|maintain a valid City of Boston Food Truck Permit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [],
+   "trigger": "32|must"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "action": "33|immediately suspend, terminate, or revoke this Lease",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [],
+   "trigger": "33|reserves the right to"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "action": "34|sale of single-use plastic water bottles",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "34|is not permitted"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "action": "34|be used in the distribution of food or beverages",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "34|must not",
+   "note": "Subject is polystyrene foam."
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "action": "35|be hung or affixed to any Park property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "35|may not"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "36|provide its own power",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "36#1|must"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "action": "36|exceed 60 decibels >> 50 feet from the truck",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "36|must not"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "37|providing sufficient water for its operations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "37|is responsible for"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "37|disposing of gray water and wastewater outside the Park Area",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "37|is responsible for"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": "38|trash collection and removal >> Lessee’s activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38|is responsible for"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": "38|be cleaned and left vacant and in broom clean condition nightly",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38|must"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "action": "38|disposing of its trash within the Park Area",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38|is prohibited from"
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "action": "39|providing shelter",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "39|are not responsible for"
+  },
+  {
+   "id": "n30",
+   "type": "right",
+   "action": "48|to enter onto the Premises >> enter upon the Premises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "amounts": [],
+   "trigger": "48|reserves to the Lessor the right"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "action": "48|to restrict access to or close the Premises >> Park Area resources",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "amounts": [],
+   "trigger": "48|reserves to the Lessor the right"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "action": "54|cut any timber or remove any other landscape features of the Premises such as shrubs or bushes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "54#1|may not"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "action": "54|conduct mining or drilling operations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "54#2|may not"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "action": "54|remove sand, gravel, or similar substances from the ground",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "54#2|may not"
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "action": "54|commit waste of any kind on the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "54#2|may not"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": "56|obtaining, at its expense >> under this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "56|is solely responsible for"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "action": "56|pay all costs, expenses >> taxes and assessments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "56|must"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "action": "58|make any Alterations of any nature to the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "58|may not"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "60|provide the Lessor and its agents >> conditions of this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "60|must"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": "61|provide the park area Superintendent >> resource impact assessments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [],
+   "trigger": "61|is to"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": "62|provide monthly reports identifying >> detailed in Exhibit D",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "62|shall"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "action": "62|suspension or termination of the lease",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "62#1|may result in",
+   "note": "Written as a possible result, not as a power."
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": "64|all repair and maintenance >> occupancy of the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "64|is solely responsible for"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": "65|other repair and maintenance of the Premises during the Lease Term",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "65|is responsible for"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": "66|be repaired and maintained in accordance with >> Cultural Resource Management Guideline",
+   "bearers": [],
+   "counterparties": [],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "66|must",
+   "note": "Does not say who repairs. Section 7(a) splits repairs between the parties."
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "action": "72|be used, treated, kept >> or into the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "72|may",
+   "note": "Negative is in 'No Hazardous Materials'."
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": "78|obtain and keep in force >> Exhibit B to this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a7",
+    "a8",
+    "a9"
+   ],
+   "trigger": "78|must"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": "79|be held by the Lessee >> purposes of this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "79|must"
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "action": "80|hold such proceeds for use in accordance with this Lease",
+   "bearers": [],
+   "counterparties": [],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "80|may",
+   "note": "Held by an insurance trustee, who is not a party."
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": "81#1|any inadequacy of insurance coverage or any failure of insurers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "81|is solely responsible for"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": "82|save, hold harmless and indemnify >> condition of the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "82|agrees to"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "action": "87|repair or replace the damaged or destroyed Premises >> damage or destruction",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16",
+    "x17",
+    "x18"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [],
+   "trigger": "87|must"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "action": "88|terminate this Lease without liability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "88|may"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "action": "88|pay the Lessor as additional rent >> destroyed Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a4"
+   ],
+   "trigger": "88|must"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "action": "93|take any action that may create >> in the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "93|has no power to"
+  },
+  {
+   "id": "n56",
+   "type": "prohibition",
+   "action": "95|assign, sublease, or encumber >> connection with this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "95|may not"
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "action": "97|terminate this Lease for default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "97|may"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": "98|provide the Lessee with a Notice of Default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l15"
+   ],
+   "amounts": [],
+   "trigger": "98|will"
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "action": "98|cure a monetary default",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l16"
+   ],
+   "amounts": [],
+   "trigger": "98|giving"
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "action": "98|cure a non-monetary default",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l17"
+   ],
+   "amounts": [],
+   "trigger": "98|giving"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "action": "99|terminate this Lease through written notice to the Lessee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "amounts": [],
+   "trigger": "99|may"
+  },
+  {
+   "id": "n62",
+   "type": "right",
+   "action": "99|require the Lessee to immediately remove >> the Premises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "amounts": [],
+   "trigger": "99|may"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "action": "100|choose at its sole discretion not to offer an opportunity to cure a default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "100#1|may"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "action": "100|terminate the lease immediately by notice to the Lessee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "amounts": [],
+   "trigger": "100#2|may"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "action": "101|impound or otherwise dispose of that property in accordance with 36 C.F.R. § 2.22",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "amounts": [],
+   "trigger": "101|may"
+  },
+  {
+   "id": "n66",
+   "type": "prohibition",
+   "action": "103|be waived or modified",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "103|may",
+   "note": "Negative is in 'No terms and conditions'."
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "action": "105|surrender and vacate the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [],
+   "trigger": "105|must"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "action": "105|remove the Lessee’s personal property from the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [],
+   "trigger": "105|must"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "action": "105|return the Premises, including >> Commencement Date",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [],
+   "trigger": "105|must"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "action": "107|be returned to the condition required under this section by the Lessee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "107|must"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "action": "107|reimbursement made therefor by the Lessee at the then current market value thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a5"
+   ],
+   "trigger": "107|must"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "action": "110|comply with the requirements of >> services to the public",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "110|must"
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "action": "114|in advertising for employees that will prevent those covered by these laws from qualifying for such employment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "114|will do nothing"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "action": "114|comply with all provisions >> as if fully set forth in this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "114|must"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "action": "115|comply with all provisions >> as if fully set forth in this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "115|must"
+  },
+  {
+   "id": "n76",
+   "type": "right",
+   "action": "117|impose penalties for late rent payments in accordance with Applicable Laws",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "117|may"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "action": "119|be in writing >> following addresses",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "119#1|must"
+  },
+  {
+   "id": "n78",
+   "type": "right",
+   "action": "119|designate by notice given in writing to the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "119|may"
+  },
+  {
+   "id": "n79",
+   "type": "exemption",
+   "action": "127|be responsible or obligated for any losses or liabilities of the Lessee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "127|Under no circumstances will"
+  },
+  {
+   "id": "n80",
+   "type": "prohibition",
+   "action": "127|publicize, or otherwise circulate >> governmental agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "127|may not"
+  },
+  {
+   "id": "n81",
+   "type": "right",
+   "action": "130|immediately terminate this Lease for default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "amounts": [],
+   "trigger": "130|will have the right to"
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "action": "135|be amended or modified",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "135|may not"
+  },
+  {
+   "id": "n83",
+   "type": "right",
+   "action": "138|pursue either the rights enumerated in this Lease or remedies authorized by law, or both",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "138|may"
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "action": "139|any costs or expenses incurred >> including court costs",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "139|will be liable for"
+  },
+  {
+   "id": "n85",
+   "type": "exemption",
+   "action": "140|expend, in any fiscal year >> matter of this Lease",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "140|Nothing contained in this Lease binds"
+  },
+  {
+   "id": "n86",
+   "type": "exemption",
+   "action": "140|involve the Lessor in any contract >> such appropriations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "140|Nothing contained in this Lease binds"
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "action": "142|at its sole cost and expense, obtaining >> authorized herein",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "142|shall be responsible for"
+  },
+  {
+   "id": "n88",
+   "type": "prohibition",
+   "action": "143|store any equipment or supplies at the Premises or elsewhere in the Park Area",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x32"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "143|shall not"
+  },
+  {
+   "id": "n89",
+   "type": "prohibition",
+   "action": "143|be placed upon any public space, including the ground adjacent to the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x33"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "143#2|shall",
+   "note": "Negative is in 'No item'."
+  },
+  {
+   "id": "n90",
+   "type": "obligation",
+   "action": "144|remove all outdoor equipment (such as Lessee supplied trash bins)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l23"
+   ],
+   "amounts": [],
+   "trigger": "144|will be required to"
+  },
+  {
+   "id": "n91",
+   "type": "prohibition",
+   "action": "145|employ a National Park Service employee >> in any status",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "145|shall not"
+  },
+  {
+   "id": "n92",
+   "type": "obligation",
+   "action": "147|maintain the following insurance coverage >> insurance policy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x35"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "amounts": [
+    "a7",
+    "a8",
+    "a9"
+   ],
+   "trigger": "147|must"
+  },
+  {
+   "id": "n93",
+   "type": "obligation",
+   "action": "151|insure the performance by the Lessee of its indemnity obligations under this Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "151|must"
+  },
+  {
+   "id": "n94",
+   "type": "obligation",
+   "action": "154|provide that in the event of loss >> proceeds by the Lessee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "154|must"
+  },
+  {
+   "id": "n95",
+   "type": "obligation",
+   "action": "155|name the United States of America, on behalf of the National Park Service, as an additional insured",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "155|must"
+  },
+  {
+   "id": "n96",
+   "type": "obligation",
+   "action": "156|be issued by one or more companies >> acceptable to the Lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "156|must"
+  },
+  {
+   "id": "n97",
+   "type": "obligation",
+   "action": "157|provide that such policies >> notice to the Lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l25"
+   ],
+   "amounts": [],
+   "trigger": "157|must"
+  },
+  {
+   "id": "n98",
+   "type": "obligation",
+   "action": "158|provide to the Lessor a copy of each policy >> full force and effect",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l26",
+    "l27"
+   ],
+   "amounts": [],
+   "trigger": "158|must"
+  },
+  {
+   "id": "n99",
+   "type": "obligation",
+   "action": "159|maintain all policies provided",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l28"
+   ],
+   "amounts": [],
+   "trigger": "159#1|must"
+  },
+  {
+   "id": "n100",
+   "type": "obligation",
+   "action": "159|renew such policies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l29"
+   ],
+   "amounts": [],
+   "trigger": "159#2|must"
+  },
+  {
+   "id": "n101",
+   "type": "prohibition",
+   "action": "160|do anything, or permit anything to be done >> under this Exhibit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "160|may not"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "16|Exhibit C",
+   "targets": [
+    "cc"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "17|Exhibit C",
+   "targets": [
+    "cc"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "notwithstanding",
+   "at": "33|Exhibit A, Section 14(a)",
+   "targets": [
+    "ca14a"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "at": "40|Exhibit A",
+   "targets": [
+    "ca"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "62|Exhibit D",
+   "targets": [
+    "cd"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "66|Section 2 of this Exhibit A",
+   "targets": [
+    "ca2"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "78|Exhibit B",
+   "targets": [
+    "cb"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "81|Exhibit B",
+   "targets": [
+    "cb"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "84|this section",
+   "targets": [
+    "ca10"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "89|paragraph (a)(2) in this section",
+   "targets": [
+    "ca11a2"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "91|this Section 11",
+   "targets": [
+    "ca11"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "106|Exhibit C",
+   "targets": [
+    "cc"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "107|this section",
+   "targets": [
+    "ca15"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "154|this section",
+   "targets": [
+    "cb2"
+   ]
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "156|this section",
+   "targets": [
+    "cb2"
+   ]
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "160|this Exhibit",
+   "targets": [
+    "cb"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "norm": "n18",
+   "at": "33|the Lessee has failed to comply with food safety requirements and/or any other public health requirements",
+   "clause": "c6c"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "n42",
+   "at": "62|Failure to submit the required reports in a timely fashion",
+   "duty": "n41"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n57",
+   "at": "97|the Lessee fails to perform any of its responsibilities or obligations under this Lease"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n61",
+   "at": "99|the Lessee does not cure its default"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n62",
+   "at": "99|the Lessee does not cure its default"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "norm": "n65",
+   "at": "101|If the Lessee fails to remove all of its Personal Property from the Premises",
+   "duty": "n68"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "norm": "n76",
+   "at": "117|late rent payments",
+   "duty": "n5"
+  },
+  {
+   "id": "q8",
+   "scope": "clause",
+   "norm": "n81",
+   "at": "130|breach or violation of this warranty",
+   "clause": "ca19d"
+  }
+ ]
+}

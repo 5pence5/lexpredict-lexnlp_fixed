@@ -1,0 +1,73 @@
+name: Fuzz
+
+on:
+  pull_request:
+  push:
+  schedule:
+    # Every night with new random texts.
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Seed for the random texts
+        default: "0"
+      iterations:
+        description: Random texts per function
+        default: "1000"
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.13"
+
+jobs:
+  fuzz:
+    name: Fuzz Extractors and Segmenters
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Cache NLTK data
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/nltk_data
+          key: nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv --python "${PYTHON_VERSION}"
+          uv sync --frozen --python .venv/bin/python --group dev
+
+      - name: Bootstrap NLTK data
+        run: .venv/bin/python scripts/bootstrap_assets.py --nltk
+
+      # A pull request always gets the same texts, so that it fails only for what it changes.
+      - name: Fuzz
+        env:
+          SEED: ${{ github.event_name == 'schedule' && github.run_number || inputs.seed || '0' }}
+          ITERATIONS: ${{ github.event_name == 'schedule' && '1000' || inputs.iterations || '60' }}
+        run: |
+          .venv/bin/python scripts/fuzz_extractors.py \
+            --seed "${SEED}" --iterations "${ITERATIONS}" --report artifacts/fuzz.json
+
+      - name: Upload findings
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-findings
+          path: artifacts/fuzz.json
+          if-no-files-found: ignore

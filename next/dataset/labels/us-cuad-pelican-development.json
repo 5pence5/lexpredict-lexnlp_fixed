@@ -1,0 +1,4218 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-pelican-development",
+ "language": "en",
+ "title": "PelicanDeliversInc 20200211 S-1 EX-10.3 11975895 EX-10.3 Development Agreement1",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "software development",
+ "split": "dev",
+ "group": "cuad-pelicandeliversinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "989cfc8e62885937f49435e97273778d6a3f647e34758f2155e2ccf646ee3b81",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cA",
+   "label": "Appendix A",
+   "heading": "STATEMENT OF WORK",
+   "at": {
+    "start": 332,
+    "end": 16257,
+    "quote": "STATEMENT OF WORK - APPENDIX A This Statement of Work is issued to and made part of that Software Development Agreement executed by and between Developer and Client on the Effective Date (the Agreement). Any word or phrase not otherwise defined in this Appendix will have the meaning ascribed in the Agreement.\n\n1. Project Overview The purpose of this project is to develop additional features for the Pelican Delivers software. This includes POS integration, Google Maps API, payment processing features, ID verification, reporting, driver app improvement and workflow, and a front facing web application for customers to find, order, and receive products via deliver or pickup.\n\n2. Specifications Number of applications included in Phase 1:1 Tech Stack: iOS (Objective - C or Swift), PhP, MySQL, AWS Hosting, jQuery, and JavaScript language: English Design: Custom to client\n\n2\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n3. Delivery Schedule Based on the current requirements and this SOW, Seattle Software Developers estimates that this project will take around six [4] months of development, testing, and deployment. This estimate may change depending on unforeseen circumstances or requirements. We estimate that the website (Customer Portal) will take 3 months to complete because this will be the priority.\n\n4. Fee Payment Schedule Fees: The Fees for the Project shall be $279,000.00 Payment Schedule: Client shall pay Developer: 20% Deposit ($55,800.00) to be paid at the start of the project. 20% ($55,800.00) to be paid upon completion of Milestone #1. 20% ($55,800.00) to be paid upon completion of Milestone #2. 20% ($55,800.00) to be paid upon completion of Milestone #3. 20% ($55,800.00) to be paid upon completion of Milestone #4.\n\n*Milestone Delivery Schedule for Phase 1\n\nMilestone #1 -January 1st, 2019 Milestone #2- February 1st, 2019. Milestone #3 - March 1st, 2019. Milestone #4 - April 1st, 2019.\n\n3\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n5. Statement of Work Website (Customer Portal) Users will be able to go to the Pelican Delivers front-end website and easily search, browse, and order cannabis. Before a user can gain access to the website, they must first verify their birthday (users must be 21 and over to even view the website). · Header o There will be a header with a few basic informal menu items such as Home, How It Works, Features, etc. o To the very right there will be a Login/ Signup button and My Cart · Login / Signup o This will prompt the user to either Login or Signup for a new account o Login will ask the user for their email ID and password § If users have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email · New users can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday · Profile o After the user logs in they can view their profile which will allow them to: § Edit their profile information § Add and verify their ID § Add delivery addresses § Select current delivery address o Users shall also be able to add their payment information § This is where the application will use Daily Pay and link to the customers bank · My Orders o Users can view their open orders, processing orders, in progress orders, and delivered § Open order - Customer has clicked checkout but has not paid, app is searching for drivers to fulfill the order.\n\n4\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n§ Processing order - A driver has accepted the delivery request and the dispensary has been alerted to prepare the products for pickup. Payment has been successfully submitted by the customer. § In progress order -The driver has purchased the product from the vendor and is now on the way to delivering the product to the customer. § Delivered order -The driver has delivered the product to the customer and the customer has confirmed receipt of the order. o Users can also access their history and re-order the same products from a dispensary. This feature clears their current cart and populates it with the products from the previous order. · Search o The search bar will be powered by Google Maps o Search results will vary depending on the user's current delivery address in their profile or they can search another address in the search field o Results can be viewed in either a \"Map View\" or a \"List View\" o The only dispensaries that will be displayed are ones that can delivery to that address and are open. Closed stores will be displayed at the bottom of the screen and be grayed out o Results will have the dispensaries logo, name, address, phone number, and open hours · Selecting Dispensary o When users select a dispensary, they'll be able to search for products, navigate through categories, view products details (farm, THC, CBD, etc.), and change the size of the item o To order a user can hover over the item and click \"Add to Cart\" o Once a product has been added to cart, the \"My Cart\" in the header will update o By going to \"My Cart\" users can check-out and pay · Payment o Users will pay by linking their bank accounts via Evergreen Gateway o Account information will be stored and used for future orders o Once payment is confirmed users may proceed to completing their order · Age / ID Verification o After payment is confirmed users must upload their government issued ID and a selfie o Trulioo will verify if the issued ID is valid and if the selfie matches the ID o Once verification is completed the user will be able to complete the order · Check out o If customer ID has been verified and the customer's cart is confirmed, the application will search for nearby drivers. § If a driver is found, the driver can either accept of decline the order · Drivers will be notified one at a time (queue system), with the river closest to the dispensary being notified first, then the next driver, etc. · Each driver will have a set amount of time (e.g. 10 seconds) to accept or reject the order, or the order will automatically be rejected by time and the lack of response will be recorded for future reference/internal driver ranking in the future. § If the driver accepts, the dispensary will be notified of the order § If the driver declines, the application will look for another drive\n\n5\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If no drivers are found, users will not be charged and will have the option to pick up the order in-store or browse for a new dispensary o If an order is accepted the dispensary will begin preparing the product for the driver to pick up o Customers will receive updates on the status of their order via SMS, email, or website Dispensary Portal Before dispensaries can access their account, they must provide the owners first and last n me, email, phone number, OBA, License Number, and upload a picture of their license. This process can be submitted manually or through an online form. Once Pelican verifies all their information, Pelican administrators can authorize the dispensaries account and the dispensary will be given credentials to access the dispensary portal. The application will have a database of business and license information provided by Pelican to help automate the verification process, however Pelican administrators must still manually authorize new dispensaries. · POS System o The application will tie into the dispensaries POS system and pull the inventory, product details, price, and quantity o The application will pull data from the POS system once every 1-2 hours o If a product is low, it will not be displayed on the front-end website or mobile apps § The low quantity can be defined by the dispensary § Ability for dispensary owner to input Username and Password for PO system connection using the Greenbits login to authenticate and connect. · Notifications o The application will notify dispensaries when an order comes through via § Email § Portal Notification § New orders will be listed at the top of the list · Orders o Dispensaries will be able to view the status of an order. New orders will be at the top of the list. The order will either be for pickup or delivery. § If the order is for pick up the dispensary just needs to prepare the order and wait for the customer to arrive § If the order is for delivery the dispensary will prepare the order and view the driver associated to that order § Once the driver comes in to pay and pick-up the order the dispensary ill verify the driver by matching the order ID and having the driver release funds for the purchase § After funds have been released the status of the order will be automatically updated and the dispensary the driver will begin delivering the product to the customer\n\n6\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no Dispensaries can run basic reports on orders § Products § Dates § Product / Product Details § Quantity § Product Size § Delivery Address I City § Revenue · Products o Products will be populated by pulling inventory from POS system § Script will run every 1-2 hours to update the inventory o Have the ability to associate multiple images to products Admin Portal · Verifications o Admins will manually verify new dispensaries that sign-up by reviewing their uploaded documents § Once verified they can select \"Approved\" and that will grant the dispensary access to the portal · If accepted, it will send an automated email to the dispensary notifying them § Admins can decline the application. · If declined it will send an automated email to the dispensary notifying them o Driver ID and License verification § Driver applications displayed here with uploaded licenses · Drivers will have to fill out and upload a 1099 or w-9 tax document. · Once all documents are verified a green check mark next to \"background check\" will appear · Reports Reports will be very basic for phase 1. Seattle Software Developers will try their best to complete the following features in Phase 1 but will not be penalized if they are pushed to Phase 2. o Dispensary orders by history/volume over custom time periods o Order Details broken down by dispensary o Driver transaction history · User management o User creation/management for dispensaries, drivers and customers, including viewing basic profile information and password resets. o Ability to add funds to driver, dispensaries and customers to their Pelican accounts.\n\n7\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\nBack-end Development · Evergreen Gateway o Customer payments go into Evergreen Gateway o Payments are distributed from Evergreen Gateway via Daily Pay to drivers and dispensaries · Daily Pay o Customer orders the product and pays Pelican through Evergreen Gateway. o Payment is held in Pelican's escrow account in Evergreen Gateway. o Order goes into a pending / processing status. o When the driver goes to pick up the product, he/she brings up the order and hits \"release funds\" in the phone after verifying the order. o The money goes to the dispensaries Daily Pay account, and they can withdraw from the Evergreen Gateway accounts through the daily pay application / APL o When the driver delivers the order and customer acknowledges order received, then the driver and Pelican get paid. o Stores and Drivers will both have Daily Pay accounts tied to their bank accounts. o Driver will scan the customers ID using the Trulioo API right before they handle the delivery to the customer. After this last ID check, the transaction will be completed. · Trulioo o Will be used to verify government issued IDs o Compare and match users ID with selfie's o Make sure users are of age · Twilio o Will be used for client to customer communication during an order · Payouts, Subscription fees, flat fees, commissions fees § Commission fees - 25% commission on delivery orders. Admin will have the ability to change the % or fee based on dispensary § Flat fees - $1 in store pickup orders through the app or website § Subscription Fee - $500 a month subscription per store · Top sponsors will pay $750 instead of $500 § Withdrawing Fee - $1 fee added to the existing daily pay fees § Delivery fee - 20% of delivery fee will go to Pelican. 80% will go to driver · Integrating with Dispensaries POS system o Dispensaries menu should be searchable for web. o Spider / crawling SEO o Only working on integrating with Greenbits for phase 1 · State Module - Creating state rules o Legal age to purchase o State is recreational or medical or both o Purchase limits - how much product can a customer purchase at a time\n\n8\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If Medical Marijuana State - we will need an upload feature for customers to upload their medical marijuana recommendation (no medical orders will be allowed in phase 1) · Dispensary Sign Up o When new retail shops sign up, they will have a list of available zip codes o Only one dispensary per zip code will be allowed o Once a zip code is claimed it will not be available until that dispensary stops he monthly fee or gets removed from the system Driver Companion App (iOS) The driver companion app will be available on the iOS platform for Phase 1 but will eventually be made available on Android. The companion app will allow drivers to signup, become authenticate and authorized by Pelican, create/link their payment accounts, view orders, choose to confirm orders, navigate to dispensaries/customers, and view order histories. Ability to \"Start\" and \"End\" shift. Makes driver active or inactive. · Login / Signup o This will prompt the driver to either Login or Signup for a new account o Login will ask the drivers for their email ID and password § If drivers have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email o New drivers can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday § Driver's License § Car License Plate # § Car Make/Model and photo § Driver Photo § Upload car insurance paperwork · Profile o After the driver logs in they can view their profile which will allow them to: § Edit their profile information § Change Password § Submit vehicle change information § Set Delivery Radius (open orders within this radius will be shown to the driver) § Drivers can also add their bank account information and withdraw Daily Pay funds\n\n9\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n· Delivery Info o Drivers can view Open Orders within their radius and select them for deliver § Time estimates will come based on Google API § Once a driver has selected an Open Order and the customer has completed the purchase, the Order changes to Processing Order and allows the Driver to navigate to the Dispensary. § After arriving at the dispensary, driver can press \"Order Pickup\", which signals the driver has purchased the product from the dispensary. § Driver can then navigate to the customer for product delivery, customer can view driver's eta based on their location and Google navigation results. § If the driver has any issues with product pickup or delivery, they can contact the customer via SMS (using Twilio API) § Upon arrival at customer location, driver must verify customer identity by taking a picture of/scanning the customer's ID. Once the customer's ID is verified and the product is delivered, the customer must confirm receipt of the product for the order to be considered complete. · Delivery History o Drivers will be able to view their previous deliveries\n\n10\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n7. Acknowledgement by Client Client agrees to the terms of the Statement of work Appendix A hereto attached and acknowledges receipt of a copy of this Agreement."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Project Overview",
+   "parent": "cA",
+   "at": {
+    "start": 644,
+    "end": 1011,
+    "quote": "1. Project Overview The purpose of this project is to develop additional features for the Pelican Delivers software. This includes POS integration, Google Maps API, payment processing features, ID verification, reporting, driver app improvement and workflow, and a front facing web application for customers to find, order, and receive products via deliver or pickup."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Specifications",
+   "parent": "cA",
+   "at": {
+    "start": 1013,
+    "end": 1259,
+    "quote": "2. Specifications Number of applications included in Phase 1:1 Tech Stack: iOS (Objective - C or Swift), PhP, MySQL, AWS Hosting, jQuery, and JavaScript language: English Design: Custom to client\n\n2\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Delivery Schedule",
+   "parent": "cA",
+   "at": {
+    "start": 1265,
+    "end": 1655,
+    "quote": "3. Delivery Schedule Based on the current requirements and this SOW, Seattle Software Developers estimates that this project will take around six [4] months of development, testing, and deployment. This estimate may change depending on unforeseen circumstances or requirements. We estimate that the website (Customer Portal) will take 3 months to complete because this will be the priority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Fee Payment Schedule",
+   "parent": "cA",
+   "at": {
+    "start": 1657,
+    "end": 2311,
+    "quote": "4. Fee Payment Schedule Fees: The Fees for the Project shall be $279,000.00 Payment Schedule: Client shall pay Developer: 20% Deposit ($55,800.00) to be paid at the start of the project. 20% ($55,800.00) to be paid upon completion of Milestone #1. 20% ($55,800.00) to be paid upon completion of Milestone #2. 20% ($55,800.00) to be paid upon completion of Milestone #3. 20% ($55,800.00) to be paid upon completion of Milestone #4.\n\n*Milestone Delivery Schedule for Phase 1\n\nMilestone #1 -January 1st, 2019 Milestone #2- February 1st, 2019. Milestone #3 - March 1st, 2019. Milestone #4 - April 1st, 2019.\n\n3\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4m",
+   "label": "Milestone Delivery Schedule for Phase 1",
+   "heading": "Milestone Delivery Schedule for Phase 1",
+   "parent": "c4",
+   "at": {
+    "start": 2089,
+    "end": 2311,
+    "quote": "*Milestone Delivery Schedule for Phase 1\n\nMilestone #1 -January 1st, 2019 Milestone #2- February 1st, 2019. Milestone #3 - March 1st, 2019. Milestone #4 - April 1st, 2019.\n\n3\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Statement of Work",
+   "parent": "cA",
+   "at": {
+    "start": 2317,
+    "end": 16090,
+    "quote": "5. Statement of Work Website (Customer Portal) Users will be able to go to the Pelican Delivers front-end website and easily search, browse, and order cannabis. Before a user can gain access to the website, they must first verify their birthday (users must be 21 and over to even view the website). · Header o There will be a header with a few basic informal menu items such as Home, How It Works, Features, etc. o To the very right there will be a Login/ Signup button and My Cart · Login / Signup o This will prompt the user to either Login or Signup for a new account o Login will ask the user for their email ID and password § If users have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email · New users can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday · Profile o After the user logs in they can view their profile which will allow them to: § Edit their profile information § Add and verify their ID § Add delivery addresses § Select current delivery address o Users shall also be able to add their payment information § This is where the application will use Daily Pay and link to the customers bank · My Orders o Users can view their open orders, processing orders, in progress orders, and delivered § Open order - Customer has clicked checkout but has not paid, app is searching for drivers to fulfill the order.\n\n4\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n§ Processing order - A driver has accepted the delivery request and the dispensary has been alerted to prepare the products for pickup. Payment has been successfully submitted by the customer. § In progress order -The driver has purchased the product from the vendor and is now on the way to delivering the product to the customer. § Delivered order -The driver has delivered the product to the customer and the customer has confirmed receipt of the order. o Users can also access their history and re-order the same products from a dispensary. This feature clears their current cart and populates it with the products from the previous order. · Search o The search bar will be powered by Google Maps o Search results will vary depending on the user's current delivery address in their profile or they can search another address in the search field o Results can be viewed in either a \"Map View\" or a \"List View\" o The only dispensaries that will be displayed are ones that can delivery to that address and are open. Closed stores will be displayed at the bottom of the screen and be grayed out o Results will have the dispensaries logo, name, address, phone number, and open hours · Selecting Dispensary o When users select a dispensary, they'll be able to search for products, navigate through categories, view products details (farm, THC, CBD, etc.), and change the size of the item o To order a user can hover over the item and click \"Add to Cart\" o Once a product has been added to cart, the \"My Cart\" in the header will update o By going to \"My Cart\" users can check-out and pay · Payment o Users will pay by linking their bank accounts via Evergreen Gateway o Account information will be stored and used for future orders o Once payment is confirmed users may proceed to completing their order · Age / ID Verification o After payment is confirmed users must upload their government issued ID and a selfie o Trulioo will verify if the issued ID is valid and if the selfie matches the ID o Once verification is completed the user will be able to complete the order · Check out o If customer ID has been verified and the customer's cart is confirmed, the application will search for nearby drivers. § If a driver is found, the driver can either accept of decline the order · Drivers will be notified one at a time (queue system), with the river closest to the dispensary being notified first, then the next driver, etc. · Each driver will have a set amount of time (e.g. 10 seconds) to accept or reject the order, or the order will automatically be rejected by time and the lack of response will be recorded for future reference/internal driver ranking in the future. § If the driver accepts, the dispensary will be notified of the order § If the driver declines, the application will look for another drive\n\n5\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If no drivers are found, users will not be charged and will have the option to pick up the order in-store or browse for a new dispensary o If an order is accepted the dispensary will begin preparing the product for the driver to pick up o Customers will receive updates on the status of their order via SMS, email, or website Dispensary Portal Before dispensaries can access their account, they must provide the owners first and last n me, email, phone number, OBA, License Number, and upload a picture of their license. This process can be submitted manually or through an online form. Once Pelican verifies all their information, Pelican administrators can authorize the dispensaries account and the dispensary will be given credentials to access the dispensary portal. The application will have a database of business and license information provided by Pelican to help automate the verification process, however Pelican administrators must still manually authorize new dispensaries. · POS System o The application will tie into the dispensaries POS system and pull the inventory, product details, price, and quantity o The application will pull data from the POS system once every 1-2 hours o If a product is low, it will not be displayed on the front-end website or mobile apps § The low quantity can be defined by the dispensary § Ability for dispensary owner to input Username and Password for PO system connection using the Greenbits login to authenticate and connect. · Notifications o The application will notify dispensaries when an order comes through via § Email § Portal Notification § New orders will be listed at the top of the list · Orders o Dispensaries will be able to view the status of an order. New orders will be at the top of the list. The order will either be for pickup or delivery. § If the order is for pick up the dispensary just needs to prepare the order and wait for the customer to arrive § If the order is for delivery the dispensary will prepare the order and view the driver associated to that order § Once the driver comes in to pay and pick-up the order the dispensary ill verify the driver by matching the order ID and having the driver release funds for the purchase § After funds have been released the status of the order will be automatically updated and the dispensary the driver will begin delivering the product to the customer\n\n6\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no Dispensaries can run basic reports on orders § Products § Dates § Product / Product Details § Quantity § Product Size § Delivery Address I City § Revenue · Products o Products will be populated by pulling inventory from POS system § Script will run every 1-2 hours to update the inventory o Have the ability to associate multiple images to products Admin Portal · Verifications o Admins will manually verify new dispensaries that sign-up by reviewing their uploaded documents § Once verified they can select \"Approved\" and that will grant the dispensary access to the portal · If accepted, it will send an automated email to the dispensary notifying them § Admins can decline the application. · If declined it will send an automated email to the dispensary notifying them o Driver ID and License verification § Driver applications displayed here with uploaded licenses · Drivers will have to fill out and upload a 1099 or w-9 tax document. · Once all documents are verified a green check mark next to \"background check\" will appear · Reports Reports will be very basic for phase 1. Seattle Software Developers will try their best to complete the following features in Phase 1 but will not be penalized if they are pushed to Phase 2. o Dispensary orders by history/volume over custom time periods o Order Details broken down by dispensary o Driver transaction history · User management o User creation/management for dispensaries, drivers and customers, including viewing basic profile information and password resets. o Ability to add funds to driver, dispensaries and customers to their Pelican accounts.\n\n7\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\nBack-end Development · Evergreen Gateway o Customer payments go into Evergreen Gateway o Payments are distributed from Evergreen Gateway via Daily Pay to drivers and dispensaries · Daily Pay o Customer orders the product and pays Pelican through Evergreen Gateway. o Payment is held in Pelican's escrow account in Evergreen Gateway. o Order goes into a pending / processing status. o When the driver goes to pick up the product, he/she brings up the order and hits \"release funds\" in the phone after verifying the order. o The money goes to the dispensaries Daily Pay account, and they can withdraw from the Evergreen Gateway accounts through the daily pay application / APL o When the driver delivers the order and customer acknowledges order received, then the driver and Pelican get paid. o Stores and Drivers will both have Daily Pay accounts tied to their bank accounts. o Driver will scan the customers ID using the Trulioo API right before they handle the delivery to the customer. After this last ID check, the transaction will be completed. · Trulioo o Will be used to verify government issued IDs o Compare and match users ID with selfie's o Make sure users are of age · Twilio o Will be used for client to customer communication during an order · Payouts, Subscription fees, flat fees, commissions fees § Commission fees - 25% commission on delivery orders. Admin will have the ability to change the % or fee based on dispensary § Flat fees - $1 in store pickup orders through the app or website § Subscription Fee - $500 a month subscription per store · Top sponsors will pay $750 instead of $500 § Withdrawing Fee - $1 fee added to the existing daily pay fees § Delivery fee - 20% of delivery fee will go to Pelican. 80% will go to driver · Integrating with Dispensaries POS system o Dispensaries menu should be searchable for web. o Spider / crawling SEO o Only working on integrating with Greenbits for phase 1 · State Module - Creating state rules o Legal age to purchase o State is recreational or medical or both o Purchase limits - how much product can a customer purchase at a time\n\n8\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If Medical Marijuana State - we will need an upload feature for customers to upload their medical marijuana recommendation (no medical orders will be allowed in phase 1) · Dispensary Sign Up o When new retail shops sign up, they will have a list of available zip codes o Only one dispensary per zip code will be allowed o Once a zip code is claimed it will not be available until that dispensary stops he monthly fee or gets removed from the system Driver Companion App (iOS) The driver companion app will be available on the iOS platform for Phase 1 but will eventually be made available on Android. The companion app will allow drivers to signup, become authenticate and authorized by Pelican, create/link their payment accounts, view orders, choose to confirm orders, navigate to dispensaries/customers, and view order histories. Ability to \"Start\" and \"End\" shift. Makes driver active or inactive. · Login / Signup o This will prompt the driver to either Login or Signup for a new account o Login will ask the drivers for their email ID and password § If drivers have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email o New drivers can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday § Driver's License § Car License Plate # § Car Make/Model and photo § Driver Photo § Upload car insurance paperwork · Profile o After the driver logs in they can view their profile which will allow them to: § Edit their profile information § Change Password § Submit vehicle change information § Set Delivery Radius (open orders within this radius will be shown to the driver) § Drivers can also add their bank account information and withdraw Daily Pay funds\n\n9\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n· Delivery Info o Drivers can view Open Orders within their radius and select them for deliver § Time estimates will come based on Google API § Once a driver has selected an Open Order and the customer has completed the purchase, the Order changes to Processing Order and allows the Driver to navigate to the Dispensary. § After arriving at the dispensary, driver can press \"Order Pickup\", which signals the driver has purchased the product from the dispensary. § Driver can then navigate to the customer for product delivery, customer can view driver's eta based on their location and Google navigation results. § If the driver has any issues with product pickup or delivery, they can contact the customer via SMS (using Twilio API) § Upon arrival at customer location, driver must verify customer identity by taking a picture of/scanning the customer's ID. Once the customer's ID is verified and the product is delivered, the customer must confirm receipt of the product for the order to be considered complete. · Delivery History o Drivers will be able to view their previous deliveries\n\n10\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cw",
+   "label": "Website (Customer Portal)",
+   "heading": "Website (Customer Portal)",
+   "parent": "c5",
+   "at": {
+    "start": 2338,
+    "end": 7103,
+    "quote": "Website (Customer Portal) Users will be able to go to the Pelican Delivers front-end website and easily search, browse, and order cannabis. Before a user can gain access to the website, they must first verify their birthday (users must be 21 and over to even view the website). · Header o There will be a header with a few basic informal menu items such as Home, How It Works, Features, etc. o To the very right there will be a Login/ Signup button and My Cart · Login / Signup o This will prompt the user to either Login or Signup for a new account o Login will ask the user for their email ID and password § If users have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email · New users can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday · Profile o After the user logs in they can view their profile which will allow them to: § Edit their profile information § Add and verify their ID § Add delivery addresses § Select current delivery address o Users shall also be able to add their payment information § This is where the application will use Daily Pay and link to the customers bank · My Orders o Users can view their open orders, processing orders, in progress orders, and delivered § Open order - Customer has clicked checkout but has not paid, app is searching for drivers to fulfill the order.\n\n4\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n§ Processing order - A driver has accepted the delivery request and the dispensary has been alerted to prepare the products for pickup. Payment has been successfully submitted by the customer. § In progress order -The driver has purchased the product from the vendor and is now on the way to delivering the product to the customer. § Delivered order -The driver has delivered the product to the customer and the customer has confirmed receipt of the order. o Users can also access their history and re-order the same products from a dispensary. This feature clears their current cart and populates it with the products from the previous order. · Search o The search bar will be powered by Google Maps o Search results will vary depending on the user's current delivery address in their profile or they can search another address in the search field o Results can be viewed in either a \"Map View\" or a \"List View\" o The only dispensaries that will be displayed are ones that can delivery to that address and are open. Closed stores will be displayed at the bottom of the screen and be grayed out o Results will have the dispensaries logo, name, address, phone number, and open hours · Selecting Dispensary o When users select a dispensary, they'll be able to search for products, navigate through categories, view products details (farm, THC, CBD, etc.), and change the size of the item o To order a user can hover over the item and click \"Add to Cart\" o Once a product has been added to cart, the \"My Cart\" in the header will update o By going to \"My Cart\" users can check-out and pay · Payment o Users will pay by linking their bank accounts via Evergreen Gateway o Account information will be stored and used for future orders o Once payment is confirmed users may proceed to completing their order · Age / ID Verification o After payment is confirmed users must upload their government issued ID and a selfie o Trulioo will verify if the issued ID is valid and if the selfie matches the ID o Once verification is completed the user will be able to complete the order · Check out o If customer ID has been verified and the customer's cart is confirmed, the application will search for nearby drivers. § If a driver is found, the driver can either accept of decline the order · Drivers will be notified one at a time (queue system), with the river closest to the dispensary being notified first, then the next driver, etc. · Each driver will have a set amount of time (e.g. 10 seconds) to accept or reject the order, or the order will automatically be rejected by time and the lack of response will be recorded for future reference/internal driver ranking in the future. § If the driver accepts, the dispensary will be notified of the order § If the driver declines, the application will look for another drive\n\n5\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If no drivers are found, users will not be charged and will have the option to pick up the order in-store or browse for a new dispensary o If an order is accepted the dispensary will begin preparing the product for the driver to pick up o Customers will receive updates on the status of their order via SMS, email, or website"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cw.1",
+   "label": "Header",
+   "heading": "Header",
+   "parent": "cw",
+   "at": {
+    "start": 2616,
+    "end": 2798,
+    "quote": "· Header o There will be a header with a few basic informal menu items such as Home, How It Works, Features, etc. o To the very right there will be a Login/ Signup button and My Cart"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.2",
+   "label": "Login / Signup",
+   "heading": "Login / Signup",
+   "parent": "cw",
+   "at": {
+    "start": 2799,
+    "end": 3287,
+    "quote": "· Login / Signup o This will prompt the user to either Login or Signup for a new account o Login will ask the user for their email ID and password § If users have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email · New users can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.3",
+   "label": "Profile",
+   "heading": "Profile",
+   "parent": "cw",
+   "at": {
+    "start": 3288,
+    "end": 3636,
+    "quote": "· Profile o After the user logs in they can view their profile which will allow them to: § Edit their profile information § Add and verify their ID § Add delivery addresses § Select current delivery address o Users shall also be able to add their payment information § This is where the application will use Daily Pay and link to the customers bank"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.4",
+   "label": "My Orders",
+   "heading": "My Orders",
+   "parent": "cw",
+   "at": {
+    "start": 3637,
+    "end": 4551,
+    "quote": "· My Orders o Users can view their open orders, processing orders, in progress orders, and delivered § Open order - Customer has clicked checkout but has not paid, app is searching for drivers to fulfill the order.\n\n4\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n§ Processing order - A driver has accepted the delivery request and the dispensary has been alerted to prepare the products for pickup. Payment has been successfully submitted by the customer. § In progress order -The driver has purchased the product from the vendor and is now on the way to delivering the product to the customer. § Delivered order -The driver has delivered the product to the customer and the customer has confirmed receipt of the order. o Users can also access their history and re-order the same products from a dispensary. This feature clears their current cart and populates it with the products from the previous order."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.5",
+   "label": "Search",
+   "heading": "Search",
+   "parent": "cw",
+   "at": {
+    "start": 4552,
+    "end": 5089,
+    "quote": "· Search o The search bar will be powered by Google Maps o Search results will vary depending on the user's current delivery address in their profile or they can search another address in the search field o Results can be viewed in either a \"Map View\" or a \"List View\" o The only dispensaries that will be displayed are ones that can delivery to that address and are open. Closed stores will be displayed at the bottom of the screen and be grayed out o Results will have the dispensaries logo, name, address, phone number, and open hours"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.6",
+   "label": "Selecting Dispensary",
+   "heading": "Selecting Dispensary",
+   "parent": "cw",
+   "at": {
+    "start": 5090,
+    "end": 5492,
+    "quote": "· Selecting Dispensary o When users select a dispensary, they'll be able to search for products, navigate through categories, view products details (farm, THC, CBD, etc.), and change the size of the item o To order a user can hover over the item and click \"Add to Cart\" o Once a product has been added to cart, the \"My Cart\" in the header will update o By going to \"My Cart\" users can check-out and pay"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.7",
+   "label": "Payment",
+   "heading": "Payment",
+   "parent": "cw",
+   "at": {
+    "start": 5493,
+    "end": 5708,
+    "quote": "· Payment o Users will pay by linking their bank accounts via Evergreen Gateway o Account information will be stored and used for future orders o Once payment is confirmed users may proceed to completing their order"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.8",
+   "label": "Age / ID Verification",
+   "heading": "Age / ID Verification",
+   "parent": "cw",
+   "at": {
+    "start": 5709,
+    "end": 5977,
+    "quote": "· Age / ID Verification o After payment is confirmed users must upload their government issued ID and a selfie o Trulioo will verify if the issued ID is valid and if the selfie matches the ID o Once verification is completed the user will be able to complete the order"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cw.9",
+   "label": "Check out",
+   "heading": "Check out",
+   "parent": "cw",
+   "at": {
+    "start": 5978,
+    "end": 7103,
+    "quote": "· Check out o If customer ID has been verified and the customer's cart is confirmed, the application will search for nearby drivers. § If a driver is found, the driver can either accept of decline the order · Drivers will be notified one at a time (queue system), with the river closest to the dispensary being notified first, then the next driver, etc. · Each driver will have a set amount of time (e.g. 10 seconds) to accept or reject the order, or the order will automatically be rejected by time and the lack of response will be recorded for future reference/internal driver ranking in the future. § If the driver accepts, the dispensary will be notified of the order § If the driver declines, the application will look for another drive\n\n5\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If no drivers are found, users will not be charged and will have the option to pick up the order in-store or browse for a new dispensary o If an order is accepted the dispensary will begin preparing the product for the driver to pick up o Customers will receive updates on the status of their order via SMS, email, or website"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cd",
+   "label": "Dispensary Portal",
+   "heading": "Dispensary Portal",
+   "parent": "c5",
+   "at": {
+    "start": 7104,
+    "end": 9559,
+    "quote": "Dispensary Portal Before dispensaries can access their account, they must provide the owners first and last n me, email, phone number, OBA, License Number, and upload a picture of their license. This process can be submitted manually or through an online form. Once Pelican verifies all their information, Pelican administrators can authorize the dispensaries account and the dispensary will be given credentials to access the dispensary portal. The application will have a database of business and license information provided by Pelican to help automate the verification process, however Pelican administrators must still manually authorize new dispensaries. · POS System o The application will tie into the dispensaries POS system and pull the inventory, product details, price, and quantity o The application will pull data from the POS system once every 1-2 hours o If a product is low, it will not be displayed on the front-end website or mobile apps § The low quantity can be defined by the dispensary § Ability for dispensary owner to input Username and Password for PO system connection using the Greenbits login to authenticate and connect. · Notifications o The application will notify dispensaries when an order comes through via § Email § Portal Notification § New orders will be listed at the top of the list · Orders o Dispensaries will be able to view the status of an order. New orders will be at the top of the list. The order will either be for pickup or delivery. § If the order is for pick up the dispensary just needs to prepare the order and wait for the customer to arrive § If the order is for delivery the dispensary will prepare the order and view the driver associated to that order § Once the driver comes in to pay and pick-up the order the dispensary ill verify the driver by matching the order ID and having the driver release funds for the purchase § After funds have been released the status of the order will be automatically updated and the dispensary the driver will begin delivering the product to the customer\n\n6\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no Dispensaries can run basic reports on orders § Products § Dates § Product / Product Details § Quantity § Product Size § Delivery Address I City § Revenue · Products o Products will be populated by pulling inventory from POS system § Script will run every 1-2 hours to update the inventory o Have the ability to associate multiple images to products"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cd.1",
+   "label": "POS System",
+   "heading": "POS System",
+   "parent": "cd",
+   "at": {
+    "start": 7765,
+    "end": 8254,
+    "quote": "· POS System o The application will tie into the dispensaries POS system and pull the inventory, product details, price, and quantity o The application will pull data from the POS system once every 1-2 hours o If a product is low, it will not be displayed on the front-end website or mobile apps § The low quantity can be defined by the dispensary § Ability for dispensary owner to input Username and Password for PO system connection using the Greenbits login to authenticate and connect."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cd.2",
+   "label": "Notifications",
+   "heading": "Notifications",
+   "parent": "cd",
+   "at": {
+    "start": 8255,
+    "end": 8426,
+    "quote": "· Notifications o The application will notify dispensaries when an order comes through via § Email § Portal Notification § New orders will be listed at the top of the list"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cd.3",
+   "label": "Orders",
+   "heading": "Orders",
+   "parent": "cd",
+   "at": {
+    "start": 8427,
+    "end": 9364,
+    "quote": "· Orders o Dispensaries will be able to view the status of an order. New orders will be at the top of the list. The order will either be for pickup or delivery. § If the order is for pick up the dispensary just needs to prepare the order and wait for the customer to arrive § If the order is for delivery the dispensary will prepare the order and view the driver associated to that order § Once the driver comes in to pay and pick-up the order the dispensary ill verify the driver by matching the order ID and having the driver release funds for the purchase § After funds have been released the status of the order will be automatically updated and the dispensary the driver will begin delivering the product to the customer\n\n6\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no Dispensaries can run basic reports on orders § Products § Dates § Product / Product Details § Quantity § Product Size § Delivery Address I City § Revenue"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cd.4",
+   "label": "Products",
+   "heading": "Products",
+   "parent": "cd",
+   "at": {
+    "start": 9365,
+    "end": 9559,
+    "quote": "· Products o Products will be populated by pulling inventory from POS system § Script will run every 1-2 hours to update the inventory o Have the ability to associate multiple images to products"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "ca",
+   "label": "Admin Portal",
+   "heading": "Admin Portal",
+   "parent": "c5",
+   "at": {
+    "start": 9560,
+    "end": 10867,
+    "quote": "Admin Portal · Verifications o Admins will manually verify new dispensaries that sign-up by reviewing their uploaded documents § Once verified they can select \"Approved\" and that will grant the dispensary access to the portal · If accepted, it will send an automated email to the dispensary notifying them § Admins can decline the application. · If declined it will send an automated email to the dispensary notifying them o Driver ID and License verification § Driver applications displayed here with uploaded licenses · Drivers will have to fill out and upload a 1099 or w-9 tax document. · Once all documents are verified a green check mark next to \"background check\" will appear · Reports Reports will be very basic for phase 1. Seattle Software Developers will try their best to complete the following features in Phase 1 but will not be penalized if they are pushed to Phase 2. o Dispensary orders by history/volume over custom time periods o Order Details broken down by dispensary o Driver transaction history · User management o User creation/management for dispensaries, drivers and customers, including viewing basic profile information and password resets. o Ability to add funds to driver, dispensaries and customers to their Pelican accounts.\n\n7\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ca.1",
+   "label": "Verifications",
+   "heading": "Verifications",
+   "parent": "ca",
+   "at": {
+    "start": 9573,
+    "end": 10242,
+    "quote": "· Verifications o Admins will manually verify new dispensaries that sign-up by reviewing their uploaded documents § Once verified they can select \"Approved\" and that will grant the dispensary access to the portal · If accepted, it will send an automated email to the dispensary notifying them § Admins can decline the application. · If declined it will send an automated email to the dispensary notifying them o Driver ID and License verification § Driver applications displayed here with uploaded licenses · Drivers will have to fill out and upload a 1099 or w-9 tax document. · Once all documents are verified a green check mark next to \"background check\" will appear"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "ca.2",
+   "label": "Reports",
+   "heading": "Reports",
+   "parent": "ca",
+   "at": {
+    "start": 10243,
+    "end": 10577,
+    "quote": "· Reports Reports will be very basic for phase 1. Seattle Software Developers will try their best to complete the following features in Phase 1 but will not be penalized if they are pushed to Phase 2. o Dispensary orders by history/volume over custom time periods o Order Details broken down by dispensary o Driver transaction history"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "ca.3",
+   "label": "User management",
+   "heading": "User management",
+   "parent": "ca",
+   "at": {
+    "start": 10578,
+    "end": 10867,
+    "quote": "· User management o User creation/management for dispensaries, drivers and customers, including viewing basic profile information and password resets. o Ability to add funds to driver, dispensaries and customers to their Pelican accounts.\n\n7\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb",
+   "label": "Back-end Development",
+   "heading": "Back-end Development",
+   "parent": "c5",
+   "at": {
+    "start": 10873,
+    "end": 13481,
+    "quote": "Back-end Development · Evergreen Gateway o Customer payments go into Evergreen Gateway o Payments are distributed from Evergreen Gateway via Daily Pay to drivers and dispensaries · Daily Pay o Customer orders the product and pays Pelican through Evergreen Gateway. o Payment is held in Pelican's escrow account in Evergreen Gateway. o Order goes into a pending / processing status. o When the driver goes to pick up the product, he/she brings up the order and hits \"release funds\" in the phone after verifying the order. o The money goes to the dispensaries Daily Pay account, and they can withdraw from the Evergreen Gateway accounts through the daily pay application / APL o When the driver delivers the order and customer acknowledges order received, then the driver and Pelican get paid. o Stores and Drivers will both have Daily Pay accounts tied to their bank accounts. o Driver will scan the customers ID using the Trulioo API right before they handle the delivery to the customer. After this last ID check, the transaction will be completed. · Trulioo o Will be used to verify government issued IDs o Compare and match users ID with selfie's o Make sure users are of age · Twilio o Will be used for client to customer communication during an order · Payouts, Subscription fees, flat fees, commissions fees § Commission fees - 25% commission on delivery orders. Admin will have the ability to change the % or fee based on dispensary § Flat fees - $1 in store pickup orders through the app or website § Subscription Fee - $500 a month subscription per store · Top sponsors will pay $750 instead of $500 § Withdrawing Fee - $1 fee added to the existing daily pay fees § Delivery fee - 20% of delivery fee will go to Pelican. 80% will go to driver · Integrating with Dispensaries POS system o Dispensaries menu should be searchable for web. o Spider / crawling SEO o Only working on integrating with Greenbits for phase 1 · State Module - Creating state rules o Legal age to purchase o State is recreational or medical or both o Purchase limits - how much product can a customer purchase at a time\n\n8\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If Medical Marijuana State - we will need an upload feature for customers to upload their medical marijuana recommendation (no medical orders will be allowed in phase 1) · Dispensary Sign Up o When new retail shops sign up, they will have a list of available zip codes o Only one dispensary per zip code will be allowed o Once a zip code is claimed it will not be available until that dispensary stops he monthly fee or gets removed from the system"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cb.1",
+   "label": "Evergreen Gateway",
+   "heading": "Evergreen Gateway",
+   "parent": "cb",
+   "at": {
+    "start": 10894,
+    "end": 11051,
+    "quote": "· Evergreen Gateway o Customer payments go into Evergreen Gateway o Payments are distributed from Evergreen Gateway via Daily Pay to drivers and dispensaries"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.2",
+   "label": "Daily Pay",
+   "heading": "Daily Pay",
+   "parent": "cb",
+   "at": {
+    "start": 11052,
+    "end": 11922,
+    "quote": "· Daily Pay o Customer orders the product and pays Pelican through Evergreen Gateway. o Payment is held in Pelican's escrow account in Evergreen Gateway. o Order goes into a pending / processing status. o When the driver goes to pick up the product, he/she brings up the order and hits \"release funds\" in the phone after verifying the order. o The money goes to the dispensaries Daily Pay account, and they can withdraw from the Evergreen Gateway accounts through the daily pay application / APL o When the driver delivers the order and customer acknowledges order received, then the driver and Pelican get paid. o Stores and Drivers will both have Daily Pay accounts tied to their bank accounts. o Driver will scan the customers ID using the Trulioo API right before they handle the delivery to the customer. After this last ID check, the transaction will be completed."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.3",
+   "label": "Trulioo",
+   "heading": "Trulioo",
+   "parent": "cb",
+   "at": {
+    "start": 11923,
+    "end": 12051,
+    "quote": "· Trulioo o Will be used to verify government issued IDs o Compare and match users ID with selfie's o Make sure users are of age"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.4",
+   "label": "Twilio",
+   "heading": "Twilio",
+   "parent": "cb",
+   "at": {
+    "start": 12052,
+    "end": 12128,
+    "quote": "· Twilio o Will be used for client to customer communication during an order"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.5",
+   "label": "Payouts, Subscription fees, flat fees, commissions fees",
+   "heading": "Payouts, Subscription fees, flat fees, commissions fees",
+   "parent": "cb",
+   "at": {
+    "start": 12129,
+    "end": 12624,
+    "quote": "· Payouts, Subscription fees, flat fees, commissions fees § Commission fees - 25% commission on delivery orders. Admin will have the ability to change the % or fee based on dispensary § Flat fees - $1 in store pickup orders through the app or website § Subscription Fee - $500 a month subscription per store · Top sponsors will pay $750 instead of $500 § Withdrawing Fee - $1 fee added to the existing daily pay fees § Delivery fee - 20% of delivery fee will go to Pelican. 80% will go to driver"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.6",
+   "label": "Integrating with Dispensaries POS system",
+   "heading": "Integrating with Dispensaries POS system",
+   "parent": "cb",
+   "at": {
+    "start": 12625,
+    "end": 12798,
+    "quote": "· Integrating with Dispensaries POS system o Dispensaries menu should be searchable for web. o Spider / crawling SEO o Only working on integrating with Greenbits for phase 1"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.7",
+   "label": "State Module - Creating state rules",
+   "heading": "State Module - Creating state rules",
+   "parent": "cb",
+   "at": {
+    "start": 12799,
+    "end": 13202,
+    "quote": "· State Module - Creating state rules o Legal age to purchase o State is recreational or medical or both o Purchase limits - how much product can a customer purchase at a time\n\n8\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\no If Medical Marijuana State - we will need an upload feature for customers to upload their medical marijuana recommendation (no medical orders will be allowed in phase 1)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cb.8",
+   "label": "Dispensary Sign Up",
+   "heading": "Dispensary Sign Up",
+   "parent": "cb",
+   "at": {
+    "start": 13203,
+    "end": 13481,
+    "quote": "· Dispensary Sign Up o When new retail shops sign up, they will have a list of available zip codes o Only one dispensary per zip code will be allowed o Once a zip code is claimed it will not be available until that dispensary stops he monthly fee or gets removed from the system"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cv",
+   "label": "Driver Companion App (iOS)",
+   "heading": "Driver Companion App (iOS)",
+   "parent": "c5",
+   "at": {
+    "start": 13482,
+    "end": 16090,
+    "quote": "Driver Companion App (iOS) The driver companion app will be available on the iOS platform for Phase 1 but will eventually be made available on Android. The companion app will allow drivers to signup, become authenticate and authorized by Pelican, create/link their payment accounts, view orders, choose to confirm orders, navigate to dispensaries/customers, and view order histories. Ability to \"Start\" and \"End\" shift. Makes driver active or inactive. · Login / Signup o This will prompt the driver to either Login or Signup for a new account o Login will ask the drivers for their email ID and password § If drivers have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email o New drivers can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday § Driver's License § Car License Plate # § Car Make/Model and photo § Driver Photo § Upload car insurance paperwork · Profile o After the driver logs in they can view their profile which will allow them to: § Edit their profile information § Change Password § Submit vehicle change information § Set Delivery Radius (open orders within this radius will be shown to the driver) § Drivers can also add their bank account information and withdraw Daily Pay funds\n\n9\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020\n\n\n\n\n\n· Delivery Info o Drivers can view Open Orders within their radius and select them for deliver § Time estimates will come based on Google API § Once a driver has selected an Open Order and the customer has completed the purchase, the Order changes to Processing Order and allows the Driver to navigate to the Dispensary. § After arriving at the dispensary, driver can press \"Order Pickup\", which signals the driver has purchased the product from the dispensary. § Driver can then navigate to the customer for product delivery, customer can view driver's eta based on their location and Google navigation results. § If the driver has any issues with product pickup or delivery, they can contact the customer via SMS (using Twilio API) § Upon arrival at customer location, driver must verify customer identity by taking a picture of/scanning the customer's ID. Once the customer's ID is verified and the product is delivered, the customer must confirm receipt of the product for the order to be considered complete. · Delivery History o Drivers will be able to view their previous deliveries\n\n10\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cv.1",
+   "label": "Login / Signup",
+   "heading": "Login / Signup",
+   "parent": "cv",
+   "at": {
+    "start": 13935,
+    "end": 14548,
+    "quote": "· Login / Signup o This will prompt the driver to either Login or Signup for a new account o Login will ask the drivers for their email ID and password § If drivers have forgotten their password, they can click the \"Forgot Password\" link which will provide them with a recovery email o New drivers can select Sign-up and go through the quick and easy sign-up process. The application will ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday § Driver's License § Car License Plate # § Car Make/Model and photo § Driver Photo § Upload car insurance paperwork"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cv.2",
+   "label": "Profile",
+   "heading": "Profile",
+   "parent": "cv",
+   "at": {
+    "start": 14549,
+    "end": 14943,
+    "quote": "· Profile o After the driver logs in they can view their profile which will allow them to: § Edit their profile information § Change Password § Submit vehicle change information § Set Delivery Radius (open orders within this radius will be shown to the driver) § Drivers can also add their bank account information and withdraw Daily Pay funds\n\n9\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cv.3",
+   "label": "Delivery Info",
+   "heading": "Delivery Info",
+   "parent": "cv",
+   "at": {
+    "start": 14949,
+    "end": 15962,
+    "quote": "· Delivery Info o Drivers can view Open Orders within their radius and select them for deliver § Time estimates will come based on Google API § Once a driver has selected an Open Order and the customer has completed the purchase, the Order changes to Processing Order and allows the Driver to navigate to the Dispensary. § After arriving at the dispensary, driver can press \"Order Pickup\", which signals the driver has purchased the product from the dispensary. § Driver can then navigate to the customer for product delivery, customer can view driver's eta based on their location and Google navigation results. § If the driver has any issues with product pickup or delivery, they can contact the customer via SMS (using Twilio API) § Upon arrival at customer location, driver must verify customer identity by taking a picture of/scanning the customer's ID. Once the customer's ID is verified and the product is delivered, the customer must confirm receipt of the product for the order to be considered complete."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cv.4",
+   "label": "Delivery History",
+   "heading": "Delivery History",
+   "parent": "cv",
+   "at": {
+    "start": 15963,
+    "end": 16090,
+    "quote": "· Delivery History o Drivers will be able to view their previous deliveries\n\n10\n\nSource: PELICAN DELIVERS, INC., S-1, 2/11/2020"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Acknowledgement by Client",
+   "parent": "cA",
+   "at": {
+    "start": 16096,
+    "end": 16257,
+    "quote": "7. Acknowledgement by Client Client agrees to the terms of the Statement of work Appendix A hereto attached and acknowledges receipt of a copy of this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "SEATTLE SOFTWARE DEVELOPERS, Inc.",
+   "kind": "company",
+   "role": "Developer",
+   "aliases": [
+    "Developer",
+    "Seattle Software Developers",
+    "SeattleSoftwareDevelopers"
+   ],
+   "at": {
+    "start": 16369,
+    "end": 16402,
+    "quote": "SEATTLE SOFTWARE DEVELOPERS, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 0,
+     "end": 25,
+     "quote": "SeattleSoftwareDevelopers"
+    },
+    {
+     "start": 476,
+     "end": 485,
+     "quote": "Developer"
+    },
+    {
+     "start": 1334,
+     "end": 1361,
+     "quote": "Seattle Software Developers"
+    },
+    {
+     "start": 1768,
+     "end": 1777,
+     "quote": "Developer"
+    },
+    {
+     "start": 10293,
+     "end": 10320,
+     "quote": "Seattle Software Developers"
+    },
+    {
+     "start": 16359,
+     "end": 16368,
+     "quote": "Developer"
+    },
+    {
+     "start": 16369,
+     "end": 16402,
+     "quote": "SEATTLE SOFTWARE DEVELOPERS, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "PELICAN DELIVERS INC.",
+   "kind": "company",
+   "role": "Client",
+   "aliases": [
+    "Client",
+    "PELICAN DELIVERS, INC.",
+    "PELICAN DELIVERS",
+    "Pelican Delivers",
+    "Pelican"
+   ],
+   "at": {
+    "start": 16472,
+    "end": 16493,
+    "quote": "PELICAN DELIVERS INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 59,
+     "end": 75,
+     "quote": "PELICAN DELIVERS"
+    },
+    {
+     "start": 288,
+     "end": 310,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 490,
+     "end": 496,
+     "quote": "Client"
+    },
+    {
+     "start": 734,
+     "end": 750,
+     "quote": "Pelican Delivers"
+    },
+    {
+     "start": 1221,
+     "end": 1243,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 1751,
+     "end": 1757,
+     "quote": "Client"
+    },
+    {
+     "start": 2273,
+     "end": 2295,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 2396,
+     "end": 2412,
+     "quote": "Pelican Delivers"
+    },
+    {
+     "start": 3864,
+     "end": 3886,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 6732,
+     "end": 6754,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 7370,
+     "end": 7377,
+     "quote": "Pelican"
+    },
+    {
+     "start": 7410,
+     "end": 7417,
+     "quote": "Pelican"
+    },
+    {
+     "start": 7635,
+     "end": 7642,
+     "quote": "Pelican"
+    },
+    {
+     "start": 7694,
+     "end": 7701,
+     "quote": "Pelican"
+    },
+    {
+     "start": 9165,
+     "end": 9187,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 10799,
+     "end": 10806,
+     "quote": "Pelican"
+    },
+    {
+     "start": 10829,
+     "end": 10851,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 11103,
+     "end": 11110,
+     "quote": "Pelican"
+    },
+    {
+     "start": 11159,
+     "end": 11166,
+     "quote": "Pelican"
+    },
+    {
+     "start": 11647,
+     "end": 11654,
+     "quote": "Pelican"
+    },
+    {
+     "start": 12594,
+     "end": 12601,
+     "quote": "Pelican"
+    },
+    {
+     "start": 12987,
+     "end": 13009,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 13720,
+     "end": 13727,
+     "quote": "Pelican"
+    },
+    {
+     "start": 14905,
+     "end": 14927,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 16052,
+     "end": 16074,
+     "quote": "PELICAN DELIVERS, INC."
+    },
+    {
+     "start": 16118,
+     "end": 16124,
+     "quote": "Client"
+    },
+    {
+     "start": 16125,
+     "end": 16131,
+     "quote": "Client"
+    },
+    {
+     "start": 16464,
+     "end": 16470,
+     "quote": "Client"
+    },
+    {
+     "start": 16472,
+     "end": 16493,
+     "quote": "PELICAN DELIVERS INC."
+    },
+    {
+     "start": 16552,
+     "end": 16574,
+     "quote": "PELICAN DELIVERS, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 524,
+    "end": 533,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 416,
+    "end": 518,
+    "quote": "that Software Development Agreement executed by and between Developer and Client on the Effective Date"
+   },
+   "uses": [
+    {
+     "start": 442,
+     "end": 451,
+     "quote": "Agreement"
+    },
+    {
+     "start": 524,
+     "end": 533,
+     "quote": "Agreement"
+    },
+    {
+     "start": 632,
+     "end": 641,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16247,
+     "end": 16256,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16309,
+     "end": 16318,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 1573,
+    "end": 1588,
+    "quote": "Customer Portal"
+   },
+   "meaning": {
+    "start": 1560,
+    "end": 1571,
+    "quote": "the website"
+   },
+   "uses": [
+    {
+     "start": 1573,
+     "end": 1588,
+     "quote": "Customer Portal"
+    },
+    {
+     "start": 2347,
+     "end": 2362,
+     "quote": "Customer Portal"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 3740,
+    "end": 3750,
+    "quote": "Open order"
+   },
+   "meaning": {
+    "start": 3753,
+    "end": 3850,
+    "quote": "Customer has clicked checkout but has not paid, app is searching for drivers to fulfill the order"
+   },
+   "uses": [
+    {
+     "start": 3740,
+     "end": 3750,
+     "quote": "Open order"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 3910,
+    "end": 3926,
+    "quote": "Processing order"
+   },
+   "meaning": {
+    "start": 3929,
+    "end": 4042,
+    "quote": "A driver has accepted the delivery request and the dispensary has been alerted to prepare the products for pickup"
+   },
+   "uses": [
+    {
+     "start": 3910,
+     "end": 3926,
+     "quote": "Processing order"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 4103,
+    "end": 4120,
+    "quote": "In progress order"
+   },
+   "meaning": {
+    "start": 4122,
+    "end": 4238,
+    "quote": "The driver has purchased the product from the vendor and is now on the way to delivering the product to the customer"
+   },
+   "uses": [
+    {
+     "start": 4103,
+     "end": 4120,
+     "quote": "In progress order"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 4242,
+    "end": 4257,
+    "quote": "Delivered order"
+   },
+   "meaning": {
+    "start": 4259,
+    "end": 4363,
+    "quote": "The driver has delivered the product to the customer and the customer has confirmed receipt of the order"
+   },
+   "uses": [
+    {
+     "start": 4242,
+     "end": 4257,
+     "quote": "Delivered order"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2948,
+    "end": 2986,
+    "quote": "If users have forgotten their password"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3300,
+    "end": 3322,
+    "quote": "After the user logs in"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5115,
+    "end": 5145,
+    "quote": "When users select a dispensary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 5362,
+    "end": 5399,
+    "quote": "Once a product has been added to cart"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5903,
+    "end": 5933,
+    "quote": "Once verification is completed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 5992,
+    "end": 6061,
+    "quote": "If customer ID has been verified and the customer's cart is confirmed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6582,
+    "end": 6603,
+    "quote": "If the driver accepts"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6652,
+    "end": 6674,
+    "quote": "If the driver declines"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6778,
+    "end": 6801,
+    "quote": "If no drivers are found"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 6917,
+    "end": 6940,
+    "quote": "If an order is accepted"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7365,
+    "end": 7408,
+    "quote": "Once Pelican verifies all their information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 7975,
+    "end": 7994,
+    "quote": "If a product is low"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x200",
+   "kind": "condition",
+   "at": {
+    "start": 8590,
+    "end": 8617,
+    "quote": "If the order is for pick up"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 8703,
+    "end": 8731,
+    "quote": "If the order is for delivery"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 8817,
+    "end": 8870,
+    "quote": "Once the driver comes in to pay and pick-up the order"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 8988,
+    "end": 9018,
+    "quote": "After funds have been released"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 9689,
+    "end": 9702,
+    "quote": "Once verified"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 9788,
+    "end": 9799,
+    "quote": "If accepted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 9906,
+    "end": 9917,
+    "quote": "If declined"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 10153,
+    "end": 10184,
+    "quote": "Once all documents are verified"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 10413,
+    "end": 10442,
+    "quote": "if they are pushed to Phase 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 13033,
+    "end": 13059,
+    "quote": "If Medical Marijuana State"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 13226,
+    "end": 13255,
+    "quote": "When new retail shops sign up"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 13355,
+    "end": 13381,
+    "quote": "Once a zip code is claimed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 14089,
+    "end": 14129,
+    "quote": "If drivers have forgotten their password"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 14561,
+    "end": 14585,
+    "quote": "After the driver logs in"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 15685,
+    "end": 15718,
+    "quote": "Upon arrival at customer location"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 15808,
+    "end": 15871,
+    "quote": "Once the customer's ID is verified and the product is delivered"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 317,
+    "end": 326,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 1250,
+    "end": 1259,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 1407,
+    "end": 1421,
+    "quote": "six [4] months"
+   },
+   "note": "Words and figure disagree, so no value.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 1600,
+    "end": 1608,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2019-01-01",
+   "role": "deadline",
+   "at": {
+    "start": 2145,
+    "end": 2162,
+    "quote": "January 1st, 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2019-02-01",
+   "role": "deadline",
+   "at": {
+    "start": 2177,
+    "end": 2195,
+    "quote": "February 1st, 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2019-03-01",
+   "role": "deadline",
+   "at": {
+    "start": 2212,
+    "end": 2227,
+    "quote": "March 1st, 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "deadline",
+   "at": {
+    "start": 2244,
+    "end": 2259,
+    "quote": "April 1st, 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 2302,
+    "end": 2311,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 3893,
+    "end": 3902,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 6383,
+    "end": 6393,
+    "quote": "10 seconds"
+   },
+   "note": "Seconds are not a listed unit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 6761,
+    "end": 6770,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 7963,
+    "end": 7972,
+    "quote": "1-2 hours"
+   },
+   "note": "A range, so no value.",
+   "found_by": "settling"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 9194,
+    "end": 9203,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 9466,
+    "end": 9475,
+    "quote": "1-2 hours"
+   },
+   "note": "A range, so no value.",
+   "found_by": "settling"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 10858,
+    "end": 10867,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 13016,
+    "end": 13025,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 14934,
+    "end": 14943,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 16081,
+    "end": 16090,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2020-02-11",
+   "role": "other",
+   "at": {
+    "start": 16581,
+    "end": 16590,
+    "quote": "2/11/2020"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": {
+    "start": 1818,
+    "end": 1842,
+    "quote": "the start of the project"
+   },
+   "at": {
+    "start": 1815,
+    "end": 1842,
+    "quote": "at the start of the project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": {
+    "start": 1877,
+    "end": 1903,
+    "quote": "completion of Milestone #1"
+   },
+   "at": {
+    "start": 1872,
+    "end": 1903,
+    "quote": "upon completion of Milestone #1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 1938,
+    "end": 1964,
+    "quote": "completion of Milestone #2"
+   },
+   "at": {
+    "start": 1933,
+    "end": 1964,
+    "quote": "upon completion of Milestone #2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": {
+    "start": 1999,
+    "end": 2025,
+    "quote": "completion of Milestone #3"
+   },
+   "at": {
+    "start": 1994,
+    "end": 2025,
+    "quote": "upon completion of Milestone #3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 2060,
+    "end": 2086,
+    "quote": "completion of Milestone #4"
+   },
+   "at": {
+    "start": 2055,
+    "end": 2086,
+    "quote": "upon completion of Milestone #4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "times": [
+    "t14"
+   ],
+   "at": {
+    "start": 2145,
+    "end": 2162,
+    "quote": "January 1st, 2019"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "times": [
+    "t15"
+   ],
+   "at": {
+    "start": 2177,
+    "end": 2195,
+    "quote": "February 1st, 2019"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "times": [
+    "t16"
+   ],
+   "at": {
+    "start": 2212,
+    "end": 2227,
+    "quote": "March 1st, 2019"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "by",
+   "times": [
+    "t17"
+   ],
+   "at": {
+    "start": 2244,
+    "end": 2259,
+    "quote": "April 1st, 2019"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l10",
+   "relation": "before",
+   "anchor": {
+    "start": 2485,
+    "end": 2522,
+    "quote": "a user can gain access to the website"
+   },
+   "at": {
+    "start": 2478,
+    "end": 2522,
+    "quote": "Before a user can gain access to the website"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "after",
+   "anchor": {
+    "start": 5741,
+    "end": 5761,
+    "quote": "payment is confirmed"
+   },
+   "at": {
+    "start": 5735,
+    "end": 5761,
+    "quote": "After payment is confirmed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "at": {
+    "start": 6356,
+    "end": 6394,
+    "quote": "a set amount of time (e.g. 10 seconds)"
+   },
+   "note": "The 10 seconds is only an example.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "anchor": {
+    "start": 7129,
+    "end": 7166,
+    "quote": "dispensaries can access their account"
+   },
+   "at": {
+    "start": 7122,
+    "end": 7166,
+    "quote": "Before dispensaries can access their account"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "times": [
+    "t19"
+   ],
+   "at": {
+    "start": 7952,
+    "end": 7972,
+    "quote": "once every 1-2 hours"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "at": {
+    "start": 9460,
+    "end": 9475,
+    "quote": "every 1-2 hours"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "anchor": {
+    "start": 11820,
+    "end": 11860,
+    "quote": "they handle the delivery to the customer"
+   },
+   "at": {
+    "start": 11807,
+    "end": 11860,
+    "quote": "right before they handle the delivery to the customer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "after",
+   "anchor": {
+    "start": 11868,
+    "end": 11886,
+    "quote": "this last ID check"
+   },
+   "at": {
+    "start": 11862,
+    "end": 11886,
+    "quote": "After this last ID check"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l14",
+   "relation": "until",
+   "anchor": {
+    "start": 13413,
+    "end": 13481,
+    "quote": "that dispensary stops he monthly fee or gets removed from the system"
+   },
+   "at": {
+    "start": 13407,
+    "end": 13481,
+    "quote": "until that dispensary stops he monthly fee or gets removed from the system"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "279000",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 1721,
+    "end": 1732,
+    "quote": "$279,000.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "20",
+   "role": "deposit",
+   "at": {
+    "start": 1779,
+    "end": 1782,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "55800",
+   "currency": "USD",
+   "role": "deposit",
+   "at": {
+    "start": 1792,
+    "end": 1802,
+    "quote": "$55,800.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "20",
+   "role": "installment",
+   "at": {
+    "start": 1844,
+    "end": 1847,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "55800",
+   "currency": "USD",
+   "role": "installment",
+   "at": {
+    "start": 1849,
+    "end": 1859,
+    "quote": "$55,800.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "20",
+   "role": "installment",
+   "at": {
+    "start": 1905,
+    "end": 1908,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "55800",
+   "currency": "USD",
+   "role": "installment",
+   "at": {
+    "start": 1910,
+    "end": 1920,
+    "quote": "$55,800.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "20",
+   "role": "installment",
+   "at": {
+    "start": 1966,
+    "end": 1969,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "55800",
+   "currency": "USD",
+   "role": "installment",
+   "at": {
+    "start": 1971,
+    "end": 1981,
+    "quote": "$55,800.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "20",
+   "role": "installment",
+   "at": {
+    "start": 2027,
+    "end": 2030,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "55800",
+   "currency": "USD",
+   "role": "installment",
+   "at": {
+    "start": 2032,
+    "end": 2042,
+    "quote": "$55,800.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "25",
+   "role": "commission",
+   "at": {
+    "start": 12207,
+    "end": 12210,
+    "quote": "25%"
+   },
+   "base": {
+    "start": 12225,
+    "end": 12240,
+    "quote": "delivery orders"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "USD",
+   "role": "flat fee",
+   "at": {
+    "start": 12327,
+    "end": 12329,
+    "quote": "$1"
+   },
+   "per": "order",
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "rate",
+   "value": "500",
+   "currency": "USD",
+   "role": "subscription fee",
+   "at": {
+    "start": 12401,
+    "end": 12413,
+    "quote": "$500 a month"
+   },
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "rate",
+   "value": "750",
+   "currency": "USD",
+   "role": "subscription fee",
+   "at": {
+    "start": 12461,
+    "end": 12465,
+    "quote": "$750"
+   },
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "rate",
+   "value": "500",
+   "currency": "USD",
+   "role": "subscription fee",
+   "at": {
+    "start": 12477,
+    "end": 12481,
+    "quote": "$500"
+   },
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "USD",
+   "role": "withdrawing fee",
+   "at": {
+    "start": 12502,
+    "end": 12504,
+    "quote": "$1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "value": "20",
+   "role": "delivery fee share",
+   "at": {
+    "start": 12563,
+    "end": 12566,
+    "quote": "20%"
+   },
+   "base": {
+    "start": 12570,
+    "end": 12582,
+    "quote": "delivery fee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "value": "80",
+   "role": "delivery fee share",
+   "at": {
+    "start": 12603,
+    "end": 12606,
+    "quote": "80%"
+   },
+   "base": {
+    "start": 12570,
+    "end": 12582,
+    "quote": "delivery fee"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1758,
+    "end": 1763,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1764,
+    "end": 1777,
+    "quote": "pay Developer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "note": "One norm for the whole payment schedule.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": {
+    "start": 2090,
+    "end": 2129,
+    "quote": "Milestone Delivery Schedule for Phase 1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6",
+    "l7",
+    "l8",
+    "l9"
+   ],
+   "note": "The table gives dates for delivering each milestone and no verb.",
+   "found_by": "a",
+   "disputed": "Later readers split on real: dated milestones the Developer must deliver: obligation with no trigger LATER / a heading for the date list, with no duty words Should be: yes"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2370,
+    "end": 2374,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2375,
+    "end": 2476,
+    "quote": "be able to go to the Pelican Delivers front-end website and easily search, browse, and order cannabis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2529,
+    "end": 2533,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2534,
+    "end": 2561,
+    "quote": "first verify their birthday"
+   },
+   "deadlines": [
+    "l10"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2569,
+    "end": 2573,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2574,
+    "end": 2613,
+    "quote": "be 21 and over to even view the website"
+   },
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2633,
+    "end": 2637,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2638,
+    "end": 2728,
+    "quote": "be a header with a few basic informal menu items such as Home, How It Works, Features, etc"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2756,
+    "end": 2760,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2761,
+    "end": 2798,
+    "quote": "be a Login/ Signup button and My Cart"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2823,
+    "end": 2827,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2828,
+    "end": 2887,
+    "quote": "prompt the user to either Login or Signup for a new account"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2896,
+    "end": 2900,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2901,
+    "end": 2945,
+    "quote": "ask the user for their email ID and password"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3036,
+    "end": 3040,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3041,
+    "end": 3075,
+    "quote": "provide them with a recovery email"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3174,
+    "end": 3178,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3179,
+    "end": 3287,
+    "quote": "ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12a",
+   "type": "obligation",
+   "trigger": {
+    "start": 3357,
+    "end": 3361,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3379,
+    "end": 3409,
+    "quote": "Edit their profile information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n12b",
+   "type": "obligation",
+   "trigger": {
+    "start": 3357,
+    "end": 3361,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3412,
+    "end": 3435,
+    "quote": "Add and verify their ID"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n12c",
+   "type": "obligation",
+   "trigger": {
+    "start": 3357,
+    "end": 3361,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3438,
+    "end": 3460,
+    "quote": "Add delivery addresses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n12d",
+   "type": "obligation",
+   "trigger": {
+    "start": 3357,
+    "end": 3361,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3463,
+    "end": 3494,
+    "quote": "Select current delivery address"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3503,
+    "end": 3508,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3514,
+    "end": 3554,
+    "quote": "be able to add their payment information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3587,
+    "end": 3591,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3592,
+    "end": 3636,
+    "quote": "use Daily Pay and link to the customers bank"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4578,
+    "end": 4582,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4583,
+    "end": 4608,
+    "quote": "be powered by Google Maps"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4626,
+    "end": 4630,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4631,
+    "end": 4756,
+    "quote": "vary depending on the user's current delivery address in their profile or they can search another address in the search field"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4850,
+    "end": 4854,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4855,
+    "end": 4923,
+    "quote": "be displayed are ones that can delivery to that address and are open"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4939,
+    "end": 4943,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4944,
+    "end": 5002,
+    "quote": "be displayed at the bottom of the screen and be grayed out"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5013,
+    "end": 5017,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5018,
+    "end": 5089,
+    "quote": "have the dispensaries logo, name, address, phone number, and open hours"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5147,
+    "end": 5154,
+    "quote": "they'll"
+   },
+   "action": {
+    "start": 5155,
+    "end": 5293,
+    "quote": "be able to search for products, navigate through categories, view products details (farm, THC, CBD, etc.), and change the size of the item"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5429,
+    "end": 5433,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5434,
+    "end": 5440,
+    "quote": "update"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5511,
+    "end": 5515,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5516,
+    "end": 5572,
+    "quote": "pay by linking their bank accounts via Evergreen Gateway"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Describes how payment by users is to work.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 5595,
+    "end": 5599,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5600,
+    "end": 5636,
+    "quote": "be stored and used for future orders"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 5768,
+    "end": 5772,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5773,
+    "end": 5819,
+    "quote": "upload their government issued ID and a selfie"
+   },
+   "deadlines": [
+    "l11"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 5830,
+    "end": 5834,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5835,
+    "end": 5900,
+    "quote": "verify if the issued ID is valid and if the selfie matches the ID"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Done by Trulioo, an outside service.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 5943,
+    "end": 5947,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5948,
+    "end": 5977,
+    "quote": "be able to complete the order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 6079,
+    "end": 6083,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6084,
+    "end": 6109,
+    "quote": "search for nearby drivers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6195,
+    "end": 6199,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6200,
+    "end": 6330,
+    "quote": "be notified one at a time (queue system), with the river closest to the dispensary being notified first, then the next driver, etc"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 6346,
+    "end": 6350,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6351,
+    "end": 6424,
+    "quote": "have a set amount of time (e.g. 10 seconds) to accept or reject the order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 6439,
+    "end": 6443,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6444,
+    "end": 6477,
+    "quote": "automatically be rejected by time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 6503,
+    "end": 6507,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6508,
+    "end": 6578,
+    "quote": "be recorded for future reference/internal driver ranking in the future"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 6620,
+    "end": 6624,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6625,
+    "end": 6649,
+    "quote": "be notified of the order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 6692,
+    "end": 6696,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6697,
+    "end": 6719,
+    "quote": "look for another drive"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6809,
+    "end": 6817,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6818,
+    "end": 6828,
+    "quote": "be charged"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "How the software is to work; the bearer could also be the Client.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 6833,
+    "end": 6837,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6838,
+    "end": 6914,
+    "quote": "have the option to pick up the order in-store or browse for a new dispensary"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35a",
+   "type": "obligation",
+   "trigger": {
+    "start": 6956,
+    "end": 6960,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6961,
+    "end": 7014,
+    "quote": "begin preparing the product for the driver to pick up"
+   },
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 7027,
+    "end": 7031,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7032,
+    "end": 7103,
+    "quote": "receive updates on the status of their order via SMS, email, or website"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 7173,
+    "end": 7177,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7178,
+    "end": 7258,
+    "quote": "provide the owners first and last n me, email, phone number, OBA, License Number"
+   },
+   "deadlines": [
+    "l12"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 7173,
+    "end": 7177,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7264,
+    "end": 7297,
+    "quote": "upload a picture of their license"
+   },
+   "deadlines": [
+    "l12"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 7491,
+    "end": 7495,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7496,
+    "end": 7548,
+    "quote": "be given credentials to access the dispensary portal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive; read as a feature of the portal. It could also be the Client's administrators who hand them out.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 7566,
+    "end": 7570,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7571,
+    "end": 7684,
+    "quote": "have a database of business and license information provided by Pelican to help automate the verification process"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 7717,
+    "end": 7721,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7722,
+    "end": 7763,
+    "quote": "still manually authorize new dispensaries"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "note": "Put on \"Pelican administrators\".",
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 7796,
+    "end": 7800,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7801,
+    "end": 7898,
+    "quote": "tie into the dispensaries POS system and pull the inventory, product details, price, and quantity"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 7917,
+    "end": 7921,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7922,
+    "end": 7951,
+    "quote": "pull data from the POS system"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7999,
+    "end": 8007,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8008,
+    "end": 8060,
+    "quote": "be displayed on the front-end website or mobile apps"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 8289,
+    "end": 8293,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8294,
+    "end": 8375,
+    "quote": "notify dispensaries when an order comes through via § Email § Portal Notification"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "\"when an order comes through\" sits inside the action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 8389,
+    "end": 8393,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8394,
+    "end": 8426,
+    "quote": "be listed at the top of the list"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 8451,
+    "end": 8455,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8456,
+    "end": 8494,
+    "quote": "be able to view the status of an order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 8507,
+    "end": 8511,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8512,
+    "end": 8537,
+    "quote": "be at the top of the list"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n200",
+   "type": "obligation",
+   "trigger": {
+    "start": 8638,
+    "end": 8646,
+    "quote": "needs to"
+   },
+   "action": {
+    "start": 8647,
+    "end": 8700,
+    "quote": "prepare the order and wait for the customer to arrive"
+   },
+   "conditions": [
+    "x200"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n48a",
+   "type": "obligation",
+   "trigger": {
+    "start": 8747,
+    "end": 8751,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8752,
+    "end": 8814,
+    "quote": "prepare the order and view the driver associated to that order"
+   },
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "conditions": [
+    "x26"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n48b",
+   "type": "obligation",
+   "trigger": {
+    "start": 8886,
+    "end": 8889,
+    "quote": "ill"
+   },
+   "action": {
+    "start": 8890,
+    "end": 8985,
+    "quote": "verify the driver by matching the order ID and having the driver release funds for the purchase"
+   },
+   "note": "\"ill\" is a misprint of \"will\". A step for users of the software, who are not a party, so no bearer.",
+   "conditions": [
+    "x27"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 9043,
+    "end": 9047,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9048,
+    "end": 9072,
+    "quote": "be automatically updated"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49a",
+   "type": "obligation",
+   "trigger": {
+    "start": 9103,
+    "end": 9107,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9108,
+    "end": 9152,
+    "quote": "begin delivering the product to the customer"
+   },
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 9387,
+    "end": 9391,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9392,
+    "end": 9441,
+    "quote": "be populated by pulling inventory from POS system"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 9451,
+    "end": 9455,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9456,
+    "end": 9499,
+    "quote": "run every 1-2 hours to update the inventory"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 9598,
+    "end": 9602,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9603,
+    "end": 9686,
+    "quote": "manually verify new dispensaries that sign-up by reviewing their uploaded documents"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "note": "Put on \"Admins\", who are the Client's administrators.",
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52a",
+   "type": "obligation",
+   "trigger": {
+    "start": 9739,
+    "end": 9743,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9744,
+    "end": 9785,
+    "quote": "grant the dispensary access to the portal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 9804,
+    "end": 9808,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9809,
+    "end": 9865,
+    "quote": "send an automated email to the dispensary notifying them"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 9921,
+    "end": 9925,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9926,
+    "end": 9982,
+    "quote": "send an automated email to the dispensary notifying them"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 10090,
+    "end": 10102,
+    "quote": "will have to"
+   },
+   "action": {
+    "start": 10103,
+    "end": 10149,
+    "quote": "fill out and upload a 1099 or w-9 tax document"
+   },
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 10231,
+    "end": 10235,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10236,
+    "end": 10242,
+    "quote": "appear"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 10261,
+    "end": 10265,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10266,
+    "end": 10291,
+    "quote": "be very basic for phase 1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 10321,
+    "end": 10325,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10326,
+    "end": 10386,
+    "quote": "try their best to complete the following features in Phase 1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": {
+    "start": 10391,
+    "end": 10399,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 10400,
+    "end": 10412,
+    "quote": "be penalized"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 11686,
+    "end": 11690,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11691,
+    "end": 11747,
+    "quote": "both have Daily Pay accounts tied to their bank accounts"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: \"Stores and Drivers\" are not parties or defined labels, so bearers stay empty / \"Stores and Drivers\" hold the accounts; neither is a party / Stores and drivers are strangers, but this is also a back-end feature the developer builds Should be: (none)"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 11758,
+    "end": 11762,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11763,
+    "end": 11806,
+    "quote": "scan the customers ID using the Trulioo API"
+   },
+   "deadlines": [
+    "l13"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: ID scan is a safeguard Pelican's platform imposes on drivers / driver scans customer's ID; both strangers to the contract Should be: PELICAN DELIVERS INC."
+  },
+  {
+   "id": "n61a",
+   "type": "obligation",
+   "trigger": {
+    "start": 11904,
+    "end": 11908,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11909,
+    "end": 11921,
+    "quote": "be completed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 11935,
+    "end": 11939,
+    "quote": "Will"
+   },
+   "action": {
+    "start": 11940,
+    "end": 12051,
+    "quote": "be used to verify government issued IDs o Compare and match users ID with selfie's o Make sure users are of age"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 12063,
+    "end": 12067,
+    "quote": "Will"
+   },
+   "action": {
+    "start": 12068,
+    "end": 12128,
+    "quote": "be used for client to customer communication during an order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 12248,
+    "end": 12252,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12253,
+    "end": 12312,
+    "quote": "have the ability to change the % or fee based on dispensary"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 12452,
+    "end": 12456,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12457,
+    "end": 12481,
+    "quote": "pay $750 instead of $500"
+   },
+   "amounts": [
+    "a15"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65a",
+   "type": "obligation",
+   "trigger": {
+    "start": 12583,
+    "end": 12587,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12588,
+    "end": 12601,
+    "quote": "go to Pelican"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a18"
+   ],
+   "note": "The text does not say who makes the split; read as a payout rule the software is to apply.",
+   "found_by": "b"
+  },
+  {
+   "id": "n65b",
+   "type": "obligation",
+   "trigger": {
+    "start": 12607,
+    "end": 12611,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12612,
+    "end": 12624,
+    "quote": "go to driver"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a19"
+   ],
+   "note": "The text does not say who makes the split; read as a payout rule the software is to apply.",
+   "found_by": "b"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 12688,
+    "end": 12694,
+    "quote": "should"
+   },
+   "action": {
+    "start": 12695,
+    "end": 12716,
+    "quote": "be searchable for web"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 13065,
+    "end": 13069,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13070,
+    "end": 13155,
+    "quote": "need an upload feature for customers to upload their medical marijuana recommendation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "note": "\"we\" need it; read as something the Developer is to supply.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13175,
+    "end": 13179,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13180,
+    "end": 13201,
+    "quote": "be allowed in phase 1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The negation is in \"no medical orders\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 13262,
+    "end": 13266,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13267,
+    "end": 13301,
+    "quote": "have a list of available zip codes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 13337,
+    "end": 13341,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13342,
+    "end": 13352,
+    "quote": "be allowed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "\"Only one dispensary per zip code\": a limit, so an obligation.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13385,
+    "end": 13393,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 13394,
+    "end": 13406,
+    "quote": "be available"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 13534,
+    "end": 13538,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13539,
+    "end": 13583,
+    "quote": "be available on the iOS platform for Phase 1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 13652,
+    "end": 13656,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13657,
+    "end": 13864,
+    "quote": "allow drivers to signup, become authenticate and authorized by Pelican, create/link their payment accounts, view orders, choose to confirm orders, navigate to dispensaries/customers, and view order histories"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 13959,
+    "end": 13963,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13964,
+    "end": 14025,
+    "quote": "prompt the driver to either Login or Signup for a new account"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 14034,
+    "end": 14038,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14039,
+    "end": 14086,
+    "quote": "ask the drivers for their email ID and password"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 14179,
+    "end": 14183,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14184,
+    "end": 14218,
+    "quote": "provide them with a recovery email"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 14319,
+    "end": 14323,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14324,
+    "end": 14548,
+    "quote": "ask for the user's: § Email § Password / Confirm Password § First Name § Last Name § Phone Number § Birthday § Driver's License § Car License Plate # § Car Make/Model and photo § Driver Photo § Upload car insurance paperwork"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n79a",
+   "type": "obligation",
+   "trigger": {
+    "start": 14620,
+    "end": 14624,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14642,
+    "end": 14672,
+    "quote": "Edit their profile information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n79b",
+   "type": "obligation",
+   "trigger": {
+    "start": 14620,
+    "end": 14624,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14675,
+    "end": 14690,
+    "quote": "Change Password"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n79c",
+   "type": "obligation",
+   "trigger": {
+    "start": 14620,
+    "end": 14624,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14693,
+    "end": 14726,
+    "quote": "Submit vehicle change information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n79d",
+   "type": "obligation",
+   "trigger": {
+    "start": 14620,
+    "end": 14624,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14729,
+    "end": 14748,
+    "quote": "Set Delivery Radius"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": {
+    "start": 14781,
+    "end": 14785,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14786,
+    "end": 14808,
+    "quote": "be shown to the driver"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": {
+    "start": 15061,
+    "end": 15065,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15066,
+    "end": 15090,
+    "quote": "come based on Google API"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "obligation",
+   "trigger": {
+    "start": 15727,
+    "end": 15731,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15732,
+    "end": 15806,
+    "quote": "verify customer identity by taking a picture of/scanning the customer's ID"
+   },
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: driver ID check is required by Pelican's platform rules / driver verifying customer identity runs between strangers Should be: PELICAN DELIVERS INC."
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": {
+    "start": 15886,
+    "end": 15890,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15891,
+    "end": 15921,
+    "quote": "confirm receipt of the product"
+   },
+   "conditions": [
+    "x22"
+   ],
+   "note": "A step for users of the software, who are not a party, so no bearer.",
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: receipt is confirmed in Pelican's app so the order counts as complete / customer confirming receipt; no contracting party plainly owed Should be: PELICAN DELIVERS INC."
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": {
+    "start": 15992,
+    "end": 15996,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15997,
+    "end": 16038,
+    "quote": "be able to view their previous deliveries"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": {
+    "start": 16132,
+    "end": 16141,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 16142,
+    "end": 16203,
+    "quote": "the terms of the Statement of work Appendix A hereto attached"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Read like \"agrees to be bound by\".",
+   "found_by": "settling"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 363,
+    "end": 385,
+    "quote": "This Statement of Work"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 580,
+    "end": 593,
+    "quote": "this Appendix"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1324,
+    "end": 1332,
+    "quote": "this SOW"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 16159,
+    "end": 16187,
+    "quote": "Statement of work Appendix A"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

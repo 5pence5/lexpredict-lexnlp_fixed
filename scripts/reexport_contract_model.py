@@ -13,8 +13,6 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
-from cloudpickle import load
-
 DEFAULT_FIXTURE = Path("test_data/lexnlp/extract/en/contracts/tests/test_contracts/test_is_contract.csv")
 DEFAULT_BASELINE_METRICS = Path("test_data/model_quality/is_contract_baseline_metrics.json")
 LEGACY_WARNING_TOKEN = "Trying to unpickle estimator"
@@ -165,12 +163,12 @@ from pathlib import Path
 token = sys.argv[2]
 path = Path(sys.argv[1])
 try:
-    from cloudpickle import load
+    from lexnlp.ml.doc2vec import load_pickle
 
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter("always")
         with path.open("rb") as model_file:
-            load(model_file)
+            load_pickle(model_file)
 
     messages = [
         str(item.message).splitlines()[0]
@@ -214,6 +212,7 @@ def main(argv: Sequence[str]) -> int:
     from lexnlp import __version__ as lexnlp_version
     from lexnlp.extract.en.contracts.predictors import ProbabilityPredictorIsContract
     from lexnlp.ml.catalog import CATALOG
+    from lexnlp.ml.doc2vec import load_pickle
 
     source_path = ensure_tag_downloaded(args.source_tag)
     destination_dir = CATALOG / args.target_tag
@@ -225,7 +224,7 @@ def main(argv: Sequence[str]) -> int:
     destination_dir.mkdir(parents=True, exist_ok=True)
 
     with source_path.open("rb") as source_file:
-        pipeline = load(source_file)
+        pipeline = load_pickle(source_file)
 
     # Validate and apply runtime compatibility patches before re-serializing.
     ProbabilityPredictorIsContract(pipeline=pipeline)

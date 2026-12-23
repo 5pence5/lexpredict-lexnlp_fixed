@@ -1,0 +1,27 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 127,
+ "not_shown": [
+  "a3",
+  "d13",
+  "d18",
+  "l4",
+  "n36",
+  "t10",
+  "t15",
+  "t17",
+  "x19",
+  "x6"
+ ],
+ "disputed": {
+  "q1": {
+   "why": "'failing such amicable settlement' is a condition on arbitration; not settling 'to the extent possible' is hardly a breach of duty.",
+   "should": "remove"
+  },
+  "a6": {
+   "why": "Later readers split on kind: Interest is a rate; floor is kept for limits on money, not minimum percentages / Averaged bank prime rate, no single number: worked out from other things",
+   "should": "rate"
+  }
+ }
+}

@@ -7,6 +7,7 @@ from typing import Any, Literal
 
 from lexnext import Span
 
+type Effect = Literal["better", "worse"]
 type Status = Literal["matched", "added", "removed"]
 type Direction = Literal[
     "increased",
@@ -107,6 +108,12 @@ class Change:
     explained: bool = True
     """``False`` when the words differ but no rule knows what that means. A person should read
     it: it may be a real change or only another way to say the same."""
+    about: str = ""
+    """What a value is for, such as ``liability cap``. Empty when not known."""
+    importance: float = 0.0
+    """0 to 1, to sort by. An estimate from the kind of change, not a legal opinion."""
+    effects: tuple[tuple[str, Effect], ...] = ()
+    """Parties that are better or worse off, where the words make that plain."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +141,18 @@ class Comparison:
     def substantive(self) -> tuple[Change, ...]:
         """The changes that alter, or may alter, what the contract means."""
         return tuple(c for c in self.changes if c.substantive)
+
+    def ranked(self, party: str | None = None) -> tuple[Change, ...]:
+        """Return the substantive changes with what matters most first.
+
+        Name a party, as the contract does, to put what makes it worse off on top.
+        """
+
+        def order(change: Change) -> float:
+            effect = {name.lower(): e for name, e in change.effects}.get((party or "").lower())
+            return change.importance + {"worse": 0.3, "better": 0.1}.get(effect or "", 0.0)
+
+        return tuple(sorted(self.substantive, key=order, reverse=True))
 
     @property
     def unexplained(self) -> tuple[Change, ...]:
@@ -177,6 +196,9 @@ class Comparison:
                 "old": side(c.old, c.old_text, c.old_value, c.old_clause),
                 "new": side(c.new, c.new_text, c.new_value, c.new_clause),
                 "rule": c.rule,
+                "about": c.about or None,
+                "importance": c.importance,
+                "effects": dict(c.effects),
             }
 
         return {

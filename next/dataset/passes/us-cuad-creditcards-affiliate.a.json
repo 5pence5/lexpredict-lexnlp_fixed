@@ -1,0 +1,1639 @@
+{
+ "notes": "The Affiliate is addressed as \"you\" in places. The introduction (units 1 to 5) is treated as background.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Enrollment in the Affiliate Program; Restricted Content",
+   "at": "6|1. Enrollment"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Affiliate Responsibilities",
+   "at": "13|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Referral Fee",
+   "at": "17|3. Referral"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Approved Account",
+   "at": "18|4. Approved"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Term of this Agreement",
+   "at": "20|5.Term"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Links",
+   "at": "23|6. Links"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Order Processing",
+   "at": "27|7. Order"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Tracking of Sales",
+   "at": "30|8. Tracking"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Terms and Conditions of Credit Cards",
+   "at": "32|9. Terms"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Chase Customers",
+   "at": "34|10. Chase"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Product Descriptions",
+   "at": "36|11. Product"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Copyrighted Material",
+   "at": "36|12. Copyrighted"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Commercial Use",
+   "at": "39|13. Commercial"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Trademarks",
+   "at": "40|14. Trademarks"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Licenses and Use of the Chase Logos and Trademarks",
+   "at": "42|15. Licenses"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Service Interruption",
+   "at": "48|16. Service"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Indemnification",
+   "at": "48|17. Indemnification"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Confidentiality",
+   "at": "51|18. Confidentiality"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Modification",
+   "at": "54|19. Modification"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Warranty Disclaimer",
+   "at": "57|20. Warranty"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Limitation of Damages",
+   "at": "59|21. Limitation"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Independent Investigation",
+   "at": "61|22. Independent"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Governing Law",
+   "at": "64|23. Governing"
+  },
+  {
+   "id": "c2.a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": "16|(a) installing"
+  },
+  {
+   "id": "c2.b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": "16|(b) causing"
+  },
+  {
+   "id": "c2.c",
+   "label": "2(c)",
+   "parent": "c2",
+   "at": "16|(c) using"
+  },
+  {
+   "id": "c4.i",
+   "label": "4(i)",
+   "parent": "c4",
+   "at": "19|(i) submitted"
+  },
+  {
+   "id": "c4.ii",
+   "label": "4(ii)",
+   "parent": "c4",
+   "at": "19|(ii) is"
+  },
+  {
+   "id": "c4.iii",
+   "label": "4(iii)",
+   "parent": "c4",
+   "at": "19|(iii) is"
+  },
+  {
+   "id": "c15.a",
+   "label": "15(a)",
+   "parent": "c15",
+   "at": "42|(a) access"
+  },
+  {
+   "id": "c15.b",
+   "label": "15(b)",
+   "parent": "c15",
+   "at": "42|(b) solely"
+  },
+  {
+   "id": "c17.i",
+   "label": "17(i)",
+   "parent": "c17",
+   "at": "50|(i) the"
+  },
+  {
+   "id": "c17.ii",
+   "label": "17(ii)",
+   "parent": "c17",
+   "at": "50|(ii) any"
+  },
+  {
+   "id": "c18.i",
+   "label": "18(i)",
+   "parent": "c18",
+   "at": "52|(i) was"
+  },
+  {
+   "id": "c18.ii",
+   "label": "18(ii)",
+   "parent": "c18",
+   "at": "52|(ii) has"
+  },
+  {
+   "id": "c18.iii",
+   "label": "18(iii)",
+   "parent": "c18",
+   "at": "53|(iii) has"
+  },
+  {
+   "id": "c18.iv",
+   "label": "18(iv)",
+   "parent": "c18",
+   "at": "53|(iv) has"
+  },
+  {
+   "id": "cAppendix",
+   "label": "Appendix",
+   "heading": "List of Restricted Trademark Terms",
+   "at": "64|Appendix List"
+  },
+  {
+   "id": "cDisney_Restricted_Key_Words",
+   "label": "Disney Restricted Key Words",
+   "heading": "Disney Restricted Key Words",
+   "parent": "cAppendix",
+   "at": "67|Disney Restricted Key"
+  },
+  {
+   "id": "cUnited_Restricted_Key_Words",
+   "label": "United Restricted Key Words",
+   "heading": "United Restricted Key Words",
+   "parent": "cAppendix",
+   "at": "69|United Restricted Key"
+  },
+  {
+   "id": "cContinental_Restricted_Key_Words",
+   "label": "Continental Restricted Key Words",
+   "heading": "Continental Restricted Key Words",
+   "parent": "cAppendix",
+   "at": "73|Continental Restricted Key"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Chase Bank USA, N.A.",
+   "kind": "company",
+   "role": "Chase",
+   "aliases": [
+    "Chase",
+    "CHASE"
+   ],
+   "not_in": [
+    "Chase Freedom",
+    "CHASE FREEDOM",
+    "Chase.com",
+    "JP • MORGAN • CHASE"
+   ],
+   "at": "1|Chase Bank USA, N.A."
+  },
+  {
+   "id": "p2",
+   "name": "Affiliate",
+   "kind": "company",
+   "role": "Affiliate",
+   "aliases": [
+    "AFFILIATE",
+    "Affiliates"
+   ],
+   "not_in": [
+    "Affiliate Program",
+    "AFFILIATE PROGRAM",
+    "Affiliate Registration Form",
+    "AFFILIATE REGISTRATION FORM",
+    "AFFILIATE AGREEMENT",
+    "Affiliate Website",
+    "Affiliate manager"
+   ],
+   "at": "2#1|Affiliate",
+   "note": "Also addressed as \"you\""
+  },
+  {
+   "id": "p3",
+   "name": "Customers",
+   "kind": "class",
+   "role": "Customers",
+   "aliases": [
+    "Customer"
+   ],
+   "at": "28|Customers",
+   "note": "Individuals who apply for Chase credit cards through the links"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#1|Chase",
+   "meaning": "1|Chase Bank USA, N.A.",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "2#1|Affiliate",
+   "meaning": "2|you",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "2#2|Affiliate Program",
+   "meaning": "2|Chase Affiliate Program"
+  },
+  {
+   "id": "d4",
+   "term": "8|Restricted Content",
+   "meaning": "8|the following criteria",
+   "note": "The criteria are the bullets that follow"
+  },
+  {
+   "id": "d5",
+   "term": "17|Commission",
+   "meaning": "17|a referral fee calculated in accordance with the schedule set forth below"
+  },
+  {
+   "id": "d6",
+   "term": "18#2|Approved Account",
+   "meaning": "18|any Chase credit card application that is: >> to Affiliate."
+  },
+  {
+   "id": "d7",
+   "term": "23#2|Links",
+   "meaning": "23|Chase's links provided by Linkshare NetworkTM which manages the Affiliate Program"
+  },
+  {
+   "id": "d8",
+   "term": "28|Customers",
+   "meaning": "28|individuals who apply for Chase credit cards through a link in Affiliate's Web site",
+   "party": "p3"
+  },
+  {
+   "id": "d9",
+   "term": "40|Marks",
+   "meaning": "40|All Chase trademarks, trade names and service marks"
+  },
+  {
+   "id": "d10",
+   "term": "42|Licensed Materials",
+   "meaning": "42|Chase's logos, trade names, trademarks, and similar identifying material relating to Chase"
+  },
+  {
+   "id": "d11",
+   "term": "50#2|losses",
+   "meaning": "50|any and all claims, demands, >> incurred or suffered by Chase"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "6|To enroll in the Affiliate Program"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "10|in the event that any Restricted Content >> the term of this Agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "11|if your site is deemed unsuitable based on the criteria below",
+   "note": "Any of the listed criteria, which run on to unit 13"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "14|without the written consent of Chase"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "14|If Affiliate manages a sub-affiliate network"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "14|upon Chase's request"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "16|If Affiliate manages a sub-affiliate network"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "17|For each Approved Account >> received through Affiliate's site"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "18|upon written notice to Affiliate of such change"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "21|At the time of termination"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "22|if Affiliate does not comply with the terms and conditions herein"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "23|other than the site that was approved at the time of original registration"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "31|if the Approved Account cannot be tracked by Chase's system",
+   "note": "Either of these"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "31|if the customer accesses the Chase site through means other than the Links",
+   "note": "Either of these"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "33|without the prior approval of Chase"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "46|to the extent that it is a member in good standing of the Chase Affiliate Program"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "50|in so far as such losses >> Affiliate's site"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "51|Except as otherwise provided in this Agreement or with the consent of the other party hereto"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "52|The foregoing restrictions will not apply to information >> such required disclosure",
+   "note": "Any of the four listed cases"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "51|except and solely to the extent necessary >> under this Agreement"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "56|IF ANY MODIFICATION IS UNACCEPTABLE TO AFFILIATE"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2007-04-06",
+   "role": "other",
+   "at": "1|April 6, 2007",
+   "note": "Date the form was last updated"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "9|8/10/2007"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "12|8/10/2007"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "15|8/10/2007"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "26|8/10/2007"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "38|8/10/2007"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "49|8/10/2007"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "58|8/10/2007"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "66|8/10/2007"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "68|8/10/2007"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "70|8/10/2007"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "72|8/10/2007"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": "74|8/10/2007"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "44|seven (7) days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "44|five (5) business days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "14|promptly"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "21|immediately"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "32|Commissions are paid",
+   "at": "32|at the time Commissions are paid"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": "43|using any of the Licensed Materials",
+   "at": "43|Prior to using any of the Licensed Materials"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t14"
+   ],
+   "anchor": "44|the date of first intended use",
+   "at": "44|at least seven (7) days prior to the date of first intended use"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": "44|its receipt of all information required to be submitted",
+   "at": "44|within five (5) business days of its receipt of all information required to be submitted"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "55.00",
+   "currency": "USD",
+   "role": "commission",
+   "at": "16|$55.00"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "60|the total Commissions paid or payable by Chase to Affiliate under this Agreement"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "6|must",
+   "action": "6|submit a complete \"Affiliate Registration Form\" via the Chase Affiliate Website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "7#1|will",
+   "action": "7|evaluate your registration form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "7#2|will",
+   "action": "7|notify you via e-mail of the acceptance or rejection of your registration form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "8|reserves",
+   "action": "8|accept or reject your registration into the Chase Affiliate Program",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The words \"the right to\" are printed after an inserted phrase"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "10|reserves the right to",
+   "action": "10|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "11|may",
+   "action": "11|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "14|cannot",
+   "action": "14|use or implement creative that is not available through the LinkShare affiliate interface",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "14|may not",
+   "action": "14|harvest or collect personal information, or email addresses using the Chase brand",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "14#1|shall",
+   "action": "14|promptly provide Chase with a current, written list >> third parties associated",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "14|reserves the right to",
+   "action": "14|review and approve all sub-affiliate partners",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "14#2|shall",
+   "action": "14|only use the list for the sole purpose of administering the program and monitoring proper usage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "14#1|will not",
+   "action": "14|poach or contact subaffiliates directly",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "14#2|will not",
+   "action": "14|use the following product keyword search terms",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "16|may not",
+   "action": "16|pay sub-affiliates or other partners higher referral fees than the lowest tier of the public offer ($55.00)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "16|is prohibited from",
+   "action": "16|installing spyware on another person's computer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "16|is prohibited from",
+   "action": "16|causing spyware to be installed on another person's computer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "16|is prohibited from",
+   "action": "16|using a context based triggering mechanism >> view the Internet website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17|earn a referral fee >> paid monthly",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Chase is the payer"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "18|reserves the right to",
+   "action": "18|alter above referral fees",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "21|terminate this Agreement at any time, with or without cause, by giving the other party written or e-mail notice of termination",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "21|must",
+   "action": "21|be removed immediately",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "The links sit on the Affiliate's site"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|continue to receive Commission payments for all Approved Accounts placed during the term of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Chase is the payer"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "22|may",
+   "action": "22|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "23|agrees to",
+   "action": "23|place Chase's links >> on its Affiliate's website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "23|is responsible for",
+   "action": "23|obtaining prior written approval >> owned or managed by the Affiliate",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|select or remove Links",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "24|is also responsible for",
+   "action": "24|removing and/or informing Chase of potential inactive or misdirected Links",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "25|agrees to",
+   "action": "25|cooperate with Chase in establishing and maintaining Links",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "27|will be solely responsible for",
+   "action": "27|processing each order placed by a customer from Affiliate's Links",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "right",
+   "trigger": "27|may only",
+   "action": "27|use the Chase on-line application process to apply for a Chase credit card",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "28|shall be responsible for",
+   "action": "28|administering application forms and related customer service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "29|reserves the right to",
+   "action": "29|reject any credit card application",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "30#1|will be solely responsible for",
+   "action": "30|tracking Approved Accounts made to customers who follow Affiliate's Links",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "30#2|will be solely responsible for",
+   "action": "30|ensuring that the Links are formatted properly and maintained in a manner, which allows Chase to track such Approved Accounts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "exemption",
+   "trigger": "31|shall",
+   "action": "31|be paid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "32|will",
+   "action": "32|provide Affiliate with statements of Approved Account activity",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "32|is solely responsible for",
+   "action": "32|determining the terms and conditions of the credit cards",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "33|may not",
+   "action": "33|specify details regarding the Chase credit card on their Websites",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "34|has no authority to",
+   "action": "34|make or accept any offer on behalf of Chase",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "35|has no authority to",
+   "action": "35|make, and Chase is not responsible for, any representations made by Affiliate that contradict these policies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "exemption",
+   "trigger": "35|is not responsible for",
+   "action": "35|any representations made by Affiliate that contradict these policies",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|only use credit card descriptions provided or approved in writing by Chase",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "36|is solely responsible for",
+   "action": "36|ensuring that its reviews and articles obey all applicable copyright and other laws",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "37|must",
+   "action": "37|have express permission to use another party's copyrighted or other proprietary material",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "exemption",
+   "trigger": "37|is not responsible for",
+   "action": "37|Affiliate's improper use of another party's copyrighted or proprietary material",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "39|are payable",
+   "action": "39|for Approved Accounts to third parties >> sponsoring Web site",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Chase is the payer"
+  },
+  {
+   "id": "n47",
+   "type": "exemption",
+   "trigger": "40|are NOT in violation of",
+   "action": "40|use this program to apply for credit cards for their own use",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "41|is limited",
+   "action": "41|solely to the use contemplated by this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "42|is subject to",
+   "action": "42|the prior written approval of Chase",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": "42|grants Affiliate a non-exclusive, nontransferable, revocable right to",
+   "action": "42|access the Chase site through the links solely in accordance with the terms of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": "42|grants Affiliate a non-exclusive, nontransferable, revocable right to",
+   "action": "42|use Chase's logos, >> for the sole purpose of booking Chase products",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "43#1|will",
+   "action": "43|submit to Chase for approval a draft >> an informed judgment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "44|will",
+   "action": "44|notify Affiliate of its approval or disapproval of such materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "45|will be in Chase's sole discretion",
+   "action": "45|approval or disapproval of such materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": "46|may not",
+   "action": "46|alter, modify, or change the Licensed Materials in any way",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "46|is only entitled to",
+   "action": "46|use the licensed materials",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "prohibition",
+   "trigger": "47|agrees not to",
+   "action": "47|use the Licensed Materials in any manner >> in a negative light",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|revoke Affiliate's license",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "prohibition",
+   "trigger": "48|agrees not to",
+   "action": "48|hold Chase responsible for the consequences of such interruptions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "50|agrees to",
+   "action": "50|indemnify, defend, and hold harmless Chase, >> incurred or suffered by Chase",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "51#1|shall",
+   "action": "51|remain strictly confidential and secret",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18",
+    "x19"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "prohibition",
+   "trigger": "51|shall not",
+   "action": "51|be utilized, directly or indirectly, by such party for its own business purposes or for any other purpose",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18",
+    "x19",
+    "x20"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": "54|reserves the right to",
+   "action": "54|change any and all of the terms and conditions in this Agreement, at any time and in its sole discretion, by posting a new agreement on its Website",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": "56|THE ONLY RECOURSE IS TO",
+   "action": "56|TERMINATE THIS AGREEMENT",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "exemption",
+   "trigger": "59|shall have no liability for",
+   "action": "59|any indirect, incidental, special >> the Affiliate Program",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "exemption",
+   "trigger": "60|shall in no event exceed",
+   "action": "60|the total Commissions paid or payable by Chase to Affiliate under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "61|AGREES TO",
+   "action": "61|ALL ITS TERMS AND CONDITIONS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "prohibition",
+   "trigger": "62|SHALL NOT",
+   "action": "62|ASSERT THAT THIS AGREEMENT IS UNENFORCEABLE >> ANY SIMILAR THEORY",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "right",
+   "trigger": "63#1|MAY",
+   "action": "63|SOLICIT CUSTOMER REFERRALS ON TERMS THAT MAY DIFFER FROM THOSE CONTAINED IN THIS AGREEMENT",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "action": "64|Add Chase as a negative Keyword to your Search strategy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "prohibition",
+   "trigger": "65|are prohibited",
+   "action": "65|the following terms",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Gives the terms for the keyword ban in section 2"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAppendix"
+   ],
+   "at": "14|Appendix"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "17|section 4 below"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "17|the schedule set forth below",
+   "note": "The rates themselves are not printed"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n23",
+   "at": "22|if Affiliate does not comply with the terms and conditions herein"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n35",
+   "at": "31|if the Approved Account cannot be tracked by Chase's system"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n60",
+   "at": "50|the breach of any representation, warranty, or covenant made by Affiliate herein"
+  }
+ ]
+}

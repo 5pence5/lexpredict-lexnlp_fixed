@@ -1,0 +1,265 @@
+{
+ "notes": "Unit 9 brings the recitals into the contract by reference; they are still treated as recitals.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|1. The foregoing"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2. Under AS"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "11|3. The Bidder"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "12|4. Upon notification"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "13|5. In the event"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "14|6. NMFS' payment"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "15|7. The bidder"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "16|8. The bidder"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Southeast Revitalization Association",
+   "kind": "company",
+   "role": "SRA",
+   "aliases": [
+    "SRA"
+   ],
+   "at": "2|Southeast Revitalization Association"
+  },
+  {
+   "id": "p2",
+   "name": "bidder named in Section 11(a) of the Bid",
+   "kind": "person",
+   "role": "Bidder",
+   "aliases": [
+    "bidder",
+    "Bidder",
+    "Permit Holder"
+   ],
+   "at": "2|bidder named in Section 11(a) of the Bid",
+   "note": "No name in the text. 'Permit Holder' in clause 4 is the same person."
+  },
+  {
+   "id": "p3",
+   "name": "Alaska Commercial Fisheries Entry Commission",
+   "kind": "public_body",
+   "role": "CFEC",
+   "aliases": [
+    "CFEC"
+   ],
+   "at": "3|Alaska Commercial Fisheries Entry Commission"
+  },
+  {
+   "id": "p4",
+   "name": "NMFS",
+   "kind": "public_body",
+   "role": "NMFS",
+   "at": "5|NMFS",
+   "note": "Not spelled out in the text. Not a signatory, but it pays."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Contract",
+   "meaning": "2|This Relinquishment Contract"
+  },
+  {
+   "id": "d2",
+   "term": "2|SRA",
+   "meaning": "2|Southeast Revitalization Association",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|CFEC",
+   "meaning": "3|Alaska Commercial Fisheries Entry Commission",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "3#2|fishery",
+   "meaning": "3|Southeast Alaska salmon purse seine fishery"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "12|Upon notification by the SRA to the Bidder that the SRA accepted the bid"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "13|In the event an authorized third party holds a security interest in the permit"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "15|upon the SRA or the CFEC request"
+  }
+ ],
+ "times": [],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": "13|receiving notice of written consent >> provided by the CFEC",
+   "at": "13|until receiving notice of written consent >> provided by the CFEC"
+  },
+  {
+   "id": "l2",
+   "relation": "after",
+   "anchor": "16|completion of the plan",
+   "at": "16|after completion of the plan"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "price",
+   "at": "14|the exact amount of the accepted bid amount"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "10|agrees to",
+   "action": "10|permanently relinquish and have the CFEC revoke the permit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "12|will",
+   "action": "12|submit to the CFEC >> (Appendix D to § 600.1107)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "13|will not",
+   "action": "13|make payment",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Read as leave to hold payment back, not a ban."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|furnish such additional documents, information, or take such other actions >> relinquishment of the permit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "One duty to help, with two ways of doing it."
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "16|consents to",
+   "action": "16|the public release of any information provided in connection with the contract or program requirements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "A consent, so a right of the other side to release. Who releases is not said."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "2|Section 11(a) of the Bid"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "7|Appendices C and D to § 600.1107",
+   "note": "The CFEC forms, part of this contract but not attached."
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "9|section 1",
+   "note": "Read as section 1 of the Bid, where the definitions are."
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "12|Appendix C to § 600.1107"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "12|Appendix D to § 600.1107"
+  }
+ ],
+ "consequences": []
+}

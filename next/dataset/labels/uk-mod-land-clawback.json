@@ -1,0 +1,5534 @@
+{
+ "format": "1.0",
+ "id": "uk-mod-land-clawback",
+ "language": "en",
+ "title": "TP1 transfer of part with planning clawback schedule and deed of covenant (MOD short version, 2009)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "land transfer",
+ "split": "test",
+ "group": "mod-land-clawback",
+ "publisher": "Ministry of Defence (Defence Infrastructure Organisation)",
+ "page": "https://www.gov.uk/government/publications/policy-instructions-2011",
+ "url": "https://assets.publishing.service.gov.uk/media/5a78fc8fed915d0422066e78/pi_0811_tp1.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "f318378b6dee421cdb30c1a2f17fe8da2b9cfee808b244f4a9b34d7e1129dcc2",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "ccov",
+   "label": "(2)",
+   "heading": "Clawback covenant",
+   "at": {
+    "start": 0,
+    "end": 541,
+    "quote": "(2) Clawback covenant\n\nThe Transferor transfers the Property subject to the planning clawback clauses set out in the Schedule to this Transfer and in this Transfer the term “Clawback Provisions” shall mean the planning clawback clauses set out in the Schedule to this Transfer and with the intention of binding the Property and each and every part of it into whosoever hands the same may come the Transferee covenants with the Transferor that the Transferee will at all times after the date hereof observe and perform the Clawback Provisions"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS",
+   "label": "Schedule",
+   "heading": "Clawback Provisions",
+   "at": {
+    "start": 542,
+    "end": 21672,
+    "quote": "THE SCHEDULE\n\n“Clawback Provisions”\n\n1. In this Schedule unless the context otherwise requires:\n\n“Base Value” means the Market Value of the Property immediately prior to the Trigger Event with no expectation of the grant of Planning Permission\n\n“Clawback Period” means the period ending with the Termination Date but if before that date any application is made for the grant of Planning Permission which is not finally disposed of by the Termination Date (a “potential Trigger Event”) the period shall not end until all potential Trigger Events have been finally disposed of\n\n“Development” has the meaning given in TCPA 1990\n\n“Disposition” includes a conveyance, transfer, sale of a legal interest, lease, tenancy, licence for the exclusive possession of the Property, mortgage and charge and “dispose of” or “disposal of” has a corresponding meaning but the following specifically shall not be treated as a disposition: -\n\n(a) a mowing or grazing licence\n\n(b) a mortgage or a charge if (when applying for registration of that charge) the chargee also applies for a restriction in a form referred to under Rule 91 of the Land Registration Rules 2003 (as set out in Schedule 4 of said Rules) to the effect that no disposition by the proprietor of that charge is to be registered without the consent of the Transferor\n\n“Enhanced Value” means the Market Value of the Property as at the date of, and with the benefit of, the relevant Planning Permission, assuming that the Property has the benefit of any easements, wayleaves, sight-line covenants and other agreements necessary to provide access, visibility splays or services to or from the Property\n\n“Finally disposed of” means that all time limits to do any act or thing in relation to the matter in question (including but without limitation making any appeal in the planning process or making any application to court (including any application for judicial review) or appealing any court decision (including any decision in relation to judicial review)) have finally expired\n\n“Market Value” means the estimated amount for which the Property should exchange between a willing Transferee and a willing Transferor in an arm’s length transaction after proper marketing wherein the parties had each acted knowledgeably prudently and without compulsion and assuming\n\n(a) that no previous Trigger Event has occurred that has reduced the Market Value of the Property;\n\n(b) that no act or omission by the Transferee has occurred since the date hereof which has diminished the Market Value of the Property;\n\n(c) the Property is in the same condition as at the date hereof unless any physical changes in the same have increased the Market Value of the same;\n\n(d) the provisions of this Schedule are disregarded;\n\n(e) the Property has vacant possession and\n\n(f) any damage to or destruction of the Property occurring after the date of this [transfer] [deed] is assumed to have been fully reinstated.\n\n“the Planning Acts” has the meaning given in TCPA 1990\n\n“Planning Permission” has the meaning given in TCPA 1990\n\n“TCPA 1990\" means the Town and Country Planning Act 1990\n\n“the Termination Date” means […insert…] years from the date hereof\n\n“Trigger Event” means (subject to the proviso below) the grant of Planning Permission and in this context any reference to the date of the Trigger Event is a reference to the date of grant Provided Always that if there is any legal challenge to or appeal in respect of a Trigger Event the Trigger Event shall be deemed to occur when the challenge or appeal is finally disposed of and if the challenge or appeal is successful the Trigger Event shall be deemed not to have occurred\n\n2. The Transferee covenants with the Transferor that if and so often as any Trigger Event occurs after the date of this deed but before the expiry of the Clawback Period (whether or not the Transferee at the time has any interest in the Property) the Transferee will on each such occasion pay to the Transferor a sum equal to 50% of the difference between the Enhanced Value of the Property and the Base Value of the Property such sum to become due and payable on the first day after the expiry of 3 months from and including the Trigger Event subject as hereinafter mentioned in paragraph 3 below\n\n3. If any Planning Permission is granted or issued following the application of some person other than the Transferee the sum due under the preceding paragraph shall not become payable until either that permission has been acted upon or the Transferee shall dispose of the Property or any interest in it whichever shall first happen save that this paragraph shall not apply where the application referred to is made in collusion with the Transferee or with the assistance support or encouragement of the Transferee and in particular (but without limitation) this paragraph shall not apply where the Transferee enters into a planning obligation under Section 106 of TCPA 1990 or any agreement which is entered into in connection with or referable to the Trigger Event\n\n4. For the purposes of the paragraph 3 above:\n\n4.1 any planning permission shall be regarded as having been acted upon on the date on which it is implemented in accordance with Section 56 of TCPA 1990 and\n\n4.2 a Section 192 Certificate shall be regarded as having been acted upon on the date on which the use or operation specified in the Certificate is instituted or begun\n\n5. The Transferee covenants with the Transferor to notify him forthwith (and in any event within 7 days) upon the happening of any Trigger Event or if the Trigger Event does not occur following the application of the Transferee or occurs without the Transferee taking any part (direct or indirect) in the occurrence of the Trigger Event then the Transferee covenants to notify the Transferor forthwith (and in any event within 7 days) upon such Trigger Event coming to the actual notice of the Transferee Provided Always that during the Clawback Period the Transferee takes reasonable steps to ascertain whether a Trigger Event that is not within its actual knowledge has occurred and any such notification of a Trigger Event as required under this paragraph shall be sent to the Transferor by recorded delivery post to [ ADDRESS OF TRANSFEROR ]\n\n6. If the parties are unable to agree upon the determination of the quantum of (a) any sum or (b) any monetary obligation due from one party to the other in connection with this agreement the dispute or difference shall be referred to an independent person (the ‘Expert’) who shall act as an Expert and not as an arbitrator and whose decision in relation to the matter in dispute shall be final and binding upon the parties\n\n7. The procedure for the appointment of the Expert in accordance with the preceding paragraph shall be as follows: -\n\n7.1 The party wishing the appointment to be made shall give notice to that effect to the other party and with such notice shall give details of the matters in dispute which it wishes to refer to an Expert\n\n7.2 If within 21 days from the service of the notice by the party wishing to refer a matter to an Expert the parties have failed to agree upon the identity of the person to be appointed as the Expert then that party may apply to the President for the time being of the Royal Institution of Chartered Surveyors (the ‘Appointing Authority’) to appoint a person to act as an Expert to determine the matters in dispute requesting that the appointment be made within 21 days of receipt of the request by the Appointing Authority\n\n7.3 The person identified to act as an Expert shall confirm within 14 days whether or not he is willing and able to accept the appointment\n\n7.4 In the event that the Expert so appointed does not confirm his availability to act within 14 days then either party may request the Appointing Authority to suggest an alternative appointment until a person so identified confirms that he is willing and able to accept the appointment\n\n7.5 No person shall be appointed to act as an Expert under this agreement unless he is a chartered surveyor of more than 7 years standing\n\n7.6 Any person appointed to act as an Expert pursuant to this agreement shall at the time of confirming that he is willing and able to accept such appointment disclose to all parties any contact or relationship with any party to the dispute and otherwise disclose to the parties any duty or interest which does or may create a conflict or otherwise impinge upon the matters in dispute which he is to be appointed to determine\n\n7.7 If any such disclosure is made any party may object to the appointment within 7 days in which case the procedure for appointing an Expert referred to in sub- paragraphs 7.1 to 7.6 above shall be repeated and for the avoidance of doubt no person shall be appointed an Expert under this agreement who at the time of appointment is a director office holder or employee of or directly or indirectly retained as a consultant or in any other professional capacity by any party to the dispute or any company or other person associated with any party to the dispute\n\n7.8 Upon the person appointed as Expert confirming his willingness and ability to accept the appointment and upon neither party having raised any objection to the appointment in the light of any disclosure made by the Expert the parties shall within 21 days of the Expert confirming his willingness and ability to act jointly send a letter to the Expert containing the terms of his appointment including (inter alia) the following: -\n\n(i) that the Expert shall not later than 14 days after the confirmation of his appointment call the parties to a meeting (“the directions meeting”) at which he shall give directions as to the future conduct of the matter and shall from time to time give such further directions as he shall see fit;\n\n(ii) that the Expert shall make his determination as soon as reasonably practicable after receipt of all written or oral submissions which the Expert orders should be made and conclusion of such further work as the Expert shall consider necessary and in any event the Expert shall endeavour to issue his decision within 3 months of the directions meeting referred to above;\n\n(iii) that the Expert shall be entitled to obtain such independent legal or other expert advice as he may reasonably require and may obtain such secretarial assistance as is reasonably necessary;\n\n(iv) that the Expert shall give full written reasons for his determination\n\n7.9 For the avoidance of doubt, any person appointed to determine a dispute in accordance with this paragraph shall act as an expert and not as an arbitrator and the provisions of the Arbitration Act 1996 (as amended from time to time) and the law relating to arbitrations shall not apply to such Expert or his determination or the procedure by which he reaches his determination\n\n7.10 The determination of the Expert shall be final and binding upon the parties\n\n7.11 The Expert shall be entitled to order that the costs of the reference of a dispute to him shall be paid by the parties in whatever proportions he thinks fit\n\n7.12 Save for submissions made orally to the Expert at a meeting at which all parties are present any other communications between any party and the Expert shall be made in writing and a copy thereof shall be provided simultaneously to all other parties\n\n7.13 No meeting between the Expert and a party shall take place unless all parties have had notice of such meeting and have been offered a reasonable opportunity to attend such meeting\n\n7.14 In the event that the appointed Expert shall at any time become incapable of acting upon the determination (through death or other form of incapacity whether physical or otherwise) then the procedure for appointing an Expert referred to in sub- paragraphs 7.1 to 7.6 above shall be repeated\n\n8. If any sum which has become due hereunder is not paid within 2 months of the date upon which it became payable then the Transferee will pay interest on that sum at the rate of 4 % above the base rate from time to time of Royal Bank of Scotland plc from the date upon which it became due until it is paid\n\n9. For the avoidance of doubt if there is a reference to determine a dispute pursuant to paragraph 6 above such sum as shall be fixed as a result of the outcome of the Expert’s decision as being the sum due under paragraph 2 above shall nevertheless be payable (or be deemed to have become payable) on the payment date fixed by the terms of paragraph 2 above (and interest shall be payable under paragraph 8 above from that date)\n\n10. The Transferee hereby further covenants with the Transferor that on any Disposition prior to the expiry of the Clawback Period the Transferee will procure that the disponee of the same shall enter into a Deed with the Transferor whereby the disponee shall covenant with the Transferor to comply with the terms of this Schedule which covenant shall be based on the form of Deed contained in the Annex hereto with such variations as the Transferor may reasonably require hereto\n\n11. The Transferee hereby charges the Property by way of a continuing security for the payment to the Transferor of all such sum or sums as may from time to time become payable hereunder Provided that this charge shall remain in full force and effect notwithstanding the creation of any new charge on the Transferee's interest in the Property and the Transferee hereby undertakes at the Transferee’s own cost and expense when required to do so by the Transferor: -\n\n11.1 To do all things necessary or desirable to enable an agreed notice of this charge to be registered against the title of the Property at the H.M. Land Registry and in pursuance of this obligation the Transferee (as the registered proprietor of the Property) hereby consents to the Transferor registering an agreed notice in respect of this charge against the registered title of the Property on the Land Registry Form AN1 and\n\n11.2 To execute and deliver to the Transferor an effectual legal charge of the Property in such form and with such covenants by the Transferee and such powers of sale and other powers and provisions as may be required by the Transferor including provisions excluding sections 93 and 99(1) of the Law of Property Act 1925 (“the 1925 Act”) for securing the payment to the Transferor of all such sum or sums as may from time to time become payable hereunder\n\n12. The Transferee hereby further covenants with the Transferor (but with the benefit of the covenant on the part of the Transferor contained in sub-paragraphs\n\n14.1 and 14.2 below) that the Transferee will not so long as this security continues without the consent in writing of the Transferor either dispose of the Property or cause or allow any person to be registered under the Land Registration Acts or other similar statutory provision as the proprietor of the Property\n\n13. The Transferee under the provisions of the Land Registration Acts will at his own expense do all things necessary to enable a restriction to be registered against the title of the Property at the Land Registry and (unless otherwise requested by the Transferor) will apply to the Chief Land Registrar to enter in the register of the title to the Property a standard form restriction (pursuant to Form L of the restrictions prescribed in Schedule 4 of the Land Registration Rules 2003) in the following terms: -\n\n“No disposition of the registered estate (other than a charge) by the proprietor of the registered estate, or by the proprietor of any registered charge, not being a charge registered before the entry of this restriction, is to be registered without a certificate signed by a conveyancer that the provisions in paragraphs 10 and 12 of the Schedule to the Transfer [specify details] have been complied with (or that they do not apply to the disposition)”\n\n14. The Transferor covenants with the Transferee and the other owners and lessees for the time being of the Property (but subject as the case may be to reimbursement of any reasonable legal costs incurred on behalf of the Transferor for the procurement by the Transferee of an appropriate form of release novation or consent) as follows : -\n\n14.1 not to withhold consent to the registration of a disposition of the Property if the disponee of the same shall have entered into a Deed with the Transferor in the form set out in paragraph 10 above (with such variations as the Transferor may reasonably require) and the Transferor shall have received the same from the disponee\n\n14.2 to provide within 30 working days from the date of any written request to do so a written consent signed on behalf of the Transferor to any disposition to which the terms of the preceding sub paragraph 14.1 apply and which have been complied with on the part of the disponee\n\n14.3 if as part of any freehold disposition and where the terms of the preceding sub paragraph 14.1 have been complied with the disponor wishes to be released and discharged from the terms of this schedule then the Transferor shall enter into a Novation Deed in such form (to be prepared by or on behalf of the disponor) as shall be necessary to give effect to and to incorporate the release and discharge of the disponor from such covenant and upon terms whereby the Transferor will consent to the novation of such covenant from the disponor to the disponee in consideration of the Deed entered into by the disponee with the Transferor in the form set out in paragraph 10 above\n\n14.4 that the Transferor will as mortgagee consent to and join in any agreement or deed required by any authority and/or service supply company to secure the provision of and adoption of all Conduits Services and roads to be constructed on the Property subject to the Transferee indemnifying him in respect of all such matters\n\n14.5 that the Transferor will apply for the withdrawal of the restriction entered against the title to the Property upon written request to do so by the Transferee after the end of the Clawback Period\n\n15. For the purposes of this Schedule:\n\n15.1 Any reference to the Property except where the context otherwise so requires includes a reference to any part of the Property\n\n15.2 Any reference to “the Transferee” includes the Transferee’s successors in title\n\n15.3 Any reference to any Act or section of an Act includes a reference to any statutory modification or re- enactment of that Act or section for the time being in force\n\n15.4 The provisions shall only apply to produce sums payable by the Transferee to the Transferor and in no circumstances shall any sum become payable (or repayable) by the Transferor to the Transferee\n\n15.5 The provisions shall apply as often as any Trigger Event occurs prior to the end of the Clawback Period and shall not, for example, cease to apply on the occurrence of the first or any subsequent Trigger Event\n\n15.6 Any security provided or offered pursuant to the terms of this Deed shall not be discharged by any payment within the Clawback Period but shall continue to apply until the Clawback Period has expired and all monies and liabilities secured hereby have been paid\n\n15.7 The power of sale conferred on mortgagees by the 1925 Act shall apply to any security provided or offered pursuant to the terms of this Deed but without the restrictions contained in the 1925 Act as to giving notice or otherwise and so that for the purpose of any sale of the Property under the power of sale so vested by virtue of this deed and the 1925 Act the whole of the money and liabilities secured by this Deed shall be deemed to become due or liable to be discharged on the day on which demand of payment shall have been made\n\n15.8 The statutory power to appoint a receiver may be exercised at any time after payment of the money and liabilities secured by this Deed have been demanded and default has been made in paying the same\n\n15.9 The perpetuity period applicable to the terms of this Schedule is to be the period of 80 years from the date of this Deed\n\n15.10 The Transferee covenants with the Transferor that it shall pay the Transferor 's reasonable legal and surveyor's costs and disbursements on a full indemnity basis including any irrecoverable VAT incurred in connection with:\n\n(i) each Deed of Covenant and/or Novation Deed;\n\n(ii) any agreement or deed required by any authority and/or service supply company and which the Transferor is required to join as mortgagee to consent to and join in as a party\n\n(iii) the entry and withdrawal of each restriction against the title to the Property; and\n\n(iv) the Transferor granting written consent to each Disposal\n\n15.11 Each amount stated to be payable by the Transferee to the Transferor under or pursuant to this Schedule is exclusive of VAT (if any) and if any VAT is chargeable on any supply made by the Transferor under or pursuant to this Schedule the Transferee shall on receipt of a valid VAT invoice pay the Transferor an amount equal to that VAT\n\n15.12 A person who is not a party to this Schedule shall not have any rights under or in connection with it by virtue of the Contracts (Rights of Third Parties) Act 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 579,
+    "end": 4203,
+    "quote": "1. In this Schedule unless the context otherwise requires:\n\n“Base Value” means the Market Value of the Property immediately prior to the Trigger Event with no expectation of the grant of Planning Permission\n\n“Clawback Period” means the period ending with the Termination Date but if before that date any application is made for the grant of Planning Permission which is not finally disposed of by the Termination Date (a “potential Trigger Event”) the period shall not end until all potential Trigger Events have been finally disposed of\n\n“Development” has the meaning given in TCPA 1990\n\n“Disposition” includes a conveyance, transfer, sale of a legal interest, lease, tenancy, licence for the exclusive possession of the Property, mortgage and charge and “dispose of” or “disposal of” has a corresponding meaning but the following specifically shall not be treated as a disposition: -\n\n(a) a mowing or grazing licence\n\n(b) a mortgage or a charge if (when applying for registration of that charge) the chargee also applies for a restriction in a form referred to under Rule 91 of the Land Registration Rules 2003 (as set out in Schedule 4 of said Rules) to the effect that no disposition by the proprietor of that charge is to be registered without the consent of the Transferor\n\n“Enhanced Value” means the Market Value of the Property as at the date of, and with the benefit of, the relevant Planning Permission, assuming that the Property has the benefit of any easements, wayleaves, sight-line covenants and other agreements necessary to provide access, visibility splays or services to or from the Property\n\n“Finally disposed of” means that all time limits to do any act or thing in relation to the matter in question (including but without limitation making any appeal in the planning process or making any application to court (including any application for judicial review) or appealing any court decision (including any decision in relation to judicial review)) have finally expired\n\n“Market Value” means the estimated amount for which the Property should exchange between a willing Transferee and a willing Transferor in an arm’s length transaction after proper marketing wherein the parties had each acted knowledgeably prudently and without compulsion and assuming\n\n(a) that no previous Trigger Event has occurred that has reduced the Market Value of the Property;\n\n(b) that no act or omission by the Transferee has occurred since the date hereof which has diminished the Market Value of the Property;\n\n(c) the Property is in the same condition as at the date hereof unless any physical changes in the same have increased the Market Value of the same;\n\n(d) the provisions of this Schedule are disregarded;\n\n(e) the Property has vacant possession and\n\n(f) any damage to or destruction of the Property occurring after the date of this [transfer] [deed] is assumed to have been fully reinstated.\n\n“the Planning Acts” has the meaning given in TCPA 1990\n\n“Planning Permission” has the meaning given in TCPA 1990\n\n“TCPA 1990\" means the Town and Country Planning Act 1990\n\n“the Termination Date” means […insert…] years from the date hereof\n\n“Trigger Event” means (subject to the proviso below) the grant of Planning Permission and in this context any reference to the date of the Trigger Event is a reference to the date of grant Provided Always that if there is any legal challenge to or appeal in respect of a Trigger Event the Trigger Event shall be deemed to occur when the challenge or appeal is finally disposed of and if the challenge or appeal is successful the Trigger Event shall be deemed not to have occurred"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Da",
+   "label": "1 “Disposition”(a)",
+   "at": {
+    "start": 1466,
+    "end": 1497,
+    "quote": "(a) a mowing or grazing licence"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Db",
+   "label": "1 “Disposition”(b)",
+   "at": {
+    "start": 1499,
+    "end": 2854,
+    "quote": "(b) a mortgage or a charge if (when applying for registration of that charge) the chargee also applies for a restriction in a form referred to under Rule 91 of the Land Registration Rules 2003 (as set out in Schedule 4 of said Rules) to the effect that no disposition by the proprietor of that charge is to be registered without the consent of the Transferor\n\n“Enhanced Value” means the Market Value of the Property as at the date of, and with the benefit of, the relevant Planning Permission, assuming that the Property has the benefit of any easements, wayleaves, sight-line covenants and other agreements necessary to provide access, visibility splays or services to or from the Property\n\n“Finally disposed of” means that all time limits to do any act or thing in relation to the matter in question (including but without limitation making any appeal in the planning process or making any application to court (including any application for judicial review) or appealing any court decision (including any decision in relation to judicial review)) have finally expired\n\n“Market Value” means the estimated amount for which the Property should exchange between a willing Transferee and a willing Transferor in an arm’s length transaction after proper marketing wherein the parties had each acted knowledgeably prudently and without compulsion and assuming"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Ma",
+   "label": "1 “Market Value”(a)",
+   "at": {
+    "start": 2856,
+    "end": 2954,
+    "quote": "(a) that no previous Trigger Event has occurred that has reduced the Market Value of the Property;"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Mb",
+   "label": "1 “Market Value”(b)",
+   "at": {
+    "start": 2956,
+    "end": 3091,
+    "quote": "(b) that no act or omission by the Transferee has occurred since the date hereof which has diminished the Market Value of the Property;"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Mc",
+   "label": "1 “Market Value”(c)",
+   "at": {
+    "start": 3093,
+    "end": 3241,
+    "quote": "(c) the Property is in the same condition as at the date hereof unless any physical changes in the same have increased the Market Value of the same;"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Md",
+   "label": "1 “Market Value”(d)",
+   "at": {
+    "start": 3243,
+    "end": 3295,
+    "quote": "(d) the provisions of this Schedule are disregarded;"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Me",
+   "label": "1 “Market Value”(e)",
+   "at": {
+    "start": 3297,
+    "end": 3339,
+    "quote": "(e) the Property has vacant possession and"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1Mf",
+   "label": "1 “Market Value”(f)",
+   "at": {
+    "start": 3341,
+    "end": 4203,
+    "quote": "(f) any damage to or destruction of the Property occurring after the date of this [transfer] [deed] is assumed to have been fully reinstated.\n\n“the Planning Acts” has the meaning given in TCPA 1990\n\n“Planning Permission” has the meaning given in TCPA 1990\n\n“TCPA 1990\" means the Town and Country Planning Act 1990\n\n“the Termination Date” means […insert…] years from the date hereof\n\n“Trigger Event” means (subject to the proviso below) the grant of Planning Permission and in this context any reference to the date of the Trigger Event is a reference to the date of grant Provided Always that if there is any legal challenge to or appeal in respect of a Trigger Event the Trigger Event shall be deemed to occur when the challenge or appeal is finally disposed of and if the challenge or appeal is successful the Trigger Event shall be deemed not to have occurred"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 4205,
+    "end": 4802,
+    "quote": "2. The Transferee covenants with the Transferor that if and so often as any Trigger Event occurs after the date of this deed but before the expiry of the Clawback Period (whether or not the Transferee at the time has any interest in the Property) the Transferee will on each such occasion pay to the Transferor a sum equal to 50% of the difference between the Enhanced Value of the Property and the Base Value of the Property such sum to become due and payable on the first day after the expiry of 3 months from and including the Trigger Event subject as hereinafter mentioned in paragraph 3 below"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 4804,
+    "end": 5570,
+    "quote": "3. If any Planning Permission is granted or issued following the application of some person other than the Transferee the sum due under the preceding paragraph shall not become payable until either that permission has been acted upon or the Transferee shall dispose of the Property or any interest in it whichever shall first happen save that this paragraph shall not apply where the application referred to is made in collusion with the Transferee or with the assistance support or encouragement of the Transferee and in particular (but without limitation) this paragraph shall not apply where the Transferee enters into a planning obligation under Section 106 of TCPA 1990 or any agreement which is entered into in connection with or referable to the Trigger Event"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 5572,
+    "end": 5945,
+    "quote": "4. For the purposes of the paragraph 3 above:\n\n4.1 any planning permission shall be regarded as having been acted upon on the date on which it is implemented in accordance with Section 56 of TCPA 1990 and\n\n4.2 a Section 192 Certificate shall be regarded as having been acted upon on the date on which the use or operation specified in the Certificate is instituted or begun"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": {
+    "start": 5619,
+    "end": 5776,
+    "quote": "4.1 any planning permission shall be regarded as having been acted upon on the date on which it is implemented in accordance with Section 56 of TCPA 1990 and"
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": {
+    "start": 5778,
+    "end": 5945,
+    "quote": "4.2 a Section 192 Certificate shall be regarded as having been acted upon on the date on which the use or operation specified in the Certificate is instituted or begun"
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 5947,
+    "end": 6792,
+    "quote": "5. The Transferee covenants with the Transferor to notify him forthwith (and in any event within 7 days) upon the happening of any Trigger Event or if the Trigger Event does not occur following the application of the Transferee or occurs without the Transferee taking any part (direct or indirect) in the occurrence of the Trigger Event then the Transferee covenants to notify the Transferor forthwith (and in any event within 7 days) upon such Trigger Event coming to the actual notice of the Transferee Provided Always that during the Clawback Period the Transferee takes reasonable steps to ascertain whether a Trigger Event that is not within its actual knowledge has occurred and any such notification of a Trigger Event as required under this paragraph shall be sent to the Transferor by recorded delivery post to [ ADDRESS OF TRANSFEROR ]"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 6794,
+    "end": 7217,
+    "quote": "6. If the parties are unable to agree upon the determination of the quantum of (a) any sum or (b) any monetary obligation due from one party to the other in connection with this agreement the dispute or difference shall be referred to an independent person (the ‘Expert’) who shall act as an Expert and not as an arbitrator and whose decision in relation to the matter in dispute shall be final and binding upon the parties"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6(a)",
+   "label": "6(a)",
+   "at": {
+    "start": 6873,
+    "end": 6887,
+    "quote": "(a) any sum or"
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6(b)",
+   "label": "6(b)",
+   "at": {
+    "start": 6888,
+    "end": 7217,
+    "quote": "(b) any monetary obligation due from one party to the other in connection with this agreement the dispute or difference shall be referred to an independent person (the ‘Expert’) who shall act as an Expert and not as an arbitrator and whose decision in relation to the matter in dispute shall be final and binding upon the parties"
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 7219,
+    "end": 12370,
+    "quote": "7. The procedure for the appointment of the Expert in accordance with the preceding paragraph shall be as follows: -\n\n7.1 The party wishing the appointment to be made shall give notice to that effect to the other party and with such notice shall give details of the matters in dispute which it wishes to refer to an Expert\n\n7.2 If within 21 days from the service of the notice by the party wishing to refer a matter to an Expert the parties have failed to agree upon the identity of the person to be appointed as the Expert then that party may apply to the President for the time being of the Royal Institution of Chartered Surveyors (the ‘Appointing Authority’) to appoint a person to act as an Expert to determine the matters in dispute requesting that the appointment be made within 21 days of receipt of the request by the Appointing Authority\n\n7.3 The person identified to act as an Expert shall confirm within 14 days whether or not he is willing and able to accept the appointment\n\n7.4 In the event that the Expert so appointed does not confirm his availability to act within 14 days then either party may request the Appointing Authority to suggest an alternative appointment until a person so identified confirms that he is willing and able to accept the appointment\n\n7.5 No person shall be appointed to act as an Expert under this agreement unless he is a chartered surveyor of more than 7 years standing\n\n7.6 Any person appointed to act as an Expert pursuant to this agreement shall at the time of confirming that he is willing and able to accept such appointment disclose to all parties any contact or relationship with any party to the dispute and otherwise disclose to the parties any duty or interest which does or may create a conflict or otherwise impinge upon the matters in dispute which he is to be appointed to determine\n\n7.7 If any such disclosure is made any party may object to the appointment within 7 days in which case the procedure for appointing an Expert referred to in sub- paragraphs 7.1 to 7.6 above shall be repeated and for the avoidance of doubt no person shall be appointed an Expert under this agreement who at the time of appointment is a director office holder or employee of or directly or indirectly retained as a consultant or in any other professional capacity by any party to the dispute or any company or other person associated with any party to the dispute\n\n7.8 Upon the person appointed as Expert confirming his willingness and ability to accept the appointment and upon neither party having raised any objection to the appointment in the light of any disclosure made by the Expert the parties shall within 21 days of the Expert confirming his willingness and ability to act jointly send a letter to the Expert containing the terms of his appointment including (inter alia) the following: -\n\n(i) that the Expert shall not later than 14 days after the confirmation of his appointment call the parties to a meeting (“the directions meeting”) at which he shall give directions as to the future conduct of the matter and shall from time to time give such further directions as he shall see fit;\n\n(ii) that the Expert shall make his determination as soon as reasonably practicable after receipt of all written or oral submissions which the Expert orders should be made and conclusion of such further work as the Expert shall consider necessary and in any event the Expert shall endeavour to issue his decision within 3 months of the directions meeting referred to above;\n\n(iii) that the Expert shall be entitled to obtain such independent legal or other expert advice as he may reasonably require and may obtain such secretarial assistance as is reasonably necessary;\n\n(iv) that the Expert shall give full written reasons for his determination\n\n7.9 For the avoidance of doubt, any person appointed to determine a dispute in accordance with this paragraph shall act as an expert and not as an arbitrator and the provisions of the Arbitration Act 1996 (as amended from time to time) and the law relating to arbitrations shall not apply to such Expert or his determination or the procedure by which he reaches his determination\n\n7.10 The determination of the Expert shall be final and binding upon the parties\n\n7.11 The Expert shall be entitled to order that the costs of the reference of a dispute to him shall be paid by the parties in whatever proportions he thinks fit\n\n7.12 Save for submissions made orally to the Expert at a meeting at which all parties are present any other communications between any party and the Expert shall be made in writing and a copy thereof shall be provided simultaneously to all other parties\n\n7.13 No meeting between the Expert and a party shall take place unless all parties have had notice of such meeting and have been offered a reasonable opportunity to attend such meeting\n\n7.14 In the event that the appointed Expert shall at any time become incapable of acting upon the determination (through death or other form of incapacity whether physical or otherwise) then the procedure for appointing an Expert referred to in sub- paragraphs 7.1 to 7.6 above shall be repeated"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": {
+    "start": 7337,
+    "end": 7541,
+    "quote": "7.1 The party wishing the appointment to be made shall give notice to that effect to the other party and with such notice shall give details of the matters in dispute which it wishes to refer to an Expert"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "at": {
+    "start": 7543,
+    "end": 8066,
+    "quote": "7.2 If within 21 days from the service of the notice by the party wishing to refer a matter to an Expert the parties have failed to agree upon the identity of the person to be appointed as the Expert then that party may apply to the President for the time being of the Royal Institution of Chartered Surveyors (the ‘Appointing Authority’) to appoint a person to act as an Expert to determine the matters in dispute requesting that the appointment be made within 21 days of receipt of the request by the Appointing Authority"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "at": {
+    "start": 8068,
+    "end": 8206,
+    "quote": "7.3 The person identified to act as an Expert shall confirm within 14 days whether or not he is willing and able to accept the appointment"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "at": {
+    "start": 8208,
+    "end": 8494,
+    "quote": "7.4 In the event that the Expert so appointed does not confirm his availability to act within 14 days then either party may request the Appointing Authority to suggest an alternative appointment until a person so identified confirms that he is willing and able to accept the appointment"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "at": {
+    "start": 8496,
+    "end": 8633,
+    "quote": "7.5 No person shall be appointed to act as an Expert under this agreement unless he is a chartered surveyor of more than 7 years standing"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "at": {
+    "start": 8635,
+    "end": 9060,
+    "quote": "7.6 Any person appointed to act as an Expert pursuant to this agreement shall at the time of confirming that he is willing and able to accept such appointment disclose to all parties any contact or relationship with any party to the dispute and otherwise disclose to the parties any duty or interest which does or may create a conflict or otherwise impinge upon the matters in dispute which he is to be appointed to determine"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "at": {
+    "start": 9062,
+    "end": 9623,
+    "quote": "7.7 If any such disclosure is made any party may object to the appointment within 7 days in which case the procedure for appointing an Expert referred to in sub- paragraphs 7.1 to 7.6 above shall be repeated and for the avoidance of doubt no person shall be appointed an Expert under this agreement who at the time of appointment is a director office holder or employee of or directly or indirectly retained as a consultant or in any other professional capacity by any party to the dispute or any company or other person associated with any party to the dispute"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.8",
+   "label": "7.8",
+   "at": {
+    "start": 9625,
+    "end": 11006,
+    "quote": "7.8 Upon the person appointed as Expert confirming his willingness and ability to accept the appointment and upon neither party having raised any objection to the appointment in the light of any disclosure made by the Expert the parties shall within 21 days of the Expert confirming his willingness and ability to act jointly send a letter to the Expert containing the terms of his appointment including (inter alia) the following: -\n\n(i) that the Expert shall not later than 14 days after the confirmation of his appointment call the parties to a meeting (“the directions meeting”) at which he shall give directions as to the future conduct of the matter and shall from time to time give such further directions as he shall see fit;\n\n(ii) that the Expert shall make his determination as soon as reasonably practicable after receipt of all written or oral submissions which the Expert orders should be made and conclusion of such further work as the Expert shall consider necessary and in any event the Expert shall endeavour to issue his decision within 3 months of the directions meeting referred to above;\n\n(iii) that the Expert shall be entitled to obtain such independent legal or other expert advice as he may reasonably require and may obtain such secretarial assistance as is reasonably necessary;\n\n(iv) that the Expert shall give full written reasons for his determination"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.8(i)",
+   "label": "7.8(i)",
+   "at": {
+    "start": 10060,
+    "end": 10358,
+    "quote": "(i) that the Expert shall not later than 14 days after the confirmation of his appointment call the parties to a meeting (“the directions meeting”) at which he shall give directions as to the future conduct of the matter and shall from time to time give such further directions as he shall see fit;"
+   },
+   "parent": "c7.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.8(ii)",
+   "label": "7.8(ii)",
+   "at": {
+    "start": 10360,
+    "end": 10733,
+    "quote": "(ii) that the Expert shall make his determination as soon as reasonably practicable after receipt of all written or oral submissions which the Expert orders should be made and conclusion of such further work as the Expert shall consider necessary and in any event the Expert shall endeavour to issue his decision within 3 months of the directions meeting referred to above;"
+   },
+   "parent": "c7.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.8(iii)",
+   "label": "7.8(iii)",
+   "at": {
+    "start": 10735,
+    "end": 10930,
+    "quote": "(iii) that the Expert shall be entitled to obtain such independent legal or other expert advice as he may reasonably require and may obtain such secretarial assistance as is reasonably necessary;"
+   },
+   "parent": "c7.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.8(iv)",
+   "label": "7.8(iv)",
+   "at": {
+    "start": 10932,
+    "end": 11006,
+    "quote": "(iv) that the Expert shall give full written reasons for his determination"
+   },
+   "parent": "c7.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.9",
+   "label": "7.9",
+   "at": {
+    "start": 11008,
+    "end": 11387,
+    "quote": "7.9 For the avoidance of doubt, any person appointed to determine a dispute in accordance with this paragraph shall act as an expert and not as an arbitrator and the provisions of the Arbitration Act 1996 (as amended from time to time) and the law relating to arbitrations shall not apply to such Expert or his determination or the procedure by which he reaches his determination"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.10",
+   "label": "7.10",
+   "at": {
+    "start": 11389,
+    "end": 11469,
+    "quote": "7.10 The determination of the Expert shall be final and binding upon the parties"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.11",
+   "label": "7.11",
+   "at": {
+    "start": 11471,
+    "end": 11632,
+    "quote": "7.11 The Expert shall be entitled to order that the costs of the reference of a dispute to him shall be paid by the parties in whatever proportions he thinks fit"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.12",
+   "label": "7.12",
+   "at": {
+    "start": 11634,
+    "end": 11887,
+    "quote": "7.12 Save for submissions made orally to the Expert at a meeting at which all parties are present any other communications between any party and the Expert shall be made in writing and a copy thereof shall be provided simultaneously to all other parties"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.13",
+   "label": "7.13",
+   "at": {
+    "start": 11889,
+    "end": 12073,
+    "quote": "7.13 No meeting between the Expert and a party shall take place unless all parties have had notice of such meeting and have been offered a reasonable opportunity to attend such meeting"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.14",
+   "label": "7.14",
+   "at": {
+    "start": 12075,
+    "end": 12370,
+    "quote": "7.14 In the event that the appointed Expert shall at any time become incapable of acting upon the determination (through death or other form of incapacity whether physical or otherwise) then the procedure for appointing an Expert referred to in sub- paragraphs 7.1 to 7.6 above shall be repeated"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 12372,
+    "end": 12678,
+    "quote": "8. If any sum which has become due hereunder is not paid within 2 months of the date upon which it became payable then the Transferee will pay interest on that sum at the rate of 4 % above the base rate from time to time of Royal Bank of Scotland plc from the date upon which it became due until it is paid"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 12680,
+    "end": 13109,
+    "quote": "9. For the avoidance of doubt if there is a reference to determine a dispute pursuant to paragraph 6 above such sum as shall be fixed as a result of the outcome of the Expert’s decision as being the sum due under paragraph 2 above shall nevertheless be payable (or be deemed to have become payable) on the payment date fixed by the terms of paragraph 2 above (and interest shall be payable under paragraph 8 above from that date)"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 13111,
+    "end": 13590,
+    "quote": "10. The Transferee hereby further covenants with the Transferor that on any Disposition prior to the expiry of the Clawback Period the Transferee will procure that the disponee of the same shall enter into a Deed with the Transferor whereby the disponee shall covenant with the Transferor to comply with the terms of this Schedule which covenant shall be based on the form of Deed contained in the Annex hereto with such variations as the Transferor may reasonably require hereto"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 13592,
+    "end": 14943,
+    "quote": "11. The Transferee hereby charges the Property by way of a continuing security for the payment to the Transferor of all such sum or sums as may from time to time become payable hereunder Provided that this charge shall remain in full force and effect notwithstanding the creation of any new charge on the Transferee's interest in the Property and the Transferee hereby undertakes at the Transferee’s own cost and expense when required to do so by the Transferor: -\n\n11.1 To do all things necessary or desirable to enable an agreed notice of this charge to be registered against the title of the Property at the H.M. Land Registry and in pursuance of this obligation the Transferee (as the registered proprietor of the Property) hereby consents to the Transferor registering an agreed notice in respect of this charge against the registered title of the Property on the Land Registry Form AN1 and\n\n11.2 To execute and deliver to the Transferor an effectual legal charge of the Property in such form and with such covenants by the Transferee and such powers of sale and other powers and provisions as may be required by the Transferor including provisions excluding sections 93 and 99(1) of the Law of Property Act 1925 (“the 1925 Act”) for securing the payment to the Transferor of all such sum or sums as may from time to time become payable hereunder"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": {
+    "start": 14058,
+    "end": 14487,
+    "quote": "11.1 To do all things necessary or desirable to enable an agreed notice of this charge to be registered against the title of the Property at the H.M. Land Registry and in pursuance of this obligation the Transferee (as the registered proprietor of the Property) hereby consents to the Transferor registering an agreed notice in respect of this charge against the registered title of the Property on the Land Registry Form AN1 and"
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "at": {
+    "start": 14489,
+    "end": 14943,
+    "quote": "11.2 To execute and deliver to the Transferor an effectual legal charge of the Property in such form and with such covenants by the Transferee and such powers of sale and other powers and provisions as may be required by the Transferor including provisions excluding sections 93 and 99(1) of the Law of Property Act 1925 (“the 1925 Act”) for securing the payment to the Transferor of all such sum or sums as may from time to time become payable hereunder"
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 14945,
+    "end": 15420,
+    "quote": "12. The Transferee hereby further covenants with the Transferor (but with the benefit of the covenant on the part of the Transferor contained in sub-paragraphs\n\n14.1 and 14.2 below) that the Transferee will not so long as this security continues without the consent in writing of the Transferor either dispose of the Property or cause or allow any person to be registered under the Land Registration Acts or other similar statutory provision as the proprietor of the Property"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 15422,
+    "end": 16390,
+    "quote": "13. The Transferee under the provisions of the Land Registration Acts will at his own expense do all things necessary to enable a restriction to be registered against the title of the Property at the Land Registry and (unless otherwise requested by the Transferor) will apply to the Chief Land Registrar to enter in the register of the title to the Property a standard form restriction (pursuant to Form L of the restrictions prescribed in Schedule 4 of the Land Registration Rules 2003) in the following terms: -\n\n“No disposition of the registered estate (other than a charge) by the proprietor of the registered estate, or by the proprietor of any registered charge, not being a charge registered before the entry of this restriction, is to be registered without a certificate signed by a conveyancer that the provisions in paragraphs 10 and 12 of the Schedule to the Transfer [specify details] have been complied with (or that they do not apply to the disposition)”"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 16392,
+    "end": 18557,
+    "quote": "14. The Transferor covenants with the Transferee and the other owners and lessees for the time being of the Property (but subject as the case may be to reimbursement of any reasonable legal costs incurred on behalf of the Transferor for the procurement by the Transferee of an appropriate form of release novation or consent) as follows : -\n\n14.1 not to withhold consent to the registration of a disposition of the Property if the disponee of the same shall have entered into a Deed with the Transferor in the form set out in paragraph 10 above (with such variations as the Transferor may reasonably require) and the Transferor shall have received the same from the disponee\n\n14.2 to provide within 30 working days from the date of any written request to do so a written consent signed on behalf of the Transferor to any disposition to which the terms of the preceding sub paragraph 14.1 apply and which have been complied with on the part of the disponee\n\n14.3 if as part of any freehold disposition and where the terms of the preceding sub paragraph 14.1 have been complied with the disponor wishes to be released and discharged from the terms of this schedule then the Transferor shall enter into a Novation Deed in such form (to be prepared by or on behalf of the disponor) as shall be necessary to give effect to and to incorporate the release and discharge of the disponor from such covenant and upon terms whereby the Transferor will consent to the novation of such covenant from the disponor to the disponee in consideration of the Deed entered into by the disponee with the Transferor in the form set out in paragraph 10 above\n\n14.4 that the Transferor will as mortgagee consent to and join in any agreement or deed required by any authority and/or service supply company to secure the provision of and adoption of all Conduits Services and roads to be constructed on the Property subject to the Transferee indemnifying him in respect of all such matters\n\n14.5 that the Transferor will apply for the withdrawal of the restriction entered against the title to the Property upon written request to do so by the Transferee after the end of the Clawback Period"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "at": {
+    "start": 16734,
+    "end": 17066,
+    "quote": "14.1 not to withhold consent to the registration of a disposition of the Property if the disponee of the same shall have entered into a Deed with the Transferor in the form set out in paragraph 10 above (with such variations as the Transferor may reasonably require) and the Transferor shall have received the same from the disponee"
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "at": {
+    "start": 17068,
+    "end": 17347,
+    "quote": "14.2 to provide within 30 working days from the date of any written request to do so a written consent signed on behalf of the Transferor to any disposition to which the terms of the preceding sub paragraph 14.1 apply and which have been complied with on the part of the disponee"
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "at": {
+    "start": 17349,
+    "end": 18027,
+    "quote": "14.3 if as part of any freehold disposition and where the terms of the preceding sub paragraph 14.1 have been complied with the disponor wishes to be released and discharged from the terms of this schedule then the Transferor shall enter into a Novation Deed in such form (to be prepared by or on behalf of the disponor) as shall be necessary to give effect to and to incorporate the release and discharge of the disponor from such covenant and upon terms whereby the Transferor will consent to the novation of such covenant from the disponor to the disponee in consideration of the Deed entered into by the disponee with the Transferor in the form set out in paragraph 10 above"
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.4",
+   "label": "14.4",
+   "at": {
+    "start": 18029,
+    "end": 18355,
+    "quote": "14.4 that the Transferor will as mortgagee consent to and join in any agreement or deed required by any authority and/or service supply company to secure the provision of and adoption of all Conduits Services and roads to be constructed on the Property subject to the Transferee indemnifying him in respect of all such matters"
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.5",
+   "label": "14.5",
+   "at": {
+    "start": 18357,
+    "end": 18557,
+    "quote": "14.5 that the Transferor will apply for the withdrawal of the restriction entered against the title to the Property upon written request to do so by the Transferee after the end of the Clawback Period"
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 18559,
+    "end": 21672,
+    "quote": "15. For the purposes of this Schedule:\n\n15.1 Any reference to the Property except where the context otherwise so requires includes a reference to any part of the Property\n\n15.2 Any reference to “the Transferee” includes the Transferee’s successors in title\n\n15.3 Any reference to any Act or section of an Act includes a reference to any statutory modification or re- enactment of that Act or section for the time being in force\n\n15.4 The provisions shall only apply to produce sums payable by the Transferee to the Transferor and in no circumstances shall any sum become payable (or repayable) by the Transferor to the Transferee\n\n15.5 The provisions shall apply as often as any Trigger Event occurs prior to the end of the Clawback Period and shall not, for example, cease to apply on the occurrence of the first or any subsequent Trigger Event\n\n15.6 Any security provided or offered pursuant to the terms of this Deed shall not be discharged by any payment within the Clawback Period but shall continue to apply until the Clawback Period has expired and all monies and liabilities secured hereby have been paid\n\n15.7 The power of sale conferred on mortgagees by the 1925 Act shall apply to any security provided or offered pursuant to the terms of this Deed but without the restrictions contained in the 1925 Act as to giving notice or otherwise and so that for the purpose of any sale of the Property under the power of sale so vested by virtue of this deed and the 1925 Act the whole of the money and liabilities secured by this Deed shall be deemed to become due or liable to be discharged on the day on which demand of payment shall have been made\n\n15.8 The statutory power to appoint a receiver may be exercised at any time after payment of the money and liabilities secured by this Deed have been demanded and default has been made in paying the same\n\n15.9 The perpetuity period applicable to the terms of this Schedule is to be the period of 80 years from the date of this Deed\n\n15.10 The Transferee covenants with the Transferor that it shall pay the Transferor 's reasonable legal and surveyor's costs and disbursements on a full indemnity basis including any irrecoverable VAT incurred in connection with:\n\n(i) each Deed of Covenant and/or Novation Deed;\n\n(ii) any agreement or deed required by any authority and/or service supply company and which the Transferor is required to join as mortgagee to consent to and join in as a party\n\n(iii) the entry and withdrawal of each restriction against the title to the Property; and\n\n(iv) the Transferor granting written consent to each Disposal\n\n15.11 Each amount stated to be payable by the Transferee to the Transferor under or pursuant to this Schedule is exclusive of VAT (if any) and if any VAT is chargeable on any supply made by the Transferor under or pursuant to this Schedule the Transferee shall on receipt of a valid VAT invoice pay the Transferor an amount equal to that VAT\n\n15.12 A person who is not a party to this Schedule shall not have any rights under or in connection with it by virtue of the Contracts (Rights of Third Parties) Act 1999"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "at": {
+    "start": 18599,
+    "end": 18729,
+    "quote": "15.1 Any reference to the Property except where the context otherwise so requires includes a reference to any part of the Property"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "at": {
+    "start": 18731,
+    "end": 18815,
+    "quote": "15.2 Any reference to “the Transferee” includes the Transferee’s successors in title"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.3",
+   "label": "15.3",
+   "at": {
+    "start": 18817,
+    "end": 18986,
+    "quote": "15.3 Any reference to any Act or section of an Act includes a reference to any statutory modification or re- enactment of that Act or section for the time being in force"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.4",
+   "label": "15.4",
+   "at": {
+    "start": 18988,
+    "end": 19188,
+    "quote": "15.4 The provisions shall only apply to produce sums payable by the Transferee to the Transferor and in no circumstances shall any sum become payable (or repayable) by the Transferor to the Transferee"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.5",
+   "label": "15.5",
+   "at": {
+    "start": 19190,
+    "end": 19404,
+    "quote": "15.5 The provisions shall apply as often as any Trigger Event occurs prior to the end of the Clawback Period and shall not, for example, cease to apply on the occurrence of the first or any subsequent Trigger Event"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.6",
+   "label": "15.6",
+   "at": {
+    "start": 19406,
+    "end": 19671,
+    "quote": "15.6 Any security provided or offered pursuant to the terms of this Deed shall not be discharged by any payment within the Clawback Period but shall continue to apply until the Clawback Period has expired and all monies and liabilities secured hereby have been paid"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.7",
+   "label": "15.7",
+   "at": {
+    "start": 19673,
+    "end": 20212,
+    "quote": "15.7 The power of sale conferred on mortgagees by the 1925 Act shall apply to any security provided or offered pursuant to the terms of this Deed but without the restrictions contained in the 1925 Act as to giving notice or otherwise and so that for the purpose of any sale of the Property under the power of sale so vested by virtue of this deed and the 1925 Act the whole of the money and liabilities secured by this Deed shall be deemed to become due or liable to be discharged on the day on which demand of payment shall have been made"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.8",
+   "label": "15.8",
+   "at": {
+    "start": 20214,
+    "end": 20417,
+    "quote": "15.8 The statutory power to appoint a receiver may be exercised at any time after payment of the money and liabilities secured by this Deed have been demanded and default has been made in paying the same"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.9",
+   "label": "15.9",
+   "at": {
+    "start": 20419,
+    "end": 20545,
+    "quote": "15.9 The perpetuity period applicable to the terms of this Schedule is to be the period of 80 years from the date of this Deed"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.10",
+   "label": "15.10",
+   "at": {
+    "start": 20547,
+    "end": 21158,
+    "quote": "15.10 The Transferee covenants with the Transferor that it shall pay the Transferor 's reasonable legal and surveyor's costs and disbursements on a full indemnity basis including any irrecoverable VAT incurred in connection with:\n\n(i) each Deed of Covenant and/or Novation Deed;\n\n(ii) any agreement or deed required by any authority and/or service supply company and which the Transferor is required to join as mortgagee to consent to and join in as a party\n\n(iii) the entry and withdrawal of each restriction against the title to the Property; and\n\n(iv) the Transferor granting written consent to each Disposal"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.10(i)",
+   "label": "15.10(i)",
+   "at": {
+    "start": 20778,
+    "end": 20825,
+    "quote": "(i) each Deed of Covenant and/or Novation Deed;"
+   },
+   "parent": "c15.10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.10(ii)",
+   "label": "15.10(ii)",
+   "at": {
+    "start": 20827,
+    "end": 21004,
+    "quote": "(ii) any agreement or deed required by any authority and/or service supply company and which the Transferor is required to join as mortgagee to consent to and join in as a party"
+   },
+   "parent": "c15.10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.10(iii)",
+   "label": "15.10(iii)",
+   "at": {
+    "start": 21006,
+    "end": 21095,
+    "quote": "(iii) the entry and withdrawal of each restriction against the title to the Property; and"
+   },
+   "parent": "c15.10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.10(iv)",
+   "label": "15.10(iv)",
+   "at": {
+    "start": 21097,
+    "end": 21158,
+    "quote": "(iv) the Transferor granting written consent to each Disposal"
+   },
+   "parent": "c15.10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.11",
+   "label": "15.11",
+   "at": {
+    "start": 21160,
+    "end": 21501,
+    "quote": "15.11 Each amount stated to be payable by the Transferee to the Transferor under or pursuant to this Schedule is exclusive of VAT (if any) and if any VAT is chargeable on any supply made by the Transferor under or pursuant to this Schedule the Transferee shall on receipt of a valid VAT invoice pay the Transferor an amount equal to that VAT"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.12",
+   "label": "15.12",
+   "at": {
+    "start": 21503,
+    "end": 21672,
+    "quote": "15.12 A person who is not a party to this Schedule shall not have any rights under or in connection with it by virtue of the Contracts (Rights of Third Parties) Act 1999"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Transferor",
+   "kind": "other",
+   "at": {
+    "start": 27,
+    "end": 37,
+    "quote": "Transferor"
+   },
+   "role": "Transferor",
+   "not_in": [
+    "willing Transferor"
+   ],
+   "note": "Template: the name is not given.",
+   "standing": "contracting",
+   "aliases": [
+    "TRANSFEROR"
+   ],
+   "mentions": [
+    {
+     "start": 27,
+     "end": 37,
+     "quote": "Transferor"
+    },
+    {
+     "start": 427,
+     "end": 437,
+     "quote": "Transferor"
+    },
+    {
+     "start": 1847,
+     "end": 1857,
+     "quote": "Transferor"
+    },
+    {
+     "start": 4242,
+     "end": 4252,
+     "quote": "Transferor"
+    },
+    {
+     "start": 4505,
+     "end": 4515,
+     "quote": "Transferor"
+    },
+    {
+     "start": 5984,
+     "end": 5994,
+     "quote": "Transferor"
+    },
+    {
+     "start": 6328,
+     "end": 6338,
+     "quote": "Transferor"
+    },
+    {
+     "start": 6727,
+     "end": 6737,
+     "quote": "Transferor"
+    },
+    {
+     "start": 6780,
+     "end": 6790,
+     "quote": "TRANSFEROR"
+    },
+    {
+     "start": 13164,
+     "end": 13174,
+     "quote": "Transferor"
+    },
+    {
+     "start": 13333,
+     "end": 13343,
+     "quote": "Transferor"
+    },
+    {
+     "start": 13389,
+     "end": 13399,
+     "quote": "Transferor"
+    },
+    {
+     "start": 13550,
+     "end": 13560,
+     "quote": "Transferor"
+    },
+    {
+     "start": 13694,
+     "end": 13704,
+     "quote": "Transferor"
+    },
+    {
+     "start": 14043,
+     "end": 14053,
+     "quote": "Transferor"
+    },
+    {
+     "start": 14343,
+     "end": 14353,
+     "quote": "Transferor"
+    },
+    {
+     "start": 14524,
+     "end": 14534,
+     "quote": "Transferor"
+    },
+    {
+     "start": 14714,
+     "end": 14724,
+     "quote": "Transferor"
+    },
+    {
+     "start": 14859,
+     "end": 14869,
+     "quote": "Transferor"
+    },
+    {
+     "start": 14998,
+     "end": 15008,
+     "quote": "Transferor"
+    },
+    {
+     "start": 15066,
+     "end": 15076,
+     "quote": "Transferor"
+    },
+    {
+     "start": 15229,
+     "end": 15239,
+     "quote": "Transferor"
+    },
+    {
+     "start": 15675,
+     "end": 15685,
+     "quote": "Transferor"
+    },
+    {
+     "start": 16400,
+     "end": 16410,
+     "quote": "Transferor"
+    },
+    {
+     "start": 16614,
+     "end": 16624,
+     "quote": "Transferor"
+    },
+    {
+     "start": 16884,
+     "end": 16894,
+     "quote": "Transferor"
+    },
+    {
+     "start": 16966,
+     "end": 16976,
+     "quote": "Transferor"
+    },
+    {
+     "start": 17009,
+     "end": 17019,
+     "quote": "Transferor"
+    },
+    {
+     "start": 17195,
+     "end": 17205,
+     "quote": "Transferor"
+    },
+    {
+     "start": 17564,
+     "end": 17574,
+     "quote": "Transferor"
+    },
+    {
+     "start": 17817,
+     "end": 17827,
+     "quote": "Transferor"
+    },
+    {
+     "start": 17975,
+     "end": 17985,
+     "quote": "Transferor"
+    },
+    {
+     "start": 18043,
+     "end": 18053,
+     "quote": "Transferor"
+    },
+    {
+     "start": 18371,
+     "end": 18381,
+     "quote": "Transferor"
+    },
+    {
+     "start": 19074,
+     "end": 19084,
+     "quote": "Transferor"
+    },
+    {
+     "start": 19160,
+     "end": 19170,
+     "quote": "Transferor"
+    },
+    {
+     "start": 20587,
+     "end": 20597,
+     "quote": "Transferor"
+    },
+    {
+     "start": 20620,
+     "end": 20630,
+     "quote": "Transferor"
+    },
+    {
+     "start": 20924,
+     "end": 20934,
+     "quote": "Transferor"
+    },
+    {
+     "start": 21106,
+     "end": 21116,
+     "quote": "Transferor"
+    },
+    {
+     "start": 21224,
+     "end": 21234,
+     "quote": "Transferor"
+    },
+    {
+     "start": 21354,
+     "end": 21364,
+     "quote": "Transferor"
+    },
+    {
+     "start": 21463,
+     "end": 21473,
+     "quote": "Transferor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Transferee",
+   "kind": "other",
+   "at": {
+    "start": 397,
+    "end": 407,
+    "quote": "Transferee"
+   },
+   "role": "Transferee",
+   "not_in": [
+    "willing Transferee"
+   ],
+   "note": "Template: the name is not given.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 397,
+     "end": 407,
+     "quote": "Transferee"
+    },
+    {
+     "start": 447,
+     "end": 457,
+     "quote": "Transferee"
+    },
+    {
+     "start": 2991,
+     "end": 3001,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4212,
+     "end": 4222,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4395,
+     "end": 4405,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4456,
+     "end": 4466,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4911,
+     "end": 4921,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5045,
+     "end": 5055,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5242,
+     "end": 5252,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5308,
+     "end": 5318,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5403,
+     "end": 5413,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5954,
+     "end": 5964,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6164,
+     "end": 6174,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6197,
+     "end": 6207,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6293,
+     "end": 6303,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6441,
+     "end": 6451,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6504,
+     "end": 6514,
+     "quote": "Transferee"
+    },
+    {
+     "start": 12495,
+     "end": 12505,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13119,
+     "end": 13129,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13246,
+     "end": 13256,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13600,
+     "end": 13610,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13897,
+     "end": 13907,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13943,
+     "end": 13953,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13979,
+     "end": 13989,
+     "quote": "Transferee"
+    },
+    {
+     "start": 14262,
+     "end": 14272,
+     "quote": "Transferee"
+    },
+    {
+     "start": 14621,
+     "end": 14631,
+     "quote": "Transferee"
+    },
+    {
+     "start": 14953,
+     "end": 14963,
+     "quote": "Transferee"
+    },
+    {
+     "start": 15136,
+     "end": 15146,
+     "quote": "Transferee"
+    },
+    {
+     "start": 15430,
+     "end": 15440,
+     "quote": "Transferee"
+    },
+    {
+     "start": 16430,
+     "end": 16440,
+     "quote": "Transferee"
+    },
+    {
+     "start": 16652,
+     "end": 16662,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18297,
+     "end": 18307,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18510,
+     "end": 18520,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18758,
+     "end": 18768,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18783,
+     "end": 18793,
+     "quote": "Transferee"
+    },
+    {
+     "start": 19056,
+     "end": 19066,
+     "quote": "Transferee"
+    },
+    {
+     "start": 19178,
+     "end": 19188,
+     "quote": "Transferee"
+    },
+    {
+     "start": 20557,
+     "end": 20567,
+     "quote": "Transferee"
+    },
+    {
+     "start": 21206,
+     "end": 21216,
+     "quote": "Transferee"
+    },
+    {
+     "start": 21404,
+     "end": 21414,
+     "quote": "Transferee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Expert",
+   "kind": "person",
+   "at": {
+    "start": 7057,
+    "end": 7063,
+    "quote": "Expert"
+   },
+   "role": "Expert",
+   "note": "Appointed to settle disputes and given duties by label. The text says it is not an arbitrator, so it is kept as a party; a judgement call.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 7057,
+     "end": 7063,
+     "quote": "Expert"
+    },
+    {
+     "start": 7086,
+     "end": 7092,
+     "quote": "Expert"
+    },
+    {
+     "start": 7263,
+     "end": 7269,
+     "quote": "Expert"
+    },
+    {
+     "start": 7535,
+     "end": 7541,
+     "quote": "Expert"
+    },
+    {
+     "start": 7641,
+     "end": 7647,
+     "quote": "Expert"
+    },
+    {
+     "start": 7736,
+     "end": 7742,
+     "quote": "Expert"
+    },
+    {
+     "start": 7915,
+     "end": 7921,
+     "quote": "Expert"
+    },
+    {
+     "start": 8107,
+     "end": 8113,
+     "quote": "Expert"
+    },
+    {
+     "start": 8234,
+     "end": 8240,
+     "quote": "Expert"
+    },
+    {
+     "start": 8542,
+     "end": 8548,
+     "quote": "Expert"
+    },
+    {
+     "start": 8673,
+     "end": 8679,
+     "quote": "Expert"
+    },
+    {
+     "start": 9197,
+     "end": 9203,
+     "quote": "Expert"
+    },
+    {
+     "start": 9333,
+     "end": 9339,
+     "quote": "Expert"
+    },
+    {
+     "start": 9658,
+     "end": 9664,
+     "quote": "Expert"
+    },
+    {
+     "start": 9843,
+     "end": 9849,
+     "quote": "Expert"
+    },
+    {
+     "start": 9890,
+     "end": 9896,
+     "quote": "Expert"
+    },
+    {
+     "start": 9972,
+     "end": 9978,
+     "quote": "Expert"
+    },
+    {
+     "start": 10073,
+     "end": 10079,
+     "quote": "Expert"
+    },
+    {
+     "start": 10374,
+     "end": 10380,
+     "quote": "Expert"
+    },
+    {
+     "start": 10503,
+     "end": 10509,
+     "quote": "Expert"
+    },
+    {
+     "start": 10575,
+     "end": 10581,
+     "quote": "Expert"
+    },
+    {
+     "start": 10628,
+     "end": 10634,
+     "quote": "Expert"
+    },
+    {
+     "start": 10750,
+     "end": 10756,
+     "quote": "Expert"
+    },
+    {
+     "start": 10946,
+     "end": 10952,
+     "quote": "Expert"
+    },
+    {
+     "start": 11305,
+     "end": 11311,
+     "quote": "Expert"
+    },
+    {
+     "start": 11419,
+     "end": 11425,
+     "quote": "Expert"
+    },
+    {
+     "start": 11480,
+     "end": 11486,
+     "quote": "Expert"
+    },
+    {
+     "start": 11679,
+     "end": 11685,
+     "quote": "Expert"
+    },
+    {
+     "start": 11783,
+     "end": 11789,
+     "quote": "Expert"
+    },
+    {
+     "start": 11917,
+     "end": 11923,
+     "quote": "Expert"
+    },
+    {
+     "start": 12112,
+     "end": 12118,
+     "quote": "Expert"
+    },
+    {
+     "start": 12298,
+     "end": 12304,
+     "quote": "Expert"
+    },
+    {
+     "start": 12848,
+     "end": 12854,
+     "quote": "Expert"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 174,
+    "end": 193,
+    "quote": "Clawback Provisions"
+   },
+   "meaning": {
+    "start": 206,
+    "end": 276,
+    "quote": "the planning clawback clauses set out in the Schedule to this Transfer"
+   },
+   "uses": [
+    {
+     "start": 174,
+     "end": 193,
+     "quote": "Clawback Provisions"
+    },
+    {
+     "start": 522,
+     "end": 541,
+     "quote": "Clawback Provisions"
+    },
+    {
+     "start": 557,
+     "end": 576,
+     "quote": "Clawback Provisions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 640,
+    "end": 650,
+    "quote": "Base Value"
+   },
+   "meaning": {
+    "start": 658,
+    "end": 785,
+    "quote": "the Market Value of the Property immediately prior to the Trigger Event with no expectation of the grant of Planning Permission"
+   },
+   "uses": [
+    {
+     "start": 640,
+     "end": 650,
+     "quote": "Base Value"
+    },
+    {
+     "start": 4604,
+     "end": 4614,
+     "quote": "Base Value"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 788,
+    "end": 803,
+    "quote": "Clawback Period"
+   },
+   "meaning": {
+    "start": 811,
+    "end": 1116,
+    "quote": "the period ending with the Termination Date but if before that date any application is made for the grant of Planning Permission which is not finally disposed of by the Termination Date (a “potential Trigger Event”) the period shall not end until all potential Trigger Events have been finally disposed of"
+   },
+   "uses": [
+    {
+     "start": 788,
+     "end": 803,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 4359,
+     "end": 4374,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 6484,
+     "end": 6499,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 13226,
+     "end": 13241,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 18542,
+     "end": 18557,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 19283,
+     "end": 19298,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 19529,
+     "end": 19544,
+     "quote": "Clawback Period"
+    },
+    {
+     "start": 19583,
+     "end": 19598,
+     "quote": "Clawback Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1001,
+    "end": 1024,
+    "quote": "potential Trigger Event"
+   },
+   "meaning": {
+    "start": 879,
+    "end": 996,
+    "quote": "any application is made for the grant of Planning Permission which is not finally disposed of by the Termination Date"
+   },
+   "uses": [
+    {
+     "start": 1001,
+     "end": 1024,
+     "quote": "potential Trigger Event"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1119,
+    "end": 1130,
+    "quote": "Development"
+   },
+   "meaning": {
+    "start": 1132,
+    "end": 1166,
+    "quote": "has the meaning given in TCPA 1990"
+   },
+   "uses": [
+    {
+     "start": 1119,
+     "end": 1130,
+     "quote": "Development"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1169,
+    "end": 1180,
+    "quote": "Disposition"
+   },
+   "meaning": {
+    "start": 1191,
+    "end": 1330,
+    "quote": "a conveyance, transfer, sale of a legal interest, lease, tenancy, licence for the exclusive possession of the Property, mortgage and charge"
+   },
+   "note": "Items (a) and (b) then list what is not a disposition.",
+   "uses": [
+    {
+     "start": 1169,
+     "end": 1180,
+     "quote": "Disposition"
+    },
+    {
+     "start": 13187,
+     "end": 13198,
+     "quote": "Disposition"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1336,
+    "end": 1346,
+    "quote": "dispose of"
+   },
+   "meaning": {
+    "start": 1369,
+    "end": 1392,
+    "quote": "a corresponding meaning"
+   },
+   "uses": [
+    {
+     "start": 1336,
+     "end": 1346,
+     "quote": "dispose of"
+    },
+    {
+     "start": 5062,
+     "end": 5072,
+     "quote": "dispose of"
+    },
+    {
+     "start": 15247,
+     "end": 15257,
+     "quote": "dispose of"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1352,
+    "end": 1363,
+    "quote": "disposal of"
+   },
+   "meaning": {
+    "start": 1369,
+    "end": 1392,
+    "quote": "a corresponding meaning"
+   },
+   "uses": [
+    {
+     "start": 1352,
+     "end": 1363,
+     "quote": "disposal of"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1860,
+    "end": 1874,
+    "quote": "Enhanced Value"
+   },
+   "meaning": {
+    "start": 1882,
+    "end": 2189,
+    "quote": "the Market Value of the Property as at the date of, and with the benefit of, the relevant Planning Permission, assuming that the Property has the benefit of any easements, wayleaves, sight-line covenants and other agreements necessary to provide access, visibility splays or services to or from the Property"
+   },
+   "uses": [
+    {
+     "start": 1860,
+     "end": 1874,
+     "quote": "Enhanced Value"
+    },
+    {
+     "start": 4565,
+     "end": 4579,
+     "quote": "Enhanced Value"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2192,
+    "end": 2211,
+    "quote": "Finally disposed of"
+   },
+   "meaning": {
+    "start": 2219,
+    "end": 2569,
+    "quote": "that all time limits to do any act or thing in relation to the matter in question (including but without limitation making any appeal in the planning process or making any application to court (including any application for judicial review) or appealing any court decision (including any decision in relation to judicial review)) have finally expired"
+   },
+   "uses": [
+    {
+     "start": 2192,
+     "end": 2211,
+     "quote": "Finally disposed of"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2572,
+    "end": 2584,
+    "quote": "Market Value"
+   },
+   "meaning": {
+    "start": 2592,
+    "end": 3481,
+    "quote": "the estimated amount for which the Property should exchange between a willing Transferee and a willing Transferor in an arm’s length transaction after proper marketing wherein the parties had each acted knowledgeably prudently and without compulsion and assuming\n\n(a) that no previous Trigger Event has occurred that has reduced the Market Value of the Property;\n\n(b) that no act or omission by the Transferee has occurred since the date hereof which has diminished the Market Value of the Property;\n\n(c) the Property is in the same condition as at the date hereof unless any physical changes in the same have increased the Market Value of the same;\n\n(d) the provisions of this Schedule are disregarded;\n\n(e) the Property has vacant possession and\n\n(f) any damage to or destruction of the Property occurring after the date of this [transfer] [deed] is assumed to have been fully reinstated"
+   },
+   "uses": [
+    {
+     "start": 662,
+     "end": 674,
+     "quote": "Market Value"
+    },
+    {
+     "start": 1886,
+     "end": 1898,
+     "quote": "Market Value"
+    },
+    {
+     "start": 2572,
+     "end": 2584,
+     "quote": "Market Value"
+    },
+    {
+     "start": 2925,
+     "end": 2937,
+     "quote": "Market Value"
+    },
+    {
+     "start": 3062,
+     "end": 3074,
+     "quote": "Market Value"
+    },
+    {
+     "start": 3216,
+     "end": 3228,
+     "quote": "Market Value"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 3489,
+    "end": 3502,
+    "quote": "Planning Acts"
+   },
+   "meaning": {
+    "start": 3504,
+    "end": 3538,
+    "quote": "has the meaning given in TCPA 1990"
+   },
+   "uses": [
+    {
+     "start": 3489,
+     "end": 3502,
+     "quote": "Planning Acts"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3541,
+    "end": 3560,
+    "quote": "Planning Permission"
+   },
+   "meaning": {
+    "start": 3562,
+    "end": 3596,
+    "quote": "has the meaning given in TCPA 1990"
+   },
+   "uses": [
+    {
+     "start": 766,
+     "end": 785,
+     "quote": "Planning Permission"
+    },
+    {
+     "start": 920,
+     "end": 939,
+     "quote": "Planning Permission"
+    },
+    {
+     "start": 1972,
+     "end": 1991,
+     "quote": "Planning Permission"
+    },
+    {
+     "start": 3541,
+     "end": 3560,
+     "quote": "Planning Permission"
+    },
+    {
+     "start": 3790,
+     "end": 3809,
+     "quote": "Planning Permission"
+    },
+    {
+     "start": 4814,
+     "end": 4833,
+     "quote": "Planning Permission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 3599,
+    "end": 3608,
+    "quote": "TCPA 1990"
+   },
+   "meaning": {
+    "start": 3616,
+    "end": 3654,
+    "quote": "the Town and Country Planning Act 1990"
+   },
+   "uses": [
+    {
+     "start": 1157,
+     "end": 1166,
+     "quote": "TCPA 1990"
+    },
+    {
+     "start": 3529,
+     "end": 3538,
+     "quote": "TCPA 1990"
+    },
+    {
+     "start": 3587,
+     "end": 3596,
+     "quote": "TCPA 1990"
+    },
+    {
+     "start": 3599,
+     "end": 3608,
+     "quote": "TCPA 1990"
+    },
+    {
+     "start": 5469,
+     "end": 5478,
+     "quote": "TCPA 1990"
+    },
+    {
+     "start": 5763,
+     "end": 5772,
+     "quote": "TCPA 1990"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 3661,
+    "end": 3677,
+    "quote": "Termination Date"
+   },
+   "meaning": {
+    "start": 3685,
+    "end": 3722,
+    "quote": "[…insert…] years from the date hereof"
+   },
+   "uses": [
+    {
+     "start": 838,
+     "end": 854,
+     "quote": "Termination Date"
+    },
+    {
+     "start": 980,
+     "end": 996,
+     "quote": "Termination Date"
+    },
+    {
+     "start": 3661,
+     "end": 3677,
+     "quote": "Termination Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 3725,
+    "end": 3738,
+    "quote": "Trigger Event"
+   },
+   "meaning": {
+    "start": 3777,
+    "end": 3809,
+    "quote": "the grant of Planning Permission"
+   },
+   "note": "A proviso after this moves the date, or undoes the event, where there is a legal challenge or appeal.",
+   "uses": [
+    {
+     "start": 716,
+     "end": 729,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 2877,
+     "end": 2890,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 3725,
+     "end": 3738,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 3863,
+     "end": 3876,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 3995,
+     "end": 4008,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 4013,
+     "end": 4026,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 4153,
+     "end": 4166,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 4281,
+     "end": 4294,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 4735,
+     "end": 4748,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 5557,
+     "end": 5570,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 6078,
+     "end": 6091,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 6102,
+     "end": 6115,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 6270,
+     "end": 6283,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 6392,
+     "end": 6405,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 6561,
+     "end": 6574,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 6659,
+     "end": 6672,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 19238,
+     "end": 19251,
+     "quote": "Trigger Event"
+    },
+    {
+     "start": 19391,
+     "end": 19404,
+     "quote": "Trigger Event"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 7057,
+    "end": 7063,
+    "quote": "Expert"
+   },
+   "meaning": {
+    "start": 7029,
+    "end": 7050,
+    "quote": "an independent person"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 7057,
+     "end": 7063,
+     "quote": "Expert"
+    },
+    {
+     "start": 7086,
+     "end": 7092,
+     "quote": "Expert"
+    },
+    {
+     "start": 7263,
+     "end": 7269,
+     "quote": "Expert"
+    },
+    {
+     "start": 7535,
+     "end": 7541,
+     "quote": "Expert"
+    },
+    {
+     "start": 7641,
+     "end": 7647,
+     "quote": "Expert"
+    },
+    {
+     "start": 7736,
+     "end": 7742,
+     "quote": "Expert"
+    },
+    {
+     "start": 7915,
+     "end": 7921,
+     "quote": "Expert"
+    },
+    {
+     "start": 8107,
+     "end": 8113,
+     "quote": "Expert"
+    },
+    {
+     "start": 8234,
+     "end": 8240,
+     "quote": "Expert"
+    },
+    {
+     "start": 8542,
+     "end": 8548,
+     "quote": "Expert"
+    },
+    {
+     "start": 8673,
+     "end": 8679,
+     "quote": "Expert"
+    },
+    {
+     "start": 9197,
+     "end": 9203,
+     "quote": "Expert"
+    },
+    {
+     "start": 9333,
+     "end": 9339,
+     "quote": "Expert"
+    },
+    {
+     "start": 9658,
+     "end": 9664,
+     "quote": "Expert"
+    },
+    {
+     "start": 9843,
+     "end": 9849,
+     "quote": "Expert"
+    },
+    {
+     "start": 9890,
+     "end": 9896,
+     "quote": "Expert"
+    },
+    {
+     "start": 9972,
+     "end": 9978,
+     "quote": "Expert"
+    },
+    {
+     "start": 10073,
+     "end": 10079,
+     "quote": "Expert"
+    },
+    {
+     "start": 10374,
+     "end": 10380,
+     "quote": "Expert"
+    },
+    {
+     "start": 10503,
+     "end": 10509,
+     "quote": "Expert"
+    },
+    {
+     "start": 10575,
+     "end": 10581,
+     "quote": "Expert"
+    },
+    {
+     "start": 10628,
+     "end": 10634,
+     "quote": "Expert"
+    },
+    {
+     "start": 10750,
+     "end": 10756,
+     "quote": "Expert"
+    },
+    {
+     "start": 10946,
+     "end": 10952,
+     "quote": "Expert"
+    },
+    {
+     "start": 11305,
+     "end": 11311,
+     "quote": "Expert"
+    },
+    {
+     "start": 11419,
+     "end": 11425,
+     "quote": "Expert"
+    },
+    {
+     "start": 11480,
+     "end": 11486,
+     "quote": "Expert"
+    },
+    {
+     "start": 11679,
+     "end": 11685,
+     "quote": "Expert"
+    },
+    {
+     "start": 11783,
+     "end": 11789,
+     "quote": "Expert"
+    },
+    {
+     "start": 11917,
+     "end": 11923,
+     "quote": "Expert"
+    },
+    {
+     "start": 12112,
+     "end": 12118,
+     "quote": "Expert"
+    },
+    {
+     "start": 12298,
+     "end": 12304,
+     "quote": "Expert"
+    },
+    {
+     "start": 12848,
+     "end": 12854,
+     "quote": "Expert"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 7859,
+    "end": 7879,
+    "quote": "Appointing Authority"
+   },
+   "meaning": {
+    "start": 7772,
+    "end": 7852,
+    "quote": "the President for the time being of the Royal Institution of Chartered Surveyors"
+   },
+   "uses": [
+    {
+     "start": 7859,
+     "end": 7879,
+     "quote": "Appointing Authority"
+    },
+    {
+     "start": 8046,
+     "end": 8066,
+     "quote": "Appointing Authority"
+    },
+    {
+     "start": 8344,
+     "end": 8364,
+     "quote": "Appointing Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 10187,
+    "end": 10205,
+    "quote": "directions meeting"
+   },
+   "meaning": {
+    "start": 10171,
+    "end": 10180,
+    "quote": "a meeting"
+   },
+   "uses": [
+    {
+     "start": 10187,
+     "end": 10205,
+     "quote": "directions meeting"
+    },
+    {
+     "start": 10696,
+     "end": 10714,
+     "quote": "directions meeting"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 14816,
+    "end": 14824,
+    "quote": "1925 Act"
+   },
+   "meaning": {
+    "start": 14781,
+    "end": 14809,
+    "quote": "the Law of Property Act 1925"
+   },
+   "uses": [
+    {
+     "start": 14816,
+     "end": 14824,
+     "quote": "1925 Act"
+    },
+    {
+     "start": 19727,
+     "end": 19735,
+     "quote": "1925 Act"
+    },
+    {
+     "start": 19865,
+     "end": 19873,
+     "quote": "1925 Act"
+    },
+    {
+     "start": 20028,
+     "end": 20036,
+     "quote": "1925 Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 18625,
+    "end": 18633,
+    "quote": "Property"
+   },
+   "meaning": {
+    "start": 18705,
+    "end": 18729,
+    "quote": "any part of the Property"
+   },
+   "note": "Only an inclusion; nothing else defines the term here.",
+   "uses": [
+    {
+     "start": 52,
+     "end": 60,
+     "quote": "Property"
+    },
+    {
+     "start": 315,
+     "end": 323,
+     "quote": "Property"
+    },
+    {
+     "start": 682,
+     "end": 690,
+     "quote": "Property"
+    },
+    {
+     "start": 1301,
+     "end": 1309,
+     "quote": "Property"
+    },
+    {
+     "start": 1906,
+     "end": 1914,
+     "quote": "Property"
+    },
+    {
+     "start": 2011,
+     "end": 2019,
+     "quote": "Property"
+    },
+    {
+     "start": 2181,
+     "end": 2189,
+     "quote": "Property"
+    },
+    {
+     "start": 2627,
+     "end": 2635,
+     "quote": "Property"
+    },
+    {
+     "start": 2945,
+     "end": 2953,
+     "quote": "Property"
+    },
+    {
+     "start": 3082,
+     "end": 3090,
+     "quote": "Property"
+    },
+    {
+     "start": 3101,
+     "end": 3109,
+     "quote": "Property"
+    },
+    {
+     "start": 3305,
+     "end": 3313,
+     "quote": "Property"
+    },
+    {
+     "start": 3381,
+     "end": 3389,
+     "quote": "Property"
+    },
+    {
+     "start": 4442,
+     "end": 4450,
+     "quote": "Property"
+    },
+    {
+     "start": 4587,
+     "end": 4595,
+     "quote": "Property"
+    },
+    {
+     "start": 4622,
+     "end": 4630,
+     "quote": "Property"
+    },
+    {
+     "start": 5077,
+     "end": 5085,
+     "quote": "Property"
+    },
+    {
+     "start": 13630,
+     "end": 13638,
+     "quote": "Property"
+    },
+    {
+     "start": 13926,
+     "end": 13934,
+     "quote": "Property"
+    },
+    {
+     "start": 14187,
+     "end": 14195,
+     "quote": "Property"
+    },
+    {
+     "start": 14310,
+     "end": 14318,
+     "quote": "Property"
+    },
+    {
+     "start": 14445,
+     "end": 14453,
+     "quote": "Property"
+    },
+    {
+     "start": 14568,
+     "end": 14576,
+     "quote": "Property"
+    },
+    {
+     "start": 14792,
+     "end": 14800,
+     "quote": "Property"
+    },
+    {
+     "start": 15262,
+     "end": 15270,
+     "quote": "Property"
+    },
+    {
+     "start": 15412,
+     "end": 15420,
+     "quote": "Property"
+    },
+    {
+     "start": 15606,
+     "end": 15614,
+     "quote": "Property"
+    },
+    {
+     "start": 15771,
+     "end": 15779,
+     "quote": "Property"
+    },
+    {
+     "start": 16500,
+     "end": 16508,
+     "quote": "Property"
+    },
+    {
+     "start": 16807,
+     "end": 16815,
+     "quote": "Property"
+    },
+    {
+     "start": 18273,
+     "end": 18281,
+     "quote": "Property"
+    },
+    {
+     "start": 18464,
+     "end": 18472,
+     "quote": "Property"
+    },
+    {
+     "start": 18625,
+     "end": 18633,
+     "quote": "Property"
+    },
+    {
+     "start": 18721,
+     "end": 18729,
+     "quote": "Property"
+    },
+    {
+     "start": 19954,
+     "end": 19962,
+     "quote": "Property"
+    },
+    {
+     "start": 21082,
+     "end": 21090,
+     "quote": "Property"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d22",
+   "term": {
+    "start": 18758,
+    "end": 18768,
+    "quote": "Transferee"
+   },
+   "meaning": {
+    "start": 18779,
+    "end": 18815,
+    "quote": "the Transferee’s successors in title"
+   },
+   "party": "p2",
+   "note": "Only an inclusion; nothing else defines the term here.",
+   "uses": [
+    {
+     "start": 397,
+     "end": 407,
+     "quote": "Transferee"
+    },
+    {
+     "start": 447,
+     "end": 457,
+     "quote": "Transferee"
+    },
+    {
+     "start": 2670,
+     "end": 2680,
+     "quote": "Transferee"
+    },
+    {
+     "start": 2991,
+     "end": 3001,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4212,
+     "end": 4222,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4395,
+     "end": 4405,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4456,
+     "end": 4466,
+     "quote": "Transferee"
+    },
+    {
+     "start": 4911,
+     "end": 4921,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5045,
+     "end": 5055,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5242,
+     "end": 5252,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5308,
+     "end": 5318,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5403,
+     "end": 5413,
+     "quote": "Transferee"
+    },
+    {
+     "start": 5954,
+     "end": 5964,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6164,
+     "end": 6174,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6197,
+     "end": 6207,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6293,
+     "end": 6303,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6441,
+     "end": 6451,
+     "quote": "Transferee"
+    },
+    {
+     "start": 6504,
+     "end": 6514,
+     "quote": "Transferee"
+    },
+    {
+     "start": 12495,
+     "end": 12505,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13119,
+     "end": 13129,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13246,
+     "end": 13256,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13600,
+     "end": 13610,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13897,
+     "end": 13907,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13943,
+     "end": 13953,
+     "quote": "Transferee"
+    },
+    {
+     "start": 13979,
+     "end": 13989,
+     "quote": "Transferee"
+    },
+    {
+     "start": 14262,
+     "end": 14272,
+     "quote": "Transferee"
+    },
+    {
+     "start": 14621,
+     "end": 14631,
+     "quote": "Transferee"
+    },
+    {
+     "start": 14953,
+     "end": 14963,
+     "quote": "Transferee"
+    },
+    {
+     "start": 15136,
+     "end": 15146,
+     "quote": "Transferee"
+    },
+    {
+     "start": 15430,
+     "end": 15440,
+     "quote": "Transferee"
+    },
+    {
+     "start": 16430,
+     "end": 16440,
+     "quote": "Transferee"
+    },
+    {
+     "start": 16652,
+     "end": 16662,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18297,
+     "end": 18307,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18510,
+     "end": 18520,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18758,
+     "end": 18768,
+     "quote": "Transferee"
+    },
+    {
+     "start": 18783,
+     "end": 18793,
+     "quote": "Transferee"
+    },
+    {
+     "start": 19056,
+     "end": 19066,
+     "quote": "Transferee"
+    },
+    {
+     "start": 19178,
+     "end": 19188,
+     "quote": "Transferee"
+    },
+    {
+     "start": 20557,
+     "end": 20567,
+     "quote": "Transferee"
+    },
+    {
+     "start": 21206,
+     "end": 21216,
+     "quote": "Transferee"
+    },
+    {
+     "start": 21404,
+     "end": 21414,
+     "quote": "Transferee"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4258,
+    "end": 4374,
+    "quote": "if and so often as any Trigger Event occurs after the date of this deed but before the expiry of the Clawback Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4807,
+    "end": 4921,
+    "quote": "If any Planning Permission is granted or issued following the application of some person other than the Transferee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4989,
+    "end": 5136,
+    "quote": "until either that permission has been acted upon or the Transferee shall dispose of the Property or any interest in it whichever shall first happen"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 5137,
+    "end": 5318,
+    "quote": "save that this paragraph shall not apply where the application referred to is made in collusion with the Transferee or with the assistance support or encouragement of the Transferee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 5393,
+    "end": 5570,
+    "quote": "where the Transferee enters into a planning obligation under Section 106 of TCPA 1990 or any agreement which is entered into in connection with or referable to the Trigger Event"
+   },
+   "note": "The second case in which the paragraph does not apply.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6095,
+    "end": 6283,
+    "quote": "if the Trigger Event does not occur following the application of the Transferee or occurs without the Transferee taking any part (direct or indirect) in the occurrence of the Trigger Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6797,
+    "end": 6981,
+    "quote": "If the parties are unable to agree upon the determination of the quantum of (a) any sum or (b) any monetary obligation due from one party to the other in connection with this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 7547,
+    "end": 7742,
+    "quote": "If within 21 days from the service of the notice by the party wishing to refer a matter to an Expert the parties have failed to agree upon the identity of the person to be appointed as the Expert"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 8212,
+    "end": 8309,
+    "quote": "In the event that the Expert so appointed does not confirm his availability to act within 14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 8570,
+    "end": 8633,
+    "quote": "unless he is a chartered surveyor of more than 7 years standing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 9066,
+    "end": 9096,
+    "quote": "If any such disclosure is made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 9151,
+    "end": 9164,
+    "quote": "in which case"
+   },
+   "note": "Refers to a party objecting.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 9629,
+    "end": 9729,
+    "quote": "Upon the person appointed as Expert confirming his willingness and ability to accept the appointment"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 9734,
+    "end": 9849,
+    "quote": "upon neither party having raised any objection to the appointment in the light of any disclosure made by the Expert"
+   },
+   "note": "Both this and the Expert's confirmation are needed.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 11639,
+    "end": 11731,
+    "quote": "Save for submissions made orally to the Expert at a meeting at which all parties are present"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 11953,
+    "end": 12073,
+    "quote": "unless all parties have had notice of such meeting and have been offered a reasonable opportunity to attend such meeting"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 12080,
+    "end": 12260,
+    "quote": "In the event that the appointed Expert shall at any time become incapable of acting upon the determination (through death or other form of incapacity whether physical or otherwise)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 12375,
+    "end": 12485,
+    "quote": "If any sum which has become due hereunder is not paid within 2 months of the date upon which it became payable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 12710,
+    "end": 12786,
+    "quote": "if there is a reference to determine a dispute pursuant to paragraph 6 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 13180,
+    "end": 13241,
+    "quote": "on any Disposition prior to the expiry of the Clawback Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 14013,
+    "end": 14053,
+    "quote": "when required to do so by the Transferor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": {
+    "start": 15191,
+    "end": 15239,
+    "quote": "without the consent in writing of the Transferor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 15641,
+    "end": 15685,
+    "quote": "unless otherwise requested by the Transferor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 16514,
+    "end": 16716,
+    "quote": "subject as the case may be to reimbursement of any reasonable legal costs incurred on behalf of the Transferor for the procurement by the Transferee of an appropriate form of release novation or consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 16816,
+    "end": 17066,
+    "quote": "if the disponee of the same shall have entered into a Deed with the Transferor in the form set out in paragraph 10 above (with such variations as the Transferor may reasonably require) and the Transferor shall have received the same from the disponee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 17354,
+    "end": 17554,
+    "quote": "if as part of any freehold disposition and where the terms of the preceding sub paragraph 14.1 have been complied with the disponor wishes to be released and discharged from the terms of this schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 18282,
+    "end": 18355,
+    "quote": "subject to the Transferee indemnifying him in respect of all such matters"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 18473,
+    "end": 18520,
+    "quote": "upon written request to do so by the Transferee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 21303,
+    "end": 21399,
+    "quote": "if any VAT is chargeable on any supply made by the Transferor under or pursuant to this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 21421,
+    "end": 21454,
+    "quote": "on receipt of a valid VAT invoice"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3685,
+    "end": 3701,
+    "quote": "[…insert…] years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4703,
+    "end": 4711,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6044,
+    "end": 6050,
+    "quote": "7 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6374,
+    "end": 6380,
+    "quote": "7 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7557,
+    "end": 7564,
+    "quote": "21 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8005,
+    "end": 8012,
+    "quote": "21 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8135,
+    "end": 8142,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8302,
+    "end": 8309,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "7",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 8617,
+    "end": 8624,
+    "quote": "7 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9144,
+    "end": 9150,
+    "quote": "7 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9875,
+    "end": 9882,
+    "quote": "21 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10101,
+    "end": 10108,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 10680,
+    "end": 10688,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 12436,
+    "end": 12444,
+    "quote": "2 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "30",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 17091,
+    "end": 17106,
+    "quote": "30 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "80",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 20510,
+    "end": 20518,
+    "quote": "80 years"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "at": {
+    "start": 476,
+    "end": 497,
+    "quote": "after the date hereof"
+   },
+   "anchor": {
+    "start": 486,
+    "end": 497,
+    "quote": "date hereof"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": {
+    "start": 4666,
+    "end": 4748,
+    "quote": "on the first day after the expiry of 3 months from and including the Trigger Event"
+   },
+   "anchor": {
+    "start": 4735,
+    "end": 4748,
+    "quote": "Trigger Event"
+   },
+   "times": [
+    "t4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 6009,
+    "end": 6091,
+    "quote": "forthwith (and in any event within 7 days) upon the happening of any Trigger Event"
+   },
+   "anchor": {
+    "start": 6061,
+    "end": 6091,
+    "quote": "happening of any Trigger Event"
+   },
+   "times": [
+    "t5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 6339,
+    "end": 6451,
+    "quote": "forthwith (and in any event within 7 days) upon such Trigger Event coming to the actual notice of the Transferee"
+   },
+   "anchor": {
+    "start": 6387,
+    "end": 6451,
+    "quote": "such Trigger Event coming to the actual notice of the Transferee"
+   },
+   "times": [
+    "t6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": {
+    "start": 6473,
+    "end": 6499,
+    "quote": "during the Clawback Period"
+   },
+   "anchor": {
+    "start": 6484,
+    "end": 6499,
+    "quote": "Clawback Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 7550,
+    "end": 7647,
+    "quote": "within 21 days from the service of the notice by the party wishing to refer a matter to an Expert"
+   },
+   "anchor": {
+    "start": 7574,
+    "end": 7595,
+    "quote": "service of the notice"
+   },
+   "times": [
+    "t7"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 7998,
+    "end": 8066,
+    "quote": "within 21 days of receipt of the request by the Appointing Authority"
+   },
+   "anchor": {
+    "start": 8016,
+    "end": 8066,
+    "quote": "receipt of the request by the Appointing Authority"
+   },
+   "times": [
+    "t8"
+   ],
+   "note": "Limits the appointment that is asked for.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 8128,
+    "end": 8142,
+    "quote": "within 14 days"
+   },
+   "times": [
+    "t9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 8295,
+    "end": 8309,
+    "quote": "within 14 days"
+   },
+   "times": [
+    "t10"
+   ],
+   "note": "Sits inside the condition; it times the Expert's duty to confirm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "until",
+   "at": {
+    "start": 8403,
+    "end": 8494,
+    "quote": "until a person so identified confirms that he is willing and able to accept the appointment"
+   },
+   "anchor": {
+    "start": 8409,
+    "end": 8494,
+    "quote": "a person so identified confirms that he is willing and able to accept the appointment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "at": {
+    "start": 8713,
+    "end": 8793,
+    "quote": "at the time of confirming that he is willing and able to accept such appointment"
+   },
+   "anchor": {
+    "start": 8728,
+    "end": 8793,
+    "quote": "confirming that he is willing and able to accept such appointment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 9137,
+    "end": 9150,
+    "quote": "within 7 days"
+   },
+   "times": [
+    "t11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 9868,
+    "end": 9942,
+    "quote": "within 21 days of the Expert confirming his willingness and ability to act"
+   },
+   "anchor": {
+    "start": 9890,
+    "end": 9942,
+    "quote": "Expert confirming his willingness and ability to act"
+   },
+   "times": [
+    "t12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 10086,
+    "end": 10150,
+    "quote": "not later than 14 days after the confirmation of his appointment"
+   },
+   "anchor": {
+    "start": 10119,
+    "end": 10150,
+    "quote": "confirmation of his appointment"
+   },
+   "times": [
+    "t13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 10410,
+    "end": 10606,
+    "quote": "as soon as reasonably practicable after receipt of all written or oral submissions which the Expert orders should be made and conclusion of such further work as the Expert shall consider necessary"
+   },
+   "anchor": {
+    "start": 10450,
+    "end": 10606,
+    "quote": "receipt of all written or oral submissions which the Expert orders should be made and conclusion of such further work as the Expert shall consider necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": {
+    "start": 10673,
+    "end": 10714,
+    "quote": "within 3 months of the directions meeting"
+   },
+   "anchor": {
+    "start": 10696,
+    "end": 10714,
+    "quote": "directions meeting"
+   },
+   "times": [
+    "t14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "on",
+   "at": {
+    "start": 11852,
+    "end": 11866,
+    "quote": "simultaneously"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": {
+    "start": 12429,
+    "end": 12485,
+    "quote": "within 2 months of the date upon which it became payable"
+   },
+   "anchor": {
+    "start": 12452,
+    "end": 12485,
+    "quote": "date upon which it became payable"
+   },
+   "times": [
+    "t15"
+   ],
+   "note": "Sits inside the condition: the time a sum may stay unpaid before interest runs. Linked to the duty to pay, whose own due date is in paragraph 2.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "until",
+   "at": {
+    "start": 12623,
+    "end": 12678,
+    "quote": "from the date upon which it became due until it is paid"
+   },
+   "anchor": {
+    "start": 12668,
+    "end": 12678,
+    "quote": "it is paid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "on",
+   "at": {
+    "start": 12979,
+    "end": 13038,
+    "quote": "on the payment date fixed by the terms of paragraph 2 above"
+   },
+   "anchor": {
+    "start": 12986,
+    "end": 13038,
+    "quote": "payment date fixed by the terms of paragraph 2 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "after",
+   "at": {
+    "start": 13094,
+    "end": 13108,
+    "quote": "from that date"
+   },
+   "anchor": {
+    "start": 13099,
+    "end": 13108,
+    "quote": "that date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l22",
+   "relation": "before",
+   "at": {
+    "start": 13199,
+    "end": 13241,
+    "quote": "prior to the expiry of the Clawback Period"
+   },
+   "anchor": {
+    "start": 13212,
+    "end": 13241,
+    "quote": "expiry of the Clawback Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l23",
+   "relation": "during",
+   "at": {
+    "start": 15156,
+    "end": 15190,
+    "quote": "so long as this security continues"
+   },
+   "anchor": {
+    "start": 15167,
+    "end": 15190,
+    "quote": "this security continues"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "at": {
+    "start": 17084,
+    "end": 17152,
+    "quote": "within 30 working days from the date of any written request to do so"
+   },
+   "anchor": {
+    "start": 17116,
+    "end": 17152,
+    "quote": "date of any written request to do so"
+   },
+   "times": [
+    "t16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l25",
+   "relation": "after",
+   "at": {
+    "start": 18521,
+    "end": 18557,
+    "quote": "after the end of the Clawback Period"
+   },
+   "anchor": {
+    "start": 18531,
+    "end": 18557,
+    "quote": "end of the Clawback Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l26",
+   "relation": "after",
+   "at": {
+    "start": 20278,
+    "end": 20417,
+    "quote": "at any time after payment of the money and liabilities secured by this Deed have been demanded and default has been made in paying the same"
+   },
+   "anchor": {
+    "start": 20296,
+    "end": 20417,
+    "quote": "payment of the money and liabilities secured by this Deed have been demanded and default has been made in paying the same"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": {
+    "start": 4531,
+    "end": 4534,
+    "quote": "50%"
+   },
+   "value": "50",
+   "role": "share",
+   "base": {
+    "start": 4538,
+    "end": 4630,
+    "quote": "the difference between the Enhanced Value of the Property and the Base Value of the Property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 4531,
+    "end": 4630,
+    "quote": "50% of the difference between the Enhanced Value of the Property and the Base Value of the Property"
+   },
+   "role": "share",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": {
+    "start": 12551,
+    "end": 12622,
+    "quote": "4 % above the base rate from time to time of Royal Bank of Scotland plc"
+   },
+   "value": "4",
+   "role": "interest",
+   "base": {
+    "start": 12527,
+    "end": 12535,
+    "quote": "that sum"
+   },
+   "note": "Margin over a base rate; the period is not stated.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": {
+    "start": 21474,
+    "end": 21501,
+    "quote": "an amount equal to that VAT"
+   },
+   "role": "tax",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 458,
+    "end": 462,
+    "quote": "will"
+   },
+   "action": {
+    "start": 498,
+    "end": 541,
+    "quote": "observe and perform the Clawback Provisions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 4467,
+    "end": 4471,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4494,
+    "end": 4630,
+    "quote": "pay to the Transferor a sum equal to 50% of the difference between the Enhanced Value of the Property and the Base Value of the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": {
+    "start": 4964,
+    "end": 4973,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4974,
+    "end": 4988,
+    "quote": "become payable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 5965,
+    "end": 5997,
+    "quote": "covenants with the Transferor to"
+   },
+   "action": {
+    "start": 5998,
+    "end": 6008,
+    "quote": "notify him"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 6304,
+    "end": 6316,
+    "quote": "covenants to"
+   },
+   "action": {
+    "start": 6317,
+    "end": 6338,
+    "quote": "notify the Transferor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": {
+    "start": 6515,
+    "end": 6627,
+    "quote": "takes reasonable steps to ascertain whether a Trigger Event that is not within its actual knowledge has occurred"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Written in the present tense after \"Provided Always that\", so there is no trigger word.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 6706,
+    "end": 6711,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6712,
+    "end": 6792,
+    "quote": "be sent to the Transferor by recorded delivery post to [ ADDRESS OF TRANSFEROR ]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 7008,
+    "end": 7013,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7014,
+    "end": 7050,
+    "quote": "be referred to an independent person"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 7070,
+    "end": 7075,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7076,
+    "end": 7117,
+    "quote": "act as an Expert and not as an arbitrator"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 7386,
+    "end": 7391,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7392,
+    "end": 7437,
+    "quote": "give notice to that effect to the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on whichever party wants the appointment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 7459,
+    "end": 7464,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7465,
+    "end": 7541,
+    "quote": "give details of the matters in dispute which it wishes to refer to an Expert"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on whichever party wants the appointment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 7759,
+    "end": 7762,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7763,
+    "end": 8066,
+    "quote": "apply to the President for the time being of the Royal Institution of Chartered Surveyors (the ‘Appointing Authority’) to appoint a person to act as an Expert to determine the matters in dispute requesting that the appointment be made within 21 days of receipt of the request by the Appointing Authority"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l7",
+    "l6"
+   ],
+   "note": "Held by the party who gave the notice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 8114,
+    "end": 8119,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8120,
+    "end": 8206,
+    "quote": "confirm within 14 days whether or not he is willing and able to accept the appointment"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 8328,
+    "end": 8331,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8332,
+    "end": 8402,
+    "quote": "request the Appointing Authority to suggest an alternative appointment"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l10",
+    "l9"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8510,
+    "end": 8515,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8516,
+    "end": 8569,
+    "quote": "be appointed to act as an Expert under this agreement"
+   },
+   "conditions": [
+    "x10"
+   ],
+   "note": "\"No person shall be appointed\": the text does not say who is bound, the parties or the Appointing Authority.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 8707,
+    "end": 8712,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8794,
+    "end": 8875,
+    "quote": "disclose to all parties any contact or relationship with any party to the dispute"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 8707,
+    "end": 8712,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8890,
+    "end": 9060,
+    "quote": "disclose to the parties any duty or interest which does or may create a conflict or otherwise impinge upon the matters in dispute which he is to be appointed to determine"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 9107,
+    "end": 9110,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9111,
+    "end": 9136,
+    "quote": "object to the appointment"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 9252,
+    "end": 9257,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9258,
+    "end": 9269,
+    "quote": "be repeated"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9311,
+    "end": 9316,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9317,
+    "end": 9623,
+    "quote": "be appointed an Expert under this agreement who at the time of appointment is a director office holder or employee of or directly or indirectly retained as a consultant or in any other professional capacity by any party to the dispute or any company or other person associated with any party to the dispute"
+   },
+   "note": "\"No person shall be appointed\": the text does not say who is bound.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 9862,
+    "end": 9867,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9943,
+    "end": 10018,
+    "quote": "jointly send a letter to the Expert containing the terms of his appointment"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x13",
+    "x30"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 10080,
+    "end": 10085,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10151,
+    "end": 10180,
+    "quote": "call the parties to a meeting"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 10220,
+    "end": 10225,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10226,
+    "end": 10280,
+    "quote": "give directions as to the future conduct of the matter"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 10285,
+    "end": 10290,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10291,
+    "end": 10357,
+    "quote": "from time to time give such further directions as he shall see fit"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 10381,
+    "end": 10386,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10387,
+    "end": 10409,
+    "quote": "make his determination"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 10635,
+    "end": 10640,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10641,
+    "end": 10672,
+    "quote": "endeavour to issue his decision"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 10757,
+    "end": 10777,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 10778,
+    "end": 10859,
+    "quote": "obtain such independent legal or other expert advice as he may reasonably require"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 10864,
+    "end": 10867,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10868,
+    "end": 10929,
+    "quote": "obtain such secretarial assistance as is reasonably necessary"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 10953,
+    "end": 10958,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10959,
+    "end": 11006,
+    "quote": "give full written reasons for his determination"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 11118,
+    "end": 11123,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11124,
+    "end": 11165,
+    "quote": "act as an expert and not as an arbitrator"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 11487,
+    "end": 11507,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 11508,
+    "end": 11632,
+    "quote": "order that the costs of the reference of a dispute to him shall be paid by the parties in whatever proportions he thinks fit"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 11790,
+    "end": 11795,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11796,
+    "end": 11814,
+    "quote": "be made in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 11834,
+    "end": 11839,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11840,
+    "end": 11887,
+    "quote": "be provided simultaneously to all other parties"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11936,
+    "end": 11941,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11942,
+    "end": 11952,
+    "quote": "take place"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "\"No meeting between the Expert and a party shall take place\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 12353,
+    "end": 12358,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12359,
+    "end": 12370,
+    "quote": "be repeated"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 12506,
+    "end": 12510,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12511,
+    "end": 12622,
+    "quote": "pay interest on that sum at the rate of 4 % above the base rate from time to time of Royal Bank of Scotland plc"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l19",
+    "l18"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 12911,
+    "end": 12916,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12930,
+    "end": 12978,
+    "quote": "be payable (or be deemed to have become payable)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 13053,
+    "end": 13058,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13059,
+    "end": 13093,
+    "quote": "be payable under paragraph 8 above"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 13257,
+    "end": 13261,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13262,
+    "end": 13590,
+    "quote": "procure that the disponee of the same shall enter into a Deed with the Transferor whereby the disponee shall covenant with the Transferor to comply with the terms of this Schedule which covenant shall be based on the form of Deed contained in the Annex hereto with such variations as the Transferor may reasonably require hereto"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 13961,
+    "end": 13971,
+    "quote": "undertakes"
+   },
+   "action": {
+    "start": 14066,
+    "end": 14221,
+    "quote": "do all things necessary or desirable to enable an agreed notice of this charge to be registered against the title of the Property at the H.M. Land Registry"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 13961,
+    "end": 13971,
+    "quote": "undertakes"
+   },
+   "action": {
+    "start": 14497,
+    "end": 14943,
+    "quote": "execute and deliver to the Transferor an effectual legal charge of the Property in such form and with such covenants by the Transferee and such powers of sale and other powers and provisions as may be required by the Transferor including provisions excluding sections 93 and 99(1) of the Law of Property Act 1925 (“the 1925 Act”) for securing the payment to the Transferor of all such sum or sums as may from time to time become payable hereunder"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15147,
+    "end": 15155,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 15247,
+    "end": 15270,
+    "quote": "dispose of the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15147,
+    "end": 15155,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 15274,
+    "end": 15420,
+    "quote": "cause or allow any person to be registered under the Land Registration Acts or other similar statutory provision as the proprietor of the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 15492,
+    "end": 15496,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15516,
+    "end": 15635,
+    "quote": "do all things necessary to enable a restriction to be registered against the title of the Property at the Land Registry"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 15687,
+    "end": 15691,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15692,
+    "end": 15932,
+    "quote": "apply to the Chief Land Registrar to enter in the register of the title to the Property a standard form restriction (pursuant to Form L of the restrictions prescribed in Schedule 4 of the Land Registration Rules 2003) in the following terms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16739,
+    "end": 16745,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 16746,
+    "end": 16815,
+    "quote": "withhold consent to the registration of a disposition of the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "note": "Opens with \"The Transferor covenants\" in the lead-in.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 16411,
+    "end": 16420,
+    "quote": "covenants"
+   },
+   "action": {
+    "start": 17076,
+    "end": 17347,
+    "quote": "provide within 30 working days from the date of any written request to do so a written consent signed on behalf of the Transferor to any disposition to which the terms of the preceding sub paragraph 14.1 apply and which have been complied with on the part of the disponee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 17575,
+    "end": 17580,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17581,
+    "end": 18027,
+    "quote": "enter into a Novation Deed in such form (to be prepared by or on behalf of the disponor) as shall be necessary to give effect to and to incorporate the release and discharge of the disponor from such covenant and upon terms whereby the Transferor will consent to the novation of such covenant from the disponor to the disponee in consideration of the Deed entered into by the disponee with the Transferor in the form set out in paragraph 10 above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 18054,
+    "end": 18058,
+    "quote": "will"
+   },
+   "action": {
+    "start": 18059,
+    "end": 18281,
+    "quote": "as mortgagee consent to and join in any agreement or deed required by any authority and/or service supply company to secure the provision of and adoption of all Conduits Services and roads to be constructed on the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 18382,
+    "end": 18386,
+    "quote": "will"
+   },
+   "action": {
+    "start": 18387,
+    "end": 18472,
+    "quote": "apply for the withdrawal of the restriction entered against the title to the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x27"
+   ],
+   "deadlines": [
+    "l25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "exemption",
+   "trigger": {
+    "start": 19109,
+    "end": 19114,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19115,
+    "end": 19188,
+    "quote": "any sum become payable (or repayable) by the Transferor to the Transferee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "\"in no circumstances shall any sum become payable\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "trigger": {
+    "start": 20261,
+    "end": 20264,
+    "quote": "may"
+   },
+   "action": {
+    "start": 20265,
+    "end": 20277,
+    "quote": "be exercised"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l26"
+   ],
+   "note": "The power to appoint a receiver; the holder is the chargee, the Transferor.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 20606,
+    "end": 20611,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20612,
+    "end": 21158,
+    "quote": "pay the Transferor 's reasonable legal and surveyor's costs and disbursements on a full indemnity basis including any irrecoverable VAT incurred in connection with:\n\n(i) each Deed of Covenant and/or Novation Deed;\n\n(ii) any agreement or deed required by any authority and/or service supply company and which the Transferor is required to join as mortgagee to consent to and join in as a party\n\n(iii) the entry and withdrawal of each restriction against the title to the Property; and\n\n(iv) the Transferor granting written consent to each Disposal"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 21415,
+    "end": 21420,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21455,
+    "end": 21501,
+    "quote": "pay the Transferor an amount equal to that VAT"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28",
+    "x29"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 113,
+    "end": 142,
+    "quote": "the Schedule to this Transfer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 247,
+    "end": 276,
+    "quote": "the Schedule to this Transfer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 585,
+    "end": 598,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 3265,
+    "end": 3278,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 4785,
+    "end": 4796,
+    "quote": "paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 4940,
+    "end": 4963,
+    "quote": "the preceding paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 5147,
+    "end": 5161,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 5362,
+    "end": 5376,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 5599,
+    "end": 5610,
+    "quote": "paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 6691,
+    "end": 6705,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 7289,
+    "end": 7312,
+    "quote": "the preceding paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c7.1",
+    "c7.2",
+    "c7.3",
+    "c7.4",
+    "c7.5",
+    "c7.6"
+   ],
+   "at": {
+    "start": 9219,
+    "end": 9245,
+    "quote": "sub- paragraphs 7.1 to 7.6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": {
+    "start": 11103,
+    "end": 11117,
+    "quote": "this paragraph"
+   },
+   "note": "The Schedule calls its top-level items paragraphs, so this is paragraph 7.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c7.1",
+    "c7.2",
+    "c7.3",
+    "c7.4",
+    "c7.5",
+    "c7.6"
+   ],
+   "at": {
+    "start": 12320,
+    "end": 12346,
+    "quote": "sub- paragraphs 7.1 to 7.6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 12769,
+    "end": 12780,
+    "quote": "paragraph 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 12893,
+    "end": 12904,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 13021,
+    "end": 13032,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 13076,
+    "end": 13087,
+    "quote": "paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 13428,
+    "end": 13441,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": {
+    "start": 13505,
+    "end": 13514,
+    "quote": "the Annex"
+   },
+   "note": "The Annex is not attached.",
+   "found_by": "a"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": {
+    "start": 15090,
+    "end": 15119,
+    "quote": "sub-paragraphs\n\n14.1 and 14.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c10",
+    "c12"
+   ],
+   "at": {
+    "start": 16248,
+    "end": 16300,
+    "quote": "paragraphs 10 and 12 of the Schedule to the Transfer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 16918,
+    "end": 16930,
+    "quote": "paragraph 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1"
+   ],
+   "at": {
+    "start": 17261,
+    "end": 17279,
+    "quote": "sub paragraph 14.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1"
+   ],
+   "at": {
+    "start": 17430,
+    "end": 17448,
+    "quote": "sub paragraph 14.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 17541,
+    "end": 17554,
+    "quote": "this schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 18009,
+    "end": 18021,
+    "quote": "paragraph 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 18583,
+    "end": 18596,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 20473,
+    "end": 20486,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 21256,
+    "end": 21269,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 21386,
+    "end": 21399,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 21540,
+    "end": 21553,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n14",
+   "at": {
+    "start": 8230,
+    "end": 8309,
+    "quote": "the Expert so appointed does not confirm his availability to act within 14 days"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n36",
+   "at": {
+    "start": 12375,
+    "end": 12485,
+    "quote": "If any sum which has become due hereunder is not paid within 2 months of the date upon which it became payable"
+   },
+   "note": "\"Any sum\" also reaches costs and VAT; paragraph 2 is the main one.",
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n52",
+   "at": {
+    "start": 20377,
+    "end": 20417,
+    "quote": "default has been made in paying the same"
+   },
+   "note": "\"The same\" is all money secured by the Deed; paragraph 2 is the main one.",
+   "found_by": "ab"
+  }
+ ]
+}
