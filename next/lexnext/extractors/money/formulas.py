@@ -708,6 +708,13 @@ class FormulaReader:
 
     def _quantity(self, mention: Mention, stop: int, *, listed: bool) -> Parsed:
         i = mention.last
+        if self.low(i) == "]" and self.low(mention.first - 1) == "[" and i + 1 < stop:
+            read = self._quantity_until(mention, i + 1, stop, listed=listed)
+            if read.end > i + 1:
+                return read  # "[10%] of the Fees"
+        return self._quantity_until(mention, i, stop, listed=listed)
+
+    def _quantity_until(self, mention: Mention, i: int, stop: int, *, listed: bool) -> Parsed:
         expr = Const(mention.quantity) if mention.quantity else self.blank(mention)
         i, per = self.per_at(i, stop)
         if per and isinstance(expr, Const):
@@ -739,13 +746,12 @@ class FormulaReader:
 
     def _margin(self, expr: Expr, i: int, stop: int, *, listed: bool) -> Parsed | None:
         """Read "4% above the base rate" and "2% below the base rate"."""
-        i += self.low(i) == "]"  # "[4%] above the base rate"
         word = self.low(i)
         k = i + 1 + 2 * self.says(i, "in", "excess", "of")
         k += self.says(i, "less", "than") or self.says(i, "more", "than")
         if k == i + 1 and word not in {"over", "above", "below", "under"}:
             return None
-        reference = self.noun_at(k, stop, listed=listed) if k < stop else None
+        reference = self._reference_rate(k, stop, listed=listed) if k < stop else None
         if not reference or not isinstance(reference.expr, Var):
             return None
         percent = isinstance(expr, Const) and expr.quantity.per is None
@@ -756,6 +762,25 @@ class FormulaReader:
         if word in {"over", "above"}:
             return Parsed(Add((reference.expr, expr)), reference.end)
         return Parsed(Sub(reference.expr, expr), reference.end)
+
+    def _reference_rate(self, k: int, stop: int, *, listed: bool) -> Parsed | None:
+        """Read "the base rate" and "the 3 month LIBOR rate"."""
+        found = self.noun_at(k, stop, listed=listed)
+        first = k + (self.low(k) in ARTICLES)
+        number = self.reader.number_at(first) if found is None else None
+        if number is None:
+            return found
+        last = number.end + (self.low(number.end) in {"-", "\u2011"})
+        if self.low(last) not in {"month", "months"} or last + 1 >= stop:
+            return None
+        found = self.noun_at(last + 1, stop, listed=listed)
+        if found is None or not isinstance(found.expr, Var):
+            return None
+        start = self.tokens[first].start
+        text = self.reader.text[start : found.expr.end]
+        period = self.reader.text[start : self.tokens[last].end]
+        name = f"{period} {found.expr.name}"
+        return Parsed(replace(found.expr, name=name, text=text, start=start), found.end)
 
     def _base(
         self, mention: Mention, i: int, stop: int, per: str | None, *, listed: bool
@@ -1323,7 +1348,12 @@ class FormulaReader:
             end = max(end, name_end)
         if self.low(i) in {"following", "further", "first", "fraction"}:
             return None
-        if self.low(i) == "sum" and self.low(i + 2) not in ARTICLES | {"all", "any", "such"}:
+        owed = self.low(i + 1) in {"paid", "payable", "due", "received", "owed"}
+        if (
+            self.low(i) == "sum"
+            and not owed
+            and self.low(i + 2) not in ARTICLES | {"all", "any", "such"}
+        ):
             return None  # "the sum of the present values of ..." is one input
         if self.low(i) == "excess" and self.low(i + 1) in {"of", "over", "", ",", "."}:
             return None

@@ -57,14 +57,20 @@ _LEADS: tuple[tuple[str, ...], ...] = (
     ("and", "shall", "not", "exceed"),
     (",",),
     (":",),
+    ("[",),
+    ("[", "to"),
 )
 _NAMED = word_set(
     "fee fees charge charges price prices amount amounts sum sums consideration compensation "
     "proceeds revenue revenues royalty royalties premium premiums payment payments cost costs "
-    "value cap rent commission commissions remuneration payable paid"
+    "value cap rent contribution contributions grant loan commission commissions remuneration "
+    "payable paid"
 )
-_NOT_AN_AMOUNT = word_set("extent scope terms following maximum minimum and or insurance")
+_NOT_AN_AMOUNT = word_set(
+    "extent scope terms following maximum minimum and or insurance set certain"
+)
 _FILLERS = word_set("a an the aggregate total amount sum of ( [ i a 1 us or )")
+_CHOICES = word_set("greater lesser higher lower of ] , : b")
 _SIZES = word_set("total aggregate maximum entire overall cumulative combined sole whole full")
 _PERIODS = {"months": "month", "month": "month", "years": "year", "year": "year"}
 _AFTER_PARTY = word_set(
@@ -99,6 +105,8 @@ class LiabilityCap:
     """What was read here, or ``None`` when another reader already found the amount."""
     words: tuple[int, int]
     party: tuple[int, int] | None
+    is_draft: bool = False
+    """The text offers a choice in square brackets, and only one of the options was read."""
 
 
 def statutory_interest(reader: Reader) -> Iterator[tuple[int, int, Var]]:
@@ -172,19 +180,23 @@ class LiabilityReader:
 
     def _limit_after(self, i: int) -> tuple[int, int] | None:
         """Return the words that limit the liability named at token ``i``."""
-        sentence, depth, turn = self.tokens[i].sentence, 0, i
-        for k in range(i + 1, min(len(self.tokens), i + _LONGEST_CLAUSE)):
+        sentence, depth, turn, seen = self.tokens[i].sentence, 0, i, 0
+        for k in range(i + 1, min(len(self.tokens), i + 3 * _LONGEST_CLAUSE)):
             word = self.low(k)
             if self.tokens[k].sentence != sentence or word == ";":
                 return None
             depth += (word == "(") - (word == ")")
             if depth > 0:
                 continue
+            seen += 1
+            if seen > _LONGEST_CLAUSE:
+                return None
             if word in _TURNS and self.low(k + 1) != "any":
                 turn = k  # "not liable unless the losses exceed $5" is a threshold
-            if word in _LIMITED and self.low(k + 1) in {"to", "at"}:
+            after = k + 1 + (self.low(k + 1) == "[")
+            if word in _LIMITED and self.low(after) in {"to", "at"}:
                 if self._is_limited(k):
-                    return k, k + 2
+                    return k, after + 1
             elif word == "exceed":
                 if self._is_denied(turn, k):
                     return k, k + 1
@@ -201,6 +213,8 @@ class LiabilityReader:
         """Tell "shall be limited to" from "including but not limited to"."""
         for j in range(k - 1, k - 5, -1):
             if self.low(j) in _BE:
+                if self.low(j - 1) in {"can", "could", "may", "might"}:
+                    return False  # a note on what is possible
                 return self.low(j + 1) not in _NEGATIVES and self.low(j - 1) not in _NEGATIVES
             if self.low(j) in _NEGATIVES | {",", "("}:
                 return False
@@ -227,6 +241,7 @@ class LiabilityReader:
         """Read what the liability is limited to, from token ``k``."""
         stop = min(len(self.tokens), k + 90)
         k = self._skip_leads(k)
+        draft = any(self.low(j) == "[" for j in range(cue, k))
         if k >= stop:
             return None
         party = self._party(i)
@@ -234,13 +249,17 @@ class LiabilityReader:
         near = self.known[max(0, n - 1) : n + 1]
         for first, last in near:
             between = {self.low(j) for j in range(k, min(first, k + 6))}
-            if first <= k < last or (k <= first <= k + 5 and between <= _FILLERS):
-                return LiabilityCap(first, last, None, (cue, k), party)
+            near_enough = k <= first <= k + 5 and between <= _FILLERS
+            if draft and k <= first <= k + 20:
+                between = {self.low(j) for j in range(k, first)}
+                near_enough = between <= _FILLERS | _CHOICES
+            if first <= k < last or near_enough:
+                return LiabilityCap(first, last, None, (cue, k), party, draft)
         read = self._blank(k) or self._some_months(k) or self._named(k, stop)
         if read is None:
             return None
         expr, last = read
-        return LiabilityCap(k, last, expr, (cue, k), party)
+        return LiabilityCap(k, last, expr, (cue, k), party, draft)
 
     def _skip_leads(self, k: int) -> int:
         moved = True
@@ -313,11 +332,13 @@ class LiabilityReader:
         return stop
 
     def _is_value(self, first: int, last: int) -> bool:
+        while first < last and self.low(first) in ARTICLES:
+            first += 1
         words = [self.low(k) for k in range(first, min(last, first + 9))]
-        while words and words[0] in ARTICLES:
-            words.pop(0)
-        if not words or words[0] in _NOT_AN_AMOUNT or words[0].endswith("ing"):
+        if not words or words[0] in _NOT_AN_AMOUNT:
             return False
+        if words[0].endswith("ing") and not self.tokens[first].text.istitle():
+            return False  # "paying its share", but not "the Funding Contribution"
         return bool(_NAMED & set(words))
 
     # ---- whose liability

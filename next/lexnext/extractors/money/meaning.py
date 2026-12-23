@@ -375,6 +375,8 @@ class MeaningReader:
                 or word in {",", ";", "and", "or", "."}
             ):
                 return None
+            if word == "at" and self.low(k + 2) == "rate":
+                return None  # "the Maximum Sum at the rate which is 2%"
             linked = linked or word in {
                 "of",
                 "is",

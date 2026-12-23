@@ -332,6 +332,9 @@ class _Currency:
     factor: Decimal = Decimal(1)
 
 
+_TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
+
+
 class Reader:
     """Reads the quantities of one document."""
 
@@ -724,13 +727,16 @@ class Reader:
         return self._join_bracketed(found)
 
     def _bracketed_percent(self, i: int) -> Mention | None:
-        """Read "[0.50]%", a figure that is still to be agreed."""
-        if self.low(i + 2) != "]" or self.low(i + 3) not in {"%", "percent"}:
-            return None
+        """Read "[0.50]%" and "[four] per cent", figures that are still to be agreed."""
         number = self.number_at(i + 1)
-        if number is None or number.end != i + 2:
+        if number is None or self.low(number.end) != "]":
             return None
-        return self._make(i, i + 4, "percent", number)
+        k = number.end + 1
+        if self.low(k) in {"%", "percent"}:
+            return self._make(i, k + 1, "percent", number)
+        if self.low(k) == "per" and self.low(k + 1) == "cent":
+            return self._make(i, k + 2, "percent", number)
+        return None
 
     def _make(
         self,
@@ -803,6 +809,9 @@ class Reader:
                 return self._make(i, drafted.end + 1, "money", drafted, currency)
             closing = self._placeholder_end(j)  # "£[insert amount]"
             return self._make(i, closing, "money", None, currency) if closing else None
+        if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and self._adjacent(j):
+            closing = self._placeholder_end(i - 1)  # "[£insert figure]"
+            return self._make(i, closing - 1, "money", None, currency) if closing else None
         blank = self.tokens[j].kind == "blank"
         spaced = 2 if currency.code in {"USD", "GBP"} else 1  # "$5 500 shares"
         number = None if blank else self.number_at(j, with_currency=True, spaced=spaced)
@@ -821,11 +830,15 @@ class Reader:
 
     def _placeholder_end(self, i: int) -> int | None:
         """Return the end of a note such as "[insert amount]" that stands for a figure."""
-        for k in range(i + 1, min(i + 10, len(self.tokens))):
-            if self.low(k) == "]":
-                return k + 1 if k > i + 1 else None
-            if self.tokens[k].kind != "word" or self.tokens[k].sentence != self.tokens[i].sentence:
-                return None
+        noted, plain = False, True
+        for k in range(i + 1, min(i + 60, len(self.tokens))):
+            word = self.low(k)
+            if word == "]":
+                return k + 1 if noted or (plain and i + 1 < k < i + 10) else None
+            if word in {"[", "%", "percent"} or (k > i + 1 and word in _SYMBOLS):
+                return None  # "$[insert $ amount equal to 25% of the Price]"
+            noted = noted or word in _TO_FILL_IN
+            plain = plain and self.tokens[k].kind == "word"
         return None
 
     def _from_number(self, i: int, *, nested: bool = False) -> Mention | None:

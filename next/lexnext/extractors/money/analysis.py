@@ -195,15 +195,21 @@ def _add_caps(reader: Reader, caps: LiabilityReader, terms: list[FoundTerm]) -> 
         start, end = tokens[cap.first].start, tokens[cap.last - 1].end
         words = (tokens[cap.words[0]].start, tokens[cap.words[1] - 1].end)
         liable = (tokens[cap.party[0]].start, tokens[cap.party[1] - 1].end) if cap.party else None
+        issues = ("part_not_read",) if cap.is_draft else ()
         if cap.expr is not None:
-            term = MoneyTerm(cap.expr, "at_most", "liability")
+            term = MoneyTerm(cap.expr, "at_most", "liability", issues=issues)
             found = FoundTerm(start, end, term, (), words, purpose_probability=_BY_RULE)
             terms.append(replace(found, liable=liable))
         elif start in at:
             old = terms[at[start]]
             terms[at[start]] = replace(
                 old,
-                term=replace(old.term, bound="at_most", purpose="liability"),
+                term=replace(
+                    old.term,
+                    bound="at_most",
+                    purpose="liability",
+                    issues=tuple(dict.fromkeys((*old.term.issues, *issues))),
+                ),
                 bound_words=words,
                 purpose_words=None if old.term.purpose != "liability" else old.purpose_words,
                 purpose_probability=max(old.purpose_probability, _BY_RULE)

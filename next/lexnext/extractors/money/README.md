@@ -43,6 +43,8 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 
 "The Supplier's liability shall not exceed the Fees" is a cap although it prints no figure. The reader starts from "liability" or "liable", finds the words that limit it, and returns what follows: an amount, a formula, a name (`[Fees]`), a blank (`£[figure]`, `[***]`) or "12 months' Fees" (`12 × [monthly Fees]`). Such a term has the purpose `liability` and the bound `at_most`, whatever the word model thinks, and `liable` on the found term gives the words that say whose liability it is, when they are plain. Limits such as "limited to repair or replacement" name no sum and are not reported, and neither are the exceptions to a cap.
 
+Where a draft offers options in square brackets, one of them is read and the term has the issue `part_not_read`.
+
 Interest "under the Late Payment of Commercial Debts (Interest) Act 1998" is returned as a named rate. The figure is not filled in, because the law sets it and it changes.
 
 These rules were written while reading contracts, so their accuracy on unseen ones has not been measured.
