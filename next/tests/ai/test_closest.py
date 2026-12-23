@@ -216,7 +216,7 @@ def test_it_reads_on_after_an_answer_was_refused_but_not_after_a_doubtful_one() 
     def judge(request: Request) -> Said:
         return "yes" if FEE in request.document else "no"
 
-    model = Fake(in_turn(points(("It is governed.", LAW)), FEE_ANSWER), judge)
+    model = Fake(in_turn(points(("It is governed.", LAW)), FEE_ANSWER), judge, blind=judge)
     answer = ask(text, "What is the fee?", model=model, search=search)
     assert (answer.status, answer.text) == ("answered", "The fee is $5,000.")
     assert "not_supported" not in codes(answer)
