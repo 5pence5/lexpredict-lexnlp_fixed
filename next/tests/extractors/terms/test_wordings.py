@@ -551,3 +551,33 @@ def test_labels_with_a_loose_last_letter_and_short_words() -> None:
     )
     assert [r.label for r in analyze(text).references] == ["1(1)b", "1(1)a", "1"]
     assert {r.status for r in analyze(text).references} == {"resolved"}
+
+
+@pytest.mark.parametrize(
+    ("text", "term", "meaning"),
+    [
+        (
+            "1. Dates. The 'Trigger Date' of this Agreement as used herein shall be the 8th day.",
+            "Trigger Date",
+            "'Trigger Date' of this Agreement as used herein shall be the 8th day.",
+        ),
+        (
+            "1. Definitions\nGrant is the amount payable each year.\nWorks means the wall.\n",
+            "Grant",
+            "Grant is the amount payable each year.",
+        ),
+        (
+            "1. Price. The purchase price (the “Price”) shall be ten dollars a box. It is due now.",
+            "Price",
+            "The purchase price (the “Price”) shall be ten dollars a box.",
+        ),
+        (
+            "“Loss” means:\n\n(a) a fine;\n\n(b) a cost.\n\nOther text.",
+            "Loss",
+            "“Loss” means:\n\n(a) a fine;\n\n(b) a cost.",
+        ),
+    ],
+)
+def test_the_meaning_is_whole(text: str, term: str, meaning: str) -> None:
+    first = analyze(text).definitions[0]
+    assert (first.term, text[slice(*first.body)]) == (term, meaning)

@@ -333,7 +333,7 @@ class _Finder:
                 self._add(
                     items,
                     "inline",
-                    (sentence_start(text, start), self.brackets[start] + 1),
+                    (sentence_start(text, start), _bracket_end(text, self.brackets[start] + 1)),
                     "bracket",
                 )
 
@@ -724,8 +724,20 @@ def _continues_list(text: str, quotes: list[_Quote], i: int, taken: set[int]) ->
     )
 
 
+# The "Trigger Date" of this Agreement as used herein shall be ...
+_OF_THIS = re.compile(
+    r"\s+(?:of|under|for)\s+(?:this|the)\s+[A-Z][a-z]+(?:,?\s+as\s+used\s+(?:herein|in\s+this\s+\w+),?)?"
+    r"\s+(?=(?:shall|will|is|are|means?)\b)"
+)
+# The rest of a sentence that goes on after (the "Price"): "shall be ten dollars"
+_GOES_ON = re.compile(r"\s*,?\s*(?:(?:shall|will)\s+(?:be|mean|equal)|is|are|means?|equals?)\b")
+_NEXT_ITEM = re.compile(r"\s*(?:\([a-z\d]{1,4}\)|[a-z\d]{1,3}[.)])\s")
+
+
 def _verb_after_aside(text: str, pos: int) -> re.Match[str] | None:
     """Find the verb after a long aside: "Losses", in relation to any claim ..., means."""
+    if m := _OF_THIS.match(text, pos):
+        return _VERB.match(text, m.end())
     window_end = min(len(text), pos + 260)
     if not re.compile(r"\s*[,(]|\s+(?:as|when|with|for|in|of|used|or)\b").match(text, pos):
         return None
@@ -775,9 +787,26 @@ def _accept_verb(text: str, verb: re.Match[str], named: bool, opening: bool, fir
     return True
 
 
+def _bracket_end(text: str, pos: int) -> int:
+    """End of a definition in brackets, which may go on: (the "Price") shall be ten dollars."""
+    return sentence_end(text, pos, len(text)) if _GOES_ON.match(text, pos) else pos
+
+
+def _through_list(text: str, pos: int, end: int, ceiling: int) -> int:
+    """Go on to the end of a list whose items stand on lines of their own."""
+    while (
+        end - pos < 4000
+        and re.search(r"[;:]$|[;,]\s*(?:and|or)$", text[max(pos, end - 6) : end])
+        and (m := _NEXT_ITEM.match(text, end, min(ceiling, end + 40)))
+        and (after := sentence_end(text, m.end(), ceiling)) > end
+    ):
+        end = after
+    return end
+
+
 def _body_end(text: str, pos: int, floor: int, ceiling: int, outline: Outline) -> int:
     """End of a definition: its sentence, or its clause when the meaning is a list."""
-    end = sentence_end(text, pos, ceiling)
+    end = _through_list(text, pos, sentence_end(text, pos, ceiling), ceiling)
     here = outline.at(floor)
     if here is not None:
         kids = [
@@ -834,6 +863,12 @@ def _neighbours_are_rows(text: str, items: list[_Quote], quotes: list[_Quote], a
     )
 
 
+# "Grant is the amount payable each year", in a clause of definitions
+_IS_THE = re.compile(
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<term>[A-Z][\w’'&/-]*"
+    r"(?:[ ](?:(?:of|and|in|for)[ ])?[A-Z][\w’'&/-]*){0,5})"
+    r"[ ]is[ ](?:the|an?|any|all|each|those)[ ]"
+)
 _COMMON_OPENERS = re.compile(
     r"(?:Source|This|That|The|It|In|If|Any|No|By|Such|Nothing|Each|All|For|Which|What|Neither)\b"
 )
@@ -879,6 +914,19 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
                 group,
             )
         )
+    for m in _IS_THE.finditer(text):
+        start, end = m.span("term")
+        if (
+            start in taken
+            or _COMMON_OPENERS.match(m["term"])
+            or not _in_definitions(text, outline, start, strict=True)
+        ):
+            continue
+        group += 1
+        clause = outline.at(start)
+        ceiling = clause.end if clause else len(text)
+        body = (start, _body_end(text, m.end(), start, ceiling, outline))
+        out.append(Found(m["term"], start, end, "means", body, "plain", group))
     done = {f.start for f in out}
     for m in _ROW.finditer(text):
         start, end = m.span("term")
