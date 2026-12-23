@@ -5,19 +5,23 @@ version 1.0.0
     meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amendment")'
     form=inline
     limited=False
+    source_document=
 1:133 term.definition 'Licensor' {"normalized": "Licensor", "type": "text"}
     meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amend ... Tarn Software Ltd ("Licensor")'
     form=inline
     limited=False
+    source_document=
 1:174 term.definition 'Licensee' {"normalized": "Licensee", "type": "text"}
     meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amend ... ld Publishing Ltd ("Licensee")'
     form=inline
     limited=False
+    source_document=
 1:200 term.use 'Licence' {"normalized": "Licence", "type": "text"}
 1:246 term.definition 'Licence' {"normalized": "Licence", "type": "text"}
     meaning='2 TO LICENCE AGREEMENT This Amendment No. 2 (the "Amend ... 2 January 2022 (the "Licence")'
     form=inline
     limited=False
+    source_document=
 1:257 clause.numbered '1. Defined terms. Capitalised terms not defined here ha ...  meaning given in the Licence.' {"form": "clause", "label": "1", "marks": [], "number": [1], "type": "terms.clause"}
 1:340 term.use 'Licence' {"normalized": "Licence", "type": "text"}
 1:349 clause.numbered '2. Royalty. Section 5.2 of the Licence is replaced with ...  and (b) €15,000 per quarter."' {"form": "clause", "label": "2", "marks": [], "number": [2], "type": "terms.clause"}
@@ -68,14 +72,17 @@ version 1.0.0
     meaning='These terms apply where Fenwick Cloud GmbH (the “Processor”)'
     form=inline
     limited=False
+    source_document=
 12:107 term.definition 'Controller' {"normalized": "Controller", "type": "text"}
     meaning='These terms apply where Fenwick Cloud GmbH (the “Proces ...  a customer (the “Controller”)'
     form=inline
     limited=False
+    source_document=
 12:122 term.definition 'GDPR' {"normalized": "GDPR", "type": "text"}
     meaning='“GDPR” means Regulation (EU) 2016/679.'
     form=means
     limited=False
+    source_document=
 14:1 clause.numbered '2. Duties of the processor The Processor must: • proces ... ler may object within 14 days.' {"form": "clause", "label": "2", "marks": [], "number": [2], "type": "terms.clause"}
     heading='Duties of the processor'
 16:5 term.use 'Processor' {"normalized": "Processor", "type": "text"}
@@ -125,11 +132,13 @@ version 1.0.0
     meaning='(1) HARTWELL ANALYTICS LIMITED, a company registered in ... Leeds LS1 1AA (the "Supplier")'
     form=inline
     limited=False
+    source_document=
 8:1 clause.numbered '(2) Northmoor Foods plc, a company registered in Scotla ... ber SC999992 (the "Customer").' {"form": "clause", "label": "(2)", "marks": ["2"], "number": [], "type": "terms.clause"}
 8:94 term.definition 'Customer' {"normalized": "Customer", "type": "text"}
     meaning='(1) HARTWELL ANALYTICS LIMITED, a company registered in ... mber SC999992 (the "Customer")'
     form=inline
     limited=False
+    source_document=
 10:1 clause.numbered '1. Definitions 1.1 In this Agreement: "Business Day" me ... vices described in Schedule 2.' {"form": "clause", "label": "1", "marks": [], "number": [1], "type": "terms.clause"}
     heading='Definitions'
 12:1 clause.numbered '1.1 In this Agreement: "Business Day" means a day other ... vices described in Schedule 2.' {"form": "clause", "label": "1.1", "marks": [], "number": [1, 1], "type": "terms.clause"}
@@ -137,20 +146,24 @@ version 1.0.0
     meaning='"Business Day" means a day other than a Saturday, Sunday or public holiday in England.'
     form=means
     limited=False
+    source_document=
 15:2 term.definition 'Confidential Information' {"normalized": "Confidential Information", "type": "text"}
     meaning='"Confidential Information" means all information disclo ... onnection with this Agreement.'
     form=means
     limited=False
+    source_document=
 16:2 term.definition 'Fees' {"normalized": "Fees", "type": "text"}
     meaning='"Fees" means the fees set out in Schedule 1.'
     form=means
     limited=False
+    source_document=
 16:43 reference.clause '1' {"keyword": "schedule", "label": "Schedule 1", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
     mention='Schedule 1'
 17:2 term.definition 'Services' {"normalized": "Services", "type": "text"}
     meaning='"Services" means the services described in Schedule 2.'
     form=means
     limited=False
+    source_document=
 17:53 reference.clause '2' {"keyword": "schedule", "label": "Schedule 2", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
     mention='Schedule 2'
 19:1 clause.numbered '2. Services 2.1 The Supplier shall: (a) provide the Ser ... he Customer agrees in writing.' {"form": "clause", "label": "2", "marks": [], "number": [2], "type": "terms.clause"}
@@ -203,7 +216,7 @@ version 1.0.0
 54:35 term.use 'Confidential Information' {"normalized": "Confidential Information", "type": "text"}
 56:1 clause.numbered '7. Governing law This Agreement is governed by the law  ... ause 9.4 survives termination.' {"form": "clause", "label": "7", "marks": [], "number": [7], "type": "terms.clause"}
     heading='Governing law'
-58:123 finding.drafting '9.4' {"fault": "broken_reference", "message": "Clause 9.4 does not exist in this document.", "severity": "error", "subject": "9.4", "type": "terms.fault"}
+58:123 finding.drafting '9.4' {"fault": "broken_reference", "likely": false, "message": "Clause 9.4 does not exist in this document.", "severity": "error", "subject": "9.4", "type": "terms.fault"}
 58:123 reference.clause '9.4' {"keyword": "clause", "label": "9.4", "relation": "refers_to", "status": "missing", "type": "terms.reference"}
     mention='Clause 9.4'
 60:1 clause.numbered 'SCHEDULE 1 Fees £10,000 per month, payable in advance o ... st Business Day of each month.' {"form": "attachment", "label": "Schedule 1", "marks": [], "number": [], "type": "terms.clause"}
@@ -267,18 +280,22 @@ version 1.0.0
     meaning='THIS SUPPLY AGREEMENT (this "Agreement")'
     form=inline
     limited=False
+    source_document=
 4:12 term.definition 'Effective Date' {"normalized": "Effective Date", "type": "text"}
     meaning='THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... 5, 2025 (the "Effective Date")'
     form=inline
     limited=False
+    source_document=
 5:26 term.definition 'Seller' {"normalized": "Seller", "type": "text"}
     meaning='THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... elaware corporation ("Seller")'
     form=inline
     limited=False
+    source_document=
 6:39 term.definition 'Buyer' {"normalized": "Buyer", "type": "text"}
     meaning='THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... ed liability company ("Buyer")'
     form=inline
     limited=False
+    source_document=
 6:48 term.use 'Seller' {"normalized": "Seller", "type": "text"}
 6:59 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
 11:15 term.use 'Buyer' {"normalized": "Buyer", "type": "text"}
@@ -299,7 +316,7 @@ version 1.0.0
     heading='PRICE AND PAYMENT'
 32:6 clause.numbered 'Section 2.01 Price. The price of each Product is US$42. ... e in the Consumer Price Index.' {"form": "clause", "label": "2.01", "marks": [], "number": [2, 1], "type": "terms.clause"}
     heading='Price'
-32:44 finding.drafting 'Product' {"fault": "undefined_term", "message": "\"Product\" is used 3 times like a defined term but is not defined here.", "severity": "warning", "subject": "Product", "type": "terms.fault"}
+32:44 finding.drafting 'Product' {"fault": "undefined_term", "likely": false, "message": "\"Product\" is used 3 times like a defined term but is not defined here.", "severity": "warning", "subject": "Product", "type": "terms.fault"}
 32:65 term.use 'Seller' {"normalized": "Seller", "type": "text"}
 33:73 clause.numbered '(i) 3% and' {"form": "clause", "label": "2.01(i)", "marks": ["i"], "number": [2, 1], "type": "terms.clause"}
 34:8 clause.numbered '(ii) the change in the Consumer Price Index.' {"form": "clause", "label": "2.01(ii)", "marks": ["ii"], "number": [2, 1], "type": "terms.clause"}
