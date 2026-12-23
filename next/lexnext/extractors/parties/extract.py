@@ -29,6 +29,7 @@ from .records import Party, PartyResult
 from .roles import infer_capacities, only_role, role_capacity
 from .signatures import parties_from_signatures, read_signatures
 from .signing import signing_parties
+from .template import template_parties
 from .tidy import tidy
 
 
@@ -133,7 +134,12 @@ def _with_bodies(text: str, drafts: list[Draft]) -> list[Draft]:
         new = [
             b
             for b in bodies
-            if b.name and not any(d.name and _alike(d.name, b.name) for d in drafts)
+            if b.name
+            and not (has_form(b.name) or only_role(b.name))
+            and not any(
+                d.name and (_alike(d.name, b.name) or d.name.lower().startswith(b.name.lower()))
+                for d in drafts
+            )
         ]
         if len(new) == 1:
             drafts = sorted([*drafts, *new], key=lambda d: d.start)
@@ -153,6 +159,8 @@ def _without_bare_roles(drafts: list[Draft]) -> list[Draft]:
 
 def _find_drafts(text: str) -> list[Draft]:
     """Try each reading in turn, the surest first, until two parties are known."""
+    if form := template_parties(text):
+        return form
     drafts = tidy(text, _merge(read_introduction(text)))
     drafts = _without_bare_roles(drafts)
     drafts = _with_bodies(text, drafts)
@@ -179,6 +187,7 @@ def _find_drafts(text: str) -> list[Draft]:
                 SequenceMatcher(None, strip_form(d.name).lower(), k).ratio() > 0.9 for k in known
             )
         ]
+        drafts = tidy(text, drafts)
     if len(drafts) < 2:
         named = defined_parties(text, drafts)
         drafts = named if len(named) >= 2 else drafts

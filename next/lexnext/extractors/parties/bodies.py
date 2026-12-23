@@ -24,7 +24,7 @@ _BODY = re.compile(
     r"chancellor|police|nhs|regulator|survey|corps|bureau)\b"
 )
 _BETWEEN = re.compile(
-    r"\b(?:(?i:between|among|amongst)|(?i:participants|parties)\s[^.:;\n]{0,60}\bare)\b\s*:?\s*"
+    r"\b(?:(?i:between|among|amongst)|(?i:participants|parties)\s[^.:;\n]{0,60}\bare|(?i:signed\s+jointly\s+by))\b\s*:?\s*"
 )
 # "The Treasury and the Ministry of Finance ... have entered into the following Agreement"
 _SENTENCE = re.compile(r"(?:^|\n[ \t]*\n|(?i:\bnow,?\s+therefore,?))[ \t]*(?=[A-Z])")
@@ -172,6 +172,17 @@ def _under_heading(text: str, window: int) -> list[Draft]:
     return out if len(out) >= 2 else []
 
 
+def _explained(text: str, short: str) -> tuple[int, int] | None:
+    """Find "British Tourist Authority" for "BTA" in "the British Tourist Authority (BTA)"."""
+    size = len(short)
+    word = r"[A-Z][\w’'\-]*"
+    pattern = rf"\b({word}(?:\s+(?:of\s+|and\s+|for\s+|the\s+)*{word}){{{size - 1}}})\s*\(\s*(?:the\s+)?[\"“]?{short}\b"
+    for match in re.finditer(pattern, text[:20000]):
+        if _stands_for(short, match[1]):
+            return match.span(1)
+    return None
+
+
 def _read_list(text: str, start: int, limit: int) -> tuple[list[Draft], int]:
     """Read "A, B (B's label) and C" for as long as each item is a body."""
     out: list[Draft] = []
@@ -191,6 +202,13 @@ def _read_list(text: str, start: int, limit: int) -> tuple[list[Draft], int]:
         name = clean(text[slice(*span)]) if span else ""
         if span and _PARENT.match(name) and out and not text[pos:at].strip():
             pos = span[1]  # "the Safety Administration, U.S. Department of Labor"
+            continue
+        initials = re.compile(r"[A-Z]{3,6}\b").match(text, at, limit) if out else None
+        if initials and (full := _explained(text, initials[0])):
+            # "the Department and the BTA": a short form that the text explains elsewhere.
+            out.append(Draft(clean(text[slice(*full)]), *full, kind="government", score=3.0))
+            out[-1].aliases.append(Alias(initials[0], *initials.span(), False))
+            pos = initials.end()
             continue
         short = _INITIALS.match(text, span[1], limit) if span else None
         known = is_body(name) or bool(short and _stands_for(short[1], name))
@@ -218,7 +236,7 @@ def _read_list(text: str, start: int, limit: int) -> tuple[list[Draft], int]:
 
 def read_bodies(text: str) -> list[Draft]:
     """Read the longest list of bodies that the first pages say the document is between."""
-    window = min(len(text), 5000)
+    window = min(len(text), 8000)
     if listed := _under_heading(text, window):
         return listed
     best: list[Draft] = []
@@ -310,7 +328,7 @@ def add_defined_names(text: str, drafts: list[Draft]) -> None:
         for alias in [a for a in draft.aliases if a.is_role]:
             defined = re.search(
                 rf"[\"\u201c]\s*(?i:the\s+)?(?i:{re.escape(alias.text)})\s*[\"\u201d]\s*,?\s+(?:shall\s+)?"
-                r"means?\s*:?\s+(?i:the\s+)?(?=[A-Z])",
+                r"[Mm]eans?\s*:?\s+(?i:the\s+)?(?=[A-Z])",
                 text,
             )
             span = read_name(text, defined.end(), len(text)) if defined else None

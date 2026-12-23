@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 
 from .bodies import body_kind, is_body
-from .forms import _body_parties
+from .forms import _body_parties, _longer_role
 from .introduction import Draft, clean
 from .names import read_name
 from .records import Alias
@@ -233,7 +233,7 @@ def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         clause = key == "contractor" and officer and uses >= 3
         if not (enough or partner or clause or (key in labels and uses >= 3)):
             continue
-        spellings = _spellings(text, key)
+        spellings = _spellings(text, (_longer_role(text, key) or key).lower())
         if spellings and len(out) + len(drafts) < 4:
             out.append(_side(*spellings))
     if len(out) == 1 and not drafts and top >= 3:

@@ -46,6 +46,7 @@ _STOP = frozenset(
         "having",
         "with",
         "located",
+        "situated",
         "incorporated",
         "organized",
         "organised",
@@ -119,6 +120,8 @@ _STOP = frozenset(
         "provided",
     ]
 )
+# "Northgate Re Holdings Ltd.", "Cedar All Star Pipeline, L.P."
+_WITHIN_NAMES = frozenset(["re", "all", "our", "now", "source", "title", "page"])
 _PERSON_TITLE = re.compile(r"(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame|Messrs)\.?\s+")
 _SUFFIX = re.compile(
     r",?\s{1,6}(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|MBA|MBBS|DVM|Pharm\.?D|J\.?D|CFA|DDS|D\.D\.S|D\.O|QC|KC)\b\.?"
@@ -217,6 +220,7 @@ def _form_or_trust(text: str, pos: int, limit: int) -> bool:
 
 _CAP = r"(?!(?:AND|OF|FOR)\b)[A-Z][\w'’\-]*"
 _LIST = rf"{_CAP}(?:\s{_CAP}){{0,3}}"
+_GAP = r"\s{1,12}"  # a layout can start the next line with spaces
 _POLICY = (
     r"(?:Agriculture|Animal|Plant|Business|Borders|Budget|Care|Climate|Communit(?:y|ies)|Culture|Customs|Development|Drugs?|Education|Employment|"
     r"Energy|Environment(?:al)?|Exchange|Families|Firearms|Fisheries|Food|Forestry|Health|Homes|Housing|Human|Immigrant|Immigration|"
@@ -226,7 +230,7 @@ _POLICY = (
 _OFFICE = r"(?:Agency|Authority|Commission|Administration|Service|Services|Section|Division|Bureau|Office|Council|Executive|Inspectorate|Directorate|Branch)"
 # "Secretary of State for Digital, Culture, Media and Sport", "Homes and Communities Agency"
 _PUBLIC_BODY = re.compile(
-    rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s{{1,3}}(?i:and|&)\s{{1,3}}(?=(?i:{_POLICY})\b){_LIST}"
+    rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,{_GAP}{_LIST}){{0,4}},?{_GAP}(?i:and|&){_GAP}(?=(?i:{_POLICY})\b){_LIST}"
     rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
 )
 # "the Health and Safety Executive", "Office of Rail and Road (ORR)": one body, not two.
@@ -245,6 +249,9 @@ _NAMED_BODY = re.compile(
     r"|(?i:government)\s+(?i:in|of)\s+(?i:the\s+)?(?:(?i:commonwealth|dominion|republic|union|kingdom)\s+(?i:of)\s+(?i:the\s+)?)?[A-Z][A-Za-z]+(?:\s(?!(?i:and)\b)[A-Z][A-Za-z]+){0,3})"
 )
 _MINISTRY = re.compile(rf"\s+(?i:for)\s+(?:(?i:the)\s+)?{_LIST}")
+_OF_DEPARTMENT = re.compile(
+    rf"\s+(?i:for|of)\s+(?:(?i:the)\s+)?{_LIST}(?:,\s{_LIST}){{0,3}}(?:,?\s(?i:and)\s{_LIST})?"
+)
 _OF_PLACE = re.compile(
     rf"(?i:of)\s+(?:(?i:the)\s+)?(?=[A-Z])(?i:{PLACE})(?!\s+(?i:inc|corp|ltd|llc))"
 )
@@ -304,6 +311,10 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         )
         and (field := _MINISTRY.match(text, span[1], limit))
     ):
+        if field[0].lower().endswith("department") and (
+            rest := _OF_DEPARTMENT.match(text, field.end(), limit)
+        ):
+            return span[0], rest.end()  # "Secretary of State for the Department for Transport"
         return span[0], field.end()
     if (
         span
@@ -536,7 +547,8 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 break
             pos = word.end()
             continue
-        if words and low in _STOP and not token.isupper():
+        inside = low in _WITHIN_NAMES and token[0].isupper() and _form_ahead(text, pos, limit)
+        if words and low in _STOP and not token.isupper() and not inside:
             break
         if words and low in {
             "whereas",

@@ -20,14 +20,14 @@ _ENTRY = re.compile(
     r"|entered\s+into\s+by|is\s+made\s+by|made\s+by|parties\s+to\s+(?:this|the)\s+(?:[\w\-]+\s+){0,4}(?:agreement|contract)(?:\s+are)?|the\s+parties\s*:?|parties\s*:|parties(?=\s*\(?1[).]))(?!\s+(?:the\s+)?parties\b)(?:\s+and\s+between)?(?!\w)\s*:?"
 )
 _STOP = re.compile(
-    r"\bWHEREAS\b|\bWhereas\b|\bW\s*I\s*T\s*N\s*E\s*S\s*S\s*E\s*T\s*H\b|\bRECITALS?\b|\bRecitals?\b|\bBACKGROUND\b|\bBackground\b(?=\s*[:\n])|\bPREAMBLE\b|\bPremises\b"
+    r"\bWHEREAS\b|\bWhereas\b|\bW\s*I\s*T\s*N\s*E\s*S\s*S\s*E\s*T\s*H\b|\bRECITALS?\b|\bRecitals?\b|\bBACKGROUND\b|\bBackground\b(?=\s*[:\n])|\bPREAMBLE\b|\bPRELIMINARY\s+STATEMENTS?\b|\bPremises\b"
     r"|\bNOW,?\s+THEREFORE|\bNow,?\s+therefore|\b(?i:in\s+consideration\s+of|for\s+the\s+purposes?\s+of\s+(?:ensuring|establishing|setting))|\b(?i:it\s+is\s+(?:hereby\s+)?(?:agreed|mutually))|\b(?i:agree(?:s)?\s+as\s+follows)"
     r"|(?<=\n)[ \t]*(?:ARTICLE|Article|SECTION|Section)\s+[1I]\b|(?<=\n)[ \t]*(?:1|I|A)\.?\s+[A-Z][A-Za-z ]{3,40}[.:\n]|\b1\.\s+[A-Z][A-Z]{3,}|\bDEFINITIONS\b"
 )
 _QUOTE_OPEN = r"(?:\"|“|”|''|``|‘|’’|(?<![\w])['’])"
 _QUOTE_CLOSE = r"(?:\"|”|“|''|’’|’(?!\w)|'(?!\w)|‘)"
 _LABEL = re.compile(
-    rf"{_QUOTE_OPEN}\s*((?:[A-Za-z0-9]|\.(?=\w))[^\"“”\n]{{0,70}}?)\s*[,.;]?\s*(?:{_QUOTE_CLOSE}|(?=\)))"
+    rf"{_QUOTE_OPEN}\s*((?:[A-Za-z0-9]|\.(?=\w))(?:[^\"“”\n]|\n(?![ \t]*\n)){{0,70}}?)\s*[,.;]?\s*(?:{_QUOTE_CLOSE}|(?=\)))"
 )
 _NOT_LABEL = re.compile(
     r"(?i)^(?:(?:this\s+|the\s+)?(?:\w+\s+){0,3}(?:agreement|contract|amendment|lease|licen[cs]e|addendum|deed)|effective\s+date|execution\s+date|closing\s+date|commencement\s+date|"
@@ -545,7 +545,7 @@ def read_introduction(text: str) -> list[Draft]:
         if len(drafts) >= 2:
             return drafts
     end = _sentence_end_of_list(text, start, end)
-    drafts = _read_passage(text, start, end, 3)
+    drafts = _with_listed(text, start, _read_passage(text, start, end, 3))
     return drafts if len(drafts) >= 2 else _read_cover(text) or drafts
 
 
@@ -863,6 +863,43 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
         if draft.start == draft.end and draft.aliases:  # no name, so the label marks the place
             draft.start, draft.end = draft.aliases[0].start, draft.aliases[0].end
     return [d for d in drafts if d.name or d.aliases]
+
+
+_PERSON = r"[A-Z][\w.'’\-]*(?:\s[A-Z][\w.'’\-]*){1,3}"
+_AND_LAST = re.compile(rf"(?P<list>(?:{_PERSON},\s+)*{_PERSON}),?\s+and\s+$")
+
+
+def _with_listed(text: str, start: int, drafts: list[Draft]) -> list[Draft]:
+    """Add A, B and C of "A, B, C and D (each a “Seller”)", where D was read with the label."""
+    out: list[Draft] = []
+    for draft in drafts:
+        label = next(iter(draft.aliases), None)
+        each = label and re.search(
+            r"\(\s*(?:each,?|individually,?)\s+(?:an?\s+)?[\"“]?$", text[draft.end : label.start]
+        )
+        before = (
+            _AND_LAST.search(text[max(start, draft.start - 500) : draft.start]) if each else None
+        )
+        if before and label:
+            at = max(start, draft.start - 500)
+            if re.search(
+                r"(?:\bamong|\bbetween|\band|[,;:)])\s*$",
+                text[max(0, at + before.start() - 12) : at + before.start()],
+            ):
+                for match in re.finditer(_PERSON, before["list"]):
+                    a, b = (at + before.start("list") + p for p in match.span())
+                    if any(d.name and d.start < b and a < d.end for d in drafts):
+                        continue
+                    name = clean(text[a:b])
+                    if is_role(name):
+                        continue
+                    person = Draft(
+                        name, a, b, kind=kind_of(name, described=False), score=draft.score
+                    )
+                    person.aliases = list(draft.aliases)
+                    out.append(person)
+        out.append(draft)
+    return out
 
 
 def _sentence_end_of_list(text: str, start: int, end: int) -> int:

@@ -120,7 +120,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low in _COMMON
             or place_code(low)
             or is_role(option)
-            or low.split()[-1] in {"of", "and", "the", "&"}
+            or low.split()[-1] in {"of", "and", "the", "for", "in", "&"}
         ):
             continue
         pattern = re.compile(rf"(?<![\w.@/]){_flex(option)}(?![\w@]|\.\w)")

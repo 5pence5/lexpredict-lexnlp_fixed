@@ -239,6 +239,24 @@ def _bracket_parties(text: str) -> list[Draft]:
 _LABELLED = re.compile(r"\([\"\u201c]?the\s+([A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?)[\"\u201d]?\)")
 
 
+def _longer_role(text: str, key: str) -> str | None:
+    """Return "Local Authority" for "authority" when that is what the text nearly always says."""
+    if " " in key:
+        return None
+    uses = [m[1] for m in re.finditer(rf"(?i)(\w+)\s+{re.escape(key)}(?!\w)", text)]
+    words = {w for w in uses if w[0].isupper() and w.lower() not in _SMALL and w.isalpha()}
+    for word in sorted(words, key=lambda w: -uses.count(w)):
+        same = [u for u in uses if u.lower() == word.lower()]
+        if len(same) >= 4 and len(same) >= 0.6 * len(uses):
+            return f"{word} {key.title()}"
+    return None
+
+
+_SMALL = frozenset(
+    "the a an each any that this such if no to by of for and or other every either".split()  # noqa: SIM905
+)
+
+
 def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     """Return a record without a name for each role that acts, when ``drafts`` has under two."""
     if any(d.name and not any(a.is_role for a in d.aliases) for d in drafts):
@@ -294,7 +312,8 @@ def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         most = max(keys, key=lambda k: counts[k])
         keys = [k for k in keys if k == most or k in labelled]
     found: list[Draft] = []
-    for key in keys:
+    for short in keys:
+        key = (_longer_role(text, short) or short).lower()
         first = re.search(rf"(?<!\w){re.escape(key)}(?:s)?(?!\w)", text, re.I)
         capital = re.search(rf"(?<!\w){re.escape(key.title())}(?!\w)", text) or first
         if capital:
@@ -303,7 +322,7 @@ def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
                 None, alias.start, alias.end, aliases=[alias], kind="other", source="form"
             )
             plain = re.search(rf"(?<!\w){re.escape(key)}(?!\w)", text)
-            if key in small and plain and alias.text != key:
+            if short in small and plain and alias.text != key:
                 draft.aliases.append(Alias(key, *plain.span(), True))
             found.append(draft)
     if len(found) == 1 and bodies and reader:

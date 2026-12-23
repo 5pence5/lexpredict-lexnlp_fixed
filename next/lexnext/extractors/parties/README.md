@@ -172,3 +172,12 @@ written on better than new ones. Company contracts score the same as before. The
 (`actors.py`) runs only when nothing else gives two parties. In 1,300 company contracts and
 other documents nothing crashed. A pension or share plan can still show an extra side such
 as "Participant".
+
+### Whole contracts, from the file to the answer
+
+Another part of the project asked questions of 32 whole contracts and traced each wrong answer to
+its first mistake. 36 of 231 began with a party. The causes that were fixed: blank names on
+numbered lines (`template.py`), every seller in "A, B, C and D (each a "Seller")", labels broken over a line or
+after a dash, names cut at "Re" or "All", an authority named only in a definitions table, and
+headings read as names. These contracts were used to write the rules, so they show no score for
+new ones. The other tuning scores stayed the same or changed by one party.
