@@ -59,9 +59,14 @@ _CONTEXT_BEFORE, _CONTEXT_AFTER = 150, 40
 # numbers are slow to look for, so they are only looked for around a separator with a number behind it
 SEPARATOR_RE = re.compile(rf"(?:to|\:|/|for)[\s-]*(?=[\d.]|{_NUMBER_WORDS})", re.IGNORECASE)
 _MAX_NUMBER_LENGTH = 100
+_OWN_RATIO_PTN_RE = RATIO_PTN_RE
 
 
 def _find_ratios(text: str) -> Generator[re.Match]:
+    if RATIO_PTN_RE is not _OWN_RATIO_PTN_RE:
+        # replaced by the user, perhaps with separators SEPARATOR_RE doesn't know
+        yield from RATIO_PTN_RE.finditer(text)
+        return
     position = 0
     for separator in SEPARATOR_RE.finditer(text):
         start = max(position, separator.start() - _MAX_NUMBER_LENGTH)

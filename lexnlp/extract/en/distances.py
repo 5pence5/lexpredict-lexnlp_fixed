@@ -68,9 +68,14 @@ DISTANCE_PTN_RE = re.compile(DISTANCE_PTN, re.IGNORECASE | re.MULTILINE | re.DOT
 # numbers are slow to look for, so they are only looked for where a unit follows
 UNIT_RE = re.compile(rf"(?<![^\W\d_])(?:{_UNIT_PTN})(?!\w)", re.IGNORECASE)
 _MAX_NUMBER_LENGTH = 150
+_OWN_DISTANCE_PTN_RE = DISTANCE_PTN_RE
 
 
 def _find_distances(text: str) -> Generator[re.Match]:
+    if DISTANCE_PTN_RE is not _OWN_DISTANCE_PTN_RE:
+        # replaced by the user to add units, which UNIT_RE doesn't know
+        yield from DISTANCE_PTN_RE.finditer(text)
+        return
     position = 0
     for unit in UNIT_RE.finditer(text):
         start = max(position, unit.start() - _MAX_NUMBER_LENGTH)

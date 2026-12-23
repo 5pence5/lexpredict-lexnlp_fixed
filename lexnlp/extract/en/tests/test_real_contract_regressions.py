@@ -6,7 +6,9 @@ The sentences are invented; only their shape is taken from the contracts.
 import time
 
 import pytest
+import regex as re
 
+from lexnlp.extract.en import distances
 from lexnlp.extract.en.acts import get_act_list
 from lexnlp.extract.en.copyright import get_copyright_annotations, get_copyright_list
 from lexnlp.extract.en.distances import get_distance_annotations, get_distance_list
@@ -83,6 +85,13 @@ def test_trademarks(text, expected):
 def test_distances(text, expected):
     assert get_distance_list(text, return_sources=True) == expected
     assert [text[slice(*a.coords)].lower() for a in get_distance_annotations(text)] == [e[2] for e in expected]
+
+
+def test_units_can_be_added(monkeypatch):
+    monkeypatch.setitem(distances.DISTANCE_TOKEN_MAP, "furlongs", "furlong")
+    pattern = distances.DISTANCE_PTN.replace("(?P<unit>", "(?P<unit>furlongs|")
+    monkeypatch.setattr(distances, "DISTANCE_PTN_RE", re.compile(pattern, re.IGNORECASE | re.VERBOSE))
+    assert get_distance_list("3 furlongs or 5 miles") == [(3, "furlong"), (5, "mile")]
 
 
 @pytest.mark.parametrize(
