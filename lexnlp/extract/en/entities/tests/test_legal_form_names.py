@@ -1,8 +1,12 @@
 """Company names which are read backwards from their legal form."""
 
+import time
+
 import pytest
 
-from lexnlp.extract.en.entities.nltk_maxent import get_company_annotations
+from lexnlp.config.en.company_types import COMPANY_TYPES
+from lexnlp.extract.en.entities.legal_form_names import compile_legal_forms, find_legal_form_names
+from lexnlp.extract.en.entities.nltk_maxent import get_companies, get_company_annotations
 
 
 def _companies(text: str) -> list[tuple[str, str]]:
@@ -85,3 +89,15 @@ def test_coordinates_cover_the_name_and_its_form():
 def test_abbreviated_name():
     (ant,) = get_company_annotations("AMERICAN GAP LLC (ARG), a Michigan company")
     assert ant.name_abbr == "ARG"
+
+
+def test_source_is_the_name_in_the_text():
+    text = "We met. The deal is between Acme  Holdings, Inc. and others. It ended."
+    assert list(get_companies(text, return_source=True)) == [("Acme Holdings", "Inc", "Acme  Holdings, Inc.")]
+
+
+def test_long_text_is_read_in_linear_time():
+    text = "This agreement binds Acme Holdings, Inc. and its lenders.\n" * 20_000
+    start = time.perf_counter()
+    assert sum(1 for _ in find_legal_form_names(text, compile_legal_forms(COMPANY_TYPES))) == 20_000
+    assert time.perf_counter() - start < 30

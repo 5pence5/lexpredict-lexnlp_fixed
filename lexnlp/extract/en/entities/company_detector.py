@@ -252,7 +252,7 @@ class CompanyDetector:
                 ant.description = description[0].strip(string.punctuation + string.whitespace) or None
             if (ant.description or "").lower() == "company" and re.search(r"(?:&|and) company", item.name, re.I):
                 ant.description = None
-            ant.text = text
+            ant.text = text[item.start : item.end]
             yield ant
 
     def _get_noun_phrase_companies(self, text: str, strict: bool, use_gnp: bool) -> Generator[CompanyAnnotation]:

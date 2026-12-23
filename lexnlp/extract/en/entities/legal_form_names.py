@@ -96,6 +96,8 @@ _ABBR_NAME_RE = re.compile(r"\s*\((?P<abbr>[A-Z0-9&]{2,})\)")
 #: A shorter line is a line of its own (a heading or a signature block), not a wrapped paragraph.
 MIN_WRAPPED_LINE_LENGTH = 45
 MAX_NAME_WORDS = 14
+#: How far to look at the text after a legal form.
+LOOKAHEAD = 100
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,7 +127,7 @@ def _is_real_form(text: str, start: int, end: int, legal_forms: re.Pattern) -> b
         return False
     if not form[0].isupper() and form.lower() not in LOWER_CASE_FORMS:
         return False
-    rest = text[end:]
+    rest = text[end : end + LOOKAHEAD]
     # "Apollo Capital Management GP, LLC": the last form ends the name
     if legal_forms.match(text, end + len(rest) - len(rest.lstrip(" \t\r\n\xa0,"))):
         return False
@@ -134,7 +136,7 @@ def _is_real_form(text: str, start: int, end: int, legal_forms: re.Pattern) -> b
         spellings
         and form.lower() != "co"
         and re.match(r"[ \t]+(?:\p{Lu}|&)", rest)
-        and not text[:start].endswith((", ", ". "))
+        and text[max(0, start - 2) : start] not in (", ", ". ")
     ):
         return False
     # "Boulder, CO 80301"
@@ -212,9 +214,17 @@ def _drop_first_party(text: str, words: list[re.Match], form_start: int) -> list
         if index and word.group().lower() == "and" and index + 1 < len(words):
             before = text[words[0].start() : word.start()].rstrip()
             lead = text[max(0, words[0].start() - 12) : words[0].start()].lower().split()
-            is_pair = bool(lead) and lead[-1] == "between" and not re.match(r"\S*[\s,]+and\b", text[form_start:])
+            is_pair = (
+                bool(lead)
+                and lead[-1] == "between"
+                and not re.match(r"\S*[\s,]+and\b", text[form_start : form_start + LOOKAHEAD])
+            )
             # "Singapore, Singapore and Ability Industries Ltd"
-            is_list_end = index == 1 and len(words) > 3 and text[: words[0].start()].rstrip().endswith(",")
+            is_list_end = (
+                index == 1
+                and len(words) > 3
+                and text[max(0, words[0].start() - 12) : words[0].start()].rstrip().endswith(",")
+            )
             # "Fox and Vodafone Group Services Limited", where "Fox" is a defined term
             is_defined = re.search(rf"[\"“]\s*(?:the\s+)?{re.escape(before)}\s*,?[\"”]", text, re.IGNORECASE)
             if is_pair or is_list_end or is_defined or _INITIALED_PERSON_RE.search(before):
