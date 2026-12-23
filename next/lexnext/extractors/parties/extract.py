@@ -214,16 +214,33 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     ``title`` is the contract's title when it is known from elsewhere. It only
     helps to work out what each party does when the contract gives no role.
     """
-    text = _WRAP.sub(
+    text = prepare(text)
+    return complete(text, find_drafts(text), title=title)
+
+
+def prepare(text: str) -> str:
+    """Return the text as the rules read it. Every character keeps its place."""
+    return _WRAP.sub(
         lambda m: m[0].replace("\n", " ", m[0].count("\n") - 1), text.translate(_PRINT)
     )
+
+
+def find_drafts(text: str) -> list[Draft]:
+    """Find the parties with rules alone, in a text that :func:`prepare` returned."""
     if _NO_CONTRACT.search(text, 0, 700):
-        return PartyResult(())
+        return []
     drafts = tidy(text, _find_drafts(text))
     if not drafts:
-        return PartyResult(())
+        return []
     drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])
     _add_unnamed(text, drafts)
+    return drafts
+
+
+def complete(text: str, drafts: list[Draft], *, title: str | None = None) -> PartyResult:
+    """Turn a list of parties into full records, with every mention of them."""
+    if not drafts:
+        return PartyResult(())
     settle_labels(text, drafts)
     add_defined_names(text, drafts)
     add_common_names(text, drafts)
