@@ -228,6 +228,16 @@ def test_due_dates_keep_their_doubts_and_the_next_repeat() -> None:
     assert (repeated["date"], repeated["repeats"]) == ("2026-02-28", True)
 
 
+@pytest.mark.parametrize(("fields", "usable"), [("due", False), ("certain missing_code", True)])
+def test_an_older_core_leaves_the_dates_to_the_page(
+    monkeypatch: pytest.MonkeyPatch, fields: str, usable: bool
+) -> None:
+    entry = type("TimelineEntry", (), {"__annotations__": dict.fromkeys(fields.split(), str)})
+    module = SimpleNamespace(TimelineEntry=entry, timeline=lambda *_, **__: ())
+    monkeypatch.setattr(dates.importlib, "import_module", lambda _: module)
+    assert (dates.core_timeline() is not None) is usable
+
+
 def test_the_server_works_out_dates() -> None:
     def timeline(*given: str) -> dict[str, Any]:
         return {"timeline": list(given)}

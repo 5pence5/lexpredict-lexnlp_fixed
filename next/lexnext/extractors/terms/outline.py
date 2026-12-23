@@ -18,31 +18,47 @@ from dataclasses import dataclass, field
 from itertools import pairwise, zip_longest
 from typing import Any, Literal
 
-from .labels import letters, number, readings
-from .mentions import ATTACHMENTS, NOT_IDS, Mention, split_label
+from .labels import ORDINALS, letters, number, readings
+from .mentions import ATTACHMENTS, NOT_IDS, Mention, page_footers, split_label
 from .model import Clause, ClauseKind, Range
 
 _ATTACHMENT = re.compile(
     r"(?<![\w-])(?P<word>EXHIBIT|SCHEDULE|ANNEX(?:URE)?|APPENDIX|ATTACHMENT|ADDENDUM"
     r"|Exhibit|Schedule|Annex(?:ure)?|Appendix|Attachment|Addendum)"
     r"(?:[ \t\xa0]+(?:(?i:No\.?"
-    r"|Number)[ \t]*)?[\"“'‘]?(?P<id>\d{1,3}(?:[.-]\d{1,3})*[A-Z]?(?:\([a-z0-9]{1,3}\))*"
+    r"|Number)[ \t]*)?[\"“'‘]?(?P<id>\d{1,3}(?:[.-]\d{1,3})*[A-Za-z]?(?:\([a-z0-9]{1,3}\))*"
     r"|[IVX]{1,5}(?!\w)"
     r"|[A-Z]{1,2}(?:[.-]?\d{1,3})*(?:-[A-Z])?|(?i:one|two|three|four|five|six|seven|eight|nine"
     r"|ten))[\"”'’]?(?![\w]))?"
+)
+# "The First Schedule to the Mortgage" and "THE SCHEDULE" as titles
+_ORDINAL_TITLE = re.compile(
+    rf"^[ \t\xa0]*(?:(?:the[ \t\xa0]+)?(?P<id>{'|'.join(ORDINALS)})|the)[ \t\xa0]+"
+    r"(?P<word>schedule|appendix)\b",
+    re.MULTILINE | re.IGNORECASE,
 )
 _PART = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?P<word>PART|Part)[ \t\xa0]+(?P<id>[A-Z]|\d{1,2}"
     r"|[IVX]{1,5})(?!\w)(?![.,;] ?[a-z])"
 )
 _NAMED = re.compile(
-    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
+    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|SEC\.|Sec\.|CLAUSE|Clause)[ \t\xa0]+"
     r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
     r"|eight|nine|ten|eleven|twelve|thirteen"
     r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))[.:]?(?![\w(])"
 )
+# "Section A - Obligations of the Secretary", as in forms of the US government
+_LETTERED_SECTION = re.compile(
+    r"^[ \t\xa0]*(?P<head>(?:SECTION|Section)[ \t\xa0]+(?P<id>[A-Z]))[.:]?"
+    r"(?=[ \t\xa0]*(?:[-–—:][ \t\xa0]*|(?<=[.:])[ \t\xa0]*)[A-Z]|[ \t\xa0]*\r?$)",
+    re.MULTILINE,
+)
 _DECIMAL = re.compile(
     r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
+)
+_ROMAN_TITLE = re.compile(
+    r"(?:^|(?<=\n)|(?<=[ \xa0]{2}))(?P<id>[IVXL]{1,7})\.(?=[ \t\xa0]+[A-Z][^\n.]{2,120}?\s"
+    r"(?P<next>\d{1,2})\.\d{1,2}\b)"
 )
 _BRACKET = re.compile(
     r"(?<![\w)(])\((?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
@@ -58,8 +74,13 @@ _INLINE_LETTER = re.compile(
 )
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)[.)]?"
     r"(?=[ \t\xa0]+[A-Z\"“(\[])"
+)
+# Where the recitals end
+AGREED = re.compile(
+    r"\bnow,?\s+therefore\b|\b(?:hereby|mutually)\s+(?:covenant\s+and\s+)?agree\s+as\s+follows",
+    re.IGNORECASE,
 )
 _SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
 _CITED = re.compile(
@@ -68,6 +89,11 @@ _CITED = re.compile(
     r"|see|as|this|under|in|of|to|and|or|by|with|than|from|page|for|is|are|at|per|through)\.?"
     r"|[-–—&§$£€])\s*$",
     re.IGNORECASE,
+)
+# "on the terms set out at", then a page break, "Schedule 1"
+_SENTENCE_GOES_ON = re.compile(
+    r"\b(?:set out|specified|described|contained|listed|included|recorded)"
+    r"\s+(?:at|in|under|on)\s+\Z"
 )
 _STOPS = frozenset('.;:!?)]"”’*_|')
 _FILING = re.compile(r"\s*(?:\d+\s+)?(?:EX(?:HIBIT)?[-. ]*)", re.IGNORECASE)
@@ -97,6 +123,7 @@ class _Mark:
     line: bool = False  # first thing on its line
     loud: bool = False  # followed by a title in capitals
     word: str = ""
+    own: bool = False  # starts a line after a finished sentence
     weak: bool = False  # nothing before it ends a sentence, as in "2. GRANT OF RIGHTS 2.1 The"
 
 
@@ -118,7 +145,39 @@ def _line_start(text: str, pos: int) -> bool:
     i = pos - 1
     while i >= 0 and text[i] in " \t\xa0":
         i -= 1
-    return i < 0 or text[i] in "\n\r\f"
+    if i < 0 or text[i] in "\n\r\f":
+        return True
+    return i >= 7 and text[i] in "-_=*" and len(set(text[i - 7 : i + 1])) == 1  # a ruled line
+
+
+def _after_lead(text: str, m: re.Match[str]) -> bool:
+    """Whether a few words of the title stand before it, as in "THIS IS SCHEDULE A TO THE"."""
+    if m["id"] is None:
+        return False
+    line = max(text.rfind("\n", max(0, m.start() - 60), m.start()) + 1, 0)
+    lead = text[line : m.start()]
+    if (
+        not 3 < len(lead) < 50
+        or (line == 0 and m.start() > 50)
+        or not (line == 0 or _blank_line(text, line))
+        or not re.match(r"[ \t]*(?:[A-Z(–—-]|\r?\n|$)", text[m.end() : m.end() + 6])
+    ):
+        return False
+    return (
+        re.fullmatch(r"\s*(?i:this\s+is)\s+", lead) is not None
+        or (m["word"].isupper() and re.search(r"\b(?:19|20)\d\d\s+$", lead) is not None)
+        or re.fullmatch(r"\s*[A-Z][^.;:]*[\s.]?[-–—]\s*", lead) is not None
+        # "Call-Off Schedule 14 (Performance Levels)", the title of the whole document
+        or (m.start() < 200 and re.fullmatch(r"\s*(?:[A-Z][\w-]*\s+){1,4}", lead) is not None)
+    )
+
+
+def _over_part(text: str, pos: int) -> bool:
+    """Whether "PART I" is the next line, so that what stands here is a title."""
+    return (
+        re.match(r"[ \t]*\n\s*(?:PART|Part)[ \t]+(?:[A-Z]|[IVX]+|\d)\b", text[pos : pos + 40])
+        is not None
+    )
 
 
 def _after_page_number(text: str, m: re.Match[str]) -> bool:
@@ -175,6 +234,7 @@ class _Collector:
         self._attachments()
         self._parts()
         self._named()
+        self._romans()
         self._decimals()
         self._brackets()
         self._letters()
@@ -198,17 +258,39 @@ class _Collector:
 
     def _attachments(self) -> None:
         text = self.text
+        footers = page_footers(text)
+        lines: dict[str, list[int]] = {}
         for m in _ATTACHMENT.finditer(text):
+            if m["id"] and _line_start(text, m.start()):
+                title = re.findall(r"\w+", text[m.start() : m.start() + 120].split("\n", 1)[0])
+                lines.setdefault(" ".join(title).lower(), []).append(m.start())
+        # The same title on three pages or more is their header.
+        again = {at for same in lines.values() if len(same) > 2 for at in same[1:]}
+        for m in _ATTACHMENT.finditer(text):
+            if m.start() in again:
+                continue
             if (
                 re.search(r"\b(?:hereto|attached) as\s*$", text[max(0, m.start() - 20) : m.start()])
                 or m["id"] in NOT_IDS
             ):
                 continue
-            line = _line_start(text, m.start()) or _after_page_number(text, m)
+            if m.start() in footers:
+                continue
+            boxed = text[max(0, m.start() - 1) : m.start()] == "[" and _line_start(
+                text, m.start() - 1
+            )  # "[Appendix 1]" in a form
+            sure = (
+                boxed
+                or _after_lead(text, m)
+                or (
+                    m["id"] is not None and _over_part(text, m.end()) and not self._cited(m.start())
+                )
+            )
+            line = sure or _line_start(text, m.start()) or _after_page_number(text, m)
             upper = m["word"].isupper()
             rest = text[m.end() : m.end() + 60]
             if m["id"] is None:
-                eol = re.match(r"[ \t\xa0]*(?:\r?\n|$)", rest)
+                eol = re.match(r"[ \t\xa0]*(?:\r?\n|$|:[ \t]*[A-Z]{2})", rest)
                 if not (line and eol and upper) or m["word"] not in {
                     "SCHEDULE",
                     "APPENDIX",
@@ -217,7 +299,9 @@ class _Collector:
                     "ADDENDUM",
                 }:
                     continue
-            elif self._cited(m.start()):
+            elif self._cited(m.start()) or (
+                not upper and _SENTENCE_GOES_ON.search(text, max(0, m.start() - 24), m.start())
+            ):
                 continue
             elif line:
                 if re.match(
@@ -228,6 +312,7 @@ class _Collector:
                     continue
                 if (
                     not upper
+                    and not sure
                     and _before(text, m.start()) not in _STOPS | {""}
                     and not _after_page_number(text, m)
                     and not _blank_line(text, m.start())
@@ -251,6 +336,36 @@ class _Collector:
                     m[0],
                     line=line,
                     word=m["word"].lower().removesuffix("ure"),
+                )
+            )
+
+        # "Schedule 1 list of borrowers" is only a caption when "Schedule 1: ..." comes later.
+        titled = {
+            k.text.lower()
+            for k in self.marks
+            if re.match(r"[ \t\xa0]*(?:[:–—-]|\r?\n|$)", text[k.end : k.end + 8])
+        }
+        self.marks = [
+            k
+            for k in self.marks
+            if k.text.lower() not in titled
+            or not re.match(r"[ \t\xa0]+[a-z]{3}", text[k.end : k.end + 8])
+        ]
+        for m in _ORDINAL_TITLE.finditer(text):
+            if not _titles_page(text, m):
+                continue
+            word = m["word"].lower().removesuffix("ure")
+            ident = str(ORDINALS[m["id"].lower()]) if m["id"] else ""
+            self.marks = [k for k in self.marks if not m.start() <= k.start < m.end()]
+            label = f"{word.capitalize()} {ident}".strip()
+            self.marks.append(
+                _Mark(
+                    m.start("id" if ident else "word"),
+                    m.end(),
+                    "attachment",
+                    label,
+                    line=True,
+                    word=word,
                 )
             )
 
@@ -288,6 +403,10 @@ class _Collector:
                 prior in _STOPS
                 or prior == ""
                 or word.isupper()
+                or (
+                    len(value) > 1
+                    and re.search(r"[A-Z]{3}\s+$", text[max(0, m.start() - 6) : m.start()])
+                )
                 or (line and (_blank_line(text, m.start()) or _under_title(text, m.start())))
             ):
                 continue
@@ -306,6 +425,52 @@ class _Collector:
                 )
             )
 
+    def _romans(self) -> None:
+        """Find "III. License   3.00 The Company", where 3.00 shows that this is Article III."""
+        if any(m.kind == "article" for m in self.marks):
+            return
+        if lettered := self._lettered_sections():
+            self.marks += lettered
+            return
+        found = []
+        for m in _ROMAN_TITLE.finditer(self.text):
+            value = number(m["id"])
+            if value is not None and value[0] == int(m["next"]) and not self._cited(m.start("id")):
+                found.append(
+                    _Mark(
+                        *(m.start("id"), m.end("id") + 1, "article", m["id"], value),
+                        line=True,
+                        word="article",
+                    )
+                )
+        self.marks += found if len(found) >= 3 else self._roman_heads()
+
+    def _lettered_sections(self) -> list[_Mark]:
+        found: list[_Mark] = []
+        for m in _LETTERED_SECTION.finditer(self.text):
+            value = ord(m["id"]) - 64
+            if value == len(found) + 1 and not self._cited(m.start("head")):
+                span = m.span("head")
+                found.append(_Mark(*span, "article", m["head"], (value,), line=True, word="letter"))
+        return found if len(found) > 1 else []
+
+    def _roman_heads(self) -> list[_Mark]:
+        """Find the "I.", "II.", "III." of an outline whose next level is "A.", "B."."""
+        text = self.text
+        lines = [m for m in _LETTERED.finditer(text) if m["close"] == "."]
+        heads: list[re.Match[str]] = []
+        for m in lines:
+            if number(m["id"]) == (len(heads) + 1,) and m["id"].isupper():
+                heads.append(m)
+        firsts = [m.start() for m in lines if m["id"] == "A"]
+        inside = sum(any(a.start() < at < b.start() for at in firsts) for a, b in pairwise(heads))
+        if len(heads) < 3 or inside < 2:
+            return []
+        return [
+            _Mark(m.start("id"), m.end(), "article", m["id"], number(m["id"]) or (), line=True)
+            for m in heads
+        ]
+
     def _decimals(self) -> None:
         text = self.text
         named = {m.end for m in self.marks if m.kind in {"article", "decimal"}} | {
@@ -317,7 +482,7 @@ class _Collector:
             line = _line_start(text, m.start())
             weak = False
             value = number(m["id"]) or (0,)
-            if len(value) > 1 and m["close"]:
+            if len(value) > 1 and m["close"] and not line:
                 continue
             if not line:
                 strength = _inline_decimal(text, m, value)
@@ -344,6 +509,15 @@ class _Collector:
             self.marks.append(
                 _Mark(m.start(), m.end(), "decimal", m[0], value, line=line, weak=weak)
             )
+        numbers = {m.number for m in self.marks if m.kind == "decimal"}
+        for mark in self.marks:  # "5.1 2 Part of", which is 5.12 after 5.11
+            if mark.kind == "decimal" and mark.line and len(mark.number) > 1:
+                tail = re.match(r"[ \t](\d)(?=[ \t]+[A-Z])", text[mark.end : mark.end + 5])
+                if tail and mark.text[-1:].isdigit():
+                    whole = (*mark.number[:-1], int(f"{mark.number[-1]}{tail[1]}"))
+                    if (*whole[:-1], whole[-1] - 1) in numbers and whole not in numbers:
+                        mark.number, mark.end = whole, mark.end + tail.end()
+                        mark.text = ".".join(map(str, whole))
         for m in _SPACED_DOT.finditer(text):
             if not self._cited(m.start()):
                 self.marks.append(
@@ -374,7 +548,15 @@ class _Collector:
                 continue
             if options := readings(m["id"]):
                 self.marks.append(
-                    _Mark(m.start(), m.end(), "bracket", m["id"], readings=options, line=line)
+                    _Mark(
+                        m.start(),
+                        m.end(),
+                        "bracket",
+                        m["id"],
+                        readings=options,
+                        line=line,
+                        own=line and _own_line(text, m.start()),
+                    )
                 )
 
     def _inserted(self) -> None:
@@ -387,8 +569,9 @@ class _Collector:
 
     def _letters(self) -> None:
         text = self.text
+        heads = {m.start for m in self.marks if m.kind == "article"}
         for m in _LETTERED.finditer(text):
-            if self._cited(m.start("id")):
+            if self._cited(m.start("id")) or m.start("id") in heads:
                 continue
             if options := readings(m["id"]):
                 tag = [(style + m["close"], value) for style, value in options]
@@ -453,11 +636,30 @@ def _is_loud(text: str, pos: int) -> bool:
     return len(title) > 3 and sum(c.isupper() for c in title) > 0.85 * len(title)
 
 
+def _titles_page(text: str, m: re.Match[str]) -> bool:
+    """Whether "The First Schedule" is a title and not the start of a line of a sentence."""
+    if m["id"] is None and not m["word"].isupper():
+        return False
+    rest = text[m.end() : m.end() + 120].split("\n", 1)[0].strip(" \t\r\xa0")
+    return (
+        m["word"][0].isupper()
+        and _blank_line(text, m.start())
+        and (not rest or re.match(r"(?:[-–—:(\[]|[A-Z]|to the [A-Z])", rest) is not None)
+        and not rest.endswith((".", ";", ","))
+    )
+
+
 def _blank_line(text: str, pos: int) -> bool:
     return (
         bool(re.search(r"\n[ \t\xa0\r]*\n[\s]*$", text[max(0, pos - 60) : pos]))
         or not text[max(0, pos - 60) : pos].strip()
     )
+
+
+def _own_line(text: str, pos: int) -> bool:
+    """Whether a finished sentence or a title stands before this, not "; and" or "or"."""
+    before = text[max(0, pos - 160) : pos].rstrip()
+    return not re.search(r"(?:[;,]|\b(?:and|or))$", before)
 
 
 class _Builder:
@@ -474,6 +676,10 @@ class _Builder:
             if mark.kind == "decimal":
                 self.decimals.setdefault(mark.number, []).append(i)
         self.names: set[str] = set()  # of the attachments at the top
+        titled = [
+            m for m in marks if m.kind == "part" and re.match(r":\s+[A-Z]", text[m.end :][:4])
+        ]
+        self.parted = len(titled) > 1 and _blank_line(text, titled[0].start)
         self.bounds = [i for i, m in enumerate(marks) if m.kind == "attachment"]
 
     def build(self) -> _Node:
@@ -522,6 +728,7 @@ class _Builder:
             and parent is self.root
             and len(self.stack) > 1
             and self.stack[1].kind != "part"
+            and not self.parted
         ):
             return
         if mark.kind == "attachment" and parent is self.root:
@@ -586,6 +793,11 @@ class _Builder:
             if not runs or n > runs[-1].number:
                 self._push(_Node(mark, "clause", article, number=n, style="decimal"))
             return
+        if n == (1,) and mark.line and article is not None and not runs:
+            letter = next((x for x in self.stack if x.parent is article), None)
+            if letter is not None and letter.style == "A.":
+                self._push(_Node(mark, "clause", letter, number=n, style="decimal"))
+                return  # Article III, C., 1.
         if carried is not None and (_succeeds(carried.number, n) or n in {(1,), (1, 1)}):
             self._push(_Node(mark, "clause", article or box, number=n, style="decimal"))
             return
@@ -596,7 +808,9 @@ class _Builder:
                     return
                 # The first count in a container is its main numbering, whatever list came before.
                 parent = self.stack[-1] if runs or article is not None else box
-                if n == (1,) and (list_ := _open_list(runs)) is not None:
+                if AGREED.search(self.text, self.stack[-1].mark.start, mark.start):
+                    parent = box  # "Whereas: 1. ... Now, therefore: 1. ..."
+                elif n == (1,) and (list_ := _open_list(runs)) is not None:
                     parent = list_.parent or box  # the next of several lists in one place
                 self._push(_Node(mark, "clause", parent, number=n, style="decimal"))
             return
@@ -703,6 +917,15 @@ class _Builder:
         for reading, value in mark.readings:
             style = f"({reading}" if mark.kind == "bracket" else reading
             for back, node in enumerate(reversed(open_)):
+                if (
+                    mark.own
+                    and not node.mark.own
+                    and any(
+                        n.mark.own and n.style == style and n.value + 1 == value
+                        for n in open_[: len(open_) - 1 - back]
+                    )
+                ):
+                    continue  # "(b)" after "(a) ... either (a) this or (b) that."
                 if node.mark.kind == mark.kind and node.style == style:
                     if value == node.value + 1:
                         fits.append((back, node, style, value))
@@ -727,6 +950,8 @@ class _Builder:
         back, sibling, style, value = fits[0]
         if sibling is None:
             same = next((n for n in open_ if n.style == style and n.mark.kind == mark.kind), None)
+            if same is not None and same.mark.own and not mark.own and not mark.line:
+                same = None  # a list inside the sentence, lettered like the clauses around it
             parent: _Node | None = same.parent if same is not None else self.stack[-1]
         else:
             parent = sibling.parent
@@ -792,11 +1017,11 @@ def _printed(mark: _Mark) -> str:
 
 
 def _succeeds(old: tuple[int, ...], new: tuple[int, ...]) -> bool:
-    if new == (*old, 1):
+    if new in {(*old, 1), (*old, 0)}:
         return True
     for k in range(len(old)):
         up = (*old[:k], old[k] + 1)
-        if new in {up, (*up, 1)}:
+        if new in {up, (*up, 1), (*up, 0)}:
             return True
     return False
 
@@ -821,14 +1046,22 @@ def _attachment_name(mark: _Mark) -> str:
 def _drop_filing_header(text: str, marks: list[_Mark]) -> list[_Mark]:
     """Drop the "Exhibit 10.1" an agreement was filed under, as it is not inside an exhibit."""
     for mark in marks[:3]:
+        if mark.kind in {"article", "decimal"}:
+            break  # the agreement has begun
         if mark.kind == "attachment" and mark.word == "exhibit":
             before = text[: mark.start].strip()
             if len(before) < 200 and re.search(r"\d{1,2}(?:\.|-|\(|$)|[A-Z]$", mark.text):
                 name = _attachment_name(mark).lower()  # often printed again above the signatures
+                own = re.search(
+                    rf"\b(?:in|to|as|at|see|under)[ \t\xa0]+{re.escape(name)}(?![\w.-]*\w)",
+                    text[mark.end :],
+                    re.IGNORECASE,
+                )  # the agreement has an exhibit with the same name
                 return [
                     m
                     for m in marks
-                    if m.kind != "attachment" or _attachment_name(m).lower() != name
+                    if m is not mark
+                    and (own or m.kind != "attachment" or _attachment_name(m).lower() != name)
                 ]
         if mark.start > 4000:
             break
@@ -885,6 +1118,16 @@ def _contents_end(text: str, marks: list[_Mark], first: int) -> int:
     return end
 
 
+def _new_page(text: str, mark: _Mark) -> bool:
+    """Whether a page break stands just above, with at most a stamp or a header between."""
+    return bool(
+        re.search(
+            r"\n[ \t\r]*\n[ \t\r]*\n[ \t\r]*\n\s*(?:[^\n]{1,60}\n\s*)?$",
+            text[max(0, mark.start - 90) : mark.start],
+        )
+    )
+
+
 _SHORT_TEXT = re.compile(r"\S[ \t\r]*\n[ \t\r]*\n[^\n]*\w[^\n]*\.\s*\Z")
 
 
@@ -915,17 +1158,31 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
         j = i
         while j + 1 < len(where) and where[j + 1] == where[j] + 1 and gap[where[j]] < 260:
             j += 1
-        if j > i:
+        if j > i and not (i > 0 and _carries_on(text, marks, where[i - 1], where[i])):
             later = set(names[j + 1 :])
             for k in range(i, j + 1):
                 rest = text[marks[where[k]].end : marks[where[k]].start + gap[where[k]]].strip(
                     " \n\t.-–—:_*"
                 )
-                own_page = k < j and re.search(
-                    r"\n\s*\n\s*\n\s*$",
-                    text[max(0, marks[where[k]].start - 12) : marks[where[k]].start],
+                own_page = k < j and (
+                    re.search(
+                        r"\n\s*\n\s*\n\s*$",
+                        text[max(0, marks[where[k]].start - 12) : marks[where[k]].start],
+                    )
+                    or (_new_page(text, marks[where[k]]) and _new_page(text, marks[where[k + 1]]))
                 )
                 here = marks[where[k]]
+                if (
+                    j == i + 1
+                    and k == i
+                    and names[k] not in later
+                    and (marks[where[j + 1]].start if j + 1 < len(where) else len(text))
+                    > marks[where[j]].start + 600
+                    and re.search(
+                        r"\S[^\n]*\n\s*\n\s*\S", text[here.end : here.start + gap[where[k]]]
+                    )
+                ):
+                    continue  # a short one before a long one is no list
                 if names[k] not in later and _SHORT_TEXT.search(
                     text[here.end : here.start + gap[where[k]]]
                 ):
@@ -940,6 +1197,20 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
         i = j + 1
     listed += [marks[k] for k in sorted(drop)]
     return [m for k, m in enumerate(marks) if k not in drop], listed
+
+
+def _carries_on(text: str, marks: list[_Mark], a: int, b: int) -> bool:
+    """Whether attachment B, a title alone, comes right after an attached Exhibit A."""
+    one, two = (_attachment_name(marks[k]).rsplit(" ", 1) for k in (a, b))
+    if one[0] != two[0] or len(one) != 2 or len(two) != 2:
+        return False
+    if len(one[1]) == len(two[1]) == 1 and one[1].isalpha():
+        follows = ord(two[1]) - ord(one[1]) == 1
+    else:
+        x, y = number(one[1]), number(two[1])
+        follows = x is not None and y is not None and x[:-1] == y[:-1] and y[-1] - x[-1] == 1
+    body = marks[b].start - marks[a].end
+    return follows and body > 400 and _blank_line(text, marks[b].start)
 
 
 def _looks_like_contents(text: str, marks: list[_Mark]) -> bool:
@@ -1088,7 +1359,8 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
             label = mark.text
         elif node.kind == "article":
             label = full = mark.text
-            full = f"Article {mark.text.split()[-1]}"
+            word = "Section" if mark.word == "letter" else "Article"
+            full = f"{word} {mark.text.split()[-1]}"
         elif node.style == "decimal":
             label = mark.text.strip(".")
             full = label.split()[-1]
@@ -1214,7 +1486,30 @@ def outline_document(document: Any) -> Outline | None:
                 confidence=float(getattr(block, "confidence", None) or 1.0),
             )
         )
-    return Outline(clauses, titles=[(c.start, c.label_end) for c in clauses], text=text)
+    titles = [(c.start, c.label_end) for c in clauses]
+    entries = _entries(clauses)
+    return Outline(
+        [c for c in clauses if c.id not in entries],
+        [(c.full, (c.start, c.label_end)) for c in clauses if c.id in entries],
+        titles=titles,
+        text=text,
+    )
+
+
+def _entries(clauses: Sequence[Clause]) -> set[str]:
+    """Lines of a list of schedules: a title alone, and the same title comes again later."""
+    parents = {c.parent for c in clauses}
+    same: dict[str, list[Clause]] = {}
+    for c in clauses:
+        if c.kind == "attachment" and c.parent is None:
+            same.setdefault(c.full.lower(), []).append(c)
+    out: set[str] = set()
+    for group in same.values():
+        kept = max(group, key=lambda c: (c.end - c.start > 1000, c.start))
+        for c in group:
+            if c is not kept and c.id not in parents and c.end - c.start < 250:
+                out.add(c.id)
+    return out
 
 
 def _strip(text: str, start: int, end: int) -> Range | None:

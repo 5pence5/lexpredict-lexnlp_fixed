@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: MIT
+"""Tell whether a number, a time or a name in a duty is really its sum, its limit or its creditor.
+
+"The Buyer may acquire 3% of the royalty for $900,000" holds two numbers, and only
+the second is paid. Each check here looks at the words around one value. When they
+show that the value does something else in the sentence, the link is not made.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Final
+
+from .facts import Amount, Deadline, Norm, Range, Term
+
+_LEAD: Final = 90
+
+# --- amounts
+
+_FACE_VALUE: Final = re.compile(r"\b(?:par|stated|nominal|face)\s+value(?:\s+of)?\s*:?\s*$", re.I)
+_CONTRASTED: Final = re.compile(
+    r"\b(?:as\s+opposed\s+to|instead\s+of|rather\s+than|in\s+lieu\s+of)"
+    r"\s+(?:the\s+)?(?:(?:current|original|former|previous)\s+)?$",
+    re.I,
+)
+_NAMED_BY_IT: Final = re.compile(  # "10% Senior Notes", "50% survivor annuity"
+    r"\s+(?:(?:[A-Z][\w-]*\s+){0,4}(?:Notes?|Bonds?|Debentures?|Stock|Shares|Securities)\b"
+    r"|(?:joint|survivor|contingent)\b)"
+)
+_THRESHOLD: Final = re.compile(
+    r"\b(?:more|less|greater|fewer)\s+than\s+$|\bat\s+least\s+$|\bin\s+excess\s+of\s+$"
+    r"|\b(?:hold|own|represent|constitut|compris)\w*\s+(?:\w+\s+){0,3}$",
+    re.I,
+)
+_VOTES: Final = re.compile(
+    r"\s*(?:\([^()]*\)\s*)?(?:or\s+more\s+)?(?:in\s+\w+\s+)?of\s+(?:\S+\s+){0,8}?"
+    r"(?:vot(?:es?|ing)|outstanding|shares|stock|holders|members?|membership|equity|ownership"
+    r"|directors|lenders|capital)\b",
+    re.I,
+)
+_IS_TRADED: Final = re.compile(  # the share that changes hands, not its price
+    r"\b(?:purchase|acquire|buy|sell|transfer|assign|convey|redeem)\s+"
+    r"(?:(?:from|to)\s+(?:\S+\s+){1,3})?(?:(?:up\s+to|an?|the|additional|another|all\s+or)\s+){0,3}$",
+    re.I,
+)
+_FOR_A_PRICE: Final = re.compile(r"\bfor\s+(?:\S+\s+){0,6}?(?:[$€£¥]|[A-Z]{3}\s?)\d")
+_MONEY: Final = re.compile(r"[$€£¥%]|\b(?:per\s*cent|percent|dollars?|euros?|pounds?)\b", re.I)
+_OTHER_UNIT: Final = re.compile(
+    r"\b(?:miles?|kilomet(?:er|re)s?|acres?|feet|hours?|days?|months?|years?)\b", re.I
+)
+_SUM_NAME: Final = re.compile(
+    r"\b(?:fees?|prices?|amounts?|sums?|rents?|rentals?|salar(?:y|ies)|payments?|deposits?|caps?"
+    r"|rates?|compensation|bonus|premiums?|consideration|charges?|costs?|expenses?|interest"
+    r"|royalt(?:y|ies)|commissions?|retainers?|budgets?|loans?|commitments?|penalt(?:y|ies)"
+    r"|damages|value|balance|principal|allowances?|contributions?|proceeds|grants?|funding)\b",
+    re.I,
+)
+_NEAR: Final = 60
+
+
+def is_its_sum(text: str, duty: Norm, amount: Amount) -> bool:
+    """Whether an amount in the words of a duty is what is paid, charged or measured."""
+    before, after = _around(text, amount)
+    said = text[amount.start : amount.end]
+    if _FACE_VALUE.search(before) or _CONTRASTED.search(before):
+        return False
+    if _OTHER_UNIT.search(said) and not (_MONEY.search(said) or _SUM_NAME.search(said)):
+        return False
+    if amount.kind != "percent":
+        return True
+    # A percentage may already hold what it is of: "20% of the shares".
+    number = re.match(r"[^%]*?(?:%|per\s*cent)\)?", said, re.I)
+    rest = (said[number.end() :] if number else "") + after
+    if _NAMED_BY_IT.match(rest) or (_THRESHOLD.search(before) and _VOTES.match(rest)):
+        return False
+    if not _IS_TRADED.search(before):
+        return True
+    return not _FOR_A_PRICE.search(text, duty.start, duty.end)
+
+
+def is_sum_of_term(text: str, term: Term, amount: Amount) -> bool:
+    """Whether an amount in the text that defines a term is what the term stands for."""
+    if _FACE_VALUE.search(_around(text, amount)[0]):
+        return False
+    return bool(_SUM_NAME.search(term.term)) or _gap(text, term, amount.range) <= _NEAR
+
+
+# --- times
+
+_TIME_NAME: Final = re.compile(
+    r"\b(?:dates?|periods?|terms?|times?|days?|deadlines?|closing|completion|anniversary|expiry"
+    r"|expiration|maturity|years?|quarters?|months?|milestones?|commencement)\b",
+    re.I,
+)
+_A_DAY: Final = re.compile(r"\b(?:date|day|time|closing|completion|deadline)\b", re.I)
+_LASTS: Final = re.compile(r"\b(?:for|during|throughout)\b|\bcommencing\b", re.I)
+_PAST: Final = re.compile(
+    r"\b(?:who|that|which)\s+(?:is|was|were|has|had|have)\b"
+    r"(?:(?!\b(?:shall|will|must|may)\b)[^,;:]){0,80}$"
+    r"|\bas\s+(?:in\s+effect|existing|existed|determined|defined|calculated|amended"
+    r"|(?:may|shall|will)\s+be\s+(?:\w+\s+)?(?:determined|agreed))\b[^,;:)]{0,40}$"
+    r"|\bdated\s+(?:as\s+of\s+)?$|\b(?:made|entered\s+into)\s+as\s+of\s+$",
+    re.I,
+)
+_TAKES_EFFECT: Final = re.compile(
+    r"\beffective(?:\s+(?:as\s+of|as\s+from|from|on|upon))?\s*$", re.I
+)
+_EFFECTIVE_FROM: Final = re.compile(
+    r"effective\s+(?:as\s+of|as\s+from|from|on|upon|immediately|\d|[A-Z])"
+)
+_NOT_AT_ONCE: Final = re.compile(  # "the salary paid immediately prior to the sale"
+    r"\s+(?:prior|before|preceding)\b", re.I
+)
+_STARTS: Final = re.compile(r"\b(?:commenc|begin|start)\w*(?:\s+(?:on|from|as\s+of))?\s*$", re.I)
+
+
+def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
+    """Whether a time in the words of a duty limits the duty, and not something it mentions."""
+    before, after = _around(text, deadline)
+    said = text[deadline.start : deadline.end].strip()
+    lead = before[-(max(0, deadline.start - duty.start)) :] if deadline.start > duty.start else ""
+    if _PAST.search(lead):
+        return False
+    if lead.strip() and (_TAKES_EFFECT.search(lead) or _EFFECTIVE_FROM.match(said)):
+        return False  # when a change takes effect is not when somebody must act
+    return not (said.lower() == "immediately" and _NOT_AT_ONCE.match(after))
+
+
+def is_time_of_term(text: str, term: Term, deadline: Deadline) -> bool:
+    """Whether a time in the text that defines a term is what the term stands for.
+
+    "This Guarantee" is defined next to a date, but "under this Guarantee" is no deadline.
+    """
+    if not _TIME_NAME.search(term.term):
+        return False
+    if not _A_DAY.search(term.term) and _STARTS.search(_around(text, deadline)[0]):
+        return False  # the first day of a period is not when it runs out
+    said = text[deadline.start : deadline.end]
+    if _A_DAY.search(term.term) and deadline.value is not None and _LASTS.search(said):
+        return False  # "three years commencing 1 May (the “Start Date”)"
+    return _gap(text, term, deadline.range) <= _NEAR
+
+
+def nearest_time(text: str, term: Term, found: list[Deadline]) -> list[Deadline]:
+    """Keep the date that stands next to a name such as "Effective Date", where several do."""
+    if len(found) < 2 or not _A_DAY.search(term.term):
+        return found
+    return [min(found, key=lambda d: _gap(text, term, d.range))]
+
+
+# --- the other party
+
+_AGAINST: Final = re.compile(
+    r"\b(?:against|from|upon|remove|evict|dismiss|sue|terminate|require|request|charge|bill"
+    r"|invoice|oblige|compel|instruct|direct)\s+(?:the\s+|such\s+|any\s+|each\s+)?$",
+    re.I,
+)
+
+
+def is_used_against(text: str, duty: Norm, party: Range) -> bool:
+    """Whether a right works against a party: "may recover the cost from the Tenant"."""
+    if duty.kind not in {"right", "permission"}:
+        return False
+    return bool(_AGAINST.search(text[max(0, party[0] - _LEAD) : party[0]]))
+
+
+# --- shared
+
+
+def _around(text: str, fact: Amount | Deadline) -> tuple[str, str]:
+    return text[max(0, fact.start - _LEAD) : fact.start], text[fact.end : fact.end + _LEAD]
+
+
+def _gap(text: str, term: Term, place: Range) -> int:
+    """Return how far a value stands from the name that a text defines."""
+    names = [
+        (m.start() + term.start, m.end() + term.start)
+        for m in re.finditer(re.escape(term.term), text[term.start : term.end])
+    ]
+    if not names:
+        return 0  # the name is written in another way, so nothing speaks against it
+    return min(max(start - place[1], place[0] - end, 0) for start, end in names)
