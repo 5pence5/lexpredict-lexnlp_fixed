@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import threading
+from dataclasses import replace
 from types import SimpleNamespace
 from typing import Any
 
@@ -14,7 +15,7 @@ pytest.importorskip("pypdfium2")
 cv2 = pytest.importorskip("cv2")
 np = pytest.importorskip("numpy")
 
-from lexnext.readers.pdf import OcrWord, RapidOcr, read_pdf  # noqa: E402
+from lexnext.readers.pdf import OcrWord, RapidOcr, read_pdf, reading_risk  # noqa: E402
 from lexnext.readers.pdf._bent import flatten  # noqa: E402
 from lexnext.readers.pdf.ocr import _bend  # noqa: E402
 
@@ -166,3 +167,61 @@ def test_number_that_was_passed_over_is_read() -> None:
     left, right = words[1].corners[0][0], words[1].corners[1][0]
     assert 60 < left < 100
     assert 130 < right < 180
+
+
+def test_doubtful_words_are_marked() -> None:
+    class Unsure(FakeEngine):
+        def read(self, picture: Any) -> list[OcrWord]:
+            words = super().read(picture)
+            return [replace(w, confidence=0.6) if w.text == "thirty" else w for w in words]
+
+    doc = read_pdf(pdf(PAGE), ocr="always", engine=Unsure(*LINES))
+    marked = [a for a in doc.annotations if a.kind == "reading.doubtful"]
+    assert [doc.text[a.start : a.end] for a in marked] == ["thirty"]
+    at = doc.text.index("thirty")
+    risk, sure = reading_risk(doc, at, at + 11), reading_risk(doc, at + 7, at + 11)
+    assert risk is not None
+    assert sure is not None
+    assert risk > 0.3 > sure > 0
+    assert reading_risk(read_pdf(pdf(PAGE)), 0, 20) is None
+
+
+ROWS = (
+    ("SL1", "Priority one incidents fixed", "95%", "5%"),
+    ("SL2", "Calls answered in time", "90%", "2%"),
+    ("SL3", "Portal is available", "99%", "4%"),
+    ("SL4", "Monthly report delivered", "98%", "1%"),
+)
+
+
+def _table_lines(top: float, head: tuple[tuple[float, str], ...]) -> list[tuple[float, float, str]]:
+    lines = [(x, top, word) for x, word in head]
+    for index, row in enumerate(ROWS, 1):
+        lines += [(x, top + 16 * index, c) for x, c in zip((72, 110, 300, 360), row, strict=True)]
+    return lines
+
+
+def _rows_read(lines: list[tuple[float, float, str]]) -> list[list[str]]:
+    page = "".join(text(x, y, t) for x, y, t in lines)
+    doc = read_pdf(pdf(page), ocr="always", engine=FakeEngine(*lines))
+    (table,) = [b for b in doc.blocks if b.kind == "table"]
+    return [
+        [doc.text[c.start : c.end].strip() for c in doc.children(row.id)]
+        for row in doc.children(table.id)
+    ]
+
+
+def test_table_without_rules_in_a_scan() -> None:
+    head = ((72, "Ref"), (110, "Service level"), (300, "Target"), (360, "Credit"))
+    rows = _rows_read([*LINES, *_table_lines(240, head)])
+    assert rows == [["Ref", "Service level", "Target", "Credit"], *map(list, ROWS)]
+
+
+def test_misread_line_numbers_stay_out_of_a_table() -> None:
+    head = ((72, "Ref"), (110, "Service level"), (300, "Target"), (360, "Credit"))
+    wrapped = ("The Contractor shall meet the levels", "that are set out in the table below.")
+    prose = [(72, 100 + 16 * i, wrapped[i % 2]) for i in range(6)]
+    lines = [*prose, *_table_lines(196, head)]
+    seen = ["1", "2", "3", "4", "11", "6", "7", "14", "9", "10", "11"]  # 5 and 8 are misread
+    lines += [(50, 100 + 16 * i, n) for i, n in enumerate(seen)]
+    assert [r[0] for r in _rows_read(lines)] == ["Ref", "SL1", "SL2", "SL3", "SL4"]

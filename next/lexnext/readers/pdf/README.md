@@ -25,6 +25,27 @@ for e in result:
 - **Scans.** Pages without text that can be trusted are read from their picture. Slanted and sideways pages are put straight first. Each word then also has a confidence.
 - **Honesty.** What was left out or is in doubt is listed in `doc.issues`.
 
+## Doubtful readings
+
+```python
+from lexnext.readers.pdf import reading_risk
+
+for e in result:
+    print(e.text, e.confidence, reading_risk(doc, e.start, e.end))
+```
+
+`reading_risk` gives the chance that a scan was read wrongly somewhere in that text, or `None` for digital pages. It was measured on pages made to look like poor scans and bad faxes. Words with a risk of 0.19 or more also carry the annotation `reading.doubtful`.
+
+What reading errors cost, on 65 such pages and with the amounts and dates of the digital originals as the right answers:
+
+| | Poor scan | Bad fax, about 110 dots per inch |
+|---|---|---|
+| Amounts of money found | 98% | 47% |
+| Dates found | 100% | 47% |
+| Percentages found | 95% | 64% |
+
+A dollar or pound sign read as a digit is the worst kind: `$18,644.04` became `518,644.04` on a fax. Of the 22 wrong amounts, 17 had a word marked as doubtful, against 35 of the 156 right ones.
+
 ## What to install
 
 | For | Packages |
@@ -69,6 +90,7 @@ The memory limit works on Linux only.
 | `pdf.picture_not_read` | A large picture stands beside the text of a page, and was not read |
 | `pdf.ocr_missing`, `pdf.old_text_layer` | A page is a scan and could not be read from its picture. In the second case the text that the file itself has was used, often left there by an earlier OCR |
 | `pdf.poor_scan`, `pdf.doubtful_words`, `pdf.unread_marks` | A page, some words or some marks could not be read well |
+| `pdf.page_flattened` | The paper was bent, and the lines were made straight before reading |
 | `pdf.page_turned` | A page was sideways or upside down |
 | `pdf.page_damaged` | A page could not be opened. The others were read |
 | `pdf.unshown_field` | A form field has a value that the page does not show |
@@ -118,8 +140,11 @@ Read these with care:
 
 - One wrong decision about nesting near the start of a contract can give many later clauses the wrong full number. The printed number stays right.
 - Lists of definitions in two columns are kept as paragraphs, not as tables, also when they have rules.
-- Tables without rules in scans are often read as paragraphs.
-- Faint, bent typescripts lose text. `pdf.unread_marks` says so when it is noticed.
+- Tables without rules in scans are found from how their columns line up. On 75 generated scans, which were
+  also used to tune this, 99% of cells came out right. No real contract with labelled tables of this kind has been tried.
+  Two-column lists of definitions may be read either as a table or as paragraphs.
+- Bad faxes: broken letters are misread, and cleaning up the picture did not help. See "Doubtful readings".
+  `pdf.unread_marks` says when ink was left unread.
 - Handwriting is not read reliably, and signatures are not recognised as such.
 - Titles that stand alone, such as those on a cover page, are the least certain part.
 - Text turned by 90 degrees on an upright page goes to the end as a `stamp`, even if it is the head of a table column.

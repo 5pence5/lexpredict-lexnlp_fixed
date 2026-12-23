@@ -230,7 +230,8 @@ def _line_numbers(page: Page) -> list[Word]:
         values = [int(w.text) for w in near]
         steps = [b - a for a, b in pairwise(values)]
         usual = middle(steps)
-        if usual not in {1, 5, 10} or sum(s == usual for s in steps) < 0.85 * len(steps):
+        steady = usual in {1, 5, 10} and sum(s == usual for s in steps) >= 0.85 * len(steps)
+        if not steady and not (page.source == "ocr" and _count_the_lines(near)):
             continue
         rest = [w for w in page.words if w not in near]
         if not rest:
@@ -254,6 +255,15 @@ def _line_numbers(page: Page) -> list[Word]:
         ):
             return near
     return []
+
+
+def _count_the_lines(numbers: Sequence[Word]) -> bool:
+    """Return whether half of the numbers fit their height, as when a scan misreads the others."""
+    pitch = middle([b.base - a.base for a, b in pairwise(numbers)])
+    if pitch <= 0:
+        return False
+    first = [int(w.text) - round((w.base - numbers[0].base) / pitch) for w in numbers]
+    return max(first.count(f) for f in first) >= 0.5 * len(first)
 
 
 def _beside_prose(numbers: Sequence[Word], rest: Sequence[Word]) -> bool:

@@ -15,6 +15,7 @@ from lexnext.core.model import Issue
 from ._flow import Flow, Paragraph
 from ._furniture import Furniture
 from ._page import Line, Page, Table, Word
+from .doubt import DOUBTFUL, word_risk
 
 _PREFIX_WORDS: Final = (
     "non self co pre post third long short well sub anti cross ex inter intra multi part pro "
@@ -254,11 +255,25 @@ def build(
         text,
         source_id,
         blocks=tuple(out.blocks),
-        annotations=(*out.annotations, *marks[0]),
+        annotations=(*out.annotations, *marks[0], *_doubts(out.origins)),
         origins=tuple(out.origins),
         issues=tuple(issues),
         metadata=tuple(metadata.items()),
     )
+
+
+def _doubts(origins: Sequence[Origin]) -> list[Annotation]:
+    """Mark the words that OCR may have read wrongly."""
+    found: list[Annotation] = []
+    for origin in origins:
+        rating = dict(origin.attributes).get("confidence")
+        if isinstance(rating, float) and (risk := word_risk(rating)) >= DOUBTFUL:
+            found.append(
+                Annotation(
+                    "reading.doubtful", origin.start, origin.end, attributes=(("risk", risk),)
+                )
+            )
+    return found
 
 
 def _vocabulary(flow: Flow) -> tuple[Counter[str], bool]:

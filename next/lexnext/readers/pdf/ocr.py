@@ -359,9 +359,12 @@ def _upright(picture: Picture, engine: OcrEngine) -> tuple[Picture, list[OcrWord
     """Read a picture, and turn it when it lies on its side or upside down."""
     import numpy as np  # noqa: PLC0415
 
-    words = engine.read(picture)
     turn = 0
-    if words and _is_sideways(words):
+    if _runs_down(picture):  # reading it first would take long and find nothing
+        turn = 90
+        picture = np.rot90(picture, k=-1).copy()
+    words = engine.read(picture)
+    if words and not turn and _is_sideways(words):
         turn = 90
         picture = np.rot90(picture, k=-1).copy()
         words = engine.read(picture)
@@ -371,6 +374,22 @@ def _upright(picture: Picture, engine: OcrEngine) -> tuple[Picture, list[OcrWord
         if _quality(again) * _letters(again) > _quality(words) * _letters(words):
             return other, again, turn + 180
     return picture, words, turn
+
+
+def _runs_down(picture: Picture) -> bool:
+    """Return whether the letters stand closer above each other than beside each other."""
+    import numpy as np  # noqa: PLC0415
+
+    boxes, _, _ = _marks(picture, ())
+    if len(boxes) < _FEW_LETTERS:
+        return False
+    centres = (boxes[:, :2] + boxes[:, 2:] / 2).astype(np.float32)
+    some = centres[:: max(1, len(centres) // 500)]
+    away = np.abs(some[:, None] - centres[None])
+    far = np.hypot(away[..., 0], away[..., 1])
+    far[far == 0] = np.inf
+    nearest = away[np.arange(len(some)), far.argmin(axis=1)]
+    return float((nearest[:, 1] > nearest[:, 0]).mean()) > 0.7
 
 
 def _quality(words: Sequence[OcrWord]) -> float:
@@ -427,6 +446,7 @@ def read_picture(picture: Picture, words: Sequence[OcrWord], scale: float, numbe
     for line in lines:
         page.words += _line_words(line, level, scale, number)
     page.words = [w for w in page.words if not _is_speck(w, page)]
+    page.words = _without_dots(page.words)
     _even_sizes(page.words)
     _find_bold(page.words, words, dark)
     page.words = _unglued(page.words, dark, level.inverse(), scale)
@@ -491,6 +511,18 @@ def _is_speck(word: Word, page: Page) -> bool:
     edge = 0.03 * page.width
     outside = word.x1 < edge or word.x0 > page.width - edge
     return outside or (word.confidence is not None and word.confidence < 0.35)
+
+
+def _without_dots(words: Sequence[Word]) -> list[Word]:
+    """Drop dirt that was read as a full stop. A real one touches the word before it."""
+    out: list[Word] = []
+    for index, word in enumerate(words):
+        if word.text in {".", ",", "'", "`", "\u00b7"}:
+            before = words[index - 1] if index else None
+            if before is None or not 0 <= word.x0 - before.x1 + 1 < 0.35 * word.size:
+                continue
+        out.append(word)
+    return out
 
 
 def _even_sizes(words: Sequence[Word]) -> None:
