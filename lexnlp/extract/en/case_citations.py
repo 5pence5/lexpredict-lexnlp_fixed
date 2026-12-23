@@ -19,6 +19,9 @@ The rules can't see every other source: an "id." after a book or an unusual refe
 citation before it.
 """
 
+# eyecite is optional, and the annotations below name its classes
+from __future__ import annotations
+
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
 __license__ = "https://github.com/LexPredict/lexpredict-lexnlp/blob/2.3.0/LICENSE"
