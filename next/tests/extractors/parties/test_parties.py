@@ -1,0 +1,201 @@
+# SPDX-License-Identifier: MIT
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+import lexnext
+from lexnext.extractors.parties import extract_parties
+from lexnext.extractors.parties.legal_forms import strip_form
+from lexnext.extractors.parties.names import read_name
+from lexnext.extractors.parties.places import place_code
+from lexnext.extractors.parties.plugin import PartyExtractor, PartyRecord, register
+from lexnext.testing import check_extractor, check_hostile, check_scaling
+
+_spec = importlib.util.spec_from_file_location("samples", Path(__file__).with_name("samples.py"))
+assert _spec
+assert _spec.loader
+S = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(S)
+
+
+def words(text, items):
+    return [text[i.start : i.end] for i in items]
+
+
+def test_full_record():
+    supplier, buyer = extract_parties(S.US).parties
+    assert supplier.name == "Harbor Tooling, Inc."
+    assert supplier.kind == "company"
+    assert [a.text for a in supplier.aliases if a.stated] == ["Supplier", "Harbor"]
+    assert (supplier.role, supplier.capacity, supplier.capacity_source) == (
+        "Supplier",
+        "supplier",
+        "role",
+    )
+    assert supplier.entity_type.text == "corporation"
+    assert (supplier.jurisdiction.text, supplier.jurisdiction_code) == ("Delaware", "US-DE")
+    assert supplier.address.text == "410 Mill Road, Suite 12, Dayton, OH 45402"
+    assert [(s.name, s.title) for s in supplier.signatories] == [("Dana Whitlow", "President")]
+    assert buyer.entity_type.text == "limited liability company"
+    assert buyer.address.text == "77 Pine Street, Austin, TX 78701"
+    assert [(s.name, s.title) for s in buyer.signatories] == [("Omar Reyes", "Managing Director")]
+
+
+def test_values_point_at_their_text():
+    for text in S.ALL:
+        for party in extract_parties(text).parties:
+            if party.name:
+                assert " ".join(text[party.start : party.end].split()) == party.name
+            for value in (
+                party.entity_type,
+                party.jurisdiction,
+                party.address,
+                party.registration_number,
+            ):
+                if value:
+                    assert " ".join(text[value.start : value.end].split()) == value.text
+            for alias in party.aliases:
+                assert " ".join(text[alias.start : alias.end].split()) == alias.text
+
+
+def test_united_kingdom_parties():
+    company, person = extract_parties(S.UK).parties
+    assert company.name == "NORTHGATE RAIL LIMITED"
+    assert company.jurisdiction_code == "GB-EAW"
+    assert company.registration_number.text == "01234567"
+    assert company.address.text == "8 Quay Street, Leeds, LS1 4DY"
+    assert (person.name, person.kind, person.role) == ("ISLA MACRAE", "individual", "Consultant")
+    assert person.address.text == "14 Shore Road, Oban, PA34 4AB"
+
+
+def test_letter_without_between():
+    parties = extract_parties(S.LETTER).parties
+    assert [(p.name, p.role) for p in parties] == [
+        ("Copper Vale Bancorp, Inc.", "Company"),
+        ("Copper Vale Savings Bank", "Bank"),
+        ("Larch, Moon & Co.", "Agent"),
+    ]
+
+
+def test_form_layout():
+    parties = extract_parties(S.FORM).parties
+    assert [(p.name, p.role) for p in parties] == [
+        ("Lotus Data Technology Co., Ltd.", "Party A"),
+        ("Riverstone Leasing Co., Ltd.", "Party B"),
+    ]
+
+
+def test_stacked_signatures_in_another_order():
+    sponsor, speedway = extract_parties(S.STACKED).parties
+    assert [(s.name, s.title) for s in sponsor.signatories] == [
+        ("Peter Lindqvist", "Chief Financial Officer")
+    ]
+    assert [(s.name, s.title) for s in speedway.signatories] == [("Ruth Okafor", "President")]
+    assert speedway.capacity == "sponsored_party"
+    assert speedway.capacity_source == "text"
+
+
+def test_blank_name_is_unknown_not_invented():
+    licensor, licensee = extract_parties(S.BLANK).parties
+    assert licensor.name == "Quill Software, Inc."
+    assert licensee.name is None
+    assert licensee.role == "Licensee"
+
+
+def test_joint_label_covers_its_parties():
+    result = extract_parties(S.JOINT)
+    alder, birch, cedar = result.parties
+    joint = [m for m in result.mentions if len(m.party_ids) == 2]
+    assert {S.JOINT[m.start : m.end] for m in joint} == {"Sellers"}
+    assert joint[0].party_ids == (alder.id, birch.id)
+    assert "Sellers" not in [a.text for a in cedar.aliases]
+
+
+def test_defined_terms_are_not_mentions():
+    result = extract_parties(S.US)
+    at = S.US.index("Supplier Warranty")
+    assert not any(m.start == at for m in result.mentions)
+    assert "Supplier" in words(S.US, result.mentions_of("party-1"))
+
+
+@pytest.mark.parametrize(
+    ("phrase", "word", "expected"),
+    [
+        ("Either Party may end", "Either Party", ("party-1", "party-2")),
+        ("fails to pay, the other Party", "the other Party", ("party-1",)),
+        ("provided that it remains", "it", ("party-1",)),
+        ("Buyer and its affiliates", "its", ("party-2",)),
+    ],
+)
+def test_references(phrase, word, expected):
+    at = S.US.index(phrase) + phrase.index(word)
+    found = [r for r in extract_parties(S.US).references if r.start == at]
+    assert [r.party_ids for r in found] == [expected]
+
+
+@pytest.mark.parametrize(
+    "text", ["", " ", "No contract here.", "between", "by and between (", "()"]
+)
+def test_nothing_to_find(text):
+    assert extract_parties(text).parties == ()
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("Keefe, Birch & Woods, Inc. and", "Keefe, Birch & Woods, Inc."),
+        ("Alma Laboratories, (Bermuda) Ltd., a", "Alma Laboratories, (Bermuda) Ltd."),
+        ("Fenton (USA) Inc., a California", "Fenton (USA) Inc."),
+        ("e.l.k. Beauty, Inc., a Delaware", "e.l.k. Beauty, Inc."),
+        ("iHarbor, Inc.", "iHarbor, Inc."),
+        ("John Smith and Acme, Inc.", "John Smith"),
+        ("TOWN OF ELMTON, VIRGINIA, a", "TOWN OF ELMTON, VIRGINIA"),
+        ("Platinum Arbitrage Fund I LP (", "Platinum Arbitrage Fund I LP"),
+        ("Müller Maschinen GmbH & Co. KG, a", "Müller Maschinen GmbH & Co. KG"),
+    ],
+)
+def test_names(text, name):
+    span = read_name(text, 0, len(text))
+    assert span
+    assert text[slice(*span)] == name
+
+
+def test_small_helpers():
+    assert strip_form("Acme Trading Co., Ltd.") == "Acme Trading"
+    assert strip_form("Limited") == "Limited"
+    assert place_code("State of Delaware") == "US-DE"
+    assert place_code("England and Wales") == "GB-EAW"
+    assert place_code("Atlantis") is None
+
+
+def test_plugin_through_the_engine():
+    result = lexnext.extract(S.US, locale="en-US", extractors=["parties.contract"])
+    parties = [e for e in result if e.kind == "party"]
+    assert [e.value.role for e in parties] == ["Supplier", "Buyer"]
+    assert isinstance(parties[0].value, PartyRecord)
+    assert [p.role for p in parties[0].parts][:2] == ["name", "role"]
+    assert all(e.confidence is None for e in result)
+
+
+def test_plugin_rules():
+    check_extractor(PartyExtractor(), S.ALL, "en", setup=register)
+
+
+def test_plugin_scales():
+    check_scaling(PartyExtractor(), S.US, setup=register)
+
+
+def test_plugin_survives_hostile_text():
+    extra = [
+        'between A, Inc. ("B") and ',
+        "By: /s/ A B ",
+        "the other party ",
+        "a Delaware ",
+        "Name: ",
+        'Co., ("',
+    ]
+    check_hostile(PartyExtractor(), setup=register, extra=extra)

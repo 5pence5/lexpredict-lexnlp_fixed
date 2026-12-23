@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: E501 - contract text keeps its own line lengths
+"""Contracts written for these tests. Names and people are invented."""
+
+US = """MASTER SUPPLY AGREEMENT
+
+This Master Supply Agreement (this "Agreement") is made as of May 4, 2021 (the "Effective Date") by and between
+Harbor Tooling, Inc., a Delaware corporation with its principal place of business at 410 Mill Road, Suite 12,
+Dayton, OH 45402 ("Supplier" or "Harbor"), and Bright Kettle LLC, a Texas limited liability company located at
+77 Pine Street, Austin, TX 78701 ("Buyer") (each a "Party" and together the "Parties").
+
+WHEREAS, Buyer sells kitchen goods; and
+
+NOW, THEREFORE, the Parties agree as follows:
+
+1. Supply. Supplier shall sell the Goods to Buyer. The Supplier Warranty applies. Harbor may subcontract, provided that it remains liable.
+2. Notice. Either Party may end this Agreement if the other Party breaches it. If Buyer fails to pay, the other Party may suspend delivery.
+3. Indemnity. Supplier shall indemnify Buyer and its affiliates.
+
+IN WITNESS WHEREOF, the Parties have executed this Agreement.
+
+HARBOR TOOLING, INC. BRIGHT KETTLE LLC
+
+By: /s/ Dana Whitlow By: /s/ Omar Reyes Name: Dana Whitlow Name: Omar Reyes Title: President Title: Managing Director
+"""
+
+UK = """THIS AGREEMENT is dated 3 March 2022
+
+PARTIES
+
+(1) NORTHGATE RAIL LIMITED incorporated and registered in England and Wales with company number 01234567 whose registered office is at 8 Quay Street, Leeds, LS1 4DY (the "Customer"); and
+
+(2) ISLA MACRAE of 14 Shore Road, Oban, PA34 4AB (the "Consultant").
+
+AGREED TERMS
+
+1. The Consultant shall provide the Services to the Customer.
+
+Signed by TOM ASHBY for and on behalf of NORTHGATE RAIL LIMITED
+"""
+
+LETTER = """June 1, 2020
+
+Ladies and Gentlemen:
+
+Copper Vale Bancorp, Inc., a Maryland corporation (the "Company"), and Copper Vale Savings Bank, a federal savings bank (the "Bank"), hereby confirm their agreement with Larch, Moon & Co. (the "Agent") as follows:
+
+Section 1. The Company engages the Agent.
+"""
+
+FORM = """Cooperation Agreement
+
+Party A: Lotus Data Technology Co., Ltd.
+Legal Representative: Wei Chen
+Party B: Riverstone Leasing Co., Ltd.
+Legal Representative: Li Na
+
+1. Party A shall provide the platform to Party B.
+"""
+
+STACKED = """SPONSORSHIP AGREEMENT
+
+This Agreement is entered into by and between Falcon Motors, Inc. ("Sponsor") and Lakeside Speedway, Ltd., a Florida limited partnership ("Speedway").
+
+1. Sponsor shall pay Speedway a sponsorship fee.
+
+IN WITNESS WHEREOF, the parties have signed.
+
+LAKESIDE SPEEDWAY, LTD.
+
+By: LAKESIDE HOLDINGS, INC., its General Partner
+
+By: /s/ Ruth Okafor
+Name: Ruth Okafor
+Title: President
+
+FALCON MOTORS, INC.
+
+By: /s/ Peter Lindqvist
+Name: Peter Lindqvist
+Title: Chief Financial Officer
+"""
+
+BLANK = """This License Agreement is between Quill Software, Inc., a Nevada corporation ("Licensor"), and ____________ ("Licensee").
+
+1. Licensor grants Licensee a license.
+"""
+
+JOINT = """This Agreement is made by and among Alder Foods, Inc. ("Alder"), Birch Foods, Inc. ("Birch" and together with Alder, the "Sellers") and Cedar Capital LLC ("Purchaser").
+
+1. The Sellers shall sell the Shares to Purchaser. Birch shall deliver the certificates.
+"""
+
+ALL = (US, UK, LETTER, FORM, STACKED, BLANK, JOINT)
