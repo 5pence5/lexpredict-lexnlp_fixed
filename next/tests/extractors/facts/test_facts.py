@@ -147,6 +147,14 @@ def test_the_model_adds_only_what_is_new() -> None:
     assert new
 
 
+def test_doubtful_parties_and_blanks_are_left_out() -> None:
+    text = "The Hirers and the Usher sign for [NAME OF COMPANY]."
+    for name, score in (("Usher", 0.6), ("[NAME OF COMPANY", 0.95)):
+        at = text.index(name)
+        facts = Facts((PartyFind(name, at, at + len(name), (), score),))
+        assert len(run(text, facts)) == len(run(text, Facts()))
+
+
 def test_a_date_gets_its_purpose() -> None:
     text = "This Agreement ends on 5 May 2030. The survey was done on 6 June 2020."
     at = text.index("5 May")

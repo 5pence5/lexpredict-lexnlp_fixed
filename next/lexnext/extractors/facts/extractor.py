@@ -23,6 +23,8 @@ LIMITS = frozenset({"deadline", "period.event", "recurrence"})
 """A time limit from the model that touches one of these from the rules is left out."""
 
 
+SURE = 0.7
+"""Below this score, a party that the rules did not find is more often wrong than right."""
 DATES = frozenset({"date.agreement", "date.effective", "date.expiry", "date.signature"})
 
 
@@ -104,9 +106,12 @@ def _new_parties(finds: Sequence[PartyFind], known: Sequence[Candidate]) -> Iter
         for name in (r.name, r.role, *r.aliases, *r.short_names, *r.former_names)
         if name
     }
+    names |= {name.removesuffix("s") for name in names}
     for find in finds:
         words = [key(find.name), *(key(form.text) for form in find.others)]
-        if any(word in names or _part_of(word, names) for word in words):
+        if find.score < SURE or any(mark in find.name for mark in "[]()<>{}"):  # or a blank to fill
+            continue
+        if any(w.removesuffix("s") in names or _part_of(w, names) for w in words):
             continue
         yield _candidate(find)
 
