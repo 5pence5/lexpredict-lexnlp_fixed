@@ -36,10 +36,10 @@ class TestPtRatios(TestCase):
         self.assertEqual(Decimal("2"), ants[0].left)
         self.assertEqual(Decimal("1"), ants[0].right)
 
-    def test_word_form_ratios_not_supported(self):
-        """``dois para um`` is intentionally NOT parsed (numeric only)."""
+    def test_extracts_words(self):
         text = "Razão de dois para um na composição."
-        self.assertEqual([], get_ratio_annotation_list(text))
+        ants = get_ratio_annotation_list(text)
+        self.assertEqual([(2, 1)], [(a.left, a.right) for a in ants])
 
     def test_extracts_slash(self):
         text = "Margem de 5/4 no contrato."
