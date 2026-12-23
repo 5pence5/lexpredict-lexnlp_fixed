@@ -58,7 +58,7 @@ In a payment table the currency often stands only beside the first figure, in a 
 
 ## Which dollar
 
-A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. `currency_basis` is `assumed` unless the document says it. When calling `analyse` directly, pass `dollar="AUD"`.
+A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. `currency_basis` is `assumed` unless the document says it. Such amounts have the rule id `assumed`, so that their confidence can be measured apart. When calling `analyse` directly, pass `dollar="AUD"`.
 
 ## A better reader of purpose, if you have the model
 

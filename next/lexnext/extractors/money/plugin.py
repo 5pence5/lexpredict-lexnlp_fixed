@@ -47,7 +47,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.6.1",
+        version="1.7.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -94,7 +94,9 @@ def _quantity(mention: Mention) -> Candidate:
         attributes["issues"] = " ".join(mention.issues)
     if mention.range_end:
         attributes["range_end"] = mention.range_end
-    rule = "table" if mention.currency_basis == "table" else mention.form
+    # A currency that was guessed, or read from a table, is right less often than one in the text.
+    basis = mention.currency_basis
+    rule = basis if basis in {"assumed", "table"} else mention.form
     return Candidate(
         kind=_SIMPLE_KINDS.get(mention.form, "number.multiple"),
         start=mention.start,
