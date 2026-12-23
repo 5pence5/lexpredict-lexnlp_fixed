@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Score the pack against the labelled passages in ``tests/packs/eu/gold``.
 
     python -m lexnext.packs.eu.tools.score_gold --lang de --split dev --show 20
@@ -28,7 +29,11 @@ def same_id(code: str, work: str | None) -> str | None:
     if work is None:
         return None
     work = work.split("/TXT")[0]
-    work = {"celex:12012E": "celex:12016E", "celex:12012M": "celex:12016M", "celex:12012P": "celex:12016P"}.get(work, work)
+    work = {
+        "celex:12012E": "celex:12016E",
+        "celex:12012M": "celex:12016M",
+        "celex:12012P": "celex:12016P",
+    }.get(work, work)
     match = re.fullmatch(r"((?:es|pt)leg:[a-z-]+/[\w-]+)/(\d\d)", work)
     if match:
         work = f"{match[1]}/{'19' if int(match[2]) > 40 else '20'}{match[2]}"
@@ -71,12 +76,18 @@ def correct(code: str, kind: str, gold: dict[str, Any], value: Any) -> bool:
     if kind == "ref":
         ids, pinpoint = value
         work = same_id(code, gold.get("work_id"))
-        others = {same_id(code, x) for x in [*gold.get("alt_ids", []), gold.get("alt_work_id")] if x}
-        return pinpoint == same_pinpoint(gold["pinpoint"]) and (work is None or bool(ids & {work, *others}))
+        others = {
+            same_id(code, x) for x in [*gold.get("alt_ids", []), gold.get("alt_work_id")] if x
+        }
+        return pinpoint == same_pinpoint(gold["pinpoint"]) and (
+            work is None or bool(ids & {work, *others})
+        )
     wanted = gold["value"]
     if kind == "money":
         amount, currency = value
-        return str(currency) == wanted["currency"] and amount == type(amount)(str(wanted["amount"]))
+        return bool(
+            str(currency) == wanted["currency"] and amount == type(amount)(str(wanted["amount"]))
+        )
     if kind == "percent":
         return bool(value == type(value)(str(wanted)))
     if kind == "company":
@@ -103,7 +114,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.split == "test" and args.show:
         parser.error("mistakes on the test half stay hidden")
-    print(f"{'':16}{'labels':>7}{'found':>7}{'right':>7}{'false':>7}{'recall':>9}{'value':>8}{'precision':>11}")
+    print(
+        f"{'':16}{'labels':>7}{'found':>7}{'right':>7}{'false':>7}{'recall':>9}{'value':>8}{'precision':>11}"
+    )
     for code in args.lang or ["de", "fr", "es", "pt", "en"]:
         score(code, args)
 
@@ -124,7 +137,13 @@ def score(code: str, args: argparse.Namespace) -> None:
                 continue
             pool = predicted.get(kind, [])
             near = [i for i, p in enumerate(pool) if p[0] < gold["end"] and gold["start"] < p[1]]
-            near.sort(key=lambda i: (not correct(code, kind, gold, pool[i][3]), (kind, i) in used, abs(pool[i][0] - gold["start"])))
+            near.sort(
+                key=lambda i: (
+                    not correct(code, kind, gold, pool[i][3]),
+                    (kind, i) in used,
+                    abs(pool[i][0] - gold["start"]),
+                )
+            )
             used |= {(kind, i) for i in near[:1]}
             if gold.get("optional") or any(a < gold["end"] and gold["start"] < b for a, b in skip):
                 used |= {(kind, i) for i in near}
@@ -136,7 +155,12 @@ def score(code: str, args: argparse.Namespace) -> None:
             totals[kind][2] += right
             if not right:
                 got = pool[near[0]] if hit else None
-                notes.append((kind, f"{'WRONG' if hit else 'MISS '} {row['id']} {kind} {gold['text']!r} want {gold.get('work_id', gold.get('value'))} {gold.get('pinpoint', '')} got {got and (text[got[0]:got[1]], got[3])}"))
+                notes.append(
+                    (
+                        kind,
+                        f"{'WRONG' if hit else 'MISS '} {row['id']} {kind} {gold['text']!r} want {gold.get('work_id', gold.get('value'))} {gold.get('pinpoint', '')} got {got and (text[got[0] : got[1]], got[3])}",
+                    )
+                )
         for kind, pool in predicted.items():
             for i, (start, end, sort, value) in enumerate(pool):
                 if (kind, i) in used or any(a < end and start < b for a, b in skip):
@@ -144,13 +168,20 @@ def score(code: str, args: argparse.Namespace) -> None:
                 if kind == "ref" and sort == "other":
                     continue
                 totals[kind][3] += 1
-                notes.append((kind, f"FALSE {row['id']} {kind} {text[start:end]!r} {value} in …{text[max(0, start - 30):end + 30]!r}"))
-    for kind, (labels_, hit, right, false) in sorted(totals.items()):
-        recall = hit / labels_ if labels_ else 0
-        value = right / labels_ if labels_ else 0
-        precision = hit / (hit + false) if hit + false else 0
-        print(f"{code} {kind:13}{labels_:7}{hit:7}{right:7}{false:7}{recall:9.1%}{value:8.1%}{precision:11.1%}")
-    for kind, note in [n for n in notes if not args.kind or n[0] in args.kind][: args.show]:
+                notes.append(
+                    (
+                        kind,
+                        f"FALSE {row['id']} {kind} {text[start:end]!r} {value} in …{text[max(0, start - 30) : end + 30]!r}",
+                    )
+                )
+    for kind, (labels_, hits, rights, false) in sorted(totals.items()):
+        recall = hits / labels_ if labels_ else 0
+        value = rights / labels_ if labels_ else 0
+        precision = hits / (hits + false) if hits + false else 0
+        print(
+            f"{code} {kind:13}{labels_:7}{hits:7}{rights:7}{false:7}{recall:9.1%}{value:8.1%}{precision:11.1%}"
+        )
+    for _, note in [n for n in notes if not args.kind or n[0] in args.kind][: args.show]:
         print("  ", note)
 
 

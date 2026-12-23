@@ -1,3 +1,4 @@
+# ruff: noqa: E501, PLW2901
 """Rebuild ``data/laws/es.tsv`` from the open data of the Boletín Oficial del Estado.
 
     python -m lexnext.packs.eu.tools.build_es [--cache FOLDER]
@@ -129,7 +130,9 @@ def names(row: dict[str, Any], where: str | None) -> list[str]:
         if re.search(r"\bde \d{1,2} de [a-z]", name):
             continue
         words = name.split()
-        if (3 <= len(words) <= 22 and "|" not in name) or (len(words) == 2 and where is None and words[0] == "Ley"):
+        if (3 <= len(words) <= 22 and "|" not in name) or (
+            len(words) == 2 and where is None and words[0] == "Ley"
+        ):
             clean.append(name)
     # Both "Ley del Registro" and "Ley de Registro" are in use.
     return [*clean, *(n.replace(" del ", " de ", 1) for n in clean if re.match(r"Ley del ", n))]

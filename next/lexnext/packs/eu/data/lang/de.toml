@@ -2631,3 +2631,35 @@ what = "company"
 jurisdiction = "ch"
 pattern = 'CHE-\d{3}\.\d{3}\.\d{3}(?: (?:MWST|HR))?'
 squeeze = false
+
+# Usual names that the official list does not give.
+
+[[law]]
+id = "deleg:prodhaftg"
+title = "Gesetz über die Haftung für fehlerhafte Produkte"
+names = ["Produkthaftungsgesetz(|es)"]
+
+[[law]]
+id = "deleg:geschgehg"
+title = "Gesetz zum Schutz von Geschäftsgeheimnissen"
+names = ["Geschäftsgeheimnisgesetz(|es)"]
+
+[[law]]
+id = "deleg:lksg"
+title = "Gesetz über die unternehmerischen Sorgfaltspflichten zur Vermeidung von Menschenrechtsverletzungen in Lieferketten"
+names = ["Lieferkettensorgfaltspflichtengesetz(|es)", "Lieferkettengesetz(|es)"]
+
+[[law]]
+id = "deleg:hinschg"
+title = "Gesetz für einen besseren Schutz hinweisgebender Personen"
+names = ["Hinweisgeberschutzgesetz(|es)"]
+
+[[law]]
+id = "deleg:elektrog"
+title = "Gesetz über das Inverkehrbringen, die Rücknahme und die umweltverträgliche Entsorgung von Elektro- und Elektronikgeräten"
+names = ["Elektrogesetz(|es)"]
+
+[[law]]
+id = "deleg:vgg"
+title = "Gesetz über die Wahrnehmung von Urheberrechten und verwandten Schutzrechten durch Verwertungsgesellschaften"
+names = ["Verwertungsgesellschaftengesetz(|es)"]

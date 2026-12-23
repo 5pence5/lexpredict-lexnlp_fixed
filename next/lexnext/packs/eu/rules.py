@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 """Load one language's rules from its data file and compile them.
 
 Everything that differs between languages lives in ``data/lang/<code>.toml``.
@@ -100,9 +101,7 @@ class Names[T]:
 
     def find(self, text: str) -> Iterator[tuple[int, int, list[T]]]:
         """Yield the longest name at each place, with everything it can mean."""
-        tokens = [
-            (m.start(), m.end(), m[0].translate(_QUOTES)) for m in _TOKEN.finditer(text)
-        ]
+        tokens = [(m.start(), m.end(), m[0].translate(_QUOTES)) for m in _TOKEN.finditer(text)]
         folded = [t.casefold() for _, _, t in tokens]
         i = 0
         while i < len(tokens):
@@ -115,7 +114,8 @@ class Names[T]:
                     hits = [
                         e
                         for exact, listed, e in node.entries
-                        if (exact is None or exact == seen) and (not self._capitals or _as_capital(listed, seen))
+                        if (exact is None or exact == seen)
+                        and (not self._capitals or _as_capital(listed, seen))
                     ]
                     if hits:
                         best = j, hits

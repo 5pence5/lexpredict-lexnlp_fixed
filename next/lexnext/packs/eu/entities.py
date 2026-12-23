@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001, RUF003
 """Companies and registered numbers."""
 
 from __future__ import annotations
@@ -10,7 +11,8 @@ from functools import cache
 from importlib.resources import files
 from typing import Any, Final
 
-from ... import IdentifierValue
+from lexnext import IdentifierValue
+
 from .checks import CHECKS
 from .rules import MACRO, Rules, any_of, expand, fold, rules
 
@@ -55,7 +57,8 @@ class CompanyReader:
     def __init__(self, language: Rules) -> None:
         data = language.data["companies"]
         self._forms: dict[str, tuple[str, str | None]] = {}
-        exact, loose = [], []
+        exact: list[str] = []
+        loose: list[str] = []
         for item in data["form"]:
             for name in (item["short"], *item.get("names", [])):
                 for spelling in expand(name):
@@ -68,7 +71,9 @@ class CompanyReader:
         self._then_not = language.compile(data.get("doubtful_before", "(?!)"))
         fronts = data.get("before_name", [])
         longer = [w for w in fronts if len(w) > 7]
-        front = rf"(?:(?i:{any_of(longer)})(?=[^\S\n])|{any_of([w for w in fronts if len(w) <= 7])})"
+        front = (
+            rf"(?:(?i:{any_of(longer)})(?=[^\S\n])|{any_of([w for w in fronts if len(w) <= 7])})"
+        )
         name = r"\s{1,4}(?=[«„“\"]?\s?(?:[^\W\d_a-zß-ÿ]|\w['’][^\W\d_a-zß-ÿ]|\d))"
         self._front = re.compile(rf"(?<![\w.])(?P<form>{front}){name}") if fronts else None
         words = data.get("introduces", [])
@@ -76,7 +81,9 @@ class CompanyReader:
         self._short = {_bare(w) for w in fronts if " " not in w}
         self._words = {fold(w) for w in data.get("inside_name", [])}
         # "La société Alfa transports, société par actions simplifiée": the name may end in plain words.
-        self._apposed = re.compile(rf"(?:\s{{1,3}}[^\W\d_][^\s,;:().]{{1,24}}){{0,5}}(?P<stop>)\s?,\s{{1,3}}(?P<form>{form})(?![\w&])")
+        self._apposed = re.compile(
+            rf"(?:\s{{1,3}}[^\W\d_][^\s,;:().]{{1,24}}){{0,5}}(?P<stop>)\s?,\s{{1,3}}(?P<form>{form})(?![\w&])"
+        )
         self._stops = {fold(w) for w in data.get("not_in_name", [])}
         self._roles = {fold(w) for w in data.get("roles", [])}
         self._adjacent = data.get("comma_before_form", True)
@@ -98,33 +105,53 @@ class CompanyReader:
                 continue  # "La société par actions simplifiée Alfa"
             floor = match.end()
             short, elf = self._form(match["form"])
-            found.append(Company(start, match.end(), " ".join(name.split()), short, elf, "form.after"))
+            found.append(
+                Company(start, match.end(), " ".join(name.split()), short, elf, "form.after")
+            )
         if self._front is not None:
             for match in self._front.finditer(text):
                 end = self._name_end(text, match.end())
                 if end is not None:
                     short, elf = self._form(match["form"])
-                    name = " ".join(text[match.end() : end].lstrip("«„“\"").split())
+                    name = " ".join(text[match.end() : end].lstrip('«„“"').split())
                     found.append(Company(match.start(), end, name, short, elf, "form.before"))
         if self._introduced is not None:
             known: list[str] = []
             for match in self._introduced.finditer(text):
-                if "\n" in match[0] and match.start() - text.rfind("\n", 0, match.start()) < _WRAPPED:
+                if (
+                    "\n" in match[0]
+                    and match.start() - text.rfind("\n", 0, match.start()) < _WRAPPED
+                ):
                     continue  # the end of a heading or of an item, not of a wrapped line
                 end = self._name_end(text, match.end())
                 if end is not None:
-                    start = match.end() + len(text[match.end() : end]) - len(text[match.end() : end].lstrip("«„“\" \u00a0"))
-                    if text[end : end + 1] not in ("»", "”", '"') and (more := self._apposed.match(text, end)):
+                    start = (
+                        match.end()
+                        + len(text[match.end() : end])
+                        - len(text[match.end() : end].lstrip('«„“" \u00a0'))
+                    )
+                    if text[end : end + 1] not in ("»", "”", '"') and (
+                        more := self._apposed.match(text, end)
+                    ):
                         name = " ".join(text[start : more.start("stop")].split())
                         short, elf = self._form(more["form"])
-                        found.append(Company(start, more.end("form"), name, short, elf, "form.after"))
+                        found.append(
+                            Company(start, more.end("form"), name, short, elf, "form.after")
+                        )
                         if name.split()[-1].islower():
                             known.append(name)
                         continue
                     for name in known:  # "la société Alfa transports" further on
-                        if text.startswith(name, start) and not text[start + len(name) : start + len(name) + 1].isalnum():
+                        if (
+                            text.startswith(name, start)
+                            and not text[start + len(name) : start + len(name) + 1].isalnum()
+                        ):
                             end = max(end, start + len(name))
-                    found.append(Company(start, end, " ".join(text[start:end].split()), "", None, "introduced"))
+                    found.append(
+                        Company(
+                            start, end, " ".join(text[start:end].split()), "", None, "introduced"
+                        )
+                    )
         out: list[Company] = []
         for item in sorted(found, key=lambda c: (c.start, -c.end)):
             if out and item.start < out[-1].end:
@@ -140,14 +167,21 @@ class CompanyReader:
     def _is_name(self, word: str) -> bool:
         if len(word) > 2 and word[1] in "'’" and word[2].isupper():
             return True  # "l'Oréal"
-        return word[0].isupper() or word[0].isdigit() or word in "&+" or (word[0] in "'’" and len(word) > 1)
+        return (
+            word[0].isupper()
+            or word[0].isdigit()
+            or word in "&+"
+            or (word[0] in "'’" and len(word) > 1)
+        )
 
     def _name_start(self, text: str, end: int, floor: int = 0) -> int | None:
         """Walk back from the legal form over the words of the name."""
         begin = max(floor, end - _REACH)
         if (dash := max(text.rfind(f".{d}", begin, end) for d in "–—-")) >= 0:
             begin = dash + 2  # "The chairman, A. B.–For Alfa S.A."
-        pieces = [(begin + m.start(), begin + m.end(), m[0]) for m in _PIECE.finditer(text[begin:end])]
+        pieces = [
+            (begin + m.start(), begin + m.end(), m[0]) for m in _PIECE.finditer(text[begin:end])
+        ]
         if begin and pieces and not text[begin - 1].isspace():
             pieces.pop(0)
         start: int | None = None
@@ -157,10 +191,10 @@ class CompanyReader:
             at, stop, word = pieces[i]
             if "\n\n" in text[stop : (pieces[i + 1][0] if i + 1 < len(pieces) else end)]:
                 break
-            if word in "»“”\"" and start is None and not quoted:
+            if word in '»“”"' and start is None and not quoted:
                 quoted = True
                 continue
-            if word in "«„“”\"" and quoted:
+            if word in '«„“”"' and quoted:
                 return at
             if word == "," and i == len(pieces) - 1 and self._adjacent:
                 continue
@@ -168,13 +202,15 @@ class CompanyReader:
             stops = folded in self._stops and not (word.islower() and folded in self._words)
             if folded in self._roles and start is not None:
                 return linked or start  # "Directrice des Ressources Humaines de Alfa SAS"
-            if word in ",;:()«»„“”\"" or stops or (start is not None and _bare(word) in self._short):
+            if word in ',;:()«»„“”"' or stops or (start is not None and _bare(word) in self._short):
                 break
             if self._is_name(word):
                 if word.endswith(".") and len(word) > 4 and start is not None:
                     break  # the end of the sentence before
                 following = pieces[i + 1][2] if i + 1 < len(pieces) else ""
-                if word[0].isdigit() and (start is None or (following.islower() and fold(following) in self._words)):
+                if word[0].isdigit() and (
+                    start is None or (following.islower() and fold(following) in self._words)
+                ):
                     break
                 start = at
             elif folded not in self._words or start is None:
@@ -185,7 +221,7 @@ class CompanyReader:
 
     def _name_end(self, text: str, start: int) -> int | None:
         """Walk on from the legal form over the words of the name."""
-        if text[start] in "«„“\"":
+        if text[start] in '«„“"':
             close = _CLOSE.search(text, start + 1, min(len(text), start + _REACH))
             return start + 1 + len(text[start + 1 : close.start()].rstrip()) if close else None
         end = None
@@ -196,7 +232,12 @@ class CompanyReader:
                 break  # "la société Alfa le 27 novembre"
             before = word
             folded = fold(word)
-            if word in ",;:()«»„“”\"" or folded in self._stops or folded in self._roles or "\n\n" in text[end or start : match.start()]:
+            if (
+                word in ',;:()«»„“”"'
+                or folded in self._stops
+                or folded in self._roles
+                or "\n\n" in text[end or start : match.start()]
+            ):
                 break
             if end is not None and _bare(word) in self._short:
                 break  # the next company: "SARL Dupont et SCI Durand"
@@ -224,7 +265,11 @@ class IdentifierReader:
                 named = compile_(rf"(?:(?i:{label}))[\s:.]{{0,6}}(?P<number>{number})(?!\w)")
             else:
                 named, bare = None, True if bare is None else bare
-            alone = compile_(rf"(?P<number>{bare if isinstance(bare, str) else number})(?!\w)") if bare else None
+            alone = (
+                compile_(rf"(?P<number>{bare if isinstance(bare, str) else number})(?!\w)")
+                if bare
+                else None
+            )
             self._items.append((item, label or "", named, alone))
         self._labels = _Labels(labels, compile_)
         # Labels that many numbers share, such as "VAT", are tried once for all of them.
@@ -264,7 +309,11 @@ class IdentifierReader:
     @staticmethod
     def _read(match: re.Match[str], item: Mapping[str, Any], score: float) -> Identifier | None:
         raw = match["number"]
-        value = raw.upper().translate(_SEPARATORS) if item.get("squeeze", True) else " ".join(raw.split())
+        value = (
+            raw.upper().translate(_SEPARATORS)
+            if item.get("squeeze", True)
+            else " ".join(raw.split())
+        )
         if "strip" in item:
             value = re.sub(item["strip"], "", value)
         value = item.get("prefix", "") + value.removeprefix(item.get("prefix", ""))
@@ -272,10 +321,19 @@ class IdentifierReader:
         valid = check(value) if check else None
         if check and (valid is False if item.get("strict") else score < 1 and not valid):
             return None  # without a label, only a number that checks out is one
-        groups = {k: " ".join(v.split()) for k, v in match.groupdict().items() if v and k != "number"}
-        identifier = IdentifierValue(item["scheme"], value, valid, item.get("jurisdiction"), tuple(groups.items()))
+        groups = {
+            k: " ".join(v.split()) for k, v in match.groupdict().items() if v and k != "number"
+        }
+        identifier = IdentifierValue(
+            item["scheme"], value, valid, item.get("jurisdiction"), tuple(groups.items())
+        )
         return Identifier(
-            match.start("number"), match.end("number"), item["what"], identifier, score, item["scheme"]
+            match.start("number"),
+            match.end("number"),
+            item["what"],
+            identifier,
+            score,
+            item["scheme"],
         )
 
 
@@ -298,7 +356,9 @@ class _Labels:
             for head, found in [*self._by_head.items(), ("", self._unknown)]
         }
         heads = "".join(re.escape(c) for h in by_head for c in sorted({h, h.upper()[:1]}))
-        self._scan = re.compile(r"(?<!\w)\S" if self._unknown else rf"(?<!\w)[{heads}]") if labels else None
+        self._scan = (
+            re.compile(r"(?<!\w)\S" if self._unknown else rf"(?<!\w)[{heads}]") if labels else None
+        )
 
     def find(self, text: str) -> dict[str, list[int]]:
         """List the places where each label may start: some label does, with that letter."""

@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """EU law as English texts cite it. Every case is a short sentence of our own."""
 
 from __future__ import annotations

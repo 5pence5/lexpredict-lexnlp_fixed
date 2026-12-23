@@ -4,6 +4,7 @@
 [language]
 name = "English"
 country = "eu"
+everyday = false
 capital_names = true   # "data act as" is not the Data Act
 
 [ordinals]

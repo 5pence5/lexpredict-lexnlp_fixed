@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """Hostile and random text against every reader of every language that has a data file."""
 
 from __future__ import annotations

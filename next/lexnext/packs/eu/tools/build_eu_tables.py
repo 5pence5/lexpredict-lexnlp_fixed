@@ -1,3 +1,4 @@
+# ruff: noqa: D103, D401, E501, PLR0915, RUF001
 #!/usr/bin/env python3
 """Rebuild data/eu_acts.json.gz and data/eu_cases.json.gz from Cellar.
 
@@ -43,7 +44,23 @@ PAUSE = 0.3  # seconds each worker rests after a download
 ACT_TYPES = "RLDHFESKOQ"
 # Sector 6. CJ/TJ/FJ judgments, CO/TO/FO orders, CC/TC opinions and CP views of Advocates General,
 # CV opinions of the Court, CD review decisions, CX rulings, CS garnishee orders, CT/TT third-party proceedings.
-CASE_TYPES = ("CJ", "CO", "CC", "CP", "CV", "CD", "CS", "CT", "CX", "TJ", "TO", "TC", "TT", "FJ", "FO")
+CASE_TYPES = (
+    "CJ",
+    "CO",
+    "CC",
+    "CP",
+    "CV",
+    "CD",
+    "CS",
+    "CT",
+    "CX",
+    "TJ",
+    "TO",
+    "TC",
+    "TT",
+    "FJ",
+    "FO",
+)
 
 Row = dict[str, str]
 
@@ -146,7 +163,10 @@ def check_totals(sector: int, letters: str, seen: set[str]) -> None:
     here = Counter(celex[1:5] for celex in seen)
     for row in query(total_query(sector, letters)):
         if int(row["n"]) != here[row["y"]]:
-            print(f"warning: {letters} {row['y']}: {here[row['y']]} downloaded, {row['n']} in Cellar", file=sys.stderr)
+            print(
+                f"warning: {letters} {row['y']}: {here[row['y']]} downloaded, {row['n']} in Cellar",
+                file=sys.stderr,
+            )
 
 
 # ------------------------------------------------------------------ encoding helpers
@@ -211,7 +231,9 @@ ACT = re.compile(r"3(\d{4})([A-Z])(\d{4,5})((?:\(\d+\))?|P\d+)")
 
 def form_of(uris: set[str]) -> str:
     """One resource type per act. Three acts carry two; a real type beats "corrigendum" or "information"."""
-    return min(map(tail, uris), key=lambda form: (form in {"CORRIGENDUM", "INFO"}, form), default="")
+    return min(
+        map(tail, uris), key=lambda form: (form in {"CORRIGENDUM", "INFO"}, form), default=""
+    )
 
 
 def build_acts() -> None:
@@ -241,13 +263,17 @@ def build_acts() -> None:
     keyed = defaultdict(list)
     for celex in acts:
         year, letter, digits, suffix = ACT.fullmatch(celex).groups()  # type: ignore[union-attr]
-        keyed[letter, year, f"{len(digits)}" if not suffix else "x"].append((int(digits), suffix, celex))
+        keyed[letter, year, f"{len(digits)}" if not suffix else "x"].append(
+            (int(digits), suffix, celex)
+        )
     for letter, year, width in sorted(keyed):
         members = sorted(keyed[letter, year, width])
         fields_of = [acts[celex] for _, _, celex in members]
         form = [form_of(f["rt"]) for f in fields_of]
         groups.setdefault(letter, {})[f"{year}:{width}"] = {
-            "n": ranges([n for n, _, _ in members]) if width != "x" else " ".join(celex[6:] for _, _, celex in members),
+            "n": ranges([n for n, _, _ in members])
+            if width != "x"
+            else " ".join(celex[6:] for _, _, celex in members),
             "f": runs([forms[x] if x else "-" for x in form]),
             "v": runs([{"1": "y", "0": "n"}.get(max(f["f"], default=""), "-") for f in fields_of]),
             "d": day_deltas([min(f["d"], default=None) for f in fields_of]),
@@ -282,7 +308,11 @@ ELI_TYPE = {"DEC_ENTSCHEID": "dec", "PROC_INTERNAL": "proc_rules"}
 CASE = re.compile(r"6(\d{4})([CTF])([A-Z])(\d{4})(?:\((\d+)\))?")
 # Extracts, summaries and abstracts repeat the decision itself.
 SKIP_FORMS = {"SUM_JUR", "ABSTRACT_JUR", "INFO_JUR", "CORRIGENDUM", "INFO_JUDICIAL"}
-HYPHENS = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2212"), "-") | {0xA0: " ", 0x202F: " ", 0x2009: " "}
+HYPHENS = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2212"), "-") | {
+    0xA0: " ",
+    0x202F: " ",
+    0x2009: " ",
+}
 NUMBER = re.compile(r"(?:\b([CTF])\s?-\s?)?\b(\d{1,4})\s?[/-]\s?(\d{2})\b")
 RANGE_WORD = re.compile(r"[\sP]*(?:to|à)\s+")
 
@@ -353,9 +383,11 @@ def shorten(parties: str) -> str:
         return name
     sides = []
     for side in name.split(" v "):
-        first = re.split(r", (?!(?:S\.?[AL]|Inc|Ltd|LLC|Lda|a\.s)\b)| and (?!Others)| et (?!autres)", side, maxsplit=1)[
-            0
-        ]
+        first = re.split(
+            r", (?!(?:S\.?[AL]|Inc|Ltd|LLC|Lda|a\.s)\b)| and (?!Others)| et (?!autres)",
+            side,
+            maxsplit=1,
+        )[0]
         others = first != side and not first.endswith("Others")
         sides.append(first + (" and Others" if others else ""))
     # Several joined cases repeat "A v B, C v D": the first pair names them all.
@@ -407,7 +439,9 @@ def build_cases() -> None:
         for rows in download(names_query(*job, language) for job in jobs):
             for row in rows:
                 match = CASE.fullmatch(row["c"])
-                if row["c"] not in cases or not match or match[3] in "VX":  # opinions of the Court have no parties
+                if (
+                    row["c"] not in cases or not match or match[3] in "VX"
+                ):  # opinions of the Court have no parties
                     continue
                 case = (match[2], int(match[1]), int(match[4]))
                 interim = 3 * (match[3] != "J") + 5 * bool(match[5])
@@ -433,7 +467,14 @@ def build_cases() -> None:
     groups: dict[str, dict[str, object]] = {}
     titles: dict[str, dict[str, object]] = {}
     for court, year in sorted({(c, y) for c, _, y in keyed}):
-        own = sorted({n for c, letter, y in keyed if (c, y) == (court, year) for n, _, _ in keyed[c, letter, y]})
+        own = sorted(
+            {
+                n
+                for c, letter, y in keyed
+                if (c, y) == (court, year)
+                for n, _, _ in keyed[c, letter, y]
+            }
+        )
         named = [(n, best((court, int(year), n))) for n in own]
         titles[court + year] = {
             "n": ranges([n for n, name in named if name]),
@@ -516,7 +557,9 @@ def check_names() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    parser.add_argument("--check-names", action="store_true", help="only check data/eu_names.toml against Cellar")
+    parser.add_argument(
+        "--check-names", action="store_true", help="only check data/eu_names.toml against Cellar"
+    )
     arguments = parser.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
     if arguments.check_names:

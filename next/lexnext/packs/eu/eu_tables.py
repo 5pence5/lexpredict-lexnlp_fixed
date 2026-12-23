@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF002
 """Offline tables of EU acts and EU court decisions.
 
     act_exists("32016R0679")          True
@@ -45,6 +46,8 @@ _EPOCH = datetime.date(1950, 1, 1).toordinal()
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ActInfo:
+    """What the table knows about one EU act."""
+
     celex: str
     type: str  # CELEX letter: R, L, D, H, F, E, S, K, O, Q
     year: int
@@ -57,6 +60,8 @@ class ActInfo:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class CaseRecord:
+    """One decision of an EU court."""
+
     number: str  # "C-131/12", "26/62", "T-201/04", "Opinion 2/13"
     celex: str
     ecli: str | None  # with the "ECLI:" prefix
@@ -69,6 +74,8 @@ class CaseRecord:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ActName:
+    """A short name of an EU act in one language."""
+
     name: str
     language: str  # "en", "de", "fr", "es", "pt"
     celex: str
@@ -120,9 +127,17 @@ def _act_year(letter: str, year: str) -> Mapping[str, tuple[str, str, str | None
         group = _acts()["groups"].get(letter, {}).get(f"{year}:{width}")
         if group is None:
             continue
-        numbers = group["n"].split(" ") if width == "x" else [f"{n:0{width}d}" for n in _unrange(group["n"])]
+        numbers = (
+            group["n"].split(" ")
+            if width == "x"
+            else [f"{n:0{width}d}" for n in _unrange(group["n"])]
+        )
         out.update(
-            zip(numbers, zip(_unrun(group["f"]), _unrun(group["v"]), _dates(group["d"]), strict=True), strict=True)
+            zip(
+                numbers,
+                zip(_unrun(group["f"]), _unrun(group["v"]), _dates(group["d"]), strict=True),
+                strict=True,
+            )
         )
     return MappingProxyType(out)
 
@@ -150,10 +165,15 @@ def act_exists(celex: str) -> bool | None:
     if year >= _acts()["snapshot"][:4]:
         return None
     # Decisions of the first years are filed by page: 31962D0101P0164.
-    return any(key.startswith(number + "P") for key in _act_year(letter, year)) if len(number) == 4 else False
+    return (
+        any(key.startswith(number + "P") for key in _act_year(letter, year))
+        if len(number) == 4
+        else False
+    )
 
 
 def act_info(celex: str) -> ActInfo | None:
+    """Return what the table knows about an act."""
     found = _find_act(celex)
     if found is None:
         return None
@@ -180,7 +200,7 @@ def act_info(celex: str) -> ActInfo | None:
 
 
 def eli_for(celex: str) -> str | None:
-    """The European Legislation Identifier of an act in the table; None when it has none or is unknown."""
+    """Return the European Legislation Identifier of an act, or None when it is not known."""
     info = act_info(celex)
     return info.eli if info else None
 
@@ -271,10 +291,13 @@ def _cases() -> _Cases:
     names: dict[_Key, str] = {}
     for group, titles in table["names"].items():
         numbers = _unrange(titles["n"])
-        for number, title in zip(numbers, titles["t"].split("\n") if titles["t"] else (), strict=True):
+        for number, title in zip(
+            numbers, titles["t"].split("\n") if titles["t"] else (), strict=True
+        ):
             names[group[0], int(group[1:]), number] = title
     joined: dict[str, list[_Key]] = {
-        celex: [_joined_key(item) for item in keys.split(" ")] for celex, keys in table["joined"].items()
+        celex: [_joined_key(item) for item in keys.split(" ")]
+        for celex, keys in table["joined"].items()
     }
     prefixed = frozenset(table["prefixed_1989"])
     exceptions: dict[str, str] = table["ecli_exceptions"]
@@ -282,12 +305,18 @@ def _cases() -> _Cases:
     by_ecli: dict[str, CaseRecord] = {}
     for group, columns in table["groups"].items():
         court, letter, year = group[0], group[1], group[2:]
-        for item, ordinal, date in zip(columns["n"].split(" "), columns["e"], _dates(columns["d"]), strict=True):
+        for item, ordinal, date in zip(
+            columns["n"].split(" "), columns["e"], _dates(columns["d"]), strict=True
+        ):
             digits, bracket, suffix = item.partition("(")
             celex = f"6{year}{court}{letter}{int(digits):04d}{bracket}{suffix}"
             key = ("V" if letter in "VX" else court, int(year), int(digits))
             others = joined.get(celex, [])
-            ecli = f"ECLI:EU:{court}:{(date or '')[:4]}:{ordinal}" if ordinal else exceptions.get(celex)
+            ecli = (
+                f"ECLI:EU:{court}:{(date or '')[:4]}:{ordinal}"
+                if ordinal
+                else exceptions.get(celex)
+            )
             record = CaseRecord(
                 number=_display(key, prefixed),
                 celex=celex,
@@ -355,6 +384,7 @@ def case_by_ecli(ecli: str) -> CaseRecord | None:
 
 
 def case_url(record: CaseRecord, lang: str = "en") -> str:
+    """Return the EUR-Lex page of a decision."""
     return eurlex_url(record.celex, lang)
 
 
@@ -380,5 +410,5 @@ def act_names() -> tuple[ActName, ...]:
 
 
 def snapshot_date() -> str:
-    """The day the tables of acts and cases were taken from Cellar."""
+    """Return the day the tables of acts and cases were taken from Cellar."""
     return str(_acts()["snapshot"])

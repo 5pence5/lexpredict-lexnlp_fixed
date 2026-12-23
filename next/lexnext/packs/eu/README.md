@@ -102,3 +102,23 @@ A number without a label counts only when its shape is distinctive and its check
 Two mentions of the same law have the same `work_id`, whichever way it is written. A law with an official number uses it
 (`esleg:rdleg/1/2010`), also when the text uses its name. A code without a number has a short name (`deleg:bgb`).
 Years have four digits. Official identifiers that the citation does not settle by itself, such as ELI, are in `fields`.
+
+## How good it is
+
+First and only run on passages that the rule writers did not see, 2026-12-23. An AI model labelled the passages, in most
+languages without seeing the rules (for Italian and Dutch the same agent wrote both), and no lawyer has checked them.
+Read the figures as agreement with those labels. "Right" means the right law and the right article, paragraph and letter.
+
+| References | Labels | Found | Right | Of those reported, real |
+|---|---|---|---|---|
+| German | 94 | 90% | 78% | 98% |
+| French | 66 | 89% | 82% | 97% |
+| Spanish | 81 | 90% | 72% | 95% |
+| Portuguese | 121 | 68% | 55% | 99% |
+| EU law in English | 116 | 83% | 79% | 99% |
+| Italian | 69 | 97% | 93% | 94% |
+| Dutch | 55 | 98% | 76% | 100% |
+
+Over the six languages with these readers, dates were right in 196 of 198 cases and money in 91 of 93.
+French company names are weak: 7 of 17 found, 2 with the right name.
+The development half scores higher (84% to 100% found) because the rules were tuned on it.

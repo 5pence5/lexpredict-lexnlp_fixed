@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """Numbers, money, percentages and dates as one language writes them.
 
 The formats, number words, currencies and months come from the language's data
@@ -13,7 +14,8 @@ from decimal import Decimal
 from functools import cache
 from typing import Final
 
-from ... import DateValue, MoneyValue, NumberValue, PercentValue
+from lexnext import DateValue, MoneyValue, NumberValue, PercentValue
+
 from .rules import Rules, any_of, expand, fold, rules
 
 _BLANK: Final = " \u00a0\u202f\u2009"
@@ -221,7 +223,9 @@ class ValueReader:
         self._infix = {fold(k): v for k, v in money.get("infix", {}).items()}
         marks = "".join(re.escape(k) for k in self._infix)
         self._infixed = (
-            re.compile(rf"(?<![\w.,])(\d{{1,3}}(?:[. ]\d{{3}}){{0,6}}|\d{{1,18}})\s?([{marks}])\s?(\d\d)(?!\d)")
+            re.compile(
+                rf"(?<![\w.,])(\d{{1,3}}(?:[. ]\d{{3}}){{0,6}}|\d{{1,18}})\s?([{marks}])\s?(\d\d)(?!\d)"
+            )
             if marks
             else None
         )
@@ -241,7 +245,9 @@ class ValueReader:
             if amount_ is not None:
                 found += self._amount(text, number.start(), number.end(), amount_, "money.digits")
         for words in self.words(text):
-            found += self._amount(text, words.start, words.end, Decimal(words.amount), "money.words")
+            found += self._amount(
+                text, words.start, words.end, Decimal(words.amount), "money.words"
+            )
         last = -1
         for item in sorted(found, key=lambda f: (f.start, -f.end)):
             if item.start >= last:
@@ -258,7 +264,9 @@ class ValueReader:
             code = self._currencies[fold(after[1])]
             amount *= self._times.get(fold(after[1]), 1)
             end = after.end()
-            if self._not_after.match(text, end) or self._not_before.search(text, max(0, start - 12), start):
+            if self._not_after.match(text, end) or self._not_before.search(
+                text, max(0, start - 12), start
+            ):
                 return  # "Arrêt n° 459 FS-B" is no sum in Swiss francs
             if cents := self._cents.match(text, end):
                 part = self._small(cents[1])
@@ -307,9 +315,7 @@ class ValueReader:
     def _date_setup(self) -> None:
         dates = self._language.data["dates"]
         compile_ = self._language.compile
-        self._written = [
-            compile_(p, ignore_case=True) for p in dates["patterns"]
-        ]
+        self._written = [compile_(p, ignore_case=True) for p in dates["patterns"]]
         self._numeric = re.compile(
             r"(?<![\w.,/-])(?:(?P<iso>(\d{4})-(\d{2})-(\d{2}))"
             r"|(?P<day>\d{1,2})(?P<mark>\.\s?|/|-)(?P<month>\d{1,2})(?P=mark)"

@@ -75,7 +75,10 @@ def test_no_eli() -> None:
 
 
 def test_eurlex_url() -> None:
-    assert eu.eurlex_url("32016R0679", "de") == "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679"
+    assert (
+        eu.eurlex_url("32016R0679", "de")
+        == "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679"
+    )
     assert eu.eurlex_url("12016M/TXT").endswith("CELEX:12016M/TXT")
     with pytest.raises(ValueError, match="language"):
         eu.eurlex_url("32016R0679", "xx")
@@ -125,7 +128,9 @@ def test_joined_cases_are_found_under_each_number() -> None:
     assert first.joined == ("C-594/12",)
 
 
-@pytest.mark.parametrize("text", ["", "131/12", "C-9999/12", "X-1/99", "C-131/12; DROP", "1" * 100_000, "٣/٦٢"])
+@pytest.mark.parametrize(
+    "text", ["", "131/12", "C-9999/12", "X-1/99", "C-131/12; DROP", "1" * 100_000, "٣/٦٢"]
+)
 def test_unknown_numbers(text: str) -> None:
     assert eu.cases_by_number(text) == ()
 
@@ -142,7 +147,9 @@ def test_every_decision_is_well_formed() -> None:
     seen = {r.celex: r for records in eu._cases().by_number.values() for r in records}
     assert len(seen) > 40_000
     for record in seen.values():
-        assert record.name is None or (record.name == record.name.strip() and "\n" not in record.name)
+        assert record.name is None or (
+            record.name == record.name.strip() and "\n" not in record.name
+        )
         assert record.date is None or "1953" < record.date[:4] <= eu.snapshot_date()[:4]
     assert sum(r.ecli is not None for r in seen.values()) > 0.99 * len(seen)
     assert sum(r.name is not None for r in seen.values()) > 0.95 * len(seen)
@@ -150,7 +157,9 @@ def test_every_decision_is_well_formed() -> None:
 
 def test_threads() -> None:
     with ThreadPoolExecutor(8) as pool:
-        assert set(pool.map(lambda _: eu.cases_by_number("C-131/12")[0].ecli, range(32))) == {"ECLI:EU:C:2014:317"}
+        assert set(pool.map(lambda _: eu.cases_by_number("C-131/12")[0].ecli, range(32))) == {
+            "ECLI:EU:C:2014:317"
+        }
 
 
 # ------------------------------------------------------------------ eu_names.toml

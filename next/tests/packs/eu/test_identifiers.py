@@ -205,7 +205,9 @@ def test_heads_of_labels() -> None:
     assert _heads(r"(?=\d)IBAN|[Cc]ode") == {"i", ""}
 
 
-@pytest.mark.parametrize("piece", ["VAT ", "IBAN DE89 ", "1 ", "KvK te A", "TVA id n. ", "A1", "no."])
+@pytest.mark.parametrize(
+    "piece", ["VAT ", "IBAN DE89 ", "1 ", "KvK te A", "TVA id n. ", "A1", "no."]
+)
 def test_hostile_text_is_linear(piece: str) -> None:
     text = piece * (50_000 // len(piece))
     start = time.perf_counter()

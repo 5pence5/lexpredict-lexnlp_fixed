@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """Put it together: which provision of which law, and which case of which court."""
 
 from __future__ import annotations
@@ -11,14 +12,18 @@ from functools import cache
 from importlib.resources import files
 from typing import Any, Final
 
-from ... import ReferenceValue
+from lexnext import ReferenceValue
+
 from .eu_law import Instrument, eu_law, eu_reader
 from .eu_tables import act_names
 from .provisions import Chain, Item, reader
 from .rules import Law, Names, Rules, any_of, expand, fold, rules
 from .values import values
 
-_ALIAS: Final = re.compile(r"\(\s?[^()\n]{0,40}?[«„“\"'‘]?(?P<alias>[A-ZÄÖÜÁÉÍÓÚÀÈÇ][\w-]{2,14})[»“”\"'’]?\s?\)")
+_ALIAS: Final = re.compile(
+    r"\(\s?[^()\n]{0,40}?[«„“\"'‘]?(?P<alias>[A-ZÄÖÜÁÉÍÓÚÀÈÇ][\w-]{2,14})[»“”\"'’]?\s?\)"
+)
+_DIGIT: Final = re.compile(r"\d")
 _FILL: Final = re.compile(r"\{(\w+)\}")
 _OWNER_REACH: Final = 400
 _SHORT_NAME: Final = 8
@@ -72,7 +77,9 @@ class ReferenceReader:
         self._provisions = reader(language.code)
         self._eu = eu_reader(language.code)
         self._slug_map = data["language"].get("slug", {})
-        self._places = {fold(s): place for place, same in data.get("places", {}).items() for s in same}
+        self._places = {
+            fold(s): place for place, same in data.get("places", {}).items() for s in same
+        }
         self._laws: Names[Law] = Names(capitals=data["language"].get("capital_names", False))
         self._by_id: dict[str, Law] = {}
         self._cited: dict[str, list[Law]] = {}
@@ -83,8 +90,12 @@ class ReferenceReader:
         self._link = language.compile(link.get("link", ""), ignore_case=True)
         self._link_back = language.compile(link.get("link_back", r"[\s,:]{1,4}"), ignore_case=True)
         self._other_after = language.compile(link.get("not_law_after", "(?!)"), ignore_case=True)
-        self._other_before = language.compile(rf"(?:{link.get('not_law_before', '(?!)')})\Z", ignore_case=True)
-        self._heading = re.compile(r"[ \t\u00a0]*(?:\n|$|\.?[ \t\u00a0]*[-–—:][ \t\u00a0]|[-–:.]?[ \t\u00a0]*\S[^\n.;]{0,90}\n)")
+        self._other_before = language.compile(
+            rf"(?:{link.get('not_law_before', '(?!)')})\Z", ignore_case=True
+        )
+        self._heading = re.compile(
+            r"[ \t\u00a0]*(?:\n|$|\.?[ \t\u00a0]*[-–—:][ \t\u00a0]|[-–:.]?[ \t\u00a0]*\S[^\n.;]{0,90}\n)"
+        )
         self._acts = self._patterns(data.get("act", []))
         self._cases = self._patterns(data.get("case", []))
         self._others = self._patterns(data.get("other", []))
@@ -101,14 +112,25 @@ class ReferenceReader:
         self._alias = language.compile(pointing["alias"]) if "alias" in pointing else None
         self._law_word = language.compile(pointing["law_word"]) if "law_word" in pointing else None
         self._defines = language.compile(pointing["defines"]) if "defines" in pointing else None
-        self._founding = language.compile(rf"(?:{pointing.get('founding', '(?!)')})\Z", ignore_case=True)
-        self._amending = language.compile(rf"(?:{pointing.get('amending', '(?!)')})\Z", ignore_case=True)
+        self._founding = language.compile(
+            rf"(?:{pointing.get('founding', '(?!)')})\Z", ignore_case=True
+        )
+        self._amending = language.compile(
+            rf"(?:{pointing.get('amending', '(?!)')})\Z", ignore_case=True
+        )
         self._unknown = language.compile(link.get("unknown_law", "(?!)"))
-        self._owner = language.compile(rf"(?<!\w)(?:{link['owner']}) ", ignore_case=True) if "owner" in link else None
+        self._owner = (
+            language.compile(rf"(?<!\w)(?:{link['owner']}) ", ignore_case=True)
+            if "owner" in link
+            else None
+        )
         self._carry = re.compile(link.get("carry", "(?!)"))
         self._foreign = language.compile(link.get("foreign_law", "(?!)"))
         self._ranks = {
-            fold(s): rank for rank, words in data.get("ranks", {}).items() for w in words for s in expand(w)
+            fold(s): rank
+            for rank, words in data.get("ranks", {}).items()
+            for w in words
+            for s in expand(w)
         }
 
     # ------------------------------------------------------------ set-up
@@ -118,15 +140,22 @@ class ReferenceReader:
         rows = {row["id"]: row for row in _table(self._lang)}
         for item in data.get("law", []):
             row = rows.get(item["id"], {})
-            law = _eu_act(item["id"], item["names"][0], self._lang) if "title" not in item else Law(
-                id=item["id"],
-                title=item["title"],
-                jurisdiction=item.get("jurisdiction", country),
-                kind=item.get("kind", "legislation"),
-                url=item.get("url") or row.get("url") or None,
-                fields=(*item.get("fields", {}).items(), *((("eli", row["eli"]),) if row.get("eli") else ())),
-                date=item.get("date") or row.get("date") or None,
-                older=tuple(item.get("older", [])),
+            law = (
+                _eu_act(item["id"], item["names"][0], self._lang)
+                if "title" not in item
+                else Law(
+                    id=item["id"],
+                    title=item["title"],
+                    jurisdiction=item.get("jurisdiction", country),
+                    kind=item.get("kind", "legislation"),
+                    url=item.get("url") or row.get("url") or None,
+                    fields=(
+                        *item.get("fields", {}).items(),
+                        *((("eli", row["eli"]),) if row.get("eli") else ()),
+                    ),
+                    date=item.get("date") or row.get("date") or None,
+                    older=tuple(item.get("older", [])),
+                )
             )
             self._by_id[law.id] = law
             for name in item["names"]:
@@ -138,8 +167,8 @@ class ReferenceReader:
             for way in item.get("cited", []):
                 self._cited.setdefault(way, []).append(law)
         for row in rows.values():
-            law = self._by_id.get(row["id"])
-            if law is None:
+            known = self._by_id.get(row["id"])
+            if known is None:
                 region = row["id"].split(":", 1)[1].split("/", 1)[0]
                 law = Law(
                     row["id"],
@@ -150,6 +179,8 @@ class ReferenceReader:
                     fields=(("eli", row["eli"]),) if row.get("eli") else (),
                 )
                 self._by_id[law.id] = law
+            else:
+                law = known
             for way in filter(None, row.get("cited", "").split("|")):
                 self._cited.setdefault(way, []).append(law)
             for name in filter(None, row["names"].split("|")):
@@ -170,7 +201,9 @@ class ReferenceReader:
         chambers = data.get("chambers", {})
         compile_ = self._language.compile
         self._chamber_before = (
-            compile_(rf"(?<!\w)(?:{chambers['before']})\Z", ignore_case=True) if "before" in chambers else None
+            compile_(rf"(?<!\w)(?:{chambers['before']})\Z", ignore_case=True)
+            if "before" in chambers
+            else None
         )
         self._chamber_after = compile_(chambers.get("after", "(?!)(?P<chamber>)"), ignore_case=True)
         self._no_number = compile_(r"\S* ?\{number\}")
@@ -183,7 +216,9 @@ class ReferenceReader:
             if "pattern" in item:
                 self._described.append((self._language.compile(item["pattern"]), item["id"]))
                 continue
-            spellings = [s for n in (*item.get("names", []), *item.get("abbr", [])) for s in expand(n)]
+            spellings = [
+                s for n in (*item.get("names", []), *item.get("abbr", [])) for s in expand(n)
+            ]
             if not item["id"]:  # looks like a court and is none: "BFH/NV" is a journal
                 for name in spellings:
                     self._courts.add(name, ("", ""), exact=True)
@@ -207,8 +242,12 @@ class ReferenceReader:
                 every += [f"(?i:{any_of([s])})" if len(s) > 6 else any_of([s]) for s in spellings]
         every.sort(key=len, reverse=True)
         # The look ahead at the first letter spares the long list at most places of a text.
-        first = "".join(sorted({re.escape(c) for s in starts for c in (s[0].lower(), s[0].upper())}))
-        self._language.macros["court"] = rf"(?:(?=[{first}])(?:" + "|".join(every) + "))" if every else "(?!)"
+        first = "".join(
+            sorted({re.escape(c) for s in starts for c in (s[0].lower(), s[0].upper())})
+        )
+        self._language.macros["court"] = (
+            rf"(?:(?=[{first}])(?:" + "|".join(every) + "))" if every else "(?!)"
+        )
 
     def _patterns(self, items: list[dict[str, Any]]) -> list[_Pattern]:
         out = []
@@ -226,6 +265,16 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ courts
 
+    def court_value(self, court: Court) -> ReferenceValue:
+        """Describe a court as a reference."""
+        country = {"cjeu": "eu", "eugc": "eu", "eucst": "eu", "echr": "int"}
+        return ReferenceValue(
+            country.get(court.id, self._language.country),
+            "named",
+            title=court.name,
+            court=court.id,
+        )
+
     def courts(self, text: str) -> list[Court]:
         """List every court named in the text."""
         found = [Court(s, e, *entries[0]) for s, e, entries in self._courts.find(text)]
@@ -233,11 +282,15 @@ class ReferenceReader:
             for match in pattern.finditer(text):
                 place = " ".join(match["place"].split())
                 number = match.groupdict().get("number")
-                key = f"{court}-{self._slug(self._places.get(fold(place), place))}" + (f"-{number}" if number else "")
+                key = f"{court}-{self._slug(self._places.get(fold(place), place))}" + (
+                    f"-{number}" if number else ""
+                )
                 title = name if "{" in name else name + " {place}"
                 if "{number}" in name and not number:
                     title = " ".join(self._no_number.sub(" ", name).split())
-                found.append(Court(match.start(), match.end(), key, title.format(place=place, number=number)))
+                found.append(
+                    Court(match.start(), match.end(), key, title.format(place=place, number=number))
+                )
         described: dict[str, str] = {}
         for pattern, prefix in self._described:
             for match in pattern.finditer(text):
@@ -269,13 +322,20 @@ class ReferenceReader:
         if match := self._chamber_after.match(text, end):
             end = match.end()
             named.append(match["chamber"])
-        return replace(court, start=start, end=end, chamber=" ".join(", ".join(n.strip(" ,(-") for n in named).split()) or None)
+        return replace(
+            court,
+            start=start,
+            end=end,
+            chamber=" ".join(", ".join(n.strip(" ,(-") for n in named).split()) or None,
+        )
 
     def _slug(self, text: str) -> str:
         for old, new in self._slug_map.items():
             text = text.replace(old, new)
         plain = unicodedata.normalize("NFKD", text.casefold())
-        return "-".join(re.findall(r"[a-z0-9]+", "".join(c for c in plain if not unicodedata.combining(c))))
+        return "-".join(
+            re.findall(r"[a-z0-9]+", "".join(c for c in plain if not unicodedata.combining(c)))
+        )
 
     # ------------------------------------------------------------ laws
 
@@ -287,29 +347,46 @@ class ReferenceReader:
             law = laws[0]
             if not law.id:
                 continue  # looks like a law and is none: "constitution de partie civile"
-            if end - start <= _SHORT_NAME and _PART_OF_WORD.search(text[max(0, start - 2) : start] + "\0" + text[end : end + 2]):
+            if end - start <= _SHORT_NAME and _PART_OF_WORD.search(
+                text[max(0, start - 2) : start] + "\0" + text[end : end + 2]
+            ):
                 continue  # "BGB-Gesellschaft" and "MüKo-BGB" do not cite the law
             others = tuple(sorted({x.id for x in laws}))
             form = "short" if end - start <= 8 else "named"
             unsure = others if len(others) > 1 else ()
-            choices = [*laws, *(self._by_id[x] for one in laws for x in one.older if x in self._by_id)]
+            choices = [
+                *laws,
+                *(self._by_id[x] for one in laws for x in one.older if x in self._by_id),
+            ]
             choices = choices if len({x.id for x in choices}) > 1 else []
-            found.append(Instrument(start, end, law, form, "name", 0.9, candidates=unsure, choices=tuple(choices)))
+            found.append(
+                Instrument(
+                    start, end, law, form, "name", 0.9, candidates=unsure, choices=tuple(choices)
+                )
+            )
         for item in self._acts:
             if item.options.get("home") and item.options["jurisdiction"] != home:
                 continue  # "wet van 3 juli 1978" is Belgian only in a Belgian text
             for match in item.pattern.finditer(text):
                 found += self._numbered(match, item)
-        found += [Instrument(m.start(), m.end(), None, "relative", "own") for m in self._own.finditer(text)]
-        found += [Instrument(m.start(), m.end(), None, "relative", "foreign", 0.5) for m in self._foreign.finditer(text)]
+        found += [
+            Instrument(m.start(), m.end(), None, "relative", "own")
+            for m in self._own.finditer(text)
+        ]
+        found += [
+            Instrument(m.start(), m.end(), None, "relative", "foreign", 0.5)
+            for m in self._foreign.finditer(text)
+        ]
         found = _settle(_longest(found))
         found = self._add_aliases(text, found)
-        found = self._add_same(text, found)
-        return found
+        return self._add_same(text, found)
 
     def _home(self, text: str) -> str:
         """Say whose laws a name means when countries with one language share it, such as "Grondwet"."""
-        counts = {country: sum(1 for _ in signs.finditer(text)) for country, signs in self._countries.items()}
+        counts = {
+            country: sum(1 for _ in signs.finditer(text))
+            for country, signs in self._countries.items()
+        }
         own = self._language.country
         return max(counts, key=lambda c: (counts[c], c == own)) if any(counts.values()) else own
 
@@ -324,11 +401,19 @@ class ReferenceReader:
                 return
             start = current.start() if current is match else current.start("number")
             law, choices = self._which(match.string, current, groups, item.options, law)
-            unsure = tuple(sorted({x.id for x in choices})) if not law.id or law not in choices else ()
+            unsure = (
+                tuple(sorted({x.id for x in choices})) if not law.id or law not in choices else ()
+            )
             score = 0.7 if choices else 1.0
             yield Instrument(
-                start, current.end(), law, "full", item.options["name"], score,
-                candidates=unsure if len(unsure) > 1 else (), choices=choices,
+                start,
+                current.end(),
+                law,
+                "full",
+                item.options["name"],
+                score,
+                candidates=unsure if len(unsure) > 1 else (),
+                choices=choices,
             )
             current = item.more.match(match.string, current.end()) if item.more else None
 
@@ -343,7 +428,9 @@ class ReferenceReader:
         url = _fill(options["url"], parts) if linked else None
         title = " ".join(str(groups.get("title") or "").split())
         fields = tuple(
-            (key, filled) for key, t in options.get("fields", {}).items() if (filled := _fill(t, parts))
+            (key, filled)
+            for key, t in options.get("fields", {}).items()
+            if (filled := _fill(t, parts))
         )
         return Law(
             work,
@@ -356,7 +443,12 @@ class ReferenceReader:
         )
 
     def _which(
-        self, text: str, match: re.Match[str], groups: dict[str, str | None], options: Mapping[str, Any], law: Law
+        self,
+        text: str,
+        match: re.Match[str],
+        groups: dict[str, str | None],
+        options: Mapping[str, Any],
+        law: Law,
     ) -> tuple[Law, tuple[Law, ...]]:
         """Tell laws with the same number apart by the date or the region named beside them."""
         parts = self._fill_parts(groups, options)
@@ -385,7 +477,9 @@ class ReferenceReader:
             law = replace(law, id="")
         return default or law, known
 
-    def _fill_parts(self, groups: Mapping[str, str | None], options: Mapping[str, Any]) -> dict[str, str]:
+    def _fill_parts(
+        self, groups: Mapping[str, str | None], options: Mapping[str, Any]
+    ) -> dict[str, str]:
         parts = {k: " ".join(v.split()) for k, v in groups.items() if v}
         for key in ("page", "number", "year"):
             # A pattern cannot use one group name twice, so other places have "year_after" and "year_in".
@@ -402,7 +496,9 @@ class ReferenceReader:
             parts["year"] = _full_year(year)
         if "date" in parts:
             written = parts["date"]
-            date = self._values.iso_date(written) or self._values.iso_date(f"{written} {parts.get('year', '')}")
+            date = self._values.iso_date(written) or self._values.iso_date(
+                f"{written} {parts.get('year', '')}"
+            )
             date = date or self._values.iso_date(f"{written} de {parts.get('year', '')}")
             if not date and (mark := re.fullmatch(r"\d{1,2}([./-])\d{1,2}", written)):
                 date = self._values.iso_date(f"{written}{mark[1]}{parts.get('year', '')}")
@@ -437,7 +533,9 @@ class ReferenceReader:
                 continue
             if base is None or not self._is_amending(text, item):
                 base = item
-            reach = min(item.end + self._alias_reach, starts[i + 1] if i + 1 < len(found) else len(text))
+            reach = min(
+                item.end + self._alias_reach, starts[i + 1] if i + 1 < len(found) else len(text)
+            )
             if self._founding.search(text[max(0, item.start - 60) : item.start]):
                 continue  # "the Authority established by Regulation 1093/2010 (EBA)"
             if item.rule == "name":
@@ -446,17 +544,29 @@ class ReferenceReader:
             found_name = _ALIAS.search(text, item.end, reach)
             if found_name and item.rule == "name" and found_name.start() > item.end + 3:
                 found_name = None
-            if found_name and sum(c.isupper() for c in found_name["alias"]) > 1 and self._alias_form.fullmatch(found_name["alias"]):
+            if (
+                found_name
+                and sum(c.isupper() for c in found_name["alias"]) > 1
+                and self._alias_form.fullmatch(found_name["alias"])
+            ):
                 if self._is_alias(text[item.end : found_name.start("alias")], found_name["alias"]):
                     names.setdefault(found_name["alias"], (found_name.end(), base))
             elif self._alias and (found_name := self._alias.search(text, item.end, reach)):
                 # "Decision 2010/87 … under Directive 95/46 (the 'SCC Decision')": the sort of act decides.
                 letter = self._eu.letter(found_name["alias"].split()[-1])
-                named = [f for f in found[max(0, i - 6) : i + 1] if f.law and _celex_letter(f.law) == letter]
+                named = [
+                    f
+                    for f in found[max(0, i - 6) : i + 1]
+                    if f.law and _celex_letter(f.law) == letter
+                ]
                 if letter is None or _celex_letter(base.law) == letter:
                     names.setdefault(found_name["alias"], (found_name.end(), base))
                 elif named and item.start - named[-1].end < 2 * _ALIAS_REACH:
-                    first = named[-2] if len(named) > 1 and self._is_amending(text, named[-1]) else named[-1]
+                    first = (
+                        named[-2]
+                        if len(named) > 1 and self._is_amending(text, named[-1])
+                        else named[-1]
+                    )
                     names.setdefault(found_name["alias"], (found_name.end(), first))
         if not names:
             return found
@@ -467,7 +577,17 @@ class ReferenceReader:
         for start, end, entries in aliases.find(text):
             known, item = entries[0]
             if start >= known:
-                extra.append(replace(item, start=start, end=end, form="short", rule="alias", score=0.85, antecedent=item.start))
+                extra.append(
+                    replace(
+                        item,
+                        start=start,
+                        end=end,
+                        form="short",
+                        rule="alias",
+                        score=0.85,
+                        antecedent=item.start,
+                    )
+                )
         return _longest(found + extra)
 
     def _is_amending(self, text: str, item: Instrument) -> bool:
@@ -505,27 +625,50 @@ class ReferenceReader:
             word = fold(what)[:5]
             letter = self._eu.letter(what) if what else None
             until = bisect_right(starts, match.start() - 1)
-            before = [f for f in named[max(0, until - 40) : until] if match.start() - f.end < _SAME_REACH]
+            before = [
+                f for f in named[max(0, until - 40) : until] if match.start() - f.end < _SAME_REACH
+            ]
             target = next(
                 (f for f in reversed(before) if word and word in fold(text[f.start : f.end])), None
             )
-            typed = next((f for f in reversed(before) if letter and _celex_letter(f.law) == letter), None)
+            typed = next(
+                (f for f in reversed(before) if letter and _celex_letter(f.law) == letter), None
+            )
             if typed is not None and (target is None or typed.start > target.start):
                 target = typed
             inside = self._same_inside
             titled = next(
-                (f for f in reversed(before) if f.law and word and (
-                    word in fold(f.law.title) if inside else fold(f.law.title).startswith(word)
-                )), None
+                (
+                    f
+                    for f in reversed(before)
+                    if f.law
+                    and word
+                    and (
+                        word in fold(f.law.title) if inside else fold(f.law.title).startswith(word)
+                    )
+                ),
+                None,
             )
             if titled is not None and (target is None or titled.start > target.start):
                 target = titled
-            target = target or next((f for f in reversed(before) if f.law and word and word in fold(f.law.title)), None)
+            target = target or next(
+                (f for f in reversed(before) if f.law and word and word in fold(f.law.title)), None
+            )
             if target is None and not word and before:
                 last = found[bisect_right(every, match.start() - 1) - 1]
                 target = last if last.law is not None else None
             if target is not None:
-                extra.append(replace(target, start=match.start(), end=match.end(), form="supra", rule="same", score=0.7, antecedent=target.start))
+                extra.append(
+                    replace(
+                        target,
+                        start=match.start(),
+                        end=match.end(),
+                        form="supra",
+                        rule="same",
+                        score=0.7,
+                        antecedent=target.start,
+                    )
+                )
             else:
                 extra.append(Instrument(match.start(), match.end(), None, "relative", "same", 0.4))
         return _longest(found + extra) if extra else found
@@ -565,7 +708,7 @@ class ReferenceReader:
                     if more is None or found is None:
                         break
                     chains.append((chain, law, after))
-                    chain, law, done = more, found, found.end
+                    chain, law, done = more, found, found.end  # noqa: PLW2901
                     used.add(law.start)
             elif self._is_heading(text, chain) or self._not_law(text, chain):
                 continue
@@ -584,7 +727,11 @@ class ReferenceReader:
         covered = _cover([(m.start, m.end) for m, _ in drafts])
         for pattern in self._others:
             for match in pattern.pattern.finditer(text):
-                drafts += [(m, None) for m in self._other_list(match, pattern) if not covered(m.start, m.end)]
+                drafts += [
+                    (m, None)
+                    for m in self._other_list(match, pattern)
+                    if not covered(m.start, m.end)
+                ]
         return _finish(drafts)
 
     @staticmethod
@@ -603,22 +750,22 @@ class ReferenceReader:
         same: dict[str, dict[str, Instrument]] = {}
         for chain, law, _ in chains:
             if law is not None and law.law is not None and not law.candidates:
-                for value in filter(None, map(self._carries, chain.items)):
-                    same.setdefault(value, {}).setdefault(law.law.id, law)
+                for number in filter(None, map(self._carries, chain.items)):
+                    same.setdefault(number, {}).setdefault(law.law.id, law)
         last: dict[str, Instrument] = {}
         for chain, law, after in chains:
             value = self._carries(chain.items[0])
             if value is None:
                 yield chain, law, after
                 continue
-            kind = self._kind(value)
+            sort = self._kind(value)
             if law is None:
                 known = [*same.get(value, {}).values()]
-                found = known[0] if len(known) == 1 else last.get(kind)
+                found = known[0] if len(known) == 1 else last.get(sort)
                 yield chain, _pointer(found, chain, "carried", 0.6) if found else None, True
                 continue
-            if kind and law.law is not None:
-                last[kind] = law
+            if sort and law.law is not None:
+                last[sort] = law
             yield chain, law, after
 
     @staticmethod
@@ -631,25 +778,38 @@ class ReferenceReader:
         value = next((v for u, v in item.path if u == "article"), None)
         return value if value and self._carry.match(value) else None
 
-    def _law_after(self, text: str, chain: Chain, starts: Mapping[int, Instrument]) -> Instrument | None:
+    def _law_after(
+        self, text: str, chain: Chain, starts: Mapping[int, Instrument]
+    ) -> Instrument | None:
         match = self._link.match(text, chain.end)
         at = match.end() if match else chain.end
         gap = text[chain.end : at + len(text[at : at + 9]) - len(text[at : at + 9].lstrip())]
-        if "\n" in gap and not gap.strip() and not text[text.rfind("\n", 0, chain.start) + 1 : chain.start].strip():
+        if (
+            "\n" in gap
+            and not gap.strip()
+            and not text[text.rfind("\n", 0, chain.start) + 1 : chain.start].strip()
+        ):
             return None  # a heading, with the text that follows it
         if chain.contract and not text[chain.end : at].strip(" ,\n\t\u00a0"):
             return None  # "Clause 9 GDPR" names two things
         while at < len(text) and text[at].isspace():
             at += 1
         for place in range(at, chain.end, -1):
-            if place in starts:  # "of the same Regulation": the link may have taken words of the name
+            if (
+                place in starts
+            ):  # "of the same Regulation": the link may have taken words of the name
                 return starts[place]
         if unknown := self._unknown.match(text, at):
             return Instrument(at, unknown.end(), None, "short", "unknown", 0.6)
         return None
 
     def _law_before(
-        self, text: str, chain: Chain, ends: Mapping[int, Instrument], ordered: list[int], used: set[int]
+        self,
+        text: str,
+        chain: Chain,
+        ends: Mapping[int, Instrument],
+        ordered: list[int],
+        used: set[int],
     ) -> Instrument | None:
         i = bisect_right(ordered, chain.start) - 1
         if chain.contract or i < 0 or chain.start - ordered[i] > 24:
@@ -673,7 +833,7 @@ class ReferenceReader:
 
     def _is_heading(self, text: str, chain: Chain) -> bool:
         line = text.rfind("\n", 0, chain.start) + 1
-        return not text[line : chain.start].strip(" \t«„“\"") and (
+        return not text[line : chain.start].strip(' \t«„“"') and (
             len(chain.items) == 1 and self._heading.match(text, chain.end) is not None
         )
 
@@ -699,17 +859,27 @@ class ReferenceReader:
         item: Item | None = None,
     ) -> Mention:
         law = source.law
-        extra = (("range_to", item.until),) if item and item.until else ()
+        extra: tuple[tuple[str, str], ...] = ()
+        if item and item.until:
+            extra = (("range_to", item.until),)
         if law is None:
             country = self._language.country if source.rule == "unknown" else ""
             if source.rule in ("own", "provision"):
                 extra += (("internal", "true"),) if source.rule == "own" else ()
-            value = ReferenceValue(country, "relative" if not country else "short", "unresolved", pinpoint=pinpoint, fields=extra)
+            value = ReferenceValue(
+                country,
+                "relative" if not country else "short",
+                "unresolved",
+                pinpoint=pinpoint,
+                fields=extra,
+            )
             return Mention(start, end, "legislation", value, source.score, source.rule)
         real = source.rule != "eu.act.unknown"
         if law.jurisdiction == "eu":
             pinpoint = tuple(("point" if unit == "letter" else unit, v) for unit, v in pinpoint)
-        status = "ambiguous" if source.candidates else "resolved" if real and law.id else "unresolved"
+        status = (
+            "ambiguous" if source.candidates else "resolved" if real and law.id else "unresolved"
+        )
         if source.choices and not source.candidates:
             others = sorted({x.id for x in source.choices} - {law.id})
             extra += (("also", "|".join(others)),)
@@ -746,7 +916,8 @@ class ReferenceReader:
                 fields=case.fields,
             )
             out.append(Mention(case.start, case.end, "case", value, 1.0, case.rule))
-        for item in self._cases:
+        numbered = _DIGIT.search(text) is not None  # no case is cited without a number
+        for item in self._cases if numbered else ():
             for match in item.pattern.finditer(text):
                 current: re.Match[str] | None = match
                 while current is not None:
@@ -754,8 +925,12 @@ class ReferenceReader:
                     current = item.more.match(text, current.end()) if item.more else None
         return _best_cases(out)
 
-    def _case(self, first: re.Match[str], match: re.Match[str], options: Mapping[str, Any]) -> Mention:
-        groups = {**first.groupdict(), **match.groupdict()} if match is not first else first.groupdict()
+    def _case(
+        self, first: re.Match[str], match: re.Match[str], options: Mapping[str, Any]
+    ) -> Mention:
+        groups = (
+            {**first.groupdict(), **match.groupdict()} if match is not first else first.groupdict()
+        )
         if match is not first:
             groups["court"] = groups.get("court") or first.groupdict().get("court")
         parts = self._fill_parts(groups, options)
@@ -769,9 +944,19 @@ class ReferenceReader:
         parts["court"] = court or ""
         template = options.get("id", "")
         work = _fill(template, parts) if template and (court or "{court}" not in template) else None
-        pinpoint = ((options.get("point_unit", "paragraph"), parts["point"]),) if "point" in parts else ()
-        start = match.start() if match is first else match.start("item" if "item" in match.re.groupindex else "docket")
-        end = match.start("point_part") if "point_part" in match.re.groupindex and match["point_part"] else match.end()
+        pinpoint = (
+            ((options.get("point_unit", "paragraph"), parts["point"]),) if "point" in parts else ()
+        )
+        start = (
+            match.start()
+            if match is first
+            else match.start("item" if "item" in match.re.groupindex else "docket")
+        )
+        end = (
+            match.start("point_part")
+            if "point_part" in match.re.groupindex and match["point_part"]
+            else match.end()
+        )
         value = ReferenceValue(
             options.get("jurisdiction", self._language.country),
             status="resolved" if work else "unresolved",
@@ -791,13 +976,19 @@ class ReferenceReader:
         out = [self._other(first, pattern.options)]
         at = first.end()
         while pattern.more and (match := pattern.more.match(first.string, at)):
-            out.append(replace(self._other(match, pattern.options, first), start=match.start("item")))
+            out.append(
+                replace(self._other(match, pattern.options, first), start=match.start("item"))
+            )
             at = match.end()
         full = ""
         for i in range(len(out) - 1, -1, -1):
             if out[i].value.work_id or len(out) == 1:
                 break
-            written = first.groupdict().get("date") or "" if i == 0 else first.string[out[i].start : out[i].end]
+            written = (
+                first.groupdict().get("date") or ""
+                if i == 0
+                else first.string[out[i].start : out[i].end]
+            )
             date = out[i].value.date
             if not date and full:
                 written = " ".join([written, *full.split()[len(written.split()) :]])
@@ -825,14 +1016,21 @@ class ReferenceReader:
             date=parts.get("date"),
             url=_fill(options["url"], parts) if "url" in options else None,
         )
-        return Mention(match.start(), match.end(), options.get("kind", "other"), value, 0.9, options["name"])
+        return Mention(
+            match.start(), match.end(), options.get("kind", "other"), value, 0.9, options["name"]
+        )
 
 
 def _eu_act(celex: str, name: str, lang: str) -> Law:
     """Describe an EU act by its CELEX number alone: title, ELI and address follow from it."""
     celex = celex.removeprefix("celex:")
     treaty = celex[0] == "1"
-    return eu_law(celex.split("/")[0] if treaty else celex, name, lang, kind="treaty" if treaty else "legislation")
+    return eu_law(
+        celex.split("/")[0] if treaty else celex,
+        name,
+        lang,
+        kind="treaty" if treaty else "legislation",
+    )
 
 
 def _table(code: str) -> Iterator[dict[str, str]]:
@@ -893,7 +1091,9 @@ def _full_year(year: str) -> str:
 def _pointer(source: Instrument, chain: Chain, rule: str, score: float) -> Instrument:
     """Describe the law of a provision that leaves it out. It covers no text of its own."""
     end = chain.items[-1].end
-    return replace(source, start=end, end=end, form="relative", rule=rule, score=score, antecedent=source.start)
+    return replace(
+        source, start=end, end=end, form="relative", rule=rule, score=score, antecedent=source.start
+    )
 
 
 def _settle(found: list[Instrument]) -> list[Instrument]:
@@ -921,7 +1121,8 @@ def _settle(found: list[Instrument]) -> list[Instrument]:
             law = next((f.law for f in around if f.law and f.law.id in wanted), None)
             if law is not None:
                 kept = replace(law, ambiguous=wanted[law.id].ambiguous)
-                item = replace(item, law=kept, candidates=(), choices=())
+                out.append(replace(item, law=kept, candidates=(), choices=()))
+                continue
         out.append(item)
     return out
 

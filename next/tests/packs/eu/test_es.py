@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Spanish citations, courts, companies, identifiers and values. Every case is a short text of our own."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 """German law as German texts cite it. Every case is a short sentence of our own."""
 
 from __future__ import annotations

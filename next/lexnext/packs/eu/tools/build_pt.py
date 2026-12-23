@@ -1,3 +1,4 @@
+# ruff: noqa: D103, E501, RUF001
 """Rebuild ``data/laws/pt.tsv`` from the official journal of Portugal.
 
     python -I tools/build_pt.py [folder for downloads]
@@ -24,7 +25,9 @@ from typing import Any, Final
 
 SITE: Final = "https://diariodarepublica.pt/dr/"
 SEARCH: Final = SITE + "screenservices/dr/Pesquisas/PesquisaResultado/DataActionGetPesquisas"
-TOKEN: Final = "T6C+9iB49TLra4jEsMeSckDMNhQ="  # noqa: S105  # the value that the site's own script gives every visitor
+TOKEN: Final = (
+    "T6C+9iB49TLra4jEsMeSckDMNhQ="  # the value that the site's own script gives every visitor
+)
 API: Final = "PRsQKjEXDVBC3ZSqkS8k6A"
 OUT: Final = Path(__file__).resolve().parents[1] / "data" / "laws" / "pt.tsv"
 PAGE: Final = 25
@@ -58,12 +61,27 @@ ELI_SINCE: Final = 1991  # older acts have no ELI in the journal
 NAME: Final = re.compile(
     r"(?:Código|Lei|Regime|Estatuto|Regulamento Geral|Novo [Rr]egime|Bases|Regimento) (?:[a-zà-ÿA-Z]+ ){0,20}[\wà-ÿ-]+"
 )
-NOT_NAME: Final = re.compile(r"(?i)altera|revoga|transp|proced|extin|aprova|orçamento|excecional|transitóri|\d|[;:.]")
+NOT_NAME: Final = re.compile(
+    r"(?i)altera|revoga|transp|proced|extin|aprova|orçamento|excecional|transitóri|\d|[;:.]"
+)
 ACRONYM: Final = re.compile(r"\s[-–]\s?([A-Z]{2,9})$")
 OLD_NEW: Final = (
-    ("acç", "aç"), ("ecç", "eç"), ("opç", "oç"), ("epç", "eç"), ("activ", "ativ"), ("actua", "atua"), ("electr", "eletr"),
-    ("colectiv", "coletiv"), ("direct", "diret"), ("project", "projet"), ("sector", "setor"), ("objecto", "objeto"),
-    ("respectiv", "respetiv"), ("arquitect", "arquitet"), ("actos", "atos"), ("acto ", "ato "),
+    ("acç", "aç"),
+    ("ecç", "eç"),
+    ("opç", "oç"),
+    ("epç", "eç"),
+    ("activ", "ativ"),
+    ("actua", "atua"),
+    ("electr", "eletr"),
+    ("colectiv", "coletiv"),
+    ("direct", "diret"),
+    ("project", "projet"),
+    ("sector", "setor"),
+    ("objecto", "objeto"),
+    ("respectiv", "respetiv"),
+    ("arquitect", "arquitet"),
+    ("actos", "atos"),
+    ("acto ", "ato "),
 )
 
 
@@ -80,9 +98,14 @@ def main() -> None:
     rows = {row[0]: row for act in acts if (row := make_row(act))}
     count = Counter(name.casefold() for row in rows.values() for name in set(row[2] + row[3]))
     lines = ["id\ttitle\tnames\tambiguous\turl\tdate\teli"]
-    for key in sorted(rows, key=lambda k: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", k)]):
+    for key in sorted(
+        rows, key=lambda k: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", k)]
+    ):
         work, title, names, acronyms, url, date, eli = rows[key]
-        unique = ["|".join(n for n in dict.fromkeys(group) if count[n.casefold()] == 1) for group in (names, acronyms)]
+        unique = [
+            "|".join(n for n in dict.fromkeys(group) if count[n.casefold()] == 1)
+            for group in (names, acronyms)
+        ]
         lines.append("\t".join([work, title, *unique, url, date, eli]))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -100,7 +123,9 @@ def download() -> Iterator[dict[str, Any]]:
         for hit in found["hits"]:
             yield slim(hit["_source"])
         start += PAGE
-    for rank, number in ((rank, number) for rank, numbers in EXTRA.items() for number in numbers.split()):
+    for rank, number in (
+        (rank, number) for rank, numbers in EXTRA.items() for number in numbers.split()
+    ):
         for hit in search(version, f"{rank} {number}", 0, consolidated=False)["hits"]:
             act = hit["_source"]
             if act.get("tipo") == rank and act.get("numero", "").replace(" ", "") == number:
@@ -122,13 +147,18 @@ def search(version: str, text: str, start: int, *, consolidated: bool) -> dict[s
         "screenData": {"variables": query},
         "clientVariables": {},
     }
-    headers = {"Content-Type": "application/json; charset=UTF-8", "X-CSRFToken": TOKEN, "User-Agent": "Mozilla/5.0"}
+    headers = {
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-CSRFToken": TOKEN,
+        "User-Agent": "Mozilla/5.0",
+    }
     request = urllib.request.Request(SEARCH, json.dumps(body).encode(), headers)
     for attempt in range(4):
         time.sleep(0.2 + 3 * attempt)
         try:
             with urllib.request.urlopen(request, timeout=90) as answer:
-                return json.loads(json.load(answer)["data"]["Resultado"])["hits"]
+                hits: dict[str, Any] = json.loads(json.load(answer)["data"]["Resultado"])["hits"]
+                return hits
         except (OSError, KeyError, ValueError) as error:
             print(start, text, error, file=sys.stderr)
     raise SystemExit("The journal does not answer.")
@@ -146,13 +176,22 @@ def make_row(act: dict[str, Any]) -> tuple[str, str, list[str], list[str], str, 
     if rank is None or parts is None:
         return None
     year, date = act["ano"], act["dataPublicacao"]
-    work = f"ptleg:{rank[0]}/{parts[1]}" + (f"/{year}" if "/" in number else "") + (f"/{parts[2]}" if parts[2] else "")
+    work = (
+        f"ptleg:{rank[0]}/{parts[1]}"
+        + (f"/{year}" if "/" in number else "")
+        + (f"/{parts[2]}" if parts[2] else "")
+    )
     title = clean(act["designacao"] or act["sumario"] or "")
     names, acronyms = [], []
     if match := ACRONYM.search(title):
         acronyms = [] if match[1] in NOT_ACRONYM else [match[1]]
         title = title[: match.start()].strip()
-    if act["designacao"] and NAME.fullmatch(title) and not NOT_NAME.search(title) and 14 < len(title) < 130:
+    if (
+        act["designacao"]
+        and NAME.fullmatch(title)
+        and not NOT_NAME.search(title)
+        and 14 < len(title) < 130
+    ):
         names = list(spellings(title))
     title = title if len(title) <= 160 else title[:157].rsplit(" ", 1)[0] + "…"
     slug = f"{fold(act['tipo'])}/{parts[1].lower()}-{year}-{act['dbId']}"
@@ -169,7 +208,13 @@ def spellings(title: str) -> Iterator[str]:
     after = before = title
     for old, new in OLD_NEW:
         after = after.replace(old, new)
-        before = before if old in before else before.replace(new, old) if new not in ("aç", "eç", "oç") else before
+        before = (
+            before
+            if old in before
+            else before.replace(new, old)
+            if new not in ("aç", "eç", "oç")
+            else before
+        )
     yield after
     if before != title:
         yield before

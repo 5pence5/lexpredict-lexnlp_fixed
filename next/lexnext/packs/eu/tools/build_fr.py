@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 #!/usr/bin/env python3
 """Rebuild data/laws/fr.tsv from the LEGI and court databases that DILA publishes.
 
@@ -359,7 +360,20 @@ def bare(text: str) -> str:
 
 def french_date(iso: str) -> str:
     """2016-02-01 gives "1er février 2016"."""
-    months = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+    months = [
+        "janvier",
+        "février",
+        "mars",
+        "avril",
+        "mai",
+        "juin",
+        "juillet",
+        "août",
+        "septembre",
+        "octobre",
+        "novembre",
+        "décembre",
+    ]
     year, month, day = iso.split("-")
     return f"{'1er' if day == '01' else int(day)} {months[int(month) - 1]} {year}"
 

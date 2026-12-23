@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Rebuild ``data/laws/nl.tsv``: Dutch laws and decrees by citation title and abbreviation.
 
     python -m lexnext.packs.eu.tools.build_nl
@@ -54,7 +55,8 @@ def listed(kind: str, date: str) -> dict[str, tuple[str, str]]:
         query = urllib.parse.quote(f"dcterms.type=={kind} and overheidbwb.geldigheidsdatum=={date}")
         for _ in range(5):  # under load the service sometimes answers with an empty or a short page
             page = fetch(f"{SEARCH}&query={query}&maximumRecords={PAGE}&startRecord={start}")
-            total = int((re.search(r"<numberOfRecords>(\d+)", page) or [0, "-1"])[1])
+            match = re.search(r"<numberOfRecords>(\d+)", page)
+            total = int(match[1]) if match else -1
             if total >= 0 and page.count("<record>") == min(PAGE, max(0, total - start + 1)):
                 break
             time.sleep(3)

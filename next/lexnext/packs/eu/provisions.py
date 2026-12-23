@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """Read chains of provisions: ``§§ 8 Abs. 3 Nr. 2, 8b``, ``n.os 1 e 2 do artigo 5.º``.
 
 One small parser serves every language. The data file names the units, their
@@ -90,7 +91,7 @@ class ProvisionReader:
     def __init__(self, language: Rules) -> None:
         data = language.data["provisions"]
         self._strip = str.maketrans("", "", data.get("strip", "") + " \t\n\r\u00a0\u202f\u2009()")
-        self._strip |= dict.fromkeys(map(ord, "‑\u2010"), "-")
+        self._strip |= str.maketrans("\u2011\u2010", "--")
         self._trim = re.compile(data["trim"]) if "trim" in data else None
         self._ordinals = language.ordinals
         self._spelled = {
@@ -102,7 +103,9 @@ class ProvisionReader:
         # One spelling for "5 bis" and "5-bis" where the language has one.
         self._suffix_join = data.get("suffix_join", " ")
         hyphen = "[-‑]?" if "suffix_join" in data else ""
-        self._suffix = re.compile(rf"(.*?[^\s-])\s{{0,8}}{hyphen}({more})\s*", re.IGNORECASE | re.DOTALL)
+        self._suffix = re.compile(
+            rf"(.*?[^\s-])\s{{0,8}}{hyphen}({more})\s*", re.IGNORECASE | re.DOTALL
+        )
         suffix = rf"(?:\s{{0,3}}(?i:{more}))?" if data.get("suffixes") else ""
         units = []
         for rank, item in enumerate(data["unit"]):
@@ -133,7 +136,9 @@ class ProvisionReader:
                     value=item.get("value", ""),
                     contract=item.get("contract", False),
                     again=item.get("again", ""),
-                    alone=re.compile(rf"(?<!\w){language.fill(item['alone'])}") if "alone" in item else None,
+                    alone=re.compile(rf"(?<!\w){language.fill(item['alone'])}")
+                    if "alone" in item
+                    else None,
                     lettered=item.get("lettered", False),
                 )
             )
@@ -147,13 +152,17 @@ class ProvisionReader:
         self._outward = language.compile(data.get("outward", "(?!)"), ignore_case=True)
         # How an inner unit after a complete article leads out to the next article.
         self._outward_next = (
-            language.compile(data["outward_next"], ignore_case=True) if "outward_next" in data else self._outward
+            language.compile(data["outward_next"], ignore_case=True)
+            if "outward_next" in data
+            else self._outward
         )
         self._tight = tuple(
             (by_name[t["after"]], by_name[t["unit"]], re.compile(t["pattern"]))
             for t in data.get("tight", [])
         )
-        self._ordinal_list = re.compile(rf"(?<!\w)({ordinal})(?=\s?,|\s{{1,3}}[^\W\d]{{1,4}}\s)", re.IGNORECASE)
+        self._ordinal_list = re.compile(
+            rf"(?<!\w)({ordinal})(?=\s?,|\s{{1,3}}[^\W\d]{{1,4}}\s)", re.IGNORECASE
+        )
         first = [rf"(?<!\w){any_of(item['words'])}" for item in data["unit"]]
         first += [u.before.pattern for u in units if u.before is not None]
         if any(u.before is not None for u in units):
@@ -180,14 +189,20 @@ class ProvisionReader:
             return None
         start = _skip(text, link.end())
         for unit in self._units:
-            if unit.opens and unit.name == chain.items[-1].path[0][0] and (number := unit.number.match(text, start)):
+            if (
+                unit.opens
+                and unit.name == chain.items[-1].path[0][0]
+                and (number := unit.number.match(text, start))
+            ):
                 more = self._read(text, start, (unit, self._value(number[0], unit), number.end()))
                 return more if isinstance(more, Chain) else None
         return None
 
     # ------------------------------------------------------------ one chain
 
-    def _read(self, text: str, start: int, opening: tuple[_Unit, str, int] | None = None) -> Chain | int:
+    def _read(
+        self, text: str, start: int, opening: tuple[_Unit, str, int] | None = None
+    ) -> Chain | int:
         """Read the chain that starts here, or say from where to look on when there is none.
 
         Without the second answer a long list such as ``para. 1, para. 2, …`` would be read again from each item.
@@ -284,7 +299,11 @@ class ProvisionReader:
         steps = [(unit, value)]
         for _ in range(4):
             for after, inner, pattern in self._tight:
-                if steps[-1][0] is after and inner.rank < below and (match := pattern.match(text, end)):
+                if (
+                    steps[-1][0] is after
+                    and inner.rank < below
+                    and (match := pattern.match(text, end))
+                ):
                     steps.append((inner, self._clean(match[1])))
                     end = match.end()
                     break
@@ -308,7 +327,11 @@ class ProvisionReader:
             unit, value, end = found
             if unit.opens and any(u.opens and u.contract != unit.contract for u, _ in current.path):
                 return None
-            if unit.rank > current.path[-1][0].rank and weak and not self._leads_out(text, end, unit):
+            if (
+                unit.rank > current.path[-1][0].rank
+                and weak
+                and not self._leads_out(text, end, unit)
+            ):
                 return self._refine(text, here, state, found)
             whole = any(u.opens for d in state.group for u, _ in d.path)
             if whole and not unit.opens and self._leads_out(text, end, unit):
@@ -319,7 +342,11 @@ class ProvisionReader:
                 return end
             deeper = [(u, v) for u, v in current.path if u.rank < unit.rank]
             if joined or unit.opens or not any(u.opens for u, _ in current.path):
-                keep = deeper if not (joined and unit.opens) and any(u.opens for u, _ in deeper) else []
+                keep = (
+                    deeper
+                    if not (joined and unit.opens) and any(u.opens for u, _ in deeper)
+                    else []
+                )
                 if joined or unit.opens or any(u.opens for u, _ in state.group[0].path):
                     self._close(state)
                 deeper = keep
@@ -328,8 +355,8 @@ class ProvisionReader:
             return end
         if joined:
             return None
-        if weak and (end := self._refine_list(text, here, state)):
-            return end
+        if weak and (refined := self._refine_list(text, here, state)):
+            return refined
         # A bare number: decide which level it continues.
         level = self._level(text, here, state, weak=weak)
         if level is None:
@@ -430,7 +457,11 @@ class ProvisionReader:
                 unit, last = current.path[place]
                 match = unit.number.match(text, here)
                 if match and (_compare(last, self._value(match[0], unit)) or 0) > 0:
-                    value, end, path = self._value(match[0], unit), match.end(), current.path[:place]
+                    value, end, path = (
+                        self._value(match[0], unit),
+                        match.end(),
+                        current.path[:place],
+                    )
                     break
             else:
                 return None
@@ -518,7 +549,9 @@ def _compare(last: str, value: str) -> int | None:
         gap = int(b[1]) - int(a[1])
         return 1 if gap in (0, 1) and value != last else 2 if gap > 0 else 0
     if a or b:
-        return 2 if b and len(last) > 6 and _roman(last) is None else None  # "articles préliminaire et 591"
+        return (
+            2 if b and len(last) > 6 and _roman(last) is None else None
+        )  # "articles préliminaire et 591"
     if len(last) + len(value) > 2 and (c := _roman(last)) and (d := _roman(value)):
         return 1 if d == c + 1 else 2 if d > c else 0
     if len(last) == len(value) == 1:
@@ -534,7 +567,10 @@ def _leap(last: str, value: str) -> int:
 
 
 def _roman(text: str) -> int | None:
-    digits = [{"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}.get(c) for c in text.lower()]
+    digits = [
+        {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}.get(c)
+        for c in text.lower()
+    ]
     if not digits or None in digits:
         return None
     pairs = zip(digits, [*digits[1:], 0], strict=True)

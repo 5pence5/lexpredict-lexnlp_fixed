@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Portuguese citations, courts, companies, identifiers and values. Every case is a short text of our own."""
 
 from __future__ import annotations
@@ -29,75 +30,152 @@ def found(text: str) -> list[tuple[str, str | None]]:
             [("Decreto-Lei n.º 446/85, de 25 de outubro", "ptleg:dl/446/1985")],
         ),
         ("o DL 446/85 regula", [("DL 446/85", "ptleg:dl/446/1985")]),
-        ("a Lei n.º 58/2019, de 8 de Agosto,", [("Lei n.º 58/2019, de 8 de Agosto", "ptleg:lei/58/2019")]),
+        (
+            "a Lei n.º 58/2019, de 8 de Agosto,",
+            [("Lei n.º 58/2019, de 8 de Agosto", "ptleg:lei/58/2019")],
+        ),
         ("o D.L. n° 442-C/88 aprovou", [("D.L. n° 442-C/88", "ptleg:dl/442-C/1988")]),
         (
             "a Lei Orgânica n.º 2/2003, de 22 de agosto",
             [("Lei Orgânica n.º 2/2003, de 22 de agosto", "ptleg:lei-organica/2/2003")],
         ),
-        ("na Portaria n.º 1456/2001, de 28 de Dezembro.", [("Portaria n.º 1456/2001, de 28 de Dezembro", "ptleg:portaria/1456/2001")]),
+        (
+            "na Portaria n.º 1456/2001, de 28 de Dezembro.",
+            [("Portaria n.º 1456/2001, de 28 de Dezembro", "ptleg:portaria/1456/2001")],
+        ),
         (
             "o Decreto Legislativo Regional n.º 27/2008/A, de 24 de julho",
-            [("Decreto Legislativo Regional n.º 27/2008/A, de 24 de julho", "ptleg:decreto-regional/27/2008/A")],
+            [
+                (
+                    "Decreto Legislativo Regional n.º 27/2008/A, de 24 de julho",
+                    "ptleg:decreto-regional/27/2008/A",
+                )
+            ],
         ),
         ("o DLR n.º 2/2010/M", [("DLR n.º 2/2010/M", "ptleg:decreto-regional/2/2010/M")]),
-        ("o Decreto-Lei n.º 47 344, de 25 de Novembro de 1966", [("Decreto-Lei n.º 47 344, de 25 de Novembro de 1966", CC)]),
+        (
+            "o Decreto-Lei n.º 47 344, de 25 de Novembro de 1966",
+            [("Decreto-Lei n.º 47 344, de 25 de Novembro de 1966", CC)],
+        ),
         (
             "Leis n.os 30/2017, de 30 de maio, e 70/2017, de 14 de agosto",
-            [("Leis n.os 30/2017, de 30 de maio", "ptleg:lei/30/2017"), ("70/2017, de 14 de agosto", "ptleg:lei/70/2017")],
+            [
+                ("Leis n.os 30/2017, de 30 de maio", "ptleg:lei/30/2017"),
+                ("70/2017, de 14 de agosto", "ptleg:lei/70/2017"),
+            ],
         ),
         # from the article inwards and from the letter outwards
-        ("o artigo 483.º, n.º 1, alínea a), do Código Civil", [("artigo 483.º, n.º 1, alínea a), do Código Civil", f"{CC}#article_483/paragraph_1/letter_a")]),
+        (
+            "o artigo 483.º, n.º 1, alínea a), do Código Civil",
+            [
+                (
+                    "artigo 483.º, n.º 1, alínea a), do Código Civil",
+                    f"{CC}#article_483/paragraph_1/letter_a",
+                )
+            ],
+        ),
         (
             "os n.os 1 e 2 do artigo 5.º do CPC",
-            [("n.os 1", f"{CPC}#article_5/paragraph_1"), ("2 do artigo 5.º do CPC", f"{CPC}#article_5/paragraph_2")],
+            [
+                ("n.os 1", f"{CPC}#article_5/paragraph_1"),
+                ("2 do artigo 5.º do CPC", f"{CPC}#article_5/paragraph_2"),
+            ],
         ),
-        ("a alínea b) do n.º 1 do artigo 662.º do CPC", [("alínea b) do n.º 1 do artigo 662.º do CPC", f"{CPC}#article_662/paragraph_1/letter_b")]),
+        (
+            "a alínea b) do n.º 1 do artigo 662.º do CPC",
+            [
+                (
+                    "alínea b) do n.º 1 do artigo 662.º do CPC",
+                    f"{CPC}#article_662/paragraph_1/letter_b",
+                )
+            ],
+        ),
         (
             "a primeira parte da alínea b) do nº2 do art. 662º do CPC",
-            [("primeira parte da alínea b) do nº2 do art. 662º do CPC", f"{CPC}#article_662/paragraph_2/letter_b/subparagraph_primeira parte")],
+            [
+                (
+                    "primeira parte da alínea b) do nº2 do art. 662º do CPC",
+                    f"{CPC}#article_662/paragraph_2/letter_b/subparagraph_primeira parte",
+                )
+            ],
         ),
-        ("(art.º 829-A, n.º 1 do C.C.)", [("art.º 829-A, n.º 1 do C.C.", f"{CC}#article_829-A/paragraph_1")]),
+        (
+            "(art.º 829-A, n.º 1 do C.C.)",
+            [("art.º 829-A, n.º 1 do C.C.", f"{CC}#article_829-A/paragraph_1")],
+        ),
         (
             "arts. 334° e 762°, ambos do Cód. Civil",
-            [("arts. 334°", f"{CC}#article_334"), ("762°, ambos do Cód. Civil", f"{CC}#article_762")],
+            [
+                ("arts. 334°", f"{CC}#article_334"),
+                ("762°, ambos do Cód. Civil", f"{CC}#article_762"),
+            ],
         ),
         ("os arts. 456º e segs. do CPC", [("arts. 456º e segs. do CPC", f"{CPC}#article_456")]),
-        ("o artigo 772 n. 1 do Código de Processo Civil", [("artigo 772 n. 1 do Código de Processo Civil", f"{CPC}#article_772/paragraph_1")]),
+        (
+            "o artigo 772 n. 1 do Código de Processo Civil",
+            [("artigo 772 n. 1 do Código de Processo Civil", f"{CPC}#article_772/paragraph_1")],
+        ),
         (
             "os artigos: 483º, a contrario; 487º e 498º, do Código Civil",
-            [("artigos: 483º", f"{CC}#article_483"), ("487º", f"{CC}#article_487"), ("498º, do Código Civil", f"{CC}#article_498")],
+            [
+                ("artigos: 483º", f"{CC}#article_483"),
+                ("487º", f"{CC}#article_487"),
+                ("498º, do Código Civil", f"{CC}#article_498"),
+            ],
         ),
         (
             "CÓDIGO CIVIL (CC): - ARTIGOS 8.º, N.º1, 334.º",
-            [("CÓDIGO CIVIL (CC): - ARTIGOS 8.º, N.º1", f"{CC}#article_8/paragraph_1"), ("334.º", f"{CC}#article_334")],
+            [
+                ("CÓDIGO CIVIL (CC): - ARTIGOS 8.º, N.º1", f"{CC}#article_8/paragraph_1"),
+                ("334.º", f"{CC}#article_334"),
+            ],
         ),
         (
             "do n.º 1 do artigo 26.º, em conjugação com o n.º 2 do artigo 18.º, todos da Constituição",
-            [("n.º 1 do artigo 26.º", "ptleg:crp#article_26/paragraph_1"), ("n.º 2 do artigo 18.º, todos da Constituição", "ptleg:crp#article_18/paragraph_2")],
+            [
+                ("n.º 1 do artigo 26.º", "ptleg:crp#article_26/paragraph_1"),
+                ("n.º 2 do artigo 18.º, todos da Constituição", "ptleg:crp#article_18/paragraph_2"),
+            ],
         ),
         # back references
         (
             "A Lei n.º 24/96 aplica-se. O artigo 6.º da mesma lei",
-            [("Lei n.º 24/96", "ptleg:lei/24/1996"), ("artigo 6.º da mesma lei", "ptleg:lei/24/1996#article_6")],
+            [
+                ("Lei n.º 24/96", "ptleg:lei/24/1996"),
+                ("artigo 6.º da mesma lei", "ptleg:lei/24/1996#article_6"),
+            ],
         ),
         (
             "o DL n.º 227/2012, de 25 de outubro. O artigo 21.º do citado diploma",
-            [("DL n.º 227/2012, de 25 de outubro", "ptleg:dl/227/2012"), ("artigo 21.º do citado diploma", "ptleg:dl/227/2012#article_21")],
+            [
+                ("DL n.º 227/2012, de 25 de outubro", "ptleg:dl/227/2012"),
+                ("artigo 21.º do citado diploma", "ptleg:dl/227/2012#article_21"),
+            ],
         ),
         (
             "o Código do Trabalho. O artigo 128.º do referido código",
-            [("Código do Trabalho", "ptleg:ct"), ("artigo 128.º do referido código", "ptleg:ct#article_128")],
+            [
+                ("Código do Trabalho", "ptleg:ct"),
+                ("artigo 128.º do referido código", "ptleg:ct#article_128"),
+            ],
         ),
         # courts
         (
             "Acórdão do STJ de 12-03-2019, proc. n.º 123/18.5T8LSB.L1.S1",
-            [("Acórdão do STJ de 12-03-2019, proc. n.º 123/18.5T8LSB.L1.S1", "ptcase:stj/123/18.5T8LSB.L1.S1")],
+            [
+                (
+                    "Acórdão do STJ de 12-03-2019, proc. n.º 123/18.5T8LSB.L1.S1",
+                    "ptcase:stj/123/18.5T8LSB.L1.S1",
+                )
+            ],
         ),
         ("cfr. Ac. TC n.º 403/2015, de", [("Ac. TC n.º 403/2015", "ptcase:tc/403/2015")]),
         (
             "Acórdãos do Tribunal Constitucional n.os 353/2012 e 187/2013",
-            [("Acórdãos do Tribunal Constitucional n.os 353/2012", "ptcase:tc/353/2012"), ("187/2013", "ptcase:tc/187/2013")],
+            [
+                ("Acórdãos do Tribunal Constitucional n.os 353/2012", "ptcase:tc/353/2012"),
+                ("187/2013", "ptcase:tc/187/2013"),
+            ],
         ),
         (
             "Acórdãos do STJ de 20/05/2010, de 23/11/2010 e de 26/01/2012",
@@ -109,7 +187,10 @@ def found(text: str) -> list[tuple[str, str | None]]:
         ("o artigo 28.º do RGPD", [("artigo 28.º do RGPD", "celex:32016R0679#article_28")]),
         ("a Directiva 93/13/CEE", [("Directiva 93/13/CEE", "celex:31993L0013")]),
         # gazettes
-        ("in Diário da República, Série II, de 28 de abril de 2016", [("Diário da República, Série II, de 28 de abril de 2016", None)]),
+        (
+            "in Diário da República, Série II, de 28 de abril de 2016",
+            [("Diário da República, Série II, de 28 de abril de 2016", None)],
+        ),
         # nothing here
         ("os artigos 144º e 145º da contestação", []),
         ("inscrito na matriz sob o artigo 967º, sito em", []),
@@ -164,7 +245,10 @@ def test_companies(text: str, expected: list[tuple[str, str]]) -> None:
 
 def test_identifiers() -> None:
     text = "NIPC 500 000 000, NIF: 502680474, matriculada na Conservatória"
-    assert [(i.value.value, i.value.valid) for i in identifiers("pt").find(text)] == [("500000000", True), ("502680474", True)]
+    assert [(i.value.value, i.value.valid) for i in identifiers("pt").find(text)] == [
+        ("500000000", True),
+        ("502680474", True),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -179,7 +263,9 @@ def test_identifiers() -> None:
     ],
 )
 def test_money(text: str, expected: list[tuple[str, str]]) -> None:
-    assert [(f.value.amount, f.value.currency) for f in values("pt").money(text)] == [(Decimal(a), c) for a, c in expected]
+    assert [(f.value.amount, f.value.currency) for f in values("pt").money(text)] == [
+        (Decimal(a), c) for a, c in expected
+    ]
 
 
 @pytest.mark.parametrize(
@@ -194,7 +280,9 @@ def test_dates(text: str, expected: list[str]) -> None:
     assert [iso(f.value) for f in values("pt").dates(text)] == expected
 
 
-@pytest.mark.parametrize("piece", ["123 456 789 ", "artigo 1.º, ", "Ac. STJ de 1-1-2000, ", "Lda. "])
+@pytest.mark.parametrize(
+    "piece", ["123 456 789 ", "artigo 1.º, ", "Ac. STJ de 1-1-2000, ", "Lda. "]
+)
 def test_awkward_text_stays_fast(piece: str) -> None:
     text = piece * (20_000 // len(piece))
     start = time.perf_counter()

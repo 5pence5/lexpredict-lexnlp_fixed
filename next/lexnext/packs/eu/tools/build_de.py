@@ -1,3 +1,4 @@
+# ruff: noqa: E501, PLW2901
 """Build ``data/laws/de.tsv`` and the court places of ``data/lang/de.toml``.
 
     python -I build_de.py CACHE          # rebuild from the files in CACHE
@@ -20,6 +21,7 @@ import time
 import urllib.parse
 import urllib.request
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final
@@ -52,7 +54,20 @@ _COMMON: Final = {
 _MONTHS: Final = {
     name: i
     for i, name in enumerate(
-        "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
+        [
+            "Januar",
+            "Februar",
+            "März",
+            "April",
+            "Mai",
+            "Juni",
+            "Juli",
+            "August",
+            "September",
+            "Oktober",
+            "November",
+            "Dezember",
+        ],
         1,
     )
 }
@@ -60,8 +75,48 @@ _MONTHS: Final = {
 _SKIP: Final = re.compile(r"Bek\b|Bek\d|AnO\b|AnO\d|§|Münz|ÄndG|ÄndV|AufhG|ErnAn|^$")
 _YEAR: Final = re.compile(r"[ -]((?:18|19|20)\d\d)(?:-\d\d)*(?:/\d)?$")
 _SAFE_CAPS: Final = frozenset(
-    "BGB HGB ZPO FGO SGG GVG GKG RVG ZVG WEG UWG GWB KWG VAG TKG TMG TDDDG WHG BRAO EGBGB EGHGB EGZPO "
-    "VVG GBO BJAG JGG AGG EEG EFZG BEEG BDSG AEUV BZRG LFGB NABEG GNDEW GEG BNDG ZAG GG".split()
+    [
+        "BGB",
+        "HGB",
+        "ZPO",
+        "FGO",
+        "SGG",
+        "GVG",
+        "GKG",
+        "RVG",
+        "ZVG",
+        "WEG",
+        "UWG",
+        "GWB",
+        "KWG",
+        "VAG",
+        "TKG",
+        "TMG",
+        "TDDDG",
+        "WHG",
+        "BRAO",
+        "EGBGB",
+        "EGHGB",
+        "EGZPO",
+        "VVG",
+        "GBO",
+        "BJAG",
+        "JGG",
+        "AGG",
+        "EEG",
+        "EFZG",
+        "BEEG",
+        "BDSG",
+        "AEUV",
+        "BZRG",
+        "LFGB",
+        "NABEG",
+        "GNDEW",
+        "GEG",
+        "BNDG",
+        "ZAG",
+        "GG",
+    ]
 )
 _CITED: Final = re.compile(
     r"\b(?:des|dem|das|der|die) ((?:[A-ZÄÖÜ][a-zäöüß]+-)?[A-ZÄÖÜ][a-zäöüß]{3,60}"
@@ -316,7 +371,7 @@ def table(acts: dict[str, Act]) -> list[tuple[str, ...]]:
     taken: set[str] = set()
     for base, members in sorted(groups.items()):
         members.sort(
-            key=lambda a: (a.current, (m := _YEAR.search(a.short)) is not None and m[1] or "0"),
+            key=lambda a: (a.current, ((m := _YEAR.search(a.short)) is not None and m[1]) or "0"),
             reverse=True,
         )
         for i, act in enumerate(members):
@@ -328,7 +383,8 @@ def table(acts: dict[str, Act]) -> list[tuple[str, ...]]:
             if key in taken or not key:
                 continue
             taken.add(key)
-            names, unsure = set(), set()
+            names: set[str] = set()
+            unsure: set[str] = set()
             for name in shorts | {n for n in act.names if _is_short(n)}:
                 (names if _is_safe(name) else unsure).add(name)
             for name in {act.title, *(n for n in act.names if not _is_short(n))}:
@@ -356,7 +412,7 @@ def table(acts: dict[str, Act]) -> list[tuple[str, ...]]:
     return sorted(settle(rows, {a.slug for a in acts.values() if a.current}))
 
 
-def settle(rows: list[tuple[str, ...]], current: set[str]) -> list[tuple[str, ...]]:
+def settle(rows: Sequence[tuple[str, ...]], current: set[str]) -> list[tuple[str, ...]]:
     """Leave each name with one law: its own short form, the law in force, the plainest identifier."""
     owners: dict[str, list[tuple[bool, bool, int, str]]] = defaultdict(list)
     for key, _, names, unsure, url in rows:
