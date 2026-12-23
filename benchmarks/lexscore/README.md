@@ -95,7 +95,7 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 | `money` | `USD 1500.50` |
 | `percent` | `2.5` |
 | `ratio` | `3:1` |
-| `distance` | `10 mile` |
+| `distance`, `area`, `volume`, `mass`, `energy` | `10 mile`, `5000 square_foot` |
 | `clause` | path of numbers, `4 > 4.2 > (a)`; the span is the number and heading |
 | `contents`, `signature`, `schedule` | none; the span is the whole region and is scored line by line |
 | `deadline` | `30 day after`, `5 business_day before` or `2026-12-23`; scored on value, because its edges are a matter of taste |

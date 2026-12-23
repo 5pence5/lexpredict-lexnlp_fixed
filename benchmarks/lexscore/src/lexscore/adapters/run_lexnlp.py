@@ -9,15 +9,16 @@ import inspect
 
 from protocol import serve
 
+LANGUAGES = ("en", "de", "es", "pt")
 #: capability -> language -> (module, function)
 WHERE = {
-    "date": {lang: (f"lexnlp.extract.{lang}.dates", "get_date_annotations") for lang in ("en", "de", "es", "pt")},
+    "date": {lang: (f"lexnlp.extract.{lang}.dates", "get_date_annotations") for lang in LANGUAGES},
     "duration": {lang: (f"lexnlp.extract.{lang}.durations", "get_duration_annotations") for lang in ("en", "de", "pt")},
-    "money": {lang: (f"lexnlp.extract.{lang}.money", "get_money_annotations") for lang in ("en", "de", "pt")},
-    "percent": {lang: (f"lexnlp.extract.{lang}.percents", "get_percent_annotations") for lang in ("en", "de", "pt")},
-    "amount": {lang: (f"lexnlp.extract.{lang}.amounts", "get_amount_annotations") for lang in ("en", "de", "pt")},
-    "ratio": {"en": ("lexnlp.extract.en.ratios", "get_ratio_annotations")},
-    "distance": {"en": ("lexnlp.extract.en.distances", "get_distance_annotations")},
+    "money": {lang: (f"lexnlp.extract.{lang}.money", "get_money_annotations") for lang in LANGUAGES},
+    "percent": {lang: (f"lexnlp.extract.{lang}.percents", "get_percent_annotations") for lang in LANGUAGES},
+    "amount": {lang: (f"lexnlp.extract.{lang}.amounts", "get_amount_annotations") for lang in LANGUAGES},
+    "ratio": {lang: (f"lexnlp.extract.{lang}.ratios", "get_ratio_annotations") for lang in LANGUAGES},
+    "distance": {lang: (f"lexnlp.extract.{lang}.distances", "get_distance_annotations") for lang in LANGUAGES},
     "party": {"en": ("lexnlp.extract.en.entities.nltk_maxent", "get_company_annotations")},
     "citation": {"en": ("lexnlp.extract.en.citations", "get_citation_annotations")},
     "definition": {"en": ("lexnlp.extract.en.definitions", "get_definition_annotations")},
@@ -28,6 +29,10 @@ WHERE = {
     },
 }
 WHERE["company"] = WHERE["party"]
+#: One function reads all of these. Lengths are asked for as ``distance``.
+MEASURES = ("area", "volume", "mass", "energy")
+for kind in MEASURES:
+    WHERE[kind] = {lang: (f"lexnlp.extract.{lang}.measures", "get_measure_annotations") for lang in LANGUAGES}
 
 
 def number(value):
@@ -82,6 +87,10 @@ def build(capability, language):
     value = VALUE.get(capability, lambda annotation: None)
     # Amounts take much longer on long texts with this left on.
     options = {"extended_sources": False} if "extended_sources" in inspect.signature(extract).parameters else {}
+    if capability in MEASURES:
+        return lambda text: (
+            (*a.coords, f"{number(a.amount)} {a.unit}") for a in extract(text, **options) if a.kind == capability
+        )
     return lambda text: ((*a.coords, value(a)) for a in extract(text, **options))
 
 

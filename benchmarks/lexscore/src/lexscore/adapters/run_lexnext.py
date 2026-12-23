@@ -56,6 +56,20 @@ def deadline(rule):
     return written(rule.offset) + direction
 
 
+def clause_path(result, item):
+    """Every number from the outermost clause down, such as ``4 > 4.2 > (a)``."""
+    path = []
+    while item is not None:
+        above = next(iter(result.relations_from(item.id, "clause.part_of")), None)
+        parent = result.get(above.target_id) if above else None
+        label = item.value.label
+        if parent is not None and label.startswith(parent.value.label):
+            label = label[len(parent.value.label) :]
+        path.append(label.removeprefix("Article ").strip())
+        item = parent
+    return " > ".join(reversed(path))
+
+
 def answers(capability, text, found):
     for item in found:
         if capability in ("money", "percent") and item.kind != capability:
@@ -78,7 +92,7 @@ def answers(capability, text, found):
                 yield item.start, item.end, deadline(item.value)
         elif capability == "clause":
             heading = next((p for p in item.parts if p.role == "heading"), item)
-            yield item.start, heading.end, None
+            yield item.start, heading.end, clause_path(found, item)
         else:
             yield item.start, item.end, written(item.value)
 
@@ -94,7 +108,7 @@ def build(capability, language):
         extract("Test.", locale=locale, kinds=kinds)
     except CoreError as error:
         raise NotImplementedError from error
-    return lambda text: answers(capability, text, extract(text, locale=locale, kinds=kinds).extractions)
+    return lambda text: answers(capability, text, extract(text, locale=locale, kinds=kinds))
 
 
 if __name__ == "__main__":
