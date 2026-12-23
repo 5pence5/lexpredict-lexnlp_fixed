@@ -26,7 +26,8 @@ from typing import Any
 from lexnlp.extract.all_locales.languages import LANG_EN
 from lexnlp.extract.common.annotations.court_annotation import CourtAnnotation
 from lexnlp.extract.common.base_path import lexnlp_base_path
-from lexnlp.extract.common.universal_court_parser import ParserInitParams, UniversalCourtsParser
+from lexnlp.extract.common.universal_court_parser import ParserInitParams
+from lexnlp.extract.en.court_names import EnCourtsParser
 from lexnlp.extract.en.dict_entities import (
     DictionaryEntry,
     DictionaryEntryAlias,
@@ -83,7 +84,7 @@ def setup_en_parser():
     ptrs.split_ptrs.abbreviations = EnLanguageTokens.abbreviations
     ptrs.split_ptrs.abbr_ignore_case = True
     ptrs.court_pattern_checker = re.compile("court", re.IGNORECASE)
-    return UniversalCourtsParser(ptrs)
+    return EnCourtsParser(ptrs)
 
 
 parser = setup_en_parser()

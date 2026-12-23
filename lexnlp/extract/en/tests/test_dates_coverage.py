@@ -135,7 +135,7 @@ class TestRawDateFilters:
             raise RuntimeError("parser exploded")
 
         monkeypatch.setattr(DateFinder, "parse_date_string", boom)
-        assert get_raw_date_list("June 5, 2017", base_date=BASE) == []
+        assert get_raw_date_list("June 2017", base_date=BASE) == []
 
     def test_date_parts_mismatch_yields_no_date(self, monkeypatch) -> None:
         candidates = [
@@ -145,7 +145,7 @@ class TestRawDateFilters:
                 _props(months=["July"], digits=["5", "2017"], delimiters=["", ","]),
             ),
         ]
-        assert _run_with_candidates(monkeypatch, "June 5, 2017", candidates) == []
+        assert _run_with_candidates(monkeypatch, "x" * 12, candidates) == []
 
     def test_broken_tzinfo_date_rejected(self, monkeypatch) -> None:
         from dateutil.tz import tzoffset

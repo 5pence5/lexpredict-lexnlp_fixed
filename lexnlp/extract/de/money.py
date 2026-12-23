@@ -50,6 +50,7 @@ money_detector = MoneyDetector(
     amount_parser.NUM_PTN,
     TRIGGER_WORDS,
     get_amounts,
+    symbol_after_amount=True,
 )
 
 

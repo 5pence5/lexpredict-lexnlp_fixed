@@ -213,7 +213,8 @@ class UniversalCourtsParser:
         phrase_finder: PhraseFinder,
         column: str,
     ) -> tuple[MatchFound, list[PhraseMatch]] | None:
-        found_substrings = phrase_finder.find_word(phrase.text, True)
+        # the longest name is the most specific one: "Oberlandesgericht Frankfurt am Main" over "... Frankfurt"
+        found_substrings = sorted(phrase_finder.find_word(phrase.text, True), key=lambda m: -len(m[0]))
         if len(found_substrings) == 0:
             return None
         subset = self.courts.loc[self.courts[column] == found_substrings[0][0]]
@@ -250,14 +251,21 @@ class UniversalCourtsParser:
                 & (self.courts[self.jurisdiction_column] == court_jurs[0][0])
             ]
 
-        match = MatchFound(subset, phrase.start, phrase.start + court_types[0][2], phrase.text[0 : court_types[0][2]])
+        start, end = court_types[0][1:]
+        if court_jurs:
+            start, end = min(start, court_jurs[0][1]), max(end, court_jurs[0][2])
+        match = MatchFound(subset, phrase.start + start, phrase.start + end, phrase.text[start:end])
         if len(subset) != 1:
+            match.jurisdiction = court_jurs[0][0] if court_jurs else None
             match.court_name = court_types[0][0]
             match.court_type = court_types[0][0]
         return [match]
 
     def create_annotation(self, match: MatchFound) -> CourtAnnotation:
         len_match = len(match.subset)
+        # phrases are matched with the space around them, which isn't a part of the court
+        entry_start = match.entry_start + len(match.text) - len(match.text.lstrip())
+        text = match.text.strip()
 
         name = (
             match.subset[self.court_name_column].values[0]
@@ -285,15 +293,16 @@ class UniversalCourtsParser:
             else match.jurisdiction
             if match.jurisdiction is not None
             else match.subset[self.jurisdiction_column].values[0]
-            if len_match > 0
+            # courts of different jurisdictions match: the text doesn't tell which one is meant
+            if len_match > 0 and match.subset[self.jurisdiction_column].nunique() == 1
             else ""
         )
 
         annotation = CourtAnnotation(
             name=name,
-            coords=(match.entry_start, match.entry_end),
+            coords=(entry_start, entry_start + len(text)),
             locale=self.locale,
-            text=match.text,
+            text=text,
             jurisdiction=jurisdiction,
             court_type=court_type,
         )

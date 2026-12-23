@@ -61,6 +61,7 @@ class DateParser:
 
     BAD_FULL_RE = re.compile(r"\d+\W?|(?:\d+\.? )?die|so|\d+ und \d+|die in einem", re.I)
     BAD_PARTIAL_RE = re.compile("[%s]" % re.escape(re.sub("[.,-:]", "", string.punctuation)))
+    TRAILING_WORD_RE = re.compile(r"(?<=\d)[\s,]+(?:am|an|ab|im|in|zu|so|die|y|o|a|e|de|en|em)$", re.I)
     DEFAULT_DATEPARSER_SETTINGS = {"PREFER_DAY_OF_MONTH": "first", "STRICT_PARSING": False}
 
     def __init__(
@@ -137,6 +138,14 @@ class DateParser:
         :return: None
         """
         # self.DATES += (custom logic)
+
+    def trim_end(self, start: int, end: int) -> int:
+        """
+        dateparser takes the preposition or conjunction behind a date for a part of it
+        :return: end of the date without that word
+        """
+        match = self.TRAILING_WORD_RE.search(self.text, start, end)
+        return match.start() if match else end
 
     def passed_general_check(self, date_str: str, _date):
         """
@@ -222,6 +231,7 @@ class DateParser:
     def _extract_annotations(self, strict: bool) -> Generator[DateAnnotation]:
         """Run the extraction; call only on a parser returned by ``_new_session``."""
 
+        self.dates = []  # not the ones of the previous text, in case the search fails
         # First try dateparser searcher. Pass the newline-normalised text so
         # dateparser does not split coordinated phrases like
         # "28 de abril e 17 de\nnovembro de 1995".
@@ -251,6 +261,7 @@ class DateParser:
                 if self.enable_classifier_check and not self.passed_classifier_check(location_start, location_end):
                     continue
 
+                location_end = self.trim_end(location_start, location_end)
                 ant = DateAnnotation(
                     coords=(location_start, location_end),
                     date=date,

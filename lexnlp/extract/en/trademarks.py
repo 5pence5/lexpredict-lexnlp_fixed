@@ -18,7 +18,7 @@ from collections.abc import Generator
 from lexnlp.extract.common.annotations.trademark_annotation import TrademarkAnnotation
 from lexnlp.extract.en.utils import NPExtractor
 
-TRADEMARK_PTN = r"[A-Z0-9][^\)]+(?:[a-z]TM|[ \(]TM(?:\W|$)|™|\s*\(R\)|Ⓡ|®)"
+TRADEMARK_PTN = r"[A-Z0-9][^\)™Ⓡ®]*?(?:[a-z]TM(?!\w)|\(TM\)|[ \(]TM(?!\w)|™|\s*\(R\)|Ⓡ|®)"
 TRADEMARK_PTN_RE = re.compile(TRADEMARK_PTN)
 
 grammar = r"""
@@ -56,13 +56,16 @@ def get_trademark_annotations(text: str) -> Generator[TrademarkAnnotation]:
     # for scd in get_sentence_span(text):
     # sentence = scd[2]
     tagged_phrases = list(np_extractor.get_np_with_coords(text))
+    last_end = 0
     for phrase in tagged_phrases:
         for tm in TRADEMARK_PTN_RE.finditer(phrase[0]):
-            coords = tm.span()
-            coords = (coords[0] + phrase[1], coords[1] + phrase[1])
-            if coords[1] >= len(text):
-                coords = (coords[0], len(text) - 1)
-            ant = TrademarkAnnotation(coords=coords, trademark=tm.group())
+            # a phrase is put together from words, so its spacing may differ from the text
+            written = re.compile(r"\s*".join(re.escape(c) for c in tm.group() if not c.isspace()))
+            source = written.search(text, max(phrase[1], last_end)) or written.search(text, last_end)
+            if source is None:
+                continue
+            last_end = source.end()
+            ant = TrademarkAnnotation(coords=source.span(), trademark=tm.group())
             yield ant
 
 
