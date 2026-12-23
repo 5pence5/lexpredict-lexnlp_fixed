@@ -37,6 +37,9 @@ class DueDate:
     """A ``datetime`` when the period is counted in hours."""
     steps: tuple[str, ...]
     assumptions: tuple[str, ...]
+    """Everything that was taken for granted."""
+    doubts: tuple[str, ...] = ()
+    """The assumptions that may be wrong for this contract, so that the date may be too."""
 
 
 def add_months(start: date, months: int) -> date:
@@ -61,6 +64,18 @@ def _whole(count: Decimal, unit: str) -> int:
     if count != count.to_integral_value():
         raise ValueError(f"cannot count {count} {unit}s without a rule for part of a {unit}")
     return int(count)
+
+
+def _count_clock_time(event: date, period: DurationValue, sign: int) -> DueDate:
+    unit = period.unit
+    if not isinstance(event, datetime):
+        raise ValueError("periods in hours need a datetime")
+    if period.business:
+        raise ValueError("business hours need opening times, which a calendar does not have")
+    seconds = {"hour": 3600, "minute": 60, "second": 1}[unit]
+    result = event + timedelta(seconds=float(period.count * seconds)) * sign
+    step = f"{'add' if sign > 0 else 'subtract'} {period.count} {unit}s"
+    return DueDate(result, (f"start from {event.isoformat()}", step), ())
 
 
 def count_from(
@@ -92,17 +107,12 @@ def count_from(
     sign = 1 if direction == "after" else -1
     steps: list[str] = [f"start from {event.isoformat()}"]
     assumptions: list[str] = []
+    doubts: list[str] = []
     used = calendar or get_calendar("WEEKENDS")
     unit = period.unit
+    result: date
     if unit in ("hour", "minute", "second"):
-        if not isinstance(event, datetime):
-            raise ValueError("periods in hours need a datetime")
-        if period.business:
-            raise ValueError("business hours need opening times, which a calendar does not have")
-        seconds = {"hour": 3600, "minute": 60, "second": 1}[unit]
-        result: date = event + timedelta(seconds=float(period.count * seconds)) * sign
-        steps.append(f"{'add' if sign > 0 else 'subtract'} {period.count} {unit}s")
-        return DueDate(result, tuple(steps), ())
+        return _count_clock_time(event, period, sign)
     if isinstance(event, datetime):
         event = event.date()
         assumptions.append("the time of day of the event was ignored")
@@ -114,7 +124,7 @@ def count_from(
         if unit != "day":
             raise ValueError("only days can be business days")
         if calendar is None:
-            assumptions.append("no holiday calendar was given, so only weekends are skipped")
+            doubts.append("no holiday calendar was given, so only weekends are skipped")
         first = include_event_day and used.is_business_day(event)
         result = used.add_business_days(event, sign * (count - first)) if count > first else event
         steps.append(f"{'add' if sign > 0 else 'subtract'} {count} business days ({used.code})")
@@ -140,8 +150,8 @@ def count_from(
     elif roll is None and not period.business and not used.is_business_day(result):
         assumptions.append(f"{result.isoformat()} is not a business day, and no rule moves it")
     if period.business or roll is not None:
-        assumptions.extend(unknown_years(used, event, result))
-    return DueDate(result, tuple(steps), tuple(assumptions))
+        doubts.extend(unknown_years(used, event, result))
+    return DueDate(result, tuple(steps), (*doubts, *assumptions), tuple(doubts))
 
 
 def unknown_years(calendar: BusinessCalendar, *days: date) -> tuple[str, ...]:
