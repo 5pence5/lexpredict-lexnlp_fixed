@@ -727,3 +727,10 @@ def test_no_harmless_difference_shows_the_same_text_twice() -> None:
     old = "1. Fees are due.\n2. Section 1 applies to taxes.\n3. Section 2 applies to costs."
     result = compare(old, old.replace("Section 2", "Section\u00a02"))
     assert not [c for c in result.changes if c.old_text.split() == c.new_text.split()]
+
+
+def test_a_heading_on_a_line_before_its_clause_is_not_listed() -> None:
+    body = "The Seller gives the Buyer the right to use the software at one site."
+    old = f"1. Fees. The fees are due each month.\n2. License. {body}"
+    new = f"1. Fees. The fees are due each month.\nLicense\n2. {body}"
+    assert not [c for c in compare(old, new).changes if c.rule == "layout.heading"]

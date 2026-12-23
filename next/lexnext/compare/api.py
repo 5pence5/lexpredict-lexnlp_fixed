@@ -54,6 +54,7 @@ _LETTERS = re.compile(r"[\W_]+")
 _FOLLOWS = 8
 _LINE = 100
 _NEAR = 2
+_AROUND = 40
 _TELLING = 30
 _REWRITTEN = 2
 _AND_OR = frozenset({"and", "or"})
@@ -893,13 +894,14 @@ class _Comparer:
             return " ".join(change.old_text.split()) == " ".join(change.new_text.split())
         if change.rule != "layout.heading" or bool(old) == bool(new):
             return False
-        # The words are still there. They only stand in the same line as the clause.
+        # The words are still there, in the line of the clause or just before it.
         clause, side = (change.new_clause, self.new) if old else (change.old_clause, self.old)
         if clause is None:
             return False
         unit = side.units[_locate([u.start for u in side.units], clause.start)]
-        start = _LETTERS.sub(" ", side.text[unit.body : unit.body + len(old or new) + 20])
-        return start.lower().strip().startswith(old or new)
+        room = len(old or new) + _AROUND
+        near = _LETTERS.sub(" ", side.text[max(0, unit.start - room) : unit.body + room]).lower()
+        return f" {old or new} " in f" {near} "
 
     def _note_redefined(self) -> None:
         """Report a new name for a term as more than a name if its definition changed too."""
