@@ -120,6 +120,15 @@ DAYS_OF_MONTH_RE = re.compile(
     rf"(?P<second_date>(?P<second>\d{{1,2}})(?:{_ORDINAL_ENDING})?{_COMMA}{_YEAR})",
     re.IGNORECASE,
 )
+# "13-14 April 2016"
+DAY_RANGE_RE = re.compile(
+    rf"(?<![\w./\-])(?P<first_date>(?P<first>\d{{1,2}})(?:{_ORDINAL_ENDING})?)\s?[\-–—]\s?"
+    rf"(?P<second_date>(?P<second>\d{{1,2}})(?:{_ORDINAL_ENDING})?{_DAY_OF}{_MONTH}{_COMMA}{_YEAR_AFTER_DAY})",
+    re.IGNORECASE,
+)
+# "9/28/12-10/31/12"
+_NUMERIC_DATE = r"\d{1,2}/\d{1,2}/(?:(?:19|20)\d{2}|\d{2})"
+NUMERIC_RANGE_RE = re.compile(rf"(?<![\w./\-]){_NUMERIC_DATE}\s?(?P<dash>[\-–—])\s?{_NUMERIC_DATE}(?![\w/\-]|\.\d)")
 YEAR_FOLLOWS_RE = re.compile(
     r"\s*+(?:,?+\s*+(?:and(?:\s+ending(?:\s+on)?)?|or|to|through|until)\b|,|[\-–—])\s*+", re.IGNORECASE
 )
@@ -252,7 +261,18 @@ class _Mentions:
 
 
 def _find_complete_dates(text: str, mentions: _Mentions, day_first: bool) -> None:
-    for match in DAYS_OF_MONTH_RE.finditer(text):
+    for match in NUMERIC_RANGE_RE.finditer(text):
+        sides = [
+            (start, COMPLETE_DATE_RE.fullmatch(text[start:end].strip()))
+            for start, end in ((match.start(), match.start("dash")), (match.end("dash"), match.end()))
+        ]
+        dates = [_get_complete_date(side, day_first) if side else None for _, side in sides]
+        if all(dates) and dates[0] <= dates[1]:
+            for (start, side), date in zip(sides, dates, strict=True):
+                start += text[start].isspace()
+                mentions.add(date, (start, start + side.end()))
+
+    for match in (*DAYS_OF_MONTH_RE.finditer(text), *DAY_RANGE_RE.finditer(text)):
         year, month = _get_year(match), _get_month(match)
         first, second = (_make_date(year, month, int(match.group(group))) for group in ("first", "second"))
         if first and second and first < second:

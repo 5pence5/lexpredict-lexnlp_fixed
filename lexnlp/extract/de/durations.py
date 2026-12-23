@@ -27,7 +27,6 @@ class DeDurationParser(DurationParser):
         "minute": Fraction(1, (60 * 24)),
         "hour": Fraction(1, 24),
         "day": Fraction(1),
-        "business day": Fraction(7, 5),
         "week": Fraction(7),
         "month": Fraction(30),  # 365.25/12.,
         "quarter": Fraction(365, 4),
@@ -76,20 +75,12 @@ class DeDurationParser(DurationParser):
     DURATION_PTN = rf"""
     (?P<text>
         (?:(?P<num_text>{amounts_parser.NUM_PTN})(?:\s*\([^()]{{1,20}}\)|\s*\))?[\s\.\-]*|(?<!\w))
-        (?P<unit_prefix>kalend[ae]r|lebens|bank(?:arbeits|geschäfts)|geschäfts|vertrags|werk|arbeits|bank|börsen|handels|actual)?
+        (?P<unit_prefix>kalend[ae]r|lebens|geschäfts|vertrags|werk|arbeits|bank|börsen|actual)?
         (?P<unit_name>{duration_items_joined})
     )(?!\w)
     """
 
     DURATION_PTN_RE = re.compile(DURATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
-
-    # Days by the words in front of "tag". Saturday is a Werktag (BUrlG, section 3), so six of them pass in a week.
-    BUSINESS_DAYS = {
-        **dict.fromkeys(
-            ("arbeits", "bank", "bankarbeits", "bankgeschäfts", "börsen", "geschäfts", "handels"), Fraction(7, 5)
-        ),
-        "werk": Fraction(7, 6),
-    }
 
     INNER_CONJUNCTIONS = ["und", "plus"]
 
@@ -118,9 +109,6 @@ class DeDurationParser(DurationParser):
             unit_name_en = cls.DURATION_TRANSLATION_MAP.get(unit_name_local)
 
             _duration_fraction: Fraction = cls.DURATION_MAP[unit_name_en]
-            if unit_name_en == "day" and unit_prefix in cls.BUSINESS_DAYS:
-                unit_name_en = "business day"
-                _duration_fraction = cls.BUSINESS_DAYS[unit_prefix]
             amount_days: Decimal = Decimal((_duration_fraction.numerator * amount) / _duration_fraction.denominator)
 
             if float_digits:

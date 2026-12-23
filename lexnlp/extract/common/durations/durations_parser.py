@@ -91,6 +91,9 @@ class DurationParser:
         # "10 business days, 5 days" are two periods: neither kind of day is a part of the other
         if a.has_business_days and (b.duration_type_en or b.duration_type) == "day":
             return False
+        # "the first anniversary, 30 days" is a point in time and a period
+        if a.is_position or b.is_position:
+            return False
         adr = cls.DURATION_MAP.get(a.duration_type_en or a.duration_type) or 1
         bdr = cls.DURATION_MAP.get(b.duration_type_en or b.duration_type) or 1
         if bdr >= adr:

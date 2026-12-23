@@ -31,6 +31,7 @@ class DurationAnnotation(TextAnnotation):
         duration_type_en: str | None = None,
         is_complex: bool = False,
         value_dict: dict | None = None,
+        is_position: bool = False,
     ) -> None:
         """
         Initialize a DurationAnnotation representing a detected duration entity.
@@ -46,6 +47,7 @@ class DurationAnnotation(TextAnnotation):
             duration_type_en (str | None): English-normalized duration unit.
             is_complex (bool): True when the duration expression is compound or composed of multiple parts.
             value_dict (dict | None): Optional additional metadata or parsed values to attach to the annotation.
+            is_position (bool): True for a point in time, such as "the fifth day". Set for English.
         """
         super().__init__(name="", locale=locale, coords=coords, text=text)
         self.amount: Decimal = amount
@@ -55,6 +57,7 @@ class DurationAnnotation(TextAnnotation):
         self.duration_type_en: str = duration_type_en
         self.is_complex: bool = is_complex
         self.value_dict: dict = value_dict
+        self.is_position: bool = is_position
 
     @property
     def has_business_days(self) -> bool:

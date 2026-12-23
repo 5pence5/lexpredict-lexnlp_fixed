@@ -37,6 +37,15 @@ ANNIVERSARY_RE = re.compile(
     )\s+anniversary(?:\s+date)?\s+(?:of|after|following|from)\s+""",
     re.IGNORECASE | re.VERBOSE,
 )
+# "the tenth (10th) business day after", "the 5th day following"
+NUMBERED_UNIT_RE = re.compile(
+    rf"""
+    (?<![\w\-])(?:(?P<ordinal>{_alternatives(_ORDINALS)})|(?P<number>\d{{1,3}})\s?(?:st|nd|rd|th))
+    (?:\s*\(\s*\d{{1,3}}\s?(?:st|nd|rd|th)?\s*\))?
+    \s+(?:(?P<business>business|banking|working|trading)\s+|(?:calendar|consecutive|full)\s+)?
+    (?P<unit>day|week|month|year)(?!\w)""",
+    re.IGNORECASE | re.VERBOSE,
+)
 _DIRECTIONS = {
     "after": r"after|following|subsequent\s+to|from(?:\s+and\s+after)?",
     "before": r"before|prior\s+to|preceding|in\s+advance\s+of",
@@ -178,15 +187,27 @@ def add_offset(date: datetime.date, offset: dict[str, int], direction: str) -> d
         return None
 
 
+def _get_number(match: re.Match) -> int:
+    word = re.sub(r"[\s\-]+", "-", (match.group("ordinal") or "").lower())
+    return _ORDINALS.get(word) or _CARDINALS.get(word) or int(match.group("number") or 0)
+
+
 def _find_offsets(text: str) -> Generator[tuple[int, int, dict[str, int], str]]:
     """
     :return: tuples of the start, the position of the anchor, the distance and its direction
     """
     for match in ANNIVERSARY_RE.finditer(text):
-        word = re.sub(r"[\s\-]+", "-", (match.group("ordinal") or "").lower())
-        number = _ORDINALS.get(word) or _CARDINALS.get(word) or int(match.group("number") or 0)
+        number = _get_number(match)
         unit = "month" if (match.group("unit") or "").lower().startswith("month") else "year"
         yield match.start(), match.end(), {unit: number}, "after"
+
+    for match in NUMBERED_UNIT_RE.finditer(text):
+        # "the first day of the month" is not counted from anything
+        direction = DIRECTION_RE.match(text, match.end())
+        if direction and not direction.group("of"):
+            unit = "business day" if match.group("business") else match.group("unit").lower()
+            found = "before" if direction.group("before") else "after"
+            yield match.start(), direction.end(), {unit: _get_number(match)}, found
 
     for duration in get_duration_annotations(text):
         direction = DIRECTION_RE.match(text, duration.coords[1])

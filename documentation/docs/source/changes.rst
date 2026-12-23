@@ -72,12 +72,17 @@ Changed
   ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
   not counted, so this is an estimate: ``DurationAnnotation.has_business_days`` marks
   it, also in sums such as "2 weeks and 3 business days", and ``value_dict`` keeps
-  the stated number.  German and Portuguese do the same for "Arbeitstage" and
-  "dias úteis"; a German "Werktag" counts as 7/6, as Saturday is one.
+  the stated number.
+* English points in time, such as "the fifth business day" and "the third
+  anniversary", are no longer reported as durations.  Pass
+  ``include_positions=True`` to get them; ``DurationAnnotation.is_position`` marks them.
 
 Fixed
 ~~~~~
 
+* "The 2010 calendar year" is not 2010 years, prices and dates in front of a unit are
+  not its number, and "two London Banking Days" is found.
+* Both dates of "9/28/12-10/31/12" and "13-14 April 2016" are found.
 * "The first four weeks" are four weeks, not five, and
   "April 1, 2020 Six months" is not 2026 months.
 * Spanish and Portuguese periods and clock times ("5 dias", "13d-3", "10:30") are no

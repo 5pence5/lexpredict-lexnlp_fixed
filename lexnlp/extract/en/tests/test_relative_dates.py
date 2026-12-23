@@ -18,6 +18,8 @@ HEAD = 'This Agreement is dated as of January 31, 2019 (the "Effective Date"). '
         ("one month after the Effective Date", ("2019-02-28", {"month": 1}, "the Effective Date")),
         ("ninety (90) days prior to the Effective Date", ("2018-11-02", {"day": 90}, "the Effective Date")),
         ("1 year and 6 months from the date hereof", ("2020-07-31", {"year": 1, "month": 6}, "the date hereof")),
+        ("the tenth (10th) day after the Effective Date", ("2019-02-10", {"day": 10}, "the Effective Date")),
+        ("the 5th business day following the date hereof", ("2019-02-07", {"business day": 5}, "the date hereof")),
         ("five years from March 5, 2020", ("2025-03-05", {"year": 5}, "March 5, 2020")),
         # Friday, February 1 is the first of them
         ("within 10 business days of the Effective Date", ("2019-02-14", {"business day": 10}, "the Effective Date")),
@@ -44,7 +46,10 @@ def test_anchor_without_a_date(text, anchor):
     assert (found.anchor_text, found.anchor_date, found.date) == (anchor, None, None)
 
 
-@pytest.mark.parametrize("text", ["30 days of vacation", "each anniversary of the Effective Date", "a term of 5 years"])
+@pytest.mark.parametrize(
+    "text",
+    ["30 days of vacation", "each anniversary of the Effective Date", "a term of 5 years", "the first day of May"],
+)
 def test_text_without_a_relative_date(text):
     assert not get_relative_date_annotation_list(HEAD + text)
 

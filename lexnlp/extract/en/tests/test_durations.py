@@ -107,4 +107,36 @@ def test_callers_can_tell_business_days(text, stated):
 def test_number_in_front_of_the_number_is_not_added():
     assert list(get_durations("from April 1, 2020 Six months")) == [("month", 6, 180)]
     assert list(get_durations("the first four weeks", return_sources=True)) == [("week", 4, 28, "four weeks")]
-    assert list(get_durations("the twenty first day")) == [("day", 21, 21)]
+    assert list(get_durations("the twenty first day", include_positions=True)) == [("day", 21, 21)]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "the 2010 calendar year",
+        "$250,000.00   Year 2",
+        "01-Jun-21\nBusiness Days: Monday",
+        "Section 5 Any Business Day",
+    ],
+)
+def test_other_numbers_in_front_of_a_unit(text):
+    assert not list(get_durations(text))
+
+
+@pytest.mark.parametrize("text", ["the fifth business day", "the twenty-first day", "the third anniversary"])
+def test_points_in_time_are_left_out_unless_asked_for(text):
+    assert not get_duration_annotations_list(text)
+    (annotation,) = get_duration_annotations_list(text, include_positions=True)
+    assert annotation.is_position
+
+
+@pytest.mark.parametrize(
+    ("text", "amount"),
+    [
+        ("two London Banking Days", 2),
+        ("10 New York business days", 10),
+        ("three U.S. Government Securities Business Days", 3),
+    ],
+)
+def test_business_days_of_a_place(text, amount):
+    assert [d[:2] for d in get_durations(text)] == [("business day", amount)]
