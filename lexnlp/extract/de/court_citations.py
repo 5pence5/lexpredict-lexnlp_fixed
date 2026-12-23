@@ -47,7 +47,8 @@ class CourtCitationsParser:
     or
     """
 
-    reg_cite_chunk = re.compile(r"\([^0-9\)]+[0-9\.]{2,}[^\)]+\)", re.UNICODE)
+    # The lengths are limited, or each opening bracket is followed to the end of a text which never closes one.
+    reg_cite_chunk = re.compile(r"\([^0-9\)]{1,300}[0-9\.]{2,}[^\)]{1,300}\)", re.UNICODE)
     reg_trigger_words = re.compile("Beschluss|vom", re.UNICODE | re.IGNORECASE)
     reg_token_end = re.compile(r"[;,]")
 

@@ -262,7 +262,7 @@ def get_sections(text, window_pre=3, window_post=3, score_threshold=0.5) -> Gene
 
 
 SECTION_TITLE_PTN = r"""
-\s*
+\s{0,200}+  # limited, or a run of blank lines is read again from each of them
 (
     (?i:(?:appendix|part|section|article|(?:sub)?title|EXHIBIT|SCHEDULE)\s+)?
     (?-i:\d+(?:\.\d+)?

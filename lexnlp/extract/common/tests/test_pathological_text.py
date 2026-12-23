@@ -20,6 +20,7 @@ from num2words import num2words
 from lexnlp.extract.common.annotations.phrase_position_finder import PhrasePositionFinder
 from lexnlp.extract.common.date_parsing.datefinder import DateFinder, find_dates
 from lexnlp.extract.common.preprocessing.html_cleaner import clean_html, extract_clauses, html_to_text
+from lexnlp.extract.de.court_citations import get_court_citation_list
 from lexnlp.extract.de.dates import get_date_annotation_list as get_de_dates
 from lexnlp.extract.de.definitions import get_definition_list as get_de_definitions
 from lexnlp.extract.de.durations import get_duration_list as get_de_durations
@@ -40,6 +41,7 @@ from lexnlp.extract.pt.definitions import get_definition_list as get_pt_definiti
 from lexnlp.extract.pt.money import get_money_list as get_pt_money
 from lexnlp.extract.pt.trademarks import get_entity_suffix_list
 from lexnlp.nlp.en.segments.paragraphs import get_paragraph_list
+from lexnlp.nlp.en.segments.sections import get_sections_re
 
 # Every case below takes well under a second. Before the fixes they took from ten
 # seconds to effectively forever.
@@ -69,6 +71,8 @@ HANGS: list[tuple[str, Callable, str, int | None]] = [
     ("number-table", lambda text: list(find_dates(text)), "1.5 " * 2500, 0),
     ("pt-company-letters", get_entity_suffix_list, "A" * 12000 + " Acme Ltda.", 1),
     ("paragraph-one-line", get_paragraph_list, "a" * 20000, 1),
+    ("de-citation-brackets", get_court_citation_list, "(" * 20000, 0),
+    ("en-section-blank-lines", lambda text: list(get_sections_re(text)), "Terms:\n" + "\n" * 15000 + "1. Term", None),
     ("en-party-spaces", lambda text: list(get_parties_as(text)), " " * 6000, 0),
 ]
 
