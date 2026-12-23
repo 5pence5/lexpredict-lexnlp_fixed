@@ -5,12 +5,13 @@ from __future__ import annotations
 import re
 from bisect import bisect_right
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from lexnext import Document, Extraction, Span
 from lexnext.compare.align import Side, align
 from lexnext.compare.classify import Finding, Setting, classify
+from lexnext.compare.classify import label_shift as _shift
 from lexnext.compare.describe import shorten, summarize
 from lexnext.compare.hunks import Hunk, diff, overlap
 from lexnext.compare.model import (
@@ -23,7 +24,7 @@ from lexnext.compare.model import (
 )
 from lexnext.compare.rephrase import rephrased
 from lexnext.compare.structure import Unit, roman, split
-from lexnext.compare.terms import defined_terms, party_terms, renames, word_renames
+from lexnext.compare.terms import apply_phrases, defined_terms, party_terms, phrase_renames, renames
 from lexnext.compare.tokens import Token, Tokenizer, term_key
 
 _LONG = 6
@@ -114,6 +115,12 @@ class _Comparer:
         self.forward = dict(self.match.pairs)
         for j, pieces in self.match.merges.items():
             self.forward.update(dict.fromkeys(pieces, j))
+        shifts = Counter(
+            shift
+            for i, j in self.match.pairs.items()
+            if (shift := _shift(self.old.units[i].full, self.new.units[j].full))
+        )
+        self.shifts = {shift for shift, count in shifts.items() if count >= 2}
         self._resolve_references()
         for i, j in sorted(self.match.pairs.items()):
             self._compare_pair(i, j)
@@ -150,22 +157,22 @@ class _Comparer:
             for i, j in self.match.pairs.items()
             for h in diff(self.old.tokens[i], self.new.tokens[j])
         ]
-        words = word_renames(hunks, count(self.old), count(self.new))
-        self._apply_names(words)
-        table.update(words)
-        if not table:
-            return False
+        phrases = phrase_renames(hunks, self.old.tokens, self.new.tokens)
         shown_old = {term_key(t): t for t in sorted(self.old_terms)}
         shown_new = {term_key(t): t for t in sorted(self.new_terms)}
-        for hunk in hunks:
-            for shown, text, side in (
-                (shown_old, self.old_text, hunk.before),
-                (shown_new, self.new_text, hunk.after),
-            ):
-                for t in side:
-                    shown.setdefault(t.key, text[t.start : t.end])
-        for b, a in sorted(table.items()):
-            pair = shown_old[a], shown_new[b]
+        pairs_found = [(shown_old[a], shown_new[b]) for b, a in sorted(table.items())]
+        for b_phrase, a_phrase in sorted(phrases.items()):
+            pairs_found.append(
+                (
+                    self._print(self.old_text, self.old.tokens, a_phrase),
+                    self._print(self.new_text, self.new.tokens, b_phrase),
+                )
+            )
+        if not pairs_found:
+            return False
+        if phrases:
+            self.new.tokens = [apply_phrases(unit, phrases) for unit in self.new.tokens]
+        for pair in pairs_found:
             self.renamed.append(pair)
             places = [self._find(self.old_text, pair[0]), self._find(self.new_text, pair[1])]
             self.changes.append(
@@ -186,6 +193,16 @@ class _Comparer:
                 )
             )
         return True
+
+    @staticmethod
+    def _print(text: str, side: Sequence[Sequence[Token]], phrase: tuple[str, ...]) -> str:
+        """Return the first occurrence of a phrase as printed."""
+        for tokens in side:
+            for n in range(len(tokens) - len(phrase) + 1):
+                part = tokens[n : n + len(phrase)]
+                if tuple(t.key for t in part) == phrase and all(t.capital for t in part):
+                    return " ".join(text[part[0].start : part[-1].end].split())
+        return " ".join(phrase)
 
     def _apply_names(self, table: dict[str, str]) -> None:
         self.new.tokens = [
@@ -208,7 +225,8 @@ class _Comparer:
                 if unit.full:
                     family = unit.family or "clause"
                     table.setdefault((family, _plain(unit.full)), unit.index)
-            for n, unit_tokens in enumerate(side.tokens):
+            for n in range(len(side.tokens)):
+                unit_tokens = _bare_references(side.text, side.tokens[n], table)
                 side.tokens[n] = [
                     replace(t, key="ref:" + "+".join(self._targets(t, table, old))) if t.refs else t
                     for t in unit_tokens
@@ -415,6 +433,7 @@ class _Comparer:
             self.new_text,
             frozenset(self.parties),
             template=self.template,
+            shifts=frozenset(self.shifts),
         )
         for finding in classify(residue.hunk, setting):
             self._add(finding, a, b)
@@ -440,7 +459,7 @@ class _Comparer:
         text = side.text
         direction: Direction = "removed" if old else "added"
         # A clause is reported once, with everything below it.
-        if unit.parent and unit.parent.index not in matched and not unit.parent.title_only:
+        if unit.parent and unit.parent.index not in matched and _whole(unit.parent, matched):
             return
         end = unit.end
         below = list(unit.children)
@@ -455,7 +474,7 @@ class _Comparer:
         blank = any(t.kind == "blank" for t in side.tokens[unit.index])
         if self.template and old and blank and words <= 4:
             kind, substantive = "filled_blank", False
-        if not substantive:
+        if not substantive or (unit.children and _whole(unit, matched)):
             pass
         elif unit.title_only or not words:
             kind, substantive = "heading", False
@@ -625,6 +644,33 @@ class _Comparer:
         if term is None or term.lower() in self.parties or term.lower() == "agreement":
             return None
         return term
+
+
+def _whole(unit: Unit, matched: Mapping[int, int]) -> bool:
+    """Return whether a clause went, or came, together with everything below it."""
+    return all(c.index not in matched and _whole(c, matched) for c in unit.children)
+
+
+def _bare_references(
+    text: str, tokens: list[Token], table: dict[tuple[str, str], int]
+) -> list[Token]:
+    """Read "8.66 (Mediation)" as a reference when the contract has a clause 8.66."""
+    result: list[Token] = []
+    skip_to = 0
+    for t in tokens:
+        if t.start < skip_to:
+            continue
+        printed = text[t.start : t.end]
+        dotted = t.kind == "number" and re.fullmatch(r"\d{1,2}(?:\.\d{1,3})+", printed)
+        if not dotted or ("clause", printed) not in table:
+            result.append(t)
+            continue
+        named = re.match(r"\s\([A-Z][^()\n]{2,60}\)", text[t.end : t.end + 70])
+        skip_to = t.end + named.end() if named else t.end
+        result.append(
+            replace(t, kind="reference", value=None, refs=("clause", printed), end=skip_to)
+        )
+    return result
 
 
 def _plain(label: str) -> str:

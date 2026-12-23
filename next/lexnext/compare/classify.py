@@ -45,6 +45,7 @@ _LAW = frozenset(stem(w) for w in LAW_WORDS)
 _LIABILITY = frozenset(stem(w) for w in LIABILITY_WORDS)
 _COMPARE = {"lesser": -1, "lower": -1, "least": 0, "greater": 1, "higher": 1}
 _PARTY_SCOPE = {"either": 2, "each": 2, "neither": 2, "both": 2}
+_IDLE = ({"shall"}, {"period"}, {"both"})
 _FORM = frozenset({"written", "writ", "instrument", "document", "not", "and", "oral", "orally"})
 _TIME = frozenset(stem(w) for w in "long period term termination during perpetual while".split())
 _WIDE = frozenset({"entire", "world", "worldwid", "global", "similar", "indirect", "indirectly"})
@@ -79,6 +80,8 @@ class Setting:
     new_text: str
     parties: frozenset[str]
     template: bool = False
+    shifts: frozenset[tuple[str, int]] = frozenset()
+    """By how much whole runs of clause numbers changed."""
 
 
 def _words(tokens: Sequence[Token]) -> set[str]:
@@ -265,12 +268,29 @@ def _is_filled(tokens: Sequence[Token]) -> bool:
     return blanks > 0 and len(_content(tokens)) - blanks <= blanks
 
 
+def label_shift(old: str | None, new: str | None) -> tuple[str, int] | None:
+    """Return the parent number and the distance between two numbers such as 8.83 and 8.78."""
+    if not old or not new or old == new:
+        return None
+    a, b = old.rpartition("."), new.rpartition(".")
+    if not (a[2].isdigit() and b[2].isdigit()) or a[0].count(".") != b[0].count("."):
+        return None
+    return (f"{a[0]}>{b[0]}", int(b[2]) - int(a[2]))
+
+
 def _references(old: Sequence[Token], new: Sequence[Token], setting: Setting) -> list[Finding]:
     olds = [t for t in old if t.kind == "reference"]
     news = [t for t in new if t.kind == "reference"]
     found = []
     for a, b in zip(olds, news, strict=False):
         same = a.key == b.key or (a.refs == b.refs and "?" in a.key)
+        if not same and len(a.refs) == len(b.refs) and "?" in a.key + b.key:
+            # The clause was not found, but its number moved as its neighbours did.
+            moves = [
+                x == y or label_shift(x, y) in setting.shifts
+                for x, y in zip(a.refs[1:], b.refs[1:], strict=True)
+            ]
+            same = all(moves)
         printed = [setting.old_text[a.start : a.end], setting.new_text[b.start : b.end]]
         if same:
             found.append(
@@ -331,13 +351,13 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
 
     # Differences that carry nothing
     if not valued and not ({k for k in out | into if k.startswith("term:")} - {"term:party"}):
-        if keys <= {"any", "all", "each"} or (way != "changed" and keys == {"and"}):
+        if keys <= {"any", "all", "each"} or (way != "changed" and keys and keys <= {"and", "or"}):
             return None
         if way != "changed" and keys <= PREAMBLE and len(keys) >= 2:
             return None
         if (
             keys == {"two"}
-            or (way != "changed" and keys == {"shall"})
+            or (way != "changed" and keys in _IDLE)
             or (out and into and keys <= _FORM)
         ):
             return None

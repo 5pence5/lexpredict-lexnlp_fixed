@@ -30,7 +30,7 @@ def rephrased(
 
     for _, group in groupby(hunks, key=sentence):
         items = list(group)
-        for test in (_voice, _gate, _reordered, _preamble):
+        for test in (_voice, _gate, _reordered, _preamble, _counterparts):
             found = test(items, old_text, new_text, parties)
             if found:
                 yield (
@@ -70,9 +70,13 @@ def _runs(items: list[Hunk]) -> Iterator[list[Hunk]]:
             yield items[start : start + size]
 
 
+def _weighty(token: Token) -> bool:
+    return not token.light and token.key != "shall"
+
+
 def _bags(run: list[Hunk]) -> tuple[Counter[str], Counter[str]]:
-    gone = Counter(_root(t) for h in run for t in h.before if not t.light)
-    came = Counter(_root(t) for h in run for t in h.after if not t.light)
+    gone = Counter(_root(t) for h in run for t in h.before if _weighty(t))
+    came = Counter(_root(t) for h in run for t in h.after if _weighty(t))
     return gone, came
 
 
@@ -123,16 +127,45 @@ def _gate(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> list[H
         keys = {t.key for t in tokens}
         denies = bool(keys & {"not", "no", "neither", "may not", "nor"})
         opens = bool(keys & {"unless", "except", "without"})
-        return (denies and opens) or ("only" in keys and not denies)
+        demands = "written" in keys and "shall" in keys and "change" in keys
+        needs = "requir" in keys or "need" in keys
+        return (denies and opens) or (not denies and ("only" in keys or demands or needs))
+
+    def bare(tokens: Sequence[Token]) -> Counter[str]:
+        return Counter(_root(t) for t in tokens if not t.light and t.key not in _FRAME)
 
     gone, came = _bags(items)
-    words = {t.key for h in items for t in (*h.before, *h.after) if not t.light}
-    if not gone or not came or not words <= _FRAME:
+    if not gone or not came:
+        return None
+    before = bare([t for h in items for t in h.before])
+    after = bare([t for h in items for t in h.after])
+    if before != after:
         return None
     old, new = items[0].old, items[0].new
     a = old[max(0, items[0].i1 - 12) : items[-1].i2 + 12]
     b = new[max(0, items[0].j1 - 12) : items[-1].j2 + 12]
     return items if gated(a) and gated(b) else None
+
+
+def _counterparts(items: list[Hunk], _old: str, _new: str, parties: Set[str]) -> list[Hunk] | None:
+    """Wording about signing in counterparts has no effect on what was agreed."""
+    old, new = items[0].old, items[0].new
+    a = old[max(0, items[0].i1 - 15) : items[-1].i2 + 15]
+    b = new[max(0, items[0].j1 - 15) : items[-1].j2 + 15]
+    changed = [t for h in items for t in (*h.before, *h.after)]
+    plain = not any(t.value or t.refs or t.key in {"not", "no", "may not"} for t in changed)
+    named = any(_named(t, parties) and t.key != "party" for t in changed)
+    both = all(any(t.key == "counterpart" for t in side) for side in (a, b))
+    return items if both and plain and not named else None
+
+
+_LEADS = frozenset({"on", "upon", "after", "before", "during", "within", "in", "at", "if", "for"})
+
+
+def _adverbial(hunk: Hunk, parties: Set[str]) -> bool:
+    """Return whether a passage is a phrase such as "upon termination" that can stand anywhere."""
+    tokens = [*hunk.before, *hunk.after]
+    return tokens[0].key in _LEADS and not any(_named(t, parties) for t in tokens)
 
 
 def _preamble(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> list[Hunk] | None:
@@ -145,7 +178,7 @@ def _preamble(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> li
 
 
 def _reordered(
-    items: list[Hunk], old_text: str, new_text: str, _parties: Set[str]
+    items: list[Hunk], old_text: str, new_text: str, parties: Set[str]
 ) -> list[Hunk] | None:
     """Find the same items of a list in another order."""
 
@@ -166,7 +199,10 @@ def _reordered(
         if (
             a
             and a == b
-            and all(listed(h.before, old_text) and listed(h.after, new_text) for h in run)
+            and all(
+                (listed(h.before, old_text) and listed(h.after, new_text)) or _adverbial(h, parties)
+                for h in run
+            )
         ):
             return run
     return None

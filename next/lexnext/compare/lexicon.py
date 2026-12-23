@@ -56,7 +56,8 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("promptly", "without undue delay", "without delay", "as soon as reasonably practicable",
      "as soon as is reasonably practicable",
      "as soon as practicable"),
-    ("yearly", "annual", "annually", "per annum", "per year", "each year"),
+    ("yearly", "annual", "annually", "per annum", "per year", "each year",
+     "a year"),
     ("monthly", "per month", "each month"),
     ("best efforts", "best endeavours", "best endeavors"),
     ("reasonable efforts", "reasonable endeavours", "reasonable endeavors"),
@@ -79,6 +80,8 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("nothing", "none"),
     ("other", "remaining"),
     ("exceeding", "more than", "in excess of", "greater than", "over"),
+    ("take effect", "be effective", "become effective", "is effective", "takes effect"),
+    ("whenever", "each time", "every time"),
     ("less than", "fewer than", "under the amount of"),
     ("from the outset", "ab initio", "from the beginning"),
     ("found", "held", "determined", "deemed", "adjudged"),
@@ -119,6 +122,7 @@ NEGATIONS = frozenset({"not", "no", "never", "neither", "nor", "without"})
 GATE_FRAME = frozenset(
     """not no neither nor may shall unless except only without any all either be is are made make
     effective valid binding writing written instrument document change it but and or by with if
+    require any every consent approval permission prior
     party under this agreement oral orally provision term have effect give""".split()
 ) | {"may not"}
 # Openers that add nothing: "the parties expressly acknowledge and agree that".

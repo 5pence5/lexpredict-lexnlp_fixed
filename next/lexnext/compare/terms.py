@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
+from dataclasses import replace
 
 from lexnext.compare.hunks import Hunk
 from lexnext.compare.lexicon import OPERATORS, PARTY_ROLES
@@ -82,31 +83,95 @@ def renames(
     return result
 
 
-def word_renames(
-    hunks: Sequence[Hunk], old_all: Counter[str], new_all: Counter[str]
-) -> dict[str, str]:
-    """Return words that replaced another word everywhere, such as "Blended" for "Finished".
+type Phrase = tuple[str, ...]
 
-    This finds renamed terms that were never formally defined. It needs three
-    replacements, and no trace of the old word in the new text or the reverse.
+
+def phrase_renames(
+    hunks: Sequence[Hunk], old_side: Iterable[Sequence[Token]], new_side: Iterable[Sequence[Token]]
+) -> dict[Phrase, Phrase]:
+    """Return phrases that replaced another everywhere, new to old.
+
+    This finds renamed terms that no rule for defined terms sees, such as
+    "Hosted Site" for "Customer Site". The old phrase must be gone from the new
+    text, and the new one absent from the old text, apart from a rare slip.
     """
-    votes: Counter[tuple[str, str]] = Counter()
+    votes: Counter[tuple[Phrase, Phrase]] = Counter()
     for hunk in hunks:
         a, b = hunk.before, hunk.after
-        if len(a) == len(b) == 1 and a[0].kind in _NAMES and b[0].kind in _NAMES:
-            votes[a[0].key, b[0].key] += 1
-    return {
-        b: a
-        for (a, b), count in votes.items()
-        if count >= 3
-        and not new_all[a]
-        and not old_all[b]
-        and count >= 0.6 * old_all[a]
-        and not (a in OPERATORS or b in OPERATORS)
-    }
+        named = all(t.kind in _NAMES for t in (*a, *b))
+        if not (0 < len(a) <= 3 and 0 < len(b) <= 3 and named and _capital(a) and _capital(b)):
+            continue
+        x, y = tuple(t.key for t in a), tuple(t.key for t in b)
+        votes[x, y] += 1
+        if hunk.i2 < len(hunk.old) and _capital(hunk.old[hunk.i2 : hunk.i2 + 1]):
+            after = hunk.old[hunk.i2].key
+            votes[(*x, after), (*y, after)] += 1
+        if hunk.i1 and _capital(hunk.old[hunk.i1 - 1 : hunk.i1]):
+            before = hunk.old[hunk.i1 - 1].key
+            votes[(before, *x), (before, *y)] += 1
+    likely = {pair: n for pair, n in votes.items() if n >= 2}
+    if not likely:
+        return {}
+    old_counts = _phrase_counts(old_side, {p for pair in likely for p in pair})
+    new_counts = _phrase_counts(new_side, {p for pair in likely for p in pair})
+    found: dict[Phrase, Phrase] = {}
+    for (a, b), n in sorted(likely.items(), key=lambda v: (len(v[0][0]), -v[1])):
+        slips = 0.1 * n
+        if new_counts[a] > slips or old_counts[b] > slips or n < 0.5 * old_counts[a]:
+            continue
+        if any(set(OPERATORS) & set(p) for p in (a, b)) or b in found or a in found.values():
+            continue
+        if not any(_holds(b, known) for known in found):
+            found[b] = a
+    return found
 
 
 _NAMES = frozenset({"word", "term"})
+
+
+def _capital(tokens: Sequence[Token]) -> bool:
+    return bool(tokens) and all(t.capital for t in tokens)
+
+
+def _holds(phrase: Phrase, part: Phrase) -> bool:
+    return any(phrase[n : n + len(part)] == part for n in range(len(phrase) - len(part) + 1))
+
+
+def _phrase_counts(side: Iterable[Sequence[Token]], wanted: set[Phrase]) -> Counter[Phrase]:
+    sizes = {len(p) for p in wanted}
+    found: Counter[Phrase] = Counter()
+    for tokens in side:
+        keys = tuple(t.key for t in tokens)
+        for size in sizes:
+            for n in range(len(keys) - size + 1):
+                if keys[n : n + size] in wanted and _capital(tokens[n : n + size]):
+                    found[keys[n : n + size]] += 1
+    return found
+
+
+def apply_phrases(tokens: Sequence[Token], table: dict[Phrase, Phrase]) -> list[Token]:
+    """Give renamed phrases the keys of the phrase they replaced."""
+    sizes = sorted({len(p) for p in table}, reverse=True)
+    result: list[Token] = []
+    n = 0
+    while n < len(tokens):
+        for size in sizes:
+            part = tokens[n : n + size]
+            old = table.get(tuple(t.key for t in part)) if len(part) == size else None
+            if old is not None:
+                last = size - 1
+                result.extend(
+                    replace(part[min(k, last)], key=key)
+                    if k < len(old) - 1
+                    else replace(part[min(k, last)], key=key, end=part[last].end)
+                    for k, key in enumerate(old)
+                )
+                n += size
+                break
+        else:
+            result.append(tokens[n])
+            n += 1
+    return result
 
 
 def _vote(
