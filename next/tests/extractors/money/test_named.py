@@ -49,6 +49,11 @@ def liable(text: str) -> str | None:
             "The liability shall be limited [to the [greater][lesser of] [(a)][£●] [or] the Fees].",
             "[blank 1]",
         ),
+        (
+            "The liability of either Party for all Defaults (other than under clause 18.4(i) shall "
+            "in no event exceed the greater of One (£1) or fifty percent (50%) of the Price.",
+            "max(GBP 1, 50% × [Price])",
+        ),
         ("Liability is limited to 125% of the sum paid to the Supplier.", "125% × [sum paid]"),
         ("Sellers' liability is limited to the Price to the extent it has been paid.", "[Price]"),
     ],

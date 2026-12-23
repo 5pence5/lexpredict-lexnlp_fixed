@@ -264,11 +264,13 @@ class LiabilityReader:
     def _limit_after(self, i: int) -> tuple[int, int] | None:
         """Return the words that limit the liability named at token ``i``."""
         sentence, depth, turn, seen = self.tokens[i].sentence, 0, i, 0
+        unclosed = self._unclosed(i)
         for k in range(i + 1, min(len(self.tokens), i + 3 * _LONGEST_CLAUSE)):
             word = self.low(k)
             if self.tokens[k].sentence != sentence or word == ";":
                 return None
-            depth += (word == "(") - (word == ")")
+            if k not in unclosed:
+                depth += (word == "(") - (word == ")")
             if depth > 0:
                 continue
             seen += 1
@@ -291,6 +293,18 @@ class LiabilityReader:
             ):
                 return k, k + 2
         return None
+
+    def _unclosed(self, i: int) -> set[int]:
+        """Return the opening brackets after token ``i`` that its sentence never closes."""
+        opened: list[int] = []
+        for k in range(i + 1, min(len(self.tokens), i + 3 * _LONGEST_CLAUSE)):
+            if self.tokens[k].sentence != self.tokens[i].sentence:
+                break
+            if self.low(k) == "(":
+                opened.append(k)
+            elif self.low(k) == ")" and opened:
+                opened.pop()
+        return set(opened)
 
     def _is_limited(self, k: int) -> bool:
         """Tell "shall be limited to" from "including but not limited to"."""
