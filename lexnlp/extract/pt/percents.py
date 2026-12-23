@@ -1,9 +1,6 @@
-"""Percent extraction for Portuguese (pt-BR).
+"""Percentages in Portuguese text: "5%", "cinco por cento", "2 pontos percentuais".
 
-Mirrors :mod:`lexnlp.extract.de.percents` and :mod:`lexnlp.extract.en.percents`
-but tuned to Brazilian number formatting (``.`` as thousands separator,
-``,`` as the decimal mark) and to the Portuguese-specific lexicon
-(``por cento`` / ``%``).
+``amount`` is in the unit that was written, ``fraction`` is what to multiply with: 25 and 0.0025 for 25 basis points.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -13,52 +10,25 @@ __version__ = "2.3.0"
 __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
-
 from collections.abc import Iterator
-from decimal import Decimal
-
-import regex as re
 
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
-from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity, round_amount
-
-# Surface forms: "12,5%", "12.5 %", "doze por cento",
-# "12,5 por cento". We also accept the abbreviation "p.c." commonly used in
-# Brazilian financial reports.
-PERCENT_PTN_RE = re.compile(
-    rf"(?P<text>(?P<num>{QUANTITY_PTN})\s*(?P<unit>%|por\s+cento|p\.c\.))(?!\w)",
-    re.IGNORECASE | re.UNICODE,
-)
+from lexnlp.extract.common.numbers.extractors import find_percents
 
 
-def get_percent_annotations(text: str, float_digits: int = 4) -> Iterator[PercentAnnotation]:
-    """Yield :class:`PercentAnnotation` for every percent expression in *text*."""
-    previous: tuple[int, Decimal] | None = None
-    for match in PERCENT_PTN_RE.finditer(text):
-        amount = parse_quantity(match.group("num"))
-        if amount is None:
-            continue
-        # "10% (dez por cento)" is one percentage, written twice
-        if previous is not None and previous[1] == amount and text[previous[0] : match.start()].strip() == "(":
-            continue
-        previous = (match.end("text"), amount)
-        unit = match.group("unit")
-        sign = "%" if unit == "%" else "por cento"
-        fraction = amount * Decimal("0.01")
-        if float_digits is not None:
-            fraction = round_amount(fraction, float_digits)
-        yield PercentAnnotation(
-            coords=match.span("text"),
-            text=match.group("text"),
-            sign=sign,
-            amount=amount,
-            fraction=fraction,
-            locale="pt",
-        )
+def get_percent_annotations(text: str, float_digits: int = 4, region: str | None = None) -> Iterator[PercentAnnotation]:
+    """
+    :param float_digits: decimals kept of a number that does not end, such as 1/3
+    :param region: country of the text, such as "BR", if known
+    """
+    yield from find_percents(text, "pt", float_digits, region)
+
+
+def get_percent_annotation_list(text: str, float_digits: int = 4, region: str | None = None) -> list[PercentAnnotation]:
+    return list(get_percent_annotations(text, float_digits, region))
 
 
 def get_percents(text: str, float_digits: int = 4) -> Iterator[dict]:
-    """Yield dictionaries describing each percent expression in *text*."""
     for ant in get_percent_annotations(text, float_digits):
         yield {
             "location_start": ant.coords[0],
@@ -70,18 +40,11 @@ def get_percents(text: str, float_digits: int = 4) -> Iterator[dict]:
         }
 
 
-def get_percent_annotation_list(text: str, float_digits: int = 4) -> list[PercentAnnotation]:
-    """Return all percent annotations in *text* as a list."""
-    return list(get_percent_annotations(text, float_digits))
-
-
 def get_percent_list(text: str, float_digits: int = 4) -> list[dict]:
-    """Return all percent annotations as a list of plain dictionaries."""
     return list(get_percents(text, float_digits))
 
 
 __all__ = [
-    "PERCENT_PTN_RE",
     "get_percent_annotation_list",
     "get_percent_annotations",
     "get_percent_list",

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check contract labels</title>
+<style>
+:root { --ink: #1c2430; --soft: #5b6675; --line: #d9dee5; --paper: #fff; --back: #f4f6f8; --main: #1d5fbf; --yes: #1b7a43; --no: #b3261e; --mark: #ffe08a; --link: #cfe3ff; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e7ebf0; --soft: #a3aebb; --line: #343d49; --paper: #1a2028; --back: #12161c; --main: #7db0ff; --yes: #6fd29a; --no: #ff9a91; --mark: #6b5200; --link: #1f3d66; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: var(--back); }
+header { padding: 12px 20px; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
+h1 { font-size: 18px; margin: 0; flex: 1 1 280px; }
+.tag { font-size: 14px; color: var(--soft); }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); height: calc(100vh - 66px); }
+#text { overflow: auto; padding: 24px 28px; white-space: pre-wrap; font-family: Georgia, serif; font-size: 17px; background: var(--paper); }
+#side { overflow: auto; padding: 16px; border-left: 1px solid var(--line); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; } mark.link { background: var(--link); }
+select, input, textarea, button { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--main); outline-offset: 1px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; cursor: pointer; }
+.card.on { border-color: var(--main); box-shadow: 0 0 0 1px var(--main); }
+.card h2 { font-size: 15px; margin: 0 0 4px; display: flex; justify-content: space-between; gap: 8px; }
+.card p { margin: 4px 0; } dl { margin: 6px 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; font-size: 14px; } dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; } .yes[aria-pressed=true] { background: var(--yes); color: var(--paper); } .no[aria-pressed=true] { background: var(--no); color: var(--paper); }
+.wrong-note { width: 100%; margin-top: 8px; } .note { font-size: 14px; color: var(--soft); }
+.help { font-size: 14px; color: var(--soft); margin: 8px 0; }
+@media (max-width: 800px) { main { display: block; height: auto; } #text { height: 45vh; position: sticky; top: 0; border-bottom: 1px solid var(--line); padding: 14px; } #side { border: 0; } }
+</style>
+<header>
+  <h1 id="title"></h1>
+  <span class="tag" id="count" role="status"></span>
+  <label>Your name <input id="name" autocomplete="name" size="16"></label>
+  <button id="save">Download answers</button>
+</header>
+<main>
+  <section id="text" tabindex="0" aria-label="Contract"></section>
+  <section id="side" aria-label="Labels to check">
+    <label>Show <select id="layer"></select></label>
+    <label><input type="checkbox" id="todo"> Only unchecked</label>
+    <p class="help">Press Y for right, N for wrong, and J or K to move. If a label is missing, select the words in the contract and press Add missed.</p>
+    <div class="row"><button id="miss">Add missed</button></div>
+    <div id="missed"></div>
+    <div id="list"></div>
+    <label><input type="checkbox" id="through"> I read the whole contract and nothing is missing</label>
+  </section>
+</main>
+<script>
+"use strict";
+const data = /*DATA*/null;
+const { labels, text, layers, prints } = data;
+const $ = id => document.getElementById(id);
+const chars = Array.from(text);                       // offsets count code points, not UTF-16 units
+const main = { definitions: "term", norms: "action" };
+const byId = {}; const where = {};
+for (const layer in layers) for (const r of labels[layer]) { byId[r.id] = r; where[r.id] = layer; }
+const key = "contract-review:" + labels.id + ":" + labels.sha256;
+let state = { answers: {}, missed: [], through: false, name: "" };
+try { Object.assign(state, JSON.parse(localStorage.getItem(key)) || {}); } catch { /* storage is off: answers last until the page closes */ }
+for (const id in state.answers) if (!byId[id] || state.answers[id].print !== prints[id]) delete state.answers[id];
+let current = null;
+const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* as above */ } };
+const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const short = s => { s = s.replace(/\s+/g, " "); return s.length > 220 ? s.slice(0, 150) + " … " + s.slice(-60) : s; };
+const spot = (layer, r) => r[main[layer] || "at"];
+const isSpan = v => v && typeof v === "object" && "start" in v;
+
+function paint(id) {
+  const spans = [];
+  if (id) {
+    const r = byId[id], layer = where[id];
+    const add = (s, cls) => isSpan(s) && spans.push([s.start, s.end, cls]);
+    for (const f of layers[layer]) for (const t of [].concat(r[f] || [])) if (where[t] !== "clauses" && where[t] !== "parties") add(spot(where[t], byId[t]), "link");
+    for (const v of Object.values(r)) for (const s of [].concat(v)) add(s, "link");
+    add(spot(layer, r), "main");
+  }
+  const edges = [...new Set([0, chars.length, ...spans.flatMap(s => [s[0], s[1]])])].sort((a, b) => a - b);
+  const box = $("text"); box.replaceChildren();
+  let first = null;
+  for (let i = 0; i + 1 < edges.length; i++) {
+    const piece = chars.slice(edges[i], edges[i + 1]).join("");
+    const over = spans.filter(s => s[0] <= edges[i] && s[1] >= edges[i + 1]);
+    if (!over.length) { box.append(piece); continue; }
+    const isMain = over.some(s => s[2] === "main");
+    const m = make("mark", { textContent: piece, className: isMain ? "" : "link" });
+    if (isMain && !first) first = m;
+    box.append(m);
+  }
+  if (first) first.scrollIntoView({ block: "center" });
+}
+
+function details(id) {
+  const r = byId[id], layer = where[id], list = make("dl");
+  for (const [k, v] of Object.entries(r)) {
+    if (["id", "note", "found_by", "checked", "disputed", main[layer] || "at"].includes(k)) continue;
+    let shown;
+    if (k === "mentions" || k === "uses") shown = v.length + " found";
+    else if (layers[layer].includes(k)) shown = [].concat(v).map(t => where[t] === "clauses" ? byId[t].label : byId[t].name || "“" + short(spot(where[t], byId[t]).quote) + "”").join("; ");
+    else shown = isSpan(v) ? "“" + short(v.quote) + "”" : [].concat(v).join(", ");
+    list.append(make("dt", { textContent: k.replace("_", " ") }), make("dd", { textContent: shown }));
+  }
+  return list;
+}
+
+function answer(id, right) {
+  const old = state.answers[id];
+  if (old && old.right === right) delete state.answers[id];
+  else state.answers[id] = { right, print: prints[id], note: old ? old.note : "" };
+  keep(); draw(); choose(id, false);
+}
+
+const doubt = r => (r.disputed ? 2 : 0) + (r.found_by === "ab" ? 0 : 1);  // most doubtful first
+function draw() {
+  const picked = $("layer").value, list = $("list");
+  list.replaceChildren();
+  for (const r of [...labels[picked]].sort((a, b) => doubt(b) - doubt(a))) {
+    const a = state.answers[r.id];
+    if ($("todo").checked && a && r.id !== current) continue;
+    const card = make("article", { className: "card" + (r.id === current ? " on" : ""), tabIndex: 0 });
+    card.dataset.id = r.id;
+    card.append(make("h2", {}, r.name || r.label || r.type || r.kind || r.relation || r.scope || "definition", make("span", { className: "tag", textContent: r.id + (r.disputed ? " · questioned" : r.found_by === "ab" ? "" : " · labellers differed") })));
+    card.append(make("p", { textContent: "“" + short(spot(picked, r).quote) + "”" }), details(r.id));
+    if (r.disputed) card.append(make("p", { className: "note", textContent: "A checker questioned it: " + r.disputed }));
+    if (r.note) card.append(make("p", { className: "note", textContent: "Note: " + r.note }));
+    const yes = make("button", { className: "yes", textContent: "Right" }), no = make("button", { className: "no", textContent: "Wrong" });
+    yes.setAttribute("aria-pressed", !!a && a.right); no.setAttribute("aria-pressed", !!a && !a.right);
+    yes.onclick = e => { e.stopPropagation(); answer(r.id, true); }; no.onclick = e => { e.stopPropagation(); answer(r.id, false); };
+    card.append(make("div", { className: "row" }, yes, no));
+    if (a && !a.right) {
+      const note = make("input", { className: "wrong-note", value: a.note || "", placeholder: "What should it be?" });
+      note.setAttribute("aria-label", "What should it be?");
+      note.oninput = () => { a.note = note.value; keep(); }; note.onclick = e => e.stopPropagation();
+      card.append(note);
+    }
+    card.onclick = () => choose(r.id);
+    list.append(card);
+  }
+  const all = Object.keys(byId).length, done = Object.keys(state.answers).length;
+  $("count").textContent = done + " of " + all + " checked";
+  const missed = $("missed"); missed.replaceChildren();
+  state.missed.forEach((m, i) => {
+    const note = make("input", { className: "wrong-note", value: m.note, placeholder: "What is it?" });
+    note.setAttribute("aria-label", "What is it?"); note.oninput = () => { m.note = note.value; keep(); };
+    missed.append(make("div", { className: "card" }, make("p", { textContent: "Missed: “" + short(m.quote) + "”" }), note, make("div", { className: "row" }, make("button", { textContent: "Remove", onclick: () => { state.missed.splice(i, 1); keep(); draw(); } }))));
+  });
+}
+
+function choose(id, scroll = true) {
+  current = id;
+  for (const c of document.querySelectorAll("#list .card")) { c.classList.toggle("on", c.dataset.id === id); if (c.dataset.id === id) c.scrollIntoView({ block: "nearest" }); }
+  if (scroll) paint(id);
+}
+
+function step(by) {
+  const ids = [...document.querySelectorAll("#list .card")].map(c => c.dataset.id);
+  if (ids.length) choose(ids[Math.min(ids.length - 1, Math.max(0, ids.indexOf(current) + by))]);
+}
+
+$("title").textContent = labels.title;
+for (const layer in layers) if (labels[layer].length) $("layer").append(make("option", { value: layer, textContent: layer + " (" + labels[layer].length + ")" }));
+$("layer").onchange = $("todo").onchange = () => { draw(); };
+$("name").value = state.name; $("name").oninput = () => { state.name = $("name").value; keep(); };
+$("through").checked = state.through; $("through").onchange = () => { state.through = $("through").checked; keep(); };
+$("miss").onclick = () => {
+  const s = getSelection();
+  if (!s.rangeCount || s.isCollapsed || !$("text").contains(s.anchorNode) || !$("text").contains(s.focusNode)) { $("count").textContent = "Select words in the contract first"; return; }
+  const range = s.getRangeAt(0), before = document.createRange();
+  before.selectNodeContents($("text")); before.setEnd(range.startContainer, range.startOffset);
+  const start = Array.from(before.toString()).length, quote = range.toString();
+  state.missed.push({ start, end: start + Array.from(quote).length, quote, note: "" }); keep(); draw();
+};
+$("save").onclick = () => {
+  if (!$("name").value.trim()) { $("count").textContent = "Add your name first"; $("name").focus(); return; }
+  const now = new Date(), two = n => String(n).padStart(2, "0");
+  const out = { id: labels.id, sha256: labels.sha256, by: $("name").value.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()), read_through: state.through, missed: state.missed, answers: Object.entries(state.answers).map(([record, a]) => ({ record, ...a })) };
+  const link = make("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })), download: labels.id + "." + out.by.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json" });
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "j") step(1); else if (k === "k") step(-1);
+  else if (current && (k === "y" || k === "n")) { const id = current; answer(id, k === "y"); if (k === "y" && state.answers[id]) step(1); }
+});
+if (labels.norms.length) $("layer").value = "norms";
+paint(null); draw();
+</script>
+</html>

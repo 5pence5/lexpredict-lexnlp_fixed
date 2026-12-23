@@ -26,6 +26,8 @@ class DateAnnotation(TextAnnotation):
         text: str | None = None,
         date: _date | None = None,
         score: float | None = None,
+        implied_parts: tuple[str, ...] = (),
+        time_zone: str | None = None,
     ):
         """
         Represent a date entity annotation with a character span, locale, optional extracted text, an associated date value, and an optional confidence score.
@@ -36,10 +38,14 @@ class DateAnnotation(TextAnnotation):
             text (str | None): Extracted text for the annotation, or None.
             date (datetime.date | None): Associated date value, or None if unavailable.
             score (float | None): Confidence score for the annotation, or None.
+            implied_parts (tuple[str, ...]): Parts of the date, "day" or "year", which the text does not state and which were filled in. Set for English.
+            time_zone (str | None): IANA name of the zone of a time of day, such as "America/New_York", if the text states one. ``date`` itself carries no zone. Set for English.
         """
         super().__init__(name="", locale=locale, coords=coords, text=text)
         self.date = date
         self.score = score
+        self.implied_parts = implied_parts
+        self.time_zone = time_zone
 
     def get_cite_value_parts(self) -> list[str]:
         return [str(self.date or "")]

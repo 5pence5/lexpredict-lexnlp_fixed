@@ -1,0 +1,87 @@
+COLD STORAGE AND DISTRIBUTION SERVICES AGREEMENT
+
+THIS AGREEMENT dated as of March 2, 2026 is between BEXHILL COLD STORAGE INC., a corporation existing under the laws of Ontario (the "Operator"), and MAPLE HARROW FOODS LTD., a corporation existing under the laws of Ontario (the "Depositor").
+
+ARTICLE 1 - INTERPRETATION
+1.1 Definitions. In this Agreement:
+"Business Day" means a day other than a Saturday, a Sunday or a statutory holiday in Ontario;
+"Facility" means the Operator's refrigerated warehouse in Guelph, Ontario;
+"Goods" means the frozen and chilled foods that the Depositor delivers to the Facility;
+"Monthly Storage Charge" has the meaning given to it in Section 5.1;
+"Order" means an instruction from the Depositor to ship Goods to one of its customers; and
+"Service Level" means a standard of performance set out in the second column of Schedule B.
+1.2 Currency. All sums are in Canadian dollars and exclude harmonized sales tax.
+
+ARTICLE 2 - THE SERVICES
+2.1 Storage and Shipping. The Operator shall receive, store and ship the Goods as the Depositor directs.
+2.2 Temperature. The Operator shall keep frozen Goods at or below -18 degrees Celsius at all times.
+2.3 Location. The Operator shall not move the Goods out of the Facility without the Depositor's prior written consent.
+2.4 Emergencies. Despite Section 2.3, the Operator may move the Goods to another refrigerated building if the Facility loses power.
+2.5 Records and Access. The Operator shall:
+(a) store the Goods apart from the property of others;
+(b) count the Goods once in each calendar month; and
+(c) allow the Depositor to inspect the Goods on reasonable notice.
+2.6 Recalls. The Operator shall segregate any Goods that are subject to a recall within four hours of the Depositor's instruction.
+
+ARTICLE 3 - DUTIES OF THE DEPOSITOR
+3.1 Inbound Goods. The Depositor shall:
+(a) give the Operator at least 48 hours' notice of each inbound shipment;
+(b) label each pallet with its product code and best-before date; and
+(c) not send to the Facility anything that is hazardous or infested.
+3.2 Unannounced Shipments. If a shipment arrives without the notice required by Section 3.1(a), the Operator may charge the Depositor $185 for unscheduled unloading.
+3.3 Unlabelled Pallets. The Operator is not obliged to accept a pallet that is not labelled as Section 3.1(b) requires.
+3.4 Hazards. The Depositor shall reimburse the Operator for every cost that results from a breach of Section 3.1(c).
+
+ARTICLE 4 - SERVICE LEVELS
+4.1 Schedule B. The Service Levels, and the credit payable for missing each of them, are set out in Schedule B.
+4.2 Reporting. The Operator shall report its performance against the Service Levels within seven Business Days after the end of each month.
+4.3 Ceiling on Credits. The credits for any one month shall not exceed 10% of the Monthly Storage Charge.
+4.4 Excused Misses. No credit is payable where a Service Level is missed because of a strike or a road closure.
+4.5 Repeated Misses. If the Operator misses the same Service Level in three consecutive months, the Depositor may terminate this Agreement on 30 days' notice.
+
+ARTICLE 5 - CHARGES
+5.1 Amount. The Depositor shall pay a storage charge of $21,000 per month (the "Monthly Storage Charge") and the handling rates in Schedule A.
+5.2 Invoices. The Operator shall invoice the Depositor on the last Business Day of each month, and the Depositor shall pay each invoice within 25 days of its date.
+5.3 Interest. Overdue charges bear interest at the rate of 1.5% per month, which is equivalent to 19.56% per year.
+5.4 Disputed Invoices. If the Depositor disagrees with an invoice, it shall notify the Operator of its reasons within ten Business Days of receiving it. If the Depositor does not do so, the invoice is conclusively deemed to be correct.
+5.5 Right to Hold and Sell. The Operator may retain the Goods for as long as any charge is overdue. If a charge has been overdue for more than 60 days, the Operator may sell the Goods on not less than ten Business Days' written notice to the Depositor.
+
+ARTICLE 6 - LOSS OF OR DAMAGE TO GOODS
+6.1 Standard of Care. The Operator shall take the care of the Goods that a prudent warehouse keeper would take.
+6.2 Compensation. If Goods are lost or damaged because the Operator has not complied with Section 2.2 or 6.1, the Operator shall pay the Depositor the replacement cost of those Goods within 45 days of a claim.
+6.3 Claims. The Depositor shall give written notice of a claim within 90 days after learning of the loss or damage, in default of which the claim is extinguished.
+6.4 Limit. Subject to Section 6.5, the Operator's liability for loss of or damage to Goods shall not exceed $2,500,000 for any one event.
+6.5 Exception. The limit in Section 6.4 does not apply to theft by the Operator's employees.
+6.6 Indirect Loss. Neither party is liable to the other for indirect or consequential loss.
+
+ARTICLE 7 - INSURANCE
+7.1 Operator's Insurance. The Operator shall maintain warehouse legal liability insurance of not less than $5,000,000 and shall deliver a certificate of that insurance within five Business Days of a request.
+7.2 Depositor's Insurance. The Depositor shall insure the Goods against fire and flood.
+7.3 Failure to Insure. A party that finds the other to be without the insurance required by this Article may buy it and recover the premium from the other.
+
+ARTICLE 8 - TERM AND TERMINATION
+8.1 Term. This Agreement continues for three years from April 1, 2026.
+8.2 Default. If a party is in material default and does not correct the default within 30 days of written notice, the other party may terminate this Agreement.
+8.3 Removal of Goods. The Depositor shall remove all Goods from the Facility within 20 days after this Agreement ends.
+8.4 Goods Left Behind. The Depositor shall pay storage at 150% of the Monthly Storage Charge for Goods that remain in the Facility after that time.
+
+ARTICLE 9 - GENERAL
+9.1 Confidentiality. Each party shall keep the other's prices, recipes and customer information confidential.
+9.2 Assignment. Neither party shall assign this Agreement without the written consent of the other.
+9.3 Notices. A notice shall be given in writing and sent by courier.
+9.4 Governing Law. This Agreement is governed by the laws of Ontario and the federal laws of Canada that apply there.
+
+SCHEDULE A - HANDLING RATES
+1. Unloading: $9.50 per pallet
+2. Order picking: $0.85 per case
+3. Stretch wrapping: $4.25 per pallet
+
+SCHEDULE B - SERVICE LEVELS AND CREDITS
+The Operator shall meet each Service Level below and shall give the Depositor the credit in the third column whenever it misses one.
+No. | Service Level | Credit
+1. | Put away each inbound pallet within 24 hours of unloading | $12 per pallet
+2. | Ship each Order within two Business Days of receiving it | $75 per Order
+3. | Keep stock records at least 99% accurate in each monthly count | 2% of the Monthly Storage Charge
+4. | Answer each stock enquiry within one Business Day | None
+
+The parties have executed this Agreement by their authorized signatories.

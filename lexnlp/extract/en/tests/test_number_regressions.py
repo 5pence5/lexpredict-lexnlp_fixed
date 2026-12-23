@@ -57,8 +57,8 @@ def test_amounts(text, expected):
     ("text", "expected"),
     [
         ("10 consecutive days", [("day", 10)]),
-        ("5 working days", [("day", 5)]),
-        ("ninety (90) business days", [("day", 90)]),
+        ("5 working days", [("business day", 5)]),
+        ("ninety (90) business days", [("business day", 90)]),
         # the amount is given in days, so the unit has to be the day as well
         ("One year and six months", [("day", 545)]),
         ("6..23 Days", []),

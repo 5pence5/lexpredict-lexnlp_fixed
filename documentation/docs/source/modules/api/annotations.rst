@@ -79,6 +79,14 @@ Fact annotations
    :members:
    :show-inheritance:
 
+.. automodule:: lexnlp.extract.common.annotations.relative_date_annotation
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.common.annotations.time_annotation
+   :members:
+   :show-inheritance:
+
 .. automodule:: lexnlp.extract.common.annotations.geo_annotation
    :members:
    :show-inheritance:

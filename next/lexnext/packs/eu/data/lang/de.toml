@@ -1,0 +1,2918 @@
+# German. README.md in the pack explains every field.
+
+[language]
+name = "German"
+country = "de"
+slug = { "ä" = "ae", "ö" = "oe", "ü" = "ue", "ß" = "ss", "Ä" = "ae", "Ö" = "oe", "Ü" = "ue" }
+
+# Germany, Austria and Switzerland share names such as "ZPO" and "StGB": the text shows whose is meant.
+[countries]
+de = '(?<!\w)(?:BGH|BVerfGE?|BVerwGE?|BAG|BFH|BSG|BGBl\. ?(?:I|II)? S\.|Bundesgerichtshof|Bundesverfassungsgericht|Bundesrepublik|deutsche[nrsm]?|BGB|HGB|SGB|VwGO|VwVfG|InsO|Oberlandesgericht (?!Wien|Graz|Linz|Innsbruck)|Grundgesetz|HRB|GWB|VgV|VOB|Januar|Rn\.|ECLI:DE:)(?!\w)'
+at = '(?<!\w)(?:OGH|VwGH|VfGH|BVwG|VfSlg|VwSlg|RIS-Justiz|BGBl\. ?(?:I{1,3} )?Nr\.|LGBl\.|ABGB|ASVG|UGB|AngG|VwGVG|VwGG|VfGG|BVergG|B-VG|KSchG iVm|EMRK iVm|Österreich|[Öö]sterreichische[nrsm]?|Jänner|iSd|(?:Abs\.? ?\d{1,2}[a-z]?|§ ?\d{1,4}[a-z]?) ?(?:Z|lit\.? ?[a-z] Z|Ziffer) ?\d{1,2}|\d{1,2} ?Ob[AS]? ?\d{1,3}/\d{2}[a-z]|Firmenbuch|Wien|Wiener|Kollektivvertrag|ECLI:AT:)(?!\w)'
+ch = '(?<!\w)(?:BGE \d|BGer|[Ss]chweizerische[nrsm]?|Schweiz|SR \d{3}|Kantons?|kantonale[nrs]?|Bundesrat|OR|ZGB|SchKG|BGG|CHE-\d|ECLI:CH:|[1-9][A-F]_\d{1,4}/\d{4})(?!\w)'
+
+[places]
+# One key for the spellings of a place, so that "OLG Frankfurt a. M." and "OLG Frankfurt" are the same court.
+"Frankfurt" = ["Frankfurt am Main", "Frankfurt a. M.", "Frankfurt a.M.", "Frankfurt/Main", "Frankfurt/M.", "Frankfurt a. Main"]
+"Frankfurt (Oder)" = ["Frankfurt/Oder", "Frankfurt an der Oder"]
+"Freiburg" = ["Freiburg i. Br.", "Freiburg i.Br.", "Freiburg im Breisgau"]
+"Halle" = ["Halle (Saale)", "Halle/Saale", "Halle an der Saale"]
+"Ludwigshafen" = ["Ludwigshafen am Rhein", "Ludwigshafen a. Rh."]
+"Offenbach" = ["Offenbach am Main"]
+"Limburg" = ["Limburg an der Lahn", "Limburg a. d. Lahn"]
+"Mülheim" = ["Mülheim an der Ruhr", "Mülheim a. d. Ruhr"]
+"Neustadt an der Weinstraße" = ["Neustadt a. d. Weinstraße", "Neustadt/Weinstraße", "Neustadt a. d. W."]
+"Weiden" = ["Weiden in der Oberpfalz", "Weiden i. d. OPf."]
+"Brandenburg an der Havel" = ["Brandenburg a. d. Havel"]
+"Dessau-Roßlau" = ["Dessau"]
+"Ellwangen" = ["Ellwangen (Jagst)"]
+"Kempten" = ["Kempten im Allgäu", "Kempten Allgäu"]
+"Nordrhein-Westfalen" = ["NRW", "NW"]
+"Saarland" = ["Saarlandes"]
+"Charlottenburg" = ["Berlin-Charlottenburg"]
+
+[ordinals]
+-1 = ["letzte(r|n|s|m|)"]
+-2 = ["vorletzte(r|n|s|m|)"]
+# "Absatz eins": so the Austrian law database writes "Abs. 1" out for screen readers.
+1 = ["erste(r|n|s|m|)", "1.", "eins"]
+2 = ["zweite(r|n|s|m|)", "2."]
+3 = ["dritte(r|n|s|m|)", "3."]
+4 = ["vierte(r|n|s|m|)", "4."]
+5 = ["fünfte(r|n|s|m|)", "5."]
+6 = ["sechste(r|n|s|m|)", "6."]
+7 = ["siebte(r|n|s|m|)", "siebente(r|n|s|m|)"]
+8 = ["achte(r|n|s|m|)"]
+9 = ["neunte(r|n|s|m|)"]
+10 = ["zehnte(r|n|s|m|)"]
+
+# ---------------------------------------------------------------- pieces of pattern
+
+[macros]
+# Where a court sits. The list is made by tools/build_de.py from Wikidata; the states follow it.
+seat = [
+# <places from tools/build_de.py>
+"Aachen", "Aalen", "Abensberg", "Achern", "Achim", "Adelsheim", "Adorf", "Ahaus", "Ahlen", "Ahrensburg",
+"Aichach", "Albstadt", "Aldenhoven", "Alfeld", "Alsfeld", "Altdorf", "Altena", "Altenburg", "Altenkirchen",
+"Altentreptow", "Altlandsberg", "Altötting", "Alverdissen", "Alzey", "Amberg", "Amorbach", "Amöneburg",
+"Andernach", "Annaberg", "Ansbach", "Apolda", "Arnsberg", "Arnstadt", "Arnstein", "Aschaffenburg",
+"Aschersleben", "Attendorn", "Aub", "Aue", "Auerbach", "Auerbach in der Oberpfalz", "Augsburg", "Augustusburg",
+"Aurich", "Babenhausen", "Backnang", "Bad Arolsen", "Bad Berleburg", "Bad Doberan", "Bad Dürkheim",
+"Bad Freienwalde (Oder)", "Bad Gandersheim", "Bad Hersfeld", "Bad Homburg v. d. Höhe", "Bad Iburg",
+"Bad Kissingen", "Bad Kreuznach", "Bad Liebenwerda", "Bad Mergentheim", "Bad Nauheim", "Bad Neuenahr-Ahrweiler",
+"Bad Neustadt an der Saale", "Bad Oeynhausen", "Bad Pyrmont", "Bad Salzuflen", "Bad Salzungen", "Bad Saulgau",
+"Bad Schwalbach", "Bad Schwartau", "Bad Segeberg", "Bad Sobernheim", "Bad Säckingen", "Bad Urach", "Bad Vilbel",
+"Bad Waldsee", "Bad Windsheim", "Baden-Baden", "Baden-Württemberg", "Balingen", "Balve", "Bamberg", "Baruth",
+"Battenberg", "Baumholder", "Bautzen", "Bayreuth", "Beckum", "Bederkesa", "Beelitz", "Beerfelden", "Beeskow",
+"Beilngries", "Belzig", "Bensheim", "Berchtesgaden", "Bergheim", "Bergisch Gladbach", "Bergzabern", "Berlin",
+"Berlin II", "Berlin III", "Berlin-Brandenburg", "Bernau bei Berlin", "Bernburg", "Bernkastel-Kues", "Bernstadt",
+"Bersenbrück", "Besigheim", "Betzdorf", "Biberach an der Riß", "Biedenkopf", "Bielefeld", "Bingen am Rhein",
+"Birkenfeld", "Bischofsheim an der Rhön", "Bischofswerda", "Bitburg", "Bitterfeld-Wolfen", "Blomberg",
+"Blumenthal", "Bocholt", "Bochum", "Bogen", "Boizenburg", "Bonn", "Borken", "Borna", "Bottrop", "Boxberg",
+"Brackenheim", "Brake", "Brakel", "Brandenburg", "Brandenburg an der Havel", "Braubach", "Braunfels",
+"Braunschweig", "Bredstedt", "Breisach am Rhein", "Bremen", "Bremen-Blumenthal", "Bremen-Bremerhaven",
+"Bremerhaven", "Bremervörde", "Bretten", "Brilon", "Bruchsal", "Brzeziny", "Brückenau", "Brühl", "Buchen",
+"Buchloe", "Buckau", "Burg", "Burgau", "Burgdorf", "Burglengenfeld", "Burgstädt", "Burgwedel", "Buxtehude",
+"Böblingen", "Bückeburg", "Büdingen", "Bühl", "Bünde", "Bützow", "Cadolzburg", "Calau", "Calvörde", "Calw",
+"Camberg", "Castrop-Rauxel", "Celle", "Cham", "Charlottenburg", "Chemnitz", "Clausthal-Zellerfeld",
+"Cloppenburg", "Coburg", "Cochem", "Coesfeld", "Cottbus", "Crailsheim", "Crimmitschau", "Crivitz", "Cuxhaven",
+"Daaden", "Dachau", "Dahme", "Dannenberg", "Dargun", "Darmstadt", "Darmstadt II", "Daun", "Deggendorf",
+"Delbrück", "Delmenhorst", "Dessau", "Dessau-Roßlau", "Detmold", "Dettelbach", "Dieburg", "Diepholz", "Diez",
+"Dillenburg", "Dillingen an der Donau", "Dingolfing", "Dinkelsbühl", "Dinslaken", "Dippoldiswalde",
+"Donaueschingen", "Donauwörth", "Dorsten", "Dortmund", "Dorum", "Dresden", "Duderstadt", "Duisburg",
+"Duisburg-Hamborn", "Duisburg-Ruhrort", "Döbeln", "Dülmen", "Düren", "Düsseldorf", "Eberbach", "Ebermannstadt",
+"Ebern", "Ebersbach", "Ebersberg", "Eberswalde", "Eckernförde", "Edenkoben", "Eggenfelden", "Ehingen",
+"Ehrenfriedersdorf", "Ehringshausen", "Eibenstock", "Eichstätt", "Eilenburg", "Einbeck", "Eisenach",
+"Eisenhüttenstadt", "Eisleben", "Ellingen", "Ellrich", "Ellwangen", "Elmshorn", "Elsfleth", "Elsterberg",
+"Eltmann", "Eltville", "Elze", "Emden", "Emmendingen", "Emmerich", "Eppingen", "Erbendorf", "Erding", "Erfurt",
+"Erkelenz", "Erlangen", "Eschwege", "Eschweiler", "Essen", "Essen-Borbeck", "Essen-Steele", "Essen-Werden",
+"Esslingen am Neckar", "Ettenheim", "Ettlingen", "Euerdorf", "Euskirchen", "Eutin", "Falkenstein",
+"Fallersleben", "Feuchtwangen", "Finsterwalde", "Flensburg", "Forchheim", "Forst", "Frankenberg", "Frankenthal",
+"Frankfurt (Oder)", "Frankfurt am Main", "Frankfurt/Oder", "Freiberg", "Freiburg", "Freiburg/Elbe", "Freising",
+"Freital", "Freren", "Freudenstadt", "Freyung", "Friedberg", "Fritzlar", "Fulda", "Furth im Wald",
+"Fürstenberg (Oder)", "Fürstenfeldbruck", "Fürstenwalde/Spree", "Fürth", "Füssen", "Gardelegen",
+"Garmisch-Partenkirchen", "Geesthacht", "Geestland", "Geilenkirchen", "Geisa", "Geisenfeld", "Geislingen",
+"Geithain", "Geldern", "Gelnhausen", "Gelsenkirchen", "Gelsenkirchen-Buer", "Gemünden", "Gemünden am Main",
+"Gengenbach", "Gera", "Gerlachsheim", "Germersheim", "Gernsbach", "Gernsheim", "Gießen", "Gifhorn", "Gladbeck",
+"Gladenbach", "Glauchau", "Goslar", "Gotha", "Grabow", "Grafenau", "Greding", "Greifswald", "Greiz",
+"Grevenbroich", "Grimma", "Grimmen", "Gronau", "Groß-Gerau", "Groß-Umstadt", "Großenhain", "Großschönau",
+"Grumbach", "Gräfenberg", "Gräfenthal", "Grönenberg", "Grünstadt", "Gummersbach", "Göppingen", "Görlitz",
+"Göttingen", "Günzburg", "Güstrow", "Gütersloh", "Hagen", "Hagen im Bremischen", "Hagenow", "Hainichen",
+"Halberstadt", "Haldensleben", "Halle", "Halle (Saale)", "Hamburg", "Hamburg-Altona", "Hamburg-Barmbek",
+"Hamburg-Bergedorf", "Hamburg-Blankenese", "Hamburg-Harburg", "Hamburg-St. Georg", "Hamburg-Wandsbek", "Hameln",
+"Hamm", "Hammelburg", "Hanau", "Hann. Münden", "Hannover", "Hartenstein", "Harzgerode", "Hattingen", "Haßfurt",
+"Hechingen", "Heidelberg", "Heidenheim", "Heidenheim an der Brenz", "Heilbad Heiligenstadt", "Heilbronn",
+"Heilsbronn", "Heinsberg", "Helmstedt", "Hengersberg", "Herborn", "Herford", "Hermeskeil", "Herne",
+"Herne-Wanne", "Hersbruck", "Herzberg am Harz", "Herzogenaurach", "Hildburghausen", "Hildesheim", "Hilpoltstein",
+"Hirschhorn", "Hochheim", "Hof", "Hofgeismar", "Hofheim in Unterfranken", "Hohenhausen", "Hohenlimburg",
+"Hohenstein-Ernstthal", "Hollfeld", "Holzminden", "Homberg", "Homburg", "Horb am Neckar", "Horn", "Hoyerswerda",
+"Husum", "Höchst am Main", "Höchst im Odenwald", "Höchstadt an der Aisch", "Höchstädt an der Donau",
+"Hötensleben", "Höxter", "Hünfeld", "Ibbenbüren", "Idar-Oberstein", "Idstein", "Illertissen", "Ilmenau", "Ilten",
+"Ingolstadt", "Isenhagen", "Iserlohn", "Itzehoe", "Jena", "Jesberg", "Jever", "Johanngeorgenstadt", "Jöhstadt",
+"Jülich", "Jüterbog", "Kaiserslautern", "Kamen", "Kamenz", "Kandel", "Kappeln", "Karlsruhe", "Karlsruhe-Durlach",
+"Karlstadt", "Kassel", "Kastl", "Katzenelnbogen", "Kaufbeuren", "Kehl", "Kelheim", "Kempen", "Kempten",
+"Kenzingen", "Kerpen", "Kiel", "Kirchberg", "Kirchen", "Kirchenlamitz", "Kirchhain", "Kirchheim unter Teck",
+"Kitzingen", "Kleve", "Klingenberg", "Klingenthal", "Koblenz", "Konstanz", "Korbach", "Krefeld", "Kreuzberg",
+"Kronach", "Krumbach", "Kulmbach", "Kusel", "Köln", "Königs Wusterhausen", "Königshofen im Grabfeld",
+"Königstein im Taunus", "Königswinter", "Köpenick", "Köthen", "Kötzting", "Künzelsau", "Lage", "Lahnstein",
+"Lahr", "Lampertheim", "Landau", "Landau an der Isar", "Landau in der Pfalz", "Landsberg am Lech", "Landshut",
+"Landstuhl", "Langen", "Langenburg", "Langendreer", "Langenfeld", "Lask", "Laubach", "Lauf an der Pegnitz",
+"Laufen", "Lauterbach", "Lebach", "Lechenich", "Leer", "Lehe", "Lehrte", "Leipzig", "Lemgo", "Lengenfeld",
+"Lennestadt", "Leonberg", "Lesum", "Leutkirch im Allgäu", "Leverkusen", "Lich", "Lichtenberg", "Lichtenfels",
+"Lichtenstein", "Lichterfelde", "Liebenwalde", "Lieberose", "Lilienthal", "Limbach", "Limburg", "Lindau",
+"Lindlar", "Lingen", "Linz am Rhein", "Lippstadt", "Lohr", "Lorsch", "Luckau", "Luckenwalde", "Ludwigsburg",
+"Ludwigshafen am Rhein", "Ludwigslust", "Ludwigsstadt", "Luxemburg", "Löbau", "Lörrach", "Lößnitz", "Lübbecke",
+"Lübben (Spreewald)", "Lübbenau", "Lübeck", "Lübtheen", "Lüchow", "Lüdenscheid", "Lüdinghausen", "Lüneburg",
+"Lünen", "Magdeburg", "Mainburg", "Mainz", "Malchin", "Mallersdorf", "Mannheim", "Marbach am Neckar", "Marburg",
+"Marienberg", "Markneukirchen", "Markranstädt", "Markt Erlbach", "Marktbreit", "Marktheidenfeld",
+"Marktoberdorf", "Marl", "Marsberg", "Maulbronn", "Mayen", "Mecklenburg-Vorpommern", "Medebach", "Medingen",
+"Meerane", "Meinerzhagen", "Meiningen", "Meißen", "Meldorf", "Mellrichstadt", "Melsungen", "Memmingen", "Menden",
+"Meppen", "Merseburg", "Merzig", "Meschede", "Mettmann", "Michelstadt", "Miesbach", "Mindelheim", "Minden",
+"Mitte", "Mittenwalde", "Mitterfels", "Moers", "Monheim", "Monschau", "Montabaur", "Moosburg", "Moringen",
+"Mosbach", "Märkisch Buchholz", "Mölln", "Mönchengladbach", "Mönchengladbach-Rheydt", "Mühldorf am Inn",
+"Mühlhausen", "Mülheim an der Ruhr", "Müllheim", "Müncheberg", "München", "München Ⅰ", "München Ⅱ", "Münsingen",
+"Münster", "Nagold", "Naila", "Nauen", "Naumburg", "Naumburg (Saale)", "Neckargemünd", "Neheim-Hüsten",
+"Nentershausen", "Neresheim", "Nettetal", "Neu-Ulm", "Neubrandenburg", "Neuburg an der Donau",
+"Neuhaus an der Oste", "Neuhof", "Neukirchen", "Neukirchen beim Heiligen Blut", "Neukölln",
+"Neumarkt in der Oberpfalz", "Neumarkt-Sankt Veit", "Neumünster", "Neunburg vorm Wald", "Neunkirchen",
+"Neuruppin", "Neusalza", "Neuss", "Neustadt", "Neustadt am Rübenberge", "Neustadt an der Aisch",
+"Neustadt an der Weinstraße", "Neustadt in Sachsen", "Neustrelitz", "Neuwied", "Nidda", "Niebüll", "Nieder-Olm",
+"Niedersachsen", "Nienburg", "Nittenau", "Nohfelden", "Norden", "Nordenham", "Norderstedt", "Nordhalben",
+"Nordhausen", "Nordhorn", "Northeim", "Nördlingen", "Nürnberg", "Nürnberg-Fürth", "Nürtingen", "Oberaula",
+"Obergünzburg", "Oberhausen", "Oberkirch", "Obernburg a. Main", "Oberndorf am Neckar", "Oberwiesenthal",
+"Ochsenfurt", "Oederan", "Oelsnitz", "Oerlinghausen", "Offenbach am Main", "Offenburg", "Olbernhau", "Oldenburg",
+"Oldenburg in Holstein", "Olpe", "Oppenheim", "Oranienburg", "Oschatz", "Oschersleben", "Osnabrück", "Osten",
+"Osterhofen", "Osterholz-Scharmbeck", "Osterode am Harz", "Otterndorf", "Ottweiler", "Paderborn", "Pankow",
+"Papenburg", "Pappenheim", "Pasewalk", "Passau", "Pausa", "Peine", "Peitz", "Penkun", "Perleberg",
+"Pfaffenhofen an der Ilm", "Pfeddersheim", "Pforzheim", "Philippsburg", "Pinneberg", "Pirmasens", "Pirna",
+"Plauen", "Plettenberg", "Plön", "Potsdam", "Pottenstein", "Prenzlau", "Prien", "Pritzwalk", "Prüm", "Pößneck",
+"Quedlinburg", "Radeberg", "Radolfzell am Bodensee", "Rahden", "Rain", "Rastatt", "Rathenow", "Ratingen",
+"Ratzeburg", "Rauschenberg", "Ravensburg", "Recklinghausen", "Rees", "Regen", "Regensburg", "Regenstauf",
+"Rehau", "Reichelsheim im Odenwald", "Reichenbach", "Reinbek", "Reinhausen", "Remscheid", "Rendsburg",
+"Reutlingen", "Rheda-Wiedenbrück", "Rheinbach", "Rheinberg", "Rheine", "Rheinland-Pfalz", "Rheinsberg",
+"Ribnitz-Damgarten", "Riedenburg", "Riedlingen", "Riesa", "Rinteln", "Rockenhausen", "Roding", "Ronsdorf",
+"Rosenheim", "Rosenthal", "Rostock", "Rotenburg", "Rotenburg an der Fulda", "Roth", "Rothenburg ob der Tauber",
+"Rottenburg am Neckar", "Rottenburg an der Laaber", "Rottweil", "Runkel", "Röbel", "Rötha", "Rüdersdorf",
+"Rüdesheim am Rhein", "Rüsselsheim", "Saalfeld/Saale", "Saarbrücken", "Saarburg", "Saarland", "Saarlouis",
+"Sachsen-Anhalt", "Salmünster", "Salzgitter", "Salzhausen", "Salzwedel", "Sangerhausen", "Sankt Goar", "Sayda",
+"Scheibenberg", "Scheinfeld", "Scheßlitz", "Schillingsfürst", "Schirgiswalde", "Schleiden", "Schleswig",
+"Schleswig-Holstein", "Schlitz", "Schlüchtern", "Schmalkalden", "Schmallenberg", "Schneeberg", "Schongau",
+"Schopfheim", "Schorndorf", "Schwabach", "Schwabmünchen", "Schwalmstadt", "Schwandorf", "Schwarzenbek",
+"Schwarzenberg", "Schwedt/Oder", "Schweinfurt", "Schwelm", "Schwerin", "Schwerte", "Schwetzingen",
+"Schwäbisch Gmünd", "Schwäbisch Hall", "Schöllkrippen", "Schönau", "Schönebeck", "Schöneberg", "Schöneck",
+"Sebnitz", "Seesen", "Selb", "Seligenstadt", "Senftenberg", "Siegburg", "Siegen", "Sigmaringen", "Simbach",
+"Simmern/Hunsrück", "Singen", "Sinsheim", "Sinzig", "Soest", "Solingen", "Soltau", "Sondershausen", "Sonneberg",
+"Sonthofen", "Sontra", "Spaichingen", "Spandau", "Speyer", "Springe", "St. Blasien", "St. Ingbert", "St. Wendel",
+"Stade", "Stadthagen", "Stadtprozelten", "Stadtroda", "Stadtsteinach", "Starnberg", "Staufen im Breisgau",
+"Steinau", "Steinfurt", "Stendal", "Sternberg", "Stockach", "Stolberg", "Stollberg/Erzgeb.", "Stolpen",
+"Stolzenau", "Stralsund", "Straubing", "Strausberg", "Stuttgart", "Stuttgart-Bad Cannstatt", "Suhl", "Sulingen",
+"Sulzbach-Rosenberg", "Sulzbach/Saar", "Syke", "Sömmerda", "Tauberbischofsheim", "Tecklenburg", "Tegernsee",
+"Templin", "Teterow", "Tettnang", "Tharandt", "Thedinghausen", "Thiersheim", "Tholey", "Tiergarten",
+"Tirschenreuth", "Titisee-Neustadt", "Tittmoning", "Torgau", "Tostedt", "Traunstein", "Treuen", "Treuenbrietzen",
+"Trier", "Trostberg", "Tuttlingen", "Tübingen", "Türkheim", "Ueckermünde", "Uelzen", "Uetersen", "Uffenheim",
+"Ulm", "Ulrichstein", "Unna", "Usingen", "Uslar", "Vaihingen an der Enz", "Varel", "Vechelde", "Vechta",
+"Velbert", "Verden", "Viechtach", "Viersen", "Villingen-Schwenningen", "Vilsbiburg", "Vilseck", "Vilshofen",
+"Vlotho", "Vöhl", "Völklingen", "Waiblingen", "Waldbröl", "Waldenburg", "Waldkirch", "Waldshut-Tiengen",
+"Walldürn", "Wallmerod", "Walsrode", "Wangen im Allgäu", "Warburg", "Waren", "Warendorf", "Warstein",
+"Wattenscheid", "Wedding", "Weida", "Weiden in der Oberpfalz", "Weidenberg", "Weilburg", "Weiler-Lindenberg",
+"Weilheim in Oberbayern", "Weimar", "Weinheim", "Weismain", "Weißenburg i. Bay.", "Weißenfels", "Weißenhorn",
+"Weißwasser", "Wennigsen", "Werdau", "Werder", "Werl", "Wermelskirchen", "Werneck", "Wernigerode", "Wertheim",
+"Wertingen", "Wesel", "Wesermünde", "Westerburg", "Westerstede", "Wetter", "Wetzlar", "Wiesbaden", "Wiesloch",
+"Wildenfels", "Wildeshausen", "Wilhelmshaven", "Winsen", "Wipperfürth", "Wismar", "Wissen", "Witten",
+"Wittenberg", "Wittenberge", "Wittlich", "Wittmund", "Wittstock", "Wolfach", "Wolfenbüttel", "Wolfratshausen",
+"Wolfsburg", "Wolgast", "Wolkenstein", "Wolmirstedt", "Worms", "Wriezen", "Wunsiedel", "Wuppertal", "Wurzen",
+"Wusterhausen/Dosse", "Wörth", "Würzburg", "Xanten", "Zehdenick", "Zeitz", "Zerbst", "Zeven", "Ziegenhain",
+"Zittau", "Zossen", "Zschopau", "Zusmarshausen", "Zweibrücken", "Zwickau", "Zwingenberg", "Zwönitz", "Zöblitz",
+"Öhringen", "Überlingen",
+# </places>
+"Baden-Württemberg", "Bayern", "Berlin-Brandenburg", "Brandenburg", "Bremen", "Hessen",
+"Mecklenburg-Vorpommern", "Niedersachsen", "Niedersachsen-Bremen", "Nordrhein-Westfalen", "NRW", "NW", "Rheinland-Pfalz",
+"Saarland", "Sachsen", "Sachsen-Anhalt", "Schleswig-Holstein", "Thüringen", "Schleswig", "Saarlouis", "Bautzen", "Greifswald",
+"Frankfurt am Main", "Frankfurt a. M.", "Frankfurt a.M.", "Frankfurt/Main", "Frankfurt/M.", "Frankfurt a. Main", "Frankfurt",
+"Freiburg i. Br.", "Freiburg i.Br.", "Freiburg im Breisgau", "Halle/Saale", "Frankfurt/Oder", "Frankfurt an der Oder",
+"Ludwigshafen a. Rh.", "Ludwigshafen", "Offenbach", "Limburg", "Limburg a. d. Lahn", "Mülheim a. d. Ruhr", "Mülheim an der Ruhr",
+"Neustadt a. d. Weinstraße", "Neustadt an der Weinstraße", "Neustadt/Weinstraße", "Neustadt a. d. W.", "Weiden i. d. OPf.",
+"Weiden", "Dessau-Roßlau", "Dessau", "Brandenburg a. d. Havel", "Mönchengladbach", "Kempten (|im )Allgäu", "Kempten", "Landau",
+"Traunstein", "Memmingen", "Zweibrücken", "Jena", "Ellwangen", "Rottweil", "Villingen-Schwenningen", "München I", "München II",
+"Nürnberg-Fürth", "Berlin I", "Berlin II", "Bad Homburg v. d. H.", "Charlottenburg", "Tiergarten", "Hamburg-Mitte",
+"Berlin-Charlottenburg", "Dillingen a. d. Donau", "Neuburg a. d. Donau", "Wien",
+]
+place = '<seat>(?: ?\((?:Oder|Saale|Spree|Eider|Donau|Jagst|Ems)\))?'
+decision = '(?:(?i:(?:(?:Teil|Grund|End|Zwischen|Versäumnis|Anerkenntnis|Schluss|Revisions|Berufungs|Kammer|Senats|Vorlage|Hinweis|Nichtannahme|Beweis|Kosten|Verweisungs|Vorabentscheidungs|Leit|Plenar|Prozesskostenhilfe|Eil|Berichtigungs|Stattgabe|Nichtzulassungs)[- ]?)?(?:urteil(?:|e|s|es|en)|beschl(?:uss|uß|usses|üsse|üssen|üße)|bescheid(?:|e|es)|entscheidung(?:|en)|verfügung(?:|en)|ersuchen)|gerichtsbescheid(?:|e|es)|urt\.|beschl\.|entsch\.|vfg\.)(?!\w)|(?:U|B|GB)\.(?= ?v))'
+# Case numbers. "VI ZR 123/18", "6 C 12.14", "B 12 KR 3/20 R", "2-03 O 5/19", "M 10 K 19.30123", "25 W (pat) 51/19".
+docket = '(?:(?:LVerfG|VerfGH|VerfG|VGH(?= [ABN] )|Vf\.|AN|Au|RN|RO|[ABKLMSW]) ?)?(?:(?:\d{1,2}/\d{1,2}[a-z]?(?= [A-Z])|[IVX]{1,5}[a-z]?|\d{1,4}[a-z]{0,2}(?:-\d{1,3})?|[IVX]{1,4}-\d{1,3}) ?|[IVX]{1,4}-)?[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,9}(?: ?\([A-Za-z]{1,8}\.?\))?(?:[ -](?:[A-Z]{1,4}[a-z]?|\d{1,4} (?:Js|Ds|UJs|AR)))?(?: ?\([A-Za-z]{1,8}\.?\))? ?(?:\d{1,6}(?:[-–]\d{1,3})?/\d{2}(?!\d)|\d{2}\.\d{2,6}(?![\d.])|\d{1,6}\.\d{2}(?![\d.]))(?:\.[A-Z]{1,6}(?:\.[A-Z]{1,3})?(?!\w))?(?:(?: (?:B ER|ER B|R KL|R|B|BH|ER|NZB|KL|RG|S|C|SH|E|F|AK|PKH|EK|WA|ZVW|Kart|WEG|Wx|UF|e|PKW|D|GR|KN|PE|EU|SB|FG|Kg|G|SN|MD|HAL|HGW|A)(?![\w.]))){0,2}(?: ?\([A-Z]{1,3}\d?\))?'
+date_link = '(?:,| ?\([^()\n]{1,40}\))?(?: ?[-–—,;:(])?(?: ?(?:mit dem |zum |zu )?(?:Aktenzeichen|Geschäftszeichen|Az\.?|Gz\.|AZ)(?: ?:)?)? ?[-–—(]? ?(?:(?:BVerwG|BVerfG|BAG|BGH|BFH|BSG|OVG|VGH|VG|LSG|LAG|FG|KG|OLG|LG|AG)(?: [A-Z]{2,3}(?= \d))? (?![ABN] ))?'
+a_court = '(?:gericht|gerichts|gerichtshof|gerichtshofs|[A-Za-z]{0,5}(?:VerfG|VerwG|VGH|OVG|OLG|OGH|LAG|LSG|ArbG|EuGH|EuG|EGMR|BGH|BFH(?!/NV)|BAG|BSG|KG|LG|AG|VG|SG|FG))(?!\w)'
+# What may stand between a decision and its margin number: "NJW 2020, 123", "juris".
+reports = '(?:(?!<a_court>|<date>|v\. |vom )[^;()\n]){0,60}?'
+margin = '(?:Rn\.|Rdnrn?\.|Rdn\.|Randnr\.|Randnummern?|Randziffern?|RdNr\.|Rz\.?|Tz\.?|Rn|Rdnr|RdNr|Rdn|Tn\.|Punkt)'
+pin = '(?: ?[-–])?<reports>,? ?\(?<margin> ?(?P<point>\d{1,4})'
+register_court = '(?:Amtsgerichts?|AG|Registergerichts?|Handelsregisters?|HR|Handelsregister des Amtsgerichts|Genossenschaftsregister|Vereinsregister|Partnerschaftsregister)'
+
+# ---------------------------------------------------------------- numbers, money, dates
+
+[numbers]
+decimal = ","
+groups = [".", " ", "'", "’"]
+compound = true
+links = ["und"]
+articles = ["ein", "eine", "einen", "einem", "einer", "eines", "eins"]
+
+[numbers.words]
+0 = ["null"]
+1 = ["ein", "eins", "eine(|n|m|r|s)"]
+2 = ["zwei", "zwo"]
+3 = ["drei"]
+4 = ["vier"]
+5 = ["fünf"]
+6 = ["sechs", "sech"]
+7 = ["sieben", "sieb"]
+8 = ["acht"]
+9 = ["neun"]
+10 = ["zehn"]
+11 = ["elf"]
+12 = ["zwölf"]
+20 = ["zwanzig"]
+30 = ["dreißig", "dreissig"]
+40 = ["vierzig"]
+50 = ["fünfzig"]
+60 = ["sechzig"]
+70 = ["siebzig"]
+80 = ["achtzig"]
+90 = ["neunzig"]
+
+[numbers.multipliers]
+100 = ["hundert"]
+1000 = ["tausend"]
+1000000 = ["million(|en)"]
+1000000000 = ["milliarde(|n)"]
+
+[money]
+cents = ["Cent(|s)", "Ct."]
+cents_link = ["und"]
+
+[money.currencies]
+EUR = ["Euro(|s)", "EUR", "€"]
+DEM = ["DM", "Deutsche(|r|n) Mark", "D-Mark", "Mark"]
+CHF = ["CHF", "Schweizer Franken", "Franken", "SFr.", "Fr."]
+ATS = ["ATS", "öS", "Schilling"]
+USD = ["USD", "US-$", "US$", "$", "US-Dollar", "Dollar"]
+GBP = ["GBP", "£", "Pfund Sterling", "Pfund"]
+SEK = ["SEK"]
+DKK = ["DKK"]
+PLN = ["PLN", "Zloty"]
+JPY = ["JPY"]
+
+[money.scales]
+3 = ["Tsd.", "TEUR", "T"]
+6 = ["Mio.", "Mio", "Million(|en)"]
+9 = ["Mrd.", "Mrd", "Milliarde(|n)"]
+
+[percent]
+words = ["Prozent", "Prozentpunkt(|e|en)", "v. H.", "v.H.", "vom Hundert"]
+
+[dates]
+months = [
+  ["Januar", "Jänner", "Jan."], ["Februar", "Feber", "Feb."], ["März", "Mrz."], ["April", "Apr."],
+  ["Mai"], ["Juni", "Jun."], ["Juli", "Jul."], ["August", "Aug."], ["September", "Sept.", "Sep."],
+  ["Oktober", "Okt."], ["November", "Nov."], ["Dezember", "Dez."],
+]
+written = ['\d{1,2}\. ?<month> \d{4}']
+patterns = [
+  '(?<!\w)(?:(?P<day>\d{1,2})\\?\. ?)?(?P<month><month>)(?: des Jahres)? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<day>[a-zäöüß]{4,20}ten) (?P<month><month>) (?P<year_words>zweitausend\w*|neunzehnhundert\w*)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[provisions]
+said = '(?<!\w)(?:diese[mrs]?|jene[mrs]?|genannten?|erwähnten?|besagte[nmrs]?|zitierten?) (?:Art|§)'
+owner = '(?:ihre[mnrs]?|seine[mnrs]?|dessen|deren)'
+separator = '(?:(?:,|;) ?(?:und|oder|sowie)(?!\w)|,|;|/|(?:und|oder|sowie|beziehungsweise)(?!\w)|bzw\.|u\.)'
+range = '(?:bis|[-–—])'
+joiner = '(?:,? ?\(?(?:jeweils |auch )?(?:i\. ?V\. ?m\.|i\. ?V\. ?mit|iVm\.?|in Verbindung mit|i\. ?Verb\. ?m\.)(?: (?:den|dem|der)(?!\w))?(?: ?,(?= ?(?:Paragraph|Art|§)))?)'
+outward = '(?:des|der|von|im|in|aus|zu)(?= ?(?:§|Art|Anl|Anh|Abs|Unterabs|Satz|Kap|Erw))'
+following = '(?:f{1,2}\.?(?!\w)|fortfolgende(?!\w)|folgende(?!\w))'
+link = '\)?(?: ?(?:f{1,2}\.?|fortfolgende|folgende)(?!\w))?(?: ?,)?(?: (?:a\. ?F\.|n\. ?F\.)(?: des)?)?(?: (?:des|der|dem|im|in der|vom|zum|zur|zu den|von))?(?: (?:geltenden|genannten|deutschen|neuen|alten|früheren|zitierten|österreichischen|schweizerischen|bayerischen))?'
+link_back = '(?: ?— ?| – (?=Art)|[\s,:(]{1,5})'
+unknown_law = '[A-ZÄÖÜ][\w-]{0,20}(?:G|VO|O|V|GB|StG)(?:[- ](?:NRW|NW|BW|SH|LSA|RP|MV|HE|SL|BE|BB|HB|HH|NI|TH|SN|ST|Bln|Bbg|M-V|LSA|Nds\.?|[IVX]{1,4}|\d{4}))?(?!\w)'
+
+# "Artikel 1 des Gesetzes … wird wie folgt geändert:", "aus dem Waffengesetz:" before a list
+amends = '(?:(?:wird|werden) (?:wie folgt|folgendermaßen) geändert|(?:[Gg]esetz(?:|es|s|buch|buchs|buches)|[Oo]rdnung|[A-ZÄÖÜ]{2,6}G?)(?: \d{4})?) ?:[ \t]{0,8}\n(?=\s{0,40}(?:(?:[a-zäöü]{1,2}|\d{1,3})[.)]|[-–•*]))'
+amends_end = '\n[^\S\n]{0,40}\n(?!\s{0,60}(?:(?:[a-zäöü]{1,2}|\d{1,3})[.)]|[-–•*„"§]|\(\d))|\n#{1,6} |\n(?:Artikel|Art\.) \d{1,3} ?\n'
+
+[[provisions.unit]]
+name = "annex"
+words = ["Anhang", "Anhangs", "Anhänge(|n)", "Anlage(|n)", "Anl."]
+patterns = ['\d{1,2}(?:\.\d{1,2}){1,2}(?![\d.]*\d)']
+shapes = ["roman", "arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "chapter"
+words = ["Kapitel(|s|n)", "Kap."]
+shapes = ["roman", "arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "article"
+words = ["Artikel(|n|s)", "Art.", "Artt.", "Art"]
+glued = ["Art"]
+plural = ["Artikeln", "Artikel", "Art."]
+shapes = ["arabic", "roman"]
+opens = true
+
+[[provisions.unit]]
+name = "section"
+words = ["§", "§§", "Paragraph(|en)", "Paragraf(|en)"]
+plural = ["§§", "Paragraphen", "Paragrafen"]
+# "§ 7.3 des Vertrags"; not the date in "§ 7 1.2.2020"
+patterns = ['\d{1,3}(?:\.\d{1,3}){1,3}(?![\d.]*\d)']
+shapes = ["arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "recital"
+words = ["Erwägungsgrund", "Erwägungsgründe(|n)", "ErwGr.", "ErwG"]
+plural = ["Erwägungsgründe(|n)"]
+shapes = ["arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "paragraph"
+words = ["Abs.", "Abs", "Absatz", "Absatzes", "Absätze(|n)"]
+glued = ["Abs"]
+plural = ["Absätze(|n)"]
+patterns = ['eins(?!\w)']
+shapes = ["arabic", "roman"]
+stands = ["Abs.", "Absatz", "Absätze(|n)"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["Unterabs.", "Unterabs", "UAbs.", "UAbs", "Uabs.", "UnterAbs.", "Unterabsatz", "Unterabsatzes", "Unterabsätze(|n)", "UA"]
+plural = ["Unterabsätze(|n)"]
+shapes = ["arabic"]
+ordinal_before = true
+
+# "§ 1 Abs. 2 Abschn. V Nr. 37 VTV"
+[[provisions.unit]]
+name = "part"
+words = ["Abschn.", "Abschnitt", "Unterabschn."]
+shapes = ["roman", "arabic", "capital"]
+
+[[provisions.unit]]
+name = "sentence"
+words = ["Satz", "Satzes", "Sätze(|n)", "S.", "S"]
+plural = ["Sätze(|n)"]
+patterns = ['eins(?!\w)']
+shapes = ["arabic"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "number"
+words = ["Nr.", "Nrn.", "Nummer(|n)", "Ziff.", "Ziffer(|n)", "Ziff", "Nr", "Z", "Z."]
+glued = ["Z", "Nr"]
+plural = ["Nrn.", "Nummern", "Ziffern"]
+patterns = ['eins(?!\w)', '\d{1,3}\.\d{1,2}(?![\d.]*\d)']
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "letter"
+words = ["Buchst.", "Buchst", "Buchstabe(|n)", "Buchstb.", "lit.", "Lit.", "lit", "Litera", "litera", "Bst.", "Buchst"]
+glued = ["lit"]
+glued_to = '[a-z](?!\w)'
+plural = ["Buchstaben"]
+shapes = ["letter"]
+
+[[provisions.unit]]
+name = "subletter"
+words = ["Doppelbuchst.", "Doppelbuchstabe(|n)", "Dreifachbuchst.", "Dreifachbuchstabe"]
+plural = ["Doppelbuchstaben"]
+shapes = ["letter"]
+
+# Again, for "Nr. 6 Satz 1" and "Buchst. a Nr. 2 Satz 1".
+[[provisions.unit]]
+name = "paragraph"
+words = ["Abs.", "Absatz", "Abs"]
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "letter"
+words = ["Buchst.", "Buchst", "Buchstabe(|n)", "lit."]
+shapes = ["letter"]
+
+[[provisions.unit]]
+name = "number"
+words = ["Nr.", "Nummer", "Ziff.", "Ziffer", "Nr"]
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "sentence"
+words = ["Satz", "S.", "S"]
+patterns = ['eins(?!\w)']
+shapes = ["arabic"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "sentence_half"
+words = ["Teilsatz", "Teils.", "Halbs", "Halbsatzes", "Halbs.", "HS", "HS.", "Halbsatz", "Hs.", "Hs", "Hbs.", "HalbS."]
+shapes = ["arabic"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "alternative"
+words = ["Alt.", "Alt", "Var", "Tatbestand", "Fall", "TS", "Alternative", "Var.", "Variante", "Fall", "Spiegelstrich"]
+shapes = ["arabic"]
+ordinal_before = true
+
+# "§ 823 I BGB", "§ 433 II 1 BGB", "Art. 2 I i.V.m. Art. 1 I GG"
+[[provisions.tight]]
+after = "section"
+unit = "paragraph"
+roman = true
+pattern = '\s([IVX]{1,5}[a-z]?)(?![\w.])(?!\s?[A-Z]{1,2}\s\d)'
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+roman = true
+pattern = '\s([IVX]{1,5})(?![\w.])(?!\s?[A-Z]{1,2}\s\d)'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "sentence"
+pattern = '(?<=[IVX])\s(\d{1,2})(?![\d/]|\.\s?[A-ZÄÖÜ\d]|\s?[%€])'
+
+# "§ 97 (4) GWB", but not the first words of a paragraph: "§ 4 (1) Der Antrag"
+[[provisions.tight]]
+after = "section"
+unit = "paragraph"
+pattern = '\s?\((\d{1,2}[a-z]?)\)(?!\s{0,3}(?:[A-ZÄÖÜ][a-zäöüß]+\s|\d))'
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '\s?\((\d{1,2}[a-z]?)\)(?!\s{0,3}(?:[A-ZÄÖÜ][a-zäöüß]+\s|\d))'
+
+# "lit. a) aa)", "Buchst. b aa"
+[[provisions.tight]]
+after = "letter"
+unit = "subletter"
+pattern = ',?\s{0,2}((?:aa|bb|cc|dd|ee|ff|gg|hh)\)?)(?!\w)'
+
+[pointing]
+# In German the brackets follow the name at once: "Wiener Übereinkommen … vom 18.04.1961 (WÜD)".
+alias_reach = 24
+alias = '\([^()\n]{0,60}?(?:im Folgenden|im folgenden|nachfolgend|nachstehend|fortan|künftig|kurz|im Weiteren)(?: (?:nur|auch|kurz|als|bezeichnet als|noch))?[:,]? ?(?:(?:der|die|das) )?[„“”"«»‚‘\x27]?(?P<alias>(?:[A-ZÄÖÜ][\wäöüß-]{0,30} ?){0,2}?(?:[\w-]{0,40}(?:[Rr]ichtlinie|[Vv]erordnung|[Gg]esetz|[Bb]eschluss|[Oo]rdnung|[Vv]ertrag|[Kk]onvention|[Aa]bkommen|[Üü]bereinkommen|[Cc]harta)|(?!(?:AG|OHG|KG|UG|WEG|BV|NV)(?!\w))[A-ZÄÖÜ][\wÄÖÜäöü-]{0,14}(?:G|VO|RL|V|O|GB|K|Ü|A))(?: \d{4})?)[„“”"«»‘’\x27]? ?\)'
+alias_form = '(?!(?:BFH|BGH|BVerwG|BSG|BAG|BVerfG|EuGH|EuG|EGMR|BPatG|O?VG|VGH|FG|O?LG|LAG|LSG|EUR|GBA|BAMF|BSH|RKI|USA|GmbH|OHG|AG|KG|GbR|SE|UG|WEG|DDR|BRD)$)[\w-]*[A-Za-zÄÖÜäöü]'
+own = '(?:diese[rs]|der vorliegenden|des vorliegenden) (?:Verordnung|Richtlinie|Gesetzes|Beschlusses|Vertrag(?:e?s))(?!\w)'
+same = '(?:der |des )?leg\.? ?cit\.?|(?:der|die|des|dem|den)selben (?P<what>Verordnung|Richtlinie|Gesetz(?:es)?)|(?:der|des) (?:genannten|erwähnten) (?P<what2>Verordnung|Richtlinie|Gesetzes)'
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+bare = "RD"
+communities = ["EG", "EWG", "EGKS", "Euratom", "EAG", "JI", "GASP"]
+number = '(?:Nr|Nrn)\.'
+and = '(?:und|sowie|oder|bzw\.)'
+issuer = '(?:des (?:Rates|Europäischen Parlaments und des Rates)|der Kommission)'
+
+[eu.words]
+R = ["(|Durchführungs|Delegierte |Delegierten |Grund|Rahmen)Verordnung(|en)", "(|D|Del)VO", "(Durchführungs|Durchf|Grund|EU|EG)-VO"]
+L = ["(|Durchführungs|Delegierte |Delegierten |Rahmen)Richtlinie(|n)", "RL"]
+D = ["(|Durchführungs|Delegierter |Delegierten |Rahmen)(B|b)eschl(uss|usses|üsse|üssen|uß)", "Entscheidung(|en)"]
+H = ["Empfehlung(|en)"]
+
+[eu_cases]
+prefix = '(?:in der |in den )?(?:verb(?:undenen?|\.) )?(?:Rechtssachen?|Rs\.?|Rechtss\.)'
+joined = 'verb'
+pinpoint = '<reports>,? ?<margin>'
+lead = '(?:(?<!\w)(?:EuGH|EuG)(?!\w)(?: ?\([^()\n]{1,30}\))?(?:,? <decision>)?(?:,? (?:(?:vom |v\. )?<date>))?|(?<!EuGH\s)(?<!EuGH,\s)(?<!EuG\s)(?<!EuG,\s)<decision> (?:(?:des Gerichtshofs|des EuGH|des EuG|des Gerichts(?: erster Instanz)?|des Gerichtshofs der Europäischen (?:Union|Gemeinschaften))(?: ?\([^()\n]{1,30}\))? )?(?:vom |v\. )<date>|(?:(?<=[;,(]\s)|(?<=und\s))(?:vom |v\. )<date>)[,;:]? ?[-–—(]?(?: ?[^;\n()–\d]{1,90}?[,(–])? ?(?:Az\.:? ?|Rs\.? ?)?'
+
+# ---------------------------------------------------------------- courts
+
+# Journals and reports with the name of a court in front.
+[[court]]
+id = ""
+abbr = ["BFH/NV", "KG & Co", "AG & Co"]
+
+[[court]]
+id = "bverfg"
+name = "Bundesverfassungsgericht"
+names = ["Bundesverfassungsgericht(|s|es)"]
+abbr = ["BVerfG"]
+
+[[court]]
+id = "bgh"
+name = "Bundesgerichtshof"
+names = ["Bundesgerichtshof(|s|es)"]
+abbr = ["BGH"]
+
+[[court]]
+id = "bag"
+name = "Bundesarbeitsgericht"
+names = ["Bundesarbeitsgericht(|s|es)"]
+abbr = ["BAG"]
+
+[[court]]
+id = "bfh"
+name = "Bundesfinanzhof"
+names = ["Bundesfinanzhof(|s|es)"]
+abbr = ["BFH"]
+
+[[court]]
+id = "bsg"
+name = "Bundessozialgericht"
+names = ["Bundessozialgericht(|s|es)"]
+abbr = ["BSG"]
+
+[[court]]
+id = "bverwg"
+name = "Bundesverwaltungsgericht"
+names = ["Bundesverwaltungsgericht(|s|es)"]
+abbr = ["BVerwG"]
+
+[[court]]
+id = "bpatg"
+name = "Bundespatentgericht"
+names = ["Bundespatentgericht(|s|es)"]
+abbr = ["BPatG"]
+
+[[court]]
+id = "rg"
+name = "Reichsgericht"
+names = ["Reichsgericht(|s|es)"]
+abbr = ["RG"]
+
+[[court]]
+id = "gmsogb"
+name = "Gemeinsamer Senat der obersten Gerichtshöfe des Bundes"
+names = ["Gemeinsame(r|n) Senat(|s) der obersten Gerichtshöfe des Bundes"]
+abbr = ["GmS-OGB", "GmSOGB"]
+
+# Austria and Switzerland
+
+[[court]]
+id = "ogh"
+name = "Oberster Gerichtshof"
+names = ["Oberste(r|n) Gerichtshof(|s|es)"]
+abbr = ["OGH"]
+
+[[court]]
+id = "vwgh"
+name = "Verwaltungsgerichtshof"
+home = "at"
+home_names = ["Verwaltungsgerichtshof(|s|es)"]
+names = ["österreichische(r|n) Verwaltungsgerichtshof(|s|es)"]
+abbr = ["VwGH"]
+
+[[court]]
+id = "vfgh"
+name = "Verfassungsgerichtshof"
+home = "at"
+home_names = ["Verfassungsgerichtshof(|s|es)"]
+names = ["österreichische(r|n) Verfassungsgerichtshof(|s|es)"]
+abbr = ["VfGH"]
+
+[[court]]
+id = "bvwg"
+name = "Bundesverwaltungsgericht (Österreich)"
+home = "at"
+home_names = ["Bundesverwaltungsgericht(|s|es)"]
+abbr = ["BVwG"]
+
+[[court]]
+id = "bfg"
+name = "Bundesfinanzgericht"
+names = ["Bundesfinanzgericht(|s|es)"]
+abbr = ["BFG"]
+
+[[court]]
+id = "lvwg"
+name = "Landesverwaltungsgericht"
+names = ["Landesverwaltungsgericht(|s|es)"]
+abbr = ["LVwG"]
+place = true
+places = '(?:Wien|Niederösterreich|Oberösterreich|Salzburg|Tirol|Vorarlberg|Kärnten|Steiermark|Burgenland|NÖ|OÖ)'
+
+[[court]]
+id = "bger"
+name = "Schweizerisches Bundesgericht"
+names = ["Schweizerische(s|n) Bundesgericht(|s|es)"]
+abbr = ["BGer"]
+
+[[court]]
+id = "bvger"
+name = "Schweizerisches Bundesverwaltungsgericht"
+names = ["Schweizerische(s|n) Bundesverwaltungsgericht(|s|es)"]
+abbr = ["BVGer"]
+
+[[court]]
+id = "cjeu"
+name = "Gerichtshof der Europäischen Union"
+names = ["Gerichtshof(|s) der Europäischen (Union|Gemeinschaften)", "Europäische(r|n) Gerichtshof(|s|es)"]
+abbr = ["EuGH"]
+
+[[court]]
+id = "eugc"
+name = "Gericht der Europäischen Union"
+names = ["Gericht(|s) der Europäischen Union"]
+abbr = ["EuG"]
+
+[[court]]
+id = "echr"
+name = "Europäischer Gerichtshof für Menschenrechte"
+names = ["Europäische(r|n) Gerichtshof(|s|es) für Menschenrechte"]
+abbr = ["EGMR"]
+
+[[court]]
+id = "bayoblg"
+name = "Bayerisches Oberstes Landesgericht"
+names = ["Bayerische(s|n) Oberste(s|n) Landesgericht(|s|es)"]
+abbr = ["BayObLG", "BayObLGSt", "BayOblG"]
+
+[[court]]
+id = "kg"
+name = "Kammergericht"
+names = ["Kammergericht(|s|es) Berlin", "Kammergericht(|s|es)"]
+abbr = ["KG Berlin"]
+
+# One entry for each way to write a court of a state, so that all have one key.
+
+[[court]]
+id = "ovg-schleswig-holstein"
+name = "Schleswig-Holsteinisches Oberverwaltungsgericht"
+names = ["Schleswig-Holsteinische(s|n) Oberverwaltungsgericht(|s|es)", "Oberverwaltungsgericht(|s|es) SH", "Oberverwaltungsgericht(|s|es) Schl.-H.", "Oberverwaltungsgericht(|s|es) Schleswig-Holstein", "Oberverwaltungsgericht(|s|es) Schleswig"]
+abbr = ["SHOVG", "Schl.-Holst. OVG", "SchlHOVG", "Schleswig-Holsteinisches OVG", "SH OVG", "SchlH OVG", "OVG SH", "OVG Schl.-H.", "OVG Schleswig-Holstein", "OVG Schleswig"]
+
+[[court]]
+id = "ovg-niedersachsen"
+name = "Niedersächsisches Oberverwaltungsgericht"
+names = ["Niedersächsische(s|n) Oberverwaltungsgericht(|s|es)", "Oberverwaltungsgericht(|s|es) Niedersachsen", "Oberverwaltungsgericht(|s|es) Nds.", "Oberverwaltungsgericht(|s|es) Lüneburg"]
+abbr = ["Nds. OVG", "NdsOVG", "Nds OVG", "OVG Niedersachsen", "OVG Nds.", "OVG Lüneburg"]
+
+[[court]]
+id = "ovg-hamburg"
+name = "Hamburgisches Oberverwaltungsgericht"
+names = ["Hamburgische(s|n) Oberverwaltungsgericht(|s|es)", "Oberverwaltungsgericht(|s|es) Hamburg"]
+abbr = ["HmbOVG", "HambOVG", "Hamburgisches OVG", "Hmb OVG", "Hamb OVG", "OVG Hamburg"]
+
+[[court]]
+id = "ovg-sachsen"
+name = "Sächsisches Oberverwaltungsgericht"
+names = ["Sächsische(s|n) Oberverwaltungsgericht(|s|es)", "Oberverwaltungsgericht(|s|es) Sachsen", "Oberverwaltungsgericht(|s|es) Bautzen"]
+abbr = ["SächsOVG", "Sächs. OVG", "Sächsisches OVG", "Sächs OVG", "OVG Sachsen", "OVG Bautzen"]
+
+[[court]]
+id = "ovg-thueringen"
+name = "Thüringer Oberverwaltungsgericht"
+names = ["Thüringer Oberverwaltungsgericht(|s|es)", "Oberverwaltungsgericht(|s|es) Thüringen", "Oberverwaltungsgericht(|s|es) Weimar"]
+abbr = ["ThürOVG", "Thür. OVG", "Thüringer OVG", "Thür OVG", "OVG Thüringen", "OVG Weimar"]
+
+[[court]]
+id = "ovg-saarland"
+name = "Oberverwaltungsgericht des Saarlandes"
+names = ["Oberverwaltungsgericht(|s|es) Saarland", "Oberverwaltungsgericht(|s|es) Saarlouis", "Oberverwaltungsgericht(|s|es) des Saarlandes"]
+abbr = ["OVG Saarland", "OVG Saarlouis", "OVG Saarl.", "OVG des Saarlandes"]
+
+[[court]]
+id = "lag-schleswig-holstein"
+name = "Schleswig-Holsteinisches Landesarbeitsgericht"
+names = ["Schleswig-Holsteinische(s|n) Landesarbeitsgericht(|s|es)", "Landesarbeitsgericht(|s|es) SH", "Landesarbeitsgericht(|s|es) Schl.-H.", "Landesarbeitsgericht(|s|es) Schleswig-Holstein", "Landesarbeitsgericht(|s|es) Kiel"]
+abbr = ["SHLAG", "Schl.-Holst. LAG", "SchlHLAG", "Schleswig-Holsteinisches LAG", "SH LAG", "SchlH LAG", "LAG SH", "LAG Schl.-H.", "LAG Schleswig-Holstein", "LAG Kiel"]
+
+[[court]]
+id = "lag-niedersachsen"
+name = "Niedersächsisches Landesarbeitsgericht"
+names = ["Niedersächsische(s|n) Landesarbeitsgericht(|s|es)", "Landesarbeitsgericht(|s|es) Niedersachsen", "Landesarbeitsgericht(|s|es) Nds.", "Landesarbeitsgericht(|s|es) Hannover"]
+abbr = ["Nds. LAG", "NdsLAG", "Nds LAG", "LAG Niedersachsen", "LAG Nds.", "LAG Hannover"]
+
+[[court]]
+id = "lag-sachsen"
+name = "Sächsisches Landesarbeitsgericht"
+names = ["Sächsische(s|n) Landesarbeitsgericht(|s|es)", "Landesarbeitsgericht(|s|es) Sachsen", "Landesarbeitsgericht(|s|es) Chemnitz"]
+abbr = ["SächsLAG", "Sächs. LAG", "Sächsisches LAG", "Sächs LAG", "LAG Sachsen", "LAG Chemnitz"]
+
+[[court]]
+id = "lag-thueringen"
+name = "Thüringer Landesarbeitsgericht"
+names = ["Thüringer Landesarbeitsgericht(|s|es)", "Landesarbeitsgericht(|s|es) Thüringen", "Landesarbeitsgericht(|s|es) Erfurt"]
+abbr = ["ThürLAG", "Thür. LAG", "Thüringer LAG", "Thür LAG", "LAG Thüringen", "LAG Erfurt"]
+
+[[court]]
+id = "lag-hessen"
+name = "Hessisches Landesarbeitsgericht"
+names = ["Hessische(s|n) Landesarbeitsgericht(|s|es)", "Landesarbeitsgericht(|s|es) Hessen", "Landesarbeitsgericht(|s|es) Frankfurt am Main", "Landesarbeitsgericht(|s|es) Frankfurt a. M.", "Landesarbeitsgericht(|s|es) Frankfurt"]
+abbr = ["HessLAG", "Hess. LAG", "Hessisches LAG", "Hess LAG", "LAG Hessen", "LAG Frankfurt am Main", "LAG Frankfurt a. M.", "LAG Frankfurt"]
+
+[[court]]
+id = "lsg-schleswig-holstein"
+name = "Schleswig-Holsteinisches Landessozialgericht"
+names = ["Schleswig-Holsteinische(s|n) Landessozialgericht(|s|es)", "Landessozialgericht(|s|es) SH", "Landessozialgericht(|s|es) Schl.-H.", "Landessozialgericht(|s|es) Schleswig-Holstein", "Landessozialgericht(|s|es) Schleswig"]
+abbr = ["SHLSG", "Schl.-Holst. LSG", "SchlHLSG", "Schleswig-Holsteinisches LSG", "SH LSG", "SchlH LSG", "LSG SH", "LSG Schl.-H.", "LSG Schleswig-Holstein", "LSG Schleswig"]
+
+[[court]]
+id = "lsg-sachsen"
+name = "Sächsisches Landessozialgericht"
+names = ["Sächsische(s|n) Landessozialgericht(|s|es)", "Landessozialgericht(|s|es) Sachsen", "Landessozialgericht(|s|es) Chemnitz"]
+abbr = ["SächsLSG", "Sächs. LSG", "Sächsisches LSG", "Sächs LSG", "LSG Sachsen", "LSG Chemnitz"]
+
+[[court]]
+id = "lsg-thueringen"
+name = "Thüringer Landessozialgericht"
+names = ["Thüringer Landessozialgericht(|s|es)", "Landessozialgericht(|s|es) Thüringen", "Landessozialgericht(|s|es) Erfurt"]
+abbr = ["ThürLSG", "Thür. LSG", "Thüringer LSG", "Thür LSG", "LSG Thüringen", "LSG Erfurt"]
+
+[[court]]
+id = "lsg-hessen"
+name = "Hessisches Landessozialgericht"
+names = ["Hessische(s|n) Landessozialgericht(|s|es)", "Landessozialgericht(|s|es) Hessen", "Landessozialgericht(|s|es) Darmstadt"]
+abbr = ["HessLSG", "Hess. LSG", "Hessisches LSG", "Hess LSG", "LSG Hessen", "LSG Darmstadt"]
+
+[[court]]
+id = "lsg-bayern"
+name = "Bayerisches Landessozialgericht"
+names = ["Bayerische(s|n) Landessozialgericht(|s|es)", "Landessozialgericht(|s|es) Bayern", "Landessozialgericht(|s|es) München"]
+abbr = ["BayLSG", "Bay. LSG", "Bayerisches LSG", "Bay LSG", "LSG Bayern", "LSG München"]
+
+[[court]]
+id = "fg-schleswig-holstein"
+name = "Schleswig-Holsteinisches Finanzgericht"
+names = ["Schleswig-Holsteinische(s|n) Finanzgericht(|s|es)", "Finanzgericht(|s|es) SH", "Finanzgericht(|s|es) Schl.-H.", "Finanzgericht(|s|es) Schleswig-Holstein", "Finanzgericht(|s|es) Kiel"]
+abbr = ["SHFG", "Schl.-Holst. FG", "SchlHFG", "Schleswig-Holsteinisches FG", "SH FG", "SchlH FG", "FG SH", "FG Schl.-H.", "FG Schleswig-Holstein", "FG Kiel"]
+
+[[court]]
+id = "fg-niedersachsen"
+name = "Niedersächsisches Finanzgericht"
+names = ["Niedersächsische(s|n) Finanzgericht(|s|es)", "Finanzgericht(|s|es) Niedersachsen", "Finanzgericht(|s|es) Nds.", "Finanzgericht(|s|es) Hannover"]
+abbr = ["Nds. FG", "NdsFG", "Nds FG", "FG Niedersachsen", "FG Nds.", "FG Hannover"]
+
+[[court]]
+id = "fg-sachsen"
+name = "Sächsisches Finanzgericht"
+names = ["Sächsische(s|n) Finanzgericht(|s|es)", "Finanzgericht(|s|es) Sachsen", "Finanzgericht(|s|es) Leipzig"]
+abbr = ["SächsFG", "Sächs. FG", "Sächsisches FG", "Sächs FG", "FG Sachsen", "FG Leipzig"]
+
+[[court]]
+id = "fg-thueringen"
+name = "Thüringer Finanzgericht"
+names = ["Thüringer Finanzgericht(|s|es)", "Finanzgericht(|s|es) Thüringen", "Finanzgericht(|s|es) Gotha"]
+abbr = ["ThürFG", "Thür. FG", "Thüringer FG", "Thür FG", "FG Thüringen", "FG Gotha"]
+
+[[court]]
+id = "fg-hessen"
+name = "Hessisches Finanzgericht"
+names = ["Hessische(s|n) Finanzgericht(|s|es)", "Finanzgericht(|s|es) Hessen", "Finanzgericht(|s|es) Kassel"]
+abbr = ["HessFG", "Hess. FG", "Hessisches FG", "Hess FG", "FG Hessen", "FG Kassel"]
+
+[[court]]
+id = "fg-saarland"
+name = "Finanzgericht des Saarlandes"
+names = ["Finanzgericht(|s|es) Saarland", "Finanzgericht(|s|es) Saarbrücken", "Finanzgericht(|s|es) des Saarlandes"]
+abbr = ["FG Saarland", "FG Saarbrücken", "FG des Saarlandes"]
+
+[[court]]
+id = "ovg-nordrhein-westfalen"
+name = "Oberverwaltungsgericht für das Land Nordrhein-Westfalen"
+names = ["Oberverwaltungsgericht(|s|es) (|für das Land |des Landes )(Nordrhein-Westfalen|NRW)", "Oberverwaltungsgericht(|s|es) Münster"]
+abbr = ["OVG NRW", "OVG NW", "OVG Nordrhein-Westfalen", "OVG Münster", "NRWOVG", "NWOVG"]
+
+[[court]]
+id = "lsg-nordrhein-westfalen"
+name = "Landessozialgericht Nordrhein-Westfalen"
+names = ["Landessozialgericht(|s|es) (|für das Land )Nordrhein-Westfalen", "Landessozialgericht(|s|es) Essen"]
+abbr = ["LSG NRW", "LSG NW", "LSG Nordrhein-Westfalen", "LSG Essen"]
+
+[[court]]
+id = "ovg-rheinland-pfalz"
+name = "Oberverwaltungsgericht Rheinland-Pfalz"
+names = ["Oberverwaltungsgericht(|s|es) (Rheinland-Pfalz|Koblenz)"]
+abbr = ["OVG RP", "OVG RhPf", "OVG Rh.-Pf.", "OVG Rheinland-Pfalz", "OVG Koblenz", "OVG RLP"]
+
+[[court]]
+id = "ovg-sachsen-anhalt"
+name = "Oberverwaltungsgericht des Landes Sachsen-Anhalt"
+names = ["Oberverwaltungsgericht(|s|es) (|des Landes )(Sachsen-Anhalt|Magdeburg)"]
+abbr = ["OVG LSA", "OVG ST", "OVG Sachsen-Anhalt", "OVG Magdeburg"]
+
+[[court]]
+id = "ovg-mecklenburg-vorpommern"
+name = "Oberverwaltungsgericht Mecklenburg-Vorpommern"
+names = ["Oberverwaltungsgericht(|s|es) (Mecklenburg-Vorpommern|Greifswald)"]
+abbr = ["OVG M-V", "OVG MV", "OVG Mecklenburg-Vorpommern", "OVG Greifswald", "OVGMV"]
+
+[[court]]
+id = "ovg-berlin-brandenburg"
+name = "Oberverwaltungsgericht Berlin-Brandenburg"
+names = ["Oberverwaltungsgericht(|s|es) (Berlin-Brandenburg|Berlin)"]
+abbr = ["OVG Berlin-Brandenburg", "OVG Bln-Bbg", "OVG BE-BB", "OVG BB", "OVG Berlin-Bbg."]
+
+[[court]]
+id = "ovg-bremen"
+name = "Oberverwaltungsgericht der Freien Hansestadt Bremen"
+names = ["Oberverwaltungsgericht(|s|es) (|der Freien Hansestadt )Bremen"]
+abbr = ["OVG Bremen", "OVG HB", "BremOVG"]
+
+[[court]]
+id = "vgh-baden-wuerttemberg"
+name = "Verwaltungsgerichtshof Baden-Württemberg"
+names = ["Verwaltungsgerichtshof(|s|es) (Baden-Württemberg|Mannheim)"]
+abbr = ["VGH BW", "VGH Bad.-Württ.", "VGH B-W", "VGH Baden-Württemberg", "VGH Mannheim", "VGHBW"]
+
+[[court]]
+id = "vgh-bayern"
+name = "Bayerischer Verwaltungsgerichtshof"
+names = ["Bayerische(r|n) Verwaltungsgerichtshof(|s|es)", "Verwaltungsgerichtshof(|s|es) München"]
+abbr = ["BayVGH", "Bay. VGH", "Bay VGH", "VGH München", "VGH Bayern", "Bayerischer VGH"]
+
+[[court]]
+id = "vgh-hessen"
+name = "Hessischer Verwaltungsgerichtshof"
+names = ["Hessische(r|n) Verwaltungsgerichtshof(|s|es)", "Verwaltungsgerichtshof(|s|es) Kassel"]
+abbr = ["HessVGH", "Hess. VGH", "Hess VGH", "VGH Kassel", "VGH Hessen", "Hessischer VGH", "HessVGH"]
+
+[[court]]
+id = "verfgh-bayern"
+name = "Bayerischer Verfassungsgerichtshof"
+names = ["Bayerische(r|n) Verfassungsgerichtshof(|s|es)"]
+abbr = ["BayVerfGH", "Bay. VerfGH"]
+
+[[court]]
+id = "verfgh-berlin"
+name = "Verfassungsgerichtshof des Landes Berlin"
+names = ["Verfassungsgerichtshof(|s|es) (|des Landes )Berlin"]
+abbr = ["VerfGH Berlin", "BerlVerfGH", "VerfGH Bln"]
+
+[[court]]
+id = "verfgh-thueringen"
+name = "Thüringer Verfassungsgerichtshof"
+names = ["Thüringer Verfassungsgerichtshof(|s|es)"]
+abbr = ["ThürVerfGH", "VerfGH Thüringen"]
+
+[[court]]
+id = "verfgh-sachsen"
+name = "Verfassungsgerichtshof des Freistaates Sachsen"
+names = ["Verfassungsgerichtshof(|s|es) des Freistaates Sachsen"]
+abbr = ["SächsVerfGH", "VerfGH Sachsen"]
+
+[[court]]
+id = "verfg-hamburg"
+name = "Hamburgisches Verfassungsgericht"
+names = ["Hamburgische(s|n) Verfassungsgericht(|s|es)"]
+abbr = ["HVerfG", "HmbVerfG"]
+
+[[court]]
+id = "verfg-brandenburg"
+name = "Verfassungsgericht des Landes Brandenburg"
+names = ["Verfassungsgericht(|s|es) (|des Landes )Brandenburg"]
+abbr = ["VerfGBbg", "VfGBbg", "VerfG Brandenburg", "VerfG Bbg"]
+
+[[court]]
+id = "stgh-niedersachsen"
+name = "Niedersächsischer Staatsgerichtshof"
+names = ["Niedersächsische(r|n) Staatsgerichtshof(|s|es)"]
+abbr = ["NdsStGH", "Nds. StGH"]
+
+[[court]]
+id = "stgh-hessen"
+name = "Staatsgerichtshof des Landes Hessen"
+names = ["Staatsgerichtshof(|s|es) des Landes Hessen"]
+abbr = ["HessStGH", "StGH Hessen"]
+
+[[court]]
+id = "vg-schleswig"
+name = "Schleswig-Holsteinisches Verwaltungsgericht"
+names = ["Schleswig-Holsteinische(s|n) Verwaltungsgericht(|s|es)"]
+abbr = ["VG Schleswig"]
+
+[[court]]
+id = "vg-neustadt-an-der-weinstrasse"
+name = "Verwaltungsgericht Neustadt an der Weinstraße"
+names = ["Verwaltungsgericht(|s|es) Neustadt(| an der Weinstraße)"]
+abbr = ["VG Neustadt"]
+
+[[court]]
+id = "olg-thueringen"
+name = "Thüringer Oberlandesgericht"
+names = ["Thüringer Oberlandesgericht(|s|es)", "Oberlandesgericht(|s|es) Jena"]
+abbr = ["OLG Jena", "ThürOLG", "Thür. OLG", "Thüringer OLG", "OLG Thüringen"]
+
+[[court]]
+id = "olg-brandenburg"
+name = "Brandenburgisches Oberlandesgericht"
+names = ["Brandenburgische(s|n) Oberlandesgericht(|s|es)", "Oberlandesgericht(|s|es) Brandenburg(| an der Havel| a. d. Havel)"]
+abbr = ["OLG Brandenburg", "BbgOLG", "Brandenburgisches OLG"]
+
+[[court]]
+id = "olg-hamburg"
+name = "Hanseatisches Oberlandesgericht"
+names = ["Hanseatische(s|n) Oberlandesgericht(|s|es)(| Hamburg| in Hamburg)", "Oberlandesgericht(|s|es) Hamburg"]
+abbr = ["OLG Hamburg", "HansOLG", "Hans. OLG", "Hanseatisches OLG", "HansOLG Hamburg"]
+
+[[court]]
+id = "olg-bremen"
+name = "Hanseatisches Oberlandesgericht in Bremen"
+names = ["Hanseatische(s|n) Oberlandesgericht(|s|es) (|in )Bremen", "Oberlandesgericht(|s|es) Bremen"]
+abbr = ["OLG Bremen", "HansOLG Bremen"]
+
+[[court]]
+id = "olg-schleswig"
+name = "Schleswig-Holsteinisches Oberlandesgericht"
+names = ["Schleswig-Holsteinische(s|n) Oberlandesgericht(|s|es)(| in Schleswig)", "Oberlandesgericht(|s|es) Schleswig"]
+abbr = ["OLG Schleswig", "SchlHOLG", "SchlOLG", "OLG Schleswig-Holstein"]
+
+[[court]]
+id = "olg-saarbruecken"
+name = "Saarländisches Oberlandesgericht"
+names = ["Saarländische(s|n) Oberlandesgericht(|s|es)(| Saarbrücken| in Saarbrücken)", "Oberlandesgericht(|s|es) Saarbrücken"]
+abbr = ["OLG Saarbrücken", "SaarlOLG", "Saarl. OLG", "Saarländisches OLG"]
+
+[[court]]
+id = "olg-zweibruecken"
+name = "Pfälzisches Oberlandesgericht Zweibrücken"
+names = ["Pfälzische(s|n) Oberlandesgericht(|s|es)(| Zweibrücken)", "Oberlandesgericht(|s|es) Zweibrücken"]
+abbr = ["OLG Zweibrücken", "PfälzOLG"]
+
+[[court]]
+id = "olg-naumburg"
+name = "Oberlandesgericht Naumburg"
+names = ["Oberlandesgericht(|s|es) (|des Landes )(Naumburg|Sachsen-Anhalt)"]
+abbr = ["OLG Naumburg"]
+
+
+[[court]]
+id = "olg"
+name = "Oberlandesgericht"
+names = ["Oberlandesgericht(|s|es)", "(Brandenburgische|Hanseatische|Thüringer|Saarländische|Pfälzische|Schleswig-Holsteinische)(s|n) Oberlandesgericht(|s|es)"]
+abbr = ["OLG", "(Brandenburgisches|Hanseatisches|Hans.|Saarländisches|Pfälzisches|Thür.|Thüringer) OLG"]
+place = true
+link = 'in'
+
+[[court]]
+id = "lg"
+name = "Landgericht"
+names = ["Landgericht(|s|es)"]
+abbr = ["LG"]
+place = true
+link = 'in'
+
+[[court]]
+id = "ag"
+name = "Amtsgericht"
+names = ["Amtsgericht(|s|es)"]
+abbr = ["AG"]
+place = true
+link = 'in'
+
+[[court]]
+id = "lag"
+name = "Landesarbeitsgericht"
+names = ["Landesarbeitsgericht(|s|es)"]
+abbr = ["LAG"]
+place = true
+link = 'in'
+
+[[court]]
+id = "arbg"
+name = "Arbeitsgericht"
+names = ["Arbeitsgericht(|s|es)"]
+abbr = ["ArbG"]
+place = true
+link = 'in'
+
+[[court]]
+id = "ovg"
+name = "Oberverwaltungsgericht"
+names = ["Oberverwaltungsgericht(|s|es)"]
+abbr = ["OVG"]
+place = true
+link = 'in|für das Land|des Landes|des|der Freien Hansestadt|für die Länder'
+
+[[court]]
+id = "vgh"
+name = "Verwaltungsgerichtshof"
+names = ["Verwaltungsgerichtshof(|s|es)"]
+abbr = ["VGH"]
+place = true
+link = 'in|des Landes'
+
+[[court]]
+id = "vg"
+name = "Verwaltungsgericht"
+names = ["Verwaltungsgericht(|s|es)", "Bayerische(s|n) Verwaltungsgericht(|s|es)"]
+abbr = ["VG"]
+place = true
+link = 'in|des|der Freien Hansestadt'
+
+[[court]]
+id = "lsg"
+name = "Landessozialgericht"
+names = ["Landessozialgericht(|s|es)"]
+abbr = ["LSG"]
+place = true
+link = 'in|für das Land|für das|des'
+
+[[court]]
+id = "sg"
+name = "Sozialgericht"
+names = ["Sozialgericht(|s|es)"]
+abbr = ["SG"]
+place = true
+link = 'in|für das'
+
+[[court]]
+id = "fg"
+name = "Finanzgericht"
+names = ["Finanzgericht(|s|es)"]
+abbr = ["FG"]
+place = true
+link = 'in|des Landes|des'
+
+[[court]]
+id = "verfgh"
+name = "Verfassungsgerichtshof"
+names = ["Verfassungsgerichtshof(|s|es)"]
+abbr = ["VerfGH", "StGH"]
+place = true
+link = 'des Landes|für das Land|des|des Freistaat(?:es|s)'
+
+[[court]]
+id = "lverfg"
+name = "Landesverfassungsgericht"
+names = ["Landesverfassungsgericht(|s|es)", "Verfassungsgericht(|s|es)"]
+abbr = ["LVerfG", "VerfG"]
+place = true
+link = 'des Landes|für das Land|des'
+
+# ---------------------------------------------------------------- cases
+
+[[case]]
+name = "de.case"
+ignore_case = false
+pattern = '(?<![\w-])(?:<decision>,? (?:des|der|vom) )?(?P<court><court>)(?: ?\((?:[^()\n]{1,40})\))?(?:,? (?:in )?(?:<decision>)(?: (?:des|der) [^\n;()]{3,60}?)?)?,?(?: ?(?:vom|v\.))? ?(?P<date><date>)(?:,? \(?<decision>\)?)?<date_link>(?P<docket><docket>)(?P<point_part><pin>)?'
+id = "decase:{court}/{docket}"
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket><docket>))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.case.number_first"
+ignore_case = false
+pattern = '(?<![\w-])(?P<court><court>)(?: ?\((?:[^()\n]{1,40})\))?,? ?(?:Az\.:? ?)?(?P<docket><docket>)(?:,? ?[-–(]? ?(?:<decision> )?(?:vom |v\. )?(?P<date><date>))?(?P<point_part><pin>)?'
+id = "decase:{court}/{docket}"
+score = 0.85
+
+# Registers that only one court has. The court need not be named: "Senatsurteil vom 5. Mai 2020 - VI ZR 1/19".
+
+[[case]]
+name = "de.docket.bgh"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>(?:(?:[IVX]{1,5}[a-z]?) (?:ZR|ZB|ZA|ARZ|ZR \(Ü\))|[1-6] (?:StR|ARs|StE)|(?:K|En)(?:ZR|ZB|VR|VZ|RB)|(?:AnwZ|NotZ|PatAnwZ|NotSt|AnwSt) ?\((?:Brfg|R|B)\)|(?:AnwZ|NotZ|StB|AK|RiZ|BLw|LwZR|LwZB)(?: ?\(R\))?) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d)(?: ?\([A-Z]\))?)(?P<point_part><pin>)?'
+id = "decase:bgh/{docket}"
+court = "bgh"
+score = 0.9
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>(?:(?:[IVX]{1,5}[a-z]?) (?:ZR|ZB|ZA|ARZ|ZR \(Ü\))|[1-6] (?:StR|ARs|StE)|(?:K|En)(?:ZR|ZB|VR|VZ|RB)|(?:AnwZ|NotZ|PatAnwZ|NotSt|AnwSt) ?\((?:Brfg|R|B)\)|(?:AnwZ|NotZ|StB|AK|RiZ|BLw|LwZR|LwZB)(?: ?\(R\))?) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d)(?: ?\([A-Z]\))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.docket.bverfg"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>(?:[12] (?:BvR|BvL|BvF|BvE|BvQ|BvC|BvG|BvN|BvB|BvM|BvT|BvP|BvK|BvO|BvH)|[12] PBvU|VZ) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d))(?P<point_part><pin>)?'
+id = "decase:bverfg/{docket}"
+court = "bverfg"
+score = 0.9
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>(?:[12] (?:BvR|BvL|BvF|BvE|BvQ|BvC|BvG|BvN|BvB|BvM|BvT|BvP|BvK|BvO|BvH)|[12] PBvU|VZ) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d)))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.docket.bag"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>(?:\d{1,2} (?:AZR|AZN|AZB|ABR|ABN|AZA|ABB|AZM)) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d)(?: ?\([A-F]\))?)(?P<point_part><pin>)?'
+id = "decase:bag/{docket}"
+court = "bag"
+score = 0.9
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>(?:\d{1,2} (?:AZR|AZN|AZB|ABR|ABN|AZA|ABB|AZM)) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d)(?: ?\([A-F]\))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.docket.bfh"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>(?:(?:[IVX]{1,4}) (?:R|B|S|K|E)|GrS) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d))(?P<point_part><pin>)?'
+id = "decase:bfh/{docket}"
+court = "bfh"
+score = 0.9
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>(?:(?:[IVX]{1,4}) (?:R|B|S|K|E)|GrS) \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d)))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.docket.bsg"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>B \d{1,2} [A-ZÄÜa-zä]{1,3} \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d) (?:RH|R|BH|B|KL|S|C|K|AR|A|ER)(?!\w))(?P<point_part><pin>)?'
+id = "decase:bsg/{docket}"
+court = "bsg"
+score = 0.9
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>B \d{1,2} [A-ZÄÜa-zä]{1,3} \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d) (?:RH|R|BH|B|KL|S|C|K|AR|A|ER)(?!\w)))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.docket.bpatg"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>\d{1,2} (?:W|Ni|ZA|Li)(?: ?\(pat\)(?: \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d))| \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d) ?\((?:EP|EU|pat)\)))(?P<point_part><pin>)?'
+id = "decase:bpatg/{docket}"
+court = "bpatg"
+score = 0.9
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>\d{1,2} (?:W|Ni|ZA|Li)(?: ?\(pat\)(?: \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d))| \d{1,5}(?:[-–]\d{1,3})?/\d{2}(?!\d) ?\((?:EP|EU|pat)\))))(?P<point_part><pin>)?'
+
+[[case]]
+name = "de.docket.bverwg"
+ignore_case = false
+pattern = '(?<![\w-])(?:(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>)?(?P<docket>(?:\d{1,2} (?:CN|C|B|BN|A|VR|AV|WB|WDB?|WNB|P|PB|KSt|PKH)|Gr\. ?Sen\.) \d{1,4}\.\d{2}(?![\d.,]|\s?(?:€|EUR|Euro|%|Uhr))(?: ?\([A-Z]{1,2}:[^()\n]{1,20}\))?)(?P<point_part><pin>)?'
+id = "decase:bverwg/{docket}"
+court = "bverwg"
+score = 0.8
+more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>(?:\d{1,2} (?:CN|C|B|BN|A|VR|AV|WB|WDB?|WNB|P|PB|KSt|PKH)|Gr\. ?Sen\.) \d{1,4}\.\d{2}(?![\d.,]|\s?(?:€|EUR|Euro|%|Uhr))(?: ?\([A-Z]{1,2}:[^()\n]{1,20}\))?))(?P<point_part><pin>)?'
+
+
+# Austria: "VwGH 15.5.2020, Ra 2019/08/0123", "OGH 9 Ob 19/22z", "VfGH 12.3.2014, B 166/2013"
+[[case]]
+name = "at.vwgh"
+jurisdiction = "at"
+court = "vwgh"
+ignore_case = false
+id = "atcase:vwgh/{docket}"
+tidy = [["docket", "^Zln?e?n?\\.? ?", ""], ["docket", "^([A-Z][a-z])\\.? ?", "\\1 "]]
+pattern = '(?<![\w-])(?:(?:VwGH|Verwaltungsgerichtshof(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>(?:(?:Ra|Ro|Fr|Ko|So|Fe|Rv|Fs)\.? ?\d{4}|(?:Zl\.? ?|Zlen\. ?)?(?:19|20)?\d{2})/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>(?:(?:Ra|Ro|Fr|Ko|So|Fe|Rv|Fs)\.? ?\d{4}|(?:Zl\.? ?|Zlen\. ?)?(?:19|20)?\d{2})/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.vwgh.docket"
+jurisdiction = "at"
+court = "vwgh"
+ignore_case = false
+id = "atcase:vwgh/{docket}"
+tidy = [["docket", "^Zln?e?n?\\.? ?", ""], ["docket", "^([A-Z][a-z])\\.? ?", "\\1 "]]
+pattern = '(?<![\w-])(?:(?:Erkenntnis |<decision> )?(?:vom |v\. ?)?(?P<date><date>),? ?)?(?P<docket>(?:Ra|Ro|Fr|Ko|So|Fe)\.? ?\d{4}/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?)(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>(?:(?:Ra|Ro|Fr|Ko|So|Fe|Rv|Fs)\.? ?\d{4}|(?:Zl\.? ?|Zlen\. ?)?(?:19|20)?\d{2})/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?))(?P<point_part><pin>)?'
+
+# "Der Verfassungsgerichtshof hat in seinem Erkenntnis vom 16. Dezember 2025, E1209-1210/2025, …": only this court has such numbers
+[[case]]
+name = "at.vfgh.docket"
+jurisdiction = "at"
+court = "vfgh"
+ignore_case = false
+id = "atcase:vfgh/{docket}"
+tidy = [["docket", "^([A-Z]+(?: I+)?) ?(?=\\d)", "\\1 "]]
+pattern = '(?<![\w-])(?:Erkenntnis(?:ses|se)?|Beschluss(?:es)?) vom (?P<date><date>),? ?(?P<docket>[EGUV] ?\d{1,5}(?:[-–]\d{1,5})?/(?:19|20)\d{2})(?!\d)(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.vfgh"
+jurisdiction = "at"
+court = "vfgh"
+ignore_case = false
+id = "atcase:vfgh/{docket}"
+tidy = [["docket", "^([A-Z]+(?: I+)?) ?(?=\\d)", "\\1 "], ["docket", " ?ua\\.?$", ""]]
+pattern = '(?<![\w-])(?:(?:VfGH|Verfassungsgerichtshof(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>(?:[ABGEUVWK]|W I{1,3}|WI{1,3}|SV|UA|KI|KR|W I-\d) ?\d{1,4}(?:[-–]\d{1,4})?/(?:19|20)?\d{2}(?!\d)(?: ?ua\.?)?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>(?:[ABGEUVWK]|W I{1,3}|WI{1,3}|SV|UA|KI|KR|W I-\d) ?\d{1,4}(?:[-–]\d{1,4})?/(?:19|20)?\d{2}(?!\d)(?: ?ua\.?)?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.ogh"
+jurisdiction = "at"
+court = "ogh"
+ignore_case = false
+id = "atcase:ogh/{docket}"
+tidy = [["docket", "^(\\d+) ?([A-Z][a-zA-Z ]*?) ?(\\d+/\\d+) ?", "\\1 \\2 \\3"]]
+pattern = '(?<![\w-])(?:(?:OGH|Oberste[rn] Gerichtshof(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Bkd|Bkv|Fsc|Nd|Ds|Ob A) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Bkd|Bkv|Fsc|Nd|Ds|Ob A) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.ogh.docket"
+jurisdiction = "at"
+court = "ogh"
+ignore_case = false
+id = "atcase:ogh/{docket}"
+tidy = [["docket", "^(\\d+) ?([A-Z][a-zA-Z ]*?) ?(\\d+/\\d+) ?", "\\1 \\2 \\3"]]
+pattern = '(?<![\w-])(?:(?:Erkenntnis |<decision> )?(?:vom |v\. ?)?(?P<date><date>),? ?)?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Fsc|Nd|Ds) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?)(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Bkd|Bkv|Fsc|Nd|Ds|Ob A) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.bvwg"
+jurisdiction = "at"
+court = "bvwg"
+ignore_case = false
+id = "atcase:bvwg/{docket}"
+tidy = [["docket", "/\\d+[A-Z]?$", ""]]
+pattern = '(?<![\w-])(?:(?:BVwG|Bundesverwaltungsgericht(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.bvwg.docket"
+jurisdiction = "at"
+court = "bvwg"
+ignore_case = false
+id = "atcase:bvwg/{docket}"
+tidy = [["docket", "/\\d+[A-Z]?$", ""]]
+pattern = '(?<![\w-])(?:(?:Erkenntnis |<decision> )?(?:vom |v\. ?)?(?P<date><date>),? ?)?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?)(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?))(?P<point_part><pin>)?'
+
+# "RIS-Justiz RS0114932"
+[[case]]
+name = "at.rechtssatz"
+jurisdiction = "at"
+court = "ogh"
+ignore_case = false
+id = "atcase:rs/{docket}"
+pattern = '(?<!\w)(?:RIS-Justiz,? )?(?P<docket>RS\d{7})(?!\d)'
+more = '(?:,|;|und) ?(?P<item>(?:RIS-Justiz )?(?P<docket>RS\d{7}))(?!\d)'
+
+# "Urteil des Bundesgerichts 2C_123/2019 vom 1. Mai 2020"
+[[case]]
+name = "ch.bger"
+jurisdiction = "ch"
+court = "bger"
+ignore_case = false
+id = "chcase:bger/{docket}"
+pattern = '(?<!\w)(?:(?:(?:BGer|<decision>(?: des (?:Schweizerischen )?Bundesgerichts?)?),? )?(?:Nr\. )?(?P<docket>[1-9][A-G]_\d{1,4}/\d{4})(?:,? (?:vom )?(?P<date><date>))?)'
+
+# "Senat, Beschluss vom 4. November 2019 - L 11 KA 27/19 B": a court cites itself
+[[case]]
+name = "de.senate"
+ignore_case = false
+pattern = '(?<!\w)(?:Senat|(?:des |der )?(?:erkennenden Senats|beschließenden Senats|Kammer)),? <decision>,? (?:vom |v\. ?)(?P<date><date>)<date_link>(?P<docket><docket>)(?: ?\[[A-Z]\])?(?P<point_part><pin>)?'
+score = 0.7
+
+[[case]]
+name = "de.docket"
+ignore_case = false
+pattern = '(?<!\w)(?:Aktenzeichen|Geschäftszeichen|Geschäftsnummer|Az\.|AZ|Az) ?:? ?(?P<docket><docket>(?:[a-z](?!\w))?)'
+score = 0.5
+
+[[case]]
+name = "de.echr"
+ignore_case = false
+pattern = '(?<![\w-])EGMR(?: ?\([^()\n]{1,30}\))?,? (?:<decision> )?(?:(?:vom |v\. )?(?P<date><date>))[^;\n]{0,80}?(?P<docket>\d{1,2}\.?\d{3}/\d\d)(?!\d)(?P<point_part><pin>)?'
+id = "echr:{docket}"
+tidy = [["docket", "\\.", ""]]
+jurisdiction = "int"
+court = "echr"
+
+# ---------------------------------------------------------------- reports, gazettes, papers of parliament
+
+[[other]]
+name = "de.reports"
+kind = "case"
+ignore_case = false
+pattern = '(?<![\w-])(?P<series>BVerfGE|BVerfGK|BGHZ|BGHSt|BAGE|BSGE|BVerwGE|BFHE|BPatGE|RGZ|RGSt|BGHReport|OLGZ|BVerfGG?K|SozR|BayObLGZ|BGE|LVerfGE) (?P<volume>\d{1,3}), ?(?P<first>\d{1,4})(?!/)(?: ?(?:<(?P<page>\d{1,4})|\((?P<page_in>\d{1,4})\)|, (?P<page_after>\d{1,4})(?![\d.,/]| <|\w))(?: ?ff?\.?| ?[-–] ?\d{1,4})?>?)?'
+more = '[^;\n]{0,30}?(?:;|,|und) (?P<item>(?P<volume>\d{1,3}), ?(?P<first>\d{1,4}) ?(?:<(?P<page>\d{1,4})(?: ?ff?\.?| ?[-–] ?\d{1,4})?>|\((?P<page_in>\d{1,4})(?: ?ff?\.?| ?[-–] ?\d{1,4})?\)))'
+id = "dereport:{series}/{volume}/{first}"
+
+[[other]]
+name = "de.journal"
+ignore_case = false
+pattern = '(?<![\w-])(?P<series>NJW(?:-RR|-Spezial)?|NJOZ|NZA(?:-RR)?|NVwZ(?:-RR)?|NZM|NZG|NZI|NZV|NZS|NZBau|NZFam|NZKart|NZWiSt|NStZ(?:-RR)?|NuR|NVersZ|NotBZ|GRUR(?:-RR|-RS|-Prax| Int\.?)?|MMR|WRP|ZUM(?:-RD)?|WM|ZIP|DB|BB|BKR|MDR|JZ|JuS|JA|JR|JURA|FamRZ|FamRB|FuR|VersR|r\+s|AP|EzA|DStR(?:E|K)?|DStZ|EFG|BFH/NV|BStBl\.?|HFR|UR|UVR|FR|GmbHR|GmbHStB|AG|DÖV|DVBl\.?|BauR|IBR|IBRRS|ZfBR|ZfIR|ZInsO|ZVI|InVo|KTS|WuM|GE|ZMR|DWW|ZWE|IMR|StV|wistra|NdsRpfl|NdsVBl|BayVBl\.?|NWVBl\.?|VBlBW|ThürVBl|SächsVBl|DNotZ|MittBayNot|RNotZ|ZEV|ErbR|Rpfleger|DGVZ|JurBüro|AGS|RVGreport|CR|K&R|ITRB|ZD|RDV|DuD|EuZW|EuGRZ|EuR|EWS|RIW|IPRax|IStR|ZfZ|ZAR|InfAuslR|AuAS|NDV-RD|FEVS|SGb|Breith\.?|ZfS|zfs|ZfSch|DAR|SVR|NZWehrr|ZBR|PersR|PersV|ZTR|AuR|ArbuR|RdA|SAE|EWiR|LMK|BeckRS|jurisPR-[A-Za-z]+|KKZ|UPR|ZUR|EnWZ|RdE|IR|N&R|WuW|MedR|GesR|ZMGR|PatR|BtPrax|FPR|ZKJ|JAmt|StraFo|BGHR|LKV|LRE|NLMR|openJur|Slg\.) (?P<year>(?:19|20)\d\d)(?:, ?(?:Nr\. ?|S\. ?|Heft ?\d{1,2}, ?)?(?P<first>[IVX]{1,3}[- ]?\d{1,6}|\d{1,6})(?!/\d)| ?(?:II|I) ?(?:S\. ?)?(?P<number>\d{1,4}))(?: ?\((?P<page>\d{1,4})\)|, (?P<page_after>\d{1,4})(?![\d.,/]|\w| [a-z]))?'
+id = "dejournal:{series}/{year}/{first}"
+
+[[case]]
+name = "de.sozr"
+ignore_case = false
+pattern = '(?<!\w)(?P<series>SozR|Breith|Buchholz)(?: (?P<volume>\d{1,2}[-–]\d{4}|\d{4}|\d{3}(?:\.\d{1,3})?))? (?P<first>(?:§|Art\.?) ?\d{1,4}[a-z]?) (?:[A-ZÄÖÜ][\w-]{1,14} )?Nr\.? ?(?P<number>\d{1,4})'
+id = "dereport:{series}/{volume}/{first}/{number}"
+
+[[other]]
+name = "at.gazette"
+jurisdiction = "at"
+ignore_case = false
+pattern = '(?<!\w)(?P<series>d?RGBl|BGBl|StGBl|LGBl)\.? ?(?:(?P<part>I{1,3}) )?(?:Nr\.? ?)?(?P<number>\d{1,4})/(?P<year>(?:18|19|20)\d\d)(?!\d)'
+id = "atoj:{series}/{year}/{number}"
+
+[[other]]
+name = "at.reports"
+kind = "case"
+jurisdiction = "at"
+ignore_case = false
+pattern = '(?<!\w)(?P<series>VfSlg|VwSlg|SZ|SSt)\.? ?(?:Nr\. ?)?(?P<number>\d{1,2}[./]?\d{1,3})(?: ?[AF](?!\w))?(?:/(?P<year>(?:19|20)\d\d))?(?!\d)'
+id = "atreport:{series}/{number}"
+tidy = [["number", "[./]", ""]]
+
+[[other]]
+name = "de.gazette"
+ignore_case = false
+pattern = '(?<!\w)(?:BGBl|RGBl|BGBL)\.?(?:,? (?P<year>(?:18|19|20)\d\d))?(?:,? (?:Teil )?(?P<part>I{1,3})(?!\w))?(?:,? (?P<year_after>(?:18|19|20)\d\d))?(?:,? ?(?:S\.|Seite|Nr\.) ?(?P<number>\d{1,5}[a-z]?)(?!\d|/\d)|, ?(?P<number_after>\d{1,5}))(?: ?, ?(?:ber\.|berichtigt) ?(?:S\. ?)?\d{1,5})?'
+id = "deoj:bgbl/{part}/{year}/{number}"
+
+[[other]]
+name = "de.state_gazette"
+ignore_case = false
+pattern = '(?<!\w)(?:GVBl|GVOBl|GVBI|GBl|GV|MBl|AmtsBl|SächsGVBl|BayRS|Brem\. ?GBl|Nds\. ?GVBl|HmbGVBl|StAnz|BAnz|VkBl|BStBl)\.?(?: ?(?:NRW|NW|LSA|M-V|Schl\.-H\.|BW|AT|I{1,3}|Nds\.|\.))*(?:,? (?P<year>(?:19|20)\d\d))?(?: I{1,2})?,? ?(?:S\.|Nr\.|AT) ?(?P<number>[A-Z]?\d{1,5})'
+
+[[other]]
+name = "de.eu_gazette"
+ignore_case = false
+pattern = '(?<!\w)(?:ABl|Abl|ABI|Amtsblatts?)\.?(?: (?:der )?(?:Europäischen (?:Union|Gemeinschaften)|EU|EG|EWG|EGKS))?(?:,? (?P<year>(?:19|20)\d\d))?,? ?(?:Nr\. ?)?(?P<series>[LCS])(?:,? ?(?:Nr\. ?)?(?P<number>\d{1,4})(?!/)(?: ?[A-Z](?![\w.]))?|, ?\d{4}/\d{1,5})(?:(?: ?vom|,|/| v\.) ?(?P<date><date>))?(?:,? ?\(?(?:S\.|Seite) ?(?P<page>\d{1,4}))?'
+
+[[other]]
+name = "de.parliament"
+ignore_case = false
+pattern = '(?<!\w)(?P<house>BT|BR|LT|Bundestags|Bundesrats|Landtags)-? ?(?:Drs\.?|Drucks\.?|Drucksachen?)(?: (?:NRW|BW))?(?: Nr\.)? ?(?P<number>\d{1,4}/\d{1,5})(?!\d)(?:,? ?(?:S\.|Seite) ?(?P<page>\d{1,4}))?'
+id = "dedrs:{house}/{number}"
+
+# ---------------------------------------------------------------- laws
+
+# The federal laws are in data/laws/de.tsv. Here are the other ones.
+
+# Laws no longer in force, interstate treaties and rules of public bodies. Names from Wikidata (CC0).
+
+[[law]]
+id = "deleg:bshg"
+title = "Bundessozialhilfegesetz"
+names = ["BSHG", "Bundessozialhilfegesetz(|es)"]
+
+[[law]]
+id = "deleg:fgg"
+title = "Gesetz über die Angelegenheiten der freiwilligen Gerichtsbarkeit"
+names = ["Gesetz(|es) über die Angelegenheiten der freiwilligen Gerichtsbarkeit"]
+ambiguous = ["FGG"]
+
+[[law]]
+id = "deleg:rberg"
+title = "Rechtsberatungsgesetz"
+names = ["RBerG", "Rechtsberatungsgesetz(|es)"]
+
+[[law]]
+id = "deleg:rkg"
+title = "Reichsknappschaftsgesetz"
+names = ["Reichsknappschaftsgesetz(|es)"]
+ambiguous = ["RKG"]
+
+[[law]]
+id = "deleg:berzgg"
+title = "Bundeserziehungsgeldgesetz"
+names = ["BErzGG", "Bundeserziehungsgeldgesetz(|es)"]
+
+[[law]]
+id = "deleg:afg"
+title = "Arbeitsförderungsgesetz"
+names = ["Arbeitsförderungsgesetz(|es)"]
+ambiguous = ["AFG"]
+
+[[law]]
+id = "deleg:auslg"
+title = "Ausländergesetz"
+names = ["AuslG", "Ausländergesetz(|es)"]
+
+[[law]]
+id = "deleg:schwbg"
+title = "Schwerbehindertengesetz"
+names = ["SchwbG", "Schwerbehindertengesetz(|es)"]
+
+[[law]]
+id = "deleg:ko"
+title = "Konkursordnung"
+names = ["Konkursordnung"]
+ambiguous = ["KO"]
+
+[[law]]
+id = "deleg:tdg"
+title = "Teledienstegesetz"
+names = ["Teledienstegesetz(|es)"]
+ambiguous = ["TDG"]
+
+[[law]]
+id = "deleg:sigg"
+title = "Signaturgesetz"
+names = ["SigG", "Signaturgesetz(|es)"]
+
+[[law]]
+id = "deleg:verbrkrg"
+title = "Verbraucherkreditgesetz"
+names = ["VerbrKrG", "Verbraucherkreditgesetz(|es)"]
+
+[[law]]
+id = "deleg:hwig"
+title = "Haustürwiderrufsgesetz"
+names = ["HWiG", "Haustürwiderrufsgesetz(|es)"]
+
+[[law]]
+id = "deleg:fernabsg"
+title = "Fernabsatzgesetz"
+names = ["FernAbsG", "Fernabsatzgesetz(|es)"]
+
+[[law]]
+id = "deleg:agbg"
+title = "Gesetz zur Regelung des Rechts der Allgemeinen Geschäftsbedingungen"
+names = ["AGBG", "AGB-Gesetz(|es)", "Gesetz(|es) zur Regelung des Rechts der Allgemeinen Geschäftsbedingungen"]
+
+[[law]]
+id = "deleg:brago"
+title = "Bundesgebührenordnung für Rechtsanwälte"
+names = ["BRAGO", "Bundesrechtsanwaltsgebührenordnung"]
+
+[[law]]
+id = "deleg:mhg"
+title = "Gesetz zur Regelung der Miethöhe"
+names = ["Miethöhegesetz(|es)"]
+ambiguous = ["MHG"]
+
+[[law]]
+id = "deleg:gluestv"
+title = "Glücksspielstaatsvertrag"
+names = ["GlüStV", "Glücksspielstaatsvertrag(|s|es)"]
+
+[[law]]
+id = "deleg:rstv"
+title = "Rundfunkstaatsvertrag"
+names = ["RStV", "Rundfunkstaatsvertrag(|s|es)"]
+
+[[law]]
+id = "deleg:mstv"
+title = "Medienstaatsvertrag"
+names = ["MStV", "Medienstaatsvertrag(|s|es)"]
+
+[[law]]
+id = "deleg:rbstv"
+title = "Rundfunkbeitragsstaatsvertrag"
+names = ["RBStV", "Rundfunkbeitragsstaatsvertrag(|s|es)"]
+
+[[law]]
+id = "deleg:jmstv"
+title = "Jugendmedienschutz-Staatsvertrag"
+names = ["JMStV", "Jugendmedienschutz-Staatsvertrag(|s|es)"]
+
+[[law]]
+id = "deleg:uvgo"
+title = "Unterschwellenvergabeordnung"
+names = ["UVgO", "Unterschwellenvergabeordnung"]
+
+[[law]]
+id = "deleg:gluestv-2008"
+title = "Glücksspielstaatsvertrag 2008"
+names = ["GlüStV 2008", "Glücksspielstaatsvertrag(|s|es) 2008"]
+
+[[law]]
+id = "deleg:gluestv-2012"
+title = "Glücksspielstaatsvertrag 2012"
+names = ["GlüStV 2012", "Glücksspielstaatsvertrag(|s|es) 2012"]
+
+[[law]]
+id = "deleg:gluestv-2021"
+title = "Glücksspielstaatsvertrag 2021"
+names = ["GlüStV 2021", "Glücksspielstaatsvertrag(|s|es) 2021"]
+
+[[law]]
+id = "deleg:vob-a"
+title = "Vergabe- und Vertragsordnung für Bauleistungen, Teil A"
+names = ["VOB/A", "VOB Teil A"]
+
+[[law]]
+id = "deleg:vob-b"
+title = "Vergabe- und Vertragsordnung für Bauleistungen, Teil B"
+names = ["VOB/B", "VOB Teil B"]
+
+[[law]]
+id = "deleg:vob"
+title = "Vergabe- und Vertragsordnung für Bauleistungen"
+names = ["Vergabe- und Vertragsordnung für Bauleistungen", "VOB"]
+
+[[law]]
+id = "deleg:vol-a"
+title = "Vergabe- und Vertragsordnung für Leistungen, Teil A"
+names = ["VOL/A", "VOL Teil A"]
+
+[[law]]
+id = "deleg:vol-b"
+title = "Vergabe- und Vertragsordnung für Leistungen, Teil B"
+names = ["VOL/B", "VOL Teil B"]
+
+[[law]]
+id = "deleg:bv-2"
+title = "Zweite Berechnungsverordnung"
+names = ["II. BV", "II. Berechnungsverordnung", "Zweite(|n|r) Berechnungsverordnung"]
+
+[[law]]
+id = "deleg:rvg-vv"
+title = "Vergütungsverzeichnis, Anlage 1 zum Rechtsanwaltsvergütungsgesetz"
+names = ["VV RVG", "VV-RVG", "RVG VV", "RVG-VV", "VVRVG"]
+
+# Treaties.
+
+[[law]]
+id = "int:echr"
+same_as = ["deleg:mrk"]
+title = "Europäische Menschenrechtskonvention"
+names = ["EMRK", "Europäische(|n|r) Menschenrechtskonvention", "(Europäische |Europäischen |)Konvention zum Schutz(|e) der Menschenrechte und Grundfreiheiten"]
+kind = "treaty"
+jurisdiction = "int"
+
+[[law]]
+id = "int:refugee-convention"
+same_as = ["deleg:flueabk"]
+title = "Abkommen über die Rechtsstellung der Flüchtlinge"
+names = ["Genfer Flüchtlingskonvention", "Abkommen(|s) über die Rechtsstellung der Flüchtlinge"]
+ambiguous = ["GFK", "GK"]
+kind = "treaty"
+jurisdiction = "int"
+
+[[law]]
+id = "int:cisg"
+same_as = ["deleg:unwavtruebk"]
+title = "UN-Kaufrecht"
+names = ["CISG", "UN-Kaufrecht(|s)", "Übereinkommen(|s) der Vereinten Nationen über (den internationalen Warenkauf|Verträge über den internationalen Warenkauf)"]
+kind = "treaty"
+jurisdiction = "int"
+
+[[law]]
+id = "int:cmr"
+title = "Übereinkommen über den Beförderungsvertrag im internationalen Straßengüterverkehr"
+names = ["CMR", "Übereinkommen(|s) über den Beförderungsvertrag im internationalen Straßengüterverkehr"]
+kind = "treaty"
+jurisdiction = "int"
+
+[[law]]
+id = "int:epc"
+same_as = ["deleg:eupatuebk"]
+title = "Europäisches Patentübereinkommen"
+names = ["EPÜ", "EPÜ 1973", "EPÜ 2000", "Europäische(s|n) Patentübereinkommen(|s)"]
+kind = "treaty"
+jurisdiction = "int"
+
+[[law]]
+id = "celex:32003R0343"
+title = "Dublin-II-Verordnung"
+names = ["Dublin II VO", "Dublin-II-VO", "Dublin II-VO", "Dublin-II-Verordnung", "Dublin II-Verordnung"]
+jurisdiction = "eu"
+fields = { celex = "32003R0343" }
+
+[[law]]
+id = "celex:12016E"
+names = ["AEUV", "Vertrag(|s|es) über die Arbeitsweise der (Europäischen Union|EU)"]
+
+[[law]]
+id = "celex:12016M"
+names = ["EUV", "EU-Vertrag(|s|es)", "Vertrag(|s|es) über die Europäische Union"]
+
+[[law]]
+id = "celex:12016P"
+names = ["GRCh", "GRC", "EU-GRCh", "EU-Grundrechtecharta", "Grundrechtecharta", "Grundrechte-Charta", "Charta der Grundrechte(| der (Europäischen Union|EU))"]
+
+[[law]]
+id = "celex:32016R0679"
+title = "Datenschutz-Grundverordnung"
+names = ["DatenschutzGrundverordnung", "EU-Datenschutz-Grundverordnung", "EU-Datenschutzgrundverordnung", "EU-DS-GVO", "EUDSGVO", "DS-GVO", "DSGVO"]
+jurisdiction = "eu"
+fields = { celex = "32016R0679" }
+
+# Austria, where the abbreviation is not one of a German law. From RIS (data.bka.gv.at).
+
+[[law]]
+id = "atleg:abgb"
+title = "Allgemeines bürgerliches Gesetzbuch"
+names = ["öABGB", "ABGB", "Allgemeine(s|n) bürgerliches Gesetzbuch(|s|es)"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622"
+
+[[law]]
+id = "atleg:ugb-schwevo"
+title = "UGB-Schwellenwerte-Verordnung"
+names = ["öUGB-SchweVO", "UGB-SchweVO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012736"
+
+[[law]]
+id = "atleg:ugb"
+title = "Unternehmensgesetzbuch"
+names = ["öUGB", "UGB", "Unternehmensgesetzbuch"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001702"
+
+[[law]]
+id = "atleg:asvg"
+title = "Allgemeines Sozialversicherungsgesetz"
+names = ["öASVG", "ASVG", "Allgemeine(s|n) Sozialversicherungsgesetz(|es)"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147"
+
+[[law]]
+id = "atleg:avg"
+title = "Allgemeines Verwaltungsverfahrensgesetz 1991"
+names = ["öAVG"]
+ambiguous = ["AVG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005768"
+
+[[law]]
+id = "atleg:vwgvg"
+title = "Verwaltungsgerichtsverfahrensgesetz"
+names = ["öVwGVG", "VwGVG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008255"
+
+[[law]]
+id = "atleg:vstg"
+title = "Verwaltungsstrafgesetz 1991"
+names = ["öVStG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005770"
+
+[[law]]
+id = "atleg:ekhg"
+title = "Eisenbahn- und Kraftfahrzeughaftpflichtgesetz"
+names = ["öEKHG", "EKHG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001981"
+
+[[law]]
+id = "atleg:mschg"
+title = "Mutterschutzgesetz 1979"
+names = ["öMSchG", "MSchG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+
+[[law]]
+id = "atleg:nag"
+title = "Niederlassungs- und Aufenthaltsgesetz"
+names = ["öNAG"]
+ambiguous = ["NAG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242"
+
+[[law]]
+id = "atleg:fpg"
+title = "Fremdenpolizeigesetz 2005"
+names = ["öFPG"]
+ambiguous = ["FPG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004241"
+
+[[law]]
+id = "atleg:asylg-2005"
+title = "Asylgesetz 2005"
+names = ["öAsylG 2005", "öAsylG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004240"
+
+[[law]]
+id = "atleg:arbvg"
+title = "Arbeitsverfassungsgesetz"
+names = ["öArbVG", "ArbVG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008329"
+
+[[law]]
+id = "atleg:angg"
+title = "Angestelltengesetz"
+names = ["öAngG", "AngG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008069"
+
+[[law]]
+id = "atleg:eheg"
+title = "Ehegesetz"
+names = ["öEheG", "EheG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001871"
+
+[[law]]
+id = "atleg:weg-2002"
+title = "Wohnungseigentumsgesetz 2002"
+names = ["öWEG 2002", "öWEG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20001921"
+
+[[law]]
+id = "atleg:mrg"
+title = "Mietrechtsgesetz"
+names = ["öMRG"]
+ambiguous = ["MRG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531"
+
+[[law]]
+id = "atleg:zadig-2018"
+title = "Zahlungsdienstegesetz 2018"
+names = ["öZaDiG 2018", "öZaDiG", "ZaDiG 2018"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010182"
+
+[[law]]
+id = "atleg:kschg"
+title = "Konsumentenschutzgesetz"
+names = ["öKSchG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002462"
+
+[[law]]
+id = "atleg:gewo-1994"
+title = "Gewerbeordnung 1994"
+names = ["öGewO 1994", "öGewO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517"
+
+[[law]]
+id = "atleg:io"
+title = "Insolvenzordnung"
+names = ["öIO"]
+ambiguous = ["IO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001736"
+
+[[law]]
+id = "atleg:eo"
+title = "Exekutionsordnung"
+names = ["öEO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001700"
+
+[[law]]
+id = "atleg:jn"
+title = "Jurisdiktionsnorm"
+names = ["öJN"]
+ambiguous = ["JN"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001697"
+
+[[law]]
+id = "atleg:zpo"
+title = "Zivilprozessordnung"
+names = ["öZPO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001699"
+
+[[law]]
+id = "atleg:stgb"
+title = "Strafgesetzbuch"
+names = ["öStGB"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002296"
+
+[[law]]
+id = "atleg:stpo"
+title = "Strafprozeßordnung 1975"
+names = ["öStPO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002326"
+
+[[law]]
+id = "atleg:dsg"
+title = "Datenschutzgesetz"
+names = ["öDSG"]
+ambiguous = ["DSG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597"
+
+[[law]]
+id = "atleg:tkg-2021"
+title = "Telekommunikationsgesetz 2021"
+names = ["öTKG 2021", "öTKG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011678"
+
+[[law]]
+id = "atleg:vkrg-2026"
+title = "Verbraucherkreditgesetz 2026"
+names = ["öVKrG 2026", "öVKrG", "VKrG 2026"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013188"
+
+[[law]]
+id = "atleg:fagg"
+title = "Fern- und Auswärtsgeschäfte-Gesetz"
+names = ["öFAGG", "FAGG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008847"
+
+[[law]]
+id = "atleg:vgg"
+title = "Verbrauchergewährleistungsgesetz"
+names = ["öVGG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011654"
+
+[[law]]
+id = "atleg:b-glbg"
+title = "Bundes-Gleichbehandlungsgesetz"
+names = ["öB-GlBG", "B-GlBG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008858"
+
+[[law]]
+id = "atleg:glbg"
+title = "Gleichbehandlungsgesetz"
+names = ["öGlBG", "GlBG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003395"
+
+[[law]]
+id = "atleg:bwg"
+title = "Bankwesengesetz"
+names = ["öBWG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004827"
+
+[[law]]
+id = "atleg:wag-2018"
+title = "Wertpapieraufsichtsgesetz 2018"
+names = ["öWAG 2018", "öWAG", "WAG 2018"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009943"
+
+[[law]]
+id = "atleg:bvergg-2018"
+title = "Bundesvergabegesetz 2018"
+names = ["öBVergG 2018", "öBVergG", "BVergG 2018"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295"
+
+[[law]]
+id = "atleg:auslbg"
+title = "Ausländerbeschäftigungsgesetz"
+names = ["öAuslBG", "AuslBG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008365"
+
+[[law]]
+id = "atleg:bfa-vg"
+title = "BFA-Verfahrensgesetz"
+names = ["öBFA-VG", "BFA-VG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007944"
+
+[[law]]
+id = "atleg:vfgg"
+title = "Verfassungsgerichtshofgesetz 1953"
+names = ["öVfGG", "VfGG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000245"
+
+[[law]]
+id = "atleg:vwgg"
+title = "Verwaltungsgerichtshofgesetz 1985"
+names = ["öVwGG", "VwGG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000795"
+
+[[law]]
+id = "atleg:aussstrg"
+title = "Außerstreitgesetz"
+names = ["öAußStrG", "AußStrG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003047"
+
+[[law]]
+id = "atleg:no"
+title = "Notariatsordnung"
+names = ["öNO"]
+ambiguous = ["NO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001677"
+
+[[law]]
+id = "atleg:no-1945"
+title = "Notariatsordnung 1945"
+names = ["öNO 1945", "öNO", "NO 1945"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001883"
+
+[[law]]
+id = "atleg:rao"
+title = "Rechtsanwaltsordnung"
+names = ["öRAO"]
+ambiguous = ["RAO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001673"
+
+[[law]]
+id = "atleg:eu-umgrg"
+title = "EU-Umgründungsgesetz"
+names = ["öEU-UmgrG", "EU-UmgrG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012317"
+
+[[law]]
+id = "atleg:bao"
+title = "Bundesabgabenordnung"
+names = ["öBAO"]
+ambiguous = ["BAO"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940"
+
+[[law]]
+id = "atleg:gspg"
+title = "Glücksspielgesetz"
+names = ["öGSpG", "GSpG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004611"
+
+[[law]]
+id = "atleg:kartg-2005"
+title = "Kartellgesetz 2005"
+names = ["öKartG 2005", "öKartG", "KartG 2005"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004174"
+
+[[law]]
+id = "atleg:gmbhg"
+title = "GmbH-Gesetz"
+names = ["öGmbHG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001720"
+
+[[law]]
+id = "atleg:aktg"
+title = "Aktiengesetz"
+names = ["öAktG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002070"
+
+[[law]]
+id = "atleg:estg-1988"
+title = "Einkommensteuergesetz 1988"
+names = ["öEStG 1988", "öEStG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570"
+
+[[law]]
+id = "atleg:kstg-1988"
+title = "Körperschaftsteuergesetz 1988"
+names = ["öKStG 1988", "öKStG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004569"
+
+[[law]]
+id = "atleg:ustg-1994"
+title = "Umsatzsteuergesetz 1994"
+names = ["öUStG 1994", "öUStG"]
+jurisdiction = "at"
+url = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004873"
+
+[[law]]
+id = "atleg:b-vg"
+title = "Bundes-Verfassungsgesetz"
+names = ["B-VG"]
+jurisdiction = "at"
+
+# Switzerland, on the same terms. From Fedlex (fedlex.data.admin.ch).
+
+[[law]]
+id = "chleg:ahvg"
+title = "Bundesgesetz vom 20. Dezember 1946 über die Alters- und Hinterlassenenversicherung (AHVG)"
+names = ["chAHVG", "schweizerische(|r|s|n) AHVG", "AHVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de"
+
+[[law]]
+id = "chleg:aig"
+title = "Bundesgesetz vom 16. Dezember 2005 über die Ausländerinnen und Ausländer und über die Integration (Ausländer- und Integrationsgesetz, AIG)"
+names = ["chAIG", "schweizerische(|r|s|n) AIG"]
+ambiguous = ["AIG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2007/758/de"
+
+[[law]]
+id = "chleg:atsg"
+title = "Bundesgesetz vom 6. Oktober 2000 über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG)"
+names = ["chATSG", "schweizerische(|r|s|n) ATSG", "ATSG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2002/510/de"
+
+[[law]]
+id = "chleg:arg"
+title = "Bundesgesetz vom 13. März 1964 über die Arbeit in Industrie, Gewerbe und Handel (Arbeitsgesetz, ArG)"
+names = ["chArG", "schweizerische(|r|s|n) ArG"]
+ambiguous = ["ArG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/de"
+
+[[law]]
+id = "chleg:asylg"
+title = "Asylgesetz vom 26. Juni 1998 (AsylG)"
+names = ["chAsylG", "schweizerische(|r|s|n) AsylG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1999/358/de"
+
+[[law]]
+id = "chleg:beg"
+title = "Bundesgesetz vom 3. Oktober 2008 über Bucheffekten (Bucheffektengesetz, BEG)"
+names = ["chBEG", "schweizerische(|r|s|n) BEG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2009/450/de"
+
+[[law]]
+id = "chleg:bgfa"
+title = "Bundesgesetz vom 23. Juni 2000 über die Freizügigkeit der Anwältinnen und Anwälte (Anwaltsgesetz, BGFA)"
+names = ["chBGFA", "schweizerische(|r|s|n) BGFA", "BGFA"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2002/153/de"
+
+[[law]]
+id = "chleg:bgg"
+title = "Bundesgesetz vom 17. Juni 2005 über das Bundesgericht (Bundesgerichtsgesetz, BGG)"
+names = ["chBGG", "schweizerische(|r|s|n) BGG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2006/218/de"
+
+[[law]]
+id = "chleg:bv"
+title = "Bundesverfassung der Schweizerischen Eidgenossenschaft vom 18. April 1999"
+names = ["chBV", "schweizerische(|r|s|n) BV"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1999/404/de"
+
+[[law]]
+id = "chleg:bvg"
+title = "Bundesgesetz vom 25. Juni 1982 über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)"
+names = ["chBVG", "schweizerische(|r|s|n) BVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de"
+
+[[law]]
+id = "chleg:bewg"
+title = "Bundesgesetz vom 16. Dezember 1983 über den Erwerb von Grundstücken durch Personen im Ausland (BewG)"
+names = ["chBewG", "schweizerische(|r|s|n) BewG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1984/1148_1148_1148/de"
+
+[[law]]
+id = "chleg:dbg"
+title = "Bundesgesetz vom 14. Dezember 1990 über die direkte Bundessteuer (DBG)"
+names = ["chDBG", "schweizerische(|r|s|n) DBG"]
+ambiguous = ["DBG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de"
+
+[[law]]
+id = "chleg:dsg"
+title = "Bundesgesetz vom 25. September 2020 über den Datenschutz (Datenschutzgesetz, DSG)"
+names = ["chDSG", "schweizerische(|r|s|n) DSG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+
+[[law]]
+id = "chleg:fidleg"
+title = "Bundesgesetz vom 15. Juni 2018 über die Finanzdienstleistungen (Finanzdienstleistungsgesetz, FIDLEG)"
+names = ["chFIDLEG", "schweizerische(|r|s|n) FIDLEG", "FIDLEG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2019/758/de"
+
+[[law]]
+id = "chleg:finmag"
+title = "Bundesgesetz vom 22. Juni 2007 über die Eidgenössische Finanzmarktaufsicht (Finanzmarktaufsichtsgesetz, FINMAG)"
+names = ["chFINMAG", "schweizerische(|r|s|n) FINMAG", "FINMAG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2008/736/de"
+
+[[law]]
+id = "chleg:fusg"
+title = "Bundesgesetz vom 3. Oktober 2003 über Fusion, Spaltung, Umwandlung und Vermögensübertragung (Fusionsgesetz, FusG)"
+names = ["chFusG", "schweizerische(|r|s|n) FusG", "FusG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2004/320/de"
+
+[[law]]
+id = "chleg:glg"
+title = "Bundesgesetz vom 24. März 1995 über die Gleichstellung von Frau und Mann (Gleichstellungsgesetz, GlG)"
+names = ["chGlG", "schweizerische(|r|s|n) GlG"]
+ambiguous = ["GlG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1996/1498_1498_1498/de"
+
+[[law]]
+id = "chleg:gwg"
+title = "Bundesgesetz vom 10. Oktober 1997 über die Bekämpfung der Geldwäscherei und der Terrorismusfinanzierung (Geldwäschereigesetz, GwG)"
+names = ["chGwG", "schweizerische(|r|s|n) GwG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1998/892_892_892/de"
+
+[[law]]
+id = "chleg:iprg"
+title = "Bundesgesetz vom 18. Dezember 1987 über das Internationale Privatrecht (IPRG)"
+names = ["chIPRG", "schweizerische(|r|s|n) IPRG", "IPRG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de"
+
+[[law]]
+id = "chleg:ivg"
+title = "Bundesgesetz vom 19. Juni 1959 über die Invalidenversicherung (IVG)"
+names = ["chIVG", "schweizerische(|r|s|n) IVG"]
+ambiguous = ["IVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de"
+
+[[law]]
+id = "chleg:kag"
+title = "Bundesgesetz vom 23. Juni 2006 über die kollektiven Kapitalanlagen (Kollektivanlagengesetz, KAG)"
+names = ["chKAG", "schweizerische(|r|s|n) KAG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2006/822/de"
+
+[[law]]
+id = "chleg:kg"
+title = "Bundesgesetz vom 6. Oktober 1995 über Kartelle und andere Wettbewerbsbeschränkungen (Kartellgesetz, KG)"
+names = ["chKG", "schweizerische(|r|s|n) KG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1996/546_546_546/de"
+
+[[law]]
+id = "chleg:kvg"
+title = "Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG)"
+names = ["chKVG", "schweizerische(|r|s|n) KVG"]
+ambiguous = ["KVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+
+[[law]]
+id = "chleg:mschg"
+title = "Bundesgesetz vom 28. August 1992 über den Schutz von Marken und Herkunftsangaben (Markenschutzgesetz, MSchG)"
+names = ["chMSchG", "schweizerische(|r|s|n) MSchG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1993/274_274_274/de"
+
+[[law]]
+id = "chleg:mwstg"
+title = "Bundesgesetz vom 12. Juni 2009 über die Mehrwertsteuer (Mehrwertsteuergesetz, MWSTG)"
+names = ["chMWSTG", "schweizerische(|r|s|n) MWSTG", "MWSTG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2009/615/de"
+
+[[law]]
+id = "chleg:or"
+title = "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht)"
+names = ["chOR", "schweizerische(|r|s|n) OR", "Schweizerische(s|n) Obligationenrecht(|s)"]
+ambiguous = ["OR"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+
+[[law]]
+id = "chleg:patg"
+title = "Bundesgesetz vom 25. Juni 1954 über die Erfindungspatente (Patentgesetz, PatG)"
+names = ["chPatG", "schweizerische(|r|s|n) PatG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1955/871_893_899/de"
+
+[[law]]
+id = "chleg:rpg"
+title = "Bundesgesetz vom 22. Juni 1979 über die Raumplanung (Raumplanungsgesetz, RPG)"
+names = ["chRPG", "schweizerische(|r|s|n) RPG"]
+ambiguous = ["RPG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1979/1573_1573_1573/de"
+
+[[law]]
+id = "chleg:svg"
+title = "Strassenverkehrsgesetz vom 19. Dezember 1958 (SVG)"
+names = ["chSVG", "schweizerische(|r|s|n) SVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de"
+
+[[law]]
+id = "chleg:schkg"
+title = "Bundesgesetz vom 11. April 1889 über Schuldbetreibung und Konkurs (SchKG)"
+names = ["chSchKG", "schweizerische(|r|s|n) SchKG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de"
+
+[[law]]
+id = "chleg:stgb"
+title = "Schweizerisches Strafgesetzbuch vom 21. Dezember 1937"
+names = ["chStGB", "schweizerische(|r|s|n) StGB"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de"
+
+[[law]]
+id = "chleg:sthg"
+title = "Bundesgesetz vom 14. Dezember 1990 über die Harmonisierung der direkten Steuern der Kantone und Gemeinden (Steuerharmonisierungsgesetz, StHG)"
+names = ["chStHG", "schweizerische(|r|s|n) StHG", "StHG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de"
+
+[[law]]
+id = "chleg:stpo"
+title = "Schweizerische Strafprozessordnung vom 5. Oktober 2007 (Strafprozessordnung, StPO)"
+names = ["chStPO", "schweizerische(|r|s|n) StPO"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2010/267/de"
+
+[[law]]
+id = "chleg:urg"
+title = "Bundesgesetz vom 9. Oktober 1992 über das Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz, URG)"
+names = ["chURG", "schweizerische(|r|s|n) URG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/de"
+
+[[law]]
+id = "chleg:usg"
+title = "Bundesgesetz vom 7. Oktober 1983 über den Umweltschutz (Umweltschutzgesetz, USG)"
+names = ["chUSG", "schweizerische(|r|s|n) USG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1984/1122_1122_1122/de"
+
+[[law]]
+id = "chleg:uvg"
+title = "Bundesgesetz vom 20. März 1981 über die Unfallversicherung (UVG)"
+names = ["chUVG", "schweizerische(|r|s|n) UVG"]
+ambiguous = ["UVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de"
+
+[[law]]
+id = "chleg:uwg"
+title = "Bundesgesetz vom 19. Dezember 1986 gegen den unlauteren Wettbewerb (UWG)"
+names = ["chUWG", "schweizerische(|r|s|n) UWG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de"
+
+[[law]]
+id = "chleg:vgg"
+title = "Bundesgesetz vom 17. Juni 2005 über das Bundesverwaltungsgericht (Verwaltungsgerichtsgesetz, VGG)"
+names = ["chVGG", "schweizerische(|r|s|n) VGG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2006/352/de"
+
+[[law]]
+id = "chleg:vstrr"
+title = "Bundesgesetz vom 22. März 1974 über das Verwaltungsstrafrecht (VStrR)"
+names = ["chVStrR", "schweizerische(|r|s|n) VStrR", "VStrR"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1974/1857_1857_1857/de"
+
+[[law]]
+id = "chleg:vwvg"
+title = "Bundesgesetz vom 20. Dezember 1968 über das Verwaltungsverfahren (Verwaltungsverfahrensgesetz, VwVG)"
+names = ["chVwVG", "schweizerische(|r|s|n) VwVG"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/1969/737_757_755/de"
+
+[[law]]
+id = "chleg:zgb"
+title = "Schweizerisches Zivilgesetzbuch vom 10. Dezember 1907"
+names = ["chZGB", "schweizerische(|r|s|n) ZGB", "Schweizerische(s|n) Zivilgesetzbuch(|s|es)"]
+ambiguous = ["ZGB"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
+
+[[law]]
+id = "chleg:zpo"
+title = "Schweizerische Zivilprozessordnung vom 19. Dezember 2008 (Zivilprozessordnung, ZPO)"
+names = ["chZPO", "schweizerische(|r|s|n) ZPO"]
+jurisdiction = "ch"
+url = "https://www.fedlex.admin.ch/eli/cc/2010/262/de"
+
+# Laws of the states, told by the mark of the state in the citation itself: "BauO NRW", "BayBO", "SächsPolG".
+
+[[act]]
+name = "de.state.nrw"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:NRW|NW|Nordrhein-Westfalen)(?!\w)'
+id = "deleg:{name}-nrw"
+slugged = ["name"]
+jurisdiction = "de-nw"
+
+[[act]]
+name = "de.state.bw"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:BW|B-W|Baden-Württemberg|Bad\.-Württ\.)(?!\w)'
+id = "deleg:{name}-bw"
+slugged = ["name"]
+jurisdiction = "de-bw"
+
+[[act]]
+name = "de.state.sh"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:SH|S-H|Schl\.-H\.|Schleswig-Holstein)(?!\w)'
+id = "deleg:{name}-sh"
+slugged = ["name"]
+jurisdiction = "de-sh"
+
+[[act]]
+name = "de.state.lsa"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:LSA|Sachsen-Anhalt)(?!\w)'
+id = "deleg:{name}-lsa"
+slugged = ["name"]
+jurisdiction = "de-st"
+
+[[act]]
+name = "de.state.mv"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:M-V|MV|Mecklenburg-Vorpommern)(?!\w)'
+id = "deleg:{name}-mv"
+slugged = ["name"]
+jurisdiction = "de-mv"
+
+[[act]]
+name = "de.state.rlp"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:RP|RLP|Rh\.-Pf\.|RhPf|Rheinland-Pfalz)(?!\w)'
+id = "deleg:{name}-rlp"
+slugged = ["name"]
+jurisdiction = "de-rp"
+
+[[act]]
+name = "de.state.bln"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:Bln|BE|Berlin)(?!\w)'
+id = "deleg:{name}-bln"
+slugged = ["name"]
+jurisdiction = "de-be"
+
+[[act]]
+name = "de.state.bbg"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:Bbg|BB|Brandenburg)(?!\w)'
+id = "deleg:{name}-bbg"
+slugged = ["name"]
+jurisdiction = "de-bb"
+
+[[act]]
+name = "de.state.nds"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:Nds\.?|NI|Niedersachsen)(?!\w)'
+id = "deleg:{name}-nds"
+slugged = ["name"]
+jurisdiction = "de-ni"
+
+[[act]]
+name = "de.state.he"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:HE|Hessen)(?!\w)'
+id = "deleg:{name}-he"
+slugged = ["name"]
+jurisdiction = "de-he"
+
+[[act]]
+name = "de.state.hh"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:HH|Hmb|Hamburg)(?!\w)'
+id = "deleg:{name}-hh"
+slugged = ["name"]
+jurisdiction = "de-hh"
+
+[[act]]
+name = "de.state.hb"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:HB|Bremen)(?!\w)'
+id = "deleg:{name}-hb"
+slugged = ["name"]
+jurisdiction = "de-hb"
+
+[[act]]
+name = "de.state.saar"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:SL|Saar|Saarland)(?!\w)'
+id = "deleg:{name}-saar"
+slugged = ["name"]
+jurisdiction = "de-sl"
+
+[[act]]
+name = "de.state.sn"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:SN|Sachsen)(?!\w)'
+id = "deleg:{name}-sn"
+slugged = ["name"]
+jurisdiction = "de-sn"
+
+[[act]]
+name = "de.state.th"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:TH|Thür|Thüringen)(?!\w)'
+id = "deleg:{name}-th"
+slugged = ["name"]
+jurisdiction = "de-th"
+
+[[act]]
+name = "de.state.by"
+ignore_case = false
+pattern = '(?<![\w-])(?!(?:[OL]?VG|VGH|VerfG|FG|LAG|LfV|O?LG|SG|LSG|K?G|AG|GV|SGV|FHG|ArbG|MV|BV|TV|PV|DGB|CDU|SPD|EV|KV|ÖPV|LKV|AO|BO)(?: |-))(?P<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,14}(?:G|GO|O|VO|V|Verf|PO)|LV|LVerf|LBG|LBO)(?: |-)(?:BY|Bayern)(?!\w)'
+id = "deleg:{name}-by"
+slugged = ["name"]
+jurisdiction = "de-by"
+
+[[act]]
+name = "de.state.bay"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Bay(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-by"
+
+[[act]]
+name = "de.state.bbg"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Bbg(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-bb"
+
+[[act]]
+name = "de.state.bln"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Bln(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-be"
+
+[[act]]
+name = "de.state.brem"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Brem(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-hb"
+
+[[act]]
+name = "de.state.hess"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Hess(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-he"
+
+[[act]]
+name = "de.state.hmb"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Hmb(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-hh"
+
+[[act]]
+name = "de.state.nds"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Nds(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-ni"
+
+[[act]]
+name = "de.state.saarl"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Saarl(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-sl"
+
+[[act]]
+name = "de.state.saechs"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Sächs(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-sn"
+
+[[act]]
+name = "de.state.thuer"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>Thür(?!VGH|OLG|OVG|LSG|LAG|ObLG|VerfGH|VBl|GVBl|FG|StGH|VerfG(?!H?G))[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,16}(?:G|O|V|Verf|VO)(?: (?:19|20)\d\d)?)(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-th"
+
+[[law]]
+id = "deleg:hgo"
+title = "Hessische Gemeindeordnung"
+names = ["HGO", "Hessische(|n|r) Gemeindeordnung"]
+jurisdiction = "de-he"
+
+[[law]]
+id = "deleg:nkomvg"
+title = "Niedersächsisches Kommunalverfassungsgesetz"
+names = ["NKomVG", "Niedersächsische(s|n) Kommunalverfassungsgesetz(|es)"]
+jurisdiction = "de-ni"
+
+# The other laws of Lower Saxony and Hesse with a letter in front, told by their form.
+[[act]]
+name = "de.state.n"
+ignore_case = false
+pattern = '(?<![\w-])(?P<name>N(?:BauO|PolG|POG|SchG|HG|BG|KAG|VwVfG|VwKostG|WG|JagdG|BrandSchG|PersVG|StrG|DSchG|ROG|NatSchG|RettDG|KomZG|KiTaG|MedienG|PresseG|RiG|WaldLG|HundG|GastG|LöffVZG|VerfSchG))(?![\w-])'
+id = "deleg:{name}"
+slugged = ["name"]
+jurisdiction = "de-ni"
+
+
+# ---------------------------------------------------------------- companies
+
+[companies]
+describes = '[A-ZÄÖÜ][\wäöüß-]*(?:büro|unternehmen|firma|konzern|kanzlei|agentur|hersteller(?:in)?|händler(?:in)?|betreiber(?:in)?|anbieter(?:in)?|versicherer(?:in|s)?|dienstleister(?:in)?|lieferant(?:in)?|[Pp]rojektgesellschaft|[Tt]ochtergesellschaft|[Ff]luggesellschaft|[Kk]onzerngesellschaft|[Oo]bjektgesellschaft|[Bb]etreibergesellschaft|[Hh]oldinggesellschaft|erin|ärin|orin|antin|entin)'
+inside_name = ["und", "u.", "für", "am", "an", "von", "zur", "de", "the", "of", "and", "for"]
+not_in_name = ["§", "§§", "Abs.", "Absatz", "Satz", "Art.", "Artikel", "I.", "II.", "III.", "IV.", "Beteiligte", "Beteiligten", "Bieterin", "Auftraggeberin", "Auftragnehmerin", "Beschwerdeführer", "Rechtssache", "Übernahme", "Verschmelzung", "Los", "Anlage", "Die", "Der", "Das", "Den", "Dem", "Des", "Diese", "Dieser", "Eine", "Einer", "Ein", "Firma", "Fa.", "Firmen", "Beklagte", "Beklagten", "Klägerin", "Kläger", "Klägers", "Streithelferin", "Nebenintervenientin", "Antragstellerin", "Antragsgegnerin", "Beschwerdeführerin", "Beigeladene", "Beigeladenen", "Revision", "Schuldnerin", "Gläubigerin", "Insolvenzschuldnerin", "Arbeitgeberin", "Muttergesellschaft", "Tochtergesellschaft", "Gesellschaft", "Komplementärin", "Rechtsanwälte", "Bei", "Im", "In", "Mit", "Für", "Von", "Zur", "Zum", "Nach", "Als", "Auch", "Sowohl", "Wenn", "Dass", "Da", "Gegen", "Aus", "Seit", "Durch", "Einzelunternehmen", "Rechtsform", "Rechtsnachfolgerin", "Versicherer", "Fall", "Sache", "Urteil", "Urteile", "Beschluss", "Beschlüsse", "vgl.", "Vgl.", "Amtsgericht", "Landgericht", "Siehe", "So", "Hinsichtlich", "Gesellschafterin", "Geschäftsführer", "Geschäftsführerin", "Vorstand", "Aktien", "Zwischen", "Nr.", "Sachverständige", "Sachverständigen", "Sachverständiger", "Herr", "Herrn", "Frau", "Zeuge", "Zeugen", "Zeugin", "Verhältnis", "Unternehmen", "Unternehmens", "Lieferantin", "Vermieterin", "Mieterin", "Verkäuferin", "Käuferin", "Ihre", "Komplementär-GmbH", "Vorratsgesellschaft", "Verfügungsklägerin", "Verfügungsbeklagte", "Verfügungsbeklagten", "Nr", "Az."]
+# "AG Köln" is a local court, and "KG, Urteil vom" is the court of appeal in Berlin.
+doubtful_before = '(?: <seat>| ?\d{1,4}/\d{2}(?!\d)|,? <decision>|,? (?:vom |v\. )?<date>)'
+doubtful = ["AG", "KG", "SA", "UG"]
+
+[[companies.form]]
+short = "GmbH & Co. KGaA"
+names = ["GmbH & Co KGaA", "GmbH und Co. KGaA", "GmbH u. Co. KGaA", "GmbH & Co. Kommanditgesellschaft auf Aktien"]
+
+[[companies.form]]
+short = "GmbH & Co. KG"
+names = ["GmbH & Co KG", "GmbH und Co. KG", "GmbH und Co KG", "GmbH u. Co. KG", "GmbH u. Co KG", "GmbH&Co.KG", "GmbH&Co. KG", "GmbH & Co.KG", "GmbH + Co. KG", "GmbH + Co KG", "mbH & Co. KG", "mbH & Co KG", "mbH und Co. KG", "gGmbH & Co. KG", "GmbH & Co. Kommanditgesellschaft", "GmbH & Cie. KG", "GmbH & Co., KG", "Gesellschaft mit beschränkter Haftung & Co. (KG|Kommanditgesellschaft)", "GmbH & Co. geschlossene Investment-KG", "GmbH & Co. Betriebs KG"]
+
+[[companies.form]]
+short = "GmbH & Co. OHG"
+names = ["GmbH & Co OHG", "GmbH & Co. oHG", "GmbH & Co oHG", "GmbH & Co. offene Handelsgesellschaft"]
+
+[[companies.form]]
+short = "AG & Co. KGaA"
+names = ["AG & Co KGaA", "AG und Co. KGaA"]
+
+[[companies.form]]
+short = "AG & Co. KG"
+names = ["AG & Co KG", "AG und Co. KG"]
+
+[[companies.form]]
+short = "AG & Co. OHG"
+names = ["AG & Co. oHG", "AG & Co OHG"]
+
+[[companies.form]]
+short = "SE & Co. KGaA"
+names = ["SE & Co KGaA", "SE und Co. KGaA"]
+
+[[companies.form]]
+short = "SE & Co. KG"
+names = ["SE & Co KG", "SE und Co. KG"]
+
+[[companies.form]]
+short = "UG (haftungsbeschränkt) & Co. KG"
+names = ["UG (haftungsbeschränkt) & Co KG", "UG & Co. KG", "UG & Co KG"]
+
+[[companies.form]]
+short = "Stiftung & Co. KG"
+names = ["Stiftung & Co KG", "Stiftung & Co. KGaA", "Stiftung GmbH & Co. KG"]
+
+[[companies.form]]
+short = "Ltd. & Co. KG"
+names = ["Limited & Co. KG", "Ltd & Co. KG", "Ltd. & Co KG"]
+
+[[companies.form]]
+short = "B.V. & Co. KG"
+names = ["BV & Co. KG", "B.V. & Co KG"]
+
+[[companies.form]]
+short = "S.à r.l. & Co. KG"
+names = ["S.à.r.l. & Co. KG", "Sarl & Co. KG"]
+
+[[companies.form]]
+short = "Ges.m.b.H. & Co. KG"
+names = ["GesmbH & Co KG", "Ges.m.b.H. & Co KG"]
+
+[[companies.form]]
+short = "gGmbH"
+names = ["gemeinnützige GmbH", "gemeinnützige Gesellschaft mit beschränkter Haftung", "gemeinnützige (Gesellschaft|Betriebsgesellschaft|Betriebs-Gesellschaft) mbH"]
+elf = "SCE1"
+
+[[companies.form]]
+short = "InvAG"
+names = ["Investmentaktiengesellschaft", "Investmentaktiengesellschaft mit (veränderlichem|fixem) Kapital", "InvAG mvK"]
+elf = "JMVF"
+
+[[companies.form]]
+short = "GmbH"
+names = ["Gesellschaft mit beschränkter Haftung", "mbH", "GmbH i.L.", "GmbH i. L.", "GmbH i. I.", "GmbH i.I.", "GmbH in Liquidation"]
+elf = "2HBR"
+
+[[companies.form]]
+short = "Ges.m.b.H."
+names = ["GesmbH", "Gesellschaft m.b.H.", "Ges. m. b. H.", "GesmbH."]
+elf = "AXSB"
+
+[[companies.form]]
+short = "FlexCo"
+names = ["FlexKapG", "Flexible Kapitalgesellschaft"]
+elf = "BCSV"
+
+[[companies.form]]
+short = "KGaA"
+names = ["Kommanditgesellschaft auf Aktien"]
+elf = "T0YJ"
+
+[[companies.form]]
+short = "gAG"
+names = ["gemeinnützige AG", "gemeinnützige Aktiengesellschaft"]
+elf = "YA01"
+
+[[companies.form]]
+short = "REIT-AG"
+names = ["REIT-Aktiengesellschaft"]
+elf = "AMKW"
+
+[[companies.form]]
+short = "AG"
+names = ["Aktiengesellschaft", "AG i.L.", "AG i. L."]
+elf = "6QQB"
+
+[[companies.form]]
+short = "SE"
+names = ["Societas Europaea", "Europäische Aktiengesellschaft"]
+elf = "SGST"
+
+[[companies.form]]
+short = "UG (haftungsbeschränkt)"
+names = ["UG haftungsbeschränkt", "Unternehmergesellschaft (haftungsbeschränkt)", "Unternehmergesellschaft haftungsbeschränkt", "UG (haftungsbeschr.)", "gUG (haftungsbeschränkt)", "UG"]
+elf = "63KS"
+
+[[companies.form]]
+short = "& Co. KG"
+names = ["& Co KG", "und Co. KG", "& Cie. KG", "& Söhne KG", "+ Co. KG"]
+elf = "8Z6G"
+
+[[companies.form]]
+short = "& Co. OHG"
+names = ["& Co. oHG", "& Co OHG"]
+elf = "40DB"
+
+[[companies.form]]
+short = "KG"
+names = ["Kommanditgesellschaft"]
+elf = "8Z6G"
+
+[[companies.form]]
+short = "OHG"
+names = ["oHG", "Offene Handelsgesellschaft", "offene Handelsgesellschaft"]
+elf = "40DB"
+
+[[companies.form]]
+short = "eGbR"
+names = ["eingetragene Gesellschaft bürgerlichen Rechts"]
+elf = "PDNU"
+
+[[companies.form]]
+short = "GbR"
+names = ["GbRmbH", "Gesellschaft bürgerlichen Rechts", "Gesellschaft des bürgerlichen Rechts", "BGB-Gesellschaft"]
+elf = "FR3V"
+
+[[companies.form]]
+short = "PartG mbB"
+names = ["PartGmbB", "Partnerschaft mbB", "Partnerschaftsgesellschaft mbB", "Partnerschaftsgesellschaft mit beschränkter Berufshaftung", "Part mbB", "PartG mbH"]
+elf = "2YZO"
+
+[[companies.form]]
+short = "PartG"
+names = ["Partnerschaftsgesellschaft", "PartGes"]
+elf = "8CM0"
+
+[[companies.form]]
+short = "eG"
+names = ["e.G.", "e. G.", "eG mbH", "eingetragene Genossenschaft"]
+elf = "AZFE"
+
+[[companies.form]]
+short = "SCE"
+names = ["SCE mbH", "SCE mit beschränkter Haftung"]
+elf = "SUA1"
+
+[[companies.form]]
+short = "EWIV"
+names = ["Europäische wirtschaftliche Interessenvereinigung"]
+elf = "JNDX"
+
+[[companies.form]]
+short = "VVaG"
+names = ["V.V.a.G.", "VaG", "V.a.G.", "a.G.", "a. G.", "Versicherungsverein auf Gegenseitigkeit", "auf Gegenseitigkeit"]
+elf = "13AV"
+
+[[companies.form]]
+short = "e. K."
+names = ["e.K.", "e.K", "eK", "e. Kfm.", "e.Kfm.", "e. Kfr.", "e.Kfr.", "eingetragener Kaufmann", "eingetragene Kauffrau"]
+elf = "OL20"
+
+[[companies.form]]
+short = "AöR"
+names = ["Anstalt des öffentlichen Rechts", "A.ö.R."]
+elf = "XLWA"
+
+[[companies.form]]
+short = "Ltd."
+names = ["Ltd", "Limited"]
+
+[[companies.form]]
+short = "PLC"
+names = ["plc", "Plc", "p.l.c.", "public limited company"]
+
+[[companies.form]]
+short = "LLP"
+names = ["L.L.P."]
+
+[[companies.form]]
+short = "LLC"
+names = ["L.L.C."]
+
+[[companies.form]]
+short = "L.P."
+
+[[companies.form]]
+short = "Inc."
+names = ["Inc", "Incorporated"]
+
+[[companies.form]]
+short = "Corp."
+names = ["Corporation"]
+
+[[companies.form]]
+short = "B.V."
+names = ["BV"]
+
+[[companies.form]]
+short = "N.V."
+
+[[companies.form]]
+short = "S.A."
+names = ["SA"]
+
+[[companies.form]]
+short = "S.A.S."
+names = ["SAS"]
+
+[[companies.form]]
+short = "S.à r.l."
+names = ["S.à.r.l.", "S.à r. l.", "S.a r.l.", "S.a.r.l.", "SARL", "Sàrl", "Sarl"]
+
+[[companies.form]]
+short = "SCS"
+names = ["S.C.S.", "S.C.Sp.", "SCSp"]
+
+[[companies.form]]
+short = "S.p.A."
+names = ["SpA"]
+
+[[companies.form]]
+short = "S.r.l."
+names = ["Srl", "S.R.L."]
+
+[[companies.form]]
+short = "S.L."
+names = ["S.L.U."]
+
+[[companies.form]]
+short = "Sp. z o.o."
+names = ["sp. z o.o.", "Sp. z o. o.", "Sp. z.o.o."]
+
+[[companies.form]]
+short = "s.r.o."
+
+[[companies.form]]
+short = "d.o.o."
+
+[[companies.form]]
+short = "a.s."
+names = ["A/S"]
+
+[[companies.form]]
+short = "ApS"
+
+[[companies.form]]
+short = "AB (publ)"
+
+[[companies.form]]
+short = "Oy"
+names = ["Oyj"]
+
+[[companies.form]]
+short = "Kft."
+names = ["Kft"]
+
+# ---------------------------------------------------------------- numbers of registers and tax offices
+
+[[identifier]]
+scheme = "de.hrb"
+what = "company"
+jurisdiction = "de"
+label = '<register_court>(?: (?:des |beim |in )?(?:Amtsgerichts? |AG )?(?P<court><place>)(?: ?\([\w ]{2,20}\))?)?[,;:]?(?: (?:unter|zu|Nr\.|die|der|Nummer|Registernummer)){0,3}'
+pattern = 'HRB(?:[-\x20]?(?:Nr\.|Nummer):?)?[:\x20]{0,2}\d{1,3}(?:[\x20.]?\d{3}|\d{0,3})(?!\d)(?: ?(?:B|P|CB|FF|NP|HL|KI|PI|FL|HB|BHV|SB|ZW|NM|RD|IZ|EL|PL|AH|LG|WI)(?!\w))?'
+bare = true
+squeeze = false
+
+[[identifier]]
+scheme = "de.hra"
+what = "company"
+jurisdiction = "de"
+label = '<register_court>(?: (?:des |beim |in )?(?:Amtsgerichts? |AG )?(?P<court><place>)(?: ?\([\w ]{2,20}\))?)?[,;:]?(?: (?:unter|zu|Nr\.|die|der|Nummer|Registernummer)){0,3}'
+pattern = 'HRA(?:[-\x20]?(?:Nr\.|Nummer):?)?[:\x20]{0,2}\d{1,3}(?:[\x20.]?\d{3}|\d{0,3})(?!\d)(?: ?(?:B|P|CB|FF|NP|HL|KI|PI|FL|HB|BHV|SB|ZW|NM|RD|IZ|EL|PL|AH|LG|WI)(?!\w))?'
+bare = true
+squeeze = false
+
+[[identifier]]
+scheme = "de.gnr"
+what = "company"
+jurisdiction = "de"
+label = '<register_court>(?: (?:des |beim )?(?:Amtsgerichts? |AG )?(?P<court><place>))?[,;:]?(?: (?:unter|zu|Nr\.)){0,2}'
+pattern = 'Gn(?:R|Reg)(?:[- ]?Nr\.:?)? ?\d{1,6}(?!\d)'
+bare = true
+squeeze = false
+
+# The court may also follow: "VR 4567, Amtsgericht Köln".
+[[identifier]]
+scheme = "de.pr"
+what = "company"
+jurisdiction = "de"
+label = 'Registernummer'
+pattern = 'PR(?=[- ]?(?:Nr\.:?)? ?\d{1,5},? ?\(?(?:beim |des |am )?(?:Amtsgericht|AG |Registergericht))(?:[- ]?Nr\.:?)? ?\d{1,5}(?!\d)'
+bare = true
+squeeze = false
+
+[[identifier]]
+scheme = "de.vr"
+what = "other"
+jurisdiction = "de"
+label = 'Registernummer'
+pattern = 'VR(?=[- ]?(?:Nr\.:?)? ?\d{1,6},? ?\(?(?:beim |des |am )?(?:Amtsgericht|AG |Registergericht))(?:[- ]?Nr\.:?)? ?\d{1,6}(?!\d)'
+bare = true
+squeeze = false
+
+[[identifier]]
+scheme = "de.pr"
+what = "company"
+jurisdiction = "de"
+label = '<register_court>(?: (?:des |beim )?(?:Amtsgerichts? |AG )?(?P<court><place>))?[,;:]?(?: (?:unter|zu|Nr\.)){0,2}'
+pattern = 'PR(?:[- ]?Nr\.:?)? ?\d{1,5}(?!\d)'
+bare = false
+squeeze = false
+
+[[identifier]]
+scheme = "de.vr"
+what = "other"
+jurisdiction = "de"
+label = '<register_court>(?: (?:des |beim )?(?:Amtsgerichts? |AG )?(?P<court><place>))?[,;:]?(?: (?:unter|zu|Nr\.)){0,2}'
+pattern = 'VR(?:[- ]?Nr\.:?)? ?\d{1,6}(?!\d)'
+bare = false
+squeeze = false
+
+[[identifier]]
+scheme = "de.gsr"
+what = "company"
+jurisdiction = "de"
+pattern = 'GsR ?\d{1,6}(?!\d)'
+squeeze = false
+
+[[identifier]]
+scheme = "de.vat"
+what = "tax"
+jurisdiction = "de"
+label = '(?:USt\.?[- ]?Id\.?(?:[- ]?Nr\.?)?|Ust[- ]?ID(?:[- ]?Nr\.?)?|Umsatzsteuer[- ]?(?:Identifikations|Ident)[- ]?(?:nummer|Nr\.)|UID)(?: (?:gemäß|gem\.|nach) § ?27 ?a (?:UStG|Umsatzsteuergesetz(?:es)?))?(?: (?:lautet|ist))?'
+pattern = 'DE ?\d{3} ?\d{3} ?\d{3}'
+check = "mod11_10"
+
+[[identifier]]
+scheme = "de.tax_id"
+what = "person"
+jurisdiction = "de"
+label = '(?:Steuer-?ID|Steuer-?Id\.?-?Nr\.|Steuerliche Identifikationsnummer|Steuer-?Identifikationsnummer|IdNr\.)'
+pattern = '\d{2} ?\d{3} ?\d{3} ?\d{3}'
+check = "mod11_10"
+
+[[identifier]]
+scheme = "de.stnr"
+what = "tax"
+jurisdiction = "de"
+label = '(?:Steuer-?(?:nummer|Nr\.)|St\.? ?-?Nr\.|StNr\.)'
+pattern = '\d{2,5} ?/ ?\d{3,4} ?/ ?\d{4,5}|\d{10,13}'
+
+[[identifier]]
+scheme = "de.wid"
+what = "tax"
+jurisdiction = "de"
+label = '(?:Wirtschafts-?Identifikationsnummer|W-IdNr\.)'
+pattern = 'DE ?\d{9}-\d{5}'
+
+[[identifier]]
+scheme = "at.vat"
+what = "tax"
+jurisdiction = "at"
+pattern = 'ATU ?\d{8}'
+
+[[identifier]]
+scheme = "at.fn"
+what = "company"
+jurisdiction = "at"
+pattern = 'FN ?\d{1,3} ?\d{3} ?[a-z](?!\w)'
+squeeze = false
+
+[[identifier]]
+scheme = "ch.uid"
+what = "company"
+jurisdiction = "ch"
+pattern = 'CHE-\d{3}\.\d{3}\.\d{3}(?: (?:MWST|HR))?'
+squeeze = false
+
+# Usual names that the official list does not give.
+
+[[law]]
+id = "deleg:prodhaftg"
+title = "Gesetz über die Haftung für fehlerhafte Produkte"
+names = ["Produkthaftungsgesetz(|es)"]
+
+[[law]]
+id = "deleg:geschgehg"
+title = "Gesetz zum Schutz von Geschäftsgeheimnissen"
+names = ["Geschäftsgeheimnisgesetz(|es)"]
+
+[[law]]
+id = "deleg:lksg"
+title = "Gesetz über die unternehmerischen Sorgfaltspflichten zur Vermeidung von Menschenrechtsverletzungen in Lieferketten"
+names = ["Lieferkettensorgfaltspflichtengesetz(|es)", "Lieferkettengesetz(|es)"]
+
+[[law]]
+id = "deleg:hinschg"
+title = "Gesetz für einen besseren Schutz hinweisgebender Personen"
+names = ["Hinweisgeberschutzgesetz(|es)"]
+
+[[law]]
+id = "deleg:elektrog"
+title = "Gesetz über das Inverkehrbringen, die Rücknahme und die umweltverträgliche Entsorgung von Elektro- und Elektronikgeräten"
+names = ["Elektrogesetz(|es)"]
+
+[[law]]
+id = "deleg:vgg"
+title = "Gesetz über die Wahrnehmung von Urheberrechten und verwandten Schutzrechten durch Verwertungsgesellschaften"
+names = ["Verwertungsgesellschaftengesetz(|es)"]

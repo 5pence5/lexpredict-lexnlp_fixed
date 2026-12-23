@@ -1,0 +1,80 @@
+SUPPLY AGREEMENT
+
+This Supply Agreement (this "Agreement") is entered into as of September 1, 2025 by and between Corvane Marine Industries, Inc., a Delaware corporation ("Buyer" or "Corvane"), and Tolland Castings LLC, an Ohio limited liability company ("Seller" or "Tolland").
+
+Buyer builds propulsion units for commercial vessels. Seller makes bronze castings to order. The parties agree as follows.
+
+ARTICLE I - DEFINED TERMS
+
+Section 1.1 "Delivery Date" means, for each Purchase Order, the date falling sixty (60) days after Seller accepts that Purchase Order.
+Section 1.2 "Goods" means the propeller hubs and shaft sleeves listed in Exhibit A.
+Section 1.3 "Late Charge" means one and one-half percent (1.5%) per month, or the highest rate allowed by law if that is lower.
+Section 1.4 "Purchase Order" means a written order for Goods issued by Buyer under Section 2.1.
+Section 1.5 "Purchase Price" means the price of the Goods in a Purchase Order, worked out from the unit prices in Exhibit A.
+Section 1.6 "Warranty Period" means eighteen (18) months from delivery of the Goods concerned.
+
+ARTICLE II - ORDERS AND FORECASTS
+
+Section 2.1 Buyer may order Goods by sending Seller a Purchase Order. Seller shall accept or reject each Purchase Order in writing within five (5) business days after receiving it. If Seller does neither within that time, the Purchase Order is deemed accepted.
+Section 2.2 Buyer shall provide Seller with a rolling six-month forecast by the tenth day of each calendar quarter. The forecast is for planning only and is not a commitment to buy.
+
+ARTICLE III - DELIVERY
+
+Section 3.1 Seller shall deliver the Goods in each Purchase Order to Buyer's plant in Mobile, Alabama on or before the Delivery Date.
+Section 3.2 Seller shall notify Buyer in writing within two (2) days after learning of any likely delay and shall include a recovery plan in that notice.
+Section 3.3 Seller shall pack the Goods to prevent damage in transit and shall enclose a mill certificate with each shipment. If a shipment arrives without its mill certificate, Buyer may refuse the shipment at Seller's cost.
+
+ARTICLE IV - PRICE AND PAYMENT
+
+Section 4.1 Buyer shall pay the Purchase Price within forty-five (45) days after the later of delivery and receipt of a correct invoice.
+Section 4.2 Any amount not paid when due accrues interest at the Late Charge until paid.
+Section 4.3 Buyer may set off against the Purchase Price any amount that Seller owes it under Section 8.1.
+Section 4.4 Seller shall not raise the unit prices in Exhibit A before September 1, 2026. After that date Seller may raise them once in each calendar year by no more than three percent (3%), if it gives Buyer at least ninety (90) days' written notice.
+
+ARTICLE V - INSPECTION AND WARRANTY
+
+Section 5.1 Buyer shall inspect the Goods within fifteen (15) days after delivery. Goods not rejected in writing within that period are deemed accepted, except for defects that a reasonable inspection would not have revealed.
+Section 5.2 Seller warrants that the Goods will be free from defects in material and workmanship during the Warranty Period.
+Section 5.3 If any Goods do not meet the warranty in Section 5.2, Seller shall, at its own cost and within twenty (20) days after Buyer's notice, repair or replace them. If Seller does not do so, it shall refund the Purchase Price of the defective Goods.
+
+ARTICLE VI - TOOLING AND RECORDS
+
+Section 6.1 All patterns and molds paid for by Buyer belong to Buyer. Seller shall not use them for any other customer.
+Section 6.2 Seller shall keep heat and inspection records for each casting for seven (7) years after shipment.
+
+ARTICLE VII - INDEMNITY
+
+Section 7.1 Seller shall defend and indemnify Buyer against third-party claims for injury or property damage caused by a defect in the Goods.
+Section 7.2 Buyer shall defend and indemnify Seller against third-party claims that Buyer's own designs infringe a patent.
+
+ARTICLE VIII - REMEDIES AND LIMITS
+
+Section 8.1 If Seller misses the deadline in Section 3.1, Seller shall pay Buyer liquidated damages of one-half of one percent (0.5%) of the Purchase Price of the late Goods for each day of delay, up to a maximum of ten percent (10%) of that Purchase Price. The parties agree that this sum is a fair estimate of Buyer's loss and not a penalty.
+Section 8.2 If a delivery is more than thirty (30) days late, Buyer may cancel the affected Purchase Order without charge.
+Section 8.3 Except as stated in Section 8.4, neither party's total liability under this Agreement will exceed two hundred percent (200%) of the Purchase Price paid or payable in the twelve (12) months before the claim.
+Section 8.4 The limit in Section 8.3 does not apply to a party's obligations under Article VII, to a breach of Section 9.1, or to gross negligence.
+
+ARTICLE IX - CONFIDENTIALITY
+
+Section 9.1 Neither party shall disclose the other's drawings, prices or processes to anyone except employees and advisers who need to know them.
+Section 9.2 If a party breaches Section 9.1, the other party is entitled to seek an injunction in addition to any other remedy.
+
+ARTICLE X - TERM AND TERMINATION
+
+Section 10.1 This Agreement begins on the date stated above and continues until August 31, 2028.
+Section 10.2 Either party may terminate this Agreement by written notice if the other is in material breach and has not cured the breach within thirty (30) days after notice describing it.
+Section 10.3 On termination or expiration, Seller shall return Buyer's patterns and molds within thirty (30) days. If Seller fails to return them in that time, Buyer may collect them and recover the cost of doing so from Seller.
+
+ARTICLE XI - GENERAL
+
+Section 11.1 Neither party is liable for delay caused by fire, flood, war or government action, if it notifies the other within three (3) days of the event. This Section applies despite anything in Article VIII.
+Section 11.2 Neither party shall assign this Agreement without the other's written consent.
+Section 11.3 Ohio law governs this Agreement. A change to this Agreement has effect only when both parties have signed it.
+Section 11.4 Notwithstanding Section 3.3, Seller is not required to enclose a mill certificate for a sample shipment of ten or fewer pieces.
+
+EXHIBIT A - GOODS AND UNIT PRICES
+
+1. Propeller hub, nickel aluminum bronze, 600 mm: $4,150.00 each.
+2. Shaft sleeve, tin bronze, 240 mm: $890.00 each.
+
+Signed by an authorized officer of each party.

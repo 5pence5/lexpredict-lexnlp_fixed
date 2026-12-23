@@ -33,6 +33,13 @@ Example ::
     >>> print(list(lexnlp.extract.en.durations.get_durations(text)))
     [('second', 12, 0.0001388888888888889)]
 
+Business, working, banking and trading days have their own type. Five of them count as a week, and
+public holidays are not counted ::
+
+    >>> text = "Payment is due within 10 business days."
+    >>> print(list(lexnlp.extract.en.durations.get_durations(text)))
+    [('business day', Decimal('10.0'), Decimal('14.0'))]
+
 Customizing duration statement extraction
 -----------------------------------------
 Duration statement extraction can be customized.  There are three key module

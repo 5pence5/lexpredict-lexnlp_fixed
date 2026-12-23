@@ -22,28 +22,15 @@ __email__ = "support@contraxsuite.com"
 
 
 from collections.abc import Callable, Iterable, Sequence
-from concurrent.futures import ThreadPoolExecutor
+from itertools import repeat
 
 from lexnlp.extract.batch.async_extract import (
     BatchExtractionResult,
-    adaptive_max_workers,
+    ExecutorKind,
+    create_executor,
+    default_max_workers,
+    run_extractor,
 )
-
-
-def _wrap_extractor[T](
-    extractor: Callable[[str], Iterable[T]],
-) -> Callable[[tuple[int, str]], BatchExtractionResult[T]]:
-    """Adapt a text-only extractor to the ``(index, text) -> result`` shape."""
-
-    def run(pair: tuple[int, str]) -> BatchExtractionResult[T]:
-        index, text = pair
-        try:
-            annotations = list(extractor(text))
-        except Exception as exc:
-            return BatchExtractionResult(index=index, annotations=[], error=exc)
-        return BatchExtractionResult(index=index, annotations=annotations)
-
-    return run
 
 
 def extract_batch_with_progress[T](
@@ -53,44 +40,42 @@ def extract_batch_with_progress[T](
     max_workers: int | None = None,
     desc: str = "lexnlp-extract",
     show_progress: bool = True,
+    executor: ExecutorKind = "thread",
 ) -> list[BatchExtractionResult[T]]:
     """Run ``extractor`` on every text with a live progress bar.
 
     Args:
         extractor: Any ``get_*_annotations`` callable from LexNLP.
         texts: The documents to process.
-        max_workers: Override thread count. Defaults to
-            :func:`adaptive_max_workers`.
+        max_workers: Override worker count. Defaults to
+            :func:`~lexnlp.extract.batch.async_extract.default_max_workers`.
         desc: Progress bar label.
         show_progress: Set to ``False`` to suppress the bar (e.g. in CI).
+        executor: ``"thread"`` (default) or ``"process"``. Only processes use
+            more than one CPU core; see :data:`~lexnlp.extract.batch.async_extract.ExecutorKind`.
 
     Returns:
         A list of :class:`BatchExtractionResult`, one per input text.
     """
     if not texts:
         return []
-    workers = max_workers if max_workers and max_workers > 0 else adaptive_max_workers()
-    fn = _wrap_extractor(extractor)
-    pairs = list(enumerate(texts))
-
-    iterator: Iterable[BatchExtractionResult[T]]
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        raw_iterator = pool.map(fn, pairs)
+    workers = max_workers if max_workers and max_workers > 0 else default_max_workers(executor)
+    with create_executor(executor, min(workers, len(texts))) as pool:
+        # ``map`` yields in submission order.
+        outcomes: Iterable[tuple[list[T], Exception | None]] = pool.map(
+            run_extractor, repeat(extractor), texts, repeat(executor == "process")
+        )
         if show_progress:
             try:
                 from tqdm.auto import tqdm
 
-                iterator = tqdm(raw_iterator, total=len(pairs), desc=desc)
+                outcomes = tqdm(outcomes, total=len(texts), desc=desc)
             except ImportError:  # pragma: no cover
-                iterator = raw_iterator
-        else:
-            iterator = raw_iterator
-        results = list(iterator)
-    # Restore original order since ``ThreadPoolExecutor.map`` preserves
-    # submission order. The sort is a paranoid guard against future
-    # regressions; it's O(n log n) but tiny compared to extraction cost.
-    results.sort(key=lambda r: r.index)
-    return results
+                pass
+        return [
+            BatchExtractionResult(index=index, annotations=annotations, error=error)
+            for index, (annotations, error) in enumerate(outcomes)
+        ]
 
 
 __all__ = ["extract_batch_with_progress"]
