@@ -80,6 +80,8 @@ llama-server -m PaddleOCR-VL-1.8-GGUF.gguf --mmproj PaddleOCR-VL-1.8-GGUF-mmproj
 
 It needs no graphics card, about 2.5 GB of memory, and about a minute for a page on 4 processor cores. Pages that are easy to read are not sent to it. If it does not answer, `SecondReaderError` is raised. `SecondOpinion` cannot be combined with `limits=`. Any object with a `name` and a `transcribe(picture)` method can take the place of `LocalModel`.
 
+Two other small models were tried on some of the practice pages. LightOnOCR-3 0.8B did as well on running text and skipped every page with a table. GLM-OCR did about as well and took longer.
+
 On its own the model is not safe: on one unreadable page it wrote a story about people entering a city, and on another it wrote nothing.
 
 ## Mended amounts
