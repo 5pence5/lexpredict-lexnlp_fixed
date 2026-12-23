@@ -36,7 +36,7 @@ class ObligationExtractor:
 
     spec = ExtractorSpec(
         id="obligations.rules",
-        version="1.0.0",
+        version="1.1.0",
         kinds=frozenset({*KINDS.values(), "consequence"}),
         locales=frozenset({"en"}),
         nested=True,
