@@ -167,6 +167,16 @@ test("who must act follows a mention such as \"the parties\"", () => {
   assert.equal(doc.parties[0].role, "Supplier");
 });
 
+test("an exemption names the party it frees, and a given subject is used", () => {
+  const text = "Nothing here shall oblige FCC to pay. The fee, if any, shall be paid. Acme grants HDI the right to use it.";
+  const at = (role, words) => ({ role, start: text.indexOf(words), end: text.indexOf(words) + words.length });
+  const doc = X.load(text, wrap([
+    fact("exemption", 0, "Nothing here shall oblige FCC to pay", { parts: [at("subject", "Nothing here"), at("trigger", "shall oblige"), at("actor", "FCC"), at("action", "pay")] }),
+    fact("obligation", 38, "The fee, if any, shall be paid", { parts: [at("subject", "The fee"), { role: "trigger", start: 55, end: 60 }, at("action", "paid")] }),
+    fact("permission", 70, "Acme grants HDI the right to use it", { parts: [at("subject", "Acme"), at("trigger", "grants"), at("actor", "HDI"), at("action", "use it")] })], []));
+  assert.deepEqual(doc.facts.map((f) => f.wording), [{ subject: "", action: "pay" }, { subject: "The fee", action: "be paid" }, { subject: "", action: "use it" }]);
+});
+
 test("a passive duty keeps its own subject and verb", () => {
   const text = "All costs shall be borne by HDI. HDI shall pay. Notices must be sent.";
   const at = (role, words, from = 0) => ({ role, start: text.indexOf(words, from), end: text.indexOf(words, from) + words.length });

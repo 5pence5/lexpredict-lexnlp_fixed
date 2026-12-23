@@ -150,13 +150,15 @@
      and the party after it, so joining party, verb and action would read "HDI must borne by HDI". */
   function wording(text, fact) {
     const find = (role) => (fact.parts || []).find((p) => p.role === role);
-    const trigger = find("trigger"), action = find("action"), actor = find("actor");
+    const trigger = find("trigger"), action = find("action"), actor = find("actor"), named = find("subject");
     if (!trigger || !action || action.from < trigger.to) return null;
     const passive = /\bbe\b/i.test(text.slice(trigger.to, action.from)) && !/^be\b/i.test(action.text);
-    let before = clean(text.slice(fact.from, Math.max(fact.from, trigger.from)));
+    let before = named ? named.text : clean(text.slice(fact.from, Math.max(fact.from, trigger.from)));
     /* An extractor may start such a fact at its verb. The subject is then earlier in the same sentence. */
     if (!before) before = clean(text.slice(Math.max(0, trigger.from - 400), trigger.from).split(/[.;:]\s+|\n\s*\n/).pop());
-    return { subject: actor && actor.to <= trigger.from ? "" : before.length > 80 ? "…" + before.slice(-79) : before, action: (passive ? "be " : "") + action.text };
+    /* "Acme grants HDI the right to use" lets HDI act, not Acme. Only "be" makes the subject the one acted on. */
+    const actorFirst = actor && (actor.to <= trigger.from || !(passive || /^be\b/i.test(action.text)));
+    return { subject: actorFirst ? "" : before.length > 80 ? "…" + before.slice(-79) : before, action: (passive ? "be " : "") + action.text };
   }
 
   /* The parties on one side of a duty: linked ones first, otherwise words that are exactly a party's name.
