@@ -20,7 +20,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const samples = JSON.parse($("samples").textContent);
   const opened = [];
-  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, reads: [], level: "", trail: [] };
+  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, dater: false, reads: [], install: {}, level: "", trail: [] };
 
   const remember = (key, value) => { try { localStorage.setItem("explorer:" + key, value); } catch { /* private mode */ } };
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
@@ -28,6 +28,10 @@
   const score = (fact) => (typeof fact.confidence === "number" ? Math.round(fact.confidence * 100) + "%" : null);
   const section = (number) => (/^[A-Z][a-z]/.test(number) ? String(number) : `Section ${number}`);
   const place = (fact) => {
+    const at = sectionOf(fact), page = state.doc.pages.findLast((p) => p.from <= fact.from);
+    return page ? dots(at, `page ${page.number}`) : at;
+  };
+  const sectionOf = (fact) => {
     const { clause } = fact;
     if (!clause) return !state.doc.clauses.length ? "" : state.doc.clauses[0].from > fact.from ? "Opening paragraphs" : "Outside the numbered sections";
     const { number } = clause.attributes;
@@ -47,6 +51,8 @@
   function show(entry, real = false) {
     const doc = X.load(entry.text, real ? entry.live : entry.result, entry.lines);
     doc.entry = entry;
+    const units = entry.pages && entry.pages.length ? X.toUnits(entry.text) : null;
+    doc.pages = (entry.pages || []).map(([start, number]) => ({ from: units.at(start), number }));
     doc.run = real ? entry.live.run : null;
     $("mode").hidden = !entry.live;
     for (const b of $("mode").children) b.setAttribute("aria-pressed", String((b.dataset.mode === "real") === real));
@@ -68,7 +74,7 @@
     const verdict = doc.refused.length
       ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
       : `All ${doc.facts.length} quotes match the text exactly. `;
-    fill($("label"), doc.run ? h("b", { class: "real" }, "Real extractor output") : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} ${entry.found ? "found by the extractor on this computer" : "from your extraction result"}`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
+    fill($("label"), doc.run ? h("b", { class: "real" }, "Real extractor output") : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} ${entry.found ? "found by the extractor on this computer" : "from your extraction result"}`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null, (entry.notes || []).length ? h("b", {}, `, ${count(entry.notes.length, "note")} about the file`) : null);
     fill($("origin"), doc.run ? `Covers ${doc.run.covers} so far. Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). No confidence has been measured yet. ` : null,
     doc.sample ? "Claude, an AI model, read the contract and wrote these facts for the demo. No lawyer has checked them, and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
@@ -391,12 +397,29 @@
     return `${before} ${X.clean(f.text)}`.trim();
   }
 
+  const MEANING = { latest: "Latest day", earliest: "Earliest day" };
+
   function drawDates() {
     const held = new Set(state.doc.facts.map((f) => f.date).filter(Boolean));
     const timed = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline") || (X.isKind(f.kind, "date") && f.value && !held.has(f)));
     const isDeadline = (f) => X.isKind(f.kind, "deadline");
-    const events = [...new Set(timed.filter((f) => isDeadline(f) && X.due(f, null).why === "Needs a start date").map((f) => X.anchorOf(f).name))];
-    const eventDate = (name) => X.parseDay(state.events.has(name) ? state.events.get(name) : state.start);
+    const events = [...new Set(timed.filter((f) => isDeadline(f) && (f.timed ? f.timed.needs_event : X.due(f, null).why === "Needs a start date")).map((f) => X.anchorOf(f).name))];
+    const dateOf = (name) => (state.events.has(name) ? state.events.get(name) : state.start);
+    const eventDate = (name) => X.parseDay(dateOf(name));
+    const { doc } = state;
+    /* On this computer the core counts from the event dates too, with holidays and its doubts. */
+    const live = Boolean(state.dater && doc.dated);
+    let counted = null, asked = 0;
+    const recount = async () => {
+      if (!live) return;
+      const mine = (asked += 1);
+      /* The core looks events up by the contract's exact words, which may hold line breaks. */
+      const known = Object.fromEntries(timed.filter((f) => f.timed && f.timed.needs_event && dateOf(X.anchorOf(f).name)).map((f) => [f.timed.event, dateOf(X.anchorOf(f).name)]));
+      const reply = await send("api/dates", { text: doc.text, events: JSON.stringify(known), start: state.start }).catch(() => null);
+      if (mine !== asked || state.doc !== doc) return;
+      counted = reply && X.dateDeadlines(doc.facts, reply.timeline);
+      list();
+    };
     const today = X.parseDay(X.isoDay(new Date()));
     const gap = (d) => { const n = Math.round((d - today) / 864e5); return n === 0 ? "today" : n > 0 ? (n < 90 ? `in ${count(n, "day")}` : "") : (n > -90 ? `${count(-n, "day")} ago` : "passed"); };
     const open = (f) => () => { state.trail = []; pick(f); };
@@ -405,24 +428,26 @@
     const list = () => {
       const rows = [], loose = [];
       for (const f of timed) {
-        const start = X.anchorOf(f), result = X.due(f, start.fixed ? null : eventDate(start.name));
+        const start = X.anchorOf(f), result = X.due(f, start.fixed ? null : eventDate(start.name), (counted && counted.get(f)) || f.timed);
+        const sure = result.timed;
         const text = f.attributes.action || (f.duty && dutyLine(f.duty)) || (isDeadline(f) ? "" : f.attributes.label || around(f)) || X.clip(X.clean(f.text), 90);
-        if (result.date) rows.push({ date: result.date, fact: f, text, note: result.rule ? result.rule + start.name : isDeadline(f) ? "Fixed in the contract" : "Date in the contract" });
+        if (result.date) rows.push({ date: result.date, fact: f, text, doubts: sure ? sure.doubts : [], note: sure ? dots(`${sure.repeats ? "Repeats, next: " : ""}${MEANING[sure.meaning] || "On this day"} for “${X.clip(X.clean(f.text), 80)}”`) : result.rule ? (doc.dated ? "Simple count: " : "") + result.rule + start.name : isDeadline(f) ? "Fixed in the contract" : "Date in the contract" });
         else loose.push({ fact: f, text, why: result.why });
       }
       rows.sort((a, b) => a.date - b.date);
-      pages(box, rows, (r) => h("button", { type: "button", class: "item due", "data-g": "time", onclick: open(r.fact) }, h("b", {}, longDate(r.date), h("small", {}, gap(r.date))), h("span", {}, h("strong", {}, r.text), h("small", {}, dots(r.note, place(r.fact))))));
+      pages(box, rows, (r) => h("button", { type: "button", class: r.doubts.length ? "item due unsure" : "item due", "data-g": "time", onclick: open(r.fact) }, h("b", {}, longDate(r.date), h("small", {}, gap(r.date))), h("span", {}, h("strong", {}, r.text), h("small", {}, dots(r.note, place(r.fact))), r.doubts.length ? h("small", {}, `Doubtful: ${r.doubts.join("; ")}.`) : null)));
       const looseBox = h("div");
       pages(looseBox, loose, (r) => h("button", { type: "button", class: "item", "data-g": "time", onclick: open(r.fact) }, h("strong", {}, r.text), h("small", {}, dots(`“${X.clip(X.clean(r.fact.text), 80)}”`, r.why, place(r.fact)))));
-      fill(rest, loose.length ? [h("h3", {}, "Without a countable date"), looseBox] : null, rows.length ? h("p", { class: "soft" }, "Counted from the day after the event. Business days skip weekends but not public holidays. Check any date you rely on.") : null);
+      fill(rest, loose.length ? [h("h3", {}, "Without a countable date"), looseBox] : null, rows.length ? h("p", { class: "soft" }, live || rows.some((r) => r.doubts.length || r.fact.timed) ? "“Doubtful” says why the contract’s own words may not settle a date. In a check on 93 deadlines from real contracts, 60 of 61 dates without a doubt matched two AI readers, and 5 of 10 doubtful ones did. No person has checked those readers. " : "", live ? "" : "Dates counted on this page start from the day after the event, and business days skip weekends but not public holidays. ", "Check any date you rely on.") : null);
     };
     fill($("dates"),
       h("h2", {}, "When things are due"),
       timed.length ? null : h("p", { class: "soft" }, "This result has no dates or deadlines." + trouble()),
       events.length ? h("p", {}, "Some deadlines start from an event. Set when it happens and the due dates follow. Every event starts as today, as an example.") : null,
-      events.length ? h("details", { id: "events" }, h("summary", {}, `Set ${count(events.length, "event date")}`), events.map((name, i) => h("div", { class: "when" }, h("label", { for: "event-" + i }, name.charAt(0).toUpperCase() + name.slice(1)), h("input", { type: "date", id: "event-" + i, value: state.start, onchange: (e) => { state.events.set(name, e.currentTarget.value); list(); } })))) : null,
+      events.length ? h("details", { id: "events" }, h("summary", {}, `Set ${count(events.length, "event date")}`), events.map((name, i) => h("div", { class: "when" }, h("label", { for: "event-" + i }, name.charAt(0).toUpperCase() + name.slice(1)), h("input", { type: "date", id: "event-" + i, value: state.start, onchange: (e) => { state.events.set(name, e.currentTarget.value); list(); recount(); } })))) : null,
       box, rest);
     list();
+    recount();
   }
 
   /* ---- All facts, and checks ---- */
@@ -481,7 +506,7 @@
 
   /* ---- Changes between two versions ---- */
 
-  const kindsOfFile = () => [".txt", ...state.reads].join(" or ");
+  const kindsOfFile = () => [".txt", ...state.reads].join(", ").replace(/, ([^,]*)$/, " or $1");
   const LEVELS = { change: "Changed", check: "Check this", same: "Same meaning" };
 
   function changeRow(c) {
@@ -522,13 +547,14 @@
     list();
   }
 
-  /* A Word file is read by the program on this computer, never by a website. */
+  /* A Word or PDF file is read by the program on this computer, never by a website. */
   async function readFile(file) {
     const ending = (/\.[^.]+$/.exec(file.name.toLowerCase()) || [""])[0];
     if (state.reads.includes(ending)) {
       const url = await new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(r.result); r.onerror = () => fail(new Error("The file could not be opened.")); r.readAsDataURL(file); });
       return send("api/read", { name: file.name, data: url.slice(url.indexOf(",") + 1) });
     }
+    if (state.install[ending]) throw new Error(`To open ${ending} files, run this on your computer and start the explorer again: python -m pip install ${state.install[ending]}`);
     if ([".docx", ".doc", ".pdf"].includes(ending)) throw new Error(state.reads.length ? `This explorer cannot read ${ending} files yet. It reads .txt and ${state.reads.join(" and ")}.` : "Word and PDF files need the explorer running on your computer with --live.");
     return { text: await readText(file), notes: [], lines: false };
   }
@@ -590,15 +616,17 @@
     const textFile = $("own-text").files[0], resultFile = $("own-result").files[0];
     if (!textFile) return fail("Choose the contract.");
     if (!resultFile && !state.engine) return fail("Choose the extraction result as well.");
+    if (/\.pdf$/i.test(textFile.name)) fail("Reading the file. A scan takes a few seconds a page.");
     try {
-      const { text, notes, lines } = await readFile(textFile);
+      const { text, notes, lines, pages } = await readFile(textFile);
       let result;
       if (resultFile) result = JSON.parse(await resultFile.text());
       else result = await send("api/extract", { text });
-      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.[^.]+$/, ""), text, result, notes, lines, found: !resultFile };
+      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.[^.]+$/, ""), text, result, notes, lines, pages, found: !resultFile };
       const doc = X.load(text, result);
       if (result.extractions.length && !doc.facts.length) throw new Error("None of the facts match this text. Check that the two files belong together.");
       add(entry);
+      fail("");
       $("own").close();
     } catch (error) {
       fail(error instanceof SyntaxError ? "The result file is not valid JSON." : error.message);
@@ -663,8 +691,10 @@
     fetch("api/status").then((r) => r.json()).catch(() => ({ /* a plain file server */ })).then((s) => {
       state.engine = Boolean(s.engine);
       state.comparer = Boolean(s.compare);
+      state.dater = Boolean(s.dates);
       state.reads = s.reads || [];
-      $("own-text").accept = [".txt", ...state.reads].join();
+      state.install = s.install || {};
+      $("own-text").accept = [".txt", ...state.reads, ...Object.keys(state.install)].join();
       $("own-label").textContent = `Contract (${kindsOfFile()})`;
       drawChanges();
       $("own-engine").hidden = !state.engine;

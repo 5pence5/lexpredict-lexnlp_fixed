@@ -25,9 +25,14 @@ real results open the same way:
 | Use another extractor | `python explorer.py --engine package.module:function` |
 | Make one page to send or open on a phone | `python explorer.py --build explorer.html` |
 
-With `--live` you can open Word files (.docx) as well as text. The program on your
-computer reads them, works out the automatic clause numbers, and says when a file
-has tracked changes or comments. The Changes view also compares a contract with a newer version of it
+With `--live` you can open Word (.docx) and PDF files as well as text. The program on
+your computer reads them, works out Word's automatic clause numbers, and says when a
+file has tracked changes, comments or pages it could not read. Facts from a PDF show
+their page.
+
+PDF files need `python -m pip install pypdfium2`. Scanned pages also need
+`numpy opencv-python-headless onnxruntime "rapidocr>=3.9"`, and take a few seconds each.
+ The Changes view also compares a contract with a newer version of it
 that you choose. Both stay on your computer.
 
 "Open yours" in the page does the first of these without the command line. Files
@@ -38,8 +43,10 @@ are read in the browser and stay on your computer.
 - **Text:** the whole contract, with a strip showing where the facts are. A fact
   under 75% confidence gets a question mark.
 - **Duties:** who must, must not or may do what for whom, in contract order.
-- **Dates:** set when an event happens and see what falls due. Days are counted
-  from the day after the event. Business days skip weekends, not holidays.
+- **Dates:** set when an event happens and see what falls due. With `--live` the
+  3.0 core works out the dates, with public holidays, and "Doubtful" says why a date
+  may be wrong. In a page without it, dates from events are a simple count that skips
+  weekends but not holidays.
 - **Facts:** search everything, by kind and confidence.
 - **Checks:** undefined terms, wrong cross-references and other drafting problems.
 - **Changes:** what differs between two versions, with the words before and after.
@@ -52,7 +59,7 @@ appear, under "Other facts" and by their own name.
 
 ## Files
 
-- `explorer.py`: builds the page and runs the local server. `reading.py` opens Word files.
+- `explorer.py`: builds the page and runs the local server. `reading.py` opens Word and PDF files, and `dates.py` gets due dates from the core.
 - `web/`: the page. `core.js` holds the logic and `app.js` the screen.
 - `samples/`: the contracts and their sample facts. See `samples/README.md`.
 - `build_samples.py`: turns the sample facts into results.

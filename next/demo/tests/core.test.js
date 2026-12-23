@@ -243,3 +243,19 @@ test("a file reader's text has one paragraph per line", () => {
   assert.equal(X.paragraphs("One\nTwo\n\nThree").length, 2);
   assert.equal(X.paragraphs("One\nTwo\n\nThree", true).length, 3);
 });
+
+test("the core's own due dates come before a simple count", () => {
+  const text = "Pay within 5 days after receipt. Reply within 9 days after the Closing.";
+  const at = (words, id) => ({ id, kind: "deadline", start: text.indexOf(words), end: text.indexOf(words) + words.length, text: words, value: { type: "duration", count: "5", unit: "day" } });
+  const first = at("within 5 days after receipt", "a"), second = at("within 9 days after the Closing", "b");
+  const row = (f, more) => ({ start: f.start, end: f.end, event: "receipt", meaning: "latest", date: null, doubts: [], missing: null, needs_event: false, repeats: false, ...more });
+  const doc = X.load(text, { extractions: [first, second], timeline: [row(first, { date: "2030-02-04", doubts: ["a holiday"] }), row(second, { missing: "the text does not name the event" })] });
+  assert.equal(doc.dated, 2);
+  const [a, b] = doc.facts.map((f) => X.due(f, new Date(2030, 0, 1)));
+  assert.equal(X.isoDay(a.date), "2030-02-04");
+  assert.deepEqual(a.timed.doubts, ["a holiday"]);
+  assert.equal(b.why, "The text does not name the event");
+  const waiting = X.load(text, { extractions: [first], timeline: [row(first, { needs_event: true })] }).facts[0];
+  assert.equal(X.anchorOf(waiting).name, "receipt");
+  assert.equal(X.isoDay(X.due(waiting, new Date(2030, 0, 1, 12)).date), "2030-01-06");
+});

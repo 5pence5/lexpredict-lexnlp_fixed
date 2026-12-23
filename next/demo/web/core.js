@@ -3,7 +3,7 @@
 {
   const GROUPS = [
     { id: "duty", name: "Duties and rights", kinds: ["obligation", "prohibition", "right", "permission", "exemption", "consequence"] },
-    { id: "time", name: "Deadlines and dates", kinds: ["deadline", "date", "duration", "recurrence", "calendar"] },
+    { id: "time", name: "Deadlines and dates", kinds: ["deadline", "date", "duration", "period", "recurrence", "calendar"] },
     { id: "money", name: "Money", kinds: ["money", "payment", "measure", "percent", "formula", "number", "ratio", "distance"] },
     { id: "party", name: "Parties and law", kinds: ["party", "mention", "organization", "person", "address", "place", "governing_law", "jurisdiction"] },
     { id: "term", name: "Defined terms", kinds: ["term", "definition"] },
@@ -308,7 +308,9 @@
       fact.toward = side(people, fact, "obligation.counterparty", "counterparty").filter((p) => !fact.who.includes(p));
     }
     placeDeadlines(facts);
-    return { text, facts, byId, clauses, headings, paragraphs: blocks, parties: people.parties, refused, brokenLinks, blockLinks, sample: result.sample || null, issues: Array.isArray(result.issues) ? result.issues : [] };
+    const dated = dateDeadlines(facts, result.timeline);
+    for (const [fact, row] of dated) fact.timed = row;
+    return { text, facts, dated: dated.size, byId, clauses, headings, paragraphs: blocks, parties: people.parties, refused, brokenLinks, blockLinks, sample: result.sample || null, issues: Array.isArray(result.issues) ? result.issues : [] };
   }
 
   /* A deadline that gives no name for itself is shown as the duty it sits in, and with the date it holds. */
@@ -322,6 +324,12 @@
       fact.duty = open.filter((d) => d.to >= fact.to).reduce((best, d) => (!best || d.to - d.from < best.to - best.from ? d : best), null);
       for (let i = fact.n + 1; i < facts.length && facts[i].from < fact.to; i += 1) if (isKind(facts[i].kind, "date") && facts[i].to <= fact.to && fullDate(facts[i].value)) { fact.date = facts[i]; break; }
     }
+  }
+
+  /* Join the core's own due dates, found by their place in the text, to the deadlines. */
+  function dateDeadlines(facts, timeline) {
+    const rows = new Map((Array.isArray(timeline) ? timeline : []).map((r) => [`${r.start}:${r.end}`, r]));
+    return new Map(facts.filter((f) => isKind(f.kind, "deadline") && rows.has(`${f.start}:${f.end}`)).map((f) => [f, rows.get(`${f.start}:${f.end}`)]));
   }
 
   /* Cut [from, to) wherever a fact starts or ends. Facts may nest or cross. */
@@ -374,6 +382,7 @@
 
   /* Where a deadline's clock starts: a date in the contract, or an event the reader has to date. */
   function anchorOf(fact) {
+    if (fact.timed && fact.timed.needs_event) return { fixed: null, name: clean(fact.timed.event) };
     if (fact.date) return { fixed: fullDate(fact.date.value), name: showDate(fact.date.value) };
     const linked = fact.out.find((l) => l.kind === "anchored_to" && fullDate(l.fact.value));
     if (linked) return { fixed: fullDate(linked.fact.value), name: showDate(linked.fact.value) };
@@ -396,7 +405,10 @@
   }
 
   /* Returns {date} when the contract gives enough to work one out, otherwise {why}. */
-  function due(fact, eventDate) {
+  function due(fact, eventDate, timed = fact.timed) {
+    if (timed && timed.date) return { date: parseDay(timed.date), fixed: true, timed };
+    /* When only the event is unknown, a simple count still helps where the core is not running. */
+    if (timed && !timed.needs_event) return { why: timed.repeats || /^repeats/.test(timed.missing || "") ? "Repeats, so it has a date for each period" : timed.missing ? timed.missing[0].toUpperCase() + timed.missing.slice(1) : "No date" };
     const value = timeOf(fact.value);
     const own = fullDate(value) || (fact.date && (!value || value.type !== "duration") ? fullDate(fact.date.value) : null);
     if (own) return { date: own, fixed: true };
@@ -459,7 +471,7 @@
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges };
+  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }

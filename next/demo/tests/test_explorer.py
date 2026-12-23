@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import datetime
 import http.client
 import importlib.util
 import json
@@ -31,6 +32,7 @@ def load(name: str) -> ModuleType:
 
 
 reading = load("reading")
+dates = load("dates")
 explorer = load("explorer")
 build_samples = load("build_samples")
 
@@ -170,6 +172,72 @@ def test_the_extractor_gets_the_whole_document() -> None:
     library.open("a.docx", b"One")
     kind = library.whole(lambda *given: [type(g).__name__ for g in given])
     assert kind("One", "Two") == ["SimpleNamespace", "str"]
+
+
+class PdfReadError(ValueError):
+    """Stands in for the PDF reader's error, which is known by its name."""
+
+
+def test_pdf_files_get_page_numbers_and_plain_errors() -> None:
+    def read_pdf(data: bytes) -> Any:
+        if data in (b"locked", b"bad"):
+            raise PdfReadError("Incorrect password" if data == b"locked" else "secret clause")
+        origins = [
+            SimpleNamespace(start=start, attributes=(("page", page),))
+            for start, page in ((0, 1), (2, 1), (4, 2))
+        ]
+        issues = [SimpleNamespace(message="page 1 is a scan")]
+        return SimpleNamespace(text=data.decode(), annotations=[], issues=issues, origins=origins)
+
+    library = reading.Library()
+    library.readers = {".pdf": read_pdf}
+    library.missing = {}
+    assert library.open("a.pdf", b"One\nTwo")["pages"] == [[0, 1], [4, 2]]
+    for data, expected in ((b"locked", "needs a password"), (b"bad", "damaged"), (b" ", "a scan")):
+        with pytest.raises(reading.ReadError, match=expected) as caught:
+            library.open("a.pdf", data)
+        assert "secret" not in str(caught.value)
+    library.missing = {".pdf": "pypdfium2"}
+    with pytest.raises(reading.ReadError, match="pip install pypdfium2"):
+        library.open("a.pdf", b"One")
+
+
+def test_due_dates_keep_their_doubts_and_the_next_repeat() -> None:
+    def entry(start: int, day: str | None, doubts: tuple[str, ...] = (), **more: Any) -> Any:
+        due = day and SimpleNamespace(date=datetime.date.fromisoformat(day), doubts=doubts)
+        fields = {"start": start, "end": start + 1, "trigger": "receipt", "meaning": "latest"}
+        certain = bool(due) and not doubts
+        return SimpleNamespace(**fields, due=due, certain=certain, **{"missing": None, **more})
+
+    entries = [
+        entry(0, "2026-03-01", ("a holiday is not known",)),
+        entry(1, None, missing=dates.UNKNOWN_EVENT),
+        entry(2, "2026-01-30"),
+        entry(2, "2026-02-28"),
+        entry(2, "2026-03-30"),
+    ]
+    doubtful, waiting, repeated = dates.as_rows(entries, "2026-02-01")
+    assert (doubtful["certain"], doubtful["doubts"]) == (False, ["a holiday is not known"])
+    assert (waiting["date"], waiting["needs_event"]) == (None, True)
+    assert (repeated["date"], repeated["repeats"]) == ("2026-02-28", True)
+
+
+def test_the_server_works_out_dates() -> None:
+    def timeline(*given: str) -> dict[str, Any]:
+        return {"timeline": list(given)}
+
+    handler = explorer.make_handler([], None, timeline=timeline)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        body = json.dumps({"text": "a", "events": "{}", "start": "2026-01-01"})
+        status, reply = ask(
+            httpd.server_port, "POST", "/api/dates", body, Content_Type="application/json"
+        )
+        assert (status, json.loads(reply)["timeline"]) == (200, ["a", "{}", "2026-01-01"])
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
 
 
 def test_the_recorded_comparison_matches_both_versions() -> None:

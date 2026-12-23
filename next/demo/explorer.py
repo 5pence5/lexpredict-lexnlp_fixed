@@ -23,6 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from dates import Timeline, core_timeline, with_timeline
 from reading import CORE, Library, ReadError
 
 HERE = Path(__file__).resolve().parent
@@ -128,6 +129,7 @@ def make_handler(
     engine: Callable[[str], Any] | None,
     comparer: Callable[[str, str], Any] | None = None,
     library: Library | None = None,
+    timeline: Timeline | None = None,
 ) -> type[BaseHTTPRequestHandler]:
     """Return a request handler for one run."""
 
@@ -162,7 +164,9 @@ def make_handler(
                     {
                         "engine": engine is not None,
                         "compare": comparer is not None,
+                        "dates": timeline is not None,
                         "reads": sorted(library.readers) if library else [],
+                        "install": library.missing if library else {},
                         "opened": opened,
                     }
                 )
@@ -174,6 +178,7 @@ def make_handler(
             tasks: dict[str, tuple[Callable[..., Any] | None, tuple[str, ...]]] = {
                 "/api/extract": (engine, ("text",)),
                 "/api/compare": (comparer, ("old", "new")),
+                "/api/dates": (timeline, ("text", "events", "start")),
                 "/api/read": (library.read if library else None, ("name", "data")),
             }
             run, names = tasks.get(self.path, (None, ()))
@@ -249,7 +254,7 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--text", type=Path, help="a contract as UTF-8 text, or a Word file with --live"
+        "--text", type=Path, help="a contract as UTF-8 text, or a Word or PDF file with --live"
     )
     parser.add_argument("--result", type=Path, help="its extraction/1 result")
     parser.add_argument("--engine", help="extractor to connect, as package.module:function")
@@ -267,6 +272,9 @@ def main() -> int:
         return 0
     engine = load_engine(args.engine) if args.engine else core_engine() if args.live else None
     comparer = core_comparer() if args.live else None
+    timeline = core_timeline() if args.live and not args.engine else None
+    if engine and timeline:
+        engine = with_timeline(engine, timeline)
     library = Library() if args.live else None
     if library and engine:
         engine = library.whole(engine)
@@ -281,7 +289,7 @@ def main() -> int:
     # Bound to this computer only: contracts are confidential.
     try:
         server = ThreadingHTTPServer(
-            ("127.0.0.1", args.port), make_handler(opened, engine, comparer, library)
+            ("127.0.0.1", args.port), make_handler(opened, engine, comparer, library, timeline)
         )
     except OSError as error:
         raise SystemExit(

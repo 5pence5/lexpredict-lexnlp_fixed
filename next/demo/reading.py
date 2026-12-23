@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import base64
 import importlib
+import importlib.util
+import threading
 from collections import Counter
 from collections.abc import Callable
 from pathlib import PurePath
@@ -11,7 +13,9 @@ from typing import Any
 
 CORE = "lexnext"  # The core's placeholder import name.
 # File ending: module and function. A reader that this copy lacks is not offered.
-READERS = {".docx": ("readers.word", "read_docx")}
+READERS = {".docx": ("readers.word", "read_docx"), ".pdf": ("readers.pdf", "read_pdf")}
+# What a reader needs besides the core, and how to get it.
+NEEDS = {".pdf": "pypdfium2"}
 KEPT = 20
 
 
@@ -28,13 +32,20 @@ class Library:
 
     def __init__(self) -> None:
         self.readers: dict[str, Callable[[bytes], Any]] = {}
+        self.missing: dict[str, str] = {}
         self._documents: dict[str, Any] = {}
+        # The server answers requests side by side, but PDFium is not made for that.
+        self._reading = threading.Lock()
         for ending, (module, function) in READERS.items():
             try:
                 found = importlib.import_module(f"{CORE}.{module}")
             except ModuleNotFoundError:
                 continue
-            self.readers[ending] = getattr(found, function)
+            part = NEEDS.get(ending)
+            if part and importlib.util.find_spec(part) is None:
+                self.missing[ending] = part
+            else:
+                self.readers[ending] = getattr(found, function)
 
     def read(self, name: str, data: str) -> dict[str, Any]:
         """Read a file sent as base64. Return its text and what the person should know."""
@@ -45,25 +56,56 @@ class Library:
 
     def open(self, name: str, data: bytes) -> dict[str, Any]:
         """Read the bytes of a file."""
-        reader = self.readers.get(PurePath(name).suffix.lower())
+        ending = PurePath(name).suffix.lower()
+        if part := self.missing.get(ending):
+            raise ReadError(f"To open {ending} files, run: python -m pip install {part}")
+        reader = self.readers.get(ending)
         if reader is None:
             raise ReadError("This kind of file cannot be read here.")
         try:
-            document = reader(data)
+            with self._reading:
+                document = reader(data)
         except Exception as error:
-            # The core's reading errors carry a plain message without contract text.
-            message = getattr(error, "message", None) if hasattr(error, "code") else None
-            text = str(message or f"it could not be opened ({type(error).__name__})")
+            text = reason(error)
             raise ReadError(f"This file was not read: {text.rstrip('.')}.") from error
+        if not document.text.strip():
+            raise ReadError(" ".join(["No text was found in this file.", *notes(document)]))
         self._documents[document.text] = document
         while len(self._documents) > KEPT:
             del self._documents[next(iter(self._documents))]
         # A reader ends every paragraph with one line break; plain text files use blank lines.
-        return {"text": document.text, "notes": notes(document), "lines": True}
+        return {
+            "text": document.text,
+            "notes": notes(document),
+            "lines": True,
+            "pages": pages(document),
+        }
 
     def whole(self, run: Callable[..., Any]) -> Callable[..., Any]:
         """Return ``run`` with each text replaced by its document, when there is one."""
         return lambda *texts: run(*(self._documents.get(text, text) for text in texts))
+
+
+def reason(error: Exception) -> str:
+    """Say why a file could not be read, without repeating anything from the file."""
+    name = type(error).__name__
+    if name == "PdfReadError":
+        if "password" in str(error).lower():
+            return "it needs a password. Save a copy without one and open that"
+        return "it is damaged or is not a PDF"
+    # The Word reader's errors carry a plain message without contract text.
+    message = getattr(error, "message", None) if hasattr(error, "code") else None
+    return str(message or f"it could not be opened ({name})")
+
+
+def pages(document: Any) -> list[list[int]]:
+    """Return where each page starts in the text, as [position, page number]."""
+    starts: dict[int, int] = {}
+    for origin in getattr(document, "origins", ()):
+        page = dict(origin.attributes).get("page")
+        if isinstance(page, int):
+            starts[page] = min(origin.start, starts.get(page, origin.start))
+    return sorted([start, page] for page, start in starts.items())
 
 
 def notes(document: Any) -> list[str]:

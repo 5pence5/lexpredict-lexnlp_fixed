@@ -14,8 +14,10 @@ import importlib
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from build_samples import SAMPLES, one_per_line
+from dates import core_timeline, with_timeline
 from explorer import core_comparer, edited, read_text
 from reading import CORE
 
@@ -31,8 +33,15 @@ def main() -> int:
     args = parser.parse_args()
     sys.path.insert(0, str(args.core.resolve()))
     core = importlib.import_module(CORE)
+
+    def extract(contract: Any) -> Any:
+        return core.extract(contract, locale="en")
+
+    timeline = core_timeline()
+    engine = with_timeline(extract, timeline) if timeline else extract
     for path in sorted(SAMPLES.glob("*/contract.txt")):
-        result = core.extract(read_text(path), locale="en").to_dict()
+        found_here = engine(read_text(path))
+        result = found_here if isinstance(found_here, dict) else found_here.to_dict()
         found = {e["provenance"]["extractor_id"]: e["provenance"] for e in result["extractions"]}
         supported = core.default_engine().supported()
         result["document"]["source_id"] = path.parent.name
