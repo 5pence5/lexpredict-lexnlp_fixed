@@ -43,7 +43,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.1.0",
+        version="1.2.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -96,7 +96,7 @@ def _core_value(quantity: Quantity) -> MoneyValue | PercentValue | NumberValue:
     if quantity.form == "money":
         return MoneyValue(quantity.value, quantity.currency)
     if quantity.form in {"percent", "bps"}:
-        return PercentValue(quantity.value.scaleb(2))
+        return PercentValue(quantity.percent)
     return NumberValue(quantity.value)
 
 

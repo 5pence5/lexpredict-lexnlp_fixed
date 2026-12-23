@@ -120,7 +120,7 @@ DANGLING = word_set(
 )
 PAID_TO = word_set("paid payable due owed owing granted issued made provided delivered")
 PAYING = word_set("payment payments receipt refund rate amount sum")
-NOT_VALUES = word_set("date day time term period anniversary")
+NOT_VALUES = word_set("date day time term period anniversary point")
 VALUE_WORDS = SHARED_WORDS | word_set(
     "tax taxes compensation wage wages bonus index margin threshold cap floor allowance credit "
     "settlement award benefit benefits advance advances savings surplus shortfall deficit"

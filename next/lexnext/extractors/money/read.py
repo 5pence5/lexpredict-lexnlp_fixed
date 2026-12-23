@@ -700,12 +700,23 @@ class Reader:
     def quantity_at(self, i: int, *, nested: bool = False) -> Mention | None:
         """Return the quantity starting exactly at token ``i``."""
         token = self.tokens[i]
+        if token.low == "[" and not nested:
+            return self._bracketed_percent(i)
         if token.kind == "punct" or (token.kind == "sym" and token.low in {"%", "¢", "‰"}):
             return None
         found = self._money_from_sign(i) or self._from_number(i, nested=nested)
         if found is None or nested:
             return found
         return self._join_bracketed(found)
+
+    def _bracketed_percent(self, i: int) -> Mention | None:
+        """Read "[0.50]%", a figure that is still to be agreed."""
+        if self.low(i + 2) != "]" or self.low(i + 3) not in {"%", "percent"}:
+            return None
+        number = self.number_at(i + 1)
+        if number is None or number.end != i + 2:
+            return None
+        return self._make(i, i + 4, "percent", number)
 
     def _make(
         self,
@@ -771,6 +782,11 @@ class Reader:
             and self.tokens[i].text not in _SYMBOLS
         ):
             # A currency name before a number is rare, and "dollars 5" is usually a table row.
+            return None
+        if self.low(j) == "[" and self._adjacent(j):
+            drafted = self.number_at(j + 1)  # "£[5,000]", still to be agreed
+            if drafted and not drafted.words and self.low(drafted.end) == "]":
+                return self._make(i, drafted.end + 1, "money", drafted, currency)
             return None
         blank = self.tokens[j].kind == "blank"
         spaced = 2 if currency.code in {"USD", "GBP"} else 1  # "$5 500 shares"

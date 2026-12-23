@@ -330,11 +330,17 @@ class FormulaReader:
                 k -= 1
         if k + 1 > end:
             return None
-        if self._dangles(k, low):
+        if self._dangles(k, low) or self._is_broken_line(k, sentence):
             return None
         if self.low(k) in {",", "and"} and k > low:
             self._note(k + 1, "left_side_may_be_longer")
         return k + 1
+
+    def _is_broken_line(self, k: int, sentence: int) -> bool:
+        """Tell whether the phrase began on the line before: "at Final", then "Point less 5%"."""
+        if k < 5 or self.tokens[k].sentence == sentence or self.tokens[k].kind == "punct":
+            return False
+        return self.tokens[k - 5].sentence == self.tokens[k].sentence  # too long for a heading
 
     def _dangles(self, k: int, low: int) -> bool:
         """Tell whether the noun after token ``k`` is only the end of a longer one.
@@ -953,7 +959,9 @@ class FormulaReader:
 
     def _comparison(self, i: int) -> tuple[str, int] | None:
         """Read "greater of", "lower rate of": the kind and the position of the first member."""
-        word = self.low(i)
+        word, following = self.low(i), self.low(i + 1)
+        if word == "lessor" and following == "of" and self._list_follows(i + 2):
+            return "min", i + 2 + (self.low(i + 2) == ":")  # a common slip for "lesser"
         if word not in SIDES:
             return None
         k = i + 1 + (self.low(i + 1) in FIGURE_WORDS)
@@ -979,7 +987,7 @@ class FormulaReader:
             "remainder",
             "average",
         }:
-            return word, i + 2
+            return word, i + 2 + (self.low(i + 2) == ":")
         if word == "aggregate" and following == "of" and self._adds_up(i + 2):
             return "sum", i + 2
         if word == "excess" and self.says(i + 1, ",", "if", "any", ",", "of"):

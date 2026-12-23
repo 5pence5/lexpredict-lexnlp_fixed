@@ -47,6 +47,8 @@ __all__ = [
 ]
 
 CONTEXT = Context(prec=60)
+_EIGHTH = Decimal("1e-8")
+_MOST_DIGITS = 50
 _PER_YEAR = {
     "year": Decimal(1),
     "half-year": Decimal(2),
@@ -107,7 +109,7 @@ class Quantity:
 
     def __str__(self) -> str:
         if self.form in _RATE_FORMS:
-            shown = f"{_plain(round(self.percent, 8))}%"
+            shown = f"{_plain(_rounded(self.percent))}%"
         elif self.form == "ratio":
             shown = f"{_plain(self.value)} to 1"
         elif self.form == "multiple":
@@ -125,6 +127,11 @@ def _amount(value: Decimal) -> str:
         tail = tail.rstrip("0")
         tail = tail.ljust(2, "0") if tail else ""
     return f"{whole}.{tail}" if tail else whole
+
+
+def _rounded(value: Decimal) -> Decimal:
+    """Drop digits past the eighth decimal, unless the number is too long to have any."""
+    return value if value.adjusted() > _MOST_DIGITS else value.quantize(_EIGHTH, context=CONTEXT)
 
 
 def _plain(value: Decimal) -> str:

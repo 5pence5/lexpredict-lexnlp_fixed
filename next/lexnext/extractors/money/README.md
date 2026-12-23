@@ -56,7 +56,7 @@ Values are `Decimal`. Unlike things are refused rather than guessed: two currenc
 - English only.
 - Calculations that run over several sentences, or are set out in tables, are not joined into one.
 - Formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
-- The purpose is right about three times in four. Check it before relying on it.
+- The purpose is right about three times in four. Check it before relying on it. The probability given with it tracks agreement with AI labels to within about 6 points on average, but it is too sure between 80% and 90%.
 
 ## How well it works
 

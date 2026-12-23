@@ -270,3 +270,35 @@ def test_british_per_cent_with_a_full_stop() -> None:
 )
 def test_a_trigger_is_not_a_floor(text: str, trigger: bool) -> None:
     assert analyse(text).terms[0].is_trigger is trigger
+
+
+def test_very_long_figures_are_shown_exactly() -> None:
+    assert str(only(f"It is {'9' * 28}%.")).endswith(f"{'9' * 28}%")
+    assert str(only(f"It is {'9' * 40}%.")).endswith(f"{'9' * 40}%")
+
+
+def test_figures_still_to_be_agreed() -> None:
+    assert to_text(only("The fee is £[5,000] per month.").formula) == "GBP 5,000 per month"
+    assert to_text(only("The fee is [0.50]% of the Price.").formula) == "0.5% × [Price]"
+
+
+def test_lessor_written_for_lesser() -> None:
+    term = only("Liability is limited to the lessor of (i) the Fees or (ii) $5.")
+    assert to_text(term.formula) == "min([Fees], USD 5)"
+    assert to_text(only("The lessor of the Premises shall pay $5.").formula) == "USD 5"
+
+
+def test_a_list_after_a_colon() -> None:
+    term = only("It is the product of: (i) the price per share, and (ii) the number of shares.")
+    assert to_text(term.formula) == "[price per share] × [number of shares]"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The sum is the exposure of the Seller at Review Point less any Amounts paid.",
+        "The sum is the total exposure at Final\n\nReview less any Amounts paid.",
+    ],
+)
+def test_half_a_phrase_makes_no_formula(text: str) -> None:
+    assert analyse(text).terms == ()
