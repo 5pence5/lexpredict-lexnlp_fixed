@@ -315,11 +315,14 @@ jobs:
           restore-keys: |
             nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "11"
+      # NLTK refuses to run a Java that other users could replace. setup-java
+      # installs below /opt, which is world-writable on these runners, so use the
+      # Java 11 that the runner image ships in a root-owned folder.
+      - name: Use the runner's Java 11
+        run: |
+          ls -ld /usr/lib/jvm "${JAVA_HOME_11_X64}"
+          echo "JAVA_HOME=${JAVA_HOME_11_X64}" >> "${GITHUB_ENV}"
+          echo "${JAVA_HOME_11_X64}/bin" >> "${GITHUB_PATH}"
 
       - name: Install dependencies
         run: |
