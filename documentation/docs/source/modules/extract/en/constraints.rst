@@ -46,7 +46,14 @@ of constraint statements from text.  Statements that are covered by default in t
  * prior to
  * highest
  * least
- * smallest among
+ * fewer than
+ * not exceed
+ * not exceeding
+ * not before
+ * not after
+ * not prior to
+
+A negation in front of a comparison belongs to the phrase: "not less than", "in no event be more than".
 
 The full list of current unit test cases can be found here:
 https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/extract/en/tests/test_constraints
@@ -64,12 +71,12 @@ Example ::
     >>> import lexnlp.extract.en.constraints
     >>> text = "This will occur at most three times."
     >>> print(list(lexnlp.extract.en.constraints.get_constraints(text)))
-    [('at most', 'this will occur', '')]
+    [('at most', 'this will occur', 'three times.')]
 
-    >>> import lexnlp.extract.en.conditions
+    >>> import lexnlp.extract.en.constraints
     >>> text = "The rate shall be no less than 50 bps."
     >>> print(list(lexnlp.extract.en.constraints.get_constraints(text)))
-    [('no less than', 'the rate shall be', '')]
+    [('no less than', 'the rate shall be', '50 bps.')]
 
 
 The limit of a constraint
@@ -122,5 +129,4 @@ demonstrates a simple addition of a new phrase::
 
     >>> # Run the `get_constraints` method again to test
     >>> print(list(lexnlp.extract.en.constraints.get_constraints(text)))
-    [('smallest among', 'the applicable rate shall be the', '')]
-
+    [('smallest among', 'the applicable rate shall be the', 'thing a and thing b at time t.')]

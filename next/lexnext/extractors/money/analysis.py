@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from bisect import bisect_left
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import localcontext
 
@@ -149,20 +149,34 @@ class MoneyAnalysis:
         return inner.evaluate(inputs, fx=fx, definitions=self.definitions)
 
 
+type PurposeReader = Callable[[str, Sequence[tuple[int, int]]], Sequence[tuple[str, float]]]
+"""Takes a text and the places of amounts, and gives a purpose and its probability for each."""
+
 _QUOTES = frozenset({'"', "“", "”", "‘", "’", "'"})
 
 
-def analyse(text: str, *, dollar: str = "USD") -> MoneyAnalysis:
-    """Read one document. ``dollar`` is what a bare "$" means unless the text says otherwise."""
+def analyse(
+    text: str,
+    *,
+    dollar: str = "USD",
+    dollar_basis: str = "assumed",
+    purposes: PurposeReader | None = None,
+) -> MoneyAnalysis:
+    """Read one document. ``dollar`` is what a bare "$" means unless the text says otherwise,
+    and ``dollar_basis`` is what the finds then give as ``currency_basis``.
+
+    ``purposes`` says what amounts are for in place of the built-in model, for example a
+    :class:`~lexnext.extractors.money.encoder.PurposeEncoder`.
+    """
     with localcontext(CONTEXT):
-        return _analyse(text, dollar)
+        return _analyse(Reader(text, dollar=dollar, dollar_basis=dollar_basis), purposes)
 
 
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
 
 
-def _analyse(text: str, dollar: str) -> MoneyAnalysis:
-    reader = Reader(text, dollar=dollar)
+def _analyse(reader: Reader, purposes: PurposeReader | None) -> MoneyAnalysis:
+    text = reader.text
     mentions = tuple(reader.mentions())
     grammar = FormulaReader(reader, mentions)
     formulas = grammar.formulas()
@@ -178,6 +192,8 @@ def _analyse(text: str, dollar: str) -> MoneyAnalysis:
     for m in mentions:
         if m.first not in used:
             terms.append(_term(reader, meaning, _plain(reader, grammar, m), (m,)))
+    if purposes:
+        _ask(text, purposes, terms)
     _add_caps(reader, LiabilityReader(reader, mentions, grammar, formulas), terms)
     for first, last, rate in statutory_interest(reader):
         start, end = reader.tokens[first].start, reader.tokens[last - 1].end
@@ -190,6 +206,20 @@ def _analyse(text: str, dollar: str) -> MoneyAnalysis:
         for f in ScheduleReader(reader, mentions, grammar, formulas).schedules()
     )
     return MoneyAnalysis(text, mentions, tuple(terms), schedules)
+
+
+def _ask(text: str, purposes: PurposeReader, terms: list[FoundTerm]) -> None:
+    """Replace what the built-in model says about each amount."""
+    asked = [k for k, term in enumerate(terms) if term.mentions]
+    places = [(terms[k].mentions[0].start, terms[k].mentions[0].end) for k in asked]
+    for k, (label, probability) in zip(asked, purposes(text, places), strict=True):
+        old = terms[k]
+        terms[k] = replace(
+            old,
+            term=replace(old.term, purpose=label),
+            purpose_words=old.purpose_words if label == old.term.purpose else None,
+            purpose_probability=probability,
+        )
 
 
 def _add_caps(reader: Reader, caps: LiabilityReader, terms: list[FoundTerm]) -> None:

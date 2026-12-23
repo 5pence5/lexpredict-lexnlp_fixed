@@ -35,10 +35,10 @@ def safe_failure(func):
             if isinstance(res, types.GeneratorType):
                 try:
                     yield from func(*args, **kwargs)
-                except:
+                except Exception:
                     if raise_exc:
                         raise
-        except:
+        except Exception:
             if raise_exc:
                 raise
             return None

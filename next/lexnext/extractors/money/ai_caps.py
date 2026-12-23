@@ -136,7 +136,7 @@ class WithModelCaps:
             if candidate.kind == "payment.cap":
                 known.append((candidate.start, candidate.end))
             yield candidate
-        dollar = dollar_for(context.locale, view.text)
+        dollar, _ = dollar_for(context.locale, view.text)
         for item in self._reader.read(view.text, dollar=dollar):
             if any(start < item.end and item.start < end for start, end in known):
                 continue

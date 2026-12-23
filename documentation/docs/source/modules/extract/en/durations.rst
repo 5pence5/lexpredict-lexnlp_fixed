@@ -5,10 +5,12 @@
 ========================================================
 
 The :mod:`lexnlp.extract.en.durations` module contains methods that allow for the extraction
-of durations from text.  Statements that are covered by default in this module include:
+of durations from text.  Durations that are covered by default in this module include:
 
- * after
- * smallest among
+ * nine (9) months
+ * 5 years and 6 months
+ * 48 hours
+ * 10 business days
 
 The full list of current unit test cases can be found here:
 https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/extract/en/tests/test_durations
@@ -17,8 +19,8 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 .. currentmodule:: lexnlp.extract.en.durations
 
 
-Extracting constraints
-----------------------
+Extracting durations
+--------------------
 .. autofunction:: get_durations
 
 Example ::
@@ -26,12 +28,19 @@ Example ::
     >>> import lexnlp.extract.en.durations
     >>> text = "This Agreement shall terminate in nine (9) months."
     >>> print(list(lexnlp.extract.en.durations.get_durations(text)))
-    [('month', 9.0, 270.0)]
+    [('month', Decimal('9.0'), Decimal('270.0'))]
 
     >>> import lexnlp.extract.en.durations
     >>> text = "The period shall not exceed a dozen seconds."
     >>> print(list(lexnlp.extract.en.durations.get_durations(text)))
-    [('second', 12, 0.0001388888888888889)]
+    [('second', Decimal('12.0'), Decimal('0.0001'))]
+
+The results are the unit, the amount and the number of days. A month counts as 30 days and a year as
+365. The days are rounded to four decimal places. Parts of one duration are added up ::
+
+    >>> text = "The term is 5 years and 6 months."
+    >>> print(list(lexnlp.extract.en.durations.get_durations(text)))
+    [('day', Decimal('2005.0'), Decimal('2005.0'))]
 
 Business, working, banking and trading days have their own type. Five of them count as a week, and
 public holidays are not counted ::
@@ -42,15 +51,14 @@ public holidays are not counted ::
 
 Customizing duration statement extraction
 -----------------------------------------
-Duration statement extraction can be customized.  There are three key module
-variables that store the default configuration:
+Duration statement extraction can be customized.  Three attributes of the class
+`EnDurationParser` store the configuration:
 
- * `DURATION_MAP`: This `List` stores the "trigger" phrases that are used to identify constraint statements.  They are typically adverbial or prepositional phrases.
+ * `DURATION_MAP`: This `Dictionary` stores the units and the number of days in each.
  * `DURATION_PTN`: This `String` stores the regular expression pattern that drives matching in this module.
+ * `DURATION_PTN_RE`: The compiled pattern.
 
-The default behavior of this module can be customized by overriding the value of `DURATION_PTN_RE`
-with a new regular expression created as the code below demonstrates.  The example below
-demonstrates a simple addition of a new phrase::
+The example below demonstrates a simple addition of a new unit::
 
     >>> # Out of the box behavior
     >>> import lexnlp.extract.en.durations
@@ -59,22 +67,15 @@ demonstrates a simple addition of a new phrase::
     []
 
     >>> # Customize the durations
+    >>> from fractions import Fraction
     >>> import regex as re
-    >>> import lexnlp.extract.en.amounts
-    >>> lexnlp.extract.en.durations.DURATION_MAP["fortnight"] = 14
-    >>> lexnlp.extract.en.durations.DURATION_PTN = r"""
-    (({num_ptn})
-    (?:\s*(?:calendar|business|actual))?[\s-]*
-    ({duration_list})s?)(?:\W|$)
-    """.format(
-        num_ptn=lexnlp.extract.en.amounts.NUM_PTN,
-        duration_list='|'.join(lexnlp.extract.en.durations.DURATION_MAP)
-    )
-    >>> lexnlp.extract.en.durations.DURATION_PTN_RE = re.compile(lexnlp.extract.en.durations.DURATION_PTN,
-    re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
+    >>> parser = lexnlp.extract.en.durations.EnDurationParser
+    >>> parser.DURATION_MAP["fortnight"] = Fraction(14)
+    >>> parser.DURATION_PTN = parser.DURATION_PTN.replace("(?P<unit>", "(?P<unit>fortnight|")
+    >>> parser.DURATION_PTN_RE = re.compile(
+    ...     parser.DURATION_PTN,
+    ...     re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
     >>> # Run the `get_durations` method again to test
     >>> print(list(lexnlp.extract.en.durations.get_durations(text)))
-    [('fortnight', 2, 28)]
-
-
+    [('fortnight', Decimal('2.0'), Decimal('28.0'))]

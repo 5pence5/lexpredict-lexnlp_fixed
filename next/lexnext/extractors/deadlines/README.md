@@ -22,9 +22,9 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 | `period.lookback` | "fees paid in the 12 months before the claim": it measures something and is not a deadline |
 | `period.event` | "during the Term", "until the Closing", "upon completion of the works": a time tied to an event with no amount. It is no deadline and `timeline` leaves it out. The value is an `EventPeriod` with `relation` `during`, `until`, `from`, `after` or `upon` |
 | `duration` | "thirty (30) days", "six to nine months", "1 year and 6 months" |
-| `recurrence` | "each calendar quarter", "the first day of each month", "twice a year" |
-| `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021". The date a contract is made "as of" counts as effective, and so does "shall commence on 1 May 2020" when the contract gives no date of its own |
-| `date.agreement` | The date a contract gives for itself without a word on its effect: "THIS DEED is made on 17 December 2004", "Dated 10 June 2009". A date in the heading, or beside "Executed this" at the end when the start has none, counts too. `timeline` uses it for "the date hereof" |
+| `recurrence` | "each calendar quarter", "the first day of each month", "twice a year". In "the annual funding agreement" the word only describes something and the attribute `role` is `name` |
+| `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021". The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
+| `date.agreement` | The day the contract is made or dated: "THIS DEED is made on 17 December 2004", "entered into as of June 2, 2009". The attribute `effective` is true when it also starts that day. A date in the heading, or beside "Executed this" at the end when the start has none, counts too. `timeline` uses it for "the date hereof" |
 | `calendar.business_day` | the contract's definition of Business Day, matched to a holiday calendar |
 | `calendar.roll` | "if it is not a Business Day, the next Business Day" |
 
@@ -64,6 +64,38 @@ for entry in timeline(contract, {"receipt of the invoice": date(2026, 5, 1)}):
 Built-in calendars: `US-FEDERAL`, `US-FED`, `US-NYSE`, `US-NY`, `GB-ENG`, `GB-SCT`, `GB-NIR`, `EU-TARGET`, `CA-ON`, `DE` and `WEEKENDS`. `joint` combines them, and `from_dates` or `from_holidays_package` adds others. They are checked for 1995 to 2040, and a date outside those years carries a note.
 
 **This is arithmetic, not legal advice.** Courts, statutes and the rest of the contract can change how time is counted.
+
+### With a trained model
+
+`finds.read_finds(text, finds)` takes time limits that a model has marked in the text and returns the results above. The model says where the time limit and its event are; the amount, the direction and the limit are still read from the words by the rules. No model comes with this package, and none is needed for `extract`.
+
+### The contract's own date, with a local model
+
+A contract holds many dates, and rules often cannot tell which one is its own. `read_contract_date` lets a language model choose. The rules find the dates near the start and the end, and the model answers with a number from that list, or none. So the date always stands in the text.
+
+```python
+from lexnext.ai import Ollama
+from lexnext.extractors.deadlines.ai_date import read_contract_date
+
+found = read_contract_date(text, model=Ollama("gemma4:e4b"))
+if found:
+    print(found.value, found.role, text[found.start : found.end])  # role: "made" or "starts"
+```
+
+`date_request(text)` shows what would be sent. Nothing runs unless you call this, and a model on another machine must be named first (see [`lexnext.ai`](../../ai/README.md)).
+
+Measured with Gemma 4 E4B (4-bit, llama.cpp) on contracts from six countries. The labels were made by AI and no person has checked them, so this is agreement, not accuracy. "Rules" take the first `date.effective` of this package, or else the first date in the opening 1,500 characters, which did better than `date.effective` alone.
+
+| | Has a date: right | Wrong | Missed | Has none: rightly none | Date given anyway |
+|---|--:|--:|--:|--:|--:|
+| 35 contracts not used for the prompt: rules | 12 of 18 | 3 | 3 | 15 of 17 | 2 |
+| The same: model | **15** | 0 | 3 | 15 | 2 |
+| 35 kept back, scored once: rules | 9 of 17 | 7 | 1 | 13 of 18 | 5 |
+| The same: model | **13** | 1 | 3 | 15 | 3 |
+
+The gain is mostly in fewer wrong dates. The model's one "wrong" date is the right day written in another place. It took 5 to 6 seconds a contract on four processor cores and up to 8 GB of memory.
+
+A date with a blank ("this __ day of May 2021") is not in the list when it has no year, and only the first 6,000 and last 2,500 characters are read.
 
 ## How good it is
 

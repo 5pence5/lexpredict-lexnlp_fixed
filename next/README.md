@@ -7,7 +7,7 @@ This is the MIT core of LexNLP 3.0. It shares no code with the AGPL package in t
 ```python
 from lexnext import extract
 
-result = extract(text, locale="en-GB", kinds=["money", "date"])
+result = extract(text)
 for e in result:
     print(e.kind, e.value, e.start, e.end, e.confidence)
 ```
@@ -19,10 +19,15 @@ for e in result:
 - **Repeatable.** The same text and versions give the same results and ids.
 - **No dependencies** outside the standard library.
 
+Or without Python: `lexnext contract.docx`.
+
+Start with the [quick start](docs/README.md).
+
 The core finds nothing by itself. Extractors, law packs and file readers plug in: see [CONTRIBUTING.md](CONTRIBUTING.md) and [KINDS.md](KINDS.md).
 
 ## Many documents
 
+<!-- no-run: starts processes -->
 ```python
 from lexnext import extract_many
 

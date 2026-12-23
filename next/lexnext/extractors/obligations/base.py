@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Small steps over tokens that every reading step uses."""
 
 from __future__ import annotations
@@ -9,6 +10,19 @@ from .people import People, is_adverb
 from .phrases import CLOSED, cue_at, date_comma
 from .records import Draft
 from .tokens import Token, tokenize
+
+LIST_OPENERS = lx.word_set("""
+    either during whether without save except at in other within on upon
+""")
+PLAIN_VERBS = lx.word_set("""
+    pay give enter submit provide deliver notify furnish return repay refund make perform
+    commence supply appoint prepare obtain
+""")
+"""Verbs that are seldom nouns, or that an article follows when they are verbs."""
+
+
+FORCES = lx.MODALS | lx.PROMISE_VERBS
+"""Words that can bind someone."""
 
 
 class TextReader:
@@ -25,7 +39,7 @@ class TextReader:
         return self.toks[i].low if 0 <= i < len(self.toks) else ""
 
     def _comma_close(self, k: int, b: int) -> int | None:
-        depth = 0
+        depth, first = 0, None
         for j in range(k, min(b, k + 70)):
             t = self.toks[j]
             if t.text == "(":
@@ -33,9 +47,11 @@ class TextReader:
             elif t.text == ")":
                 depth -= 1
             elif depth <= 0 and t.text in ";.":
-                return None
+                return first
             elif depth <= 0 and self._comma(j):
                 n = self._low(j + 1)
+                if first is None and n in ("either", "at", "during", "whether"):
+                    first = j  # a second inserted phrase: "not, without consent, at any time use"
                 if n == "to" and self._low(j + 2) not in lx.DETERMINERS | {"the"}:
                     return j
                 if (
@@ -82,6 +98,18 @@ class TextReader:
                 return j
         return None
 
+    def _far_verb(self, k: int, b: int) -> int | None:
+        """Find the verb after a long phrase: "upon request by the State at any time enter into"."""
+        before_noun = lx.DETERMINERS | lx.PREPOSITIONS | lx.CONJ | {"written", "prior", "such"}
+        for j in range(k + 2, min(b - 1, k + 30)):
+            t = self.toks[j]
+            if t.text in ".;:,—" or t.label or t.low in lx.MODALS | lx.RELATIVES:
+                return None
+            object_follows = self._starts_np(j + 1) or self._low(j + 1) in ("to", "into")
+            if t.low in PLAIN_VERBS and object_follows and self._low(j - 1) not in before_noun:
+                return j
+        return None
+
     def _skip(self, k: int, b: int, mid: list[tuple[int, int]], plain: bool = False) -> int:
         """Pass over adverbs and inserted phrases between a modal and its verb."""
         while k < b:
@@ -114,10 +142,18 @@ class TextReader:
                 )
             ):
                 k += 1
+            elif t.low in LIST_OPENERS and not plain and (e := self._list_after(k, b)):
+                mid.append((k, e))  # "shall not, either during the Term or later: (a) use"
+                k = e
             elif t.text == ",":
                 e = self._comma_close(k + 1, b)
                 if e is None:
-                    break
+                    e = self._list_after(k, b)
+                    if e is None:
+                        break
+                    mid.append((k + 1, e))
+                    k = e
+                    continue
                 mid.append((k + 1, e))
                 k = e + 1
             elif t.text == "(":
@@ -159,7 +195,7 @@ class TextReader:
                     "by",
                     "under",
                 )
-                and (e := self._phrase_before_verb(k, b))
+                and (e := self._phrase_before_verb(k, b) or self._far_verb(k, b))
             ):
                 mid.append((k, e))
                 k = e
@@ -173,6 +209,34 @@ class TextReader:
             else:
                 break
         return k
+
+    def _others_too(self, k: int, b: int) -> int | None:
+        """Find the end of "and shall procure that its agents shall not" after "shall not"."""
+        if self._low(k - 1) != "not":
+            return None
+        k += self._low(k) == ","
+        if self._low(k) not in ("and", "or"):
+            return None
+        near = range(k + 1, min(b, k + 7))
+        verb = next((j for j in near if self._low(j) in ("procure", "ensure", "cause")), None)
+        if verb is None or not any(self._low(j) in FORCES for j in range(k + 1, verb)):
+            return None
+        for j in range(verb + 1, min(b - 1, verb + 30)):
+            if self.toks[j].text in ".;:":
+                return None
+            if self._low(j) == "not" and self._low(j - 1) in FORCES | {"do", "does"}:
+                e = j + 1
+                return e + (self._low(e) == "," and self._low(e + 1) in lx.ACTION_VERBS)
+        return None
+
+    def _list_after(self, k: int, b: int) -> int | None:
+        """Return where the colon before a labelled list is, if no clause ends before it."""
+        for j in range(k + 1, min(b - 1, k + 25)):
+            if self.toks[j].text in ".;" or self.toks[j].low in lx.MODALS:
+                return None
+            if self.toks[j].text in (":", "—"):
+                return j if self.toks[j + 1].label else None
+        return None
 
     def _comma(self, k: int) -> bool:
         """Return whether this is a comma outside a date, unlike the one in "May 1, 2026"."""
@@ -244,7 +308,7 @@ class TextReader:
         toks = self.toks
         while (
             b - 1 > a
-            and (toks[b - 1].text in ",;:.—–-" or toks[b - 1].low in ("and", "or", "but"))  # noqa: RUF001
+            and (toks[b - 1].text in ",;:.—–-" or toks[b - 1].low in ("and", "or", "but"))
             and not (toks[b - 1].text == "." and toks[b - 2].low in lx.ABBREVIATIONS)
         ):
             b -= 1
@@ -254,7 +318,7 @@ class TextReader:
             and not any(t.text in '"“' for t in toks[a : b - 1])
         ):
             return self._span(a, b - 1)  # the quotation opened before this span
-        while a < b - 1 and toks[a].text in ",;:.—–-":  # noqa: RUF001
+        while a < b - 1 and toks[a].text in ",;:.—–-":
             a += 1
         opened = sum((t.text == "(") - (t.text == ")") for t in toks[a:b])
         if opened < 0 and toks[b - 1].text == ")":

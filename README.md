@@ -1,4 +1,4 @@
-[![CI](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml/badge.svg)](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml) [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](https://github.com/cicero-im/lexpredict-lexnlp) [![Docs](https://readthedocs.org/projects/lexpredict-lexnlp/badge/?version=latest)](https://lexpredict-lexnlp.readthedocs.io/en/latest/)
+[![CI](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml/badge.svg)](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](https://github.com/cicero-im/lexpredict-lexnlp) [![Docs](https://readthedocs.org/projects/lexpredict-lexnlp/badge/?version=latest)](https://lexpredict-lexnlp.readthedocs.io/en/latest/)
 
 # LexNLP by LexPredict
 ## Information retrieval and extraction for real, unstructured legal text
@@ -8,25 +8,25 @@ and other material.
 * Segmentation and tokenization, such as
     * A sentence parser that is aware of common legal abbreviations like LLC. or F.3d.
     * Pre-trained segmentation models for legal concepts such as pages or sections.
-* Pre-trained word embedding and topic models, broadly and for specific practice areas
-* Pre-trained classifiers that tell whether a document is a contract, and which type
+ * Pre-trained classifiers that tell whether a document is a contract, and which type
 * Broad range of fact extraction, such as:
     * Monetary amounts, non-monetary amounts, percentages, ratios
     * Conditional statements and constraints, like "less than" or "later than"
-    * Dates, recurring dates, and durations
+    * Dates and durations
+    * Companies, persons, and places
     * Courts, regulations, and citations
+* Extractors for English, German, Spanish, and Portuguese. English has the most.
 * Lossless document segmentation: a hierarchy whose leaves concatenate back to
-  the source byte for byte, with deterministic chunking and embedding payloads
+  the source character for character, with deterministic chunking and embedding payloads
+* Classifiers that tell whether a document is a contract, and of which type
 * Tools for building new clustering and classification methods
-* Thousands of unit tests from real legal documents, at 100% statement coverage
 
 ![Logo](https://s3.amazonaws.com/lexpredict.com-marketing/graphics/lexpredict_lexnlp_logo_horizontal_1.png)
 
 # Information
 * ContraxSuite: https://contraxsuite.com/
 * LexPredict: https://lexpredict.com/
-* Official Website: https://lexnlp.com/
-* Documentation: http://lexpredict-lexnlp.readthedocs.io/en/latest/ (in progress)
+* Documentation: https://lexpredict-lexnlp.readthedocs.io/en/latest/
 * Contact: support@contraxsuite.com
 
 ## Structure
@@ -35,19 +35,35 @@ and other material.
 * ContraxSuite pre-trained models and "knowledge sets": https://github.com/LexPredict/lexpredict-legal-dictionary
 * ContraxSuite agreement samples: https://github.com/LexPredict/lexpredict-contraxsuite-samples
 * ContraxSuite deployment automation: https://github.com/LexPredict/lexpredict-contraxsuite-deploy
+
 Please note that ContraxSuite installations generally require trained models or knowledge sets for usage.
 
 ## Licensing
 LexNLP is available under a dual-licensing model.  By default, this library can be used under AGPLv3 terms as detailed
 in the repository LICENSE file; however, organizations can request a release from the AGPL terms or a non-GPL
-evaluation license
-by contacting ContraxSuite Licensing at <<license@contraxsuite.com>>.
+evaluation license by contacting ContraxSuite Licensing at <license@contraxsuite.com>.
 
-## Requirements
-* Python 3.13 (minimum; supported range `>=3.13,<3.15` is declared in `pyproject.toml`)
-* `uv`
+## Installing
+LexNLP needs Python 3.13 or 3.14.
 
-## Quick Setup (uv + pyproject)
+```bash
+pip install lexnlp
+python -m nltk.downloader punkt_tab averaged_perceptron_tagger_eng maxent_ne_chunker_tab words wordnet
+```
+
+The second line downloads the NLTK data that many extractors use. It is needed once.
+
+```python
+from lexnlp.extract.en.money import get_money_list
+
+print(get_money_list("The price is $1,500,000.00"))  # [(Decimal('1500000.00'), 'USD')]
+```
+
+`README.rst` has more examples.
+
+## Setup for development
+This needs [`uv`](https://docs.astral.sh/uv/).
+
 ```bash
 cd /path/to/LexNLP
 uv python install 3.13
@@ -58,33 +74,32 @@ uv pip install --python .venv/bin/python -e ".[dev,test]"
 
 ## Optional dependency extras
 
-| Extra | Pin | Powers |
+| Extra | Installs | Used for |
 | --- | --- | --- |
-| `[arrow]` | `pyarrow>=17` | `read_csv_arrow`, PyArrow-backed extraction DataFrames |
-| `[audit]` | `pip-audit>=2.7` | The dependency-vulnerability audit run in CI |
-| `[docs]` | `sphinx`, `sphinx-rtd-theme` | Building the documentation (the CI build treats warnings as fatal) |
-| `[hub]` | `huggingface_hub>=0.25` | `lexnlp.ml.catalog.hub` HF Hub mirror downloads |
-| `[ner]` | `spacy>=3.7` | Optional spaCy backend for `lexnlp.extract.ner` (default backend is NLTK; see below) |
-| `[gliner]` | `gliner2[local]>=2.2` | Optional GLiNER2.5 model for organisations and people, `lexnlp.extract.ner.gliner_backend` (see below) |
-| `[tika]` | `tika>=2.6.0` | Apache Tika document-parsing helpers |
-| `[stanford]` | _(empty)_ | Hooks for callers that ship their own Stanford CoreNLP jars |
+| `[arrow]` | `pyarrow>=17` | `read_csv_arrow` and data frames with PyArrow types |
+| `[gliner]` | `gliner2[local]>=2.2,<3` | `lexnlp.extract.ner.gliner_backend` (see below). Also installs PyTorch |
+| `[hub]` | `huggingface_hub>=0.25` | `lexnlp.ml.catalog.hub`, downloads from the Hugging Face Hub |
+| `[ner]` | `spacy>=3.7` | The spaCy backend of `lexnlp.extract.ner` (see below) |
+| `[tika]` | `tika>=2.6.0` | The Apache Tika client. LexNLP itself does not call it |
+| `[stanford]` | nothing | Kept for compatibility. Stanford NLP has to be downloaded separately, for example with `scripts/bootstrap_assets.py --stanford` |
+| `[audit]` | `pip-audit>=2.7` | The dependency audit in CI |
+| `[dev]`, `[test]` | `pytest`, `ruff` and others | Work on LexNLP |
+| `[docs]` | `sphinx`, `sphinx-rtd-theme` | Building the documentation |
 
-Install one or more via e.g. `uv pip install -e ".[ner,arrow]"`. None
-of them are required for the rule-based extractors — install only what
-your project actually uses.
+Install one or more with, for example, `pip install "lexnlp[ner,arrow]"`. The extractors need none of them.
 
 ## Build system
-The project now uses Astral's native [`uv_build`](https://docs.astral.sh/uv/concepts/build-backends/#uv-build) backend — the `[build-system]` in `pyproject.toml` declares `requires = ["uv_build>=0.9,<0.10"]` and `build-backend = "uv_build"`. This drops setuptools/wheel from the build toolchain and keeps the build, resolve and lint toolchain in a single vendor. Build with:
+The project uses Astral's [`uv_build`](https://docs.astral.sh/uv/concepts/build-backend/) backend.
 
 ```bash
 uv build           # sdist + wheel
 uv build --wheel   # wheel only
 ```
 
-## New in this branch: `lexnlp.nlp.en.segments` (lossless segmentation)
+## Lossless segmentation: `lexnlp.nlp.en.segments`
 
 A document hierarchy that accounts for every character of the source. The leaves
-concatenate back to the input byte for byte, and the tree carries exact spans, so
+concatenate back to the input character for character, and the tree carries exact spans, so
 a chunk can always be traced to the text it came from.
 
 ```python
@@ -96,23 +111,23 @@ from lexnlp.nlp.en.segments import (
 )
 
 # Parse a document into a hierarchy with exact source spans:
-hierarchy = segment_document(text, profile=StructureProfile.CONSERVATIVE)
-assert hierarchy.reconstruct() == text          # lossless, byte for byte
+hierarchy = segment_document(text, structure_profile=StructureProfile.CONSERVATIVE)
+assert hierarchy.reconstruct() == text          # lossless
 
 for segment in hierarchy.segments():
     print(segment.level, segment.kind.value, segment.label, segment.start, segment.end)
 
-# Chunk it under a strict character budget, preserving structure:
+# Chunk it under a strict character budget. This policy keeps sections and clauses apart:
 chunks = list(
     chunk_document(
         text,
         max_chars=1000,
         overlap_chars=100,
-        container_policy=ContainerPolicy.STRUCTURE_PRESERVING,
+        container_policy=ContainerPolicy.PRESERVE,
     )
 )
 for chunk in chunks:
-    print(chunk.identity, chunk.provenance.content_start, chunk.provenance.content_end)
+    print(chunk.start, chunk.end, chunk.provenance.section_labels)
 ```
 
 Chunking also accepts an explicit token counter, so the budget can be enforced
@@ -126,7 +141,8 @@ chunks = list(
         text,
         max_tokens=512,
         token_counter=my_tokeniser.count,
-        token_counter_policy=TokenCounterPolicy.EXACT,
+        token_counter_id="my-tokeniser@1.0",
+        token_counter_policy=TokenCounterPolicy.ARBITRARY,
     )
 )
 ```
@@ -135,7 +151,7 @@ Sentence boundaries are pluggable. The Segment Any Text adapter is opt-in,
 caller-owned, and imports nothing on its own — you construct and pin the model:
 
 ```python
-from lexnlp.nlp.en.segments import SaTSentenceSegmenter
+from lexnlp.nlp.en.segments import SaTSentenceSegmenter, segment_document
 
 segmenter = SaTSentenceSegmenter(model=my_sat_model, backend_id="sat-3l-sm@1.0")
 hierarchy = segment_document(text, sentence_segmenter=segmenter)
@@ -154,7 +170,7 @@ python scripts/segmentation_benchmark.py --mode characters --characters 200000 \
 Both are wired into CI. See `documentation/docs/source/guides/lossless_segmentation_api.rst`
 for the full API and `development/segmentation_v2_design.rst` for the design notes.
 
-## New in this branch: `lexnlp.extract.batch`
+## Many documents at once: `lexnlp.extract.batch`
 Extract from many documents at once, on every CPU core, with one result per document:
 
 ```python
@@ -165,10 +181,10 @@ from lexnlp.extract.en.amounts import get_amount_annotations
 if __name__ == "__main__":  # needed because this starts new processes
     results = extract_batch(get_amount_annotations, docs, executor="process")
 
-# Convert any iterable of annotations to a PyArrow-backed pandas DataFrame:
-df = annotations_to_dataframe(ann for r in results for ann in r.annotations)
+    # Turn the annotations into a pandas DataFrame, with PyArrow types if the [arrow] extra is installed:
+    df = annotations_to_dataframe(ann for r in results for ann in r.annotations)
 
-# Fuzzy ISO-date matcher built on the ``regex`` 2024+ engine:
+# Find ISO dates with a wrong character, as in scanned text:
 matches = list(find_fuzzy_dates("Shipped 2O24-01-15", max_edits=1))
 ```
 
@@ -177,40 +193,52 @@ takes longer than that. The default runs in one background thread. Raising `max_
 for threads makes LexNLP's own extractors slower, because they compete for one core; it
 only helps an extractor that waits, for example on a network service.
 
-See `MODERNIZATION_ROADMAP.md` §4.0 for the full design.
+## Names without a legal form: `lexnlp.extract.ner`
 
-## New in this branch: `lexnlp.extract.ner` (hybrid NER fallback)
-
-A small statistical NER pass that recovers entities the rule stack
-misses (parties, agreement types, OCR-mangled proper nouns):
+The company extractor starts from a legal form ("Inc.", "GmbH"). This module looks for
+people, organisations and places with a statistical model:
 
 ```python
-from lexnlp.extract.ner import (
-    HybridNERMatch, augment_rule_matches, extract_entities,
-)
+from lexnlp.extract.ner import augment_rule_matches, extract_entities
 
-# Default backend is NLTK (already a hard dep) — a deliberate
-# substitution for spaCy's gated ``en_core_web_sm``. spaCy is opt-in:
-matches = extract_entities("Acme Corp. and John Smith signed an NDA.")
-print(matches[0])  # HybridNERMatch(start=..., end=..., text='Acme Corp', label='ORG', backend='nltk', score=None)
+# The default backend is NLTK:
+matches = extract_entities("The contract was signed by John Smith in Boston")
+print(matches[0])  # HybridNERMatch(start=27, end=37, text='John Smith', label='PERSON', backend='nltk', score=None)
 
-# Opt into spaCy when you have ``[ner]`` + ``en_core_web_sm`` installed:
+# spaCy, if the [ner] extra and the model en_core_web_sm are installed. Otherwise this uses NLTK too:
 matches = extract_entities(text, prefer_spacy=True)
 
-# Merge with the rule stack, dropping hybrid matches that overlap >=50%:
+# Leave out what overlaps by half or more with spans you already have, given as (start, end, label):
 merged = augment_rule_matches(rule_spans, matches)
 ```
 
-The default NLTK backend needs four corpora downloaded once via
-`nltk.download(...)`: `punkt_tab`, `averaged_perceptron_tagger_eng`,
-`maxent_ne_chunker_tab`, `words`. See `MODERNIZATION_ROADMAP.md` §2.0.2
-for why NLTK is the default and how the spaCy substitution shipped.
+Set `LEXNLP_SPACY_MODEL` to use another spaCy model.
+
+### People, addresses and places
+
+These need no model and no download. The name and place lists (0.6 MB, from
+Wikidata and GeoNames) come with the package.
+
+```python
+from lexnlp.extract.en.addresses.addresses import get_address_annotations
+from lexnlp.extract.en.entities.nltk_maxent import get_person_annotations, get_place_annotations
+
+for person in get_person_annotations(text):
+    print(person.coords, person.title, person.name)
+for address in get_address_annotations(text):  # US, Canada, UK, Ireland, Australia and Europe
+    print(address.coords, address.street, address.city, address.region, address.postcode, address.country_code)
+for place in get_place_annotations(text):
+    print(place.coords, place.name, place.kind, place.country, place.role)
+```
+
+`role` tells what the contract uses a place for: `governing_law`,
+`incorporation`, `address`, `court` or `other`. `get_persons`, `get_addresses`
+and `get_geopolitical` return the same finds as plain text.
 
 ### Names of any party with GLiNER
 
-The company rules need a legal form ("Inc.", "GmbH"). With the `[gliner]`
-extra, a small Apache-2.0 model adds universities, public bodies and
-people, each with its position and score:
+With the `[gliner]` extra, a model with the Apache-2.0 licence adds universities, public bodies
+and people to the companies. Each has its position. Those from the model also have a score:
 
 ```python
 from lexnlp.extract.ner.gliner_backend import extract_names
@@ -222,29 +250,19 @@ for name in extract_names(text):
 The extra installs PyTorch, and the first call downloads about 300 MB of
 weights. Set `LEXNLP_GLINER_MODEL` to use another model or a local folder.
 
-## Migrated bundled artifacts: `.pickle` → `.skops`
+## Bundled models
 
-The 10 bundled sklearn artifacts that previously shipped as `.pickle`
-files (`lexnlp/extract/{de,en}/...`, `lexnlp/extract/en/addresses/`,
-`lexnlp/extract/ml/en/data/`, `lexnlp/nlp/en/segments/`) have been
-re-exported as `.skops` siblings via
-`scripts/reexport_bundled_sklearn_models.py --format skops`. The legacy
-pickles were deleted; loaders use the new
-`lexnlp.ml.model_io.load_bundled_model(legacy_path)` helper that prefers
-the `.skops` sibling and falls back to the legacy pickle when present.
-Tests that previously ERRORed at collection under sklearn 1.8 + numpy
-2.4 (DE court-citation, ML token-sequence) now collect cleanly.
+The scikit-learn models in the package are `.skops` files. Loading one does not run code from the file.
+`lexnlp.ml.model_io.load_bundled_model(path)` takes the path of the former `.pickle` file and loads the
+`.skops` file next to it. Word lists, such as the stopwords, are still pickles.
 
-To reproduce or extend the migration on a downstream fork:
+To convert the models of a fork that still has `.pickle` files:
 
 ```bash
 .venv/bin/python scripts/reexport_bundled_sklearn_models.py --format skops
 .venv/bin/python scripts/reexport_bundled_sklearn_models.py \
     --format skops --remove-legacy           # delete .pickle siblings
 ```
-
-## Deprecated Setup Variants
-`python-requirements.txt` and `python-requirements-dev.txt` are deprecated and kept only for legacy reproduction. The `Pipfile` / `Pipfile.lock` pair has been removed — `ci/check_dist_contents.py` continues to ban both from built artifacts. Use `uv` with `pyproject.toml` for all local setup and CI workflows.
 
 ## Migration Runbook
 See `MIGRATION_RUNBOOK.md` for complete migration/triage/quality-gate procedures.
@@ -281,7 +299,7 @@ LEXNLP_USE_STANFORD=true \
 * 0.2.6: June 12, 2019 - Fifteenth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.6)
 * 0.2.5: March 1, 2019 - Fourteenth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.5)
 * 0.2.4: February 1, 2019 - Thirteenth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.4)
-* 0.2.3: Junuary 10, 2019 - Twelfth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.3)
+* 0.2.3: January 10, 2019 - Twelfth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.3)
 * 0.2.2: September 30, 2018 - Eleventh scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.2)
 * 0.2.1: August 24, 2018 - Tenth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.1)
 * 0.2.0: August 1, 2018 - Ninth scheduled public release; [code](https://github.com/LexPredict/lexpredict-lexnlp/tree/0.2.0)

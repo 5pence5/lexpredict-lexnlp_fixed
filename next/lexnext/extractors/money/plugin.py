@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 from lexnext import (
@@ -22,6 +24,7 @@ from lexnext import (
 
 from .analysis import FoundTerm, MoneyAnalysis, MoneyTerm, analyse
 from .dollars import dollar_for
+from .encoder import PurposeEncoder
 from .expr import (
     Quantity,
     from_dict,
@@ -34,7 +37,7 @@ from .read import Mention
 from .schedule import Payment, PaymentSchedule
 from .words import word_set
 
-__all__ = ["MoneyExtractor", "register"]
+__all__ = ["MoneyExtractor", "register", "register_with_model"]
 
 _SIMPLE_KINDS = {"money": "money", "percent": "percent", "bps": "percent", "ratio": "ratio"}
 _NOT_MONEY = frozenset({"ownership", "performance", "other"})
@@ -45,7 +48,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.6.1",
+        version="1.7.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -54,9 +57,18 @@ class MoneyExtractor:
         relations=frozenset({"payment.based_on"}),
     )
 
+    def __init__(self, purposes: PurposeEncoder | None = None) -> None:
+        """``purposes`` is a model that says what amounts are for, in place of the built-in one."""
+        self.purposes = purposes
+        if purposes:
+            # Another id, so that every result says which model named its purpose.
+            version = f"{self.spec.version}+{purposes.version}"
+            self.spec = replace(self.spec, id="money.model", version=version)
+
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every quantity, then every term, then every schedule."""
-        found = analyse(view.text, dollar=dollar_for(context.locale, view.text))
+        dollar, basis = dollar_for(context.locale, view.text)
+        found = analyse(view.text, dollar=dollar, dollar_basis=basis, purposes=self.purposes)
         for mention in found.mentions:
             yield _quantity(mention)
         yield from _terms(found)
@@ -83,7 +95,9 @@ def _quantity(mention: Mention) -> Candidate:
         attributes["issues"] = " ".join(mention.issues)
     if mention.range_end:
         attributes["range_end"] = mention.range_end
-    rule = "table" if mention.currency_basis == "table" else mention.form
+    # How often a currency is right depends on where it came from, so confidence is measured apart.
+    basis = mention.currency_basis
+    rule = basis if basis in {"assumed", "country", "law", "table"} else mention.form
     return Candidate(
         kind=_SIMPLE_KINDS.get(mention.form, "number.multiple"),
         start=mention.start,
@@ -215,6 +229,15 @@ def _schedule_from_json(data: dict[str, Any]) -> PaymentSchedule:
 def register(registry: Registry) -> None:
     """Add the extractor and its value types."""
     _register(registry, MoneyExtractor())
+
+
+def register_with_model(registry: Registry, folder: str | Path | None = None) -> None:
+    """Add the extractor with a purpose model from ``folder``. Use this instead of ``register``.
+
+    Without ``folder`` it looks for ``money-purpose`` in the folder ``LEXNEXT_MODELS`` gives.
+    Raises ``ModelUnavailableError`` if there is no model or a package it needs is missing.
+    """
+    _register(registry, MoneyExtractor(PurposeEncoder(folder)))
 
 
 def _register(registry: Registry, extractor: Extractor) -> None:

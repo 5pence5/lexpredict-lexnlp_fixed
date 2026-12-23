@@ -1,0 +1,71 @@
+SERVICES AGREEMENT
+
+This Agreement is dated 3 March 2026.
+
+BETWEEN
+
+(1) HARTWELL ANALYTICS LIMITED, a company registered in England and Wales with company number 09999991, whose registered office is at 1 Example Street, Leeds LS1 1AA (the "Supplier"); and
+(2) Northmoor Foods plc, a company registered in Scotland with company number SC999992 (the "Customer").
+
+1. Definitions
+
+1.1 In this Agreement:
+
+"Business Day" means a day other than a Saturday, Sunday or public holiday in England.
+"Confidential Information" means all information disclosed by one party to the other in connection with this Agreement.
+"Fees" means the fees set out in Schedule 1.
+"Services" means the services described in Schedule 2.
+
+2. Services
+
+2.1 The Supplier shall:
+(a) provide the Services with reasonable skill and care;
+(b) comply with the Data Protection Act 2018 and Regulation (EU) 2016/679; and
+(c) send the Customer a written report within 10 Business Days after the end of each month.
+
+2.2 The Supplier may appoint a sub-contractor with the Customer's prior written consent.
+
+2.3 The Supplier shall not assign this Agreement unless the Customer agrees in writing.
+
+3. Fees and payment
+
+3.1 The Customer shall pay the Fees within 30 days of receiving a valid invoice.
+
+3.2 If the Customer fails to pay on time, the Supplier may charge interest at 4% a year above the base rate of the Bank of England.
+
+3.3 The Fees must not exceed £120,000 (one hundred and twenty thousand pounds) in any Contract Year.
+
+4. Liability
+
+4.1 Nothing in this Agreement limits liability for death or personal injury caused by negligence.
+
+4.2 Subject to clause 4.1, the Supplier's total liability shall not exceed the greater of £250,000 and 150% of the Fees paid in the 12 months before the claim arose.
+
+5. Term and termination
+
+5.1 This Agreement starts on 1 April 2026 and continues for three years.
+
+5.2 Either party may terminate this Agreement by giving at least 90 days' written notice.
+
+5.3 The Customer may terminate immediately if the Supplier breaches clause 6 and does not remedy the breach within 14 days of notice.
+
+6. Confidentiality
+
+Each party shall keep the other's Confidential Information secret for five years after termination, except where disclosure is required by law. See Donoghue v Stevenson [1932] AC 562.
+
+7. Governing law
+
+This Agreement is governed by the law of England and Wales, and the courts of England have exclusive jurisdiction. Clause 9.4 survives termination.
+
+SCHEDULE 1
+Fees
+
+£10,000 per month, payable in advance on the first Business Day of each month.
+
+SCHEDULE 2
+Services
+
+Monthly analysis of sales data.
+
+Signed by A. Example for and on behalf of HARTWELL ANALYTICS LIMITED
+Signed by B. Example for and on behalf of Northmoor Foods plc

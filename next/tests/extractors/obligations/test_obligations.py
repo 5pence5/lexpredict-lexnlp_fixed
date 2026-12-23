@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import pytest
@@ -368,3 +369,530 @@ def test_the_subject_is_kept_when_nobody_is_named() -> None:
     assert norm.subject is not None
     assert norm.subject.text == "The Fees"
     assert norm.span.text == "The Fees shall be paid in euro"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "None of the representations of the Seller contain or will contain any untrue statement.",
+        "The Buyer acknowledges that it shall acquire no proprietary rights in the Marks.",
+        "Any rule of construction shall not be employed in the interpretation of this Agreement.",
+        "They shall not form part of the Contract.",
+        "We cannot guarantee the accuracy of any information.",
+        "Each Party's liability for fraud will not be capped.",
+        "This Guarantee does not and will not violate its charter.",
+    ],
+)
+def test_what_only_sounds_like_a_ban(text: str) -> None:
+    assert not extract(text).norms
+
+
+@pytest.mark.parametrize(
+    ("text", "actor"),
+    [
+        ("The Agency shall incur no liability to the Recipient.", "The Agency"),
+        ("The Agent shall not be held responsible for any losses.", "The Agent"),
+        ("Neither party shall be under any obligation to agree to this.", "Neither party"),
+        ("No interest shall be paid by the Landlord on the deposit.", "the Landlord"),
+        ("No interest shall be payable on any refunded amount.", None),
+    ],
+)
+def test_who_is_spared(text: str, actor: str | None) -> None:
+    norm = one(text)
+    assert norm.kind == "exemption"
+    assert (norm.bearer.text if norm.bearer else None) == actor
+
+
+def test_no_claim_to_money_scores_lower_than_a_ban() -> None:
+    money = one("The Contractor shall not be entitled to any compensation.")
+    act = one("The Contractor shall not be entitled to assign this Agreement.")
+    assert money.kind == act.kind == "prohibition"
+    assert money.confidence < act.confidence
+
+
+def test_short_forms() -> None:
+    norms = extract("We'll send the form and you won't copy it. You don't have to pay.").norms
+    assert [(n.kind, n.trigger.text) for n in norms] == [
+        ("obligation", "'ll"),
+        ("prohibition", "won't"),
+        ("exemption", "don't have to"),
+    ]
+
+
+def test_it_is_who_acknowledged() -> None:
+    norm = one("Each Borrower acknowledges that it has read this and it shall pay the Lender.")
+    assert norm.bearer_resolved
+    assert norm.bearer_resolved.text == "Each Borrower"
+
+
+def test_a_clause_number_is_not_the_actor() -> None:
+    norm = one("Section 10.2 The Supplier shall repair the car.")
+    assert norm.bearer
+    assert norm.bearer.text == "The Supplier"
+
+
+def test_a_list_of_covenants_over_many_sentences() -> None:
+    text = """The Tenant covenants with the Landlord as follows:
+
+(i) To pay the rent. Rent is due monthly.
+
+(ii) Not to keep pets and not to smoke in the flat.
+
+(iii) To be responsible for the garden.
+
+4. GENERAL
+
+The Landlord may enter the flat."""
+    found = [
+        (n.kind, n.label, n.bearer and n.bearer.text, n.action.text) for n in extract(text).norms
+    ]
+    assert found == [
+        ("obligation", "i", "The Tenant", "pay the rent"),
+        ("prohibition", "ii", "The Tenant", "keep pets"),
+        ("prohibition", "ii", "The Tenant", "smoke in the flat"),
+        ("obligation", "iii", "The Tenant", "be responsible for the garden"),
+        ("right", None, "The Landlord", "enter the flat"),
+    ]
+
+
+def test_a_list_with_one_line_for_each_duty() -> None:
+    text = """The Adviser agrees to: -
+
+Maintain all registrations.
+
+Respond to complaints quickly.
+
+Fees
+
+The Client agrees to:
+
+Pay each invoice."""
+    assert [(n.bearer and n.bearer.text, n.action.text) for n in extract(text).norms] == [
+        ("The Adviser", "Maintain all registrations"),
+        ("The Adviser", "Respond to complaints quickly"),
+        ("The Client", "Pay each invoice"),
+    ]
+
+
+def test_a_numbered_list_of_rights() -> None:
+    text = "2.5. You may:\n\n2.5.1. load the Software. It is large.\n\n2.5.2. copy the Manual."
+    assert [(n.kind, n.action.text) for n in extract(text).norms] == [
+        ("right", "load the Software"),
+        ("right", "copy the Manual"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "actor", "verb"),
+    [
+        (
+            "The tenant(s) is/are not entitled to assign it.",
+            "prohibition",
+            "The tenant(s)",
+            "assign",
+        ),
+        ("It is your responsibility to tell the new owners.", "obligation", "your", "tell"),
+        ("It is the duty of the Agent to keep records.", "obligation", "the Agent", "keep"),
+        ("The Bank accepts no liability for delay.", "exemption", "The Bank", "delay"),
+        (
+            "The Seller waives and shall not plead any defence.",
+            "prohibition",
+            "The Seller",
+            "plead",
+        ),
+        ("The Tenant, and those living with it, may use it.", "right", "The Tenant", "use"),
+        (
+            "The Trustees undertake to the Bank to sell the Land.",
+            "obligation",
+            "The Trustees",
+            "sell",
+        ),
+        ("The Buyer is granted the right to use the Mark.", "right", "The Buyer", "use"),
+        (
+            "The Records Service will ensure that it is right.",
+            "obligation",
+            "The Records Service",
+            "ensure",
+        ),
+        ("The balance shall become immediately due and payable.", "obligation", None, "due"),
+        ("All data will be treated in confidence.", "obligation", None, "treated"),
+        ("On expiry, the Buyer shall: repay the grant.", "obligation", "the Buyer", "repay"),
+        ("The Parties may jointly— (i) submit the dispute.", "right", "The Parties", "submit"),
+    ],
+)
+def test_wording_from_public_contracts(text: str, kind: str, actor: str | None, verb: str) -> None:
+    norm = one(text)
+    assert (norm.kind, norm.bearer and norm.bearer.text, norm.verb.text) == (kind, actor, verb)
+
+
+def test_a_duty_after_and_to_is_its_own_norm() -> None:
+    a, b = extract(
+        "The Council agrees to name a contact and to provide any updates within 5 days."
+    ).norms
+    assert (a.action.text, b.action.text) == ("name a contact", "provide any updates")
+    assert b.bearer
+    assert b.bearer.text == "The Council"
+    assert not a.timing
+    assert b.timing
+
+
+def test_and_to_inside_a_longer_action_is_not_split() -> None:
+    (n,) = extract(
+        "The Tenant agrees to allow the Landlord to inspect and to repair the roof."
+    ).norms
+    assert n.action.text.endswith("repair the roof")
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "actor", "verbs"),
+    [
+        (
+            "The Consultant shall not, without the consent of the Company, either during the Term "
+            "or at any time thereafter: (a) use any Information; or (b) solicit any customer.",
+            "prohibition",
+            "The Consultant",
+            ["use", "solicit"],
+        ),
+        (
+            "Smith covenants that he will not, unless authorized in writing by the Company, "
+            "at any time use any Confidential Information.",
+            "prohibition",
+            "he",
+            ["use"],
+        ),
+        (
+            "The Licensee shall take all steps practicable in order— (a) to prevent the escape "
+            "of gas; (b) to conserve the Area.",
+            "obligation",
+            "The Licensee",
+            ["prevent", "conserve"],
+        ),
+        ("12. Assignment - Neither party will assign it.", "prohibition", "Neither party", None),
+        ("The Company may not [***] any portion of an order.", "prohibition", "The Company", None),
+        ("In such event the Agency will assume all duties.", "obligation", "the Agency", None),
+        ("Licensor indemnifies Licensee against all claims.", "obligation", "Licensor", None),
+    ],
+)
+def test_inserted_phrases_and_odd_openings(
+    text: str, kind: str, actor: str, verbs: list[str] | None
+) -> None:
+    found = extract(text).norms
+    assert found
+    assert {n.kind for n in found} == {kind}
+    assert {n.bearer.text for n in found if n.bearer} == {actor}
+    if verbs:
+        assert [n.verb.text for n in found] == verbs
+
+
+def test_a_cap_on_liability_that_opens_with_in_no_event() -> None:
+    (n,) = extract("In no event shall a Party's total liability exceed the fees paid.").norms
+    assert n.kind == "exemption"
+
+
+def test_duties_on_bullet_lines() -> None:
+    text = "The Executive shall perform the following duties:\n· manage the staff;\n· prepare a budget."
+    assert {"manage", "prepare"} <= {n.verb.text for n in extract(text).norms}
+
+
+@pytest.mark.parametrize("unit", ["is entitled to ", "shall: ", "(a) shall ", "it shall pay, "])
+def test_an_endless_sentence_takes_time_in_step_with_its_length(unit: str) -> None:
+    def seconds(size: int) -> float:
+        text = (unit * size)[:size]
+        times = []
+        for _ in range(2):
+            start = time.process_time()
+            extract(text)
+            times.append(time.process_time() - start)
+        return min(times)
+
+    assert seconds(32_000) < 8 * seconds(8_000)  # 16 times if it were quadratic
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "actor"),
+    [
+        ("The Air Force shall not be responsible for any damage.", "exemption", "The Air Force"),
+        ("This office may reevaluate its decision.", "right", "This office"),
+        (
+            "The Government of the Republic of Chad may exceed the amount.",
+            "right",
+            "The Government of the Republic of Chad",
+        ),
+        ("The Agency does not accept any liability for delay.", "exemption", "The Agency"),
+        ("You are also liable if you break the rules.", "obligation", "You"),
+        ("The Licensor will be given notice of the visit.", "obligation", None),
+        ("The sample need not be removed from the stand.", "exemption", None),
+        ("The sample is not to be loaned to others.", "prohibition", None),
+        ("Claims can only be made in writing.", "right", None),
+    ],
+)
+def test_wording_from_permits_and_notices(text: str, kind: str, actor: str | None) -> None:
+    n = one(text)
+    assert (n.kind, n.bearer.text if n.bearer else None) == (kind, actor)
+
+
+def test_a_small_letter_role_is_learned_from_its_duties() -> None:
+    text = "The crofter shall pay his rent. The crofter shall not sublet the croft."
+    assert [n.bearer.text for n in extract(text).norms if n.bearer] == ["The crofter"] * 2
+
+
+@pytest.mark.parametrize(
+    ("lead", "kind"),
+    [
+        ("You are free, subject to the conditions below, to:", "right"),
+        ("You must (where you do any of the above):", "obligation"),
+    ],
+)
+def test_lines_under_an_interrupted_lead(lead: str, kind: str) -> None:
+    norms = extract(f"{lead}\n- copy the notice;\n- include a link.").norms
+    assert [(n.kind, n.verb.text) for n in norms] == [(kind, "copy"), (kind, "include")]
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "verbs"),
+    [
+        (
+            "The Borrower may not without the consent of the Bank: (i) sell the Property; "
+            "(ii) grant any lease.",
+            "prohibition",
+            ["sell", "grant"],
+        ),
+        (
+            "The Supplier shall not, without consent: (a) sell the Goods; (b) move the Goods.",
+            "prohibition",
+            ["sell", "move"],
+        ),
+        (
+            "The Tenant must not without the consent of the Landlord alter the Premises.",
+            "prohibition",
+            ["alter"],
+        ),
+        ("The Council shall not agree to any change.", "prohibition", ["agree"]),
+        ("The Licensee agrees never to contest the mark.", "prohibition", ["contest"]),
+        (
+            "The Buyer shall be entitled (a) to terminate this Agreement; and (b) to recover "
+            "its costs.",
+            "right",
+            ["terminate", "recover"],
+        ),
+        ("The Owner[s] shall notify the Council of the start date.", "obligation", ["notify"]),
+        ("The Employee would be obligated to repay the bonus.", "obligation", ["repay"]),
+    ],
+)
+def test_bans_and_duties_missed_in_whole_contracts(text: str, kind: str, verbs: list[str]) -> None:
+    norms = extract(text).norms
+    assert [(n.kind, n.verb.text) for n in norms] == [(kind, v) for v in verbs]
+
+
+def test_regard_and_a_ban_in_one_sentence() -> None:
+    norms = extract(
+        "The Buyer shall have regard to the Code and shall not disclose the Data."
+    ).norms
+    assert [n.kind for n in norms] == ["obligation", "prohibition"]
+
+
+def test_a_lettered_condition_is_no_duty() -> None:
+    n = one(
+        "If (A) the Company shall declare a dividend, or (B) the Company shall merge, "
+        "it shall mail a notice to the Holder."
+    )
+    assert n.action.text == "mail a notice to the Holder"
+    assert n.conditions
+
+
+def test_covenants_set_out_in_a_schedule() -> None:
+    norms = extract(
+        "The Tenant covenants to observe the Fifth Schedule.\n\nTHE FIFTH SCHEDULE\n"
+        "Tenant's covenants\n1. To pay the rent.\n4. Not to assign the lease."
+    ).norms
+    assert [(n.kind, n.action.text) for n in norms[1:]] == [
+        ("obligation", "pay the rent"),
+        ("prohibition", "assign the lease"),
+    ]
+    assert all(n.bearer and n.bearer.text == "The Tenant" for n in norms)
+
+
+def test_what_a_failure_will_mean() -> None:
+    found = extract("Failure to return the form will mean that the grant is withdrawn.")
+    assert [c.cue.text for c in found.consequences] == ["will mean"]
+
+
+@pytest.mark.parametrize("schedule", ["\nTHE FIFTH SCHEDULE", "\nTHE FIFTH SCHEDULE\n1.", ""])
+def test_a_schedule_that_is_cut_off(schedule: str) -> None:
+    n = one(f"The Tenant covenants to observe the Fifth Schedule.{schedule}")
+    assert n.action.text == "observe the Fifth Schedule"
+
+
+def test_a_ban_that_others_share_keeps_its_list() -> None:
+    norms = extract(
+        "The Contractor shall not, and shall procure that any Sub-Contractor shall not, without "
+        "the consent of the Authority:\n(a) change the terms of any staff;\n(b) dismiss any staff."
+    ).norms
+    assert [(n.kind, n.verb.text) for n in norms] == [
+        ("prohibition", "change"),
+        ("prohibition", "dismiss"),
+        ("obligation", "procure"),
+    ]
+    assert texts(norms[0].exceptions) == ["without the consent of the Authority"]
+
+
+def test_a_second_verb_under_a_ban_is_no_promise() -> None:
+    n = one("The Supplier shall not receive or agree to receive, or offer to give, any gift.")
+    assert n.kind == "prohibition"
+    assert n.action.text == "receive or agree to receive, or offer to give, any gift"
+
+
+def test_items_share_the_ending_of_the_last_one() -> None:
+    norms = extract("The Customer shall not (a) settle or (b) admit it without consent.").norms
+    assert [texts(n.exceptions) for n in norms] == [["without consent"]] * 2
+
+
+def test_covenants_with_headings_and_lists_of_bans() -> None:
+    norms = extract(
+        "The Tenant covenants with the Landlord:\n1. Rent\nTo pay the rent.\n2. Alterations\n"
+        "Not to:\n(a) change the outside; or\n(b) build on the Premises.\n"
+        "3. Dealings: not to assign, not to underlet the Premises.\n"
+        "4. Within 2 months of completion to send a plan to the Landlord."
+    ).norms
+    assert [(n.kind, n.action.text) for n in norms] == [
+        ("obligation", "pay the rent"),
+        ("prohibition", "change the outside"),
+        ("prohibition", "build on the Premises"),
+        ("prohibition", "assign"),
+        ("prohibition", "underlet the Premises"),
+        ("obligation", "send a plan to the Landlord"),
+    ]
+    assert all(n.bearer and n.bearer.text == "The Tenant" for n in norms)
+
+
+@pytest.mark.parametrize(
+    ("text", "actor", "action"),
+    [
+        (
+            "The Supplier acknowledges that the Authority is subject to the FOIA and shall "
+            "forward requests.",
+            "The Supplier",
+            "forward requests",
+        ),
+        (
+            "The Contractor shall have 5 days during which it shall correct the faults.",
+            "The Contractor",
+            "correct the faults",
+        ),
+    ],
+)
+def test_the_actor_stands_further_back(text: str, actor: str, action: str) -> None:
+    n = one(text)
+    who = n.bearer_resolved or n.bearer
+    assert who
+    assert (who.text, n.action.text) == (actor, action)
+
+
+@pytest.mark.parametrize("after", ["22.2 The Buyer shall pay.", "D. The Buyer shall pay."])
+def test_a_list_stops_before_the_next_clause(after: str) -> None:
+    norms = extract(f"The Supplier must:\na) keep records; and\nb) train staff\n{after}").norms
+    assert [n.action.text for n in norms] == ["keep records", "train staff", "pay"]
+
+
+def test_a_reference_to_an_item_does_not_end_the_list() -> None:
+    norms = extract(
+        "The Trust must not:\na) sell the Land; or\nb) allow any charge (as defined in a) above); "
+        "or\nc) share the Land."
+    ).norms
+    assert [n.verb.text for n in norms] == ["sell", "allow", "share"]
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "actor", "actions"),
+    [
+        (
+            "Tower will within seven days of this Agreement:\n8.1 set up an account;\n8.2 pay it.",
+            "obligation",
+            "Tower",
+            ["set up an account", "pay it"],
+        ),
+        (
+            "The Company may within 2 months of the notice — (A) consult the Minister; or "
+            "(B) refer the matter to arbitration.",
+            "right",
+            "The Company",
+            ["consult the Minister", "refer the matter to arbitration"],
+        ),
+        (
+            "The Supplier commits to:\n3.3.1. Provide the hardware.\n3.3.2. Maintain the servers.",
+            "obligation",
+            "The Supplier",
+            ["Provide the hardware", "Maintain the servers"],
+        ),
+        (
+            "The Agent agrees to:\nI. Attend the office.\nII. Give advice.",
+            "obligation",
+            "The Agent",
+            ["Attend the office", "Give advice"],
+        ),
+        (
+            "The Company shall on demand by the State from time to time pay to the State interest.",
+            "obligation",
+            "The Company",
+            ["pay to the State interest"],
+        ),
+        (
+            "There is no obligation on either party to amend the draft.",
+            "exemption",
+            "either party",
+            ["amend the draft"],
+        ),
+        (
+            "The client authorises the agent to incur costs.",
+            "right",
+            "the agent",
+            ["incur costs"],
+        ),
+        (
+            "The Commission will close its investigation.",
+            "obligation",
+            "The Commission",
+            ["close its investigation"],
+        ),
+        (
+            "The Supplier remains responsible for the quality of the services.",
+            "obligation",
+            "The Supplier",
+            ["the quality of the services"],
+        ),
+    ],
+)
+def test_words_between_the_modal_and_the_act(
+    text: str, kind: str, actor: str, actions: list[str]
+) -> None:
+    norms = extract(text).norms
+    assert [n.action.text for n in norms] == actions
+    assert {n.kind for n in norms} == {kind}
+    assert {n.bearer.text for n in norms if n.bearer} == {actor}
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [
+        ("Please do not pin materials directly to the walls.", "prohibition"),
+        ("Please email the team from the address used to book.", "obligation"),
+        ("There will be a 20% charge.", "obligation"),
+        ("There will be no charge for refreshments.", "exemption"),
+        ("The liability of the Supplier shall be limited to the Fees.", "exemption"),
+    ],
+)
+def test_duties_that_name_nobody(text: str, kind: str) -> None:
+    n = one(text)
+    assert (n.kind, n.bearer) == (kind, None)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Please note the opening hours.",
+        "Please sign below.",
+        "A breach that would entitle the Buyer to terminate this Agreement has occurred.",
+    ],
+)
+def test_requests_that_bind_nobody(text: str) -> None:
+    assert not extract(text).norms

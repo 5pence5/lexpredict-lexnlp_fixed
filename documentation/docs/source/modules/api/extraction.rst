@@ -1,3 +1,5 @@
+.. _extraction_api:
+
 Additional extraction APIs
 ==========================
 
@@ -8,17 +10,28 @@ not yet have dedicated guides.
 Cross-locale dispatch
 ---------------------
 
+These functions take the locale first and the text second, for example
+``get_money_annotations("pt-BR", text)``. An empty locale means English. A
+language without an extractor of its own raises ``UnsupportedLocaleError``.
+The function for geographic entities also needs the list of entities to look for.
+
 .. automodule:: lexnlp.extract.all_locales.amounts
    :members:
    :show-inheritance:
+
+.. autofunction:: get_amount_annotations
 
 .. automodule:: lexnlp.extract.all_locales.citations
    :members:
    :show-inheritance:
 
+.. autofunction:: get_citation_annotations
+
 .. automodule:: lexnlp.extract.all_locales.copyrights
    :members:
    :show-inheritance:
+
+.. autofunction:: get_copyright_annotations
 
 .. automodule:: lexnlp.extract.all_locales.court_citations
    :members:
@@ -32,13 +45,19 @@ Cross-locale dispatch
    :members:
    :show-inheritance:
 
+.. autofunction:: get_date_annotations
+
 .. automodule:: lexnlp.extract.all_locales.definitions
    :members:
    :show-inheritance:
 
+.. autofunction:: get_definition_annotations
+
 .. automodule:: lexnlp.extract.all_locales.durations
    :members:
    :show-inheritance:
+
+.. autofunction:: get_duration_annotations
 
 .. automodule:: lexnlp.extract.all_locales.geoentities
    :members:
@@ -56,12 +75,59 @@ Cross-locale dispatch
    :members:
    :show-inheritance:
 
+Many documents at once
+----------------------
+
+``executor="process"`` spreads the work over CPU cores. The script then has to
+start its work under ``if __name__ == "__main__":``. The default runs in one
+background thread. More threads make LexNLP's own extractors slower.
+
+.. automodule:: lexnlp.extract.batch.async_extract
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.batch.progress
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.batch.pandas_output
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.batch.fuzzy_dates
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.batch.fuzzy_patterns
+   :members:
+   :show-inheritance:
+
+Named entities with statistical models
+--------------------------------------
+
+.. automodule:: lexnlp.extract.ner
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.ner.gliner_backend
+   :members:
+   :show-inheritance:
+
+HTML
+----
+
+.. automodule:: lexnlp.extract.common.preprocessing.html_cleaner
+   :members:
+   :show-inheritance:
+
 English
 -------
 
 .. automodule:: lexnlp.extract.en.addresses.addresses
    :members:
    :show-inheritance:
+
+.. autofunction:: get_addresses
 
 .. automodule:: lexnlp.extract.en.contracts.predictors
    :members:
@@ -128,6 +194,12 @@ German
    :members:
    :show-inheritance:
 
+.. autofunction:: get_court_annotation_list
+
+.. autofunction:: get_courts
+
+.. autofunction:: get_court_list
+
 .. currentmodule:: lexnlp.extract.de.definitions
 
 .. autofunction:: get_definition_annotations
@@ -142,9 +214,24 @@ German
    :members:
    :show-inheritance:
 
+.. automodule:: lexnlp.extract.de.identifiers
+   :members:
+   :show-inheritance:
+
+The functions for laws find nothing until ``lexnlp.extract.de.laws.parser`` is set
+to a ``LawsParser`` with your own tables of laws.
+
 .. automodule:: lexnlp.extract.de.laws
    :members:
    :show-inheritance:
+
+.. autoclass:: LawsParser
+
+.. autofunction:: get_law_annotation_list
+
+.. autofunction:: get_laws
+
+.. autofunction:: get_law_list
 
 .. currentmodule:: lexnlp.extract.de.money
 
@@ -163,6 +250,14 @@ Spanish
    :members:
    :show-inheritance:
 
+.. autofunction:: get_copyright_annotations
+
+.. autofunction:: get_copyright_annotation_list
+
+.. autofunction:: get_copyrights
+
+.. autofunction:: get_copyright_list
+
 .. automodule:: lexnlp.extract.es.courts
    :members:
    :show-inheritance:
@@ -177,6 +272,14 @@ Spanish
 
 .. autofunction:: get_definition_list
 
+.. automodule:: lexnlp.extract.es.identifiers
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.es.numbers
+   :members:
+   :show-inheritance:
+
 .. currentmodule:: lexnlp.extract.es.regulations
 
 .. autofunction:: get_regulation_annotations
@@ -186,3 +289,74 @@ Spanish
 .. autofunction:: get_regulations
 
 .. autofunction:: get_regulation_list
+
+Portuguese
+----------
+
+.. automodule:: lexnlp.extract.pt.amounts
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.citations
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.copyrights
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.courts
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.dates
+
+.. autofunction:: get_dates
+
+.. autofunction:: get_date_annotations
+
+.. autofunction:: get_date_annotation_list
+
+.. automodule:: lexnlp.extract.pt.definitions
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.distances
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.durations
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.identifiers
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.money
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.percents
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.pii
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.ratios
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.regulations
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.trademarks
+   :members:
+   :show-inheritance:
+
+.. automodule:: lexnlp.extract.pt.urls
+   :members:
+   :show-inheritance:

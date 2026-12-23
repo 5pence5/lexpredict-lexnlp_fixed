@@ -1,0 +1,98 @@
+version 1.8.0
+## amendment-one-line
+1:88 date.agreement '1 September 2025' {"day": 1, "month": 9, "type": "date", "year": 2025}
+1:224 date '12 January 2022' {"day": 12, "month": 1, "type": "date", "year": 2022}
+1:498 recurrence 'per quarter' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "quarter"}
+1:562 period.event 'until 31 August 2028' {"event": "other", "relation": "until", "type": "deadline.event_period"}
+    trigger='31 August 2028'
+1:568 date '31 August 2028' {"day": 31, "month": 8, "type": "date", "year": 2028}
+1:642 deadline 'one year, by notice given' {"event": "notice", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "1", "type": "duration", "unit": "year"}, "offset_min": null, "relation": "notice", "role": "notice", "type": "deadline.rule"}
+    offset='one year'
+    trigger='by notice given'
+1:642 duration 'one year' {"business": false, "count": "1", "type": "duration", "unit": "year"}
+1:682 deadline 'three months before that date' {"event": "earlier_reference", "inclusive": false, "limit": "min", "offset": {"business": false, "count": "3", "type": "duration", "unit": "month"}, "offset_min": null, "relation": "before", "role": "notice", "type": "deadline.rule"}
+    offset='three months'
+    trigger='that date'
+1:682 duration 'three months' {"business": false, "count": "3", "type": "duration", "unit": "month"}
+1:796 deadline "ten days' notice" {"event": "notice", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "10", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "notice", "role": "notice", "type": "deadline.rule"}
+    offset='ten days'
+    trigger='notice'
+1:796 duration 'ten days' {"business": false, "count": "10", "type": "duration", "unit": "day"}
+
+## data-terms
+20:35 deadline '60 days after the services end' {"event": "other", "inclusive": false, "limit": "max", "offset": {"business": false, "count": "60", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "after", "role": "performance", "type": "deadline.rule"}
+    offset='60 days'
+    trigger='the services end'
+20:35 duration '60 days' {"business": false, "count": "60", "type": "duration", "unit": "day"}
+22:122 deadline '14 days' {"event": null, "inclusive": false, "limit": "max", "offset": {"business": false, "count": "14", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "after", "role": "performance", "type": "deadline.rule"}
+    offset='14 days'
+22:122 duration '14 days' {"business": false, "count": "14", "type": "duration", "unit": "day"}
+30:92 deadline '48 hours, after becoming aware of a personal data breach' {"event": "breach", "inclusive": false, "limit": "max", "offset": {"business": false, "count": "48", "type": "duration", "unit": "hour"}, "offset_min": null, "relation": "after", "role": "performance", "type": "deadline.rule"}
+    offset='48 hours'
+    trigger='becoming aware of a personal data breach'
+30:92 duration '48 hours' {"business": false, "count": "48", "type": "duration", "unit": "hour"}
+
+## uk-services
+3:25 date.agreement '3 March 2026' {"day": 3, "month": 3, "type": "date", "year": 2026}
+14:1 calendar.business_day '"Business Day" means a day other than a Saturday, Sunday or public holiday in England' {"calendars": ["GB-ENG"], "notes": [], "type": "deadline.business_day", "unknown_places": [], "weekend": [5, 6]}
+24:47 deadline '10 Business Days after the end of each month' {"event": "period_end", "inclusive": false, "limit": "max", "offset": {"business": true, "count": "10", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "after", "role": "performance", "type": "deadline.rule"}
+    offset='10 Business Days'
+    trigger='the end of each month'
+24:47 duration '10 Business Days' {"business": true, "count": "10", "type": "duration", "unit": "day"}
+24:81 recurrence 'each month' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "month"}
+32:44 deadline '30 days of receiving a valid invoice' {"event": "receipt", "inclusive": false, "limit": "max", "offset": {"business": false, "count": "30", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "after", "role": "payment", "type": "deadline.rule"}
+    offset='30 days'
+    trigger='receiving a valid invoice'
+32:44 duration '30 days' {"business": false, "count": "30", "type": "duration", "unit": "day"}
+36:83 recurrence 'any Contract Year' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "year"}
+42:133 period.lookback '12 months before the claim arose' {"event": "other", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "12", "type": "duration", "unit": "month"}, "offset_min": null, "relation": "before", "role": "lookback", "type": "deadline.rule"}
+    offset='12 months'
+    trigger='the claim arose'
+42:133 duration '12 months' {"business": false, "count": "12", "type": "duration", "unit": "month"}
+46:30 date.effective '1 April 2026' {"day": 1, "month": 4, "type": "date", "year": 2026}
+46:61 duration 'three years' {"business": false, "count": "3", "type": "duration", "unit": "year"}
+48:66 deadline "90 days' written notice" {"event": "notice", "inclusive": false, "limit": "min", "offset": {"business": false, "count": "90", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "notice", "role": "notice", "type": "deadline.rule"}
+    offset='90 days'
+    trigger='written notice'
+48:66 duration '90 days' {"business": false, "count": "90", "type": "duration", "unit": "day"}
+50:116 deadline '14 days of notice' {"event": "notice", "inclusive": false, "limit": "max", "offset": {"business": false, "count": "14", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "after", "role": "cure", "type": "deadline.rule"}
+    offset='14 days'
+    trigger='notice'
+50:116 duration '14 days' {"business": false, "count": "14", "type": "duration", "unit": "day"}
+54:71 deadline 'five years after termination' {"event": "termination", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "5", "type": "duration", "unit": "year"}, "offset_min": null, "relation": "after", "role": "survival", "type": "deadline.rule"}
+    offset='five years'
+    trigger='termination'
+54:71 duration 'five years' {"business": false, "count": "5", "type": "duration", "unit": "year"}
+63:9 recurrence 'per month' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "month"}
+63:42 recurrence 'the first Business Day of each month' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "month"}
+    role=payment
+68:1 recurrence 'Monthly' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "month"}
+    role=name
+
+## us-supply
+3:69 date.agreement 'June 15, 2025' {"day": 15, "month": 6, "type": "date", "year": 2025}
+    effective=True
+20:71 deadline 'forty- five (45) days before the requested delivery date' {"event": "delivery", "inclusive": false, "limit": "min", "offset": {"business": false, "count": "45", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "before", "role": "performance", "type": "deadline.rule"}
+    offset='forty- five (45) days'
+    trigger='the requested delivery date'
+20:71 duration 'forty- five (45) days' {"business": false, "count": "45", "type": "duration", "unit": "day"}
+22:26 deadline 'three (3) business days after receipt' {"event": "receipt", "inclusive": false, "limit": "max", "offset": {"business": true, "count": "3", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "after", "role": "performance", "type": "deadline.rule"}
+    offset='three (3) business days'
+    trigger='receipt'
+22:26 duration 'three (3) business days' {"business": true, "count": "3", "type": "duration", "unit": "day"}
+26:54 recurrence 'each week' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "week"}
+33:25 recurrence 'per calendar year' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "year"}
+37:43 deadline 'twelve (12) months after the Effective Date' {"event": "effective_date", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "12", "type": "duration", "unit": "month"}, "offset_min": null, "relation": "after", "role": "performance", "type": "deadline.rule"}
+    offset='twelve (12) months'
+    trigger='the Effective Date'
+37:43 duration 'twelve (12) months' {"business": false, "count": "12", "type": "duration", "unit": "month"}
+46:30 deadline 'two (2) years from delivery' {"event": "delivery", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "2", "type": "duration", "unit": "year"}, "offset_min": null, "relation": "after", "role": "survival", "type": "deadline.rule"}
+    offset='two (2) years'
+    trigger='delivery'
+46:30 duration 'two (2) years' {"business": false, "count": "2", "type": "duration", "unit": "year"}
+64:51 date 'December 31, 2028' {"day": 31, "month": 12, "type": "date", "year": 2028}
+68:1 deadline "sixty (60) days' prior written notice" {"event": "notice", "inclusive": false, "limit": "exact", "offset": {"business": false, "count": "60", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "notice", "role": "notice", "type": "deadline.rule"}
+    offset='sixty (60) days'
+    trigger='prior written notice'
+68:1 duration 'sixty (60) days' {"business": false, "count": "60", "type": "duration", "unit": "day"}
+37:43 deadline --anchored_to--> 3:69 date.agreement

@@ -7,9 +7,203 @@ Changelog
 Unreleased
 ----------
 
+Results that change
+~~~~~~~~~~~~~~~~~~~
+
+The same text can give different results from 2.3.0.  Compare them on your own
+documents before you upgrade.
+
+Positions
+
+* Positions cover the match only, without surrounding spaces or punctuation.
+* Positions of conditions and constraints count from the start of the document,
+  not of the sentence, and the text after the cue is filled in.
+
+Dates and durations
+
+* English dates are read by a grammar (``lexnlp.extract.en.date_grammar``) instead
+  of ``DateFinder`` and its classifier.  ``DateAnnotation.implied_parts`` names the
+  day or year which the text does not state, scores are fixed for each kind of
+  mention, a bare "12/21" is no longer a date, and times carry no
+  ``tzinfo``.
+* English business, working, banking and trading days have the duration type
+  ``business day`` instead of ``day``, and count as 7/5 of a calendar day in
+  ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
+  not counted, so this is an estimate: ``DurationAnnotation.has_business_days`` marks it,
+  also in sums such as "2 weeks and 3 business days", and ``value_dict`` keeps the
+  stated number.
+* English points in time, such as "the fifth business day" and "the third
+  anniversary", are no longer reported as durations.  Pass
+  ``include_positions=True`` to get them; ``DurationAnnotation.is_position`` marks them.
+* Dates which recur ("March 31 of each year") or have a blank day are not reported.
+* A combined duration ("2 years and 6 months") is reported in days.
+
+Numbers, money and percentages
+
+* Amounts such as ``£1.5m``, ``4 1/4%`` and ``-$45,000`` have the right value, and
+  amounts joined by "and" are all found.
+* The fraction of a German percentage is a real fraction: 5.5% is 0.055, not 5.5.
+* Portuguese "R$ 5 milhões" is 5,000,000, not 5.  Spanish "1.500 euros" is 1,500,
+  not 1.5.  Mexico and its neighbours use "1,500.50".
+* "One Million Dollars ($1,000,000)" is one result.  If the words and figures disagree,
+  both are returned.
+* Both ends of a range get the scale and currency: "$5 to $10 million" is 5,000,000 and
+  10,000,000.
+* "$" follows the currency the document defines, then the country of the locale.  In
+  ``es-MX`` it is ``MXN``.
+* A bare number near "price" or "cost" is money only next to the word or with two decimals.
+* Multiples such as "3.5x" are ratios.
+* A number in words is limited to 40 words.
+* The source text of an amount takes its unit from the words next to it, not from
+  elsewhere in the document.
+
+Companies
+
+* A company name is read backwards from its legal form in the source text.  Text in
+  capitals, accented names, names over two lines and more legal forms are found, and
+  neighbouring companies are separate results.
+* The position includes the full stop of "Inc." and "L.P.", and
+  ``return_source=True`` returns the name as it stands in the text.
+
+People, addresses and places
+
+* ``get_persons``, ``get_addresses`` and ``get_geopolitical`` use rules and name lists
+  that ship with the package, instead of NLTK's chunker and the address classifier, so
+  most of their results change.
+* "John Smith and Jane Doe" is two people, not one.  A surname alone keeps its title, as
+  in "Mr. Doe".
+* A town is joined only with its own state or country, and words such as "Agreement" are
+  no longer places.  ``window`` has no effect any more.
+* Addresses include the postcode and the country.  The old classifier is
+  ``get_address_spans_by_classifier``.
+
+Distances and ratios
+
+* ``get_distances`` returns more units: foot, yard, inch, meter, centimeter, millimeter
+  and nautical_mile.  Areas and speeds are left out.
+* Ranges and docket numbers such as "Months 25 to 36" are not ratios.  "two-for-one"
+  splits are.
+
+Courts, laws, marks and identifiers
+
+* ``get_acts`` returns full names ("Americans with Disabilities Act", not "Disabilities
+  Act"), and also codes, named laws and initials such as ERISA.
+* ``get_regulations`` finds many more kinds of reference, and each section in a list is
+  a result of its own.
+* "(c)" is a copyright notice only with a year, "All rights reserved" or a company.  It
+  used to match the third item of every list.
+* Trademarks no longer include neighbouring names, "Section 15(R)" is not one, and
+  "(SM)" and ℠ are recognised.
+* A bare "Supreme Court" or "Bankruptcy Court" has an empty jurisdiction.  It used to
+  get the first one in the table, such as Alabama.  One court is reported once.
+* Nine digits without dashes are a social security number only when the text says so.
+* Nine digits or characters are a CUSIP only when the text says "CUSIP" nearby.
+* A phone number written only with spaces needs a word such as "Tel" nearby or a
+  leading 1.
+* More courts are identified, and some court names and jurisdictions change, because the
+  longest reference wins.
+* With the optional ``lexnlp[citations]`` installed, ``get_citations`` finds citations with
+  eyecite, which finds more.  It is as fast as the built-in patterns on contracts and
+  about four times slower on court opinions.  Pass
+  ``engine="regex"`` to get the same results whether or not it is installed.
+
+Sentences, sections and pages
+
+* ``get_sentence_span`` and the functions built on it now use NUPunkt (MIT, no
+  dependencies of its own) for full stops and LexNLP rules for layout.  Clause
+  numbers such as ``8.`` stay with their heading, a sentence continues over a
+  page break, and Windows line endings work.  The earlier splitter remains as
+  ``get_punkt_sentence_span``.  The default sentence backend identity of the
+  hierarchy is now ``lexnlp.sentences.get_sentence_span:v2``, so manifests and
+  chunk identities change.
+* Splitting Spanish text with the English splitter now joins a clause number to its
+  clause, where it used to be a sentence of its own.
+* In ``lexnlp.nlp.en.segments.sections``, articles rank above sections:
+  ``abs_level`` is 3 for articles (was 5) and 4 for sections (was 3).
+* Text without page breaks is one page, and text with Windows line endings has
+  sections.  Both used to give nothing.
+* ``get_titles`` gives the name of the document first, and gives each title once.
+* ``get_paragraphs`` and ``get_pages`` read the layout instead of asking a classifier.
+  Paragraphs are also found where a text has no blank lines, and pages by page numbers,
+  ruled lines and form feeds.  ``get_page_spans`` gives the positions.  The earlier versions
+  remain as ``get_model_paragraph_spans`` and ``get_model_pages``, and are used if
+  ``window_pre``, ``window_post`` or ``score_threshold`` is given.
+
+Definitions, conditions and constraints
+
+* Definitions come in a fixed order.  It used to vary between runs of Python.
+* All three return more results, because many more phrases are recognised.
+
+German, Spanish and Portuguese
+
+* A language without rules raises ``UnsupportedLocaleError``.  It used to be read with
+  the English rules, which made "5,125%" in a French text 5125 percent.  An empty locale
+  still means English.
+* The region counts: ``de-AT``, ``de-CH``, ``es-MX`` or ``pt-PT`` chooses the courts,
+  laws, currency and identifier formats.
+* Dates, durations, courts, laws, citations, identifiers and definitions are read by new
+  rules, so most of these results change.
+* A law reference is one result: "art. 5º, XXXV, da Constituição Federal".
+* The position of a definition covers the term without its quotes, and ``name`` has no
+  quotes either.  Statements such as "the contract is void" are no longer definitions.
+* Business days have the type ``business day`` and are not added to calendar days.
+* Ministries and agencies are no longer regulations.  In Spanish,
+  ``RegulationsParser(include_authorities=True)`` brings them back.
+* A court type alone, such as "BFH" or "Tribunal de Contas", is not a court.
+* A Portuguese "quinzena" is 15 days.
+
+Contract models
+
+* ``is_contract`` uses a new bundled model, which reads the start of the text only.
+  Blank text is never a contract.
+* Contract-type probabilities are calibrated.  The previous default model was so
+  unsure of right answers that ``detect_contract_type`` almost never answered on
+  full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to
+  match the new probabilities.
+* The contract-type model has no "NOT A CONTRACT" type any more.  Use
+  ``is_contract`` first.
+* The contract-type predictor no longer trains a model on first use when the
+  released one cannot be loaded.
+
+Changes to calls
+~~~~~~~~~~~~~~~~
+
+* The inner methods of ``PtDateParser`` changed, and ``DeutscheParsingMethods`` is gone.
+* ``extract_batch`` and ``extract_batch_async`` take ``executor="process"`` to use
+  every processor core.  With threads, the default for ``max_workers`` is 1, not 8,
+  because more threads made extraction slower.
+* The bundled models load when first used.  Names such as
+  ``PAGE_SEGMENTER_MODEL`` refer to a stand-in, so ``isinstance`` checks on them fail.
+* ``SENTENCE_SPLITTERS``, ``SENTENCE_SPLITTERS_LOWER_EXCLUDE``, ``NOT_SENTENCES`` and
+  ``STRIP_GROUP`` are gone from ``lexnlp.nlp.en.segments.sentences``.
+* ``safe_failure`` hides errors but no longer ``KeyboardInterrupt``, ``SystemExit`` or
+  a timeout raised as a ``BaseException``.
+* gensim is no longer installed with LexNLP.  Saved Doc2Vec models still work, without it
+  and on Python 3.14.  Training a new one needs ``lexnlp[doc2vec-training]`` on
+  Python 3.13.
+* ``lexnlp.extract.common.money_detector`` is gone, and so are module tables and
+  patterns such as ``DISTANCE_TOKEN_MAP``, ``DISTANCE_PTN``, ``RATIO_PTN``,
+  ``PERCENT_UNIT_MAP`` and ``CURRENCY_TOKEN_MAP``.  To add a unit, call ``add_unit`` from
+  ``lexnlp.extract.common.numbers.extractors``.  Currencies and percentage signs cannot
+  be changed.
+* ``elasticsearch`` is no longer installed with LexNLP, which did not use it.
+  ``nupunkt``, ``courts-db``, ``phonenumbers`` and ``python-stdnum`` are new dependencies.  scikit-learn must be older than 1.10, which cannot
+  load the bundled models.
+
 Added
 ~~~~~
 
+* Importing an extractor no longer loads models it may not use.  Importing the English
+  dates takes 0.5 seconds instead of 3.3.
+* ``lexnlp.extract.ner.gliner_backend`` finds organisations and people with an optional
+  small model.  Install it with ``lexnlp[gliner]``.
+* Spanish has amounts, money, percentages, ratios, distances, durations, citations, laws,
+  trademarks and URLs.  German has identifiers, personal data, ratios, distances,
+  trademarks and URLs.  German laws and courts work without loading a dictionary first.
+* ``all_locales`` has laws, identifiers, personal data, distances, ratios, trademarks and
+  URLs.
+* ``measures`` finds areas, volumes, masses and energy in all four languages.  It still
+  misses many English volumes.
 * ``lexnlp.extract.en.identifiers`` finds identifiers and personal data in
   English text, checks their check digits, and says why each one was accepted.
   ``redact_identifiers`` replaces them with their types.  ``get_pii`` takes
@@ -35,12 +229,13 @@ Added
   fields as the English ones.
 * German, Spanish and Portuguese definitions are found by a new grammar, which
   reads glossaries, operators such as "significa" and party labels such as
-  "nachfolgend", and gives the meaning, kind and aliases.  **Changed:** as in
-  English, ``coords`` now cover the term only and ``name`` has no quotation
-  marks.  Statements such as "the contract is void" are no longer definitions.
+  "nachfolgend", and gives the meaning, kind and aliases.
   The ``make_*_definitions_parser`` functions still give the old results.
 * ``scripts/score_clauses.py`` and labelled contract passages in
   ``benchmarks/labels`` measure all of this.
+* ``get_person_annotations`` and ``get_place_annotations`` are new.  A place has its
+  country, its kind and its use in the contract, such as governing law.  Address
+  annotations have street, city, region, postcode and country.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the
@@ -63,7 +258,6 @@ Added
   statute-profile scaling lane.  These small synthetic fixtures are not
   held-out SOTA evidence; representative legal, layout and multilingual
   evaluation remains a promotion gate.
-
 * Dates given by their distance from another date
   (``lexnlp.extract.en.relative_dates``): "the third anniversary of the Effective
   Date", "within 10 business days after receipt of the invoice".  The date is
@@ -82,35 +276,22 @@ Added
   tenancies, grants, frameworks and data sharing agreements.
 * ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
   openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
-
-Changed
-~~~~~~~
-
-* Citations are found about twice as fast in court opinions and five times as
-  fast in contracts when eyecite is installed, with the same results.  A
-  citation after whitespace at the very start of a text is no longer missed.
-* Contract-type probabilities are calibrated.  The previous default model was so
-  unsure of right answers that ``detect_contract_type`` almost never answered on
-  full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to
-  match the new probabilities.
-* The contract-type model has no "NOT A CONTRACT" type any more.  Use
-  ``is_contract`` first.
-* The contract-type predictor no longer trains a model on first use when the
-  released one cannot be loaded.
-* ``get_sentence_span`` and the functions built on it now use NUPunkt (MIT, no
-  dependencies of its own) for full stops and LexNLP rules for layout.  Clause
-  numbers such as ``8.`` stay with their heading, a sentence continues over a
-  page break, and Windows line endings work.  The earlier splitter remains as
-  ``get_punkt_sentence_span``.  The default sentence backend identity of the
-  hierarchy is now ``lexnlp.sentences.get_sentence_span:v2``, so manifests and
-  chunk identities change.
+* ``lexnlp.nlp.en.segments.outline``: ``get_outline`` finds the clauses of a contract,
+  their headings and how they nest, and the title, table of contents, signature blocks and
+  attached schedules.  It reads the numbering as a sequence, so it also works where many
+  clauses share one line.  ``segment_document(..., structure_profile="contract")`` builds
+  the lossless hierarchy from it.
 
 Security
 ~~~~~~~~
 
+* Minimum versions of ``lxml``, ``requests``, ``skops`` and ``pyarrow`` rise past known
+  vulnerabilities.  The one in ``skops`` let a model file run code when it was loaded.
+* Acts, trademarks, URLs, companies, copyrights, section titles, German court citations and
+  numbers in words no longer take quadratic time on repetitive text.
+* Splitting paragraphs takes linear time.  32,000 characters on one line took 26 seconds.
 * Sentence splitting takes linear time.  32 KB of widely spaced text took
   several seconds.
-
 * Model downloads are verified against a reviewed manifest of SHA256 digests
   shipped in the package.  Previously the only integrity check was an optional
   ``Content-MD5`` response header, supplied by the same server as the bytes it
@@ -119,7 +300,7 @@ Security
   catalog paths so a tag cannot escape the catalog directory or traverse a
   symlink, and the install is atomic.  A tag absent from the manifest is
   refused before any network request.
-* ``nltk`` moves to ``>=3.10.3``, clearing 35 known vulnerabilities in the
+* ``nltk`` moves to ``>=3.10.4``, clearing 35 known vulnerabilities in the
   previously pinned line.  ``click``, ``pygments`` and ``soupsieve`` move with
   it, clearing three more.
 * Catastrophic backtracking is gone from the condition and constraint
@@ -128,26 +309,16 @@ Security
   seconds in each.  It is now 0.0006 seconds and linear.  This was a
   denial-of-service exposure on attacker-supplied document text.
 
-Changed
-~~~~~~~
-
-* English dates are read by a grammar (``lexnlp.extract.en.date_grammar``) instead
-  of ``DateFinder`` and its classifier.  ``DateAnnotation.implied_parts`` names the
-  day or year which the text does not state, scores are fixed for each kind of
-  mention, a bare "12/21" is no longer a date, and times carry no ``tzinfo``.
-* English business, working, banking and trading days have the duration type
-  ``business day`` instead of ``day``, and count as 7/5 of a calendar day in
-  ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
-  not counted, so this is an estimate: ``DurationAnnotation.has_business_days`` marks
-  it, also in sums such as "2 weeks and 3 business days", and ``value_dict`` keeps
-  the stated number.
-* English points in time, such as "the fifth business day" and "the third
-  anniversary", are no longer reported as durations.  Pass
-  ``include_positions=True`` to get them; ``DurationAnnotation.is_position`` marks them.
-
 Fixed
 ~~~~~
 
+* ``get_parties_as`` and ``get_address_annotations`` raised on every text in which they
+  found something.
+* Places found with a dictionary had shifted positions after straight quotes.
+* German, Spanish and Portuguese dates and German court citations could mix up
+  documents when several threads ran at once.
+* Finding trademarks or noun phrases changed NLTK's own tokenizer for the whole program,
+  so that later calls missed names.
 * "The 2010 calendar year" is not 2010 years, prices and dates in front of a unit are
   not its number, and "two London Banking Days" is found.
 * Both dates of "9/28/12-10/31/12" and "13-14 April 2016" are found.
@@ -199,12 +370,13 @@ Infrastructure
 
 * Dependency upper bounds, so a breaking major release downstream cannot
   silently break installs.  Python support remains ``>=3.13,<3.15``.
+* CI feeds every extractor damaged and repetitive text, and fails on an error or a
+  slowdown.
+* CI installs the package on Linux, macOS and Windows with Python 3.13 and 3.14, and
+  extracts real text with it.  GitHub Actions are pinned to exact commits.
 * Three CI jobs: a documentation build with warnings fatal, a ``pip-audit``
   supply-chain audit over the exported runtime lock, and the segmentation
   quality and performance gate.
-* Statement coverage is 100% across ``lexnlp``, ``scripts`` and ``ci``, with
-  ``fail_under = 100`` configured so it stays there.  The suite went from 1,798
-  passing with 6 failures to 3,871 passing with none.
 * ``ci/check_dist_contents.py`` gains sdist and wheel parity checking,
   duplicate-member and forbidden-member detection.
 * The documentation build is warning-clean under ``-W``; it previously emitted
@@ -228,7 +400,7 @@ Infrastructure
   Brazilian Portuguese capability by capability, with detection rates measured
   against ``faker``'s locale identifier shapes, and sets out a tiered route to
   parity.  Portuguese and English both reach 15 of 15 comparable capabilities;
-  Spanish reaches 6, and nine extractors have no Spanish implementation at all.
+  Spanish reached 6 when it was written, before most of its extractors were added.
 
 Known limitations
 ~~~~~~~~~~~~~~~~~
@@ -242,25 +414,11 @@ Known limitations
 * The clause and list patterns in the new hierarchy recognise ``1.``, ``1.2``,
   ``A.1``, ``(a)``, ``(i)``, ``1)`` and bullets, but not bare ``a.`` / ``i.``
   or ``Article I``, so outlines using those markers are not detected.
-* Spanish remains substantially behind English and Portuguese.  Nine
-  extractors have no Spanish implementation at all (money, percents, amounts,
-  durations, distances, ratios, citations, trademarks, urls), the Spanish court
-  dictionary holds only the 17 Tribunales Superiores de Justicia and omits the
-  Tribunal Supremo, the Tribunal Constitucional and the Audiencia Nacional, and
-  ``EsLanguageTokens.conjunctions`` still contains the German ``und`` and
-  ``oder``.  That last one is deliberately left alone: ``es/courts.py`` unions
-  the conjunction list into a character-wise ``line_breaks`` set, where the
-  German words are inert only because they are multi-character, so substituting
-  the real single-letter Spanish conjunctions without also removing that union
-  would shatter every court name containing an ``e``.
-* ``pt/pii.py`` covers only email addresses and telephone numbers.  CPF and
-  CNPJ are recognised, at 60/60 against generated samples, but only through
-  ``pt/identifiers.py``, so a caller asking a Portuguese document for its PII
-  receives no national identifiers.  English does not behave this way.
-* Portuguese ratio extraction still matches inside Brazilian identifiers, so
-  ``CNPJ 12.345.678/0001-95`` yields a spurious ratio.  Court lookup in both
-  Spanish and Portuguese is accent-sensitive, so OCR output that has lost a
-  cedilla does not match.
+* German and Portuguese definitions miss many terms.
+* Lists of German, Spanish and Portuguese courts, journals and law titles were not all
+  checked against an official source.  Neither were some identifier formats.
+* Not read: dates without a year, the lower figure of "de 3 a 5 años", and masked CPF numbers.
+* The English rules find few UK statutes and courts.
 
 2.3.0 - November 30, 2022
 -------------------------

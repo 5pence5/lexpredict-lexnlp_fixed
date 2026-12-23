@@ -177,6 +177,7 @@ class Mention:
     outer: bool = False  # it is the container of another mention
     silent: bool = False  # "the Schedule", with no number: a container and nothing more
     step: int = 0  # -1 for "the foregoing paragraph", 1 for "the following paragraph"
+    foreign: bool | None = None  # a model says whether it cites a law or another document
     main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
 
 
@@ -411,6 +412,21 @@ _NUMBERED_LINE = re.compile(r"^[ \t\xa0]*(\d{1,2}(?:\.\d{1,2})+)\.?(?=\s)", re.M
 def numbered_lines(text: str) -> frozenset[str]:
     """Return the numbers such as "7.1.1" that open a line."""
     return frozenset(m[1] for m in _NUMBERED_LINE.finditer(text))
+
+
+def mention_in(text: str, start: int, end: int) -> Mention | None:
+    """Read a passage that is known to be a reference, such as "(b)" or one cut by a page break."""
+    passage = re.sub(r"\s", " ", text[start:end])
+    for lead in ("", "clause ") if re.match(r"[(\d]", passage) else ("",):
+        for found in find_mentions(lead + passage)[:1]:
+            by = start - len(lead)
+            box = found.container
+            for part in (found, box) if box else (found,):
+                part.start, part.end = max(start, part.start + by), part.end + by
+                for item in part.items:
+                    item.start, item.end = item.start + by, item.end + by
+            return found
+    return None
 
 
 def find_mentions(text: str) -> list[Mention]:

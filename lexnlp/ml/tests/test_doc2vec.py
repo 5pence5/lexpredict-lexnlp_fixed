@@ -55,6 +55,19 @@ def test_documents_with_hardly_any_known_words(words: list[str]) -> None:
     assert numpy.isfinite(_model().infer_vector(words)).all()
 
 
+@pytest.mark.parametrize("name", CASES)
+@pytest.mark.parametrize("alpha", [0.025, 2.0])
+def test_words_computed_together_give_the_same_vector_as_one_by_one(
+    monkeypatch: pytest.MonkeyPatch, name: str, alpha: float
+) -> None:
+    # The high learning rate moves the outputs in and out of the range of the sigmoid table.
+    model, words = _model(name), CASES[name]["words"]
+    together = model.infer_vector(words, alpha=alpha, epochs=5)
+    monkeypatch.setattr("lexnlp.ml.doc2vec._WORDS_AT_ONCE", 1)
+    one_by_one = model.infer_vector(words, alpha=alpha, epochs=5)
+    numpy.testing.assert_allclose(together, one_by_one, rtol=0, atol=1e-3 * abs(one_by_one).max())
+
+
 def test_words_beyond_the_limit_are_ignored() -> None:
     model = _model("sum")
     words = ["w1", "w2", "w3", "w4"] * (MAX_DOCUMENT_WORDS // 4)

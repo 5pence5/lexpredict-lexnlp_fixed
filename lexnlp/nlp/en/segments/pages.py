@@ -1,10 +1,8 @@
 """Page segmentation for English.
 
-This module implements page segmentation in English using simple
-machine learning classifiers.
-
-Todo:
-  * Standardize model (re-)generation
+``get_page_spans`` and ``get_pages`` read the marks which page breaks leave in a text: form
+feeds, ``<PAGE>`` tags, page numbers which count up, and ruled lines. ``get_model_pages`` is
+the classifier of LexNLP 2.3 and earlier, which finds little but ``<PAGE>`` tags.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -16,9 +14,13 @@ __email__ = "support@contraxsuite.com"
 
 
 import os
+import re
 import string
 import unicodedata
-from collections.abc import Generator
+from collections.abc import Generator, Iterator, Sequence
+from itertools import pairwise
+from statistics import median
+from typing import Final, NamedTuple
 
 # Packages
 import pandas
@@ -142,9 +144,11 @@ def get_page_break_feature_names(
     return feature_vector
 
 
-def get_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generator:
+def get_model_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generator:
     """
-    Get pages from text.
+    Get pages from text with the classifier of LexNLP 2.3 and earlier.
+
+    Kept to reproduce earlier results; ``get_pages`` is more accurate.
     :param text:
     :param window_pre:
     :param window_post:
@@ -202,3 +206,182 @@ def get_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generat
     elif text.strip():
         # no page break: the text is a single page
         yield text
+
+
+_PAGE_TAG: Final = re.compile(r"^[ \t]*<PAGE>", re.IGNORECASE | re.MULTILINE)
+_LINE_END: Final = re.compile(r"\r\n|\n\r|\n|\r")
+_PAGE_NUMBER: Final = re.compile(
+    r"\s*(?P<open>[-–—]\s*|page\s+)?(?P<prefix>[A-Z]{1,2}-)?(?:(?P<digits>\d{1,4})|(?P<roman>[ivxl]{1,7}))"
+    r"\s*(?:[-–—]|of\s+\d+)?\s*",
+    re.IGNORECASE,
+)
+_RULE: Final = re.compile(r"\s*(?:-{70,}|_{70,}|={70,}|\*{70,})\s*")
+_ROMAN: Final = re.compile(r"(?:xl|x{0,3})(?:ix|iv|v?i{0,3})")
+_ROMAN_VALUES: Final = {"i": 1, "v": 5, "x": 10, "l": 50}
+# Fewer characters than this between two numbers are rows of a table, not pages.
+_SHORTEST_PAGE: Final = 300
+_SHORTEST_USUAL_PAGE: Final = 1000
+
+
+class _Line(NamedTuple):
+    start: int
+    end: int
+    text: str
+
+
+class _PageNumber(NamedTuple):
+    line: int
+    position: int
+    style: str
+    value: int
+
+
+def _lines(text: str) -> list[_Line]:
+    """The lines which are not blank. ``end`` is past the line break."""
+    lines = []
+    start = 0
+    for m in _LINE_END.finditer(text):
+        lines.append(_Line(start, m.end(), text[start : m.start()]))
+        start = m.end()
+    lines.append(_Line(start, len(text), text[start:]))
+    return [line for line in lines if line.text.strip()]
+
+
+def _page_number(line: _Line, index: int) -> _PageNumber | None:
+    if len(line.text.strip()) > 20:
+        return None
+    m = _PAGE_NUMBER.fullmatch(line.text)
+    if m is None:
+        return None
+    prefix = m["prefix"] or ""
+    if m["digits"]:
+        return _PageNumber(index, line.start, prefix, int(m["digits"]))
+    roman = m["roman"].lower()
+    if not _ROMAN.fullmatch(roman):
+        return None
+    values = [_ROMAN_VALUES[c] for c in roman] + [0]
+    return _PageNumber(index, line.start, prefix + "roman", sum(-a if a < b else a for a, b in pairwise(values)))
+
+
+def _longest_run(numbers: Sequence[_PageNumber]) -> list[int]:
+    """Indexes of the longest run of numbers which count up; a run may miss up to two pages."""
+    length: list[int] = []
+    before: list[int | None] = []
+    # The best run so far which ends in each number
+    ends: dict[tuple[str, int], int] = {}
+    for i, number in enumerate(numbers):
+        best = None
+        for step in (1, 2, 3):
+            j = ends.get((number.style, number.value - step))
+            if (
+                j is not None
+                and number.position - numbers[j].position >= _SHORTEST_PAGE
+                and (best is None or length[j] - step > length[best] - (number.value - numbers[best].value))
+            ):
+                best = j
+        length.append(1 if best is None else length[best] + 1)
+        before.append(best)
+        rival = ends.get((number.style, number.value))
+        if rival is None or length[i] >= length[rival]:
+            ends[number.style, number.value] = i
+    run: list[int] = []
+    i = length.index(max(length)) if length else None
+    while i is not None:
+        run.append(i)
+        i = before[i]
+    return run[::-1]
+
+
+def _number_runs(numbers: Sequence[_PageNumber]) -> Iterator[list[_PageNumber]]:
+    """Runs of page numbers. Exhibits often start to count again, so there can be several."""
+    pending = [numbers]
+    while pending:
+        part = pending.pop()
+        run = _longest_run(part)
+        if len(run) >= 2:
+            yield [part[i] for i in run]
+            pending += [part[: run[0]], part[run[-1] + 1 :]]
+
+
+def _breaks_from_numbers(lines: list[_Line]) -> Iterator[int]:
+    numbers = [n for i, line in enumerate(lines) if (n := _page_number(line, i)) is not None]
+    for run in _number_runs(numbers):
+        distance = median(b.position - a.position for a, b in pairwise(run))
+        if distance < _SHORTEST_USUAL_PAGE:
+            continue
+        before = run[0].position - lines[0].start
+        ruled = any(n.line + 1 < len(lines) and _RULE.fullmatch(lines[n.line + 1].text) for n in run)
+        at_the_top = run[0].value == 1 and before < distance / 10 and not ruled
+        for number in run:
+            if at_the_top:
+                yield number.position
+                continue
+            last = number.line
+            while last + 1 < len(lines) and _RULE.fullmatch(lines[last + 1].text):
+                last += 1
+            yield lines[last].end
+
+
+def _breaks_from_rules(text: str, lines: list[_Line]) -> Iterator[int]:
+    """
+    Ruled lines after a page number, or with blank lines on both sides. The rules of tables and
+    signatures have text next to them.
+    """
+    for i, line in enumerate(lines[1:-1], start=1):
+        if _RULE.fullmatch(line.text) and (
+            _page_number(lines[i - 1], i - 1) is not None
+            or (
+                _LINE_END.search(text, lines[i - 1].end, line.start)
+                and len(_LINE_END.findall(text, line.end, lines[i + 1].start)) >= 2
+            )
+        ):
+            yield line.end
+
+
+def get_page_spans(text: str) -> Generator[tuple[int, int, str]]:
+    """
+    Get page spans (start, end, page) from text.
+
+    The breaks come from form feeds. Without any, they come from ``<PAGE>`` tags, and without
+    these from ruled lines between blank lines, or from page numbers on lines of their own which
+    count up. A text without such marks is one page. Together the pages are the whole text,
+    except for pages without any text.
+    """
+    if "\f" in text.strip():
+        breaks = {m.end() for m in re.finditer("\f", text)}
+    elif _PAGE_TAG.search(text):
+        breaks = {m.start() for m in _PAGE_TAG.finditer(text)}
+    else:
+        lines = _lines(text)
+        ruled = set(_breaks_from_rules(text, lines))
+        numbered = set(_breaks_from_numbers(lines)) if lines else set()
+        # Page numbers in a file with ruled lines mostly repeat them, or are in a table of contents
+        breaks = ruled if 2 * len(ruled) > len(numbered) else numbered
+    for start, end in pairwise(sorted({0, len(text), *breaks})):
+        page = text[start:end]
+        if page.strip():
+            yield start, end, page
+
+
+def get_pages(
+    text: str,
+    window_pre: int | None = None,
+    window_post: int | None = None,
+    score_threshold: float | None = None,
+) -> Generator[str]:
+    """
+    Get pages from text. See ``get_page_spans``.
+
+    ``window_pre``, ``window_post`` and ``score_threshold`` are settings of the earlier
+    classifier. If any is given, the result is that of ``get_model_pages``.
+    """
+    if window_pre is None and window_post is None and score_threshold is None:
+        for _, _, page in get_page_spans(text):
+            yield page
+        return
+    yield from get_model_pages(
+        text,
+        window_pre=3 if window_pre is None else window_pre,
+        window_post=3 if window_post is None else window_post,
+        score_threshold=0.5 if score_threshold is None else score_threshold,
+    )

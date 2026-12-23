@@ -140,6 +140,15 @@ def test_added_to_the_rules():
     assert _caps(ODD, Fake(answer(cap=CAP))) == [(CAP, "model")]
 
 
+def test_the_dollar_follows_the_country():
+    text = ODD.replace(CAP, "$50,000")
+    registry = Registry()
+    register_with_caps(registry, Fake(answer(cap="$50,000")))
+    found = Engine(registry).extract(text, locale="en-AU").extractions
+    [cap] = [e for e in found if e.kind == "payment.cap" and e.provenance.rule_id == "model"]
+    assert str(cap.value) == "liability: ≤ AUD 50,000"
+
+
 def test_the_rules_version_of_a_cap_stays():
     text = "The parties agree as follows. The Supplier's liability shall not exceed $50,000."
     [(words, rule)] = _caps(text, Fake(answer(cap="$50,000")))

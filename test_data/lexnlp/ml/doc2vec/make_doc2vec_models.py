@@ -36,6 +36,8 @@ def main() -> None:
     cases = {}
     for name, settings in SETTINGS.items():
         model = Doc2Vec(documents, vector_size=12, min_count=1, epochs=20, workers=1, seed=1, **settings)
+        # gensim 4.4 overwrites this setting while it creates the model, but follows it afterwards.
+        model.cbow_mean = settings.get("dm_mean", 1)
         words = [*source.choices(WORDS, WEIGHTS, k=200), "unknown"]
         case = {
             "model": pickle.dumps(model),

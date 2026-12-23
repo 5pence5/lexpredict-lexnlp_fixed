@@ -12,7 +12,10 @@ import lexnlp
 from lexnlp.extract.de.dates import get_date_list as get_german_dates
 from lexnlp.extract.en.citations import get_citation_list
 from lexnlp.extract.en.conditions import get_condition_list
+from lexnlp.extract.en.contracts.predictors import ProbabilityPredictorIsContract
 from lexnlp.extract.en.dates import get_dates_list
+from lexnlp.extract.en.entities.person_names import find_person_names
+from lexnlp.extract.en.places import find_places
 from lexnlp.nlp.en.segments.pages import get_pages
 from lexnlp.nlp.en.segments.paragraphs import get_paragraphs
 from lexnlp.nlp.en.segments.sections import get_sections
@@ -43,8 +46,12 @@ def main() -> None:
         datetime.date(2029, 5, 31)
     ]
     assert [c[0] for c in get_citation_list("See Roe v. Wade, 410 U.S. 113 (1973).")] == [410]
+    # These read the bundled name and place lists.
+    assert [p.text for p in find_person_names('and Orla Hartmann (the "Executive")')] == ["Orla Hartmann"]
+    assert [p.country for p in find_places("The plant is in Goshen, Indiana.")] == ["US", "US"]
     assert len(get_condition_list(TEXT)) == 1
     assert len(get_sentence_list(TEXT)) >= 4
+    assert ProbabilityPredictorIsContract().is_contract(TEXT * 3) in {True, False}
     # These run the bundled tree models. ``list`` surfaces a model that cannot be read.
     assert list(get_paragraphs(TEXT))
     assert list(get_titles(TEXT)) == ["CREDIT AGREEMENT"]

@@ -177,3 +177,19 @@ def test_signing_entry_into_force_and_start(text: str, kind: str, words: str) ->
 )
 def test_dates_of_other_documents(text: str) -> None:
     assert not _only(text, "date.agreement")
+
+
+@pytest.mark.parametrize(
+    ("text", "role"),
+    [
+        ("The amount is stated in the annual funding agreement.", "name"),
+        ("The Reseller will provide a rolling weekly forecast of demand.", "name"),
+        ("The Tenant shall make annual payments of $500.", None),
+        ("The Supplier shall send a monthly progress report.", None),
+        ("The rent is payable monthly.", "payment"),
+        ("The rent is payable monthly in advance.", "payment"),
+    ],
+)
+def test_words_that_only_describe(text: str, role: str | None) -> None:
+    found = lexnext.extract(text, extractors=["deadlines.time"], locale="en").extractions
+    assert [dict(e.attributes).get("role") for e in found if e.kind == "recurrence"] == [role]
