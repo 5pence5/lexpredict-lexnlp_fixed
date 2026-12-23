@@ -188,8 +188,8 @@ def test_bounds(text: str, bound: str) -> None:
 
 def test_two_limits_on_one_base() -> None:
     low, high = analyse("The holdback is not less than 5% nor more than 10% of the Price.").terms
-    assert str(low.term) == "deposit: ≥ 5% × [Price]"
-    assert str(high.term) == "deposit: ≤ 10% × [Price]"
+    assert (low.term.bound, to_text(low.term.formula)) == ("at_least", "5% × [Price]")
+    assert (high.term.bound, to_text(high.term.formula)) == ("at_most", "10% × [Price]")
 
 
 @pytest.mark.parametrize(
@@ -242,3 +242,31 @@ def test_schedules() -> None:
 def test_rates_need_a_rate() -> None:
     term = only("Interest accrues at SOFR plus 2%.")
     assert term.evaluate({"SOFR": percent("5.3")}).percent == percent("7.3").percent
+
+
+def test_one_limit_over_a_list() -> None:
+    text = (
+        "The Lender will advance up to but not exceeding: for Alder, the sum of $15,594.93; "
+        "for Birch, the sum of $10,735.25."
+    )
+    assert [t.term.bound for t in analyse(text).terms] == ["at_most", "at_most"]
+
+
+def test_british_per_cent_with_a_full_stop() -> None:
+    (found,) = analyse("Holders of at least 90 per cent. (90%) of the shares consent.").terms
+    assert found.term.bound == "at_least"
+    assert len(found.mentions) == 1
+    assert str(only("It is 5 per cent. of the Price.")).endswith("5% × [Price]")
+
+
+@pytest.mark.parametrize(
+    ("text", "trigger"),
+    [
+        ("The Distributor shall notify the Licensor if $10 or more is unpaid.", True),
+        ("In the event that at least $10 is unpaid, the Licensor may terminate.", True),
+        ("If the Agreement ends, at least $10 is payable.", False),
+        ("Licensee shall pay at least $10 per month.", False),
+    ],
+)
+def test_a_trigger_is_not_a_floor(text: str, trigger: bool) -> None:
+    assert analyse(text).terms[0].is_trigger is trigger

@@ -12,6 +12,7 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from .purpose import Amount, features, load_model
 from .read import Mention, Reader
 from .words import word_set
 
@@ -37,6 +38,7 @@ class Cue:
     label: str
     first: int = 0
     last: int = 0
+    probability: float = 1.0
 
 
 # ---------------------------------------------------------------------------------------- bounds
@@ -125,6 +127,9 @@ _CAP_NOUNS = {
 _CLAUSE_BREAKS = frozenset({";", "."})
 # After one of these a new condition starts, so a "not" before it does not reach the amount.
 _CONDITIONS = word_set("unless until if when where once after which whose")
+_TRIGGERS = word_set("if when whenever unless until")
+_TRIGGER_ENDS = word_set("shall will must may then , ; .")
+_LIST_ENDS = word_set("shall will must may is are . if unless provided")
 _ANY_DISTANCE = word_set("no neither nor never none")
 _LETTING = word_set("permit allow cause let suffer")
 
@@ -246,7 +251,28 @@ class MeaningReader:
     def bound(self, first: int, last: int) -> Cue:
         """Return which way the amount at these tokens limits."""
         cue = self._before(first) or self._after(last) or self._named_limit(first)
-        return cue or self._shared(first) or Cue("exact")
+        return cue or self._shared(first) or self._over_list(first) or Cue("exact")
+
+    def is_trigger(self, first: int) -> bool:
+        """Tell "if 10% or more are returned", which sets something off, from a limit."""
+        sentence = self.tokens[first].sentence
+        for k in range(first - 1, max(-1, first - 40), -1):
+            word = self.low(k)
+            if self.tokens[k].sentence != sentence or word in _TRIGGER_ENDS:
+                return False
+            if word in _TRIGGERS or (word == "event" and self.low(k + 1) in {"that", "of"}):
+                return True
+        return False
+
+    def _over_list(self, first: int) -> Cue | None:
+        """Read "not exceeding: for Alder, $5; for Birch, $6", where one limit covers a list."""
+        for k in range(first - 1, max(-1, first - 150), -1):
+            word = self.low(k)
+            if word == ":":
+                return self._before(k)
+            if word in _LIST_ENDS:
+                return None
+        return None
 
     def _shared(self, first: int) -> Cue | None:
         """Read one cue for two amounts: "not less than $1m per claim and $2m in the aggregate"."""
@@ -377,21 +403,26 @@ class MeaningReader:
         self._starts = [c[0] for c in cues]
         return cues
 
-    def purpose(self, first: int, last: int, base_end: int | None = None, form: str = "") -> Cue:
-        """Return what the amount at these tokens is for.
+    def purpose(self, amount: Amount) -> Cue:
+        """Return what an amount is for."""
+        opinions = self.opinions(amount.first, amount.last, amount.end, amount.form)
+        bound = self.bound(amount.first, amount.last).label
+        found = features(self.tokens, self.inside, amount, opinions, bound)
+        return Cue(*load_model().predict(found))
 
-        ``base_end`` is the end of the whole formula.
-        """
-        own = self._weigh(first, last, base_end, form, self.tokens[first].sentence)
-        if own.label != "other":
-            return own
-        # "(i) $25,000 on or before 1 February": what it is for was said just before.
-        before = self.tokens[first].sentence - 1
-        return self._weigh(first, last, base_end, form, before) if before >= 0 else own
+    def opinions(self, first: int, last: int, base_end: int | None, form: str) -> dict[str, float]:
+        """Return how strongly the word lists speak for each purpose."""
+        sentence = self.tokens[first].sentence
+        scores = self._scores(first, last, base_end, form, sentence)
+        if not scores and sentence:
+            # "(i) $25,000 on or before 1 February": what it is for was said just before.
+            scores = self._scores(first, last, base_end, form, sentence - 1)
+        return scores
 
-    def _weigh(self, first: int, last: int, base_end: int | None, form: str, sentence: int) -> Cue:
+    def _scores(
+        self, first: int, last: int, base_end: int | None, form: str, sentence: int
+    ) -> dict[str, float]:
         scores: dict[str, float] = {}
-        best: dict[str, tuple[float, int, int]] = {}
         stop = max(last, base_end or last)
         lo = bisect_left(self._starts, first - _REACH)
         hi = bisect_right(self._starts, stop + _REACH)
@@ -414,11 +445,4 @@ class MeaningReader:
                 crossed = sum(1 for k in range(stop, begin) if self.low(k) in {";"})
                 score = strength * 0.9 * 0.92**gap * 0.3**crossed
             scores[name] = max(scores.get(name, 0), score) + 0.15 * min(scores.get(name, 0), score)
-            if score > best.get(name, (0.0, 0, 0))[0]:
-                best[name] = (score, begin, end)
-        if not scores:
-            return Cue("other")
-        name = max(scores, key=lambda n: (scores[n], n))
-        if scores[name] < 0.35:
-            return Cue("other")
-        return Cue(name, best[name][1], best[name][2])
+        return scores

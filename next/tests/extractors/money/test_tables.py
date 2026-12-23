@@ -1,0 +1,78 @@
+"""Tables where the currency or the scale stands away from the figures. All are invented."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+
+from lexnext.extractors.money.read import Reader
+
+
+def money(text: str) -> list[tuple[str, str | None]]:
+    return [
+        (f"{m.quantity.value:f}", m.currency)
+        for m in Reader(text).mentions()
+        if m.form == "money" and m.quantity
+    ]
+
+
+FIRST_ROW_HAS_THE_SIGN = """Minimum Deposits
+Taxable year Income Proceeds Total
+2027 to 2029 $3,150 1 $2,400 $5,550
+2030 to 2032 2,900 2 1,500 4,400
+2033 3,000 350 3,350
+Total 13,300
+"""
+
+
+def test_the_first_row_has_the_sign() -> None:
+    expected = "3150 2400 5550 2900 1500 4400 3000 350 3350 13300"
+    assert " ".join(v for v, _ in money(FIRST_ROW_HAS_THE_SIGN)) == expected
+
+
+@pytest.mark.parametrize(
+    ("heading", "row", "expected"),
+    [
+        ("Item Quantity Unit price (£) Total (£)", "Chairs 12 45.00 540.00", ["45.00", "540.00"]),
+        ("Year Fee (US$)", "2027 12,000", ["12000"]),
+        ("Budget (in thousands of dollars)", "Staff 1,250", ["1250000"]),
+        ("Budget ($ millions)", "Staff 12.5", ["12500000"]),
+        ("Costs £'000", "Staff 125", ["125000"]),
+    ],
+)
+def test_the_heading_has_the_currency(heading: str, row: str, expected: list[str]) -> None:
+    found = [Decimal(v) for v, _ in money(f"{heading}\n{row}\nOther {row.split(' ', 1)[1]}\n")]
+    assert found == [Decimal(v) for v in expected] * 2
+
+
+def test_a_scale_in_the_caption_reaches_signed_figures() -> None:
+    text = "(in thousands)\nRevenue $ 1,200 $ 1,400\nCosts 500 600\nProfit $ 700 $ 800\n"
+    expected = "1200000 1400000 500000 600000 700000 800000"
+    assert " ".join(v for v, _ in money(text)) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Schedule 1\nPhase 1 10,000 units\nPhase 2 12,000 units\n",
+        "Milestone Share\nSigning 10%\nDelivery 90%\n",
+        "Tenant pays the rent (in dollars) to the Landlord.\nSuite 1,200\nSuite 1,400\n",
+        "Page 12\nPage 13\n",
+        "Year Quantity\n2027 12,000\n2028 14,000\n",
+    ],
+)
+def test_other_numbers_are_left_alone(text: str) -> None:
+    assert money(text) == []
+
+
+def test_columns_that_are_not_money_stay_out() -> None:
+    text = "Hours Rate Total\nDesign 1,200 $90 $108,000\nTesting 1,000 80 80,000\n"
+    assert [v for v, _ in money(text)] == ["90", "108000", "80", "80000"]
+
+
+def test_a_year_heading_is_not_an_amount() -> None:
+    assert [v for v, _ in money("Year 1\nSigning $250,000\nLaunch $145,833\nYear 2\n")] == [
+        "250000",
+        "145833",
+    ]

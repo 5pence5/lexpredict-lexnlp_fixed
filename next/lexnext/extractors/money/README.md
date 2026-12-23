@@ -20,8 +20,9 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 ## What a term holds
 
 - `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
-- `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `not_a_limit` or `exact`.
-- `purpose`: liability, rent, royalty and so on, or `other`. This is the weakest part. See below.
+- `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
+- `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
+- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is.
 - `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
 - `issues`: what to check by hand.
 
@@ -30,11 +31,21 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 | `words_and_figures_differ`, `currencies_differ` | The document contradicts itself. The first reading is used, and the other is in `alternatives` |
 | `point_read_as_thousands` | "€1.500" was read as 1,500 |
 | `minus_sign_before` | A minus sign stands before the amount. The value is still positive |
-| `irregular_digit_grouping` | Commas in odd places |
+| `scale_from_heading` | "In thousands" or "£m" stands over the table, not beside the figure |
+| `irregular_digit_grouping` | Commas or points in odd places, such as "$80.000.00" |
 | `part_not_read`, `too_deeply_nested` | The formula leaves something out |
+| `left_side_may_be_longer` | The first part may be the end of a longer list |
 | `conditional_change_not_applied`, `steps_not_modelled` | "reduced by 50% if ...", "for each 0.1% below ..." |
 | `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
 | `total_differs` | Instalments do not add up to the stated total |
+
+## Tables
+
+In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Rows must be on lines of their own.
+
+## When there is no formula
+
+A wrong formula is worse than none. Nothing is returned when the left side is only the end of a longer phrase ("the royalty payable to Acme less 5%"), when one member of a sum or a choice cannot be read, or when a sum of money is compared with a bare percentage. The amounts inside are still reported.
 
 ## Working things out
 
@@ -43,5 +54,6 @@ Values are `Decimal`. Unlike things are refused rather than guessed: two currenc
 ## Known limits
 
 - English only.
-- Calculations that run over several sentences, or are set out in tables, are not joined.
+- Calculations that run over several sentences, or are set out in tables, are not joined into one.
+- Formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
 - Agreement with labels made by AI readers, on 80 CUAD passages scored once and not used for tuning: amounts with the right value and span 93% precision and 93% recall; limits 97%; formulas 67% precision and 51% recall; purpose 43%. On the 124 passages used for tuning, formulas reach 84% and 84%, and purpose 77%, so expect the lower figures on new contracts. No lawyer has checked the labels.

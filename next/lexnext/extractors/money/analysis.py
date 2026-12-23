@@ -23,6 +23,7 @@ from .expr import (
 )
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
+from .purpose import Amount
 from .read import Mention, Reader
 from .schedule import PaymentSchedule, ScheduleReader
 from .words import word_set
@@ -90,6 +91,10 @@ class FoundTerm:
     bound_words: tuple[int, int] | None = None
     purpose_words: tuple[int, int] | None = None
     name_words: tuple[int, int] | None = None
+    is_trigger: bool = False
+    """The amount sets something off, as in "if 10% or more are returned". It limits no payment."""
+    purpose_probability: float = 1.0
+    """How sure the model is of the purpose, from 0 to 1. Not yet checked against real outcomes."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -192,8 +197,9 @@ def _term(
             "range_low" if lead.range_end == "low" else "range_high", bound.first, bound.last
         )
     form = lead.form if lead else "money"
-    lead_last = lead.last if lead else formula.first + 1
-    purpose = meaning.purpose(formula.first, lead_last, formula.last, form)
+    first, last = (lead.first, lead.last) if lead else (formula.first, formula.first + 1)
+    value = lead.quantity.value if lead and lead.quantity else None
+    purpose = meaning.purpose(Amount(first, last, formula.last, form, value))
     name = _defined_after(reader, formula.last) or _defined_before(reader, formula.first)
     tokens = reader.tokens
 
@@ -210,6 +216,8 @@ def _term(
         place(bound.first, bound.last),
         place(purpose.first, purpose.last),
         place(*name) if name else None,
+        meaning.is_trigger(first),
+        purpose.probability,
     )
 
 

@@ -8,6 +8,7 @@ is no backtracking regular expression, so cost grows in step with length.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from decimal import Decimal
@@ -23,6 +24,7 @@ from .currencies import (
     symbols_index,
 )
 from .expr import Quantity
+from .tables import Cell, table_cells
 from .words import word_set
 
 __all__ = ["Mention", "Reader", "Token", "tokenize"]
@@ -46,8 +48,8 @@ class Mention:
 
     ``quantity`` is ``None`` when the number is redacted or left blank. ``currency_basis`` says
     how the currency is
-    known: "stated" next to the amount, "document" from a statement elsewhere, or "assumed" from
-    the default.
+    known: "stated" next to the amount, "document" from a statement elsewhere, "table" from the
+    rest of the table the figure is in, or "assumed" from the default.
     ``alternatives`` holds other valid readings, best first.
     """
 
@@ -846,7 +848,9 @@ class Reader:
         if word in {"%", "percent", "pct", "percentum", "％"}:
             return "percent", i + 1, None
         if word == "per" and following in {"cent", "centum"}:
-            return "percent", i + 2, None
+            # "90 per cent. (90%)": the older British style keeps a full stop
+            stop = self.low(i + 2) == "." and self.low(i + 3) == "("
+            return "percent", i + 2 + stop, None
         if word in {"percentage", "percent"} and following in {"point", "points"}:
             return "percent", i + 2, None
         if word in {"basis", "basis-point"} and following in {"point", "points"}:
@@ -1046,6 +1050,42 @@ class Reader:
 
     def mentions(self) -> Iterator[Mention]:
         """Return every quantity, in order and without overlaps."""
+        cells = list(table_cells(self.text))
+        if not cells:
+            yield from self._written()
+            return
+        found = list(self._written())
+        starts = [m.start for m in found]
+        for cell in cells:
+            k = bisect_left(starts, cell.end) - 1
+            near = found[k] if k >= 0 and found[k].end > cell.start else None
+            if near is None:
+                own = self._from_table(cell)
+                if own:
+                    found.insert(k + 1, own)
+                    starts.insert(k + 1, own.start)
+            elif cell.value is None and near.form == "money" and near.quantity:
+                found[k] = _rescaled(near, cell.scale)
+        yield from found
+
+    def _from_table(self, cell: Cell) -> Mention | None:
+        """Turn a bare figure that its table shows to be money into a mention."""
+        first = bisect_left(self.tokens, cell.start, key=lambda t: t.start)
+        last = bisect_left(self.tokens, cell.end, key=lambda t: t.start)
+        if last <= first or self.tokens[first].start != cell.start or cell.value is None:
+            return None
+        if self.tokens[last - 1].end != cell.end:
+            return None
+        currency = (
+            _Currency(cell.code, last, "table")
+            if cell.code
+            else replace(self._settle("$", last), basis="table")
+        )
+        issues = ("scale_from_heading",) if cell.scale else ()
+        return self._make(first, last, "money", _Number(cell.value, last), currency, issues)
+
+    def _written(self) -> Iterator[Mention]:
+        """Return the quantities that say what they are beside the number."""
         i, count = 0, len(self.tokens)
         while i < count:
             pair = self._range_at(i)
@@ -1211,3 +1251,15 @@ class Reader:
 def _ratio(text: str) -> Decimal:
     top, below = text.split("/")
     return Decimal(top) / Decimal(below)
+
+
+def _rescaled(mention: Mention, scale: int) -> Mention:
+    """Apply "in thousands", said over a table, to a figure in it."""
+    if mention.quantity is None:
+        return mention
+    return replace(
+        mention,
+        quantity=replace(mention.quantity, value=mention.quantity.value.scaleb(scale)),
+        alternatives=tuple(replace(q, value=q.value.scaleb(scale)) for q in mention.alternatives),
+        issues=(*mention.issues, "scale_from_heading"),
+    )

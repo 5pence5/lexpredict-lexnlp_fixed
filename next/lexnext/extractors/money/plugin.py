@@ -105,6 +105,8 @@ def _kind(found: FoundTerm) -> str:
     only_rates = all(m.form != "money" for m in found.mentions)
     if only_rates and term.purpose in _NOT_MONEY:
         return "measure.term"
+    if found.is_trigger:
+        return "payment.term"
     return {"at_most": "payment.cap", "at_least": "payment.floor"}.get(term.bound, "payment.term")
 
 
@@ -134,7 +136,12 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
             value=term,
             rule_id=type(term.formula).__name__.lower(),
             parts=tuple(parts),
-            attributes={"bound": term.bound, "purpose": term.purpose},
+            attributes={
+                "bound": term.bound,
+                "purpose": term.purpose,
+                "is_trigger": item.is_trigger,
+                "purpose_probability_percent": round(100 * item.purpose_probability),
+            },
             key=key,
             links=tuple(Link(kind="payment.based_on", key=name) for name in sorted(names)),
         )

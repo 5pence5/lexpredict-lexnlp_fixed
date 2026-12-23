@@ -80,3 +80,11 @@ def test_terms_never_overlap() -> None:
     found = analyse(" ".join(SAMPLES) + " $5lateat x $5 month, or $6 if greater, less 5%.")
     for a, b in zip(found.terms, found.terms[1:], strict=False):
         assert a.end <= b.start
+
+
+def test_a_trigger_is_not_reported_as_a_floor() -> None:
+    engine = engine_for(MoneyExtractor(), _values)
+    trigger = "The Distributor shall notify the Licensor if $10 or more is unpaid."
+    floor = "Licensee shall pay at least $10 per month."
+    assert "payment.floor" not in {e.kind for e in engine.extract(trigger, locale="en")}
+    assert "payment.floor" in {e.kind for e in engine.extract(floor, locale="en")}
