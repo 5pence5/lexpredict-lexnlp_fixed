@@ -12,8 +12,8 @@ What was decided where the specification was silent, or where this package diffe
 6. **Asking for a relation returns its ends.** Otherwise every such relation would lose its ends and be dropped.
 7. **Batches have a time limit.** A crash or timeout costs only the document being worked on.
 8. **Bundled plug-ins need no list.** Any sub-package of `extractors` or `packs` with a `plugin` module is loaded.
-
 9. **The locale is optional.** Without it, very common words settle the language, or the call fails and says so. A language that no extractor covers gives an issue, not a quiet empty result.
+10. **The package ships two layers and an outline.** The specification left layers to plug-ins. Three plug-ins then each wrote their own sentence splitter, so `lexnext.structure` does it once. Extractors import `outline()` instead of asking the engine for it, so the plug-in interface did not change.
 
 ## Where the specification was silent
 
@@ -35,3 +35,4 @@ What was decided where the specification was silent, or where this package diffe
 - **Numbers** also accept `int`, which is exact.
 - **Argument errors in a batch** always raise, also with `on_error="collect"`.
 - **Python's own exception chain** still holds the original error of a failed extractor, which may quote the document. Our messages, issues and logs do not.
+- **Clauses that are worked out from plain text stay out of the result.** Links by `block_id` point only at blocks the caller's document has. Link to a `clause.numbered` extraction instead.

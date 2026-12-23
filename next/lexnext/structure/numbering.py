@@ -1,0 +1,1073 @@
+# SPDX-License-Identifier: MIT
+"""The numbered structure of a contract, worked out from its text.
+
+Plain text says nothing about structure except the numbers themselves, and many
+contracts arrive as a few very long lines with "2. Licence. (a) The" in the
+middle of them. So a number is accepted only when it continues a sequence that
+is already open, or starts one that is later continued. "Within 5 days" and
+"under Section 3.1" do neither.
+"""
+
+from __future__ import annotations
+
+import bisect
+import re
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field
+from itertools import pairwise, zip_longest
+from typing import Literal
+
+from .labels import number, readings
+from .mentions import NOT_IDS, Mention
+
+type Range = tuple[int, int]
+type ClauseKind = Literal["article", "clause", "attachment", "part", "recital"]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Clause:
+    """A numbered provision or an attachment. The range covers its sub-clauses."""
+
+    id: str
+    kind: ClauseKind
+    label: str  # as printed: "(b)", "5.1", "ARTICLE IV", "Schedule 2"
+    full: str  # as cited from the top of its container: "5.1(b)"
+    start: int
+    end: int
+    label_end: int  # where the label stops and the text begins
+    parent: str | None = None
+    number: tuple[int, ...] = ()  # (5, 1) for "5.1", "5.01" and "Section 5.1"
+    marks: tuple[str, ...] = ()  # ("b", "ii") for the bracketed part of "5.1(b)(ii)"
+    heading: Range | None = None
+    confidence: float = 1.0
+
+
+_ATTACHMENT = re.compile(
+    r"(?<![\w-])(?P<word>EXHIBIT|SCHEDULE|ANNEX(?:URE)?|APPENDIX|ATTACHMENT|ADDENDUM"
+    r"|Exhibit|Schedule|Annex(?:ure)?|Appendix|Attachment|Addendum)"
+    r"(?:[ \t\xa0]+(?:(?i:No\.?"
+    r"|Number)[ \t]*)?[\"“'‘]?(?P<id>\d{1,3}(?:[.-]\d{1,3})*[A-Z]?(?:\([a-z0-9]{1,3}\))*"
+    r"|[IVX]{1,5}(?!\w)"
+    r"|[A-Z]{1,2}(?:[.-]?\d{1,3})*(?:-[A-Z])?|(?i:one|two|three|four|five|six|seven|eight|nine"
+    r"|ten))[\"”'’]?(?![\w]))?"
+)
+_PART = re.compile(
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<word>PART|Part)[ \t\xa0]+(?P<id>[A-Z]|\d{1,2}"
+    r"|[IVX]{1,5})(?!\w)(?![.,;] ?[a-z])"
+)
+_NAMED = re.compile(
+    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
+    r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
+    r"|eight|nine|ten|eleven|twelve|thirteen"
+    r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))[.:]?(?![\w(])"
+)
+_DECIMAL = re.compile(
+    r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
+)
+_BRACKET = re.compile(
+    r"(?<![\w)(])\((?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
+    r"|([a-z])\2\2)\)(?!\()"
+)
+_LETTERED = re.compile(
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>[A-Za-z]|[IVXL]{1,6}|[ivxl]{1,6})(?P<close>[.)])(?=[ \t\xa0])"
+)
+# "...; and   C. In press releases": lettered items in the middle of a long line.
+_INLINE_LETTER = re.compile(
+    r"(?:(?<=[.:;]\s)|(?<=[ \xa0]{2})|(?<=; and )"
+    r"|(?<=; or ))(?P<id>[A-Z])\.(?=[ \xa0]{1,4}[A-Z\"“][\w’']*[ ,.])"
+)
+_SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
+_CITED = re.compile(
+    r"(?:\b(?:sections?|articles?|clauses?|paragraphs?|paras?|items?|parts?|exhibits?"
+    r"|schedules?|annex(?:es)?|appendix|rules?|form|no"
+    r"|see|as|under|in|of|to|and|or|by|with|than|from|page|for|is|are|at|per|through)\.?"
+    r"|[-–—&§$£€])\s*$",
+    re.IGNORECASE,
+)
+_STOPS = frozenset('.;:!?)]"”’*_|')
+_FILING = re.compile(r"\s*(?:\d+\s+)?(?:EX(?:HIBIT)?[-. ]*)", re.IGNORECASE)
+_FAR = 40_000  # how far ahead a list may keep its next item
+
+_RANKS = {
+    "exhibit": 0,
+    "schedule": 0,
+    "attachment": 0,
+    "addendum": 0,
+    "annex": 1,
+    "appendix": 1,
+    "part": 2,
+}
+
+
+@dataclass(slots=True)
+class _Mark:
+    """A number that might open a clause."""
+
+    start: int
+    end: int
+    kind: str  # attachment, part, article, decimal, bracket, letter
+    text: str
+    number: tuple[int, ...] = ()
+    readings: list[tuple[str, int]] = field(default_factory=list)
+    line: bool = False  # first thing on its line
+    loud: bool = False  # followed by a title in capitals
+    word: str = ""
+    weak: bool = False  # nothing before it ends a sentence, as in "2. GRANT OF RIGHTS 2.1 The"
+
+
+@dataclass(slots=True)
+class _Node:
+    mark: _Mark
+    kind: ClauseKind
+    parent: _Node | None
+    number: tuple[int, ...] = ()
+    marks: tuple[str, ...] = ()
+    end: int = 0
+    style: str = ""
+    value: int = 0
+    confidence: float = 1.0
+    children: list[_Node] = field(default_factory=list)
+
+
+def _line_start(text: str, pos: int) -> bool:
+    i = pos - 1
+    while i >= 0 and text[i] in " \t\xa0":
+        i -= 1
+    return i < 0 or text[i] in "\n\r\f"
+
+
+def _after_page_number(text: str, m: re.Match[str]) -> bool:
+    """Whether only a page number stands before this on its line, and a title follows."""
+    return bool(
+        re.search(r"(?:^|\n)[ \t]*\d{1,3}[ \t]+$", text[max(0, m.start() - 12) : m.start()])
+        and re.match(r"[ \t:.–—-]*(?:\n|[A-Z]{2})", text[m.end() : m.end() + 12])
+    )
+
+
+def _before(text: str, pos: int) -> str:
+    i = pos - 1
+    while i >= 0 and text[i].isspace():
+        i -= 1
+    return text[i] if i >= 0 else ""
+
+
+def _opens_text(text: str, pos: int) -> bool:
+    """Whether a sentence, a quote or a bracket starts here."""
+    m = re.compile(r"[\s_*]*").match(text, pos)
+    at = m.end() if m else pos
+    return at >= len(text) or text[at].isupper() or text[at] in "\"“'‘([_*{"
+
+
+class _Collector:
+    """Finds every number that might open a clause."""
+
+    def __init__(self, text: str, mentions: Sequence[Mention]) -> None:
+        self.text = text
+        self.marks: list[_Mark] = []
+        self._spans = [(m.start, m.end) for m in mentions if m.items]
+        self._starts = [start for start, _ in self._spans]
+
+    def collect(self) -> list[_Mark]:
+        """Return the candidates in order, without overlaps."""
+        self._attachments()
+        self._parts()
+        self._named()
+        self._decimals()
+        self._brackets()
+        self._letters()
+        self.marks.sort(key=lambda x: (x.start, -x.end))
+        out: list[_Mark] = []
+        for mark in self.marks:
+            if not out or mark.start >= out[-1].end:
+                out.append(mark)
+        return out
+
+    def _cited(self, pos: int, *, inside: bool = True) -> bool:
+        """Whether a reference covers this position, so that it opens nothing."""
+        i = bisect.bisect_right(self._starts, pos) - 1
+        if i < 0:
+            return False
+        start, end = self._spans[i]
+        return (start < pos if inside else start <= pos) and pos < end
+
+    def _attachments(self) -> None:
+        text = self.text
+        for m in _ATTACHMENT.finditer(text):
+            if (
+                re.search(r"\b(?:hereto|attached) as\s*$", text[max(0, m.start() - 20) : m.start()])
+                or m["id"] in NOT_IDS
+            ):
+                continue
+            line = _line_start(text, m.start()) or _after_page_number(text, m)
+            upper = m["word"].isupper()
+            rest = text[m.end() : m.end() + 60]
+            if m["id"] is None:
+                eol = re.match(r"[ \t\xa0]*(?:\r?\n|$)", rest)
+                if not (line and eol and upper) or m["word"] not in {
+                    "SCHEDULE",
+                    "APPENDIX",
+                    "ANNEX",
+                    "ANNEXURE",
+                    "ADDENDUM",
+                }:
+                    continue
+            elif self._cited(m.start()):
+                continue
+            elif line:
+                if re.match(
+                    r"[ \t]*(?:,|;|\)|\.?[ \t]+(?:hereto|attached|of|to|and|or|shall|is|are|sets?"
+                    r"|for|in|as|which)\b)",
+                    rest,
+                ):
+                    continue
+                if (
+                    not upper
+                    and _before(text, m.start()) not in _STOPS | {""}
+                    and not _after_page_number(text, m)
+                    and not _blank_line(text, m.start())
+                ):
+                    continue
+            elif (
+                not upper
+                or _CITED.search(text[max(0, m.start() - 16) : m.start()])
+                or re.match(
+                    r"[ \t]*(?:[,;)]|\.?[ \t]+(?:hereto|attached|OF|TO|AND|OR|SHALL|IS|ARE|HERETO"
+                    r"|ATTACHED)\b)",
+                    rest,
+                )
+            ) or _before(text, m.start()) not in _STOPS | {""}:
+                continue
+            self.marks.append(
+                _Mark(
+                    m.start(),
+                    m.end(),
+                    "attachment",
+                    m[0],
+                    line=line,
+                    word=m["word"].lower().removesuffix("ure"),
+                )
+            )
+
+    def _parts(self) -> None:
+        text = self.text
+        for m in _PART.finditer(text):
+            self.marks.append(
+                _Mark(
+                    m.start("word"),
+                    m.end(),
+                    "part",
+                    text[m.start("word") : m.end()],
+                    line=True,
+                    word="part",
+                )
+            )
+
+    def _named(self) -> None:
+        text = self.text
+        for m in _NAMED.finditer(text):
+            line = _line_start(text, m.start())
+            word = m["word"]
+            value = number(m["id"] if not m["id"].islower() else "")
+            if value is None or self._cited(m.start()):
+                continue
+            if not _opens_text(text, m.end()) and not re.match(
+                r"\s*[-–—:]", text[m.end() : m.end() + 4]
+            ):
+                continue
+            prior = _before(text, m.start())
+            if not (
+                prior in _STOPS
+                or prior == ""
+                or word.isupper()
+                or (line and _blank_line(text, m.start()))
+            ):
+                continue
+            if not line and _CITED.search(text[max(0, m.start() - 16) : m.start()]):
+                continue
+            kind = "article" if word.lower() == "article" and len(value) == 1 else "decimal"
+            self.marks.append(
+                _Mark(
+                    m.start(),
+                    m.end(),
+                    kind,
+                    m[0].rstrip(".: "),
+                    value,
+                    line=line,
+                    word=word.lower(),
+                )
+            )
+
+    def _decimals(self) -> None:
+        text = self.text
+        named = {m.end for m in self.marks if m.kind in {"article", "decimal"}} | {
+            m.end - 1 for m in self.marks
+        }
+        for m in _DECIMAL.finditer(text):
+            if self._cited(m.start()) or m.end() in named or m.end("id") in named:
+                continue
+            line = _line_start(text, m.start())
+            weak = False
+            value = number(m["id"]) or (0,)
+            if len(value) > 1 and m["close"]:
+                continue
+            if not line:
+                strength = _inline_decimal(text, m, value)
+                if strength is None:
+                    continue
+                weak = strength == "weak"
+            elif len(value) == 1 and not (m["dot"] or m["close"]):
+                if (
+                    not re.match(
+                        r"[ \t\xa0]+(?!ARTICLE|SECTION|EXHIBIT|SCHEDULE|ANNEX)[A-Z\"“(\[]",
+                        text[m.end() : m.end() + 40],
+                    )
+                    or value[0] > 60
+                ):
+                    continue
+            elif (
+                not _opens_text(text, m.end())
+                and _before(text, m.start()) not in _STOPS
+                and not _blank_line(text, m.start())
+            ):
+                if len(value) == 1:
+                    continue
+                weak = True  # "...; or" on the line above, "31.1.5 where any" here
+            self.marks.append(
+                _Mark(m.start(), m.end(), "decimal", m[0], value, line=line, weak=weak)
+            )
+        for m in _SPACED_DOT.finditer(text):
+            if not self._cited(m.start()):
+                self.marks.append(
+                    _Mark(
+                        m.start(),
+                        m.end(),
+                        "decimal",
+                        m[0],
+                        (int(m["id"]),),
+                        line=_line_start(text, m.start()),
+                    )
+                )
+        for mark in self.marks:
+            if mark.kind == "decimal":
+                mark.loud = _is_loud(text, mark.end)
+
+    def _brackets(self) -> None:
+        text = self.text
+        for m in _BRACKET.finditer(text):
+            if self._cited(m.start(), inside=False):
+                continue
+            line = _line_start(text, m.start())
+            if not line and re.search(
+                r"\b(?:sections?|clauses?|paragraphs?|articles?|items?|\d)\s*$",
+                text[max(0, m.start() - 12) : m.start()],
+                re.I,
+            ):
+                continue
+            if options := readings(m["id"]):
+                self.marks.append(
+                    _Mark(m.start(), m.end(), "bracket", m["id"], readings=options, line=line)
+                )
+
+    def _letters(self) -> None:
+        text = self.text
+        for m in _LETTERED.finditer(text):
+            if self._cited(m.start("id")):
+                continue
+            if options := readings(m["id"]):
+                tag = [(style + m["close"], value) for style, value in options]
+                self.marks.append(
+                    _Mark(m.start("id"), m.end(), "letter", m["id"], readings=tag, line=True)
+                )
+        for m in _INLINE_LETTER.finditer(text):
+            if not self._cited(m.start()) and not _line_start(text, m.start()):
+                tag = [(style + ".", value) for style, value in readings(m["id"])]
+                self.marks.append(_Mark(m.start(), m.end(), "letter", m["id"], readings=tag))
+
+
+def _inline_decimal(
+    text: str, m: re.Match[str], value: tuple[int, ...]
+) -> Literal["firm", "weak"] | None:
+    """Judge a number in the middle of a line, or return ``None`` when it opens no clause."""
+    bare = m["dot"] and re.match(
+        r"\s+\d{1,3}\.", text[m.end() : m.end() + 12]
+    )  # numbers torn off their text
+    if not (bare or _opens_text(text, m.end())):
+        return None
+    weak = (
+        _before(text, m.start()) not in _STOPS
+        and not text[max(0, m.start() - 2) : m.start()].isspace()
+    )
+    begins = value == (1,) and (
+        re.match(r"[^.\n]{3,80}\s1\.1\b", text[m.end() : m.end() + 100])
+        or (
+            m["dot"] and re.search(r"[A-Z]{4}\s+$", text[max(0, m.start() - 8) : m.start()])
+        )  # after a title
+    )
+    if (
+        weak
+        and len(value) == 1
+        and not begins
+        and not re.match(r"[ \t\xa0]*[A-Z]{4}", text[m.end() : m.end() + 12])
+    ):
+        return None
+    if (
+        weak
+        and not re.search(r"[A-Z][\w’'&-]*\s*$|\d\s*$", text[max(0, m.start() - 30) : m.start()])
+        and len(value) > 1
+    ):
+        return None
+    if len(value) == 1 and not (m["dot"] or m["close"]):
+        return None
+    return "weak" if weak else "firm"
+
+
+def _is_title_like(text: str, pos: int) -> bool:
+    return (
+        re.match(r"[ \t\xa0]+[A-Z][\w’'-]*(?:[ ,&]+[\w’'-]+){0,7}[.:\n]", text[pos : pos + 90])
+        is not None
+    )
+
+
+def _is_loud(text: str, pos: int) -> bool:
+    """Whether a title in capitals starts here."""
+    title = re.sub(
+        r"[^A-Za-z]", "", re.split(r"[.:\n]", text[pos : pos + 40].lstrip(" .\t\n"), maxsplit=1)[0]
+    )
+    return len(title) > 3 and sum(c.isupper() for c in title) > 0.85 * len(title)
+
+
+def _blank_line(text: str, pos: int) -> bool:
+    return (
+        bool(re.search(r"\n[ \t\xa0\r]*\n[\s]*$", text[max(0, pos - 60) : pos]))
+        or not text[max(0, pos - 60) : pos].strip()
+    )
+
+
+class _Builder:
+    def __init__(self, text: str, marks: list[_Mark]) -> None:
+        self.text = text
+        self.marks = marks
+        self.root = _Node(_Mark(0, 0, "root", ""), "clause", None, style="root")
+        self.stack: list[_Node] = [self.root]
+        self.brackets: dict[tuple[str, int], list[int]] = {}
+        self.decimals: dict[tuple[int, ...], list[int]] = {}
+        for i, mark in enumerate(marks):
+            for reading in mark.readings:
+                self.brackets.setdefault(reading, []).append(i)
+            if mark.kind == "decimal":
+                self.decimals.setdefault(mark.number, []).append(i)
+        self.bounds = [i for i, m in enumerate(marks) if m.kind == "attachment"]
+
+    def build(self) -> _Node:
+        for i, mark in enumerate(self.marks):
+            if mark.kind in {"attachment", "part"}:
+                self._attachment(mark)
+            elif mark.kind == "article":
+                self._article(mark)
+            elif mark.kind == "decimal":
+                self._decimal(i, mark)
+            else:
+                self._listed(i, mark)
+        return self.root
+
+    def _push(self, node: _Node) -> None:
+        parent = node.parent or self.root
+        parent.children.append(node)
+        while self.stack[-1] is not parent:
+            self.stack.pop()
+        self.stack.append(node)
+
+    def _container(self) -> _Node:
+        return next(
+            n for n in reversed(self.stack) if n.kind in {"attachment", "part"} or n is self.root
+        )
+
+    def _attachment(self, mark: _Mark) -> None:
+        rank = _RANKS[mark.word]
+        parent = self.root
+        for node in self.stack[1:]:
+            if node.kind in {"attachment", "part"} and _RANKS[node.mark.word] < rank:
+                parent = node
+        name = _attachment_name(mark)
+        again = any(
+            _attachment_name(n.mark) == name for n in self.root.children if n.kind == "attachment"
+        )
+        if (
+            again
+            and self.stack[1:]
+            and self.stack[1].kind == "attachment"
+            and re.match(r"\s*(?i:to)\s", self.text[mark.end : mark.end + 6])
+        ):
+            parent = self.stack[1]  # "EXHIBIT A TO ASSIGNMENT AGREEMENT", itself Exhibit C
+        if (
+            mark.kind == "part"
+            and parent is self.root
+            and len(self.stack) > 1
+            and self.stack[1].kind != "part"
+        ):
+            return
+        self._push(_Node(mark, "part" if mark.kind == "part" else "attachment", parent))
+
+    def _article(self, mark: _Mark) -> None:
+        box = self._container()
+        last = next((n for n in reversed(box.children) if n.kind == "article"), None)
+        value = mark.number[0]
+        if last is not None and not (value == 1 or last.number[0] < value <= last.number[0] + 3):
+            return
+        if last is None and value != 1 and not mark.line:
+            return
+        self._push(_Node(mark, "article", box, number=mark.number, style="article", value=value))
+
+    def _follows(self, i: int, number_: tuple[int, ...]) -> bool:
+        """Whether this number comes up again as a mark before the next attachment."""
+        found = self.decimals.get(number_, [])
+        j = bisect.bisect_right(found, i)
+        if j == len(found):
+            return False
+        stop = bisect.bisect_right(self.bounds, i)
+        return stop == len(self.bounds) or found[j] < self.bounds[stop]
+
+    def _decimal(self, i: int, mark: _Mark) -> None:
+        n = mark.number
+        if mark.weak and n != (1,):
+            last = next(
+                (x for x in reversed(self.stack) if x.style in {"decimal", "article"}), None
+            )
+            if last is None or not _succeeds(last.number, n):
+                return
+        box = self._container()
+        depth = self.stack.index(box)
+        article = next((x for x in reversed(self.stack[depth:]) if x.kind == "article"), None)
+        runs = [x for x in self.stack[depth:] if x.style == "decimal"]
+        # An article resets the stack, but its sections may carry on the count.
+        carried = self._last_decimal(box) if article is not None and not runs else None
+
+        # A title in capitals carries on the count whose titles are in capitals.
+        nearest = (
+            sorted(runs, key=lambda x: (mark.loud and not x.mark.loud, -runs.index(x)))
+            if len(n) == 1
+            else runs[::-1]
+        )
+        for fits in (_succeeds, lambda old, new: self._skips(i, mark, old, new)):
+            for node in nearest:
+                if fits(node.number, n):
+                    self._add_decimal(mark, node)
+                    return
+        if (
+            mark.line
+            and not mark.weak
+            and runs
+            and _is_title_like(self.text, mark.end)
+            and (len(n) > 1 or mark.loud or mark.text.endswith("."))
+        ):
+            twin = next((x for x in reversed(runs) if x.number == n), None)
+            if twin is not None and mark.start - twin.mark.start < 8000:
+                self._add_decimal(mark, twin)  # the drafter used one number twice
+                return
+        if article is not None and (n[0] == article.number[0] and len(n) > 1):
+            if not runs or n > runs[-1].number:
+                self._push(_Node(mark, "clause", article, number=n, style="decimal"))
+            return
+        if carried is not None and (_succeeds(carried.number, n) or n in {(1,), (1, 1)}):
+            self._push(_Node(mark, "clause", article or box, number=n, style="decimal"))
+            return
+        if n in {(1,), (1, 1)}:
+            after = (2,) if n == (1,) else (1, 2)
+            if mark.line or self._follows(i, after):
+                if runs and not (self._follows(i, after) or self._follows(i, (1, 1))):
+                    return
+                # The first count in a container is its main numbering, whatever list came before.
+                parent = self.stack[-1] if runs or article is not None else box
+                self._push(_Node(mark, "clause", parent, number=n, style="decimal"))
+            return
+        if (
+            not runs
+            and article is None
+            and mark.line
+            and (mark.word or self._follows(i, (*n[:-1], n[-1] + 1)))
+            and n[0] <= 40
+        ):
+            self._push(
+                _Node(mark, "clause", self.stack[-1], number=n, style="decimal", confidence=0.6)
+            )
+
+    def _last_decimal(self, box: _Node) -> _Node | None:
+        node = box
+        best = None
+        while node.children:
+            node = node.children[-1]
+            if node.kind == "article":
+                inner = [c for c in node.children if c.style == "decimal"]
+                if not inner and node.parent is not None and len(node.parent.children) > 1:
+                    node = node.parent.children[-2]
+            if node.style == "decimal":
+                best = node
+        return best
+
+    def _skips(self, i: int, mark: _Mark, old: tuple[int, ...], new: tuple[int, ...]) -> bool:
+        """Accept a small jump, as when a number was misread, if what was skipped never appears."""
+        if new <= old or not (mark.line or mark.word or self._follows(i, (*new[:-1], new[-1] + 1))):
+            return False
+        depth = next(
+            (k for k, (a, b) in enumerate(zip(old, new, strict=False)) if a != b),
+            min(len(old), len(new)),
+        )
+        if depth == len(old):
+            return len(new) == len(old) + 1 and new[-1] <= 3
+        jump = new[depth] - old[depth]
+        if not 1 <= jump <= 4 or len(new) > depth + 2:
+            return False
+        if jump > 1:
+            return not any(
+                self._follows(i, (*new[:depth], k)) for k in range(old[depth] + 1, new[depth])
+            )
+        return len(new) == depth + 1 or new[-1] <= 3
+
+    def _add_decimal(self, mark: _Mark, node: _Node) -> None:
+        n = mark.number
+        at: _Node | None = node
+        while (
+            at is not None
+            and at.style == "decimal"
+            and not (len(at.number) < len(n) and n[: len(at.number)] == at.number)
+        ):
+            previous = at
+            at = at.parent
+            # Numbers inside brackets belong to another list than numbers outside.
+            while (
+                at is not None
+                and at.style not in {"decimal", "root", "article", ""}
+                and at.kind == "clause"
+            ):
+                probe: _Node | None = at
+                while (
+                    probe is not None
+                    and probe.style not in {"decimal", "root"}
+                    and probe.kind == "clause"
+                ):
+                    probe = probe.parent
+                if probe is None or probe.style != "decimal" or len(previous.number) == 1:
+                    break
+                at = probe
+            if at is not None and at.style == "decimal" and len(previous.number) == 1:
+                break  # the list started again at 1 inside another clause
+        self._push(_Node(mark, "clause", at or self.root, number=n, style="decimal"))
+
+    def _listed(self, i: int, mark: _Mark) -> None:
+        depth = self.stack.index(self._container())
+        open_ = [
+            n
+            for n in self.stack[depth:]
+            if n.style and n.style[0] in "(1aAiI" and n.style != "article"
+        ]
+        fits: list[tuple[int, _Node | None, str, int]] = []
+        for reading, value in mark.readings:
+            style = f"({reading}" if mark.kind == "bracket" else reading
+            for back, node in enumerate(reversed(open_)):
+                if node.mark.kind == mark.kind and node.style == style:
+                    if value == node.value + 1:
+                        fits.append((back, node, style, value))
+                    elif (
+                        node.value + 1 < value <= node.value + 3
+                        and mark.line
+                        and not self._ahead(i, style, node.value + 1, value)
+                    ):
+                        fits.append((back + 20, node, style, value))
+                    break
+            if value == 1 and (
+                self._starts_list(i, style)
+                or (mark.line and (mark.kind == "bracket" or _is_loud(self.text, mark.end)))
+            ):
+                fits.append((10 if not self._starts_list(i, style) else 5, None, style, value))
+        if not fits:
+            return
+        if len(fits) > 1 and self._carries_on(mark, fits):
+            fits = [f for f in fits if f[1] is not None and f[1].style[-1:] in "aA" and f[3] > 1]
+        if len(fits) > 1:
+            fits.sort(key=lambda f: (self._next_at(i, f[2], f[3] + 1), f[0]))
+        back, sibling, style, value = fits[0]
+        if sibling is None:
+            same = next((n for n in open_ if n.style == style and n.mark.kind == mark.kind), None)
+            parent: _Node | None = same.parent if same is not None else self.stack[-1]
+        else:
+            parent = sibling.parent
+        parent = parent or self.root
+        base = parent if parent.kind == "clause" and parent.style != "root" else None
+        node = _Node(
+            mark,
+            "clause",
+            parent,
+            number=base.number if base else (),
+            marks=(*(base.marks if base else ()), mark.text),
+            style=style,
+            value=value,
+            confidence=1.0 if back < 10 else 0.7,
+        )
+        self._push(node)
+
+    def _carries_on(self, mark: _Mark, fits: list[tuple[int, _Node | None, str, int]]) -> bool:
+        """Whether "(i)" on a new line is the letter after "(h)", not the start of a list."""
+        letter = any(
+            node is not None and node.mark.line and style[-1:] in "aA" and value > 1
+            for _, node, style, value in fits
+        )
+        return (
+            letter
+            and mark.line
+            and mark.kind == "bracket"
+            and _before(self.text, mark.start) == "."
+        )
+
+    def _next_at(self, i: int, style: str, value: int) -> int:
+        """Index of the next mark with this reading, or a large number."""
+        found = self.brackets.get((style.lstrip("("), value), [])
+        want = "bracket" if style[0] == "(" else "letter"
+        for k in range(bisect.bisect_right(found, i), len(found)):
+            if self.marks[found[k]].start - self.marks[i].start > _FAR:
+                break
+            if self.marks[found[k]].kind == want:
+                return found[k]
+        return 1 << 30
+
+    def _ahead(self, i: int, style: str, low: int, high: int) -> bool:
+        here = self._next_at(i, style, high + 1)
+        return any(self._next_at(i, style, v) < here for v in range(low, high))
+
+    def _starts_list(self, i: int, style: str) -> bool:
+        """Whether a second item follows before the list would have to start again."""
+        second = self._next_at(i, style, 2)
+        return second < 1 << 30 and second <= self._next_at(i, style, 1)
+
+
+def _succeeds(old: tuple[int, ...], new: tuple[int, ...]) -> bool:
+    if new == (*old, 1):
+        return True
+    for k in range(len(old)):
+        up = (*old[:k], old[k] + 1)
+        if new in {up, (*up, 1)}:
+            return True
+    return False
+
+
+def _finish(node: _Node, end: int) -> None:
+    stack = [(node, end)]
+    while stack:
+        here, stop = stack.pop()
+        here.end = stop
+        kids = here.children
+        for kid, after in zip_longest(kids, kids[1:]):
+            stack.append((kid, after.mark.start if after else stop))
+
+
+def _attachment_name(mark: _Mark) -> str:
+    word = mark.word
+    m = _ATTACHMENT.match(mark.text) or _PART.match(mark.text)
+    ident = m["id"] if m and m["id"] else ""
+    return f"{word.capitalize()} {ident}".strip()
+
+
+def _drop_filing_header(text: str, marks: list[_Mark]) -> list[_Mark]:
+    """Drop the "Exhibit 10.1" an agreement was filed under, as it is not inside an exhibit."""
+    for mark in marks[:3]:
+        if mark.kind == "attachment" and mark.word == "exhibit":
+            before = text[: mark.start].strip()
+            if len(before) < 200 and re.search(r"\d{1,2}(?:\.|-|\(|$)|[A-Z]$", mark.text):
+                name = _attachment_name(mark).lower()  # often printed again above the signatures
+                return [
+                    m
+                    for m in marks
+                    if m.kind != "attachment" or _attachment_name(m).lower() != name
+                ]
+        if mark.start > 4000:
+            break
+    return marks
+
+
+def _twin_key(mark: _Mark) -> tuple[str, object]:
+    if mark.kind in {"attachment", "part"}:
+        return mark.kind, _attachment_name(mark).lower()
+    return "n", mark.number
+
+
+def _gaps(text: str, marks: list[_Mark]) -> list[int]:
+    ends = [m.start for m in marks[1:]] + [len(text)]
+    return [end - m.start for m, end in zip(marks, ends, strict=False)]
+
+
+def _contents_end(text: str, marks: list[_Mark], first: int) -> int:
+    """Return where the table of contents that opens at ``first`` ends, or ``first`` if none does.
+
+    Its entries come close together, and each has a twin later in the document.
+    """
+    gap = _gaps(text, marks)
+    last = {_twin_key(m): i for i, m in enumerate(marks) if m.kind not in {"bracket", "letter"}}
+    opening = _twin_key(marks[first])
+    end = -1
+    run = repeats = 0
+    for i in range(first, len(marks)):
+        mark = marks[i]
+        if mark.kind in {"bracket", "letter", "part"}:
+            continue
+        if mark.start > max(12_000, len(text) // 4):
+            break
+        if run >= 3 and (_twin_key(mark) == opening or mark.number == (1,)):
+            break  # the body begins
+        again = last[_twin_key(mark)] > i and gap[i] < 220
+        run += 1
+        repeats += again
+        if run >= 4 and repeats >= 0.8 * run and again:
+            end = i
+    if repeats < 4 or end < 0 or not _looks_like_contents(text, marks[first : end + 2]):
+        return first
+    # The body starts where the count starts again.
+    starts = {opening, ("n", (1,)), ("n", (1, 1))}
+    end += 1
+    while (
+        end + 1 < len(marks)
+        and gap[end] < 1500
+        and last.get(_twin_key(marks[end]), end) > end
+        and _twin_key(marks[end + 1]) in starts
+    ):
+        end += 1
+    return end
+
+
+def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Mark]]:
+    """Set aside a table of contents and any list of attachments."""
+    listed: list[_Mark] = []
+    first = 0
+    tries = 0
+    while first < len(marks) and marks[first].start < 20_000 and tries < 12:
+        mark = marks[first]
+        if mark.kind not in {"bracket", "letter", "part"} and (
+            not tries or mark.number in {(1,), (1, 1)}
+        ):
+            tries += 1
+            end = _contents_end(text, marks, first)
+            listed += [m for m in marks[first:end] if m.kind == "attachment"]
+            marks = marks[:first] + marks[end:]
+            if end > first:
+                continue
+        first += 1
+    gap = _gaps(text, marks)
+    # A list of attachments: several names in a row with only a title each.
+    drop: set[int] = set()
+    i = 0
+    where = [k for k, m in enumerate(marks) if m.kind == "attachment"]
+    names = [_attachment_name(marks[k]).lower() for k in where]
+    while i < len(where):
+        j = i
+        while j + 1 < len(where) and where[j + 1] == where[j] + 1 and gap[where[j]] < 260:
+            j += 1
+        if j > i:
+            later = set(names[j + 1 :])
+            for k in range(i, j + 1):
+                rest = text[marks[where[k]].end : marks[where[k]].start + gap[where[k]]].strip(
+                    " \n\t.-–—:_*"
+                )
+                own_page = k < j and re.search(
+                    r"\n\s*\n\s*\n\s*$",
+                    text[max(0, marks[where[k]].start - 12) : marks[where[k]].start],
+                )
+                if (
+                    names[k] in later
+                    or (k < j and not own_page)
+                    or not rest
+                    or _restarts(marks, where[k])
+                ):
+                    drop.add(where[k])
+        i = j + 1
+    listed += [marks[k] for k in sorted(drop)]
+    return [m for k, m in enumerate(marks) if k not in drop], listed
+
+
+def _looks_like_contents(text: str, marks: list[_Mark]) -> bool:
+    """Whether there is a "contents" title above, or page numbers behind the entries."""
+    if re.search(
+        r"\b(?:contents|index)\b|\b(?:schedules|exhibits|annexes|appendices)\s*:?\s*$",
+        text[max(0, marks[0].start - 400) : marks[0].start],
+        re.IGNORECASE,
+    ):
+        return True
+    paged = sum(
+        bool(re.search(r"(?:\s|\.)\d{1,3}\s*$", text[a.end : b.start])) for a, b in pairwise(marks)
+    )
+    return paged >= 0.5 * (len(marks) - 1)
+
+
+def _restarts(marks: list[_Mark], i: int) -> bool:
+    """Whether the main body, not this attachment, is what follows."""
+    seen = any(m.kind in {"article", "decimal"} for m in marks[:i])
+    return not seen and any(
+        m.kind in {"article", "decimal"} and m.number[:1] == (1,) for m in marks[i + 1 : i + 4]
+    )
+
+
+_HEADING_END = re.compile(r"[.:]\s|[.:]?\s*(?:\n|$)|\s{3,}|\t|\s[-–—]\s")
+
+
+def _heading(text: str, start: int, end: int) -> Range | None:
+    """Find the run-in or stand-alone heading after a number, if there is one."""
+    while start < end and (text[start].isspace() or text[start] in ".:-–—_*"):
+        start += 1
+    window = text[start : min(end, start + 130)]
+    m = _HEADING_END.search(window)
+    title = window[: m.start()] if m else (window if start + len(window) == end else "")
+    title = title.rstrip(" .:_*")
+    if not title or not title[0].isalpha() or len(title) > 110:
+        return None
+    words = re.findall(r"[A-Za-z][\w’'-]*", title)
+    small = {
+        "and",
+        "or",
+        "of",
+        "the",
+        "to",
+        "in",
+        "for",
+        "by",
+        "with",
+        "on",
+        "a",
+        "an",
+        "from",
+        "as",
+        "at",
+        "not",
+        "upon",
+        "no",
+    }
+    big = [w for w in words if w.lower() not in small]
+    if not big or not title[0].isupper() or len(words) > 14:
+        return None
+    if words[-1].lower() in small - {"on", "in", "not"} | {
+        "that",
+        "if",
+        "agree",
+        "shall",
+        "will",
+    } or title.split()[0] in {"If", "Where", "When", "Subject"}:
+        return None
+    capital = sum(w[0].isupper() for w in big)
+    alone = bool(m and "\n" in m[0]) or start + len(title) >= end - 2
+    if capital >= 0.7 * len(big) or (
+        alone and len(words) <= 8 and not re.search(r"\b(?:shall|will|may|is|are|means)\b", title)
+    ):
+        return start, start + len(title)
+    return None
+
+
+@dataclass(slots=True)
+class Outline:
+    """The clauses of a document, with quick lookup by position."""
+
+    clauses: list[Clause]
+    listed: list[tuple[str, Range]] = field(
+        default_factory=list
+    )  # attachments named in a list but maybe not included
+    by_id: dict[str, Clause] = field(default_factory=dict)
+    children: dict[str | None, list[Clause]] = field(default_factory=dict)
+    titles: list[Range] = field(
+        default_factory=list
+    )  # places that look like citations but name the thing itself
+    _starts: list[int] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self.clauses.sort(key=lambda c: (c.start, -c.end))
+        self.by_id = {c.id: c for c in self.clauses}
+        for clause in self.clauses:
+            self.children.setdefault(clause.parent, []).append(clause)
+        self._starts = [c.start for c in self.clauses]
+
+    def at(self, pos: int) -> Clause | None:
+        """Return the innermost clause that contains this position."""
+        i = bisect.bisect_right(self._starts, pos) - 1
+        here = self.clauses[i] if i >= 0 else None
+        while here is not None and pos >= here.end:
+            here = self.by_id.get(here.parent or "")
+        return here
+
+    def chain(self, clause: Clause | None) -> list[Clause]:
+        """Return the clause and everything that contains it, innermost first."""
+        out = []
+        while clause is not None:
+            out.append(clause)
+            clause = self.by_id.get(clause.parent or "")
+        return out
+
+    def container(self, clause: Clause | None) -> Clause | None:
+        """Return the attachment that contains this clause, or ``None`` in the main body."""
+        return next((c for c in self.chain(clause) if c.kind == "attachment"), None)
+
+
+def _full(number_text: str, marks: Iterable[str]) -> str:
+    return number_text + "".join(f"({m})" for m in marks)
+
+
+def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
+    """Work out the clauses of a plain text contract."""
+    every = _Collector(text, mentions).collect()
+    marks, listed = _drop_contents(text, _drop_filing_header(text, every))
+    root = _Builder(text, marks).build()
+    _finish(root, len(text))
+    clauses: list[Clause] = []
+    ids: dict[int, str] = {}
+    printed: dict[int, str] = {}
+    stack = list(reversed(root.children))
+    while stack:
+        node = stack.pop()
+        id_ = f"c{len(clauses) + 1}"
+        ids[id(node)] = id_
+        mark = node.mark
+        if node.kind in {"attachment", "part"}:
+            full = _attachment_name(mark)
+            label = mark.text
+        elif node.kind == "article":
+            label = full = mark.text
+            full = f"Article {mark.text.split()[-1]}"
+        elif node.style == "decimal":
+            label = mark.text.strip(".")
+            full = label.split()[-1]
+        else:
+            label = f"({mark.text})" if mark.kind == "bracket" else text[mark.start : mark.end]
+            base = node.parent
+            while (
+                base is not None and base.kind == "clause" and base.style not in {"decimal", "root"}
+            ):
+                base = base.parent
+            stem = printed.get(id(base), "") if base is not None and base.style == "decimal" else ""
+            full = _full(stem, node.marks)
+        printed[id(node)] = full
+        first = node.children[0].mark.start if node.children else node.end
+        clauses.append(
+            Clause(
+                id=id_,
+                kind=node.kind,
+                label=label,
+                full=full,
+                start=mark.start,
+                end=_trim(text, mark.end, node.end),
+                label_end=mark.end,
+                parent=ids.get(id(node.parent)),
+                number=node.number,
+                marks=node.marks,
+                heading=_heading(text, mark.end, first),
+                confidence=node.confidence if mark.line else min(node.confidence, 0.9),
+            )
+        )
+        stack.extend(reversed(node.children))
+    kept = {c.start for c in clauses}
+    titles = [
+        (m.start, m.end)
+        for m in every
+        if m.start in kept or m.kind == "attachment" or (m.kind == "article" and m.line)
+    ]
+    return Outline(
+        clauses, [(_attachment_name(m), (m.start, m.end)) for m in listed], titles=titles
+    )
+
+
+def _trim(text: str, low: int, end: int) -> int:
+    while end > low and text[end - 1].isspace():
+        end -= 1
+    return end

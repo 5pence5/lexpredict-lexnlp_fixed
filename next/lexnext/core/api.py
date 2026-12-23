@@ -32,9 +32,9 @@ def bundled_plugins() -> tuple[str, ...]:
     """Return the names of the plug-ins shipped inside this package.
 
     Every sub-package of ``extractors`` and ``packs`` with a ``plugin`` module
-    is one. No list has to be edited to add another.
+    is one, and so is ``structure``. No list has to be edited to add another.
     """
-    found: list[str] = []
+    found = ["structure"]
     for group in BUNDLED_GROUPS:
         package = importlib.import_module(f"{ROOT_PACKAGE}.{group}")
         for module in pkgutil.iter_modules(package.__path__):

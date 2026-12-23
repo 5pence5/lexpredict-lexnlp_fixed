@@ -27,6 +27,19 @@ Overlaps are settled within one exact kind. Use sub-kinds for things that should
 
 Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `trigger`.
 
-Layers in common use: `sentences`, `tokens`.
+Layers in the package: `sentences`, `segments`.
 
 Value types that are not in the core use a tag with a dot, such as `obligation.duty`.
+
+## Blocks
+
+Readers and `lexnext.structure.outline()` describe every document with these.
+
+| Block | What it covers |
+| --- | --- |
+| `clause`, `clause.article`, `clause.part` | Anything numbered, at any level, from its number to the end of its last sub-clause. Its `Label` has the printed number in `text` and the number with its parents in `full` |
+| `attachment` | A schedule, exhibit, annex or appendix |
+| `heading` | A title. The title of a clause is inside the clause |
+| `paragraph` | Running text. A clause's own words are a paragraph inside it, next to its heading |
+| `table`, `table.row`, `table.cell` | Tables |
+| `header`, `footer`, `footnote`, `endnote`, `textbox`, `contents`, `signature` | Text outside the body. `contents` is a table of contents |
