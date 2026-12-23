@@ -88,7 +88,9 @@ Fields are read from the whole contract. When nothing sound is found, the model 
 5. **The figures in an answer are in its quotes.**
 6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
 
-The second check is made for every answer and every single value. For a field with `many=True` it is made only with `second_look="always"`.
+`check=` takes another way to decide this, such as a small model made for it: any object with `check(claims)` that returns a `Verdict` for each. It must run on this machine.
+
+The check is made for every answer and every single value. For a field with `many=True` it is made only with `second_look="always"`.
 
 A model that fails gets one more try.
 

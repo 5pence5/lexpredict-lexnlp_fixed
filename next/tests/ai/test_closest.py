@@ -9,12 +9,16 @@ from hypothesis import strategies as st
 
 from lexnext.ai import (
     Asker,
+    Claim,
     ContextOverflowError,
+    Field,
     ModelError,
     Reply,
     Request,
+    Verdict,
     ask,
     ask_many,
+    fill,
     prompts,
 )
 from lexnext.ai.evidence import is_empty_field
@@ -23,7 +27,7 @@ from lexnext.ai.reading import split_passages
 from lexnext.ai.results import Answer
 from lexnext.ai.searching import WordSearch, contract_words, in_rounds
 from lexnext.core.model import Extraction, Provenance, Span
-from tests.ai.fakes import NOTHING, Fake, Said, filler, in_turn, is_correction, points
+from tests.ai.fakes import NOTHING, Fake, Said, filler, gives, in_turn, is_correction, points
 
 FEE = "The Buyer shall pay a fee of $5,000 within 30 days."
 LAW = "This Agreement is governed by the laws of England."
@@ -163,6 +167,35 @@ def test_the_checks_decide(first: str, blind: str, status: str) -> None:
 def test_no_check_when_none_is_wanted() -> None:
     answer = ask(TEXT, "What is the fee?", model=Fake(FEE_ANSWER), second_look="never")
     assert (answer.statements[0].support, purposes(answer)) == ("unchecked", ["read", "complete"])
+
+
+class Always:
+    """A check that says the same about every claim."""
+
+    def __init__(self, support: str) -> None:
+        self.support = support
+        self.claims: list[Claim] = []
+
+    def check(self, claims: Sequence[Claim]) -> list[Verdict]:
+        self.claims += claims
+        return [Verdict(self.support) for _ in claims]
+
+
+@pytest.mark.parametrize(
+    ("support", "status"),
+    [("yes", "answered"), ("unclear", "check_the_text"), ("no", "withheld")],
+)
+def test_another_check_can_take_the_place_of_the_model(support: str, status: str) -> None:
+    check, model = Always(support), Fake(FEE_ANSWER)
+    answer = ask(TEXT, "What is the fee?", model=model, check=check)
+    assert answer.status == status
+    assert model.judged == model.blinded == []
+    (claim,) = check.claims
+    assert (claim.asked, claim.said) == ("What is the fee?", "The fee is $5,000.")
+    assert claim.quotes == (FEE,)
+    field = Field("fee_due", "whether the Buyer pays a fee", "yes_no")
+    found = fill(TEXT, [field], model=Fake(gives(fee_due=[(True, FEE)])), check=Always(support))
+    assert found["fee_due"].status == status
 
 
 # What was left out

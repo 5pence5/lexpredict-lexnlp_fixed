@@ -57,8 +57,9 @@ type Support = Literal["stated", "judged", "doubtful", "unchecked"]
 ``judged``
     By a model, twice. Once it compared the answer with the quotes. Once it answered the
     question from the clause alone, without seeing the answer. Both times it agreed.
+    Or by the ``check`` that was passed in.
 ``doubtful``
-    Only one of those two agreed.
+    Only one of those two agreed, or the ``check`` was not sure.
 ``unchecked``
     Not checked. Only the quotes were.
 """

@@ -12,6 +12,7 @@ from itertools import zip_longest
 from typing import Any, Final, Literal
 
 from lexnext.ai import prompts
+from lexnext.ai.checking import SupportCheck
 from lexnext.ai.errors import ContextOverflowError, ModelError
 from lexnext.ai.evidence import (
     Checker,
@@ -140,6 +141,8 @@ class Asker:
             say what the answer says. ``auto`` does this for everything except the
             values of a field with ``many``, where code has read each value in its quote.
         judge: The model for the second look. The same model when not given.
+        check: What decides whether the quotes support an answer, in place of the two looks
+            of a model. See :class:`~lexnext.ai.SupportCheck`.
         look_again: Whether to read the few likeliest passages once more when nothing
             was found, or when what was found failed the checks.
         complete: Whether to ask once more for what a first answer left out. For ``closest``.
@@ -161,6 +164,7 @@ class Asker:
         search: ClauseSearch | None = None,
         second_look: SecondLook = "auto",
         judge: Model | None = None,
+        check: SupportCheck | None = None,
         look_again: bool = True,
         complete: bool = True,
         correct: int = 1,
@@ -179,6 +183,7 @@ class Asker:
             raise ValueError("correct must be 0 or more, fields_at_once and workers 1 or more")
         self.model: Final = model
         self.judge: Final = model if judge is None else judge
+        self.check: Final = check
         self.mask: Final = mask if isinstance(mask, Mask) else Mask(mask)
         self.read: Final = read
         self.rounds: Final = rounds
@@ -815,6 +820,8 @@ class Asker:
         Two looks that see different things make different mistakes. When neither
         supports a claim it is refused, and when only one does it is doubtful.
         """
+        if self.check is not None:
+            return self._checked(self.check, claims)
         verdicts = iter(self._verdicts(session, [c for c in claims if c is not None], codes))
         supports: list[Support | None] = []
         for claim in claims:
@@ -833,6 +840,21 @@ class Asker:
             else:
                 return None
         return tuple(supports)
+
+    def _checked(
+        self, check: SupportCheck, claims: Sequence[Claim | None]
+    ) -> tuple[Support | None, ...] | None:
+        wanted = [claim for claim in claims if claim is not None]
+        found = check.check(wanted) if wanted else ()
+        if len(found) != len(wanted):
+            raise ValueError("the check must return one verdict for each claim")
+        if any(verdict.support == "no" for verdict in found):
+            return None
+        verdicts = iter(found)
+        return tuple(
+            None if c is None else "judged" if next(verdicts).support == "yes" else "doubtful"
+            for c in claims
+        )
 
     def _blind(self, session: _Session, claim: Claim, codes: list[str]) -> bool | None:
         """Have the question answered from the clause alone. ``None`` if that failed."""
