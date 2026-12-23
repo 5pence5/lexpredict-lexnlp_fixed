@@ -1222,6 +1222,54 @@ def test_nobody_can_break_a_statement(act):
     assert after_breach("Orla may leave", act=act, kind="right", action="leave") is None
 
 
+@pytest.mark.parametrize(
+    "remedy",
+    [
+        "the duty of silence survives",
+        "a waiver must be in writing",
+        "Orla may disclose the terms",
+        "the sole authority of the arbiter is to read the deal",
+        "each side is responsible for any breach by its staff",
+    ],
+)
+def test_words_about_a_breach_that_are_no_consequence(remedy):
+    assert not after_breach(remedy)
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If Pike breaches any of said covenants in this Agreement",
+        "If Pike breaches any of its obligations in respect of the fees",
+        "On any subsequent default under this Agreement",
+    ],
+)
+def test_a_breach_of_some_promises_is_only_a_lead_for_the_others(condition):
+    assert not after_breach("Orla may leave", condition=condition, kind="right", action="leave")
+
+
+def test_a_general_rule_that_costs_nobody_anything_is_only_a_lead():
+    assert after_breach("Orla may paint", kind="right", action="paint") is False
+
+
+@pytest.mark.parametrize(
+    ("act", "said"),
+    [("leave", "After a serious breach of"), ("paint", "May apply after a breach of")],
+)
+def test_the_answer_shows_how_sure_a_general_rule_is(act, said):
+    remedy = f"{IF_BROKEN}, Orla may {act}"
+    rest = {"kind": "right", "action": act, "conditions": [IF_BROKEN]}
+    graph = build_graph(
+        contract(
+            f"Pike shall mow the lawn. {remedy}.",
+            [duty("mow", "Pike shall mow the lawn", "Pike"), duty("rule", remedy, "Orla", **rest)],
+        )
+    )
+    answer = to_markdown(ask(graph, "What must Pike do, and what happens if it does not?"))
+    assert f"- {said} any of these" in answer
+    assert "Read each consequence in the text" in answer
+
+
 def test_an_event_of_default_may_be_something_else_than_a_broken_duty():
     condition = "If an Event of Default occurs"
     assert after_breach("Orla may leave", condition=condition, kind="right") is False

@@ -28,6 +28,7 @@ from .fit import (
 from .model import ContractGraph, Edge, Node, Span
 from .who import UNKNOWN, Parties, Who
 from .words import (
+    ACTS_ON_BREACH,
     ANY_LOSS,
     ANY_MONEY,
     ANY_SUM,
@@ -76,6 +77,7 @@ from .words import (
     RUNS,
     SAME_THING,
     SECOND_CHANCE,
+    SOME_DUTIES,
     STATES_FACT,
     SUCH_BREACH,
     SUMS_AT_MOST,
@@ -1065,13 +1067,24 @@ class _Builder:
             self.fail_by_reference(remedy, place, refs, words, targets, at_fault)
             return
         if general:
-            sure = bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
+            act = self.says(remedy.norm.action or remedy.norm.range)
+            sure = (
+                bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
+                and not SOME_DUTIES.search(said)
+                and bool(ACTS_ON_BREACH.search(act))
+            )
             for duty in targets:
                 if STATES_FACT.search(self.says(duty.norm.action or duty.norm.range)):
                     continue
                 if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
                     self.breach(
-                        duty, remedy, "agreement", "general_breach", place, 0.8, certain=sure
+                        duty,
+                        remedy,
+                        "agreement",
+                        "general_breach",
+                        place,
+                        0.8,
+                        certain=sure and bool(duty.who.parties),
                     )
             return
         if NO_CONSENT.search(said):

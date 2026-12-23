@@ -546,7 +546,8 @@ ELSEWHERE: Final = re.compile(
 )
 # What a passage about a breach says without giving anybody a remedy.
 NO_REMEDY: Final = re.compile(
-    r"\b(?:waives?|waiver|waiving|jurisdiction|venue|impossible\s+to\s+measure"
+    r"\b(?:waives?|waiver|waiving|surviv\w+|regardless\s+of\s+any|be\s+in\s+writing|(?:may|to)\s+disclose"
+    r"|authority\s+(?:will|shall|is|to)|responsible\s+for\s+any\s+breach|jurisdiction|venue|impossible\s+to\s+measure"
     r"|adequate(?:ly)?\s+(?:remedy|compensated?)|irreparabl[ey]|cumulative"
     r"|not\s+(?:excuse|relieve|affect(?:ed)?|impair|be\s+(?:construed|deemed|affected)))\b",
     re.I,
@@ -561,7 +562,7 @@ IS_A_BREACH: Final = re.compile(
 STATES_FACT: Final = re.compile(
     r"^\W*(?:(?:shall|will|must|may|not|also|only|hereby|automatically|thereafter)\s+)*(?:"
     r"(?:be|is|are)\s+(?:deemed|governed|binding|construed|interpreted|entitled|effective|null|void"
-    r"|considered|subject|determined|computed|calculated|in\s+(?:full\s+force|addition))"
+    r"|divided|allocated|agreed|harmed|enjoined|excused|considered|subject|determined|computed|calculated|in\s+(?:full\s+force|addition))"
     r"|includes?|means?|constitutes?|survives?|remains?|inures?|binds?|ceases?|becomes?|supersedes?"
     r"|have\s+(?:the\s+(?:meaning|right)|no|any|full)|terminates?\s*$|expires?|prevails?"
     r"|bears?\s+interest|accrues?|commences?|applies|apply\s+to)\b",
@@ -599,5 +600,24 @@ WHEN_LATE: Final = re.compile(
     r"\b(?:not|n['\u2019]t)\s+(?:\w+\s+){0,2}?(?:paid|received|made|settled)\s+"
     r"(?:\w+\s+){0,2}?(?:when|within|by|on|before|in\s+full)\b"
     r"|\b(?:overdue|past[\s-]due|late|in\s+arrears|after\s+(?:its|their|the)\s+due\s+date)\b",
+    re.I,
+)
+
+# A breach of some promises only: "any of said covenants", "its obligations in respect of".
+SOME_DUTIES: Final = re.compile(
+    r"\b(?:said|such|foregoing|these|those|following|above|aforesaid)\s+(?:\w+\s+)?"
+    r"(?:covenants?|obligations?|provisions?|restrictions?|undertakings?|promises?)\b"
+    r"|\bobligations?\s+(?:in\s+respect\s+of|relating\s+to|to\s+(?:pay|make))\b"
+    r"|\bsubsequent\s+(?:default|breach)\b",
+    re.I,
+)
+# What a party gets or loses after a breach. A general rule without any of these is only a lead.
+ACTS_ON_BREACH: Final = re.compile(
+    r"\b(?:terminat\w*|cancel\w*|rescind\w*|end\s+th(?:is|e)|suspend\w*|withh[eo]ld\w*|revoke\w*"
+    r"|forfeit\w*|indemnif\w*|damages|compensat\w*|reimburs\w*|refund\w*|repay\w*|liable|interest"
+    r"|penalt\w*|injuncti\w*|specific\w*|relief|remed\w*|laps\w*|lose[sd]?|accelerat\w*|deduct\w*"
+    r"|set[\s-]off|offset|step\s+in|enforce\w*|cease|stop|decline|refuse|due\s+and\s+payable|recover\w*"
+    r"|evict\w*|re-?enter\w*|repossess\w*|sue|leave|credits?|pay\w*|charge\w*|costs?|cure\w*|remov\w*"
+    r"|replace\w*|collect\w*|take\s+over|sell)\b",
     re.I,
 )

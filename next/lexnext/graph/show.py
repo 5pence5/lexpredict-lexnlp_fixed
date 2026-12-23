@@ -39,6 +39,9 @@ def _glimpse(quote: Quote) -> str:
     return f'"{text}" ({where})'
 
 
+_READ_IT = "Read each consequence in the text before you rely on it. These links are often wrong."
+
+
 def to_markdown(answer: Answer) -> str:
     """Return the answer as text, each statement followed by its words and clause."""
     lines: list[str] = []
@@ -54,19 +57,23 @@ def to_markdown(answer: Answer) -> str:
         lines.append("It is not clear who must do these. Check the text:")
         for match in answer.unnamed:
             lines += _match(match, answer.query.consequences)
-    general: dict[str, tuple[Quote, set[str]]] = {}
+    general: dict[tuple[str, bool], tuple[Quote, set[str]]] = {}
     excuses: list[Quote] = []
     for match in (*answer.matches, *answer.unnamed):
         for item in match.consequences:
             if item.scope == "agreement":
                 if item.rule == "excuse":
                     excuses.append(item.quote)
-                general.setdefault(item.duty, (item.quote, set()))[1].add(match.duty)
+                key = (item.duty, item.certain)
+                general.setdefault(key, (item.quote, set()))[1].add(match.duty)
     total = len(answer.matches) + len(answer.unnamed)
-    for quote, duties in general.values():
-        what = "Excuse for" if quote in excuses else "After a serious breach of"
+    for (_, certain), (quote, duties) in general.items():
+        what = "After a serious breach of" if certain else "May apply after a breach of"
+        what = "Excuse for" if quote in excuses else what
         reach = "any of these" if len(duties) == total else f"{len(duties)} of these {total}"
         lines.append(f"- {what} {reach}: {_cite(quote)}")
+    if any(m.consequences for m in (*answer.matches, *answer.unnamed)):
+        lines.append(_READ_IT)
     if answer.check:
         lines.append(
             "The contract also states these remedies, which could not be tied to one duty:"

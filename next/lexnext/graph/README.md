@@ -122,7 +122,8 @@ Stated links are wrong less often, and most remedies are still missed. Counting 
 
 What this means in practice:
 
-- On real contracts, treat a breach link as a pointer to read, not as an answer. Most are missed.
+- On real contracts, treat a breach link as a pointer to read, not as an answer, even when it is `certain`. Many are missed too.
+- From raw text, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. Every answer that shows a consequence says so.
 - "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
 - Do not rely on a consolidated text while `problems` has entries.
 
