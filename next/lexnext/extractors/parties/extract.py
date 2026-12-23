@@ -10,6 +10,7 @@ from difflib import SequenceMatcher
 
 from .actors import acting_parties
 from .bodies import add_common_names, add_defined_names, defined_parties, listed_bodies, read_bodies
+from .crown import bind_states, promise_parties
 from .forms import role_parties
 from .introduction import (
     Draft,
@@ -168,7 +169,7 @@ def _find_drafts(text: str) -> list[Draft]:
     """Try each reading in turn, the surest first, until two parties are known."""
     if form := template_parties(text):
         return form
-    drafts = tidy(text, _merge(read_introduction(text)))
+    drafts = tidy(text, bind_states(text, _merge(read_introduction(text))))
     drafts = _without_bare_roles(drafts)
     drafts = _with_bodies(text, drafts)
     if len(drafts) < 2:
@@ -183,6 +184,8 @@ def _find_drafts(text: str) -> list[Draft]:
     drafts = tidy(text, drafts)
     drafts = _without_bare_roles(drafts)
     add_shared_labels(text, drafts)
+    if len(drafts) < 2:
+        drafts = promise_parties(text, drafts)
     if len(drafts) < 2:
         signed = parties_from_signatures(text)
         known = [strip_form(d.name).lower() for d in drafts if d.name]

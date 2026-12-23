@@ -119,7 +119,7 @@ def tidy(text: str, drafts: list[Draft]) -> list[Draft]:
                 at = text.find(rest.split()[0], draft.start, draft.end)
                 if at >= 0:
                     draft.name, draft.start = clean(text[at : draft.end]), at
-            if _is_junk(text, draft):
+            if not draft.sure and _is_junk(text, draft):
                 continue
             # The signature block may print "Corp." for the "Inc." of the opening.
             if draft.source == "signature" and any(

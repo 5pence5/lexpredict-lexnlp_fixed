@@ -248,7 +248,8 @@ _LAND_AND = re.compile(
     r"(?:saint|st\.?)\s+kitts\s+and\s+nevis|sao\s+tome\s+and\s+principe))\b"
 )
 _NAMED_BODY = re.compile(
-    r"(?i:the\s+)?(?i:(?:lords\s+)?commissioners\s+(?:for|of)\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?:(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
+    r"(?i:the\s+)?(?i:(?:(?:his|her)\s+majesty,?\s+(?:the\s+)?(?:king|queen)|sovereign|crown|(?:king|queen))\s+in\s+right\s+of\s+(?:the\s+)?)(?:(?i:(?:state|province|commonwealth)\s+of\s+))?[A-Z][A-Za-z]+(?:\s(?!(?i:and|acting)\b)[A-Z][A-Za-z]+){0,2}"
+    r"|(?i:the\s+)?(?i:(?:lords\s+)?commissioners\s+(?:for|of)\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?:(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
     r"|(?i:government)\s+(?i:in|of)\s+(?i:the\s+)?(?:(?i:commonwealth|dominion|republic|union|kingdom)\s+(?i:of)\s+(?i:the\s+)?)?[A-Z][A-Za-z]+(?:\s(?!(?i:and)\b)[A-Z][A-Za-z]+){0,3})"
 )
 _MINISTRY = re.compile(rf"\s+(?i:for)\s+(?:(?i:the)\s+)?{_LIST}")
@@ -261,6 +262,7 @@ _OF_PLACE = re.compile(
 _IN_BODY = re.compile(
     r"(?i)\b(?:institute|association|council|society|board|union|federation|ministry|commission|office)\b(?:\s+of\s+[\w\s]+)?$|\b(?:accountants|architects|surveyors|engineers)$"
 )
+_OF_COUNTRY = re.compile(rf"\s+(?i:of)\s+(?i:(?:the\s+)?{PLACE})\s+(?:{FORM_RE.pattern})")
 _BRANCH = re.compile(r",?\s(?:[A-Z][A-Za-z.]+\s){1,3}(?:Branch|BRANCH)\b")
 # "Institute of Chartered Accountants in England and Wales"
 _IN_NATION = re.compile(
@@ -437,7 +439,9 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 formed = True
                 words += 2
                 continue
-            if GOVERNMENT_RE.match(text[start:end]):
+            if GOVERNMENT_RE.match(text[start:end]) and not (
+                re.match(r"(?i)united\s+states\s+of\s+america$", text[start:end])
+            ):
                 place = re.compile(r",\s*[A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?").match(text, pos, limit)
                 if place:
                     end = place.end()
@@ -471,6 +475,8 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             words += 2
             continue
         if form:
+            if country := _OF_COUNTRY.match(text, form, limit):
+                form = country.end()  # "Alder Corporation of New Zealand Limited"
             opened = text[pos:form].lower() in OPEN_FORMS
             end = pos = form
             words += 1
@@ -540,6 +546,15 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         if low in _JOINERS and words and not (token.isupper() and len(bare) == 1):
             after = _skip_space(text, word.end(), limit)
             following = _WORD.match(text, after, limit)
+            if (
+                low == "of"
+                and token.islower()
+                and words > 1
+                and text[start:end].isupper()
+                and following
+                and not following[0].isupper()
+            ):
+                break  # "ALDER CITY COUNCIL of Alder Town Hall"
             if low in {"in", "on", "at", "to", "for", "e", "y"} and not (
                 _form_ahead(text, after, limit)
                 and (token[0].islower() or (token.isupper() and text[start:end].isupper()))

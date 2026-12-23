@@ -13,16 +13,16 @@ from __future__ import annotations
 import re
 
 from .bodies import body_kind, is_body
-from .forms import _body_parties, _longer_role
+from .forms import _body_parties, _longer_role, booked_with
 from .introduction import Draft, clean
 from .names import read_name
 from .records import Alias
 from .roles import is_role, only_role
 
 _ACT = (
-    r"(?:(?:hereby|also|further|then|only)\s+)?(?:shall|must|will|may|agrees?|undertakes?|warrants?|"
+    r"(?:(?:hereby|also|further|then|only)\s+)?(?:shall|must|will|may|should|agrees?|undertakes?|warrants?|"
     r"acknowledges?|promises|accepts?|states|certifies|desires?|"
-    r"(?:is|are)\s+(?:not\s+)?(?:required|responsible|liable|entitled|bound|obliged|authori[sz]ed))\b"
+    r"(?:is|are)\s+(?:not\s+)?(?:required|responsible|liable|entitled|bound|obliged|authori[sz]ed|permitted|allowed))\b"
 )
 _NOUN = re.compile(
     rf"(?<![\w-])(?:(?i:the|each|a|an|any|that|if|every)\s+)?(?P<who>[A-Za-z][a-z]+(?:\s[A-Za-z][a-z]+)?)\s+{_ACT}"
@@ -133,8 +133,35 @@ def _acting(text: str) -> dict[str, int]:
     return counts
 
 
+# "Terms and conditions of hire (Alder Town Council)"
+_IN_TITLE = re.compile(r"\(\s*(?i:the\s+)?(?=[A-Z])")
+_INITIALS = re.compile(r"\b[A-Z]{3,5}\b")
+
+
+def _titled(text: str) -> Draft | None:
+    """Find the body that the title of the terms names, in full or by its initials."""
+    lines = [m for m in re.finditer(r"[^\n]*\S[^\n]*", text[:400]) if len(m[0]) < 200][:1]
+    if not lines or not re.search(
+        r"(?i)\b(?:terms|conditions|rules|polic(?:y|ies))\b", lines[0][0]
+    ):
+        return None
+    first = lines[0]
+    if (opened := _IN_TITLE.search(text, *first.span())) and (
+        span := read_name(text, opened.end(), first.end())
+    ):
+        name = clean(text[slice(*span)])
+        if is_body(name) and not only_role(name) and len(name.split()) > 1:
+            return Draft(name, *span, kind=body_kind(name), source="form")
+    for short in _INITIALS.finditer(text, *first.span()):
+        if not first[0].isupper() and len(re.findall(rf"\b{short[0]}\b", text)) >= 3:
+            return Draft(short[0], *short.span(), kind="other", source="form")
+    return None
+
+
 def _writer(text: str) -> Draft | None:
     """Find the body that says "we": the one that the text names most."""
+    if host := booked_with(text):
+        return host
     for match in _WE_MEANS.finditer(text):
         span = read_name(text, match.end(), min(len(text), match.end() + 160))
         name = clean(text[slice(*span)]) if span else ""
@@ -147,7 +174,7 @@ def _writer(text: str) -> Draft | None:
         if span and len(name.split()) > 1 and is_body(name) and not only_role(name):
             counts[name] = (counts.get(name, (0, span))[0] + 1, counts.get(name, (0, span))[1])
     if not counts:
-        return None
+        return _titled(text)
     name, (count, span) = max(counts.items(), key=lambda kv: kv[1][0])
     # A body that the text only mentions later on is not the writer.
     acts = re.search(
@@ -227,7 +254,7 @@ def _public_side(text: str) -> list[Draft]:
     return out
 
 
-def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:
+def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:  # noqa: PLR0915 - one reading
     """Return the parties that act but are not in ``drafts``, which holds one or none."""
     # A party that is named but has no label may be any of the actors.
     unsure = any(d.name and not d.aliases for d in drafts)
@@ -261,7 +288,12 @@ def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:
             out.append(_side(*spellings))
     if len(out) == 1 and not drafts and top >= 3:
         out += _counterpart(text, out[0])
-    reader = _READER.search(text) if len(_READER.findall(text)) >= 3 else None
+    if len(out) == 1 and not drafts and not out[0].name and (host := _titled(text)):
+        out.append(host)
+    reads = len(_READER.findall(text))
+    # Short terms can address the reader without giving many duties.
+    told = reads and _titled(text) and len(re.findall(r"\b[Yy]ou\b", text)) >= 6
+    reader = _READER.search(text) if reads >= 3 or (told and not out) else None
     if reader:
         you = Alias("you", reader.start(), reader.start() + 3, False)
         said = _YOU_AS.search(text)

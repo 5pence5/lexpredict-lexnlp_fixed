@@ -319,6 +319,23 @@ def _add_body_label(text: str, draft: Draft) -> None:
 _INSIDE = re.compile(r"(?i)\b(?:board\s+of\s+(?:directors|managers|trustees)|committee)\b")
 
 
+def _body_called(text: str, word: str) -> tuple[int, int] | None:
+    """Find the one council that a text means by "the Council", when its opening names it."""
+    if word not in {"Council", "University", "College", "Commission", "Authority", "Trust"}:
+        return None
+    spans: dict[str, tuple[int, int]] = {}
+    for match in re.finditer(rf"\b(?:[A-Z][\w'’&\-]*\s(?:&\s|of\s)?){{1,4}}{word}\b", text[:1500]):
+        span = match.span()
+        while lead := re.match(
+            r"(?:The|This|Between|And|To|From|By|With|Example|Each|If|For)\s", text[slice(*span)]
+        ):
+            span = span[0] + lead.end(), span[1]
+        name = clean(text[slice(*span)])
+        if len(name.split()) > 1 and "\n" not in text[slice(*span)]:
+            spans.setdefault(name.lower(), span)
+    return next(iter(spans.values())) if len(spans) == 1 else None
+
+
 def add_defined_names(text: str, drafts: list[Draft]) -> None:
     """Name a role from the definitions: “Authority” means the Secretary of State for Health."""
     known = [d.name for d in drafts if d.name]
@@ -326,6 +343,10 @@ def add_defined_names(text: str, drafts: list[Draft]) -> None:
         if draft.name:
             continue
         for alias in [a for a in draft.aliases if a.is_role]:
+            if titled := _body_called(text, alias.text):
+                draft.name, (draft.start, draft.end) = clean(text[slice(*titled)]), titled
+                draft.kind = body_kind(draft.name)
+                break
             defined = re.search(
                 rf"[\"\u201c]\s*(?i:the\s+)?(?i:{re.escape(alias.text)})\s*[\"\u201d]\s*,?\s+(?:shall\s+)?"
                 r"[Mm]eans?\s*:?\s+(?i:the\s+)?(?=[A-Z])",

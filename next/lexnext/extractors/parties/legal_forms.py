@@ -101,7 +101,7 @@ OPEN_FORMS = frozenset(
 
 GOVERNMENT_RE = re.compile(
     r"(?i)^(?:the\s+)?(?:city|town|county|state|commonwealth|village|borough|province|republic|kingdom|government|ministry|"
-    r"department|united\s+states|secretary\s+of\s+state|port\s+authority)\b(?:\s+of\b)?"
+    r"department|united\s+states|(?:his|her)\s+majesty|(?:sovereign|crown|king|queen)\s+in\s+right|secretary\s+of\s+state|port\s+authority)\b(?:\s+of\b)?"
 )
 
 # Descriptions of the legal form, longest first.

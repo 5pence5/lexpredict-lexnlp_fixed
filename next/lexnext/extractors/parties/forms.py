@@ -15,7 +15,7 @@ from .bodies import body_kind, is_body
 from .introduction import Draft, clean
 from .names import read_name
 from .records import Alias
-from .roles import is_role
+from .roles import is_role, only_role
 
 _ACTOR = re.compile(
     r"(?<![\w“\"])(?:(?:[Tt]he|THE|[Ee]ach|[Ii]f|[Tt]hat)\s+)?(?P<role>[A-Z][A-Za-z\-]+(?:\s[A-Z][A-Za-z\-]+)?)\s+"
@@ -107,10 +107,28 @@ _THROUGH = re.compile(
 )
 
 
+# "By booking a room with Alder Town Council you are agreeing ..."
+_BOOKED_WITH = re.compile(
+    r"\bBy\s+[a-z]+ing\b[^.;\n]{0,80}?\bwith\s+(?i:the\s+)?(?=[A-Z][^.;\n]{3,80}?,?\s+you\b)"
+)
+
+
+def booked_with(text: str) -> Draft | None:
+    """Return the body that the reader deals with by booking or applying."""
+    match = _BOOKED_WITH.search(text, 0, min(len(text), 3000))
+    span = read_name(text, match.end(), min(len(text), match.end() + 160)) if match else None
+    name = clean(text[slice(*span)]) if span else ""
+    if span and is_body(name) and not only_role(name):
+        return Draft(name, *span, kind=body_kind(name), source="form")
+    return None
+
+
 def _body_parties(text: str, least: int = 3) -> list[Draft]:
     """Return the public bodies that the text gives duties to, for example "AHA shall"."""
     if through := _THROUGH.search(text, 0, min(len(text), 4000)):
         return [Draft(clean(through[1]), *through.span(1), kind="government", source="form")]
+    if host := booked_with(text):
+        return [host]
     counts: dict[str, int] = {}
     for match in _BODY_ACTOR.finditer(text):
         name = re.sub(r"^(?:The|If|Where|That|When|Each)\s+", "", clean(match["name"]))
@@ -180,6 +198,25 @@ _NAME_FIELD = re.compile(
 )
 
 
+# "Customer name: ABN: Contact name:", an order form with nothing filled in
+_EMPTY_NAME = re.compile(
+    r"\b(?P<role>[A-Z][a-z]{3,16})(?:['’]s)?\s+(?i:name)\s*:\s*(?=$|\n|_|\.{3}|[\[<|]|[A-Z][A-Za-z/]*(?:\s[a-z]+){0,2}\s*:)"
+)
+
+
+def _name_fields(text: str) -> list[Draft]:
+    """Read the roles of a form with an empty field for the name of each party."""
+    out: dict[str, Draft] = {}
+    for match in _EMPTY_NAME.finditer(text):
+        role = match["role"]
+        if is_role(role) and role not in out:
+            label = Alias(role, *match.span("role"), True)
+            out[role] = Draft(
+                None, label.start, label.end, kind="other", aliases=[label], source="form"
+            )
+    return list(out.values()) if 2 <= len(out) <= 4 else []
+
+
 def _printed_roles(text: str) -> list[Draft]:
     """Read "This agreement is between:" with one role on each line and space for the name."""
     fields = [m for m in _NAME_FIELD.finditer(text, 0, min(len(text), 6000)) if is_role(m[1])]
@@ -199,6 +236,8 @@ def _printed_roles(text: str) -> list[Draft]:
             )
             for m in fields
         ]
+    if named := _name_fields(text):
+        return named
     match = _PRINTED.search(text, 0, min(len(text), 4000))
     if match is None:
         return []

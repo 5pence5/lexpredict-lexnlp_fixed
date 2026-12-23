@@ -18,7 +18,7 @@ from .records import Alias
 from .roles import is_role, only_role
 
 _OPEN = re.compile(
-    r"\b(?:BETWEEN|Between|between|AMONG|among|PARTIES|Parties)\b[ \t]*:?-?[ \t]*(?=\n|\(1\)|[\[<])|(?m:^[ \t]*By:\d?[ \t]*$)"
+    r"\b(?:BETWEEN|Between|between|AMONG|among|PARTIES|Parties)\b[ \t]*:?-?[ \t]*(?=\n|\(1\)|[\[<])|(?m:^[ \t]*By:\d?[ \t]*$)|(?m:^)(?=\(1\)\s+[A-Z]{3})"
 )
 _NUMBER = re.compile(r"(?m)^[ \t]*\(?(\d)[.)]\s{1,12}(?=\S)")
 _END = re.compile(
@@ -95,6 +95,29 @@ def _cover_fields(text: str) -> list[Draft]:
     return drafts if len(drafts) >= 2 else []
 
 
+# "Department: <Department Name>" on a line of its own
+_HOLDER = re.compile(
+    r"(?m)^[ \t]*(?P<role>[A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?)(?:\s[Nn]ame)?[ \t]*:[ \t]*(?:<[^<>\n]{3,60}>|\[[^\[\]\n]{3,60}\])[ \t]*$"
+)
+
+
+def _holder_fields(text: str) -> list[Draft]:
+    """Read a details page that has a place holder for the name of each party."""
+    out: dict[str, Draft] = {}
+    for match in _HOLDER.finditer(text, 0, min(len(text), 5000)):
+        role = match["role"]
+        if is_role(role) and role not in out and re.search(rf"\b[Tt]he\s+{role}\b", text):
+            label = Alias(role, *match.span("role"), True)
+            out[role] = Draft(None, *match.span("role"), kind="other", aliases=[label], score=3.0)
+    return list(out.values()) if 2 <= len(out) <= 4 else []
+
+
+# "(1) THE KEEPER OF THE RECORDS ..., whose office is at": capitals up to the comma are one name.
+_CAPITALS = re.compile(
+    r"\s*(?:THE\s+)?(?P<name>[A-Z][A-Z'’&\-]+(?:,?\s+[A-Z][A-Z'’&\-]*){3,24})(?=,\s+(?:whose|a|of|having)\s)"
+)
+
+
 def template_parties(text: str) -> list[Draft]:
     """Return one draft for each line of a form, when the usual reading would miss one."""
     window = min(len(text), 40000)  # a long contents page can come first
@@ -111,6 +134,8 @@ def template_parties(text: str) -> list[Draft]:
                 drafts = []
                 break
             span = None if _NOT_NAMED.match(text, start) else read_name(text, start, end)
+            if span and (whole := _CAPITALS.match(text, start, end)):
+                span = whole.span("name")
             name = clean(text[slice(*span)]) if span else ""
             known = has_form(name) or looks_organisational(name) or GOVERNMENT_RE.match(name)
             dashed = bool(_DASHED.search(text[max(0, label.start - 20) : label.start]))
@@ -133,4 +158,4 @@ def template_parties(text: str) -> list[Draft]:
         labels = {d.aliases[0].text for d in drafts}
         if len(drafts) >= 2 and (nameless or not plain) and len(labels) == len(drafts):
             return drafts
-    return _cover_fields(text)
+    return _cover_fields(text) or _holder_fields(text)

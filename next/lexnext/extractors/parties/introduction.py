@@ -17,7 +17,7 @@ from .roles import is_role, only_role
 
 _ENTRY = re.compile(
     r"(?i)\b(?:b\s+e\s+t\s+w\s+e\s+e\s+n|by\s+and\s+(?:between|among|amongst)|by\s+and\s+(?:between|among)\s+and\s+among|(?:between|among|amongst)(?:\s+(?:and\s+among|the\s+following(?:\s+parties)?))?"
-    r"|entered\s+into\s+by|is\s+made\s+by|made\s+by|parties\s+to\s+(?:this|the)\s+(?:[\w\-]+\s+){0,4}(?:agreement|contract)(?:\s+are)?|the\s+parties\s*:?|parties\s*:|parties(?=\s*\(?1[).]))(?!\s+(?:the\s+)?parties\b)(?:\s+and\s+between)?(?!\w)\s*:?"
+    r"|entered\s+into\s+by|is\s+made\s+by|made\s+by|(?:the\s+)?parties\s+to\s+(?:this|the)\s+(?:[\w\-]+\s+){0,4}(?:agreement|contract)(?:\s+are)?|(?m:^[ \t]*parties[ \t]*$)|the\s+parties\s*:?|parties\s*:|parties(?=\s*\(?1[).]))(?!\s+(?:the\s+)?parties\b)(?:\s+and\s+between)?(?!\w)\s*:?"
 )
 _STOP = re.compile(
     r"\bWHEREAS\b|\bWhereas\b|\bW\s*I\s*T\s*N\s*E\s*S\s*S\s*E\s*T\s*H\b|\bRECITALS?\b|\bRecitals?\b|\bBACKGROUND\b|\bBackground\b(?=\s*[:\n])|\bPREAMBLE\b|\bPRELIMINARY\s+STATEMENTS?\b|\bPremises\b"
@@ -100,6 +100,7 @@ class Draft:
     former_names: list[str] = field(default_factory=list)
     source: str = "introduction"
     score: float = 0.0
+    sure: bool = False  # the text says who it is, so no later check drops it
 
 
 def clean(value: str) -> str:
@@ -202,6 +203,13 @@ def find_region(text: str) -> tuple[int, int] | None:
     return (best[1], best[2]) if best else None
 
 
+# "... Alder ACORN MINING LIMITED a company ...": a list with no commas, or by "parts".
+_RUN_ON = re.compile(
+    r"(?:(?<=[a-z\d]\s)|\bof\s+the\s+(?:first|second|third|fourth|one|other)\s+part,?\s+(?i:and\s+)?)"
+    r"(?=(?!AND\s)(?:[A-Z][A-Z.&'’\-]*\s+){1,8}(?:\([A-Z]+\)\s+)?(?:[A-Z.]+\s+)?an?\s+(?i:company|corporation)\b)"
+)
+
+
 def _candidate_starts(text: str, start: int, end: int) -> list[int]:
     lead = _LEADING.match(text, start, end)
     starts = [lead.end() if lead else start]
@@ -211,6 +219,11 @@ def _candidate_starts(text: str, start: int, end: int) -> list[int]:
         if not any(a < pos < b for a, b in parens):
             lead = _LEADING.match(text, pos, end)
             starts.append(lead.end() if lead else pos)
+    starts += [
+        m.end()
+        for m in _RUN_ON.finditer(text, start, end)
+        if not any(a < m.end() < b for a, b in parens)
+    ]
     skip = re.compile(r"\(([A-Z][a-z]+)\)\s+(?=[A-Z])")
     return sorted(
         {m.end() if (m := skip.match(text, s, end)) and is_role(m[1]) else s for s in starts}
@@ -227,7 +240,7 @@ def _sentence_end(text: str, start: int, end: int) -> int:
         word = re.search(r"([\w.&/]+)$", text[max(start, pos - 14) : pos])
         token = word[1] if word else ""
         if re.fullmatch(
-            r"(?i)(?:.*\.)?\w|inc|co|corp|ltd|llc|no|nos|st|ste|ave|blvd|rd|dr|mr|mrs|ms|jr|sr|dept|bldg|fl|attn|tel|u\.s|n\.?v|s\.a|bhd|sdn|pte|pty|pvt|hwy|pkwy|ln|ct|p\.o|vs|etc|sq|cir|plc|nr|n\.a",
+            r"(?i)(?:.*\.)?\w|inc|co|corp|ltd|llc|no|nos|st|ste|ave|blvd|rd|dr|mr|mrs|ms|jr|sr|dept|bldg|fl|attn|tel|u\.s|n\.?v|s\.a|bhd|sdn|pte|pty|pvt|hwy|pkwy|ln|ct|p\.o|vs|etc|sq|cir|plc|nr|n\.a|cnr",
             token,
         ):
             following = text[pos + 1 : pos + 60].lstrip()
@@ -749,7 +762,7 @@ _NAMED_ELSEWHERE = re.compile(
     r"\b(?:and|between|among)\s+(?:the|each)\s+(?:several\s+|other\s+|various\s+)?(?P<role>[A-Za-z]+(?:\s[a-z]+)?)\s+"
     r"(?:named|whose|identified|specified|listed|signing|described|who)\b"
 )
-_NAMELESS = re.compile(r"(?i)\b(?:and|between|by)(?:\s+you)?[\s,_.…]*(?=\()")
+_NAMELESS = re.compile(r"(?i)\b(?:and|between|by)(?:\s+you)?[\s,:_.…]*(?=\()")
 
 
 _LAW = re.compile(
@@ -770,7 +783,10 @@ def settle_labels(text: str, drafts: list[Draft]) -> None:
                 continue
             head = before[: opened.start()].lower()
             owner = next((d for d, name in names if name and head.endswith(name)), None)
-            if (owner is not None and owner is not draft) or _LAW.search(before):
+            if (owner is not None and owner is not draft) or (
+                _LAW.search(before)
+                and not (draft.source == "introduction" and only_role(alias.text))
+            ):
                 draft.aliases.remove(alias)
                 if owner and all(a.text != alias.text for a in owner.aliases):
                     owner.aliases.append(alias)
@@ -812,6 +828,7 @@ _OTHER_ROLE = re.compile(
 def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
     picks: list[tuple[int, int, float]] = []
     starts = _candidate_starts(text, start, end)
+    run_on = {m.end() for m in _RUN_ON.finditer(text, start, end)}
     partner = re.compile(
         r"(?i)\b(?:agreement|agrees?|understanding|contract)s?\s+(?:with|between)\s+(?:you,?\s+)?"
     ).search(text, start, end)
@@ -822,19 +839,19 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
         if picks and pos < picks[-1][1]:
             continue
         span = read_name(text, pos, end)
-        if span is None:
+        if span is None or any(pos < r < span[1] for r in run_on):
             continue
         score = _score(text, span, start, end, first=order == 0)
         if score >= least:
             picks.append((*span, score))
     picks = sorted([*picks, *_nameless(text, start, end, picks)])
-    drafts = []
+    drafts: list[Draft] = []
     for a, b, score in picks:
         name = clean(text[a:b])
         blank = a == b or bool(BLANK_RE.fullmatch(name))
         draft = Draft(None if blank else name, a, b, score=score)
         lead = re.search(r"\(([A-Z][a-z]+)\)\s*$", text[max(start, a - 30) : a])
-        if lead and is_role(lead[1]):  # "(Client) Acme Inc."
+        if lead and is_role(lead[1]) and not (drafts and "\n" in lead[0]):  # "(Client) Acme Inc."
             at = max(start, a - 30) + lead.start(1)
             draft.aliases.append(Alias(lead[1], at, at + len(lead[1]), True))
         drafts.append(draft)
@@ -941,7 +958,7 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
     if re.match(r"(?i)united\s+states\s+of\s+america$", name):
         # At the end of an address it is only the country.
         named = _BARE_ALIAS.match(text, b + 1, end) or _labels(text, b, min(end, b + 40))
-        return 5 if named or re.match(r"[\s,]*(?:acting|represented)\b", after) else 0
+        return 5 if first or named or re.match(r"[\s,]*(?:acting|represented)\b", after) else 0
     if BLANK_RE.fullmatch(name):
         return (
             3.5
