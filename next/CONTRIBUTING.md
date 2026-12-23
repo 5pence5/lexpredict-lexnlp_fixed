@@ -55,16 +55,19 @@ def register(registry: Registry) -> None:
 
 - **Positions** are code points in `view.text`, end excluded. Never give the text. The engine takes it from the document.
 - **Spans** are not empty and have no whitespace at either end. A mistake is an error, not a repair.
-- **Values** are core values, or your own frozen dataclass after `registry.add_value("obligation.duty", Duty)`. No floats: use `Decimal`.
+- **Values** are core values, or your own frozen dataclass after `registry.add_value("obligation.duty", Duty)`. Define it at the top level of a module. No floats (use `Decimal`), and no field called `type`.
 - **Unsure between readings?** Put the best in `value` and the others in `alternatives`.
 - **Scores:** give `raw_score` and `rule_id`. Never claim a confidence. The core sets it from a measured table, and leaves `None` until there is one.
 - **Named pieces** go in `parts`: `Part("actor", start, end)`. Roles may repeat, so three conditions are three parts.
 - **Links:** give a candidate a `key` and point to it with `Link(kind="term.refers_to", key="agreement")`. A link can also point to a `block_id` of the document or to an `extraction_id` from `context.results()`. Declare link kinds in `spec.relations`.
-- **Other extractors' results:** declare `depends_on` when you cannot work without a kind, or `uses` when it only helps. Then call `context.results("date")`.
+- **Other extractors' results:** declare `depends_on` when you cannot work without a kind, or `uses` when it only helps. Then call `context.results("date")`. If you emit `date.effective` yourself, `date` means plain dates only. Two extractors cannot read each other. `engine.unmet()` lists kinds that nothing makes, which finds typing errors.
+- **Two kinds of position.** `context.results()` and document blocks use positions in the original text. Candidates and parts use positions in the view. Convert with `context.to_view(span)`, or let `context.part("due", extraction)` make the part.
+- **Layers,** such as sentences: declare `optional_layers` unless you cannot work without one. A required layer that nobody provides stops the whole engine.
 - **Structure:** `context.document.blocks` holds clauses, headings and tables when a reader found them. It is empty for plain text.
 - **Overlaps:** of overlapping results of one kind, the longest stays. Set `nested=True` when overlaps are normal, as for clauses.
-- **Locale** is language, not jurisdiction. All packs for contracts written in English declare `en`, so that they run together. `en-GB` replaces `en` for the same exact kind, so use it only for a better version of the same thing.
-- **Data and models** load on first use, through `LazyResource`.
+- **Locale** is language, not jurisdiction. All packs for contracts written in English declare `en`, so that they run together. `und` works for any language and always runs. `en-GB` replaces `en` for the same exact kind, so use it only for a better version of the same thing.
+- **Data and models** load on first use, through `LazyResource`. If loading takes more than a moment, add a `load()` method that does it, so that batches can load before the clock starts.
+- **Never let the order of a `set` reach your output.** It changes between runs. Sort first.
 
 ## Readers
 

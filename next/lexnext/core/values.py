@@ -12,7 +12,7 @@ import types
 import typing
 from collections.abc import Callable, Hashable, Mapping
 from dataclasses import dataclass, field, fields, is_dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from enum import Enum
 from functools import cache, partial
 from typing import Any, Final, Literal, cast
@@ -45,7 +45,15 @@ def exact(value: Decimal | int) -> Decimal:
 
 
 def _pairs(items: Mapping[str, str] | StrPairs) -> StrPairs:
-    return tuple(sorted(dict(items).items()))
+    pairs = tuple((k, v) for k, v in (items.items() if isinstance(items, Mapping) else items))
+    if not all(isinstance(k, str) and isinstance(v, str) for k, v in pairs):
+        raise TypeError("names and values must be str")
+    return pairs
+
+
+def _check_str(*values: object) -> None:
+    if not all(value is None or isinstance(value, str) for value in values):
+        raise TypeError("expected str")
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,7 +92,9 @@ class PercentValue:
     @property
     def fraction(self) -> Decimal:
         """The percentage as a fraction of one, so 5.5% gives 0.055."""
-        return self.percent.scaleb(-2)
+        sign, digits, exponent = self.percent.as_tuple()
+        # Shifting the exponent keeps every digit. Arithmetic would round to 28.
+        return Decimal((sign, digits, cast("int", exponent) - 2))
 
 
 @dataclass(frozen=True, slots=True)
@@ -137,6 +147,10 @@ class TextValue:
 
     normalized: str
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.normalized, str):
+            raise TypeError("normalized must be str")
+
 
 @dataclass(frozen=True, slots=True)
 class ReferenceValue:
@@ -163,9 +177,17 @@ class ReferenceValue:
     fields: StrPairs = ()
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "fields", _pairs(self.fields))
-        object.__setattr__(self, "pinpoint", tuple(self.pinpoint))
+        object.__setattr__(self, "fields", tuple(sorted(_pairs(self.fields))))
+        object.__setattr__(self, "pinpoint", _pairs(self.pinpoint))
         object.__setattr__(self, "candidates", tuple(self.candidates))
+        _check_str(self.id, self.work_id, self.title, self.court, self.date, self.url)
+        _check_str(*self.candidates)
+        if not isinstance(self.jurisdiction, str):
+            raise TypeError("jurisdiction must be str")
+        if self.form not in ("full", "short", "named", "supra", "id", "relative"):
+            raise ValueError("unknown form of reference")
+        if self.status not in ("resolved", "ambiguous", "unresolved"):
+            raise ValueError("unknown status of reference")
 
 
 @dataclass(frozen=True, slots=True)
@@ -182,7 +204,12 @@ class IdentifierValue:
     fields: StrPairs = ()
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "fields", _pairs(self.fields))
+        object.__setattr__(self, "fields", tuple(sorted(_pairs(self.fields))))
+        _check_str(self.jurisdiction)
+        if not isinstance(self.scheme, str) or not isinstance(self.value, str):
+            raise TypeError("scheme and value must be str")
+        if self.valid not in (True, False, None):
+            raise ValueError("valid must be True, False or None")
 
 
 type RangeEnd = NumberValue | MoneyValue | PercentValue | DateValue | DurationValue
@@ -223,13 +250,94 @@ def value_type(tag: str, cls: type[Any]) -> ValueType:
     """Describe a frozen dataclass as a value type, using its type hints.
 
     Supports ``str``, ``int``, ``bool``, ``Decimal``, enums, ``Literal``,
-    optional fields, tuples, core values and nested dataclasses.
+    optional fields, tuples, core values and nested frozen dataclasses. A union
+    may hold several core values, but otherwise only types that look different
+    in JSON. Anything else raises ``TypeError`` here, not when results are read.
     """
+    try:
+        _check_class(cls, ())
+    except NameError as error:
+        raise TypeError(
+            f"the type hints of {cls.__name__} cannot be resolved; define value classes "
+            "at the top level of a module"
+        ) from error
+    return _core_type(tag, cls)
+
+
+def _core_type(tag: str, cls: type[Any]) -> ValueType:
+    # Partials of module functions, so that value types can be sent to other processes.
+    return ValueType(tag, cls, _write_fields, partial(_read_fields, cls))
+
+
+def _check_class(cls: type[Any], outer: tuple[type[Any], ...]) -> None:
     params = getattr(cls, "__dataclass_params__", None)
     if params is None or not params.frozen or params.eq is False:
         raise TypeError("a value class must be a frozen dataclass with equality")
-    # Partials of module functions, so that value types can be sent to other processes.
-    return ValueType(tag, cls, _write_fields, partial(_read_fields, cls))
+    if cls in outer:
+        return
+    hints = _hints(cls)  # type: ignore[arg-type]  # classes are hashable
+    for item in fields(cls):
+        where = f"{cls.__name__}.{item.name}"
+        if item.name == "type":
+            raise TypeError(f"{where}: 'type' is the JSON name of the value tag; use another name")
+        if not item.init:
+            raise TypeError(f"{where}: every field must be an argument of the constructor")
+        _json_shape(hints[item.name], where, (*outer, cls))
+
+
+def _json_shape(hint: Any, where: str, outer: tuple[type[Any], ...]) -> str:
+    """Return what a type looks like in JSON, or raise when it is not supported."""
+    if isinstance(hint, typing.TypeAliasType):
+        return _json_shape(hint.__value__, where, outer)
+    origin, args = typing.get_origin(hint), typing.get_args(hint)
+    if origin in (typing.Union, types.UnionType):
+        shapes = [_json_shape(arg, where, outer) for arg in _flatten(args)]
+        plain = [shape for shape in shapes if shape != "core value"]
+        if len(plain) != len(set(plain)):
+            raise TypeError(f"{where}: two types of the union look the same in JSON")
+        return "union"
+    if origin is Literal:
+        kinds = {type(arg) for arg in args}
+        if kinds in ({str}, {int}):
+            return "string" if kinds == {str} else "integer"
+    elif origin is tuple and args:
+        for arg in args:
+            if arg is not Ellipsis:
+                _json_shape(arg, where, outer)
+        return "list"
+    elif hint in _SIMPLE_SHAPES:
+        return _SIMPLE_SHAPES[hint]
+    elif isinstance(hint, type) and issubclass(hint, Enum):
+        kinds = {type(member.value) for member in hint}
+        if kinds in ({str}, {int}):
+            return "string" if kinds == {str} else "integer"
+    elif hint in _CORE_BY_CLASS:
+        return "core value"
+    elif isinstance(hint, type) and is_dataclass(hint):
+        _check_class(hint, outer)
+        return "object"
+    raise TypeError(f"{where}: this type is not supported in a value class")
+
+
+def _flatten(args: tuple[Any, ...]) -> list[Any]:
+    """Unfold unions that are hidden behind type aliases."""
+    flat: list[Any] = []
+    for arg in args:
+        inner = arg.__value__ if isinstance(arg, typing.TypeAliasType) else arg
+        if typing.get_origin(inner) in (typing.Union, types.UnionType):
+            flat += _flatten(typing.get_args(inner))
+        else:
+            flat.append(inner)
+    return flat
+
+
+_SIMPLE_SHAPES: Final[dict[Any, str]] = {
+    str: "string",
+    Decimal: "string",
+    int: "integer",
+    bool: "boolean",
+    type(None): "null",
+}
 
 
 @cache
@@ -281,8 +389,6 @@ def _decode(data: Json, hint: Any) -> Any:
         if data not in typing.get_args(hint):
             raise ValueError("value is not one of the allowed choices")
         return data
-    if hint is Any or hint is object:
-        return data
     if origin is tuple:
         if not isinstance(data, list):
             raise ValueError("expected a list")
@@ -293,7 +399,10 @@ def _decode(data: Json, hint: Any) -> Any:
     if hint is Decimal:
         if not isinstance(data, str):
             raise ValueError("decimals must be strings")
-        return Decimal(data)
+        try:
+            return Decimal(data)
+        except InvalidOperation:
+            raise ValueError("not a decimal number") from None
     if hint is type(None):
         if data is not None:
             raise ValueError("expected null")
@@ -332,15 +441,15 @@ def _decode_union(data: Json, args: tuple[Any, ...]) -> Any:
 
 
 CORE_VALUE_TYPES: Final = (
-    value_type("number", NumberValue),
-    value_type("money", MoneyValue),
-    value_type("percent", PercentValue),
-    value_type("date", DateValue),
-    value_type("duration", DurationValue),
-    value_type("text", TextValue),
-    value_type("reference", ReferenceValue),
-    value_type("identifier", IdentifierValue),
-    value_type("range", RangeValue),
+    _core_type("number", NumberValue),
+    _core_type("money", MoneyValue),
+    _core_type("percent", PercentValue),
+    _core_type("date", DateValue),
+    _core_type("duration", DurationValue),
+    _core_type("text", TextValue),
+    _core_type("reference", ReferenceValue),
+    _core_type("identifier", IdentifierValue),
+    _core_type("range", RangeValue),
 )
 _CORE_BY_CLASS: Final[dict[type[Any], ValueType]] = {v.cls: v for v in CORE_VALUE_TYPES}
 _CORE_BY_TAG: Final[dict[str, ValueType]] = {v.tag: v for v in CORE_VALUE_TYPES}
@@ -364,7 +473,10 @@ class ValueCodec:
         kind = self.by_class.get(type(value))
         if kind is None:
             raise TypeError(f"value type {type(value).__name__} is not registered")
-        return {"type": kind.tag, **kind.to_json(value)}
+        data = kind.to_json(value)
+        if "type" in data:
+            raise TypeError(f"the JSON of value type {kind.tag!r} must not contain 'type'")
+        return {"type": kind.tag, **data}
 
     def decode(self, data: Json) -> object | None:
         """Rebuild a value from its JSON form."""

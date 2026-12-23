@@ -7,7 +7,7 @@ What was decided where the specification was silent, or where this package diffe
 1. **Documents carry structure.** `Document` also takes `blocks`, `annotations`, `origins`, `issues` and `metadata`, so that file readers and extractors share one model. Only the text counts for the hash.
 2. **Extractions have parts.** `parts` are named child spans, each with an optional value. They count towards the id, because two results can differ only in their parts.
 3. **Extractors can link.** A candidate can link to another candidate of the same extractor, to an earlier extraction, or to a block. `Relation.target_type` says which.
-4. **Two more spec fields.** `uses` names kinds that help but are not needed. `nested` exempts an extractor's kinds from longest-wins.
+4. **Three more spec fields.** `uses` and `optional_layers` name what helps but is not needed. `nested` exempts an extractor's results from longest-wins.
 5. **Two more core values.** `ReferenceValue` and `IdentifierValue` are shared by all law packs.
 6. **Asking for a relation returns its ends.** Otherwise every such relation would lose its ends and be dropped.
 7. **Batches have a time limit.** A crash or timeout costs only the document being worked on.
@@ -17,7 +17,15 @@ What was decided where the specification was silent, or where this package diffe
 
 - **Confidence as a tie-break** applies only when every extraction of that kind in the document has one. Comparing some pairs and not others gives no consistent order.
 - **Equal length, confidence, priority and extractor:** the earlier start wins, then the lower id.
-- **`und` is the last step of the locale fallback**, so an `en` extractor replaces an `und` one for the same exact kind.
+- **`und` extractors always run**, next to the ones for the closest locale. If `en` replaced `und`, an English company-number finder would silently switch off a language-free IBAN finder of the same kind.
+- **A closer locale only wins if it can run.** When the `en-GB` extractor lacks a dependency, the `en` one is used.
+- **Reading a parent kind.** An extractor that emits `date.effective` and reads `date` gets plain dates only. Otherwise every such pair would wait for each other.
+- **`uses` counts for cycles.** Breaking a cycle quietly would make results depend on what else was asked for. The error names the whole circle.
+- **Naming extractors** with `extractors=` overrides the choice by locale and also returns the relations they make, with both ends. Dependencies still come from every installed extractor.
+- **A request that matches extraction kinds never means relations.** `term` does not pull in what `term.refers_to` points to.
+- **`nested` exempts only that extractor's own results.**
+- **Value classes are checked when they are registered.** A field called `type`, floats, and unions that look alike in JSON are refused.
+- **`load()` is optional.** Batch workers call it before they take documents, so slow loading is not a timeout.
 - **`min_confidence` also applies to relations.**
 - **`context.results()` follows the caller's `overlaps` option**, so a dependent extractor sees what the caller would see.
 - **Links whose target lost an overlap** disappear without an issue. A link to a key that never existed is an error.

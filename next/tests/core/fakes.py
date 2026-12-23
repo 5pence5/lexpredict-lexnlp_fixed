@@ -19,6 +19,7 @@ from lexnext import (
     Span,
     TextValue,
     TextView,
+    ValueType,
 )
 
 
@@ -141,3 +142,40 @@ def custom_value_engine() -> Engine:
 
 def broken_factory() -> Engine:
     raise RuntimeError("no engine")
+
+
+class SlowLoader:
+    """Takes longer to load than the time limit of its test."""
+
+    spec = spec("fake.slow")
+
+    def __init__(self) -> None:
+        self.ready = False
+
+    def load(self) -> None:
+        if not self.ready:
+            time.sleep(0.8)
+            self.ready = True
+
+    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
+        self.load()
+        yield Candidate(kind="ref", start=0, end=1)
+
+
+def slow_loading_engine() -> Engine:
+    return engine(SlowLoader())
+
+
+def unsendable_engine() -> Engine:
+    @dataclass(frozen=True)
+    class Local:
+        x: int
+
+    def write(value: Local) -> dict[str, int]:
+        return {"x": value.x}
+
+    def run(view: TextView, context: Context) -> Iterable[Candidate]:
+        yield Candidate(kind="ref", start=0, end=1, value=Local(1))
+
+    kind = ValueType("fake.local", Local, write, lambda data: Local(**data))
+    return engine(Fake(spec("fake.local"), run), setup=lambda r: r.add_value_type(kind))

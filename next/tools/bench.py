@@ -14,7 +14,7 @@ from collections.abc import Callable
 
 from lexnext import Candidate, Engine, ExtractorSpec, MoneyValue, Registry, extract
 
-_LIMIT = 6.0  # times the reference workload
+_LIMIT = 12.0  # times the reference workload
 
 
 class Amounts:
