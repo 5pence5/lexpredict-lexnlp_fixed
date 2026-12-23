@@ -37,6 +37,8 @@ class Document:
     answers: list[Answer]
     #: Areas where a prediction is neither right nor wrong.
     ignore: list[Span] = field(default_factory=list)
+    #: Country of the document, such as ``MX``. It decides what "$" means.
+    region: str | None = None
 
 
 @dataclass(frozen=True)
@@ -44,6 +46,8 @@ class Prediction:
     start: int
     end: int
     value: str | None = None
+    #: How sure the tool is, from 0 to 1. None when it does not say.
+    confidence: float | None = None
 
 
 COUNTS = ("gold", "predicted", "exact", "overlap", "valued", "value_ok", "end_gold", "end_predicted", "end_ok")
@@ -137,6 +141,52 @@ def score_document(document: Document, predictions: Iterable[Prediction], edges:
     counts["end_predicted"] = len(predicted_ends)
     counts["end_ok"] = len(gold_ends & predicted_ends)
     return counts
+
+
+def judged(
+    document: Document, predictions: Iterable[Prediction], edges: str = LOOSE_EDGES, exact: bool = True
+) -> list[tuple[float, bool]]:
+    """Each stated confidence, and whether that answer was right. Values count when both sides give one."""
+    text = document.text
+    answers = [
+        ({s for span in answer.spans if (s := trim(text, span, edges))}, answer.values) for answer in document.answers
+    ]
+    out = []
+    for item in predictions:
+        span = trim(text, (item.start, item.end), edges)
+        if span is None or item.confidence is None:
+            continue
+        near = [(spans, values) for spans, values in answers if any(_shared(span, g) > 0 for g in spans)]
+        if not near and any(_shared(span, area) > 0 for area in document.ignore):
+            continue
+        right = any(
+            (span in spans or not exact) and (item.value is None or not values or item.value in values)
+            for spans, values in near
+        )
+        out.append((item.confidence, right))
+    return out
+
+
+def confidence_gap(items: Sequence[tuple[float, bool]], bins: int = 10) -> float | None:
+    """Average distance between stated confidence and how often such answers are right.
+
+    Answers are put in up to ``bins`` equally full groups of rising confidence. Equal confidences stay together.
+    """
+    levels: dict[float, list[bool]] = defaultdict(list)
+    for confidence, right in items:
+        levels[confidence].append(right)
+    gap = stated = right_answers = 0.0
+    done = closed = 0
+    for confidence in sorted(levels):
+        outcomes = levels[confidence]
+        stated += confidence * len(outcomes)
+        right_answers += sum(outcomes)
+        done += len(outcomes)
+        if done * bins >= len(items) * (closed + 1):
+            gap += abs(stated - right_answers)
+            stated = right_answers = 0.0
+            closed = done * bins // len(items)
+    return _ratio(gap, len(items))
 
 
 def _ratio(top: float, bottom: float) -> float | None:

@@ -71,6 +71,12 @@ Each report shows:
 
 A document that crashes the tool or runs out of time counts as nothing found, and is listed under "Failed".
 
+## Confidence
+
+When a tool says how sure it is of each answer, the report adds how far that is from the truth. If the answers
+it gives 90% are right 80% of the time, they are 10 points away. Only measured confidence counts: adapters leave
+out raw scores.
+
 ## Add your own labels
 
 Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
@@ -84,6 +90,7 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 - Optional: `finds_only` lists types where only some of what is there was labelled. Those are scored on finds
   alone, because an unlabelled find may still be right.
 - `start` and `end` count Unicode characters, and `end` is exclusive.
+- Optional: `jurisdiction`, the country, such as `MX`. Tools that ask for it get it, because it decides what "$" means.
 - Optional: `group` (related documents), `sha256` of the text, and `ignore: true` on a span that is neither
   right nor wrong.
 - `labelled_by` is `human`, `ai` or `ai+human`. Scores on `ai` labels are shown as agreement, never accuracy.

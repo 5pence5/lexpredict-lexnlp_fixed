@@ -5,8 +5,10 @@ from lexscore.scoring import (
     Document,
     Prediction,
     by_group,
+    confidence_gap,
     difference,
     interval,
+    judged,
     score_document,
     total,
 )
@@ -106,3 +108,20 @@ def test_same_run_shows_no_difference_and_a_better_one_does():
 def test_difference_needs_the_same_documents():
     with pytest.raises(ValueError, match="same documents"):
         difference(rows([1]), rows([1, 1]), "exact_recall")
+
+
+def test_confidence_is_compared_with_how_often_answers_are_right():
+    doc = Document(
+        "a", "a", "dev", "aa bb cc dd ee", [Answer(((0, 2),), ("1",)), Answer(((3, 5),), ("2",))], [(12, 14)]
+    )
+    found = [
+        Prediction(0, 2, "1", 0.9),
+        Prediction(3, 5, "3", 0.9),  # wrong value
+        Prediction(6, 8, None, 0.5),  # false alarm
+        Prediction(9, 11),  # says nothing
+        Prediction(12, 14, None, 0.5),  # neither right nor wrong
+    ]
+    items = judged(doc, found)
+    assert items == [(0.9, True), (0.9, False), (0.5, False)]
+    assert confidence_gap(items) == pytest.approx((0.5 + 0.8) / 3)
+    assert confidence_gap([]) is None

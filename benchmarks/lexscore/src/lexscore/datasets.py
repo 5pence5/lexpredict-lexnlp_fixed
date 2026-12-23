@@ -551,7 +551,7 @@ def label_tasks(path: Path) -> dict[str, Task]:
             answers = [Answer((span,), tuple(values)) for span, values in places.items()]
             ignore = [(s["start"], s["end"]) for s in spans if s.get("ignore")]
             group = row.get("group", row["id"])
-            documents.append(Document(row["id"], group, row["split"], text, answers, ignore))
+            documents.append(Document(row["id"], group, row["split"], text, answers, ignore, row.get("jurisdiction")))
         name = f"{Path(path).stem}-{kind}-{language}"
         tasks[name] = Task(
             name,

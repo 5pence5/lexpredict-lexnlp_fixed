@@ -74,27 +74,28 @@ def answers(capability, text, found):
     for item in found:
         if capability in ("money", "percent") and item.kind != capability:
             continue  # money.cap and the like cover whole clauses around an amount
+        sure = () if item.confidence is None else (item.confidence,)
         if capability in PARTY_PARTS:
             wanted = PARTY_PARTS[capability]
             for part in item.parts:
                 if part.role in wanted:
-                    yield part.start, part.end, item.value.name
+                    yield part.start, part.end, item.value.name, *sure
         elif capability == "party":
             if item.kind == "party" or item.provenance.rule_id == "name":
                 name = next((p for p in item.parts if p.role == "name"), item)
-                yield name.start, name.end, None
+                yield name.start, name.end, None, *sure
         elif capability in ("obligation", "prohibition", "permission", "exemption"):
             trigger = next(p for p in item.parts if p.role == "trigger")
-            yield trigger.start, trigger.end, item.value.actor or "none"
+            yield trigger.start, trigger.end, item.value.actor or "none", *sure
         elif capability == "deadline":
             # "Promptly" and "on demand" are deadlines without a number, which labels leave out.
             if item.value.offset or re.search(r"\b(1[89]|20)\d\d\b", text[item.start : item.end]):
-                yield item.start, item.end, deadline(item.value)
+                yield item.start, item.end, deadline(item.value), *sure
         elif capability == "clause":
             heading = next((p for p in item.parts if p.role == "heading"), item)
-            yield item.start, heading.end, clause_path(found, item)
+            yield item.start, heading.end, clause_path(found, item), *sure
         else:
-            yield item.start, item.end, written(item.value)
+            yield item.start, item.end, written(item.value), *sure
 
 
 def build(capability, language):

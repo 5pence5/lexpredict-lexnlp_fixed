@@ -20,8 +20,10 @@ from .scoring import (
     Document,
     Prediction,
     by_group,
+    confidence_gap,
     difference,
     interval,
+    judged,
     lines_of,
     score_document,
     total,
@@ -77,7 +79,11 @@ def predictions_for(task: Task, document: Document, found: list) -> list[Predict
     predictions = [Prediction(*p) for p in found]
     if not task.by_line:
         return predictions
-    return [Prediction(*line, p.value) for p in predictions for line in lines_of(document.text, (p.start, p.end))]
+    return [
+        Prediction(*line, p.value, p.confidence)
+        for p in predictions
+        for line in lines_of(document.text, (p.start, p.end))
+    ]
 
 
 def scored(task: Task, documents: list[Document], saved: dict) -> list[dict[str, int]]:
@@ -123,7 +129,7 @@ def command_run(arguments: argparse.Namespace) -> None:
                 "seconds": sum(r.seconds for r in results),
                 "characters": sum(len(d.text) for d in documents),
                 "failures": len(failures),
-                "predictions": [[[p.start, p.end, p.value] for p in r.predictions] for r in results],
+                "predictions": [[[p.start, p.end, p.value, p.confidence] for p in r.predictions] for r in results],
             },
         )
         message = f"{task.name}: {len(documents)} documents in {time.monotonic() - started:.0f}s"
@@ -141,7 +147,7 @@ def shown(value: float | None) -> str:
 
 
 def gives_values(saved: dict) -> bool:
-    return any(value is not None for found in saved["predictions"] for _, _, value in found)
+    return any(value is not None for found in saved["predictions"] for _, _, value, *_ in found)
 
 
 def rows_for(arguments: argparse.Namespace, task: Task) -> list[dict]:
@@ -169,6 +175,11 @@ def rows_for(arguments: argparse.Namespace, task: Task) -> list[dict]:
                 or (name == "value_accuracy" and not gives_values(saved))
             ):
                 metrics[name] = None
+        sure = [
+            item
+            for d, found in zip(documents, saved["predictions"], strict=True)
+            for item in judged(d, predictions_for(task, d, found), task.edges, not task.by_line and task.exact_labels)
+        ]
         rows.append(
             {
                 "task": task.name,
@@ -184,6 +195,8 @@ def rows_for(arguments: argparse.Namespace, task: Task) -> list[dict]:
                 "failures": saved["failures"],
                 "characters_per_second": saved["characters"] / saved["seconds"] if saved["seconds"] else None,
                 "ai_labels": task.ai_labels,
+                "confidence_gap": confidence_gap(sure) if task.exhaustive else None,
+                "confidences": len(sure),
             }
         )
     return sorted(rows, key=lambda r: -(r["score"] or 0))
@@ -223,6 +236,12 @@ def command_report(arguments: argparse.Namespace) -> None:
                 f"| {shown(m['overlap_precision'])} | {shown(m['overlap_recall'])} "
                 f"| {shown(m['value_accuracy'])} | {row['failures']} | {f'{speed:,.0f}' if speed else ''} |"
             )
+        for row in rows:
+            if row["confidence_gap"] is not None:
+                print(
+                    f"\n{row['tool']} states how sure it is for {row['confidences']} answers. "
+                    f"On average that is {percent(row['confidence_gap'])} points away from how often it is right."
+                )
     if arguments.json:
         json.dump(everything, sys.stdout, indent=1)
         print()

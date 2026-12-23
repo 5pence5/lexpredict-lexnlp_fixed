@@ -4,6 +4,7 @@ This file runs inside the tool's own Python, so it uses only the standard
 library and no other part of lexscore.
 """
 
+import inspect
 import json
 import os
 import sys
@@ -13,7 +14,9 @@ import time
 def serve(build):
     """``build(capability, language)`` returns a function from text to (start, end, value) items.
 
-    It should raise ``NotImplementedError`` for anything the tool does not do.
+    A fourth part, from 0 to 1, says how sure the tool is. Leave it out when the tool gives no measured confidence.
+    The function may take a ``region`` as well, the country of the document or None.
+    ``build`` should raise ``NotImplementedError`` for anything the tool does not do.
     """
     # Tools may print. Keep the real output for answers and send the rest to stderr.
     answers = os.fdopen(os.dup(1), "w", encoding="utf-8")
@@ -29,12 +32,17 @@ def serve(build):
     except NotImplementedError:
         say({"error": f"this tool does not do {capability} in {language}"})
         return
+    takes_region = "region" in inspect.signature(extract).parameters
     say({"ready": True})
     for line in sys.stdin:
-        text = json.loads(line)["text"]
+        message = json.loads(line)
+        options = {"region": message.get("region")} if takes_region else {}
         started = time.perf_counter()
         try:
-            spans = [[int(s), int(e), None if v is None else str(v)] for s, e, v in extract(text)]
+            spans = [
+                [int(s), int(e), None if v is None else str(v), *sure]
+                for s, e, v, *sure in extract(message["text"], **options)
+            ]
             say({"spans": spans, "seconds": time.perf_counter() - started})
         except Exception as error:
             say({"error": repr(error)[:300], "seconds": time.perf_counter() - started})

@@ -125,3 +125,29 @@ def test_results_for_other_questions_are_not_reported(bench, capsys, tmp_path):
     path = tmp_path / "toy.jsonl"
     path.write_text(path.read_text(encoding="utf-8").replace("Clause", "Section"), encoding="utf-8")
     assert report(call, capsys) == {}
+
+
+def test_country_and_confidence_reach_the_scores(bench, capsys, tmp_path):
+    _, call = bench
+    adapter = tmp_path / "sure.py"
+    adapter.write_text(
+        "import re\n"
+        "from protocol import serve\n"
+        "def build(capability, language):\n"
+        "    def read(text, region=None):\n"
+        "        assert region == 'MX'\n"
+        r"        return [(*m.span(), f'USD {m[1]}', 0.75) for m in re.finditer(r'\$(\d)', text)]"
+        "\n"
+        "    return read\n"
+        "serve(build)\n",
+        encoding="utf-8",
+    )
+    labels = tmp_path / "toy.jsonl"
+    rows = [json.loads(line) | {"jurisdiction": "MX"} for line in labels.read_text(encoding="utf-8").splitlines()]
+    labels.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    call("run", str(adapter), "--label", "sure", "--tasks", "toy-money")
+    row = report(call, capsys)["sure"]
+    assert row["failures"] == 0 and row["score"] == 1
+    assert row["confidence_gap"] == pytest.approx(0.25)
+    call("report", "--tasks", "toy")
+    assert "25.0 points away" in capsys.readouterr().out

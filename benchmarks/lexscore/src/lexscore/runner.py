@@ -89,7 +89,7 @@ def _work(
         for document in documents:
             tool = tool or _start(command, environment, 300)
             try:
-                tool.send({"text": document.text})
+                tool.send({"text": document.text, "region": document.region})
                 reply = tool.receive(timeout)
                 error = "the tool stopped" if reply is None else reply.get("error")
             except queue.Empty:
@@ -101,8 +101,8 @@ def _work(
                 tool = None
             reply = reply or {}
             predictions = [
-                Prediction(start, end, None if value is None else canonical(value, kind))
-                for start, end, value in reply.get("spans", [])
+                Prediction(start, end, None if value is None else canonical(value, kind), *confidence)
+                for start, end, value, *confidence in reply.get("spans", [])
             ]
             results.append(Result(document.id, predictions, reply.get("seconds", timeout), error))
     finally:
