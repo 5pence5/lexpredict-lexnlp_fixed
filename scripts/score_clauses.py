@@ -16,17 +16,21 @@ import argparse
 import json
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from importlib import import_module
 from pathlib import Path
 
 import regex as re
 
 from lexnlp.extract.common.annotation_locator_type import AnnotationLocatorType
-from lexnlp.extract.en.conditions import get_condition_annotations
-from lexnlp.extract.en.constraints import get_constraint_annotations
-from lexnlp.extract.en.definitions import get_definition_annotations, parser_ml_classifier
+from lexnlp.extract.en.definitions import parser_ml_classifier
 
 LABELS = Path(__file__).resolve().parents[1] / "benchmarks/labels"
-LABEL_FILES = ("definitions-cuad.jsonl", "clauses/conditions-constraints-cuad.jsonl")
+LABEL_FILES = {
+    "en": ("definitions-cuad.jsonl", "clauses/conditions-constraints-cuad.jsonl"),
+    "de": ("clauses/german.jsonl",),
+    "es": ("clauses/spanish.jsonl",),
+    "pt": ("clauses/portuguese.jsonl",),
+}
 # type: (key of the labelled part, key of the labelled class)
 PARTS = {
     "definition": ("meaning", "kind"),
@@ -83,26 +87,31 @@ class Score:
         return self.right_labels / max(self.matched, 1)
 
 
-def extract(text: str, kind: str, use_model: bool = False) -> Iterator[Item]:
+def extract(text: str, kind: str, use_model: bool = False, language: str = "en") -> Iterator[Item]:
+    module = import_module(f"lexnlp.extract.{language}.{kind}s")
     if kind == "definition":
+        if language != "en":
+            for ant in module.get_definition_annotations(text):
+                yield Item(ant.coords, ant.definition_coords, ant.kind)
+            return
         locator = AnnotationLocatorType.MlWordVectorBased if use_model else AnnotationLocatorType.RegexpBased
-        for ant in get_definition_annotations(text, locator_type=locator):
+        for ant in module.get_definition_annotations(text, locator_type=locator):
             yield Item(ant.coords, ant.definition_coords, ant.kind)
     elif kind == "condition":
-        for ant in get_condition_annotations(text):
+        for ant in module.get_condition_annotations(text):
             yield Item(ant.cue_coords or ant.coords, ant.clause_coords, ant.kind)
     else:
-        for ant in get_constraint_annotations(text):
+        for ant in module.get_constraint_annotations(text):
             # phrases such as "within the Territory" are reported without an operator: they limit nothing
             if ant.operator:
                 yield Item(ant.cue_coords or ant.coords, ant.value_coords, ant.operator)
 
 
-def score(split: str, use_model: bool = False, labels: Path = LABELS) -> dict[str, Score]:
+def score(split: str, use_model: bool = False, language: str = "en", labels: Path = LABELS) -> dict[str, Score]:
     if use_model and not parser_ml_classifier.initialized:
         parser_ml_classifier.load_compressed()
     scores = {kind: Score() for kind in PARTS}
-    for name in LABEL_FILES:
+    for name in LABEL_FILES[language]:
         for line in (labels / name).read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             if row["split"] != split:
@@ -114,7 +123,7 @@ def score(split: str, use_model: bool = False, labels: Path = LABELS) -> dict[st
                     for s in row["spans"]
                     if s["type"] == kind
                 ]
-                _add(scores[kind], row["text"], gold, list(extract(row["text"], kind, use_model)), kind)
+                _add(scores[kind], row["text"], gold, list(extract(row["text"], kind, use_model, language)), kind)
     return scores
 
 
@@ -161,13 +170,20 @@ def _quote(text: str, span: Span | None, context: int = 50) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--language", choices=sorted(LABEL_FILES), default="en")
+    parser.add_argument(
+        "--labels",
+        type=Path,
+        default=LABELS,
+        help="folder of the label files; only the English ones are in this repository",
+    )
     parser.add_argument("--model", action="store_true", help="find definitions with the trained model")
     parser.add_argument("--show", action="store_true", help="list the mistakes (dev only)")
     args = parser.parse_args()
     if args.show and args.split == "test":
         parser.error("the mistakes on the test half are not shown, so that it stays unseen")
 
-    scores = score(args.split, args.model)
+    scores = score(args.split, args.model, args.language, args.labels)
     print("| | Precision | Recall | F1 | Part: word F1 | Part: exact | Class right |")
     print("|---|---|---|---|---|---|---|")
     for kind, s in scores.items():

@@ -11,6 +11,7 @@ total=1
 0)coords=(0, 20)
 0)name=Vermögensgegenstände
 0)get_cite()=/de/definition/Vermögensgegenstände
+0)kind=means
 
 
 -------------------------------------------------------------------------------
@@ -19,6 +20,7 @@ total=1
 total=1
 0)name=Moderne Anatomie Mensch
 0)coords=(4, 27)
+0)definition=ein Mensch eines modernen Typs
 
 
 
