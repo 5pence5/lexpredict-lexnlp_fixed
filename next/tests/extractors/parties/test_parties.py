@@ -765,3 +765,11 @@ def test_country_and_company_are_two_parties():
         "Commonwealth of Australia",
         "Tern Bay Pty Limited",
     ]
+
+
+def test_name_broken_over_a_line_is_read_once():
+    text = (
+        "IN WITNESS WHEREOF\n\nALDER BANK\nINC., AS AGENT FOR THE FIRST LIEN LENDERS\n\n"
+        "By: /s/ Ann Reed\nName: Ann Reed\nTitle: Director\n"
+    )
+    assert [p.name for p in extract_parties(text).parties] == ["ALDER BANK INC."]
