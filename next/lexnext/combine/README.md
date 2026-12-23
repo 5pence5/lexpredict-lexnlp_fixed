@@ -20,6 +20,22 @@ for item in Engine(registry).extract(text, locale="en"):
 - **Register `Combined` instead of its sources.** Beside them, every fact is reported twice.
 - `raw_score` is the chooser's estimate, not a measured confidence. `rule_id` names the sources that agree. A confidence table for `Combined` is fitted like any other, see `lexnext.calibration`.
 
+## A second model for the doubtful finds
+
+Where a checking model runs, let it decide what a person should look at. It is a better judge of that than the `doubtful` mark:
+
+```python
+from lexnext.combine import second_look
+
+result = Engine(registry).extract(text, locale="en")
+for looked in second_look(result, text, checker.check_finds, most=30):
+    looked.find, looked.doubtful, looked.support
+```
+
+- `checker.check_finds` stands for any function that takes finds and their text and yields items with `find` and `verdict.support`. `Checker` in `lexnext.check` is made for it. Nothing here imports it.
+- Its answer replaces the find's own mark, in both directions. Finds it did not read keep theirs. No find is ever left out.
+- `most` limits how many it reads, lowest `raw_score` first, because such a model can take seconds for each find. Don't send only the doubtful ones: it also catches wrong finds that the chooser was sure of.
+
 ## How it works
 
 1. **Pool** (`pool.py`). Finds of one family of kinds that cover the same words, or whose cue words touch, form a group with at most one find per source.
@@ -62,5 +78,13 @@ Duties, rights, bans and exemptions in 91 training contracts that the model had 
 - On the 50 newest of these contracts, from more varied publishers, everything is lower: .695 combined, 78% for finds not marked doubtful.
 - **Compared with the settling step in `lexnext.calibration`,** which also joins overlapping finds: level on F1 (.767, with its cut-off chosen in its favour), but at 85% agreement this keeps 67% of the labelled facts and that one 59%.
 - **The doubt mark is weaker when someone else judges.** AI readers who saw each find beside its clause judged 912 finds of the rules in 90 of these contracts, weighted here to stand for all of them. They support 81% of the finds not marked doubtful, 70% of the doubtful ones and 49% of those left out. "Supported by the clause" is easier to meet than the labels, and the readers support about 60% of the finds that the labels call wrong. So part of what this learns is the habits of one set of labels, and leaving a find out can lose a right one.
+- **A second model marks doubt better.** Tested with the 4 billion parameter model of `lexnext.check` and its limit of 0.7, on 115 kept duties, rights, bans and exemptions from 25 contracts that were not used to set that limit. The AI readers call 52 of them wrong, more than usual because wrong ones were picked on purpose:
+
+    | | Marked doubtful | Of those, wrong | Share of all wrong finds marked |
+    |---|---|---|---|
+    | The mark from the chooser | 20 | 12 | 23% |
+    | The second model | 22 | 21 | 40% |
+
+    About 60% of the wrong finds still pass unmarked. The sample is small, and the readers are AI too. Mixing the chooser's score into the second model's did not help.
 
 Not measured yet: contracts kept apart from all tuning, other kinds of fact, and more than two sources.
