@@ -1,0 +1,347 @@
+"""What a lawyer would expect a comparison to say."""
+
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import replace
+
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from lexnext import (
+    Block,
+    Candidate,
+    Document,
+    Engine,
+    ExtractorSpec,
+    Label,
+    MoneyValue,
+    Registry,
+    extract,
+)
+from lexnext.compare import Comparison, compare
+from lexnext.compare.__main__ import main
+from lexnext.compare.report import to_html, to_markdown
+
+HEAD = 'This Agreement is made between Acme Limited ("Supplier") and Beta Limited ("Customer").\n\n'
+OLD = (
+    HEAD
+    + """1. Services
+
+1.1 The Supplier shall provide the Services with reasonable care and skill.
+
+1.2 The Supplier may appoint subcontractors to perform the Services.
+
+2. Payment
+
+2.1 The Customer shall pay each invoice within thirty (30) days of receipt.
+
+2.2 Interest accrues on late sums at 4% per annum.
+
+3. Liability
+
+3.1 The total liability of the Supplier under this Agreement shall not exceed £1,000,000.
+
+3.2 Nothing in clause 3.1 limits liability for fraud.
+
+4. Termination
+
+4.1 Either party may terminate this Agreement on ninety (90) days' written notice.
+
+4.2 The Supplier shall return all Customer data within 10 days after termination.
+"""
+)
+
+
+def only(result: Comparison) -> tuple[str, str]:
+    assert len(result.substantive) == 1, [c.summary for c in result.substantive]
+    change = result.substantive[0]
+    return change.kind, change.direction
+
+
+def edit(*pairs: tuple[str, str]) -> Comparison:
+    new = OLD
+    for a, b in pairs:
+        assert new.count(a) == 1
+        new = new.replace(a, b)
+    return compare(OLD, new)
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "kind", "direction"),
+    [
+        ("£1,000,000", "£2 million", "amount", "increased"),
+        ("ninety (90) days'", "30 days'", "duration", "decreased"),
+        ("within 10 days", "within 10 business days", "duration", "increased"),
+        ("at 4%", "at eight per cent (8%)", "percent", "increased"),
+        ("Supplier may appoint", "Supplier shall not appoint", "modality", "strengthened"),
+        ("Supplier shall return", "Supplier may return", "modality", "weakened"),
+        ("Either party may", "The Customer may", "party", "narrowed"),
+        ("The Customer shall pay", "The Supplier shall pay", "party", "changed"),
+        ("fraud.", "fraud or death.", "scope", "broadened"),
+        ("the Services.", "the Services with the Customer's consent.", "condition", "added"),
+        (
+            "\n\n2.2 Interest accrues on late sums at 4% per annum.",
+            "",
+            "clause_removed",
+            "removed",
+        ),
+    ],
+)
+def test_one_change_of_substance(before: str, after: str, kind: str, direction: str) -> None:
+    assert only(edit((before, after))) == (kind, direction)
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("thirty (30) days", "30 days"),
+        ("The Supplier may appoint", "The Supplier is entitled to appoint"),
+        ("The Customer shall pay each invoice", "Each invoice shall be paid by the Customer"),
+        ("shall provide", "will provide"),
+        ("under this Agreement", "hereunder"),
+        ("£1,000,000", "£1 million"),
+        ("on ninety", "upon ninety"),
+        ("4% per annum", "four per cent (4%) per year"),
+        ("2. Payment", "2. Charges and payment"),
+    ],
+)
+def test_same_meaning(before: str, after: str) -> None:
+    result = edit((before, after))
+    assert result.substantive == ()
+
+
+def test_active_to_passive_with_another_actor_is_a_change() -> None:
+    result = edit(
+        ("The Customer shall pay each invoice", "Each invoice shall be paid by the Supplier")
+    )
+    assert result.substantive
+
+
+def test_values_and_positions_on_both_sides() -> None:
+    result = edit(("£1,000,000", "£2 million"))
+    change = result.substantive[0]
+    assert (change.old_value, change.new_value) == ("£1,000,000", "£2,000,000")
+    assert change.old is not None
+    assert change.new is not None
+    assert result.old_text[change.old.start : change.old.end] == "£1,000,000"
+    assert result.new_text[change.new.start : change.new.end] == "£2 million"
+    assert change.old_clause is not None
+    assert change.old_clause.label == "3.1"
+    assert change.summary == "Liability cap raised from £1,000,000 to £2,000,000."
+
+
+def test_moved_and_renumbered_clause_with_an_edit() -> None:
+    block = (
+        "3. Liability\n\n3.1 The total liability of the Supplier under this Agreement shall not "
+        "exceed £1,000,000.\n\n3.2 Nothing in clause 3.1 limits liability for fraud.\n\n"
+    )
+    assert block in OLD
+    new = OLD.replace(block, "").replace("4. ", "3. ").replace("4.1 ", "3.1 ")
+    new = new.replace("4.2 ", "3.2 ")
+    new += "\n" + block.replace("3.", "4.").replace("£1,000,000", "£500,000")
+    result = compare(OLD, new)
+    assert only(result) == ("amount", "decreased")
+    labels = {
+        m.old[0].label: m.new[0].label for m in result.matches if m.old and m.new and m.old[0].label
+    }
+    assert labels["3.1"] == "4.1"
+    assert labels["4.1"] == "3.1"
+    assert any(c.kind == "reference_updated" for c in result.neutral)
+
+
+def test_stale_reference_is_found_although_its_words_did_not_change() -> None:
+    new = OLD.replace(
+        "3.1 The total", "3.1 The Customer shall insure the Goods.\n\n3.2 The total"
+    ).replace("3.2 Nothing", "3.3 Nothing")
+    result = compare(OLD, new)
+    assert [(c.kind, c.rule) for c in result.substantive] == [
+        ("clause_added", "clause.unmatched"),
+        ("reference", "reference.stale"),
+    ]
+
+
+def test_renamed_party_is_one_difference() -> None:
+    result = compare(OLD, OLD.replace("Supplier", "Provider"))
+    assert result.substantive == ()
+    assert result.renamed_terms == (("Supplier", "Provider"),)
+
+
+def test_split_clause() -> None:
+    old = HEAD + (
+        "1. The Supplier shall deliver the Goods to the warehouse in Leeds. The Supplier shall "
+        "insure the Goods against theft and fire while in transit.\n\n2. The Customer shall pay."
+    )
+    new = HEAD + (
+        "1. The Supplier shall deliver the Goods to the warehouse in Leeds.\n\n2. The Supplier "
+        "shall insure the Goods against theft and fire while in transit.\n\n"
+        "3. The Customer shall pay."
+    )
+    result = compare(old, new)
+    assert result.substantive == ()
+    assert [len(m.new) for m in result.matches if m.old and m.old[0].label == "1"] == [2]
+
+
+def test_mirrored_clauses_are_not_confused() -> None:
+    supplier = "The Supplier shall indemnify the Customer against all losses from its breach."
+    customer = "The Customer shall indemnify the Supplier against all losses from its breach."
+    old = f"{HEAD}1. {supplier}\n\n2. {customer}"
+    new = f"{HEAD}1. {customer}\n\n2. {supplier}"
+    result = compare(old, new)
+    assert result.substantive == ()
+    assert any(c.kind == "moved" for c in result.neutral)
+
+
+def test_changed_definition_lists_the_clauses_it_reaches() -> None:
+    old = HEAD + (
+        '1. "Losses" means direct losses.\n\n2. The Supplier shall pay all Losses.\n\n'
+        "3. The Customer shall pay the price."
+    )
+    result = compare(old, old.replace("direct losses", "direct and indirect losses"))
+    (impact,) = result.impacts
+    assert impact.term == "Losses"
+    assert [ref.label for ref in impact.clauses] == ["2"]
+
+
+def test_template_blanks() -> None:
+    old = HEAD + "1. The fee is [●].\n\n2. The Supplier shall use best endeavours to help."
+    new = HEAD + "1. The fee is £500.\n\n2. The Supplier shall use reasonable endeavours to help."
+    result = compare(old, new)
+    assert only(result) == ("standard", "weakened")
+    assert any(c.kind == "filled_blank" for c in result.neutral)
+
+
+def test_reader_blocks_are_used() -> None:
+    def document(period: str, number: int) -> Document:
+        body = f"The Customer shall pay within {period}."
+        text = f"{number}.{body}"
+        label = Label(f"{number}.", full=str(number), value=(number,))
+        return Document(text, blocks=[Block("a", "clause", 0, len(text), label=label)])
+
+    result = compare(document("30 days", 4), document("60 days", 7))
+    assert only(result) == ("duration", "increased")
+    assert result.matches[0].renumbered
+    assert result.matches[0].new[0].label == "7"
+
+
+def test_extracted_facts_replace_the_built_in_reading() -> None:
+    class Money:
+        spec = ExtractorSpec(
+            id="test.money", version="1", kinds=frozenset({"money"}), locales=frozenset({"en"})
+        )
+
+        def extract(self, view, context):  # type: ignore[no-untyped-def]
+            start = view.text.find("a grand")
+            if start >= 0:
+                yield Candidate(
+                    kind="money", start=start, end=start + 7, value=MoneyValue(1000, "GBP")
+                )
+
+    registry = Registry()
+    registry.add(Money())
+    old, new = "1. The fee is a grand.", "1. The fee is £2,000."
+    facts = extract(old, locale="en", engine=Engine(registry))
+    change = compare(old, new, old_facts=facts).substantive[0]
+    assert (change.kind, change.direction, change.old_value) == ("amount", "increased", "£1,000")
+
+
+def test_identical_texts() -> None:
+    result = compare(OLD, OLD)
+    assert result.changes == ()
+    assert all(m.status == "matched" and m.similarity > 0.99 for m in result.matches if m.old)
+
+
+@pytest.mark.parametrize("pair", [("", ""), ("", OLD), (OLD, ""), ("\n\n", "x"), ("1.", "(a)")])
+def test_odd_input(pair: tuple[str, str]) -> None:
+    result = compare(*pair)
+    json.dumps(result.to_dict())
+    to_html(result)
+
+
+WORDS = "the Supplier Customer shall may not pay deliver goods within 30 days 5% $100 . ; 1.1 (a)"
+TEXTS = st.lists(st.sampled_from([*WORDS.split(), "\n\n", "\n", "“", "\U0001f600"]), max_size=60)
+
+
+@settings(max_examples=150, deadline=None)
+@given(TEXTS, TEXTS)
+def test_every_change_quotes_its_source(a: list[str], b: list[str]) -> None:
+    result = compare(" ".join(a), " ".join(b))
+    for change in result.changes:
+        for span, quote, text in (
+            (change.old, change.old_text, result.old_text),
+            (change.new, change.new_text, result.new_text),
+        ):
+            assert (
+                text[span.start : span.end] if span else ""
+            ) == quote or change.kind == "renamed"
+        assert change.old or change.new
+    json.dumps(result.to_dict())
+
+
+NOUNS = [
+    "goods",
+    "invoices",
+    "records",
+    "premises",
+    "samples",
+    "drawings",
+    "vehicles",
+    "software",
+    "reports",
+    "keys",
+]
+
+
+@settings(max_examples=100, deadline=None)
+@given(
+    st.lists(st.sampled_from(NOUNS), min_size=3, max_size=8, unique=True),
+    st.data(),
+)
+def test_no_new_word_is_ever_hidden(nouns: list[str], data: st.DataObject) -> None:
+    """Whatever word is swapped in, some change of substance must cover it."""
+    clauses = [f"{n}. The Supplier shall store the {w} safely." for n, w in enumerate(nouns, 1)]
+    index = data.draw(st.integers(0, len(clauses) - 1))
+    word = data.draw(st.sampled_from(["asbestos", "gold", "livestock"]))
+    changed = list(clauses)
+    changed[index] = changed[index].replace(nouns[index], word)
+    result = compare("\n\n".join(clauses), "\n\n".join(changed))
+    position = result.new_text.index(word)
+    assert any(c.new and c.new.start <= position < c.new.end for c in result.substantive)
+
+
+def test_cost_grows_with_length_not_its_square() -> None:
+    def contract(size: int) -> str:
+        return "\n\n".join(
+            f"{n}. The Supplier shall deliver item{n} and part{n * 7} to site{n * 3} within "
+            f"{n % 60 + 1} days of order{n * 5}."
+            for n in range(1, size)
+        )
+
+    def cost(size: int) -> float:
+        text = contract(size)
+        start = time.perf_counter()
+        compare(text, text.replace("days", "weeks"))
+        return time.perf_counter() - start
+
+    cost(50)
+    assert cost(800) < 12 * cost(200) + 0.5
+
+
+def test_reports_escape_the_contract() -> None:
+    result = compare("1. Pay <b>5</b> now.", "1. Pay <script>x</script> now.")
+    page = to_html(result)
+    assert "<script>" not in page
+    assert "&lt;script&gt;" in page
+    assert "# What changed" in to_markdown(replace(result, impacts=()))
+
+
+def test_command_line(tmp_path, capsys) -> None:  # type: ignore[no-untyped-def]
+    old, new = tmp_path / "old.txt", tmp_path / "new.txt"
+    old.write_text(OLD, encoding="utf-8")
+    new.write_text(OLD.replace("4%", "5%"), encoding="utf-8")
+    assert main([str(old), str(new), "--format", "json"]) == 1
+    assert json.loads(capsys.readouterr().out)["changes"][0]["kind"] == "percent"
+    assert main([str(old), str(old)]) == 0
+    assert main([str(old), str(tmp_path / "absent.txt")]) == 2

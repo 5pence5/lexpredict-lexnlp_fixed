@@ -1,0 +1,197 @@
+"""What a comparison returns. Every statement points at text in one or both versions."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Literal
+
+from lexnext import Span
+
+type Status = Literal["matched", "added", "removed"]
+type Direction = Literal[
+    "increased",
+    "decreased",
+    "added",
+    "removed",
+    "strengthened",
+    "weakened",
+    "broadened",
+    "narrowed",
+    "changed",
+]
+
+SUBSTANTIVE_KINDS = frozenset(
+    {
+        "amount",
+        "percent",
+        "number",
+        "duration",
+        "date",
+        "modality",
+        "party",
+        "scope",
+        "condition",
+        "exception",
+        "standard",
+        "law",
+        "reference",
+        "definition",
+        "clause_added",
+        "clause_removed",
+        "obligation_added",
+        "obligation_removed",
+        "other",
+    }
+)
+NEUTRAL_KINDS = frozenset(
+    {"renumbered", "moved", "renamed", "filled_blank", "heading", "wording", "reference_updated"}
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ClauseRef:
+    """A clause of one version."""
+
+    label: str | None
+    """Its number with parents, such as ``5.1(a)``. ``None`` when it has none."""
+    heading: str | None
+    start: int
+    end: int
+
+    @property
+    def name(self) -> str:
+        """How to refer to the clause in a sentence."""
+        if self.label and self.heading:
+            return f"{self.label} ({self.heading})"
+        return self.label or self.heading or "unnumbered paragraph"
+
+
+@dataclass(frozen=True, slots=True)
+class ClauseMatch:
+    """One clause across the versions. Two on a side means it was split or merged."""
+
+    old: tuple[ClauseRef, ...]
+    new: tuple[ClauseRef, ...]
+    similarity: float
+    """Share of weighted wording in common, 0 to 1. Not a probability."""
+    moved: bool = False
+    renumbered: bool = False
+
+    @property
+    def status(self) -> Status:
+        """Whether the clause is in both versions or only one."""
+        if self.old and self.new:
+            return "matched"
+        return "removed" if self.old else "added"
+
+
+@dataclass(frozen=True, slots=True)
+class Change:
+    """One difference, with the text behind it on both sides."""
+
+    kind: str
+    direction: Direction
+    substantive: bool
+    old: Span | None
+    """Where it is in the old text. ``None`` when nothing there corresponds."""
+    new: Span | None
+    old_text: str
+    new_text: str
+    old_value: str | None
+    new_value: str | None
+    old_clause: ClauseRef | None
+    new_clause: ClauseRef | None
+    summary: str
+    rule: str
+    """Which rule decided, so that a surprising answer can be traced."""
+
+
+@dataclass(frozen=True, slots=True)
+class DefinitionImpact:
+    """A defined term whose meaning changed, and the clauses that depend on it."""
+
+    term: str
+    changes: tuple[Change, ...]
+    clauses: tuple[ClauseRef, ...]
+    """Clauses of the new version that use the term."""
+
+
+@dataclass(frozen=True, slots=True)
+class Comparison:
+    """The result of comparing two versions."""
+
+    old_text: str
+    new_text: str
+    matches: tuple[ClauseMatch, ...]
+    changes: tuple[Change, ...]
+    renamed_terms: tuple[tuple[str, str], ...]
+    impacts: tuple[DefinitionImpact, ...]
+
+    @property
+    def substantive(self) -> tuple[Change, ...]:
+        """The changes that alter, or may alter, what the contract means."""
+        return tuple(c for c in self.changes if c.substantive)
+
+    @property
+    def neutral(self) -> tuple[Change, ...]:
+        """The differences judged not to alter meaning. Kept so that nothing is hidden."""
+        return tuple(c for c in self.changes if not c.substantive)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return plain data for JSON. Positions are code points."""
+
+        def clause(ref: ClauseRef | None) -> dict[str, Any] | None:
+            if ref is None:
+                return None
+            return {
+                "label": ref.label,
+                "heading": ref.heading,
+                "start": ref.start,
+                "end": ref.end,
+            }
+
+        def side(span: Span | None, text: str, value: str | None, ref: ClauseRef | None) -> Any:
+            return {
+                "start": span.start if span else None,
+                "end": span.end if span else None,
+                "text": text,
+                "value": value,
+                "clause": clause(ref),
+            }
+
+        def change(c: Change) -> dict[str, Any]:
+            return {
+                "kind": c.kind,
+                "direction": c.direction,
+                "substantive": c.substantive,
+                "summary": c.summary,
+                "old": side(c.old, c.old_text, c.old_value, c.old_clause),
+                "new": side(c.new, c.new_text, c.new_value, c.new_clause),
+                "rule": c.rule,
+            }
+
+        return {
+            "schema": "comparison/1",
+            "offset_unit": "codepoint",
+            "matches": [
+                {
+                    "status": m.status,
+                    "old": [clause(r) for r in m.old],
+                    "new": [clause(r) for r in m.new],
+                    "similarity": round(m.similarity, 4),
+                    "moved": m.moved,
+                    "renumbered": m.renumbered,
+                }
+                for m in self.matches
+            ],
+            "changes": [change(c) for c in self.changes],
+            "renamed_terms": [list(pair) for pair in self.renamed_terms],
+            "impacts": [
+                {
+                    "term": i.term,
+                    "changes": [self.changes.index(c) for c in i.changes],
+                    "clauses": [clause(r) for r in i.clauses],
+                }
+                for i in self.impacts
+            ],
+        }

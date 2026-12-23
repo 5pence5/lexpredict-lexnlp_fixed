@@ -1,0 +1,346 @@
+"""Splits a contract into clause paragraphs, each with its full number and heading.
+
+A reader's blocks are used when the document has them. Plain text is split by
+layout and numbering.
+"""
+
+# ruff: noqa: SIM905 - word lists read better as text
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from statistics import median
+
+from lexnext import Document
+
+ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+SCHEDULE_WORDS = frozenset({"schedule", "exhibit", "annex", "appendix", "attachment", "part"})
+
+_LABEL = re.compile(
+    r"""
+    (?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause|SCHEDULE|Schedule|EXHIBIT|Exhibit
+        |ANNEX|Annex|APPENDIX|Appendix|ATTACHMENT|Attachment|PART|Part)
+        [ \t]+(?P<wnum>\d{1,3}(?:\.\d{1,3})*|[IVXLC]{1,7}|[A-Z])(?=[\s.:)\-\u2013\u2014]|$)[.:)]?
+  | (?P<num>\d{1,3}(?:\.\d{1,3}){0,5})(?P<nsuffix>[.)]?)(?=\s|$)
+  | \((?P<paren>[a-z]{1,5}|[A-Z]|[IVX]{1,5}|\d{1,3})\)
+  | (?P<bare>[a-zA-Z]|[ivx]{2,5}|[IVX]{2,5})[.)](?=\s)
+  | (?P<bullet>[\u2022\u25aa\u25cf*\-\u2013o])(?=\s)
+    """,
+    re.VERBOSE,
+)
+_PAGE = re.compile(r"\s*(?:-+\s*)?(?:page\s+)?\d{1,4}(?:\s+of\s+\d{1,4})?(?:\s*-+)?\s*", re.I)
+_TITLE_END = re.compile(r"[.:](?=\s|$)|\s[\u2013\u2014-]\s|\n")
+_SMALL = frozenset("a an and at by for from in of on or the to with & / not no".split())
+_DEFINED_HEAD = re.compile(
+    r"(?:[\"\u201c](?P<quoted>[^\"\u201c\u201d]{2,60})[\"\u201d]"
+    r"|(?P<plain>[A-Z][\w'\u2019\-]*(?: (?:[A-Z][\w'\u2019\-]*|of|and|the|for)){0,5}))"
+    r"(?:\s*:\s+(?=[a-z\[(])|\s+(?:shall\s+|will\s+)?(?:means?|mean|has the meaning"
+    r"|have the meaning|includes?|refers? to)\b)"
+)
+
+
+_DEFINED_LINE = re.compile(
+    r"(?P<quoted>(?!))?(?P<plain>[A-Z][\w'\u2019\-]*(?: [\w'\u2019\-]+){0,5}):\s+(?=\S)"
+)
+
+
+@dataclass(slots=True, eq=False)
+class Unit:
+    """One clause paragraph."""
+
+    index: int
+    start: int
+    end: int
+    body: int
+    """Where the text after the number starts."""
+    label: str | None = None
+    full: str | None = None
+    family: str = ""
+    """``schedule`` for schedules and exhibits, otherwise empty."""
+    heading: tuple[int, int] | None = None
+    title_only: bool = False
+    defines: str | None = None
+    parent: Unit | None = None
+    children: list[Unit] = field(default_factory=list)
+
+
+def roman(text: str) -> int | None:
+    """Return the value of a Roman numeral, or ``None``."""
+    total = 0
+    values = [ROMAN.get(c, 0) for c in text.lower()]
+    if not values or 0 in values:
+        return None
+    for i, value in enumerate(values):
+        total += -value if i + 1 < len(values) and values[i + 1] > value else value
+    return total
+
+
+def _paragraphs(text: str) -> list[tuple[int, int]]:
+    """Return paragraph spans, joining hard-wrapped lines and dropping page numbers."""
+    lines: list[tuple[int, int]] = []
+    position = 0
+    for line in text.split("\n"):
+        lines.append((position, position + len(line)))
+        position += len(line) + 1
+    lengths = [b - a for a, b in lines if b - a > 40]
+    width = median(lengths) if lengths else 0.0
+    wrapped = 0 < width <= 110
+    found: list[tuple[int, int]] = []
+    fresh = True
+    resume = False
+    for first, last in lines:
+        a, b = first, last
+        line = text[a:b]
+        if not line.strip():
+            fresh = True
+            continue
+        if _PAGE.fullmatch(line) and (fresh or wrapped):
+            # A page number may fall in the middle of a sentence.
+            resume = bool(found) and text[found[-1][0] : found[-1][1]].rstrip()[-1:] not in ".;:"
+            fresh = True
+            continue
+        a += len(line) - len(line.lstrip())
+        b = a + len(line.strip())
+        if found and resume and text[a].islower():
+            fresh = False
+        resume = False
+        if not fresh and wrapped and found:
+            before = text[found[-1][0] : found[-1][1]]
+            last_line = before.rsplit("\n", 1)[-1]
+            ended = before.rstrip()[-1:] in ".;:" or before.rstrip().endswith((" and", " or"))
+            label = _LABEL.match(text, a)
+            starts = label is not None and ended and not label["bullet"]
+            starts = starts or bool(label and label["bullet"] and ended)
+            short = len(last_line) < 0.6 * width and (ended or last_line.isupper())
+            if not starts and not short:
+                found[-1] = (found[-1][0], b)
+                continue
+        found.append((a, b))
+        fresh = False
+    return found
+
+
+def _is_title(text: str) -> bool:
+    words = re.findall(r"[^\W\d_][\w'\u2019\-]*|&|/", text)
+    if not 0 < len(words) <= 14:
+        return False
+    if text.isupper():
+        return True
+    if re.search(r"\b(?:shall|will|may|must|is|are|means|agrees?)\b", text):
+        return False
+    big = sum(1 for w in words if w[0].isupper() or w.lower() in _SMALL)
+    return words[0][0].isupper() and (big == len(words) or (len(words) <= 5 and big > 0))
+
+
+def _in_list_of_terms(text: str, units: list[Unit]) -> bool:
+    if not units:
+        return False
+    last = units[-1]
+    return last.defines is not None or bool(
+        last.label and text[last.end - 1] == ":" and not last.title_only
+    )
+
+
+def _is_short_line(text: str) -> bool:
+    return "\n" not in text and text[-1:].isalpha() and 0 < len(text.split()) <= 10
+
+
+def _heading(
+    text: str, start: int, end: int, labelled: bool
+) -> tuple[tuple[int, int] | None, bool]:
+    """Return the heading span and whether the paragraph is nothing but a heading."""
+    whole = text[start:end].rstrip(" .:")
+    if "\n" not in whole and text[end - 1 : end] not in ";," and _is_title(whole):
+        return (start, start + len(whole)), True
+    stop = _TITLE_END.search(text, start, min(end, start + 120))
+    if stop and stop.start() > start:
+        head = text[start : stop.start()]
+        if _is_title(head) and (labelled or head.isupper() or text[stop.start()] == "."):
+            rest = text[stop.end() : end].strip()
+            if rest and not (text[stop.start()] == ":" and rest[0].islower()):
+                return (start, stop.start()), False
+    return None, False
+
+
+def _style(match: re.Match[str], previous: dict[str, int]) -> tuple[str, int, str]:
+    """Return the numbering style, value and printed form of a label."""
+    if match["word"]:
+        word, number = match["word"].lower(), match["wnum"]
+        value = roman(number) if not number[0].isdigit() else int(number.split(".")[0])
+        if value is None or (word in SCHEDULE_WORDS and len(number) == 1 and number.isalpha()):
+            value = ord(number[0]) - 64
+        shown = number if number[0].isdigit() or word in SCHEDULE_WORDS else str(value)
+        if word in SCHEDULE_WORDS:
+            return "part" if word == "part" else "schedule", value, shown
+        return ("article" if word == "article" else f"num{number.count('.')}"), value, shown
+    if match["num"]:
+        number = match["num"]
+        return f"num{number.count('.')}", int(number.split(".")[-1]), number
+    if match["bullet"]:
+        return "bullet", 0, match["bullet"]
+    inner = match["paren"] or match["bare"]
+    shown = f"({inner})" if match["paren"] else inner
+    wrap = "p" if match["paren"] else "b"
+    if inner.isdigit():
+        return f"{wrap}1", int(inner), shown
+    case = "a" if inner.islower() else "A"
+    letters = ord(inner[0].lower()) - 96
+    if len(inner) == 2 and inner[0] == inner[1]:
+        letters += 26
+    as_roman = roman(inner)
+    is_letter = len(inner) == 1 or (len(inner) == 2 and inner[0] == inner[1])
+    if as_roman is not None:
+        follows = previous.get(f"{wrap}{case}") == letters - 1 and is_letter
+        roman_follows = previous.get(f"{wrap}r{case}") == as_roman - 1
+        if not is_letter or roman_follows or (as_roman == 1 and not follows):
+            return f"{wrap}r{case}", as_roman, shown
+    return f"{wrap}{case}", letters, shown
+
+
+def split_text(text: str) -> list[Unit]:  # noqa: PLR0915
+    """Split plain text into clause paragraphs."""
+    units: list[Unit] = []
+    stack: list[tuple[str, int, Unit]] = []
+    last_num = 0
+    for start, end in _paragraphs(text):
+        match = _LABEL.match(text, start)
+        unit = Unit(len(units), start, end, start)
+        style = ""
+        if match:
+            previous = {s: v for s, v, _ in stack}
+            style, value, shown = _style(match, previous)
+            tail = text[match.end() : end].lstrip()
+            plain_number = style == "num0" and not match["word"] and not match["nsuffix"]
+            wrong_number = plain_number and not (tail[:1].isupper() and value <= last_num + 3)
+            running_text = match["word"] and tail[:1].islower()
+            if wrong_number or running_text:
+                match = None
+        if match:
+            unit.body = min(end, match.end() + len(text[match.end() : end]) - len(tail))
+            unit.label = shown
+            if style.startswith("num"):
+                depth = int(style[3:])
+                last_num = value if depth == 0 else last_num
+                while stack and not (
+                    stack[-1][0] in {"schedule", "part"}
+                    or (stack[-1][0] == "article" and depth >= 0)
+                    or (stack[-1][0].startswith("num") and int(stack[-1][0][3:]) < depth)
+                ):
+                    stack.pop()
+            elif style in {"schedule", "article"}:
+                stack.clear()
+                last_num = 0 if style == "schedule" else last_num
+            elif style == "part":
+                while stack and stack[-1][0] != "schedule":
+                    stack.pop()
+            elif any(s == style for s, _, _ in stack):
+                while stack[-1][0] != style:
+                    stack.pop()
+                stack.pop()
+            unit.parent = stack[-1][2] if stack else None
+            if unit.parent is None and re.fullmatch(r"num[1-9]", style):
+                # A side heading interrupted the numbering. Pick it up again.
+                prefix = shown.rsplit(".", 1)[0]
+                unit.parent = next((u for u in reversed(units) if u.full == prefix), None)
+            unit.full = _full_label(style, shown, stack)
+            unit.family = "schedule" if stack and stack[0][0] == "schedule" else ""
+            if style == "schedule":
+                unit.family = "schedule"
+            if style != "bullet":
+                stack.append((style, value, unit))
+        else:
+            unit.parent = stack[-1][2] if stack else None
+            unit.family = unit.parent.family if unit.parent else ""
+        unit.heading, unit.title_only = _heading(text, unit.body, end, match is not None)
+        if style == "num0" and not unit.heading and _is_short_line(text[unit.body : end]):
+            unit.heading, unit.title_only = (unit.body, end), True
+        if unit.title_only and not match:
+            # An unnumbered heading starts a section of its own.
+            stack = [entry for entry in stack[:1] if entry[0] == "schedule"]
+            unit.parent = stack[-1][2] if stack else None
+            stack.append(("title", 0, unit))
+        defined = _DEFINED_HEAD.match(text, unit.body)
+        if not defined and not match and _in_list_of_terms(text, units):
+            defined = _DEFINED_LINE.match(text, unit.body, end)
+        if defined:
+            unit.defines = defined["quoted"] or defined["plain"]
+            unit.heading = None
+            unit.title_only = False
+        if unit.parent:
+            unit.parent.children.append(unit)
+        units.append(unit)
+    return units
+
+
+def _full_label(style: str, shown: str, stack: list[tuple[str, int, Unit]]) -> str | None:
+    if style == "bullet":
+        return None
+    if style.startswith("num") or style in {"article", "schedule", "part"}:
+        return shown
+    for parent_style, _, parent in reversed(stack):
+        if parent_style == "title" or parent.full is None:
+            break
+        if parent_style in {"schedule", "part", "article"}:
+            break
+        return parent.full + (shown if shown.startswith("(") else f"({shown})")
+    return shown
+
+
+def from_blocks(document: Document) -> list[Unit]:
+    """Use the clauses, headings and paragraphs that a reader found."""
+    text = document.text
+    usable = [b for b in document.blocks if b.end > b.start and not b.kind.startswith("page")]
+    usable.sort(key=lambda b: (b.start, -b.end))
+    units: list[Unit] = []
+    by_id: dict[str, Unit] = {}
+    for position, block in enumerate(usable):
+        # A block's own text stops where its first child starts.
+        end = block.end
+        if position + 1 < len(usable) and usable[position + 1].start < end:
+            end = usable[position + 1].start
+        start = block.start
+        while start < end and text[start].isspace():
+            start += 1
+        while end > start and text[end - 1].isspace():
+            end -= 1
+        parent_id = block.parent
+        parent = None
+        while parent_id is not None and parent is None:
+            parent = by_id.get(parent_id)
+            parent_id = document.block(parent_id).parent
+        if start == end:
+            continue
+        unit = Unit(len(units), start, end, start, parent=parent)
+        label = block.label
+        if label and text.startswith(label.text, start):
+            unit.body = start + len(label.text)
+            while unit.body < end and text[unit.body] in " \t\n.":
+                unit.body += 1
+        if label:
+            unit.label = label.text
+            unit.full = (label.full or label.text).rstrip(".")
+        unit.heading, unit.title_only = _heading(text, unit.body, end, label is not None)
+        if block.kind.startswith("heading"):
+            unit.heading, unit.title_only = (unit.body, end), True
+        defined = _DEFINED_HEAD.match(text, unit.body)
+        if defined:
+            unit.defines = defined["quoted"] or defined["plain"]
+        word = re.match(r"\s*(\w+)", text[start:end])
+        top = parent
+        while top and top.parent:
+            top = top.parent
+        if (word and word[1].lower() in SCHEDULE_WORDS and label) or (top and top.family):
+            unit.family = "schedule"
+        if parent:
+            parent.children.append(unit)
+        by_id[block.id] = unit
+        units.append(unit)
+    return units
+
+
+def split(document: Document) -> list[Unit]:
+    """Return the clause paragraphs of a document, in order."""
+    if any(b.kind.startswith(("clause", "paragraph")) for b in document.blocks):
+        return from_blocks(document)
+    return split_text(document.text)
