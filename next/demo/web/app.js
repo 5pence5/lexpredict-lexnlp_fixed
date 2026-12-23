@@ -403,6 +403,9 @@
     const held = new Set(state.doc.facts.map((f) => f.date).filter(Boolean));
     const timed = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline") || (X.isKind(f.kind, "date") && f.value && !held.has(f)));
     const isDeadline = (f) => X.isKind(f.kind, "deadline");
+    /* "Monthly in arrears" and "at the Closing" say when money is paid, though there is nothing to count. */
+    const inDeadline = (f) => state.doc.facts.some((d) => isDeadline(d) && d.from <= f.from && d.to >= f.to);
+    const payTimes = state.doc.facts.filter((f) => f.attributes.role === "payment" && !isDeadline(f) && ["recurrence", "period.event"].some((k) => X.isKind(f.kind, k)) && !inDeadline(f));
     const events = [...new Set(timed.filter((f) => isDeadline(f) && (f.timed ? f.timed.needs_event : X.due(f, null).why === "Needs a start date")).map((f) => X.anchorOf(f).name))];
     const dateOf = (name) => (state.events.has(name) ? state.events.get(name) : state.start);
     const eventDate = (name) => X.parseDay(dateOf(name));
@@ -434,6 +437,7 @@
         if (result.date) rows.push({ date: result.date, fact: f, text, doubts: sure ? sure.doubts : [], note: sure ? dots(`${sure.repeats ? "Repeats, next: " : ""}${MEANING[sure.meaning] || "On this day"} for “${X.clip(X.clean(f.text), 80)}”`) : result.rule ? (doc.dated ? "Simple count: " : "") + result.rule + start.name : isDeadline(f) ? "Fixed in the contract" : "Date in the contract" });
         else loose.push({ fact: f, text, why: result.why });
       }
+      for (const f of payTimes) loose.push({ fact: f, text: around(f), why: "Says when money is paid" });
       rows.sort((a, b) => a.date - b.date);
       pages(box, rows, (r) => h("button", { type: "button", class: r.doubts.length ? "item due unsure" : "item due", "data-g": "time", onclick: open(r.fact) }, h("b", {}, longDate(r.date), h("small", {}, gap(r.date))), h("span", {}, h("strong", {}, r.text), h("small", {}, dots(r.note, place(r.fact))), r.doubts.length ? h("small", {}, `Doubtful: ${r.doubts.join("; ")}.`) : null)));
       const looseBox = h("div");
@@ -442,7 +446,7 @@
     };
     fill($("dates"),
       h("h2", {}, "When things are due"),
-      timed.length ? null : h("p", { class: "soft" }, "This result has no dates or deadlines." + trouble()),
+      timed.length || payTimes.length ? null : h("p", { class: "soft" }, "This result has no dates or deadlines." + trouble()),
       events.length ? h("p", {}, "Some deadlines start from an event. Set when it happens and the due dates follow. Every event starts as today, as an example.") : null,
       events.length ? h("details", { id: "events" }, h("summary", {}, `Set ${count(events.length, "event date")}`), events.map((name, i) => h("div", { class: "when" }, h("label", { for: "event-" + i }, name.charAt(0).toUpperCase() + name.slice(1)), h("input", { type: "date", id: "event-" + i, value: state.start, onchange: (e) => { state.events.set(name, e.currentTarget.value); list(); recount(); } })))) : null,
       box, rest);
