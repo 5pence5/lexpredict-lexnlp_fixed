@@ -9,7 +9,7 @@ import re
 # Endings that finish a company name.
 _FORMS = r"""
 Incorporated|Inc|Corporation|Corp|Company|Co|Limited\s+Liability\s+Company|Limited\s+Liability\s+Partnership
-|Limited\s+Partnership|L\.?\s?L\.?\s?L\.?\s?P|L\.?\s?L\.?\s?C|L\.?\s?L\.?\s?P|P\.?L\.?L\.?C|L\.?\s?C|L\.?\s?P|P\.?\s?L\.?\s?C|P\.C
+|Limited\s+Partnership|L\.?\s?L\.?\s?L\.?\s?P|L\.?\s?L\.?\s?C|L\.?\s?L\.?\s?P|P\.?L\.?L\.?C|L\.?\s?C|L\.?\s?P|P\.?\s?L\.?\s?C|plc|Plc|p\.l\.c|P\.C
 |Limited|Ltd|Ltda|Limitada|Unlimited|ULC|CIC|CIO|Lt[ée]e|Inc\.?/Lt[ée]e
 |GmbH\s*&\s*Co\.?\s*(?:KGaA|KG|OHG)|gGmbH|GmbH|mbH|AG\s*&\s*Co\.?\s*KGaA|KGaA|AG|KG|OHG|UG|e\.V|SE
 |S\.?A\.?R\.?L|S\.?\s?[àa]\.?\s?r\.?\s?l|S\.?A\.?S\.?U|S\.?A\.?S|S\.?C\.?A|S\.?N\.?C

@@ -29,7 +29,7 @@ _LABEL = re.compile(
     rf"{_QUOTE_OPEN}\s*((?:[A-Za-z0-9]|\.(?=\w))[^\"“”\n]{{0,70}}?)\s*[,.;]?\s*(?:{_QUOTE_CLOSE}|(?=\)))"
 )
 _NOT_LABEL = re.compile(
-    r"(?i)^(?:(?:this\s+|the\s+)?(?:\w+\s+){0,3}(?:agreement|contract|amendment|lease|license|addendum|deed)|effective\s+date|execution\s+date|closing\s+date|commencement\s+date|"
+    r"(?i)^(?:(?:this\s+|the\s+)?(?:\w+\s+){0,3}(?:agreement|contract|amendment|lease|licen[cs]e|addendum|deed)|effective\s+date|execution\s+date|closing\s+date|commencement\s+date|"
     r"signing\s+date|.*\bdate|term|products?|services?|program|project|territory|website|site|.*\bact)$"
 )
 _COLLECTIVE = re.compile(r"(?i)^(?:the\s+)?(?:contracting\s+)?part(?:y|ies)$")

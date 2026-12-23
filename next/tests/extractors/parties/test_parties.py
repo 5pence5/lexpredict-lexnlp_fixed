@@ -260,3 +260,17 @@ def test_quotes_left_as_control_characters():
 def test_trust_with_a_series_number():
     names = [p.name for p in extract_parties(S.SERIES_TRUST).parties]
     assert names == ["HARBOR AUTO LEASE TRUST 2031-A", "QUILL SERVICING LLC"]
+
+
+def test_uk_company_data_processor_and_amended_licence():
+    buyer, processor = extract_parties(
+        "This Agreement is between Quill Foods plc, a company registered in Scotland "
+        '(the "Buyer"), and Tern Cloud GmbH (the "Processor").'
+    ).parties
+    assert (buyer.name, buyer.jurisdiction_code) == ("Quill Foods plc", "GB-SCT")
+    assert (processor.role, processor.capacity == "manufacturer") == ("Processor", False)
+    amended = extract_parties(
+        'This Amendment is made between Tern Software Ltd ("Licensor") and Quill Press Ltd '
+        '("Licensee") and amends the Licence Agreement dated 12 January 2022 (the "Licence").'
+    )
+    assert [a.text for a in amended.parties[1].aliases if a.stated] == ["Licensee"]
