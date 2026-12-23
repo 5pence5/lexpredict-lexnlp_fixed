@@ -1,0 +1,85 @@
+JOINT DEVELOPMENT AGREEMENT
+
+Dated 20 April 2026
+
+Parties
+(1) The University of Wexcombe, a body incorporated by Royal Charter (the University);
+(2) Thornaby Membranes Limited, a company registered in England (Thornaby); and
+(3) Kelsale Water plc, a company registered in England (Kelsale).
+
+Background
+Thornaby makes filter membranes. Kelsale treats and supplies drinking water. The University has a laboratory which studies the removal of industrial chemicals from water. The parties wish to develop a new membrane together.
+
+1. Definitions
+In this agreement:
+Arising IP means all inventions, data and know-how created by any party in carrying out the Project.
+Background IP has the meaning given in clause 6.1.
+Funding Period means the 36 months beginning on the date of this agreement.
+Lead Party means, for each Work Package, the party named as its lead in the Schedule.
+Project means the research described in the Schedule.
+Steering Committee means the committee set up under clause 3.1.
+Work Package means one of the numbered parts of the Project in the Schedule.
+Working Day means Monday to Friday, except bank holidays in England.
+
+2. Carrying out the Project
+2.1 Each party undertakes to carry out the tasks allotted to it in the Schedule with reasonable skill and care.
+2.2 The Lead Party undertakes to deliver to the other parties a written report on its Work Package within 15 Working Days after that Work Package is completed.
+2.3 Should the Lead Party fail to deliver a report within that time, the other parties may appoint a new lead for the next Work Package.
+2.4 No party gives any promise that the Project will succeed or is obliged to achieve a particular result.
+2.5 Kelsale is to obtain every discharge consent needed for a field trial before that trial begins.
+
+3. Steering Committee
+3.1 Each party shall appoint one member of the Steering Committee within ten Working Days of the date of this agreement, in default of which the University may appoint a member on its behalf.
+3.2 The University shall call a meeting of the Steering Committee at least once in every quarter and shall circulate minutes within five Working Days after each meeting.
+3.3 The Steering Committee reaches its decisions by unanimous vote.
+
+4. Money
+4.1 Kelsale shall pay the University £240,000 by twelve equal quarterly instalments, each of them within 30 days of the University's invoice.
+4.2 The University shall spend that money on the Project alone and shall keep accounts of its spending for six years after the Funding Period.
+4.3 Thornaby and Kelsale shall each meet their own costs of the Project.
+4.4 If an instalment is late, the University may suspend its part in the Project on giving Kelsale seven days' notice, and the time for its tasks is extended by the length of the suspension.
+4.5 If Kelsale misses two instalments in succession, the University may end this agreement by one month's notice to the other parties.
+4.6 The University shall repay to Kelsale any money left unspent within 60 days after the Funding Period.
+
+5. The test rig
+5.1 Thornaby is to deliver a membrane test rig to the University's laboratory by 1 June 2026.
+5.2 The University shall not allow anyone other than its own staff to operate the rig.
+5.3 The University is to return the rig to Thornaby in working order within 28 days after the Funding Period, failing which it shall pay Thornaby £450 for each week until the rig is returned.
+
+6. Intellectual property
+6.1 All patents, data and know-how that a party owned before the date of this agreement (its Background IP) remain its property.
+6.2 Each party may use the Background IP of the others for the Project, but for no other purpose.
+6.3 A party that creates any Arising IP shall describe it in writing to the other parties within 20 Working Days of its creation.
+6.4 Kelsale has the right to a licence of the Arising IP for use in the treatment of drinking water, provided that it asks for one within six months after the Funding Period.
+6.5 If Kelsale does not ask for a licence in that time, the owner of the Arising IP is free to license it to anyone.
+
+7. Secrecy and publication
+7.1 Each party shall keep secret the Background IP and the business information of the others and shall not disclose it to any person outside the Project.
+7.2 The University may publish the results of the Project, on condition that it sends the other parties a draft at least 45 days before publication.
+7.3 If another party objects to a draft on commercial grounds, the University shall hold back publication for 90 days.
+7.4 Clause 7.1 does not apply to information which is public or which a court has ordered a party to disclose.
+7.5 A party in breach of this clause 7 shall make good the loss which the others suffer as a result.
+
+8. Liability
+8.1 Subject to clause 8.3, no party's total liability to the others under this agreement shall exceed £500,000.
+8.2 Subject to clause 8.3, no party shall be liable for loss of profit.
+8.3 Clauses 8.1 and 8.2 do not restrict liability for fraud, liability under clause 7.5 or Kelsale's liability to pay the instalments in clause 4.1.
+
+9. Leaving the Project
+9.1 Any party may withdraw from the Project by giving the others six months' notice in writing.
+9.2 Where a party commits a substantial breach of this agreement and does not remedy it within 40 Working Days of a notice from the others, those others, acting together, may exclude it from the Project.
+9.3 A party that withdraws or is excluded shall hand over its results to the remaining parties within 30 days.
+
+10. General
+10.1 Any sum not paid on its due date bears interest at 3% a year above the base rate of the Bank of England.
+10.2 The parties shall refer every dispute to their chief executives before any of them starts court proceedings.
+10.3 No party shall assign any of its rights or duties under this agreement without the written consent of the others.
+10.4 A notice under this agreement shall be signed by the party giving it.
+10.5 This agreement and any dispute arising from it are governed by the law of England and Wales.
+
+Schedule - The Project
+Work Package 1. Screening of candidate membranes. Lead: the University. The University will test at least fifty materials for their capacity to remove industrial chemicals.
+Work Package 2. Pilot production. Lead: Thornaby. Thornaby will make sample membranes from the three best materials.
+Work Package 3. Field trials. Lead: Kelsale. Kelsale will run the sample membranes for not less than four months at one of its treatment works, and the University will analyse the treated water.
+
+Signed on behalf of the parties by their authorised representatives.
