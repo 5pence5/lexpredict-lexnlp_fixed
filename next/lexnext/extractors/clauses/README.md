@@ -31,7 +31,7 @@ for item in lexnext.extract(text, extractors=["clauses.linear"], locale="en", mi
 
 So this version finds more, and with a limit of 0.7 it is as often right. Without a limit it also gives more weak answers. Confidence is off by about 4 points on average (expected calibration error 0.036 and 0.041), or 2 points with a limit of 0.7. Earlier versions were scored on other clauses of the same contracts. None of these contracts was used for training or tuning. Only 13 of the 400 clauses have one of the 13 types added in 1.2, so this says little about those types.
 
-**UK contracts.** 542 clauses from 72 public contracts, each scored by a model that had not seen that contract: 69.5% of labels are right and 61% of main types are found. With a limit of 0.7, 85% are right, where the confidence says 90%. Thresholds were chosen on these clauses too, so expect a little less on new contracts.
+**UK contracts.** 542 clauses from 67 public contracts, each scored by a model that had not seen that contract: 69.5% of labels are right and 61% of main types are found. With a limit of 0.7, 85% are right, where the confidence says 90%. Thresholds were chosen on these clauses too, so expect a little less on new contracts.
 
 **Passages marked by lawyers in all 283 contracts of the test half.** 79% lie in a clause with the matching label. This says nothing about wrong labels.
 
