@@ -2,6 +2,7 @@ import json
 import random
 import re
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 
@@ -16,7 +17,17 @@ from lexnext import (
     Span,
     TextValue,
 )
-from lexnext.combine import Chooser, Combined, Family, Labelled, Weights, choose, fit, pool
+from lexnext.combine import (
+    Chooser,
+    Combined,
+    Family,
+    Labelled,
+    Weights,
+    choose,
+    fit,
+    pool,
+    second_look,
+)
 from lexnext.combine.fit import cut_offs, logistic
 from lexnext.combine.signals import signals
 from lexnext.testing import check_extractor, check_hostile, check_scaling
@@ -279,6 +290,48 @@ def test_a_second_models_verdict_counts_when_it_is_there():
     assert "check" not in signals(groups, "abcde")[0]
     assert signals(groups, "abcde", {(0, 5, "note"): 0.9})[0]["check"] > 0
     assert groups[0].first.main == Span(0, 5)
+
+
+def second_model(answers, asked):
+    """Stands in for ``Checker.check_finds``. Finds without an answer are left out."""
+
+    def check(finds, text):
+        for find in finds:
+            asked.append(find.text)
+            if find.text in answers:
+                yield SimpleNamespace(
+                    find=find, verdict=SimpleNamespace(support=answers[find.text])
+                )
+
+    return check
+
+
+def test_a_second_look_replaces_the_mark_in_both_directions():
+    text = "alpha beta gamma delta"
+    finds = run(Finds("t.rules", r"\w+"), text)
+    marks = {"alpha": False, "beta": True, "gamma": True}
+    finds = [
+        replace(f, attributes=(("doubtful", marks[f.text]),)) if f.text in marks else f
+        for f in finds
+    ]
+    answers = {"alpha": "open", "beta": "supported"}
+    looked = second_look(finds, text, second_model(answers, []))
+    assert [x.find for x in looked] == finds
+    assert [x.doubtful for x in looked] == [True, False, True, None]
+    assert [x.support for x in looked] == ["open", "supported", None, None]
+
+
+def test_a_second_look_can_be_kept_short():
+    text = "alpha beta gamma"
+    scores = {"alpha": 0.9, "beta": 0.2, "gamma": None}
+    finds = [replace(f, raw_score=scores[f.text]) for f in run(Finds("t.rules", r"\w+"), text)]
+    for most, expected in ((0, []), (1, ["gamma"]), (2, ["gamma", "beta"])):
+        asked = []
+        looked = second_look(finds, text, second_model({}, asked), most=most)
+        assert asked == expected
+        assert len(looked) == 3
+    with pytest.raises(ValueError, match="negative"):
+        second_look(finds, text, second_model({}, []), most=-1)
 
 
 def test_plug_in_rules():
