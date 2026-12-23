@@ -31,7 +31,7 @@ _LEAST_LIKE_LINE: Final = 0.45
 _LEAST_ALIKE: Final = 0.3
 _LEAST_ALIKE_NUMBERS: Final = 0.65
 _ONE_DOUBTS: Final = 0.85
-"""The most that a number can be trusted when the second reading does not have it."""
+"""The most that a word can be trusted when the second reading does not have it."""
 _MOST_CELLS: Final = 40_000
 
 
@@ -260,7 +260,7 @@ def settle(words: Sequence[OcrWord], other: Sequence[Said]) -> list[OcrWord]:
     if 2 * len(shared) > len(words):  # the model did read this page
         met = shared.union(*(range(c.start, c.end) for c in differ))
         for i, word in enumerate(words):
-            if i not in met and _digits(word.text):
+            if i not in met:
                 out[i] = replace(word, confidence=min(word.confidence, _ONE_DOUBTS))
     for clash in reversed(differ):
         mine = out[clash.start : clash.end]

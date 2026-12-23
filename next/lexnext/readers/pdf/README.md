@@ -36,7 +36,7 @@ for e in result:
 
 `reading_risk` gives the chance that a scan was read wrongly somewhere in that text, or `None` for digital pages. It was measured on pages made to look like poor scans and bad faxes. Words with a risk of 0.19 or more also carry the annotation `reading.doubtful`.
 
-What reading errors cost, on 65 such pages and with the amounts and dates of the digital originals as the right answers:
+What reading errors cost when the engine works alone and before amounts were mended (see below), on 65 such pages and with the amounts and dates of the digital originals as the right answers:
 
 | | Poor scan | Bad fax, about 110 dots per inch |
 |---|---|---|
@@ -46,6 +46,46 @@ What reading errors cost, on 65 such pages and with the amounts and dates of the
 
 A dollar or pound sign read as a digit is the worst kind: `$18,644.04` became `518,644.04` on a fax. Of the 22 wrong amounts, 17 had a word marked as doubtful, against 35 of the 156 right ones.
 
+## A second reader for bad scans
+
+Newer models read a whole page from its picture. They are better than the usual OCR on bad faxes, but they can write text that is not there. So here such a model only checks the usual reading, on pages that are hard to read:
+
+```python
+from lexnext.readers.pdf import LocalModel, SecondOpinion, read_pdf
+
+doc = read_pdf("fax.pdf", engine=SecondOpinion(LocalModel("http://127.0.0.1:8080")))
+```
+
+- **It never adds a word** where the usual engine saw none, and a number that looks nothing like what the engine saw is not taken over.
+- **Where both agree**, a word counts as sure: 0.2% of 11,600 such words were wrong.
+- **Where they differ**, the better reading is taken. The other one is in the attribute `other_reading` of the word's origin. A number whose digits differ is always marked as doubtful.
+
+The share of amounts, dates and percentages that came out right, and in brackets how many wrong ones were in the text **without a mark**:
+
+| Pages | Values | Engine alone, before | Engine alone, now | With the second reader |
+|---|---|---|---|---|
+| Fresh pages, made up: 8 faxes | 213 | 77% | 83% | 95%, later 96% (0) |
+| Fresh pages, made up: 8 tables without rules, 5 of them faxed | 320 | 80% | 88% | 98%, later 97% (0) |
+| Fresh pages, made up: 8 faint typescripts | 214 | 94% | 94% | 100% (0) |
+| 16 pages of real contracts, made to look like bad faxes | 132 | 41% | 59% | 75%, later 83% (0) |
+
+The first figure in the last column was scored before any change that these pages led to, and "later" is after those changes, so expect the first on new files. Four of the 16 real pages, with 17 of the values, are so broken that a person cannot read them either. The values in the made-up pages are random, so no model could guess them. Real faxes have not been tried.
+
+The model used is [PaddleOCR-VL 1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) (Apache-2.0, 1.8 GB), in `llama-server` of [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT):
+
+```
+llama-server -m PaddleOCR-VL-1.8-GGUF.gguf --mmproj PaddleOCR-VL-1.8-GGUF-mmproj.gguf \
+    --chat-template-file chat_template.jinja --special --temp 0 --port 8080
+```
+
+It needs no graphics card, about 2.5 GB of memory, and about a minute for a page on 4 processor cores. Pages that are easy to read are not sent to it. If it does not answer, `SecondReaderError` is raised. `SecondOpinion` cannot be combined with `limits=`. Any object with a `name` and a `transcribe(picture)` method can take the place of `LocalModel`.
+
+On its own the model is not safe: on one unreadable page it wrote a story about people entering a city, and on another it wrote nothing.
+
+## Mended amounts
+
+On a fax a comma looks like a full stop and `$` like `S`. Where an amount as read cannot exist, it is put right without any model: `S31.218.60` becomes `$31,218.60`. What could be right, such as `$1.125`, stays.
+
 ## What to install
 
 | For | Packages |
@@ -53,7 +93,7 @@ A dollar or pound sign read as a digit is the worst kind: `$18,644.04` became `5
 | Digital PDFs | `pypdfium2` |
 | Scans as well | `rapidocr`, `onnxruntime`, `opencv-python-headless`, `numpy` |
 
-Without the second row, digital PDFs work and scanned pages are reported in `doc.issues`. The OCR models come with `rapidocr`, about 27 MB. Nothing is sent over the network.
+Without the second row, digital PDFs work and scanned pages are reported in `doc.issues`. The OCR models come with `rapidocr`, about 27 MB. Nothing is sent over the network, unless you set up a second reader.
 
 To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. The reader does the rest: straightening, bold type, rules, columns, tables and numbering.
 
@@ -159,7 +199,7 @@ These PDFs are clean: they say little about scans or about PDFs from other progr
   Two-column lists of definitions may be read either as a table or as paragraphs.
 - Lettered points inside a definition that has no number get the number of the clause around it, such as `1.1(a)`. The same number can then
   occur more than once in that clause.
-- Bad faxes: broken letters are misread, and cleaning up the picture did not help. See "Doubtful readings".
+- Bad faxes: broken letters are misread, and cleaning up the picture did not help. See "A second reader for bad scans".
   `pdf.unread_marks` says when ink was left unread.
 - Handwriting is not read reliably, and signatures are not recognised as such.
 - Titles that stand alone, such as those on a cover page, are the least certain part.
