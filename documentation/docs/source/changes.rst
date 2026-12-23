@@ -63,7 +63,9 @@ Changed
 * English business, working, banking and trading days have the duration type
   ``business day`` instead of ``day``, and count as 7/5 of a calendar day in
   ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
-  not counted.
+  not counted, so this is an estimate: ``DurationAnnotation.has_business_days`` marks
+  it, also in sums such as "2 weeks and 3 business days", and ``value_dict`` keeps
+  the stated number.
 
 Fixed
 ~~~~~

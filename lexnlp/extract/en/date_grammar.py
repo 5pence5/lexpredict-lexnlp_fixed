@@ -67,16 +67,18 @@ _DAY = rf"(?:(?P<day>\d{{1,2}})(?!\d)(?:{_ORDINAL_ENDING})?|(?P<day_word>{_ORDIN
 _YEAR = r"(?P<year>(?:1[6-9]|2[01])\d{2}|(?<=['’])\d{2})(?!\d|[.,]\d|\s?%)"
 # "March 5, 2019.1": behind a day and a month a footnote number may follow
 _YEAR_AFTER_DAY = r"(?P<year>(?:1[6-9]|2[01])\d{2}|(?<=['’])\d{2})(?!\d)"
-_COMMA = r"\s*+(?:,\s*+)?(?:of\s++)?['’]?"
+# Plain text filings underline words with a row of dashes on the next line, which can fall inside a date
+_UNDERLINE = r"(?:[\-=]{3,}\s++)*+"
+_COMMA = rf"\s*+(?:,\s*+)?{_UNDERLINE}(?:of\s++)?['’]?"
 _WEEKDAY = r"(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day\s*+(?:,\s*+)?)?"
 _DAY_OF = rf"(?:\s+day)?(?:\s+of(?:\s+the\s+month\s+of)?)?[\s,\-]*+{_WEEKDAY}"
 
 COMPLETE_DATE_RE = re.compile(
     rf"""
-    (?<![^\W\d_]){_MONTH}(?:-|\s*+(?:,\s*+)?(?:the\s+)?){_DAY}(?:-|{_COMMA}){_YEAR_AFTER_DAY}
+    (?<![^\W\d_]){_MONTH}(?:-|\s*+(?:,\s*+)?{_UNDERLINE}(?:the\s+)?){_DAY}(?:-|{_COMMA}){_YEAR_AFTER_DAY}
     |
     (?<![^\W_]|[./])(?<!\w-)(?:
-        {_DAY}{_DAY_OF}{_MONTH}(?:-\s?|{_COMMA}){_YEAR_AFTER_DAY}
+        {_DAY}{_DAY_OF}{_MONTH}(?:-\s?|(?:\s+day(?=\s+of\b))?{_COMMA}){_YEAR_AFTER_DAY}
         |
         (?P<day>\d{{1,2}})(?P<separator>[\-/]){_MONTH}(?P=separator)(?P<year>\d{{2}})(?![\w/\-])
         |

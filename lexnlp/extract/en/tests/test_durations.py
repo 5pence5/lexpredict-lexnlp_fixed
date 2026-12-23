@@ -24,7 +24,7 @@ from decimal import Decimal
 
 import pytest
 
-from lexnlp.extract.en.durations import get_durations
+from lexnlp.extract.en.durations import get_duration_annotations_list, get_durations
 from lexnlp.tests import lexnlp_tests
 
 
@@ -86,3 +86,19 @@ def test_get_durations_source():
 )
 def test_business_days_are_not_calendar_days(text, expected):
     assert list(get_durations(text)) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "stated"),
+    [
+        ("within 10 business days of", {"business day": 10}),
+        ("within 2 weeks and 3 business days of", {"week": 2, "business day": 3}),
+        ("within 10 days of", None),
+        ("within 2 weeks and 3 days of", None),
+    ],
+)
+def test_callers_can_tell_business_days(text, stated):
+    (annotation,) = get_duration_annotations_list(text)
+    assert annotation.has_business_days == bool(stated)
+    if stated:
+        assert annotation.value_dict == stated
