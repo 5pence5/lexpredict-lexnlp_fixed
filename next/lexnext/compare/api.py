@@ -244,6 +244,7 @@ class _Comparer:
         self._note_redefined()
         self._join_neighbours()
         self._join_replaced()
+        self.changes = [c for c in self.changes if c.substantive or not self._says_nothing(c)]
         self.changes.sort(key=self._order)
         self._assess()
         return Comparison(
@@ -531,7 +532,14 @@ class _Comparer:
                 )  # fmt: skip
                 return
             self._append(
-                "heading", old, new, a, b, f"Heading “{shorten(before)}” is now “{shorten(after)}”."
+                "heading",
+                old,
+                new,
+                a,
+                b,
+                f"Heading “{shorten(before)}” is now “{shorten(after)}”."
+                if before and after
+                else f"Heading “{shorten(before or after)}” {'removed' if before else 'added'}.",
             )
 
     def _compare_place(self, i: int, j: int) -> None:
@@ -876,6 +884,22 @@ class _Comparer:
         known = f" {_LETTERS.sub(' ', passage).lower().strip()} {follows[:20]}"
         counts = [text.count(known) for text in self.plain]
         return "tidy.number" if counts[0] == counts[1] > 0 else None
+
+    def _says_nothing(self, change: Change) -> bool:
+        """Return whether a harmless difference would show the reader the same text twice."""
+        old, new = (_LETTERS.sub(" ", t).lower().strip()
+                    for t in (change.old_text, change.new_text))  # fmt: skip
+        if change.rule in {"reference.follows", "words.light", "words.synonym"}:
+            return " ".join(change.old_text.split()) == " ".join(change.new_text.split())
+        if change.rule != "layout.heading" or bool(old) == bool(new):
+            return False
+        # The words are still there. They only stand in the same line as the clause.
+        clause, side = (change.new_clause, self.new) if old else (change.old_clause, self.old)
+        if clause is None:
+            return False
+        unit = side.units[_locate([u.start for u in side.units], clause.start)]
+        start = _LETTERS.sub(" ", side.text[unit.body : unit.body + len(old or new) + 20])
+        return start.lower().strip().startswith(old or new)
 
     def _note_redefined(self) -> None:
         """Report a new name for a term as more than a name if its definition changed too."""

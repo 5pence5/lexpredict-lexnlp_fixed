@@ -712,3 +712,18 @@ def test_page_marks_inside_a_line_are_ignored() -> None:
     parts = ["The Buyer pays", "the Seller on", "the first day of", "each month and", "in cash"]
     marks = " ".join(f"{p} Page {n} of 38" for n, p in enumerate(parts, 2))
     assert not compare(f"1. {' '.join(parts)}.", f"1. {marks}.").changes
+
+
+def test_a_heading_that_joined_its_clause_is_not_listed() -> None:
+    body = "The Seller gives the Buyer the right to use the software at one site."
+    for old, new in (
+        (f"1. License. {body}", f"1. License {body}"),
+        (f"1. License {body}", f"1. License. {body}"),
+    ):
+        assert not [c for c in compare(old, new).changes if c.rule == "layout.heading"]
+
+
+def test_no_harmless_difference_shows_the_same_text_twice() -> None:
+    old = "1. Fees are due.\n2. Section 1 applies to taxes.\n3. Section 2 applies to costs."
+    result = compare(old, old.replace("Section 2", "Section\u00a02"))
+    assert not [c for c in result.changes if c.old_text.split() == c.new_text.split()]
