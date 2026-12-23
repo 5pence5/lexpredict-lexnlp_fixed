@@ -447,3 +447,84 @@ def test_file_that_uses_up_the_memory() -> None:
     with pytest.raises(PdfReadError) as caught:
         read_pdf(file, limits=Limits(seconds=60, memory=700_000_000))
     assert caught.value.code in {"pdf.crashed", "pdf.too_slow"}
+
+
+def test_clause_one_is_not_inside_the_parties_or_recitals() -> None:
+    page = paragraph(
+        72,
+        90,
+        "This agreement dated 15 November 2013 is made between:",
+        "(1) Alpha Limited, a company registered in England; and",
+        "(2) Beta Limited, a company registered in England.",
+    )
+    page += text(72, 140, "BACKGROUND", font="F2")
+    page += paragraph(72, 160, "(A) Alpha makes pumps.", "(B) Beta wishes to buy pumps.")
+    page += text(72, 200, "1. DEFINITIONS", font="F2")
+    page += text(72, 220, "1.1 In this agreement the following words have these meanings.")
+    page += text(72, 240, "2. LIABILITY", font="F2")
+    page += text(72, 260, "2.1 Alpha warrants that it may enter into this agreement.")
+    page += text(72, 280, "OR", font="F2")
+    page += text(72, 300, "2.1 Neither party gives any warranty about its powers.")
+    page += text(72, 320, "3. TERM", font="F2")
+    doc = read_pdf(pdf(page))
+    assert [b.label.full for b in doc.blocks if b.label] == [
+        "(1)", "(2)", "(A)", "(B)", "1", "1.1", "2", "2.1", "2.1", "3",
+    ]  # fmt: skip
+
+
+def test_date_is_not_a_clause() -> None:
+    page = text(200, 90, "15 November 2013", font="F2") + text(72, 120, "1. The Seller sells.")
+    assert [b.label.full for b in read_pdf(pdf(page)).blocks if b.label] == ["1"]
+
+
+def test_numbers_with_a_letter() -> None:
+    page = text(72, 90, "2. RUNNING OF THE ACADEMY", font="F2")
+    page += text(72, 110, "2.A     The Trust must run the Academy.")
+    page += text(72, 130, "2.B     If the Trust receives a notice, it must:")
+    page += text(108, 150, "a)      send a copy of it to the Secretary of State;")
+    page += text(108, 170, "b)      promptly give the information asked for.")
+    page += text(72, 190, "2.B.1  This applies to free schools only.")
+    doc = read_pdf(pdf(page))
+    assert [b.label.full for b in doc.blocks if b.label] == [
+        "2", "2.A", "2.B", "2.B(a)", "2.B(b)", "2.B.1",
+    ]  # fmt: skip
+
+
+_FILLER = (
+    "Deliveries arrive before noon.", "Invoices list every order.", "Goods must match samples.",
+    "Risk passes on collection.", "Notices go by courier.", "Interest runs at four percent.",
+    "Auditors may inspect records.", "Insurance covers fire damage.", "Staff wear badges on site.",
+    "Tools remain with their owner.", "Waste leaves in sealed bins.", "Keys return at expiry.",
+)  # fmt: skip
+
+
+def test_footer_that_names_the_annex() -> None:
+    pages = [
+        text(72, 90, f"{n}. {_FILLER[n]}")
+        + text(72, 110, _FILLER[n + 6])
+        + text(72, 760, f"Annex 2 (Terms and Conditions) {40 + n}")
+        for n in range(1, 6)
+    ]
+    doc = read_pdf(pdf(*pages))
+    assert len([b for b in doc.blocks if b.kind == "footer"]) == 5
+    assert not [b for b in doc.blocks if b.kind == "attachment"]
+
+
+def test_clause_at_the_top_of_distant_pages_is_not_a_header() -> None:
+    clause = "If the Trust receives a Property Notice, it must tell the Secretary of State."
+
+    def page(n: int) -> str:
+        filler = [f"{_FILLER[(n + i) % 12]} {_FILLER[(5 * n + 7 * i) % 12]}" for i in range(7)]
+        return paragraph(72, 60, *([clause] if n % 5 == 0 else []), *filler)
+
+    doc = read_pdf(pdf(*map(page, range(12))))
+    headers = [doc.text[b.start : b.end] for b in doc.blocks if b.kind == "header"]
+    assert doc.text.count("Property Notice") == 3
+    assert not [h for h in headers if "Property" in h]
+
+
+@pytest.mark.parametrize("space", [1, 2.5, 4])
+def test_letters_set_wide_apart(space: float) -> None:
+    lines = ("COLLABORATION AGREEMENT", "THIS AGREEMENT is dated 21 May 2018", "NAME")
+    page = f"{space} Tc " + "".join(text(72, 90 + 30 * i, t) for i, t in enumerate(lines))
+    assert read_pdf(pdf(page)).text.split() == " ".join(lines).split()

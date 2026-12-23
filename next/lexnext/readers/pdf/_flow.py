@@ -19,7 +19,7 @@ _CONTENTS: Final = re.compile(
 _NOTE: Final = re.compile(
     r"(?P<mark>\d{1,3}|[*\u2020\u2021\u00a7]{1,3})(?=\s|[A-Z(\"\u201c\u2018]|$)"
 )
-_LIST_END: Final = re.compile(r"(?:^|[;,]\s)(?:and|or|and/or|but)$")
+_LIST_END: Final = re.compile(r"(?:^|[;:,]\s)(?:and|or|and/or|but)$")
 _UNFINISHED: Final = re.compile(
     r"\b(?:the|a|an|of|to|in|with|by|for|from|under|section|sections|clause|clauses|schedule|"
     r"exhibit|article|paragraph|paragraphs|and|or|this|such|any|its|their|on|at|per|no)$",
@@ -478,6 +478,8 @@ def _chance(before: Line | None, line: Line) -> float:  # noqa: PLR0915
         score += 0.3
     if shift < -3 and closed:
         score += 0.15
+    if shift < -1.5 and not closed and readings(line.text):
+        score += 0.25  # back out from a hanging paragraph to the next number
     if lower:
         score -= 0.35
     if line.centred != before.centred and (gap > 1.05 or line.centred):

@@ -136,6 +136,14 @@ Read these with care:
 - Twelve contracts are few. One contract moves an average by up to 0.08.
 - The contracts are not in this repository, because some show people's details or do not say that they may be republished.
 
+### Against Word's own numbers
+
+30 public contracts and forms from gov.uk, saved as PDF by LibreOffice 24.2, compared with what the Word reader gives for the original
+(7,985 numbered clauses). At first look 91% had the same full number. After fixing what this showed it is 98.5%, so these files are
+now used up as a test. Of the 118 that still differ, at least 38 are right here and wrong in the Word reading: a typed contents page and
+five points under clause 8.7.
+These PDFs are clean: they say little about scans or about PDFs from other programs.
+
 ## Weak spots
 
 - One wrong decision about nesting near the start of a contract can give many later clauses the wrong full number. The printed number stays right.
@@ -143,6 +151,8 @@ Read these with care:
 - Tables without rules in scans are found from how their columns line up. On 75 generated scans, which were
   also used to tune this, 99% of cells came out right. No real contract with labelled tables of this kind has been tried.
   Two-column lists of definitions may be read either as a table or as paragraphs.
+- Lettered points inside a definition that has no number get the number of the clause around it, such as `1.1(a)`. The same number can then
+  occur more than once in that clause.
 - Bad faxes: broken letters are misread, and cleaning up the picture did not help. See "Doubtful readings".
   `pdf.unread_marks` says when ink was left unread.
 - Handwriting is not read reliably, and signatures are not recognised as such.

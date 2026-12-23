@@ -48,6 +48,9 @@ _MIXED: Final = re.compile(
     r"(?P<number>\d{1,3}(?:\.\d{1,3}){0,4})(?P<tail>(?:\([A-Za-z0-9]{1,5}\))+)(?=\s|$|[A-Z])"
 )
 _ROMAN_LETTER: Final = re.compile(r"(?P<first>[IVX]{1,4}|l|\d{1,2})\.(?P<second>[a-z])[.)]?(?=\s)")
+_NUMBER_LETTER: Final = re.compile(
+    r"(?P<first>\d{1,2})\.(?P<second>[A-Z]|([A-Z])\3)(?P<more>(?:\.\d{1,2})*)[.)]?(?=\s|$)"
+)
 _WHOLE: Final = re.compile(r"(?P<number>\d{1,3})(?P<close>[.:)]|(?=\s|$))(?!\d)")
 _BRACKET: Final = re.compile(
     r"\(\s?(?P<number>\d{1,2}[a-zA-Z]?|[A-Za-z]{1,2}|[ivxlcIVXLC]{1,7})\s?\)(?P<close>\.?)"
@@ -62,6 +65,10 @@ _CONTINUES: Final = re.compile(
 )
 _LETTERED: Final = 1000
 """Added to the first number of ``B.1``, to keep it apart from ``2.1``."""
+_DATE: Final = re.compile(
+    r"(?:st|nd|rd|th)?\s*(?:January|February|March|April|May|June|July|August|September|October|"
+    r"November|December)(?:,?\s+\d{4}\b|\s*$)"
+)
 _CAPS_ROMAN: Final = re.compile(r"[IVXLC]+$")
 
 
@@ -184,6 +191,11 @@ def readings(text: str, *, heading: bool = False) -> list[Reading]:  # noqa: PLR
             found.append(
                 Reading("1.1", (above, _letter(m["second"]) or 0), shown, m.end(), shown, 0.3)
             )
+    if m := _NUMBER_LETTER.match(text):  # "2.A", "2.A.1", and "2.AA" after "2.Z"
+        shown = text[: m.end("more")]
+        value = (int(m["first"]), _letter(m["second"]) or 0, *_digits(m["more"]))
+        cost = 0.3 + _continues(text[m.end() :].lstrip())
+        found.append(Reading("1.1", value, shown, m.end(), shown, cost))
     if m := _LETTER_DECIMAL.match(text):  # "B.1.2" or "C1.4", below "Part C" if there is one
         shown = text[: m.end("number")]
         value = (_LETTERED + ord(m["letter"]) - 64, *_digits(m["number"]))
@@ -211,9 +223,9 @@ def readings(text: str, *, heading: bool = False) -> list[Reading]:  # noqa: PLR
     elif m := _WHOLE.match(text):
         rest = text[m.end() :].lstrip()
         close = m["close"]
-        cost = _continues(rest)
+        cost = _continues(rest) + (1.0 if _NUMBER_LETTER.match(text) else 0.0)
         if not close:
-            cost += 0.3 if heading else 0.9
+            cost += 9.0 if _DATE.match(rest) else 0.3 if heading else 0.9
         if close == ")":
             found.append(Reading("1)", _digits(m["number"]), m[0], m.end(), m["number"], cost))
         else:
@@ -468,7 +480,7 @@ def _after_heading(
     """End lists of parties and recitals at an unnumbered heading."""
     out: dict[_Stack, tuple[float, _Step | None]] = {}
     for stack, (cost, step) in beam.items():
-        ended = () if stack and stack[0].style in _LISTS else stack
+        ended = () if all(e.style in _LISTS for e in stack) else stack
         _offer(out, ended, cost, step)
         if ended != stack:
             _offer(out, stack, cost + 0.1, step)
@@ -577,8 +589,8 @@ def _moves(  # noqa: PLR0915
             extra += 1.0
         elif style in _LISTS and holder.style in _LISTS and line.x < holder.x + 0.8:
             extra += 0.3
-        if style == "1" and holder.style == "(1)":
-            extra += 1.2  # numbers after a numbered list of parties start again at the top
+        if style == "1" and all(e.style in _LISTS for e in stack[:depth]):
+            extra += 1.2  # clause 1 follows the parties and recitals, and is not inside them
         if style == "1" and holder.style in {"1.1", "1"}:
             # Possible, but rare in contracts unless the numbers are set in.
             extra += 0.3 if line.introduced and line.x > holder.x + 1.5 else 1.5
@@ -636,6 +648,8 @@ def _decimal_moves(
     if sibling is not None:
         jump = value[-1] - stack[sibling].value[-1]
         extra = 0.0 if jump == 1 else (1.2 + 0.4 * jump if jump > 0 else 6.0)
+        if jump <= 0 and (jump == 0 or value[-1] == 1):
+            extra = 3.5  # a second version of a clause, to choose from
         yield go(stack[:sibling], min(extra, 6.0))
     elif holder is not None:
         extra = 0.0 if value[-1] == 1 else min(4.0, 0.8 + 0.4 * value[-1])
@@ -681,6 +695,8 @@ def _collect(last: _Step | None, margins: dict[int, float]) -> list[Found]:
         last = last.before
     steps.reverse()
     found: list[Found] = []
+    # When 1.1 is inside 1, then 1 is the full number, even below "IV."
+    whole = {step.parent for step in steps if step.reading.style == "1.1"}
     for index, step in enumerate(steps):
         parent = step.parent
         margin = max(0.0, margins.get(step.line, 0.0))
@@ -690,7 +706,11 @@ def _collect(last: _Step | None, margins: dict[int, float]) -> list[Found]:
                 step.offset,
                 step.reading,
                 parent,
-                _full(step.reading, found[parent] if parent is not None else None),
+                _full(
+                    step.reading,
+                    found[parent] if parent is not None else None,
+                    whole=step.reading.style == "1" and index in whole,
+                ),
                 round(min(0.99, 0.55 + 0.1 * margin), 2),
             )
         )
@@ -699,16 +719,21 @@ def _collect(last: _Step | None, margins: dict[int, float]) -> list[Found]:
     return found
 
 
-def _full(reading: Reading, parent: Found | None) -> str:
+def _full(reading: Reading, parent: Found | None, *, whole: bool = False) -> str:
     shown = reading.shown
-    if parent is None or reading.style in {
-        "1.1",
-        "section",
-        "section A",
-        "attachment",
-        "article",
-        "chapter",
-    }:
+    if (
+        whole
+        or parent is None
+        or reading.style
+        in {
+            "1.1",
+            "section",
+            "section A",
+            "attachment",
+            "article",
+            "chapter",
+        }
+    ):
         return shown
     if parent.reading.style in {
         "attachment",

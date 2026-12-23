@@ -373,6 +373,7 @@ def _is_furniture(
     if _LEADERS.search(text) or _TO_SIGN.search(text):
         return False
     hits = 0
+    nearest = _NEAR
     scanned = page.source == "ocr"
     shift = 14.0 if scanned else 6.0  # sheets move in a scanner
     named = _NAMED_ROW.match(text)
@@ -383,8 +384,10 @@ def _is_furniture(
             apart = abs(candidate.place - edge.place)
             # Two long lines of a contract are easily alike, two short ones are not.
             limit = 0.9 if len(shape) > 60 else 0.6 if apart < 2 else 0.82
-            if named and text != candidate.text:
-                continue  # "Schedule 2" and "Schedule 3" at the top of two pages
+            if named:  # "Schedule 2" and "Schedule 3" at the top of two pages are titles
+                theirs_named = _NAMED_ROW.match(candidate.text)
+                if theirs_named is None or theirs_named[0] != named[0]:
+                    continue
             same += not clause and candidate.text == text and depth < 3 and len(text) > 12
             if (
                 apart < shift
@@ -392,6 +395,7 @@ def _is_furniture(
                 and _alike(edge, candidate, limit)
             ):
                 hits += 1
+                nearest = min(nearest, abs(other.number - page.number))
                 break
     outside = edge.place < 0.16 * page.height
     number = _PAGE_NUMBER.fullmatch(text)
@@ -419,6 +423,8 @@ def _is_furniture(
             return True
     if len(others) < 1 or not outside:
         return False
+    if nearest > _APART or _opens_clause(text, beyond):
+        return False  # two versions of a clause, or two annexes that begin alike
     need = 1 if len(others) <= 4 else max(2, len(others) // 8)
     if any(ch.isalnum() for ch in shape):
         # "1." alone at the top of two pages is a clause number, not a header.
@@ -429,11 +435,19 @@ def _is_furniture(
 _CLAUSE: Final = re.compile(r"\W*\d+(?:\.\d+)*[.)]?\s+[A-Za-z]")
 _NEAR: Final = 15
 """How many pages before and after are compared. More would only take longer."""
+_APART: Final = 3
+"""A header or footer is also on a page at most this far away."""
 _PAGED: Final = re.compile(r"\bpage\W*\d|\bpg\.?\W*\d|\b\d+\s*(?:of|/)\s*\d+\W*$", re.IGNORECASE)
 _TO_SIGN: Final = re.compile(r"_{4,}|\.{8,}|:\s*$|\bsign(?:ed|ature)\b", re.IGNORECASE)
 _NAMED_ROW: Final = re.compile(
     r"(?:schedule|exhibit|annex\w*|appendix|attachment|article|part)\s+\w{1,4}\b", re.IGNORECASE
 )
+
+
+def _opens_clause(text: str, below: Row | None) -> bool:
+    """Return whether this is ``1. Background`` above ``1.1 This annex``."""
+    number = re.match(r"(\d{1,2})\.?\s+[A-Za-z]", text)
+    return bool(number and below and below.text.startswith(f"{number[1]}.1"))
 
 
 def _lonely(row: Row, depth: int, order: Sequence[Row]) -> bool:

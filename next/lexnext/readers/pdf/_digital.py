@@ -10,9 +10,10 @@ import unicodedata
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
+from itertools import pairwise
 from typing import Any, Final
 
-from ._page import Affine, Box, Page, Rule, Word
+from ._page import Affine, Box, Page, Rule, Word, middle
 
 _MAX_OBJECTS = 20_000
 _MAX_DEPTH = 8
@@ -310,7 +311,7 @@ def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
         )
         run.clear()
 
-    for char in chars:
+    for char, loose in zip(chars, _letter_spacing(chars), strict=True):
         if not char.text.strip():
             close()
             continue
@@ -321,7 +322,7 @@ def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
             raised = char.size < 0.8 * last.size and last.base - char.base > 0.12 * last.size
             shared = char.box == last.box  # letters of one ligature
             if not shared and (
-                gap > (0.03 if char.spaced else 0.17) * size
+                gap > loose + (0.03 if char.spaced and not loose else 0.17) * size
                 or gap < -0.6 * size
                 or abs(char.base - last.base) > 0.3 * size
                 or raised
@@ -334,6 +335,33 @@ def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
 
 _ORDINAL: Final = re.compile(r"(?:st|nd|rd|th)\b.*")
 _UNIT: Final = re.compile(r".*(?:^|\d)(?:[kcm]?m|ft|in)")
+
+
+def _letter_spacing(chars: list[_Char]) -> list[float]:
+    """Return the extra space between letters at each character, for text set wide apart."""
+    out = [0.0] * len(chars)
+    start = 0
+    for end in range(1, len(chars) + 1):
+        if end < len(chars):
+            last, char = chars[end - 1], chars[end]
+            if (
+                abs(char.base - last.base) < 0.3 * max(last.size, char.size)
+                and char.box.x0 > last.box.x0
+            ):
+                continue
+        line = chars[start:end]
+        gaps = [
+            (b.box.x0 - a.box.x1) / max(a.size, b.size)
+            for a, b in pairwise(line)
+            if a.text.strip() and b.text.strip() and a.box != b.box
+        ]
+        if len(gaps) >= 3:
+            usual = middle(gaps)
+            even = sum(abs(g - usual) < 0.12 for g in gaps) >= 0.7 * len(gaps)
+            if 0.08 < usual < 0.7 and even:
+                out[start:end] = [usual * max(c.size for c in line)] * len(line)
+        start = end
+    return out
 
 
 def _with_raised_ends(words: list[Word]) -> list[Word]:
