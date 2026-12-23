@@ -7,7 +7,6 @@ fails here and not on a user's machine. Nothing here needs downloaded NLTK data.
 
 import datetime
 import pathlib
-import sys
 
 import lexnlp
 from lexnlp.extract.de.dates import get_date_list as get_german_dates
@@ -36,7 +35,7 @@ This Agreement ends on May 31, 2029.
 
 def main() -> None:
     package = pathlib.Path(lexnlp.__file__).resolve()
-    if pathlib.Path(sys.prefix).resolve() not in package.parents:
+    if package.parent == pathlib.Path(__file__).resolve().parents[1] / "lexnlp":
         raise SystemExit(f"Not testing the installed wheel: lexnlp was imported from {package}")
 
     assert datetime.date(2024, 6, 1) in get_dates_list(TEXT)
