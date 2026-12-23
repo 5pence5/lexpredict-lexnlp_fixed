@@ -14,7 +14,7 @@ norm.exceptions[0].text  # 'Unless Buyer objects'
 norm.timing[0].text  # 'within 30 days'
 ```
 
-Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exemption` and `consequence` (see `KINDS.md`).
+Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exemption` and `consequence`.
 
 ## What to expect
 

@@ -118,6 +118,7 @@ class SubjectReader(TextReader):
                     and p.cap
                     and toks[cs].cap
                     and p.low not in lx.DETERMINERS
+                    and not p.low.endswith("'s")
                     and not self.people.noun(cs - 1)
                 ):
                     break

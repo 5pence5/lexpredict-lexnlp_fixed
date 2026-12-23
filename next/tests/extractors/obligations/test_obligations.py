@@ -202,6 +202,11 @@ def test_public_bodies_and_plain_english(text: str, kind: str, actor: str) -> No
     assert (norm.kind, norm.bearer.text) == (kind, actor)
 
 
+def test_capitals_that_wrap_inside_the_subject() -> None:
+    norm = one("EXCEPT FOR SECTION 3.02, NEITHER PARTY'S\nLIABILITY SHALL EXCEED $5,000,000.")
+    assert norm.kind == "exemption"
+
+
 def test_numbered_list_is_not_a_title() -> None:
     norm = one("The Supplier shall provide the following:\n1. Office space\n2. Cleaning.")
     assert norm.verb.text == "provide"

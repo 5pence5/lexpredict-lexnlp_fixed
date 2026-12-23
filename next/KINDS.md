@@ -18,8 +18,6 @@ Use a name from this table when one fits. Add a row when you add a kind.
 | `citation.case`, `citation.legislation`, `citation.treaty`, `citation.rule`, `citation.court`, `citation.other` | Legal references | `ReferenceValue` |
 | `identifier.<what>`: `company`, `tax`, `bank`, `security`, `person`, `other` | Registered numbers. The exact scheme is in the value | `IdentifierValue` |
 | `obligation`, `permission`, `prohibition` | Who must, may or must not do what | own type, with parts |
-| `exemption` | Who need not do something, or is not liable for it | own type, with parts |
-| `consequence` | What follows from a failure when nobody is told to act, such as default interest | `TextValue` |
 | `clause`, `clause.<type>` | Clauses by type | own type |
 | `finding` | A drafting problem | own type |
 
@@ -27,7 +25,7 @@ Relation kinds have their own names: `term.refers_to`, `mention.refers_to`, `ref
 
 Overlaps are settled within one exact kind. Use sub-kinds for things that should not compete.
 
-Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `subject`, `timing`, `trigger`.
+Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `trigger`.
 
 Layers in common use: `sentences`, `tokens`.
 
