@@ -127,6 +127,7 @@ _ANY_SUM: Final = frozenset(
 )
 _SHORT: Final = 60  # a passage that says little besides "for any such breach"
 _OPENS: Final = re.compile(r"\s*(?:,|:)?\s*(?:\(?\w{1,4}[.)]\s*)?(?:[^.;:]{0,60}[,:]\s*)?")
+_IS_CAP: Final = re.compile(r"\W*(?:exceed|be\s+(?:limited|capped))\b", re.I)
 _SKIPPED: Final = 4  # how many items of a list may hold no duty
 _LISTS: Final = re.compile(r"[^.;:]{0,250}:\s*(?=\(?\w{1,3}[.)]\s)")  # "it will: A. pay; B. go"
 _ITEM: Final = re.compile(r"(?<![^\s(])(\(?)([a-z]|\d{1,2})([.)])\s*$", re.I)
@@ -926,6 +927,8 @@ class _Builder:
     def failures(self, duty: _Duty) -> list[Range]:
         """Return the passages of a duty that describe somebody's failure."""
         norm = duty.norm
+        if _IS_CAP.match(self.says(norm.action or norm.range)) and not norm.conditions:
+            return []  # "liability for any breach shall not exceed £5" limits what others give
         out = [
             c for c in norm.conditions
             if (FAILURE.search(NO_FAILURE.sub(" ", self.says(c))) or self.listed_events(c))
@@ -979,7 +982,7 @@ class _Builder:
         general = bool(GENERAL_BREACH.search(said)) and not (
             SUCH_BREACH.search(said) and len(said) < _SHORT
         )
-        if general and SECOND_CHANCE.search(self.says(remedy.norm.range)):
+        if general and self.gives_chance(remedy):
             return
         if not at_fault.parties and UNPAID.search(said):
             at_fault = self.late_payer(remedy)
@@ -1039,6 +1042,15 @@ class _Builder:
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def gives_chance(self, remedy: _Duty) -> bool:
+        """Whether it only lets a breach be put right, apart from what it says of timing."""
+        norm = remedy.norm
+        said = self.says(norm.range)
+        for start, end in norm.timing:
+            a, b = max(0, start - norm.start), max(0, end - norm.start)
+            said = said[:a] + " " * (min(b, len(said)) - a) + said[b:]
+        return bool(SECOND_CHANCE.search(said))
 
     @staticmethod
     def which_sum(owed: list[_Duty], goods: set[str], words: set[str]) -> list[_Duty]:

@@ -1137,3 +1137,47 @@ def test_a_blank_in_a_form_names_its_party():
     pay = norm(text, "pay", text[1:-1], bearer="Buyer's name")
     facts = Facts(doc="form", text=text, parties=(buyer,), norms=(pay,))
     assert links(build_graph(facts), "bound") == {("pay", "b")}
+
+
+def test_a_cap_on_liability_is_no_remedy():
+    cap = (
+        "the total to Orla arising out of any breach of this Agreement "
+        "shall not exceed the total amount payable by Orla"
+    )
+    facts = contract(
+        f"Orla shall mow the lawn. {cap}.",
+        [
+            duty("mow", "Orla shall mow the lawn", "Orla"),
+            duty(
+                "cap",
+                cap,
+                None,
+                kind="prohibition",
+                action="exceed the total amount payable by Orla",
+            ),
+        ],
+    )
+    assert links(build_graph(facts), "on_breach") == set()
+
+
+def test_a_chance_to_cure_in_the_timing_does_not_hide_a_remedy():
+    if_broken = "If Pike breaches this Agreement"
+    wait = "following notice and a period of 10 days in which Pike has the opportunity to cure it"
+    sue = f"{if_broken}, Orla may sue Pike, {wait}"
+    remedy = {"kind": "right", "action": "sue Pike", "conditions": (if_broken,)}
+    found = [
+        links(
+            build_graph(
+                contract(
+                    f"Pike shall mow the lawn. {sue}.",
+                    [
+                        duty("mow", "Pike shall mow the lawn", "Pike"),
+                        duty("sue", sue, "Orla", **remedy, **timing),
+                    ],
+                )
+            ),
+            "on_breach",
+        )
+        for timing in ({"timing": (wait,)}, {})
+    ]
+    assert found == [{("mow", "sue")}, set()]
