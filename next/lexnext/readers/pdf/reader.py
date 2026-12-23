@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any, Final, Literal
 from lexnext.core.document import DocScalar, Document
 from lexnext.core.model import Issue
 
+from ._apart import Limits, document_from, read_apart
 from ._build import build
 from ._columns import read_regions
 from ._digital import PageFacts, read_digital
@@ -30,7 +31,7 @@ class PdfMissingError(RuntimeError):
 
 
 class PdfReadError(ValueError):
-    """The file cannot be opened. ``code`` is ``pdf.damaged`` or ``pdf.password``."""
+    """The file cannot be opened. ``code`` says why, such as ``pdf.password``."""
 
     def __init__(self, code: str, message: str) -> None:
         super().__init__(message)
@@ -57,6 +58,7 @@ def read_pdf(
     ocr: OcrMode = "auto",
     engine: OcrEngine | None = None,
     pages: Sequence[int] | None = None,
+    limits: Limits | None = None,
 ) -> Document:
     """Read a contract from a PDF file.
 
@@ -73,6 +75,9 @@ def read_pdf(
             reads every page from its picture.
         engine: What reads pictures. The default is RapidOCR, if it is installed.
         pages: Page numbers to read, from 1, each once. The default is all of them.
+        limits: Set this for files from strangers. The file is then read in a
+            process of its own, which is stopped when it uses too much time or
+            memory. It cannot be combined with ``engine``.
     """
     try:
         import pypdfium2  # noqa: PLC0415
@@ -85,6 +90,11 @@ def read_pdf(
         raise ValueError("ocr must be 'auto', 'never' or 'always'")
     if pages is not None and len(set(pages)) < len(pages):
         raise ValueError("a page number is given twice")
+    if limits is not None:
+        if engine is not None:
+            raise ValueError("limits and engine cannot be used together")
+        options = {"password": password, "ocr": ocr, "pages": None if pages is None else [*pages]}
+        return _checked(read_apart(data, options, limits), name)
     with _PDFIUM:
         try:
             document = pypdfium2.PdfDocument(data, password=password)
@@ -104,6 +114,25 @@ def read_pdf(
         with _PDFIUM:
             document.close()
     return assemble(read, issues, source_id=name, page_count=count)
+
+
+_FAILURES: Final = {
+    "pdf.too_slow": "reading the file took longer than the limit",
+    "pdf.crashed": "the file broke the PDF library, or needed more memory than the limit",
+}
+
+
+def _checked(answer: dict[str, Any], name: str | None) -> Document:
+    """Turn the answer of the other process into a document or an error."""
+    if "document" in answer:
+        return document_from(answer["document"], name)
+    code = answer["error"]
+    message = answer.get("message") or _FAILURES[code]
+    if code == "ValueError":
+        raise ValueError(message)
+    if code in {"PdfMissingError", "OcrMissingError"}:
+        raise PdfMissingError(message)
+    raise PdfReadError(code, message)
 
 
 def _read_page(

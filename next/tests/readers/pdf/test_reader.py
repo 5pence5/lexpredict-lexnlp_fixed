@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import re
+import sys
 from typing import Any
 
 import pytest
@@ -14,7 +15,7 @@ from .makepdf import paragraph, pdf, rule, text
 
 pytest.importorskip("pypdfium2")
 
-from lexnext.readers.pdf import PdfReadError, read_pdf
+from lexnext.readers.pdf import Limits, PdfReadError, read_pdf
 
 
 def kinds(doc: Document, kind: str) -> list[str]:
@@ -408,3 +409,41 @@ def test_page_that_is_only_a_drawing_is_reported() -> None:
 def test_wrong_arguments(wrong: dict[str, Any]) -> None:
     with pytest.raises(ValueError, match=r"ocr must be|twice"):
         read_pdf(pdf(SIMPLE), **wrong)
+
+
+# Files made to do harm
+
+
+def test_line_of_endless_width() -> None:
+    page = text(72, 100, LINE) + "BT /F1 10 Tf 99999999999 0 0 1 50 300 Tm (one two three) Tj ET\n"
+    doc = read_pdf(pdf(page).replace(b"/MediaBox", b"/Rotate 90 /MediaBox"))
+    assert doc.text.startswith(LINE)
+
+
+def test_reading_apart_gives_the_same_document() -> None:
+    file = pdf(SIMPLE)
+    assert read_pdf(file, limits=Limits()) == read_pdf(file)
+    with pytest.raises(PdfReadError, match="damaged"):
+        read_pdf(b"no pdf", limits=Limits())
+    with pytest.raises(ValueError, match="page numbers"):
+        read_pdf(file, pages=[9], limits=Limits())
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="only Linux can limit the memory")
+def test_file_that_uses_up_the_memory() -> None:
+    forms = b""
+    count = 9
+    for i in range(count):
+        calls = b"/A Do " * 10 if i < count - 1 else b"0 0 1 1 re f "
+        inner = b"/Resources << /XObject << /A %d 0 R >> >> " % (101 + i) if i < count - 1 else b""
+        forms += b"%d 0 obj << /Type /XObject /Subtype /Form /BBox [0 0 9 9] " % (100 + i)
+        forms += inner + b"/Length %d >> stream\n%s\nendstream endobj\n" % (len(calls), calls)
+    page = b"/Resources << /XObject << /A 100 0 R >> >> /Contents 4 0 R"
+    file = b"%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
+    file += b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n"
+    file += b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 99 99] " + page + b" >> endobj\n"
+    file += b"4 0 obj << /Length 60 >> stream\n" + b"/A Do " * 10 + b"\nendstream endobj\n"
+    file += forms + b"trailer << /Root 1 0 R >>\n%%EOF\n"
+    with pytest.raises(PdfReadError) as caught:
+        read_pdf(file, limits=Limits(seconds=60, memory=700_000_000))
+    assert caught.value.code in {"pdf.crashed", "pdf.too_slow"}

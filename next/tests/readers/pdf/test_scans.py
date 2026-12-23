@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import threading
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -10,10 +11,12 @@ import pytest
 from .makepdf import paragraph, pdf, text
 
 pytest.importorskip("pypdfium2")
-pytest.importorskip("cv2")
+cv2 = pytest.importorskip("cv2")
 np = pytest.importorskip("numpy")
 
-from lexnext.readers.pdf import OcrWord, read_pdf  # noqa: E402
+from lexnext.readers.pdf import OcrWord, RapidOcr, read_pdf  # noqa: E402
+from lexnext.readers.pdf._bent import flatten  # noqa: E402
+from lexnext.readers.pdf.ocr import _bend  # noqa: E402
 
 SCALE = 200 / 72
 
@@ -109,3 +112,57 @@ def test_text_of_the_file_is_kept_if_the_picture_gives_less() -> None:
     doc = read_pdf(pdf(long + cover), engine=FakeEngine())
     assert "deliver the goods" in doc.text
     assert "pdf.old_text_layer" in [i.code for i in doc.issues]
+
+
+def _typed_page() -> Any:
+    """Draw 24 lines of words on white."""
+    page = np.full((1400, 1000, 3), 255, np.uint8)
+    for i in range(24):
+        words = "The Buyer shall pay the price in full on time"
+        cv2.putText(page, words, (90, 120 + 50 * i), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 0), 2)
+    return page
+
+
+def test_straight_page_is_left_alone() -> None:
+    assert _bend(_typed_page()) is None
+
+
+def test_bent_page_is_flattened() -> None:
+    page = _typed_page()
+    across, down = np.meshgrid(np.arange(1000, dtype=np.float32), np.arange(1400, dtype=np.float32))
+    drop = 60 * np.exp(-across / 250)  # the left side hangs down, as near a binding
+    bent = cv2.remap(page, across, down - drop, cv2.INTER_LINEAR, borderValue=(255, 255, 255))
+    found = _bend(bent)
+    assert found is not None
+    assert _bend(flatten(bent, found)) is None
+    # Between the start and the middle of a line, the paper drops by this much.
+    at = found.drop(np.array([100.0, 600.0]), np.array([700.0, 700.0]))
+    assert at[0] - at[1] == pytest.approx(60 * (np.exp(-0.4) - np.exp(-2.4)), abs=6)
+
+
+class _Lines:
+    """Stands in for RapidOCR: it misses one line, and reads it when shown where it is."""
+
+    def __call__(self, picture: Any, *, use_det: bool = True, **_: Any) -> Any:
+        if not use_det:
+            word = SimpleNamespace(
+                words=[list("4.2")], word_cols=[[1, 3, 4]], char_confs=[[0.99, 0.98, 0.99]]
+            )
+            word.line_txt_len = 6
+            return SimpleNamespace(txts=("4.2",), word_results=(word,))
+        box = [(200, 90), (900, 90), (900, 130), (200, 130)]
+        line = [("shall", 0.99, box)]
+        return SimpleNamespace(boxes=[box], txts=("shall",), word_results=(line,))
+
+
+def test_number_that_was_passed_over_is_read() -> None:
+    page = np.full((400, 1000, 3), 255, np.uint8)
+    cv2.putText(page, "4.2", (90, 122), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 0), 2)
+    cv2.putText(page, "shall", (210, 122), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 0), 2)
+    engine = RapidOcr.__new__(RapidOcr)
+    engine._engine = _Lines()
+    words = engine.read(page)
+    assert [w.text for w in words] == ["shall", "4.2"]
+    left, right = words[1].corners[0][0], words[1].corners[1][0]
+    assert 60 < left < 100
+    assert 130 < right < 180

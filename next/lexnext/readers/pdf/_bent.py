@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 _KNOTS: Final = 9
 _LEAST_CHAIN: Final = 12
 _LEAST_LINES: Final = 6
-_BENT: Final = 0.3
+_BENT: Final = 0.2
 """How far a line must leave a straight one, in line heights, for the page to count as bent."""
 
 
@@ -80,7 +80,7 @@ def flatten(picture: Picture, bend: Bend) -> Picture:
     drop = bend.drop(grid_x.ravel(), grid_y.ravel()).reshape(grid_x.shape).astype(np.float32)
     across, down = np.meshgrid(np.arange(wide, dtype=np.float32), np.arange(high, dtype=np.float32))
     down += cv2.resize(drop, (wide, high), interpolation=cv2.INTER_LINEAR)
-    flat: Picture = cv2.remap(picture, across, down, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    flat: Any = cv2.remap(picture, across, down, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     return flat
 
 
@@ -105,7 +105,7 @@ def find_bend(boxes: Any, usual: float, wide: float, high: float) -> Bend | None
     rows = _surface(x, middles[owner], wide, high)
     weight = np.ones(len(x))
     solution = np.zeros(rows.shape[1])
-    ridge = 1e-3 * len(x) * np.eye(rows.shape[1])
+    ridge = 1e-4 * len(x) * np.eye(rows.shape[1])
     for _ in range(6):  # letters such as "g" and commas are not on the line
         total = np.bincount(owner, weight)
         centre = np.stack([np.bincount(owner, weight * c) for c in rows.T], axis=1) / total[:, None]

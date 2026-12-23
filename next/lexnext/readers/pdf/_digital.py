@@ -16,6 +16,8 @@ from ._page import Affine, Box, Page, Rule, Word
 
 _MAX_OBJECTS = 20_000
 _MAX_DEPTH = 8
+_BLEED = 200.0
+"""How far a letter may reach over the edge of the page, in points."""
 _THIN = 2.5
 _BULLETS: Final = {"\uf0b7": "\u2022", "\uf0a7": "\u25aa", "\uf0d8": "\u27a2", "\uf0a8": "\u25a1"}
 _LIGATURES = str.maketrans(
@@ -222,6 +224,12 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
             box = shown.box(rect.left, rect.top, rect.right, rect.bottom)
             if box.x1 < limits.x0 or box.x0 > limits.x1 or box.y1 < 0 or box.y0 > limits.y1:
                 continue
+            box = Box(
+                max(box.x0, limits.x0 - _BLEED),
+                max(box.y0, limits.y0 - _BLEED),
+                min(box.x1, limits.x1 + _BLEED),
+                min(box.y1, limits.y1 + _BLEED),
+            )
             handle = raw.FPDFText_GetTextObject(text, i)
             key = ctypes.cast(handle, ctypes.c_void_p).value or -1 if handle else -1
             style = styles.get(key)

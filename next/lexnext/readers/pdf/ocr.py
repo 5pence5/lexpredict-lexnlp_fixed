@@ -16,7 +16,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import pairwise
-from typing import TYPE_CHECKING, Any, Final, Protocol
+from typing import TYPE_CHECKING, Any, Final, Protocol, cast
 from unicodedata import combining, normalize
 
 from lexnext.core.model import Issue
@@ -231,8 +231,7 @@ def read_scan(sheet: Sheet, index: int, engine: OcrEngine, issues: list[Issue]) 
         picture = flatten(picture, bend)
     picture, words, turn = _upright(picture, engine)
     out = read_picture(picture, words, sheet.scale, index + 1)
-    assert isinstance(out.shown, Affine)
-    shown = out.shown.then(_turn_back(turn, sheet.width, sheet.height))
+    shown = cast("Affine", out.shown).then(_turn_back(turn, sheet.width, sheet.height))
     if bend:
         big, small = (Affine(s, 0, 0, s) for s in (sheet.scale, 1 / sheet.scale))
         out.shown = Unbent(shown.then(big), bend, small)
