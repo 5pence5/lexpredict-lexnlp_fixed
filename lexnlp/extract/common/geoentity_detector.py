@@ -103,7 +103,7 @@ class GeoEntityLocator:
         )
 
         for ent in dic_entries:
-            ant = GeoAnnotation(coords=ent.coords)
+            ant = GeoAnnotation(coords=ent.coords, text=text[slice(*ent.coords)])
             if ent.entity[0]:
                 toponym = ent.entity[0]  # type: DictionaryEntry
                 ant.entity_id = toponym.id

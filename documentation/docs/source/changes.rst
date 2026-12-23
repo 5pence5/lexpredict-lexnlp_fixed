@@ -28,6 +28,13 @@ Added
   bundled.  ``LayeredDefinitionDetector`` still reads models trained by users.
 * ``scripts/score_clauses.py`` and labelled contract passages in
   ``benchmarks/labels`` measure all of this.
+* ``get_persons``, ``get_addresses`` and ``get_geopolitical`` use rules and
+  shipped name and place lists instead of the NLTK chunker and the address
+  classifier.  ``get_person_annotations`` and ``get_place_annotations`` are new,
+  and address annotations carry street, city, region, postcode and country.
+  Two people are no longer joined into one, a town is joined only with its own
+  state or country, and ``window`` no longer has an effect.  The earlier address
+  classifier is ``get_address_spans_by_classifier``.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the
