@@ -43,11 +43,37 @@ Word does not store the number of an automatically numbered clause. The reader w
 - `"original"`: the contract before the changes, with the numbers it had then.
 - `"all"`: both, one after the other.
 
-Changes that are not in the text are annotations of no length that hold their words. When a change moved a clause to another number, `label_before` on its block gives the old one.
+Changes that are not in the text are annotations of no length that hold their words. Words that one side put in and the other took out carry both changes. A change to more than words has the attribute `part`:
+
+| `part` | What was changed |
+|---|---|
+| `paragraph` | The end of a paragraph, so that a clause was split or two were joined. Its text is a line end |
+| `row`, `cell` | A table row or cell. A change inside it is listed as well only when its kind, author or date differs |
+| `textbox`, `footnote`, `endnote` | A whole text box or note |
+| `header`, `footer` | Words of a header or footer that has none left in this version |
+
+When a change moved a clause to another number, `label_before` on its block gives the old one.
+
+### Two versions from one redline
+
+```python
+from lexnext.compare import compare
+from lexnext.readers.word import read_versions
+
+versions = read_versions("redline.docx")
+result = compare(versions.old, versions.new)
+for change in result.substantive:
+    for made in versions.changes(change.old, change.new):
+        print(change.summary, dict(made.attributes)["author"], dict(made.attributes)["date"])
+```
+
+`versions.changes(old, new)` takes any two places with a `start` and an `end`, and either can be `None`. `versions.same` lists the words that no change touched, with their place in both texts, so that a comparison does not have to guess what belongs together.
+
+Each difference between the two texts was traced back in 1,305 files with tracked changes or comments. In 1,302 of them, all of it is under a tracked change or is a number that Word computes. The three others have a note or a header that a change elsewhere brings in.
 
 ## Back to the file
 
-`document.origins` ties each stretch of text to its place: `docx:word/document.xml#p=12;r=3` is the thirteenth `w:p` and the fourth `w:r` of that part, and `offset` is the first character within the run. Numbers that Word computes have no characters in the file, so they carry `generated` and the paragraph alone.
+`document.origins` ties each stretch of text to its place: `docx:word/document.xml#p=12;r=3` is the thirteenth `w:p` and the fourth `w:r` of that part, and `offset` is the first character within the run, not counting white space that Word ignores or soft hyphens. Numbers that Word computes have no characters in the file, so they carry `generated` and the paragraph alone.
 
 ## Problems
 
@@ -57,6 +83,9 @@ Files may come from strangers. The reader limits size and depth, refuses XML ent
 
 ## Limits
 
+- A header or footer that Word never prints, such as one for a first page that is not set apart, is not in the text. It is a `hidden` annotation with the attribute `part`.
+- A footnote that nothing calls is left out. So is a call to a note that is not in the file.
+- Changes to formatting and to pictures are not reported.
 - `.doc` files are not read. Save them as `.docx`.
 - Pictures are not read. A file that is nearly all pictures gets the issue `word.pictures_only`.
 - Watermarks and the small reading aids above Japanese characters are left out.

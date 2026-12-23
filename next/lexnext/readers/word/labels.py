@@ -100,6 +100,7 @@ _TYPED: Final = re.compile(
     )""",
     re.VERBOSE,
 )
+_MIXED: Final = re.compile(r"[0-9]{1,3}\.[A-Z](?:\.[0-9]{1,3}){0,3}\.?(?=\s|$)(?!\s*[–—-]\s*[0-9])")
 _LOOSE: Final = re.compile(
     r"""(?:
         (?P<dotted>[0-9]{1,3}(?:\.[0-9]{1,3}){1,6}\.?)(?=\s*[:–—-]|[^\W\d_](?![.)\s]))
@@ -229,7 +230,7 @@ def read_typed(text: str, *, strong: bool = False, heading: bool = False) -> Typ
     text = text.replace("\u0406", "I", 5)  # Cyrillic keyboards have an I of their own.
     match = _TYPED.match(text) or (_HEADED.match(text) if heading else None)
     if match is None:
-        return _read_division(text, strong=strong)
+        return read_mixed(text) or _read_division(text, strong=strong)
     label = match[0]
     if _UNIT.match(text, match.end()) or _DATE.match(text, match.end()):
         return None
@@ -244,6 +245,17 @@ def read_typed(text: str, *, strong: bool = False, heading: bool = False) -> Typ
         return TypedLabel(match.end(), (Reading(Shape("LETTER", "#"), (value,)),))
     readings = _single_readings(label.strip("()."), dress_of(label))
     return TypedLabel(match.end(), readings) if readings else None
+
+
+def read_mixed(text: str) -> TypedLabel | None:
+    """Read ``2.A`` or ``2.A.1`` at the start of a paragraph."""
+    match = _MIXED.match(text)
+    if match is None:
+        return None
+    parts = match[0].strip(".").split(".")
+    values = tuple(int(p) if p.isdecimal() else ord(p) - 64 for p in parts)
+    shape = Shape("decimal", dress_of(match[0]), len(values))
+    return TypedLabel(match.end(), (Reading(shape, values),))
 
 
 def read_loose(text: str) -> TypedLabel | None:

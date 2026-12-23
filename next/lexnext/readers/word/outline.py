@@ -229,6 +229,17 @@ class Outline:
         found = self._by_shape(entry, reading, floor)
         if found is not None:
             return found
+        above = self.stack[-1] if len(self.stack) > floor else None
+        if (
+            above is not None
+            and reading.value == (1,)
+            and is_small(reading.shape)
+            and entry.outline is not None
+            and entry.outline == above.outline
+            and is_main(above.shape)
+            and len(above.value) > 1
+        ):
+            return len(self.stack)  # (a) under 8.7, when one style serves for both.
         if entry.outline is not None and any(
             o.outline is not None and o.outline != entry.outline for o in self.stack[floor:]
         ):
