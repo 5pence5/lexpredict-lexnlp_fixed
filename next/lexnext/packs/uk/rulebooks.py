@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from lexnext import Candidate, Context, ExtractorSpec, ReferenceValue, TextView
 
 from ..homeland import home
-from .layout import Closed
+from .layout import Closed, latest_date
 from .legislation import BRITISH
 
 type Pairs = tuple[tuple[str, str], ...]
@@ -371,12 +371,22 @@ def _takeover(text: str) -> Iterator[_Found]:
             )  # fmt: skip
 
 
+_NEW_LISTING = 2024
+
+
 def _books(text: str, british: bool) -> Iterator[_Found]:
     for pattern, work, title, url, shared in _BOOK_NAMES:
         for match in pattern.finditer(text):
             if shared and not british and not match[0].startswith(("UK", "FCA")):
                 continue
             start = match.start() + (4 if match[0].startswith("The ") else 0)
+            if work == "ukfca:uklr" and (latest_date(text) or _NEW_LISTING) < _NEW_LISTING:
+                # The UK Listing Rules replaced the Listing Rules in July 2024.
+                yield _Found(
+                    start, match.end(), "ukfca:lr", "ukfca:lr", "Listing Rules", "rule-book",
+                    score=0.85,
+                )  # fmt: skip
+                continue
             yield _Found(start, match.end(), work, work, title, "rule-book", url=url, score=0.85)
 
 

@@ -23,6 +23,8 @@ from pathlib import Path
 
 BASE = "https://www.legislation.gov.uk"
 PAGE_SIZE = 300
+NEARLY_FULL = 290
+"""The site can leave a few rows out of a full page."""
 DELAY_SECONDS = 5
 MOST_TRIES = 8
 TYPES = [
@@ -57,6 +59,8 @@ def fetch(url: str) -> str | None:
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             body: bytes = response.read()
+            if "data.csv" not in response.url:
+                return "ID,TITLE,YEAR,NUMBER,UPDATED\n"  # a page after the last leads to the list
             # While it prepares a list, the site answers 202 with an empty page. That is not the
             # end of the list.
             if response.status == HTTPStatus.OK and body.lstrip(b"\xef\xbb\xbf").startswith(b"ID,"):
@@ -117,7 +121,7 @@ def main() -> None:
         with target.open(encoding="utf-8", newline="") as handle:
             rows = sum(1 for _ in csv.reader(handle)) - 1
         print(f"{name} page {page}: {rows}", flush=True)
-        if rows == PAGE_SIZE:
+        if rows >= NEARLY_FULL:
             queue.appendleft((name, path, page + 1, 0))
     if failed:
         sys.exit("not complete, run again later: " + ", ".join(failed))

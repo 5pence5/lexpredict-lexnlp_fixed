@@ -57,3 +57,14 @@ class Closed:
             return
         for item in candidates:
             yield replace(item, start=self.start(item.start), end=self.end(item.end))
+
+
+_DATE = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r",?\s{1,3}(?P<year>(?:19|20)[0-9]{2})\b"
+)
+
+
+def latest_date(text: str) -> int | None:
+    """Return the year of the latest date written with its month, or ``None``."""
+    return max((int(m["year"]) for m in _DATE.finditer(text)), default=None)

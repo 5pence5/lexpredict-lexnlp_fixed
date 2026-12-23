@@ -94,8 +94,12 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
 Measured on 2026-12-23. The passages were written and labelled by an AI and no person has checked them, so these tables are
 agreement with those labels, not accuracy.
 
-Independent check first: on 40 excerpts of real UK contracts, labelled by an AI that did not see this pack, the first
-version found 84% of the laws and 86% of its answers were right. The current version has not been scored on them yet.
+**Real UK contracts nobody had tuned on**, 36 passages with 119 references to legislation, judged by an AI that did not write
+this pack. The first version found 95 of them (80%). The second found 107 (90%), and 106 of those had an id. Of 75 results
+that were new in the second version, 68 were right and 7 wrong. The wrong patterns have been fixed since, and that version has
+not been scored again on unseen contracts.
+
+On 40 other excerpts of real UK contracts, the first version found 84% of the laws, and 86% of its answers were right.
 
 **36 passages on court rules, regulators' rules, undated laws and numbers**, held back and scored once. They were written to be
 harder than the first set.
@@ -134,7 +138,7 @@ python lexnext/packs/uk/tools/fetch_legislation_titles.py CACHE
 python lexnext/packs/uk/tools/build_titles.py CACHE
 ```
 
-The site asks for five seconds between requests, so a full download takes about two hours. It can be stopped and resumed.
+The site asks for five seconds between requests, so a full download takes about three hours. It can be stopped and resumed. The build stops if a year is missing or a list ends too early. The file holds 178,000 titles.
 
 ## Tests
 

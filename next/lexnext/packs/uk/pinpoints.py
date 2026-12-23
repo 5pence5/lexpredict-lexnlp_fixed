@@ -16,7 +16,7 @@ _UNITS = {
     "schedule": r"(?i:schedules?)|[Ss]ch(?:ed)?s?\.?",
     "part": r"(?i:parts?)|[Pp]t\.?",
     "chapter": r"(?i:chapters?)|[Cc]h\.?",
-    "subsection": r"[Ss]ub-?sections?|[Ss]ub-?ss?\.?",
+    "subsection": r"(?i:sub[- ]?sections?)|[Ss]ub-?ss?\.?",
     "paragraph": r"(?:[Ss]ub-?)?[Pp]aragraphs?|[Pp]aras?\.?",
     "annex": r"[Aa]nnex(?:es)?",
 }
@@ -37,7 +37,9 @@ _PROVISION = re.compile(
 )
 _ITEMS = re.compile(rf"(?:(?P<join>{_JOIN}))?(?P<number>{_NUMBER})?(?P<groups>{_GROUPS})?")
 _GROUP = re.compile(r"\(([0-9A-Za-z]{1,6})\)")
-_NEST = re.compile(r",?\s{1,3}(?i:of|to|in|under)\s{1,3}(?i:the\s{1,3})?")
+_NEST = re.compile(
+    r"(?:\s{0,3}\(?inclusive\)?)?,?\s{1,3}(?i:of|to|in|under)\s{1,3}(?i:(?:the\s{1,3})?(?:said\s{1,3})?)"
+)
 _SIBLING = re.compile(
     r"(?:\s{0,3},)?\s{0,3}(?:and|or|and/or|,)"
     r"(?:,?\s{1,3}where\s{1,3}(?:relevant|applicable|appropriate|necessary),?)?"
