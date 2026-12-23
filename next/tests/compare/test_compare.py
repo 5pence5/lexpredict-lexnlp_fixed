@@ -632,3 +632,83 @@ def test_a_contract_on_one_line_is_split() -> None:
     for a, b in ((old, new), (new, old)):
         [change] = compare(a, b).substantive
         assert change.kind == "duration"
+
+
+# Problems found in the second run on real pairs
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (
+            "1. The Tenant shall give prompt notice of any change to the depot.",
+            "1. The Tenant shall not change the depot without the Owner's consent.",
+        ),
+        (
+            "1. The images may be used for teaching, charitable or other non-commercial use.",
+            "1. The images may be used for teaching or charitable use, whether commercial or not.",
+        ),
+    ],
+)
+def test_small_words_in_a_rewritten_sentence_are_not_called_harmless(old: str, new: str) -> None:
+    result = compare(old, new)
+    assert result.substantive
+    assert not result.neutral
+
+
+def test_another_clause_under_the_same_letter_is_a_replacement() -> None:
+    old = (
+        "3. The Company represents that:\n(j) Title. The Company owns its assets.\n"
+        "(k) No Filing Needed. No filing with any authority is needed for this sale.\n"
+        "(l) Taxes. All taxes are paid."
+    )
+    new = old.replace(
+        "No Filing Needed. No filing with any authority is needed for this sale.",
+        "Breach of Warranty. The Company shall pay for any loss from a breach of warranty.",
+    )
+    result = compare(old, new)
+    assert len(result.substantive) == 1
+    assert "Breach of Warranty" in result.substantive[0].new_text
+    assert not result.neutral
+
+
+def test_a_company_on_the_cover_page_is_no_heading() -> None:
+    old = "LICENCE\n\nAlder Ltd\n\nDated 1 May 2020\n1. The licensee pays."
+    [change] = compare(old, old.replace("Alder", "Birch")).substantive
+    assert change.rule == "party.entity"
+
+
+def test_a_new_name_with_a_new_definition_is_substantive() -> None:
+    old = (
+        '1. "Agent B Share" means 40% of the fees.\n'
+        "2. The Agent B Share is paid monthly. The Agent B Share is final."
+    )
+    new = old.replace("Agent B Share", "Balance Share").replace("40% of the fees", "the rest")
+    assert "term.redefined" in {c.rule for c in compare(old, new).substantive}
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Call the Seller on +44 20 7946 0123.", "Call the Seller on +44 20 7946 0999."),
+        ("The goods have certificate No. 48213.", "The goods have certificate No. 59111."),
+        ("The Company issues Series X-B-3 Notes.", "The Company issues Series B-3 Notes."),
+        ("Notices go to 12 High Street.", "Notices go to 98 High Street."),
+        ("The area starts at 57\u00b027'00.0\"N.", "The area starts at 57\u00b028'00.0\"N."),
+    ],
+)
+def test_names_made_of_figures_are_not_quantities(old: str, new: str) -> None:
+    [change] = compare(f"1. {old}", f"1. {new}").substantive
+    assert (change.kind, change.direction) == ("identifier", "changed")
+
+
+def test_a_point_added_to_a_map_is_reported() -> None:
+    old = "SCHEDULE 1\n\n(1) 57\u00b027'00.0\"N 2\u00b004'00.0\"E"
+    [change] = compare(old, old + "\n\n(2) 57\u00b029'00.0\"N 2\u00b009'00.0\"E").substantive
+    assert "57\u00b029'" in change.new_text
+
+
+def test_page_marks_inside_a_line_are_ignored() -> None:
+    parts = ["The Buyer pays", "the Seller on", "the first day of", "each month and", "in cash"]
+    marks = " ".join(f"{p} Page {n} of 38" for n, p in enumerate(parts, 2))
+    assert not compare(f"1. {' '.join(parts)}.", f"1. {marks}.").changes

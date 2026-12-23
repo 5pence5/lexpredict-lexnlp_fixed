@@ -53,6 +53,11 @@ _NUMBERED = re.compile(r"(?i)\W*(?:(?:article|section|clause)\s+)?\d")
 _LETTERS = re.compile(r"[\W_]+")
 _FOLLOWS = 8
 _LINE = 100
+_NEAR = 2
+_TELLING = 30
+_REWRITTEN = 2
+_AND_OR = frozenset({"and", "or"})
+_ALIKE = 0.3
 _LONG = 6
 """Content words from which a passage may have moved from elsewhere."""
 
@@ -93,6 +98,31 @@ def compare(
 
 def _letters(text: str) -> str:
     return re.sub(r"[\W_]", "", text)
+
+
+def _join_light(hunks: list[Hunk], old_text: str, new_text: str) -> list[Hunk]:
+    """Join a small word to the rewriting next to it, so that it is not reported as harmless."""
+    result: list[Hunk] = []
+    for hunk in hunks:
+        last = result[-1] if result else None
+        if last and hunk.i1 - last.i2 <= _NEAR and hunk.j1 - last.j2 <= _NEAR:
+            small = [all(t.light or t.key in _AND_OR for t in (*h.before, *h.after))
+                     for h in (last, hunk)]  # fmt: skip
+            other = last if small[1] else hunk
+            words = [t for t in (*other.before, *other.after) if not t.light]
+            spans = (old_text, last.old, last.i2, hunk.i1), (new_text, last.new, last.j2, hunk.j1)
+            between = [text[s[a - 1].end if a else 0 : s[b].start if b < len(s) else None]
+                       for text, s, a, b in spans]  # fmt: skip
+            if (
+                small[0] != small[1]
+                and (len(words) >= _REWRITTEN or any(t.key in NEGATIONS for t in words))
+                and all(t.kind == "word" for t in words)
+                and not any(re.search(r"[.;:\n]", gap) for gap in between)
+            ):
+                result[-1] = Hunk(hunk.old, hunk.new, last.i1, hunk.i2, last.j1, hunk.j2)
+                continue
+        result.append(hunk)
+    return result
 
 
 def _join_passive(hunks: list[Hunk]) -> list[Hunk]:
@@ -187,6 +217,7 @@ class _Comparer:
         self.match = align(self.old, self.new)
         if self._rename():
             self.match = align(self.old, self.new)
+        self._drop_unlike()
         self.backward = {j: i for i, j in self.match.pairs.items()}
         for i, pieces in self.match.splits.items():
             self.backward.update(dict.fromkeys(pieces, i))
@@ -210,6 +241,7 @@ class _Comparer:
         self._settle_knock_on()
         self._settle_tidying()
         self._settle_repeats()
+        self._note_redefined()
         self._join_neighbours()
         self._join_replaced()
         self.changes.sort(key=self._order)
@@ -222,6 +254,24 @@ class _Comparer:
             tuple(self.renamed),
             self._impacts(),
         )
+
+    def _drop_unlike(self) -> None:
+        """Take apart clauses that were matched by place but say different things."""
+        for i, j in list(self.match.pairs.items()):
+            a, b = self.old.units[i], self.new.units[j]
+            heads = self.old.headings[i], self.new.headings[j]
+            renamed = heads[0] != heads[1] and all(heads)
+            elsewhere = _plain(a.full or "") != _plain(b.full or "") and heads[0] != heads[1]
+            if a.children or b.children or a.title_only or b.title_only or a.defines:
+                continue
+            if not (renamed or elsewhere or (i in self.match.moved and not all(heads))):
+                continue
+            sides = self.old.tokens[i], self.new.tokens[j]
+            if min(map(self._weight, sides)) >= _LONG and overlap(*sides) < _ALIKE:
+                del self.match.pairs[i]
+                self.match.moved.discard(i)
+                self.match.splits.pop(i, None)
+                self.match.merges.pop(j, None)
 
     def _assess(self) -> None:
         """Say how much each change matters and to whom."""
@@ -473,6 +523,13 @@ class _Comparer:
             after = self.new_text[new.start : new.end] if new else ""
             if a.title_only and self.template and re.search(r"\[|_{3}", before):
                 return
+            if old and new and _COMPANY.search(before) and _COMPANY.search(after):
+                self._append(
+                    "party", old, new, a, b,
+                    f"Party replaced: “{shorten(before)}” became “{shorten(after)}”.",
+                    rule="party.entity",
+                )  # fmt: skip
+                return
             self._append(
                 "heading", old, new, a, b, f"Heading “{shorten(before)}” is now “{shorten(after)}”."
             )
@@ -621,7 +678,28 @@ class _Comparer:
                 there = next(back[t.start] for t in r.hunk.after if t.start in back)
                 a = self.old.units[_locate(starts[0], there)]
             residues.extend(_Residue(h, a, b) for h in left)
-        self.residues = residues
+        self.residues = self._reunited(residues)
+
+    @staticmethod
+    def _reunited(residues: list[_Residue]) -> list[_Residue]:
+        """Join what is left of a clause and of its successor, if nothing else matched them."""
+        places: dict[tuple[int, int], tuple[list[_Residue], list[_Residue]]] = {}
+        for r in residues:
+            if r.old_unit and r.new_unit and bool(r.hunk.before) != bool(r.hunk.after):
+                key = r.old_unit.index, r.new_unit.index
+                places.setdefault(key, ([], []))[not r.hunk.before].append(r)
+        gone: set[int] = set()
+        joined = []
+        for lost, gained in places.values():
+            if len(lost) != len(gained):
+                continue
+            for x, y in zip(lost, gained, strict=True):
+                gone |= {id(x), id(y)}
+                a, b = x.hunk, y.hunk
+                joined.append(
+                    _Residue(Hunk(a.old, b.new, a.i1, a.i2, b.j1, b.j2), x.old_unit, x.new_unit)
+                )
+        return [r for r in residues if id(r) not in gone] + joined
 
     def _with_labels(self, side: Side) -> list[list[Token]]:
         """Return the tokens of each clause with those of its number in front."""
@@ -739,7 +817,8 @@ class _Comparer:
                 firms = [bool(_COMPANY.search(t)) for t in (a.old_text, b.new_text)]
                 if firms[0] != firms[1]:
                     continue
-                what = "Party" if firms[0] else "Line"
+                named = a.old_clause and a.old_clause.label
+                what = "Party" if firms[0] else "Clause" if named else "Line"
                 self.changes[self.changes.index(a)] = replace(
                     a,
                     kind="party" if firms[0] else "other",
@@ -798,17 +877,42 @@ class _Comparer:
         counts = [text.count(known) for text in self.plain]
         return "tidy.number" if counts[0] == counts[1] > 0 else None
 
+    def _note_redefined(self) -> None:
+        """Report a new name for a term as more than a name if its definition changed too."""
+        for n, c in enumerate(self.changes):
+            if c.rule != "term.renamed":
+                continue
+            terms = {c.old_text.lower(), c.new_text.lower()}
+            homes = {u.start for u in self.new.units if (u.defines or "").lower() in terms}
+            if any(
+                d.substantive and d.new_clause and d.new_clause.start in homes for d in self.changes
+            ):
+                self.changes[n] = replace(
+                    c,
+                    substantive=True,
+                    rule="term.redefined",
+                    summary=f"“{c.old_text}” is now “{c.new_text}”, and its definition changed.",
+                )
+
     def _same_target(self, old: str, new: str) -> bool:
         """Return whether a number still leads to much the same words, however they were matched."""
         found = []
+        starts: list[str] = []
         for side, text in ((self.old, old), (self.new, new)):
             label = re.search(r"\d[\w.]*(?:\(\w+\))*|\(\w+\)", text)
             at = next((u for u in side.units if label and u.full == label[0].rstrip(".")), None)
             if at is None:
-                return False
+                continue
+            starts.append(_LETTERS.sub(" ", side.text[at.start : at.start + 60]).lower().strip())
             below = [t for u in (at, *at.children) for t in side.tokens[u.index]]
             found.append(below)
-        return overlap(*found) >= 0.7
+        if len(found) == 2 and overlap(*found) >= 0.7:
+            return True
+        # The clause may stand in the middle of another one, where a line break was lost.
+        return any(
+            len(start) >= _TELLING and all(f" {start}" in text for text in self.plain)
+            for start in starts
+        )
 
     def _settle_repeats(self) -> None:
         """Report the same unexplained difference in many places only once."""
@@ -868,7 +972,7 @@ class _Comparer:
         for group, finding in rephrased(hunks, self.old_text, self.new_text, self.parties):
             self._add(finding, a, b)
             rest = [h for h in rest if h not in group]
-        rest = _join_passive(rest)
+        rest = _join_light(_join_passive(rest), self.old_text, self.new_text)
         for hunk in rest:
             residue = _Residue(hunk, a, b)
             if self._could_have_moved(hunk):
@@ -931,10 +1035,12 @@ class _Comparer:
     def _speaks(self, side: Side, unit: Unit) -> bool:
         """Return whether a line that looks like a heading says something of its own."""
         tokens = side.tokens[unit.index]
-        ends = side.text[unit.start : unit.end].rstrip().endswith(".")
+        text = side.text[unit.start : unit.end]
+        ends = text.rstrip().endswith(".")
         listed = unit.parent and side.text[unit.parent.start : unit.parent.end].rstrip()[-1:] == ":"
-        signs = _COMPANY.search(side.text[unit.start : unit.end])
-        return bool(signs or (listed and ends)) or any(
+        signs = _COMPANY.search(text)
+        points = any(t.kind == "code" for t in tokens)
+        return bool(signs or points or (listed and ends)) or any(
             self._operative(t) and (ends or not self._is_party(t)) for t in tokens
         )
 

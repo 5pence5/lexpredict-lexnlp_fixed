@@ -16,6 +16,7 @@ _TITLES = {
     "date": "Date",
     "modality": "Duty or right",
     "party": "Who",
+    "identifier": "Address, position or reference number",
     "scope": "Scope",
     "condition": "Condition",
     "exception": "Exception",

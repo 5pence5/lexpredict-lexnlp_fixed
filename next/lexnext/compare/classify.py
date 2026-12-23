@@ -204,6 +204,34 @@ def _law_year(a: Token, b: Token, setting: Setting) -> Finding | None:
     return Finding("law", "changed", True, "law.year", [a], [b], *names)
 
 
+_NAMED_BY = re.compile(
+    r"(?:\b(?:No|Nos|Number|Ref|Reference|ID|Code|Box|Suite|Room|Floor|Unit|Plot|Lot|Tel|Fax|Phone"
+    r"|Telephone|Facsimile|File|Certificate|Registration|Licen[cs]e|Permit|Patent|Serial|Account"
+    r"|Invoice|Order|Block|Zip)\b\.?|#)[\s:]*(?:\w{0,4}[-/. ])?$",
+    re.I,
+)
+_STREET = re.compile(
+    r"\s+(?:[A-Z][\w'.]*\s+){1,3}(?:Street|St|Road|Rd|Avenue|Ave|Lane|Drive|Way|Square|Place|Court"
+    r"|Boulevard|Blvd|House|Parkway|Row|Terrace|Highway)\b"
+)
+
+
+def _printed(token: Token, text: str) -> str:
+    return " ".join(text[token.start : token.end].split())
+
+
+def _names_something(token: Token, text: str) -> bool:
+    """Return whether a number is a name, such as a certificate or house number, not a quantity."""
+    raw = text[token.start : token.end]
+    if not raw.isdigit():
+        return False
+    before, after = text[max(0, token.start - 30) : token.start], text[token.end : token.end + 50]
+    leading = len(raw) > 1 and raw[0] == "0"
+    joined = before[-1:] in {"-", "/"} and before[-2:-1].isalnum()
+    # "The number of units is 5" counts something, "Unit No. 5" does not.
+    return bool(leading or joined or _NAMED_BY.search(before) or _STREET.match(after))
+
+
 def _counted(shown: str, token: Token, text: str) -> str:
     """Add what is counted: "8 equal payments"."""
     after = re.match(r"\s+((?:[a-z]+\s+){0,2}?[a-z]{2,}s)\b", text[token.end : token.end + 50])
@@ -214,6 +242,20 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
     """Pair values of the same type and return what is left of the passage."""
     findings: list[Finding] = []
     old, new = list(hunk.before), list(hunk.after)
+    codes = [[t for t in side if t.kind == "code"] for side in (old, new)]
+    if [t.key for t in codes[0]] != [t.key for t in codes[1]]:
+        names = [
+            ", ".join(_printed(t, text) for t in side) or None
+            for side, text in zip(codes, (setting.old_text, setting.new_text), strict=True)
+        ]
+        way: Direction = "changed" if all(names) else "added" if names[1] else "removed"
+        findings.append(
+            Finding(
+                "identifier", way, True, "value.identifier", codes[0], codes[1], names[0], names[1]
+            )
+        )
+    old = [t for t in old if t.kind != "code"]
+    new = [t for t in new if t.kind != "code"]
     for kind in ("duration", "amount", "percent", "date", "number"):
         olds = [t for t in old if t.kind == kind]
         news = [t for t in new if t.kind == kind]
@@ -226,6 +268,16 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
             shown = [show_value(a.value), show_value(b.value)]
             if kind == "number" and (law := _law_year(a, b, setting)):
                 findings.append(law)
+                old.remove(a)
+                new.remove(b)
+                continue
+            if kind == "number" and (
+                _names_something(a, setting.old_text) or _names_something(b, setting.new_text)
+            ):
+                texts = _printed(a, setting.old_text), _printed(b, setting.new_text)
+                findings.append(
+                    Finding("identifier", "changed", True, "value.identifier", [a], [b], *texts)
+                )
                 old.remove(a)
                 new.remove(b)
                 continue

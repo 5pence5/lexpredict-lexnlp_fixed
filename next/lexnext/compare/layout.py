@@ -20,6 +20,7 @@ _SAYS = re.compile(
     r"(?i)\b(?:shall|will|must|may|not|agrees?|is|are)\b|[$%\u00a3\u20ac|;,]"
     r"|^\W*(?:\d|\(?\w{1,3}[.)])"
 )
+_PAGE_OF = re.compile(r"\b[Pp](?:age|AGE)\s+\d{1,4}\s+of\s+(\d{1,4})\b")
 _PAGES = 4
 _CONTENTS = 5
 _CONTENTS_GAP = 200
@@ -39,6 +40,10 @@ def page_numbers(text: str) -> frozenset[tuple[int, int]]:
     for one, two in pairwise(bare):
         if int(two[1]) == int(one[1]) + 1 and two.start() - one.end() >= _PAGE_LENGTH:
             found |= {one.span(), two.span()}
+    counted = list(_PAGE_OF.finditer(text))
+    if len(counted) >= _PAGES and len({m[1] for m in counted}) == 1:
+        # Such a mark is no part of a sentence, even where the line around it was lost.
+        found |= {m.span() for m in counted}
     return frozenset(found | _contents(text) | _running_heads(text))
 
 
