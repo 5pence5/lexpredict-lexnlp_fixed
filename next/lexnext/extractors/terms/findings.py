@@ -1004,7 +1004,7 @@ def _references(
 
 _TERMINATES = re.compile(
     r"\bterminat(?:es?|ed|ion|ing)\b[^.;:()]{0,40}\b(?:under|pursuant\s+to|in\s+accordance\s+with"
-    r"|as\s+(?:provided|set\s+(?:out|forth))\s+in)\s+(?:the\s+provisions\s+of\s+)?\w*\s*$",
+    r"|as\s+(?:provided|set\s+(?:out|forth))\s+in)\s+(?:the\s+(?:provisions|terms)\s+of\s+)?\w*\s*$",
     re.IGNORECASE,
 )
 

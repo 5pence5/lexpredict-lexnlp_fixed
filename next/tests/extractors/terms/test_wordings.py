@@ -176,9 +176,13 @@ def test_no_fault_here(text: str) -> None:
     assert faults(f"{BASE}{text}") == []
 
 
-def test_a_clause_cited_for_something_it_is_not_about() -> None:
+@pytest.mark.parametrize(
+    "words",
+    ["terminated under Section 2", "subject to termination pursuant to the terms of Section 2"],
+)
+def test_a_clause_cited_for_something_it_is_not_about(words: str) -> None:
     text = (
-        "1. Term. It lasts unless terminated under Section 2.\n2. Warranties. Jam is sweet.\n"
+        f"1. Term. It lasts a year, {words}.\n2. Warranties. Jam is sweet.\n"
         "3. Termination. Either party may terminate this Agreement by notice."
     )
     assert faults(text) == [("reference_title_mismatch", "2")]
