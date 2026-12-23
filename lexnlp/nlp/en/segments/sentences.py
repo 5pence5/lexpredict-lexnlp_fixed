@@ -19,21 +19,23 @@ __email__ = "support@contraxsuite.com"
 
 import os
 import re
-from collections.abc import Generator
+from collections.abc import Generator, Iterable
+from functools import lru_cache
 from typing import Any
 
 # Packages
+import nupunkt
 from nltk.tokenize.punkt import PunktSentenceTokenizer, PunktTrainer
+from nupunkt.models import load_default_model
 
 from lexnlp.extract.en.en_language_tokens import EnLanguageTokens
-from lexnlp.ml.model_io import lazy_bundled_model
+from lexnlp.ml.model_io import load_bundled_model
 
 # Setup module path
 
 
 MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
-# Load segmenters
 # Abbreviations which are also ordinary words: most of the time "the Act." ends a sentence.
 ORDINARY_WORDS = frozenset(
     [
@@ -109,16 +111,28 @@ ORDINARY_WORDS = frozenset(
 )
 # Punkt looks the abbreviations up in lower case and without the final dot
 extra_abbreviations = {a.rstrip(".").lower() for a in EnLanguageTokens.abbreviations} - ORDINARY_WORDS
+extra_abbreviations |= {"no", "l", "sec", "secs", "para", "paras", "exh", "sched"}
 
 
-def _add_legal_abbreviations(model: PunktSentenceTokenizer) -> None:
+@lru_cache(maxsize=1)
+def _bundled_punkt_model() -> PunktSentenceTokenizer:
+    model = load_bundled_model(os.path.join(MODULE_PATH, "./sentence_segmenter.pickle"))
     model._params.abbrev_types.update(extra_abbreviations)
-    model._params.abbrev_types.update(["no", "l", "sec", "secs", "para", "paras", "exh", "sched"])
+    return model
 
 
-SENTENCE_SEGMENTER_MODEL: PunktSentenceTokenizer = lazy_bundled_model(
-    os.path.join(MODULE_PATH, "./sentence_segmenter.pickle"), prepare=_add_legal_abbreviations
-)
+@lru_cache(maxsize=1)
+def _sentence_tokenizer() -> nupunkt.PunktSentenceTokenizer:
+    # A private instance: nupunkt.load("default") is shared, and abbreviations which other code
+    # adds to it would change the results here.
+    return load_default_model()
+
+
+def __getattr__(name: str) -> Any:
+    # Only the legacy splitter needs the bundled model, and it is slow to load.
+    if name == "SENTENCE_SEGMENTER_MODEL":
+        return _bundled_punkt_model()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 PRE_PROCESS_TEXT_REMOVE = re.compile(
@@ -130,20 +144,35 @@ PRE_PROCESS_TEXT_REMOVE = re.compile(
     re.MULTILINE,
 )
 
-# '|'-separated templates of the sequences splitting sentences.
-SENTENCE_SPLITTERS = re.compile(
-    r"(?<=\n)\s*\n"  # Blank line - usually separates one sentence from another
-    r"|(?<=\n)\S+.*[ \t.]{5,200}\S.+\S\s*(?=\n)"  # Something:       separated with spaces
+# A blank line usually separates one sentence from another
+BLANK_LINE = re.compile(r"\n\s*\n")
+
+# "Something:       separated with spaces" or "Contents ........ 5": a row of a table or of a
+# table of contents. The lookbehind lets a run match only from its start, which keeps it linear.
+ROW_GAP = re.compile(r"(?<![ \t.])[ \t.]{5,}+(?=\S)")
+
+WORD = re.compile(r"\w+")
+
+# A clause number on its own: "8.", "4.4.", "Section 3.", "ARTICLE IV.", "(a)"
+CLAUSE_NUMBER = re.compile(
+    r"(?:(?:section|sec\.|article|clause|paragraph|part|item|§)\s*)?"
+    r"(?:\d{1,3}(?:\.\d{1,3})*\.?|[ivxlc]{1,6}\.|[a-z]\.|\((?:\d{1,3}|[a-z]{1,4})\)\.?)",
+    re.IGNORECASE,
 )
 
-SENTENCE_SPLITTERS_LOWER_EXCLUDE = re.compile(r"(?:\s*and\s*)")
-
-NOT_SENTENCES = re.compile(
-    r"\W+"  # OCR artifacts like some non-alphanumeric chars on separate lines
-    r"|(\W*[^\W\d_]{1,2}(\W+[^\W\d_]{1,2})*\W*)|\W+"  # OCR artifacts like 'a bba af ag ah'
+# "as Exhibit A. The Company": the letter looks like an initial of a name, but it ends the
+# sentence. Not at the start of a sentence, where "Exhibit A." is a heading.
+LETTERED_PART = re.compile(
+    r"(?<=[\w,(]\s)(?:annex|appendix|attachment|class|exhibit|form|part|regulation|rule|schedule|section|series|tranche)"
+    r"\s+(?-i:[A-Z])\.(?=\s+(?-i:[A-Z]))",
+    re.IGNORECASE,
 )
 
-STRIP_GROUP = re.compile(r"^\s*(\S.*?)\s*$", re.DOTALL)
+# Not the start of a name such as iMedicor or i-Escrow
+LOWER_CASE_WORD = re.compile(r"[a-z]{2,}(?![\w-])")
+
+# A block which ends with one of these is complete, so the next one can't continue it
+BLOCK_END = frozenset(".!?:;,\"')]}…”’»")
 
 
 # are used in normalize_text for better splitting text on sentences
@@ -163,12 +192,31 @@ def pre_process_document(text: str) -> str:
 
 
 def _trim_span(span_text: str, span: tuple[int, int]) -> None | tuple[int, int]:
-    m = STRIP_GROUP.search(span_text)
-    if m:
-        new_span = m.span(1)
-        return span[0] + new_span[0], span[0] + new_span[1]
+    stripped = span_text.strip()
+    if not stripped:
+        return None
+    start = span[0] + len(span_text) - len(span_text.lstrip())
+    return start, start + len(stripped)
 
-    return None
+
+def _is_noise(text: str) -> bool:
+    """OCR artifacts: no words at all, or only words of one or two letters, like 'a bba af ag ah'"""
+    return all(len(word) <= 2 and word.isalpha() for word in WORD.findall(text))
+
+
+def _row_starts(text: str) -> Generator[int]:
+    """Starts of the lines, except the first one, which look like a table row."""
+    line_start = text.find("\n") + 1
+    while line_start:
+        next_start = text.find("\n", line_start) + 1
+        line_end = next_start - 1 if next_start else len(text)
+        if line_start < line_end and not text[line_start].isspace() and ROW_GAP.search(text, line_start + 1, line_end):
+            yield line_start
+        line_start = next_start
+
+
+def _splitter_starts(text: str) -> list[int]:
+    return sorted({m.start() + 1 for m in BLANK_LINE.finditer(text)}.union(_row_starts(text)))
 
 
 def post_process_sentence(text: str, sent_span: tuple[int, int]) -> Generator[tuple[int, int], Any, Any]:
@@ -185,18 +233,13 @@ def post_process_sentence(text: str, sent_span: tuple[int, int]) -> Generator[tu
     sent = text[sent_start:sent_end]
 
     prev_start = 0
-    for m in SENTENCE_SPLITTERS.finditer(sent):
-        full_match_start = m.start()
-        if SENTENCE_SPLITTERS_LOWER_EXCLUDE.fullmatch(m.group().lower()):
-            # Unreachable: splitters yield blank lines or 5+ space/dot runs, never bare "and".
-            continue  # pragma: no cover
-
+    for full_match_start in _splitter_starts(sent):
         # If we found text splitter and there is some text between sentence start/prev splitter
         # and the new found splitter - yield it as a separate sentence.
         if full_match_start >= prev_start:
             span = (sent_start + prev_start, sent_start + full_match_start)
             span_text = text[span[0] : span[1]]
-            if not NOT_SENTENCES.fullmatch(span_text):
+            if not _is_noise(span_text):
                 span = _trim_span(span_text, span)
                 if span:
                     yield span
@@ -208,7 +251,7 @@ def post_process_sentence(text: str, sent_span: tuple[int, int]) -> Generator[tu
     if prev_start < len(sent):
         span = (sent_start + prev_start, sent_start + len(sent))
         span_text = text[span[0] : span[1]]
-        if not NOT_SENTENCES.fullmatch(span_text):
+        if not _is_noise(span_text):
             span = _trim_span(span_text, span)
             if span:
                 yield span
@@ -227,16 +270,105 @@ def normalize_text(text: str) -> str:
     return text
 
 
+def _continues_after(text: str, gap_start: int, gap_end: int) -> bool:
+    """
+    Whether a sentence runs over a blank line, as it does at a page break: the line before
+    has no closing punctuation and the text after starts in lower case.
+    """
+    if gap_end >= len(text) or not text[gap_end].islower():
+        return False
+    before = text[text.rfind("\n", 0, gap_start) + 1 : gap_start].strip()
+    return bool(before) and before[-1] not in BLOCK_END and any(c.isalpha() for c in before)
+
+
+def _layout_blocks(text: str) -> Generator[tuple[int, int]]:
+    """
+    Parts of the text which no sentence crosses: paragraphs, headings and table rows.
+    :param text: text with "\\n" line ends only
+    """
+    cuts = []
+    for m in BLANK_LINE.finditer(text):
+        gap_end = m.end()
+        while gap_end < len(text) and text[gap_end].isspace():
+            gap_end += 1
+        if not _continues_after(text, m.start(), gap_end):
+            cuts.append(m.start())
+    cuts.extend(_row_starts(text))
+    start = 0
+    for cut in [*sorted(cuts), len(text)]:
+        if text[start:cut].strip():
+            yield start, cut
+        start = cut
+
+
+def _split_after_lettered_parts(text: str, spans: Iterable[tuple[int, int]]) -> Generator[tuple[int, int]]:
+    for start, end in spans:
+        for m in LETTERED_PART.finditer(text, start, end):
+            yield start, m.end()
+            start = m.end()
+        yield start, end
+
+
+def _join_fragments(text: str, offset: int, spans: Iterable[tuple[int, int]]) -> Generator[tuple[int, int]]:
+    """
+    Join the pieces of one block which are not sentences: a clause number goes with the text
+    after it, "non-U.S." with the noun it describes, and a piece which starts with a lower case
+    word with the text before it.
+    :param text: the whole text
+    :param offset: start of the block in the text
+    :param spans: spans found in the block, relative to its start
+    """
+    pending: tuple[int, int] | None = None
+    for piece_start, piece_end in spans:
+        span = _trim_span(text[offset + piece_start : offset + piece_end], (offset + piece_start, 0))
+        if span is None:
+            continue
+        if pending is not None:
+            if (
+                CLAUSE_NUMBER.fullmatch(text, *pending)
+                or text[max(pending[0], pending[1] - 8) : pending[1]].lower() == "non-u.s."
+                or (text[pending[1] - 1] == "." and LOWER_CASE_WORD.match(text, span[0]))
+            ):
+                span = pending[0], span[1]
+            else:
+                yield pending
+        pending = span
+    if pending is not None:
+        yield pending
+
+
 def get_sentence_span(text: str) -> Generator[tuple[int, int, str], Any, Any]:
     """
     Given a text, returns a list of the (start, end) spans of sentences
     in the text.
+
+    Layout is decided here: a blank line or a table row ends a sentence, and a clause number
+    stays with the heading or sentence it introduces. NUPunkt decides which of the full stops
+    inside each block end a sentence.
+    """
+    if not text:
+        return
+    # Every replacement keeps the length, so the spans are valid for the original text
+    text_unified = normalize_text(text).replace("\r\n", " \n").replace("\r", "\n")
+    tokenizer = _sentence_tokenizer()
+    for block_start, block_end in _layout_blocks(text_unified):
+        block = text_unified[block_start:block_end]
+        spans = _split_after_lettered_parts(block, tokenizer.span_tokenize(block))
+        for start, end in _join_fragments(text_unified, block_start, spans):
+            # Short but complete sentences such as "I do." are not noise
+            if text_unified[end - 1] in ".!?" or not _is_noise(text_unified[start:end]):
+                yield start, end, text[start:end]
+
+
+def get_punkt_sentence_span(text: str) -> Generator[tuple[int, int, str], Any, Any]:
+    """
+    The sentence splitter of LexNLP 2.3 and earlier: the bundled Punkt model and
+    post_process_sentence. Kept to reproduce earlier results; get_sentence_span is more accurate.
     """
     text_unified = normalize_text(text)
-    for span in SENTENCE_SEGMENTER_MODEL.span_tokenize(text_unified, realign_boundaries=True):
+    for span in _bundled_punkt_model().span_tokenize(text_unified, realign_boundaries=True):
         for start, end in post_process_sentence(text, span):
-            substring = text[start:end]  # we take fragments from original text
-            yield start, end, substring
+            yield start, end, text[start:end]
 
 
 def get_sentence_span_list(text) -> list[tuple[int, int, str]]:

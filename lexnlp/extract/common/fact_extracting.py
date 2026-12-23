@@ -15,6 +15,10 @@ from lexnlp.extract.de.amounts import get_amount_annotations as get_de_amount_an
 from lexnlp.extract.de.amounts import get_amounts as get_de_amounts
 from lexnlp.extract.de.citations import get_citation_annotations as get_de_citation_annotations
 from lexnlp.extract.de.citations import get_citations as get_de_citations
+from lexnlp.extract.de.conditions import get_condition_annotations as get_de_condition_annotations
+from lexnlp.extract.de.conditions import get_conditions as get_de_conditions
+from lexnlp.extract.de.constraints import get_constraint_annotations as get_de_constraint_annotations
+from lexnlp.extract.de.constraints import get_constraints as get_de_constraints
 from lexnlp.extract.de.copyrights import get_copyright_annotations as get_de_copyright_annotations
 from lexnlp.extract.de.copyrights import get_copyrights as get_de_copyrights
 from lexnlp.extract.de.court_citations import get_court_citation_annotations as get_de_court_citation_annotations
@@ -60,6 +64,10 @@ from lexnlp.extract.en.ratios import get_ratio_annotations, get_ratios
 from lexnlp.extract.en.regulations import get_regulation_annotations, get_regulations
 from lexnlp.extract.en.trademarks import get_trademark_annotations, get_trademarks
 from lexnlp.extract.en.urls import get_url_annotations, get_urls
+from lexnlp.extract.es.conditions import get_condition_annotations as get_es_condition_annotations
+from lexnlp.extract.es.conditions import get_conditions as get_es_conditions
+from lexnlp.extract.es.constraints import get_constraint_annotations as get_es_constraint_annotations
+from lexnlp.extract.es.constraints import get_constraints as get_es_constraints
 from lexnlp.extract.es.copyrights import get_copyright_annotations as get_es_copyright_annotations
 from lexnlp.extract.es.copyrights import get_copyrights as get_es_copyrights
 from lexnlp.extract.es.courts import get_court_annotations as get_es_court_annotations
@@ -465,6 +473,26 @@ class FactExtractor:
                 method=get_de_dates, fact_type=AnnotationType.date, result_fmt=ExtractorResultFormat.fmt_object
             ),
             ExtractingFunction(
+                method=get_de_condition_annotations,
+                fact_type=AnnotationType.condition,
+                result_fmt=ExtractorResultFormat.fmt_class,
+            ),
+            ExtractingFunction(
+                method=get_de_conditions,
+                fact_type=AnnotationType.condition,
+                result_fmt=ExtractorResultFormat.fmt_object,
+            ),
+            ExtractingFunction(
+                method=get_de_constraint_annotations,
+                fact_type=AnnotationType.constraint,
+                result_fmt=ExtractorResultFormat.fmt_class,
+            ),
+            ExtractingFunction(
+                method=get_de_constraints,
+                fact_type=AnnotationType.constraint,
+                result_fmt=ExtractorResultFormat.fmt_object,
+            ),
+            ExtractingFunction(
                 method=get_de_definition_annotations,
                 fact_type=AnnotationType.definition,
                 result_fmt=ExtractorResultFormat.fmt_class,
@@ -538,6 +566,26 @@ class FactExtractor:
             ),
             ExtractingFunction(
                 method=get_es_dates, fact_type=AnnotationType.date, result_fmt=ExtractorResultFormat.fmt_object
+            ),
+            ExtractingFunction(
+                method=get_es_condition_annotations,
+                fact_type=AnnotationType.condition,
+                result_fmt=ExtractorResultFormat.fmt_class,
+            ),
+            ExtractingFunction(
+                method=get_es_conditions,
+                fact_type=AnnotationType.condition,
+                result_fmt=ExtractorResultFormat.fmt_object,
+            ),
+            ExtractingFunction(
+                method=get_es_constraint_annotations,
+                fact_type=AnnotationType.constraint,
+                result_fmt=ExtractorResultFormat.fmt_class,
+            ),
+            ExtractingFunction(
+                method=get_es_constraints,
+                fact_type=AnnotationType.constraint,
+                result_fmt=ExtractorResultFormat.fmt_object,
             ),
             ExtractingFunction(
                 method=get_es_definition_annotations,

@@ -1,0 +1,426 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: E501, PLR0915, RUF001 - long patterns, and dashes and quotes as contracts print them
+"""Reading one party name from a known starting point."""
+
+from __future__ import annotations
+
+import re
+
+from .legal_forms import FORM_RE, GOVERNMENT_RE, OPEN_FORMS, ORG_WORDS
+
+_WORD = re.compile(r"[^\s,;:()\[\]\"“”]+")
+_JOINERS = frozenset(
+    [
+        "of",
+        "the",
+        "for",
+        "de",
+        "del",
+        "la",
+        "le",
+        "du",
+        "da",
+        "von",
+        "van",
+        "der",
+        "den",
+        "di",
+        "y",
+        "e",
+        "et",
+        "und",
+        "to",
+        "at",
+        "in",
+        "on",
+    ]
+)
+_STOP = frozenset(
+    [
+        "a",
+        "an",
+        "whose",
+        "which",
+        "who",
+        "having",
+        "with",
+        "located",
+        "incorporated",
+        "organized",
+        "organised",
+        "existing",
+        "represented",
+        "acting",
+        "hereinafter",
+        "herein",
+        "hereby",
+        "is",
+        "are",
+        "was",
+        "dated",
+        "effective",
+        "as",
+        "by",
+        "between",
+        "among",
+        "this",
+        "that",
+        "these",
+        "those",
+        "whereas",
+        "recitals",
+        "witnesseth",
+        "background",
+        "article",
+        "section",
+        "agreement",
+        "if",
+        "each",
+        "both",
+        "either",
+        "any",
+        "all",
+        "such",
+        "our",
+        "we",
+        "you",
+        "page",
+        "exhibit",
+        "source",
+        "schedule",
+        "date",
+        "title",
+        "name",
+        "its",
+        "his",
+        "her",
+        "their",
+        "party",
+        "parties",
+        "now",
+        "therefore",
+        "dear",
+        "re",
+        "attention",
+        "attn",
+        "telephone",
+        "fax",
+        "email",
+        "signed",
+        "agreed",
+        "for",
+        "during",
+        "following",
+        "regardless",
+        "notwithstanding",
+        "upon",
+        "until",
+        "provided",
+    ]
+)
+_PERSON_TITLE = re.compile(r"(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame|Messrs)\.?\s+")
+_SUFFIX = re.compile(
+    r",?\s{1,6}(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|MBA|DDS|D\.D\.S|D\.O|QC|KC)\b\.?"
+)
+PERSON_RE = re.compile(
+    r"(?:(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame)\.?\s+)?[A-ZÀ-Þ][\w'’.\-]{0,30}(?:\s+(?:[A-ZÀ-Þ][\w'’.\-]{0,30}|\([A-Z][\w.'’\-]*\)|[\"“][A-Z]\w+[\"”]|de|del|la|von|van|der|den|di|da|bin|al)){1,4}"
+    r"(?:,?\s+(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|D\.O)\b\.?(?:,?\s+(?:Ph\.?\s?D|M\.?\s?D)\.?)?)?"
+)
+BLANK_RE = re.compile(
+    r"\[[\s*●•_.\-–—X]*\]|\[\*+\]|\*{3,}|_{3,}|…{2,}|\[(?:name|insert|company|party|customer|supplier)[^\]]{0,40}\]",
+    re.I,
+)
+
+
+# "Harbor Auto Lease Trust 2024-A"
+_SERIES = re.compile(r"\s+\d{4}-[A-Z\d]{1,3}\b(?!-)$")
+
+
+def _starts_name(token: str) -> bool:
+    if token[0].isupper():
+        return True
+    if token[0].isdigit():
+        return not re.fullmatch(r"\d{4,}(?:-\d+)?", token)
+    # Brands such as "iVillage", "e-centives", "theglobe.com" and "eFashion".
+    return bool(
+        re.match(
+            r"[a-z]{1,2}-?[A-Z]|[a-z]-[a-z]|[a-z]+\.(?:com|net|org|io)\b|(?:[a-z]\.){2,}|[a-z]+[A-Z]",
+            token,
+        )
+    )
+
+
+def has_form(name: str) -> bool:
+    """Tell whether a name ends in a company ending ("Inc.", "GmbH")."""
+    if series := _SERIES.search(name):
+        return bool(re.search(r"(?i)\btrust$", name[: series.start()]))
+    return any(
+        m.end() == len(name) and m.start() > 0 and not name[m.start() - 1].isalnum()
+        for m in FORM_RE.finditer(name)
+    )
+
+
+def looks_organisational(name: str) -> bool:
+    """Tell whether a name reads as an organisation and not a person."""
+    words = re.findall(r"[a-z&]+", name.lower())
+    return (
+        has_form(name)
+        or "&" in words
+        or any(w in ORG_WORDS for w in words)
+        or bool(GOVERNMENT_RE.match(name))
+        or ".com" in name.lower()
+    )
+
+
+def _form_at(text: str, pos: int, limit: int) -> int | None:
+    match = FORM_RE.match(text, pos, limit)
+    return match.end() if match else None
+
+
+def _skip_space(text: str, pos: int, limit: int) -> int:
+    while pos < limit and text[pos].isspace():
+        pos += 1
+    return pos
+
+
+def _form_ahead(text: str, pos: int, limit: int) -> int | None:
+    """Return the end of the next company ending within the same run of name words."""
+    count = 0
+    while pos < limit and count < 7:
+        pos = _skip_space(text, pos, limit)
+        if count and text[pos : pos + 1] == ",":
+            after = _skip_space(text, pos + 1, limit)
+            return _form_at(text, after, limit)
+        if count and (end := _form_at(text, pos, limit)):
+            return end
+        word = _WORD.match(text, pos, limit)
+        if not word or not (
+            _starts_name(word[0]) or word[0] in _JOINERS or word[0] in {"&", "and"}
+        ):
+            return None
+        pos = word.end()
+        count += 1
+    return None
+
+
+def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
+    """Read a party name that starts at ``pos``; return its range, or ``None``."""
+    pos = _skip_space(text, pos, limit)
+    if (
+        text[pos : pos + 4].lower() == "the "
+        and text[pos + 4 : pos + 5].isupper()
+        and not text[pos : pos + 3].isupper()
+    ) and text[pos] == "t":
+        pos += 4
+    blank = BLANK_RE.match(text, pos, limit)
+    if blank:
+        return blank.span()
+    start = pos
+    title = _PERSON_TITLE.match(text, pos, limit)
+    if title:
+        pos = title.end()
+    end = pos
+    words = 0
+    formed = False
+    while pos < limit and words < 16:
+        gap_start = pos
+        pos = _skip_space(text, pos, limit)
+        gap = text[gap_start:pos]
+        if words and ("\n\n" in gap or re.search(r"\n\s*\n", gap)):
+            break
+        if words and len(gap) >= 4 and not re.fullmatch(r"\s*\n\s*", gap):
+            break  # a second column
+        char = text[pos : pos + 1]
+        if char == ",":
+            after = _skip_space(text, pos + 1, limit)
+            form = _form_at(text, after, limit)
+            if (
+                form
+                and not re.match(r"(?i)co\b(?!\.)", text[after:form])
+                and not (
+                    text[after:form].isalpha()
+                    and text[after:form] in {"AS", "SE", "AB"}
+                    and text[form : form + 1] == ","
+                )
+            ):
+                end = pos = form
+                formed = True
+                words += 1
+                continue
+            suffix = _SUFFIX.match(text, pos, limit)
+            if suffix:
+                end = pos = suffix.end()
+                continue
+            partners = re.compile(
+                r",\s*(?:[A-Z][\w'’\-]+,?\s+){1,3}?(?:&|and)\s+[A-Z][\w'’\-]+"
+            ).match(text, pos, limit)
+            if not formed and partners and words <= 2:
+                form = _form_at(
+                    text,
+                    _skip_space(
+                        text,
+                        partners.end() + (text[partners.end() : partners.end() + 1] == ","),
+                        limit,
+                    ),
+                    limit,
+                )
+                if form or re.search(r"&\s+(?:Co|CO)", partners[0]):
+                    end = pos = form or partners.end() + (
+                        text[partners.end() : partners.end() + 1] == "."
+                    )
+                    formed = bool(form)
+                    words += 3
+                    continue
+            country = re.compile(r",\s*\([A-Z][A-Za-z.& ]{1,25}\)\s*").match(text, pos, limit)
+            if country and (form := _form_at(text, country.end(), limit)):
+                end = pos = form
+                formed = True
+                words += 2
+                continue
+            if GOVERNMENT_RE.match(text[start:end]):
+                place = re.compile(r",\s*[A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?").match(text, pos, limit)
+                if place:
+                    end = place.end()
+            break
+        if char == "(":
+            inner = re.compile(r"\(\s*[A-Z][\w.&\- ]{1,30}\)(?!\s+[Aa]n?\s)").match(
+                text, pos, limit
+            )
+            if inner and not formed:
+                after = _skip_space(text, inner.end(), limit)
+                word = _WORD.match(text, after, limit)
+                if _form_at(text, after, limit) or (
+                    word and _starts_name(word[0]) and _form_ahead(text, after, limit)
+                ):
+                    pos = end = inner.end()
+                    continue
+            break
+        if text.startswith("<<", pos):
+            closing = text.find(">>", pos, min(limit, pos + 20))
+            if closing > 0:
+                pos = closing + 2
+                continue
+        if not char or char in ';:[]"“”)':
+            break
+        form = _form_at(text, pos, limit) if words else None
+        if form:
+            opened = text[pos:form].lower() in OPEN_FORMS
+            end = pos = form
+            words += 1
+            formed = True
+            if not opened:
+                # Only another ending may follow ("Co. Ltd", "LLC").
+                after = _skip_space(text, pos, limit)
+                if not _form_at(text, after, limit) or after - pos > 2:
+                    break
+            continue
+        word = _WORD.match(text, pos, limit)
+        if not word:
+            break
+        token = word[0]
+        bare = token.rstrip(".,'’")
+        low = bare.lower()
+        if formed:
+            # "Trust Company of America", "Savings Company FSB": go on only when it clearly is one name.
+            if low == "of" and re.match(r"of\s+(?:the\s+)?[A-Z]", text[pos : pos + 12]):
+                pos = word.end()
+                continue
+            if not (
+                _starts_name(token)
+                and low not in _STOP
+                and _form_ahead(text, end, limit)
+                and end - start < 60
+            ):
+                break
+        shouted = token.isupper() and len(token) > 1 and _form_ahead(text, pos, limit) is not None
+        if words == 0 and not shouted and (low in _STOP or not _starts_name(token)):
+            plain = low not in _STOP and re.match(r"[a-z]\w+$", bare)
+            if not plain or not _form_ahead(text, pos, min(limit, pos + 60)):
+                return None
+        if low in {"and", "&", "+", "/", "-", "–"} and words:
+            after = _skip_space(text, word.end(), limit)
+            following = _WORD.match(text, after, limit)
+            if not following or not _starts_name(following[0]):
+                break
+            if low == "and":
+                form_end = _form_ahead(text, after, limit)
+                left = text[start:end]
+                right = text[after : form_end or after]
+                many_left = len(left.split()) >= 2 and not GOVERNMENT_RE.match(left)
+                generic = re.fullmatch(
+                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services|gas|systems|exploration|minerals|light|power|electric|engineering)\b.*",
+                    right,
+                )
+                if (
+                    not form_end
+                    or formed
+                    or (many_left and not generic and not looks_organisational(left + " x"))
+                ):
+                    break
+                if many_left and not generic and len(right.split()) > 2:
+                    break
+            pos = word.end()
+            continue
+        if low in _JOINERS and words:
+            after = _skip_space(text, word.end(), limit)
+            following = _WORD.match(text, after, limit)
+            if low in {"in", "on", "at", "to", "for", "e", "y"} and not (
+                _form_ahead(text, after, limit)
+                and (token[0].islower() or (token.isupper() and text[start:end].isupper()))
+            ):
+                break
+            if (
+                not following
+                or following[0][0].isdigit()
+                or not (_starts_name(following[0]) or following[0] in _JOINERS)
+            ):
+                break
+            pos = word.end()
+            continue
+        if words and low in _STOP and not token.isupper():
+            break
+        if words and low in {
+            "whereas",
+            "recitals",
+            "witnesseth",
+            "hereinafter",
+            "whose",
+            "having",
+            "located",
+            "with",
+            "dated",
+        }:
+            break
+        if not _starts_name(token):
+            if words == 0 or (token[0].islower() and re.search(r"\.\w", token)):
+                pass
+            elif words == 1 and _form_ahead(text, pos, limit) and len(token) < 12:
+                pass  # "2seventy bio, Inc."
+            elif (
+                text[start].islower()
+                and "\n" not in gap
+                and re.match(r"[a-z]{3,}\s?(?:,\s+an?\s|\(\s?[\"“])", text[pos : pos + 40])
+            ):
+                pass  # brands in small letters: "i-on interactive, a Florida corporation"
+            else:
+                break
+        pos = end = word.end()
+        words += 1
+        # A full stop after an ordinary word ends the sentence; initials go on.
+        if (
+            token.endswith(".")
+            and len(bare) > 3
+            and "." not in bare
+            and not re.match(r"(?i)(?:bros|intl|assoc|mfg|univ|dept|pharm|tech|labs|natl)$", bare)
+        ) and not _form_at(text, _skip_space(text, pos, limit), limit):
+            end -= 1
+            break
+    if words == 0:
+        return None
+    if re.search(r"(?i)\btrust$", text[start:end]) and (
+        series := re.compile(r"\s{1,3}\d{4}-[A-Z\d]{1,3}\b(?!-)").match(text, end, limit)
+    ):
+        end = series.end()
+    name = text[start:end]
+    trimmed = re.sub(r"(?:[\s,;:'’\-–*]|(?<=[a-z]{4})\.)+$", "", name)
+    return (start, start + len(trimmed)) if len(trimmed) > 1 else None

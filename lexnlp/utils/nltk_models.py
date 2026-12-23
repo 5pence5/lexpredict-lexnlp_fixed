@@ -53,4 +53,28 @@ def ne_chunk(tagged_tokens: list[tuple[str, str]]) -> nltk.tree.Tree:
     return chunker.parse(tagged_tokens)
 
 
-__all__ = ["ne_chunk", "pos_tag"]
+#: Tags which no noun phrase of ours contains, so that a text can be divided there without changing the phrases.
+_BETWEEN_PHRASES = ("VB", "PRP", "MD", "TO", "RB", ".", ":")
+#: The parser looks at the rest of a run of nouns from each of its words. In a table of thousands of numbers that
+#: takes minutes, and NLTK gives up with a ``TimeoutError`` after five seconds.
+_MAX_CHUNKED_TOKENS = 200
+
+
+def chunk_phrases(parser: nltk.RegexpParser, tagged_tokens: list[tuple[str, str]]) -> nltk.tree.Tree:
+    """Chunk ``tagged_tokens`` as ``parser.parse`` does, in time proportional to their number.
+
+    A phrase of over 200 words is cut; all others are the same.
+    """
+    chunks: list[Any] = []
+    start = 0
+    while start < len(tagged_tokens):
+        end = min(start + _MAX_CHUNKED_TOKENS, len(tagged_tokens))
+        if end < len(tagged_tokens):
+            breaks = (i for i in range(end, start, -1) if tagged_tokens[i - 1][1].startswith(_BETWEEN_PHRASES))
+            end = next(breaks, end)
+        chunks.extend(parser.parse(tagged_tokens[start:end]))
+        start = end
+    return nltk.tree.Tree("S", chunks)
+
+
+__all__ = ["chunk_phrases", "ne_chunk", "pos_tag"]

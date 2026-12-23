@@ -70,11 +70,12 @@ def test_no_definition(text):
     assert _terms(text) == []
 
 
-def test_position_and_sentence():
+def test_position_and_passage():
     text = "Der Preis steht fest. Die Max GmbH (nachfolgend „Verkäufer“ genannt) haftet. Sie zahlt."
     (ant,) = get_definition_annotation_list(text)
     assert ant.coords == (49, 58)
-    assert ant.text == "Die Max GmbH (nachfolgend „Verkäufer“ genannt) haftet"
+    assert ant.text == "Max GmbH (nachfolgend „Verkäufer“"
+    assert ant.definition == "Max GmbH"
     assert get_definition_list(text)[0]["tags"]["Extracted Entity Definition Name"] == "Verkäufer"
 
 

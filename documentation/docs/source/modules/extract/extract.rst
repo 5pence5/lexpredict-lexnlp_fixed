@@ -78,3 +78,4 @@ compatibility policy.
    de/*
    en/*
    es/*
+   clauses

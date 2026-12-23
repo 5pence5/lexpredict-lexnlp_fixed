@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from itertools import groupby
 from typing import Final, Literal
 
 from lexnext.readers.word.numbering import LEVELS, Counters, ListItem, Numbering
@@ -35,6 +36,7 @@ _GONE: Final = {
     "all": frozenset[str](),
 }
 _FILLING: Final = frozenset({"note", "picture", "textbox", "list_number"})
+_MEMORY: Final = frozenset({"removed", "removed_note", "removed_part", "break"})
 NOWHERE: Final = Place("", -1, -1, 0)
 _BUILT_IN: Final = {
     "NUMBERDEFAULT": (
@@ -108,22 +110,73 @@ class Grid:
     rows: list[tuple[Row, list[GridCell] | None]]
     """The cells are ``None`` for a row that is not in this view."""
     indent: int = 0
-    lost: dict[int, list[Mark]] = field(default_factory=dict)
-    """For each row, what must be remembered about cells that are not in this view."""
+    lost: dict[int, list[tuple[int, list[Mark]]]] = field(default_factory=dict)
+    """For each row, what must be remembered about cells that are not in this view, and how many
+    shown cells stand before it."""
 
     def is_gone(self) -> bool:
         """Return whether no row is in this view."""
         return all(cells is None for _, cells in self.rows)
 
+    def memory(self) -> list[Mark]:
+        """Return everything that must be remembered about what is not in this view."""
+        return [mark for row in self.lost.values() for _, marks in row for mark in marks]
 
-def _remains(items: list[BlockItem], changes: tuple[Change, ...]) -> list[Mark]:
-    """Return marks for content that is not shown. Without changes, it is merely covered."""
-    out = range_marks(items)
+
+def remains(items: list[BlockItem], part: str, changes: tuple[Change, ...]) -> list[Mark]:
+    """Return marks for a whole part, such as a cell or a note, that is not in this view."""
     text = "\n".join(line for line in raw_text(items) if line)
-    if text and changes:
-        out.append(Mark("removed", Text(text, NOWHERE, PLAIN, changes)))
-    elif text:
-        out.append(Mark("hidden", text))
+    return [*range_marks(items), Mark("removed_part", (part, text), changes),
+        *_inner_changes(items, changes)]  # fmt: skip
+
+
+def _row_remains(row: Row) -> list[Mark]:
+    """Return marks for a table row that is not in this view."""
+    out = [mark for cell in row.cells for mark in range_marks(cell.items)]
+    text = "\t".join("\n".join(raw_text(cell.items)) for cell in row.cells)
+    out.append(Mark("removed_part", ("row", text if text.strip() else ""), row.changes))
+    for cell in row.cells:
+        own = _others(cell.changes, row.changes)
+        out.extend(remains(cell.items, "cell", own) if own else ())
+        out.extend(() if own else _inner_changes(cell.items, row.changes))
+    return out
+
+
+def _others(changes: tuple[Change, ...], outer: tuple[Change, ...]) -> tuple[Change, ...]:
+    """Return the changes that say something the ones around them do not."""
+    known = {(change.kind, change.author, change.date) for change in outer}
+    return tuple(c for c in changes if (c.kind, c.author, c.date) not in known)
+
+
+def _inner_changes(items: list[BlockItem], outer: tuple[Change, ...]) -> list[Mark]:
+    """Return marks for the changes and notes inside a part that is not in this view."""
+    out: list[Mark] = []
+    for item in items:
+        if isinstance(item, Table):
+            for row in item.rows:
+                own = _others(row.changes, outer)
+                if own:
+                    out.extend(_row_remains(replace(row, changes=own)))
+                    continue
+                for cell in row.cells:
+                    out.extend(_inner_changes(cell.items, (*outer, *cell.changes)))
+            continue
+        for changes, group in groupby(item.items, lambda i: _others(i.changes, outer)):
+            same = list(group)
+            text = "".join(i.text for i in same if isinstance(i, Text))
+            if text and changes:
+                out.append(Mark("removed", Text(text, NOWHERE, PLAIN, changes)))
+            for mark in same:
+                if isinstance(mark, Text):
+                    continue
+                every = (*mark.changes, *_others(outer, mark.changes))
+                if mark.kind == "note":
+                    out.append(Mark("removed_note", mark.value, every))
+                elif mark.kind == "textbox" and isinstance(mark.value, list):
+                    out.extend(remains(mark.value, "textbox", every))
+        own = _others(item.mark_changes, outer)
+        if own:
+            out.append(Mark("break", None, own))
     return out
 
 
@@ -147,7 +200,7 @@ class View:
     ) -> None:
         self._styles = styles
         self._numbering = numbering
-        self._revisions = revisions
+        self.revisions = revisions
         self._report = report
 
     def counters(self) -> StoryCounters:
@@ -166,7 +219,10 @@ class View:
         for item in items:
             if isinstance(item, Table):
                 grid = self._show_table(item)
-                if waiting is not None and not grid.is_gone():
+                if waiting is not None and grid.is_gone():
+                    waiting.items.extend(grid.memory())
+                    continue
+                if waiting is not None:
                     # A deleted paragraph mark cannot join its text to a table.
                     out.append(waiting)
                     waiting.ghost = waiting.is_empty()
@@ -177,7 +233,7 @@ class View:
             if waiting is not None:
                 line = self._merge(waiting, line)
                 waiting = None
-            if is_gone(item.mark_changes, self._revisions):
+            if is_gone(item.mark_changes, self.revisions):
                 waiting = line
             else:
                 out.append(line)
@@ -201,12 +257,14 @@ class View:
 
     def _show_paragraph(self, item: Paragraph) -> Line:
         direct = item.properties
-        if self._revisions == "original" and item.old_properties is not None:
+        if self.revisions == "original" and item.old_properties is not None:
             direct = item.old_properties
         style = self._styles.get(direct.style) or self._styles.get(self._styles.default_style)
         base = style.paragraph if style else EMPTY
-        gone = self._revisions == "all" and is_gone(item.mark_changes, "final")
+        gone = self.revisions == "all" and is_gone(item.mark_changes, "final")
         items = self._visible(item.items)
+        if item.mark_changes:
+            items.append(Mark("break", None, item.mark_changes))
         return Line(
             items=items,
             properties=replace(direct, style=style.id if style else None)
@@ -225,7 +283,7 @@ class View:
         """Replace text that is not in this view by a mark that remembers it."""
         out: list[Item] = []
         for item in items:
-            if not is_gone(item.changes, self._revisions):
+            if not is_gone(item.changes, self.revisions):
                 if isinstance(item, Mark) and item.kind == "textbox":
                     boxed = item.value if isinstance(item.value, list) else []
                     shown = self.lay_out(boxed, self.counters())  # Each box counts alone.
@@ -236,10 +294,12 @@ class View:
                 out.append(Mark("removed", item))
             elif is_range(item):
                 out.append(item)
+            elif item.kind == "page_break":
+                out.append(Mark("removed", Text("\n", NOWHERE, PLAIN, item.changes)))
             elif item.kind == "note":
                 out.append(Mark("removed_note", item.value, item.changes))
             elif item.kind == "textbox" and isinstance(item.value, list):
-                out.extend(_remains(item.value, item.changes))
+                out.extend(remains(item.value, "textbox", item.changes))
         return out
 
     def _show_table(self, table: Table) -> Grid:
@@ -247,25 +307,26 @@ class View:
         grid = Grid(rows, table.indent)
         open_cells: dict[int, GridCell] = {}
         for row in table.rows:
-            if is_gone(row.changes, self._revisions):
+            if is_gone(row.changes, self.revisions):
+                grid.lost[len(rows)] = [(0, _row_remains(row))]
                 rows.append((row, None))
                 for cell in row.cells:
                     if cell.merge != "continue":
                         open_cells.pop(cell.column, None)
                 continue
             cells: list[GridCell] = []
-            lost: list[Mark] = []
+            lost: list[tuple[int, list[Mark]]] = []
             for cell in row.cells:
-                if is_gone(cell.changes, self._revisions):
-                    lost.extend(_remains(cell.items, cell.changes))
+                if is_gone(cell.changes, self.revisions):
+                    lost.append((len(cells), remains(cell.items, "cell", cell.changes)))
                     if cell.merge != "continue":
                         open_cells.pop(cell.column, None)
                     continue
                 above = open_cells.get(cell.column)
                 if cell.merge == "continue" and above is not None:
                     above.rows += 1
+                    lost.append((len(cells), self._covered(cell.items)))
                     cells.append(GridCell([], cell, 0))
-                    lost.extend(_remains(cell.items, ()))
                     continue
                 shown = GridCell(self._show(cell.items), cell)
                 if cell.merge is None:
@@ -276,6 +337,21 @@ class View:
             rows.append((row, cells))
             grid.lost[len(rows) - 1] = lost
         return grid
+
+    def _covered(self, items: list[BlockItem]) -> list[Mark]:
+        """Return marks for the text of a cell that the cell above it covers."""
+        lines: list[str] = []
+        out = range_marks(items)
+        for item in self._show(items):
+            if isinstance(item, Grid):
+                rows = [row for row, cells in item.rows if cells is not None]
+                lines.extend(raw_text([Table(rows)]))
+                out.extend(item.memory())
+                continue
+            lines.append("".join(i.text for i in item.items if isinstance(i, Text)))
+            out.extend(i for i in item.items if isinstance(i, Mark) and i.kind in _MEMORY)
+        text = "\n".join(line for line in lines if line)
+        return [*out, Mark("hidden", text)] if text else out
 
     def _number(self, shown: list[Shown], counters: StoryCounters) -> None:
         previous: Line | None = None
@@ -291,7 +367,10 @@ class View:
             counters.count(item)
             if previous is not None and not item.properties.new_page:
                 previous.joined = True
-            previous = item if item.mark_hidden and item.has_visible_text() else None
+            else:
+                previous = None
+            begun = previous is not None or item.has_visible_text()
+            previous = item if item.mark_hidden and begun else None
 
 
 class StoryCounters:
@@ -410,5 +489,5 @@ def _built_in_label(name: str, level: int, value: int) -> str:
 
 __all__ = [
     "NOWHERE", "Grid", "GridCell", "Line", "Place", "Revisions", "Shown", "StoryCounters", "View",
-     "is_gone",
+     "is_gone", "remains",
 ]  # fmt: skip

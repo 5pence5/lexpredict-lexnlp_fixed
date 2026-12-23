@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 import pytest
@@ -443,3 +443,337 @@ def test_repetitive_text_stays_fast(sentence: str) -> None:
     start = time.perf_counter()
     compare("1. " + text, "1. " + text + "The Supplier may pay.")
     assert time.perf_counter() - start < 10
+
+
+def test_a_line_break_elsewhere_is_no_change() -> None:
+    old = (
+        "1. Records\n\nThe Supplier shall keep records of all deliveries and shall send\n\n"
+        "a copy of those records to the Customer at the end of every quarter.\n\n2. Price"
+    )
+    new = (
+        "1. Records\n\nThe Supplier shall keep records of all\n\n"
+        "deliveries and shall send a copy of "
+        "those records to the Customer at the end of every quarter.\n\n2. Price"
+    )
+    assert compare(old, new).substantive == ()
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Services Agreement", "Amended and Restated Services Agreement"),
+        ("1. The Supplier shall not interfere.", "1. The Supplier shall not interere."),
+        ("Last updated: 3 May 2023", "Last updated: 9 June 2024"),
+        ("1. The Supplier shall pay.", "1. The Supplier shall pay.\n\n(Signature page follows)"),
+        ("WHEREAS, the Supplier makes bolts.", "A. The Supplier makes bolts."),
+    ],
+)
+def test_tidying_is_no_change(old: str, new: str) -> None:
+    assert compare(HEAD + old, HEAD + new).substantive == ()
+
+
+def test_a_change_repeated_everywhere_is_reported_once() -> None:
+    lines = [f"{n}. The {w} shall reach acme.example daily." for n, w in enumerate("abcd", 1)]
+    old = "\n\n".join(lines)
+    result = compare(old, old.replace("daily", "often"))
+    assert len(result.substantive) == 1
+    assert "3 more places" in result.substantive[0].summary
+
+
+def test_words_with_the_same_meaning_are_listed() -> None:
+    result = compare(
+        "1. The Supplier shall answer no later than ten days after notice.",
+        "1. The Supplier must answer within ten days after notice.",
+    )
+    assert result.substantive == ()
+    assert [c.old_text for c in result.neutral] == ["shall", "no later than"]
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "worse"),
+    [
+        ("The liability of the Supplier is limited to $5.", "$50", "Supplier"),
+        ("The Customer shall pay each invoice within 5 days.", "50 days", "Supplier"),
+        ("The Supplier may terminate on 5 days notice.", "50 days", "Supplier"),
+        ("The Customer shall pay a fee of $5.", "$50", "Customer"),
+    ],
+)
+def test_the_party_that_loses_is_named(old: str, new: str, worse: str) -> None:
+    changed = old.replace("$5", "$50").replace(" 5 days", " 50 days")
+    (change,) = compare(HEAD + "1. " + old, HEAD + "1. " + changed).substantive
+    assert (change.new_value or "").replace(" ", "").startswith(new.replace(" ", ""))
+    assert dict(change.effects)[worse] == "worse"
+
+
+def test_ranking_puts_what_hurts_a_party_first() -> None:
+    old = HEAD + (
+        "1. The Customer shall pay a fee of $500.\n\n2. The Supplier shall insure the goods.\n\n"
+        "3. The Supplier shall keep records of all bolts."
+    )
+    new = old.replace("$500", "$900").replace("shall insure", "may insure")
+    result = compare(old, new)
+    assert result.ranked("Customer")[0].kind in {"amount", "modality"}
+    assert dict(result.ranked("Customer")[0].effects)["Customer"] == "worse"
+    assert to_markdown(result, "Customer").count("orse for Customer") == 2
+
+
+def test_obligation_facts_name_who_is_bound() -> None:
+    result = compare(HEAD + "1. The Supplier shall act.", HEAD + "1. The Supplier may act.")
+    assert result.to_dict()["changes"][0]["effects"] == {"Supplier": "better", "Customer": "worse"}
+
+
+def test_an_item_takes_the_number_of_the_clause_above() -> None:
+    def document(period: str) -> Document:
+        body = f"The Customer shall pay within {period}."
+        text = f"Fees\n{body}"
+        return Document(
+            text,
+            blocks=(
+                Block("a", "clause", 0, len(text), label=Label("1", full="1", value=(1,))),
+                Block("b", "heading", 0, 4, parent="a"),
+                Block("c", "paragraph", 5, len(text), parent="a"),
+            ),
+        )
+
+    (change,) = compare(document("30 days"), document("60 days")).substantive
+    assert change.new_clause is not None
+    assert change.new_clause.label == "1"
+
+
+# Problems found on real pairs of sister contracts
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (
+            "1.1 Fees. The Buyer shall pay the\nSeller within 30 days.\n"
+            "1.2 Tax. The Buyer shall pay\nall taxes.",
+            "1.1 Fees. The Buyer shall pay the Seller within 30 days.\n"
+            "1.2 Tax. The Buyer shall pay all taxes.",
+        ),
+        (
+            "The Parties agree as follows:\nARTICLE 1\nEMPLOYMENT\n1.1 Role. The Company shall "
+            "employ the Executive.",
+            "The Parties agree as follows: ARTICLE 1 EMPLOYMENT\n1.1 Role. The Company shall "
+            "employ the Executive.",
+        ),
+    ],
+)
+def test_line_breaks_change_nothing(old: str, new: str) -> None:
+    assert not compare(old, new).substantive
+    assert not compare(new, old).substantive
+
+
+def test_page_heads_and_contents_numbers_are_no_changes() -> None:
+    filler = "Then more text follows here. " * 30
+    clauses = [f"{n}. The Buyer shall pay fee number {n} on time. {filler}" for n in range(1, 7)]
+    old = "\n".join(clauses)
+    new = "\n".join(
+        f"{c}\nSupply Agreement for Widgets   Page {n}" for n, c in enumerate(clauses, 3)
+    )
+    assert len(compare(old, new).substantive) <= 1  # the first one could be a title
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [("Widget\t50\n", "Widget\t60\n"), ("Total due 500\n", "Total due 600\n")],
+)
+def test_figures_at_the_end_of_a_line_are_kept(old: str, new: str) -> None:
+    filler = "The goods are described in the catalogue that the Seller keeps. " * 12 + "\n"
+    rows = "Bolt\t10\nNut\t12\nPin\t9\nScrew\t14\n"
+    before = rows + "".join(filler + old for _ in range(5))
+    after = rows + "".join(filler + old for _ in range(4)) + filler + new
+    assert compare(before, after).substantive
+
+
+def test_another_edition_of_a_law_is_no_larger_number() -> None:
+    old = "1. The Agent shall comply with the Data Protection Act 1998 at all times."
+    [change] = compare(old, old.replace("1998", "2018")).substantive
+    assert (change.kind, change.rule) == ("law", "law.year")
+    assert change.old_value == "Data Protection Act 1998"
+
+
+def test_a_replaced_party_is_one_change() -> None:
+    old = "1. Notices go to the Seller.\n\nACME LIMITED\n10 High Street"
+    new = "1. Notices go to the Seller.\n\nZENITH INC\n20 Low Road"
+    rules = [c.rule for c in compare(old, new).substantive]
+    assert rules == ["party.entity", "line.replaced"]
+
+
+def test_a_new_party_in_the_signature_block_is_reported() -> None:
+    old = "1. The Fund shall pay.\n\nSigned for and on behalf of\n\nACME LIMITED"
+    [change] = compare(old, old + "\n\nBOLT HOLDINGS LIMITED").substantive
+    assert change.new_text == "BOLT HOLDINGS LIMITED"
+
+
+def test_wider_use_is_not_the_same_meaning() -> None:
+    old = "1. The Licensee may use the images for non-commercial purposes only."
+    assert compare(old, old.replace("non-", "commercial or non-")).substantive
+
+
+def test_text_on_the_same_subject_has_not_moved() -> None:
+    old = "1. The Manager owns all rights in the project and in every work.\n2. Fees are due."
+    new = (
+        "1. Fees are due.\n2. The parties agree jointly on all use of the project rights and work."
+    )
+    assert not [
+        c for c in compare(old, new).neutral if c.kind == "moved" and "Manager" in c.old_text
+    ]
+
+
+def test_a_contract_on_one_line_is_split() -> None:
+    clauses = [
+        f"{n}. Payment. The Buyer shall pay the Seller fee {n} within {n + 20} days of the invoice."
+        for n in range(1, 60)
+    ]
+    old = " ".join(clauses)
+    new = "\n".join(clauses).replace("within 45 days", "within 90 days")
+    for a, b in ((old, new), (new, old)):
+        [change] = compare(a, b).substantive
+        assert change.kind == "duration"
+
+
+# Problems found in the second run on real pairs
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (
+            "1. The Tenant shall give prompt notice of any change to the depot.",
+            "1. The Tenant shall not change the depot without the Owner's consent.",
+        ),
+        (
+            "1. The images may be used for teaching, charitable or other non-commercial use.",
+            "1. The images may be used for teaching or charitable use, whether commercial or not.",
+        ),
+    ],
+)
+def test_small_words_in_a_rewritten_sentence_are_not_called_harmless(old: str, new: str) -> None:
+    result = compare(old, new)
+    assert result.substantive
+    assert not result.neutral
+
+
+def test_another_clause_under_the_same_letter_is_a_replacement() -> None:
+    old = (
+        "3. The Company represents that:\n(j) Title. The Company owns its assets.\n"
+        "(k) No Filing Needed. No filing with any authority is needed for this sale.\n"
+        "(l) Taxes. All taxes are paid."
+    )
+    new = old.replace(
+        "No Filing Needed. No filing with any authority is needed for this sale.",
+        "Breach of Warranty. The Company shall pay for any loss from a breach of warranty.",
+    )
+    result = compare(old, new)
+    assert len(result.substantive) == 1
+    assert "Breach of Warranty" in result.substantive[0].new_text
+    assert not result.neutral
+
+
+def test_a_company_on_the_cover_page_is_no_heading() -> None:
+    old = "LICENCE\n\nAlder Ltd\n\nDated 1 May 2020\n1. The licensee pays."
+    [change] = compare(old, old.replace("Alder", "Birch")).substantive
+    assert change.rule == "party.entity"
+
+
+def test_a_new_name_with_a_new_definition_is_substantive() -> None:
+    old = (
+        '1. "Agent B Share" means 40% of the fees.\n'
+        "2. The Agent B Share is paid monthly. The Agent B Share is final."
+    )
+    new = old.replace("Agent B Share", "Balance Share").replace("40% of the fees", "the rest")
+    assert "term.redefined" in {c.rule for c in compare(old, new).substantive}
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Call the Seller on +44 20 7946 0123.", "Call the Seller on +44 20 7946 0999."),
+        ("The goods have certificate No. 48213.", "The goods have certificate No. 59111."),
+        ("The Company issues Series X-B-3 Notes.", "The Company issues Series B-3 Notes."),
+        ("Notices go to 12 High Street.", "Notices go to 98 High Street."),
+        ("The area starts at 57\u00b027'00.0\"N.", "The area starts at 57\u00b028'00.0\"N."),
+    ],
+)
+def test_names_made_of_figures_are_not_quantities(old: str, new: str) -> None:
+    [change] = compare(f"1. {old}", f"1. {new}").substantive
+    assert (change.kind, change.direction) == ("identifier", "changed")
+
+
+def test_a_point_added_to_a_map_is_reported() -> None:
+    old = "SCHEDULE 1\n\n(1) 57\u00b027'00.0\"N 2\u00b004'00.0\"E"
+    [change] = compare(old, old + "\n\n(2) 57\u00b029'00.0\"N 2\u00b009'00.0\"E").substantive
+    assert "57\u00b029'" in change.new_text
+
+
+def test_page_marks_inside_a_line_are_ignored() -> None:
+    parts = ["The Buyer pays", "the Seller on", "the first day of", "each month and", "in cash"]
+    marks = " ".join(f"{p} Page {n} of 38" for n, p in enumerate(parts, 2))
+    assert not compare(f"1. {' '.join(parts)}.", f"1. {marks}.").changes
+
+
+def test_a_heading_that_joined_its_clause_is_not_listed() -> None:
+    body = "The Seller gives the Buyer the right to use the software at one site."
+    for old, new in (
+        (f"1. License. {body}", f"1. License {body}"),
+        (f"1. License {body}", f"1. License. {body}"),
+    ):
+        assert not [c for c in compare(old, new).changes if c.rule == "layout.heading"]
+
+
+def test_no_harmless_difference_shows_the_same_text_twice() -> None:
+    old = "1. Fees are due.\n2. Section 1 applies to taxes.\n3. Section 2 applies to costs."
+    result = compare(old, old.replace("Section 2", "Section\u00a02"))
+    assert not [c for c in result.changes if c.old_text.split() == c.new_text.split()]
+
+
+def test_a_heading_on_a_line_before_its_clause_is_not_listed() -> None:
+    body = "The Seller gives the Buyer the right to use the software at one site."
+    old = f"1. Fees. The fees are due each month.\n2. License. {body}"
+    new = f"1. Fees. The fees are due each month.\nLicense\n2. {body}"
+    assert not [c for c in compare(old, new).changes if c.rule == "layout.heading"]
+
+
+@dataclass(frozen=True)
+class _Same:
+    old: int
+    new: int
+    length: int
+
+
+def test_words_known_to_be_the_same_are_not_reported() -> None:
+    kept = "The fees of tier 1 apply to all goods. "
+    old = f"1. {kept}{kept}The Buyer pays."
+    new = f"1. {kept}The Buyer pays."
+    # The first sentence is the one that went.
+    start = 3 + len(kept)
+    same = [_Same(0, 0, 3), _Same(start, 3, len(old) - start)]
+    [change] = compare(old, new, same=same).changes
+    assert change.old is not None
+    assert (change.old.start, change.old.end) == (3, start - 2)
+
+
+def test_same_text_that_is_not_the_same_is_refused() -> None:
+    with pytest.raises(ValueError, match="differ"):
+        compare("1. The Buyer pays.", "1. The Seller pays.", same=[_Same(0, 0, 10)])
+
+
+def test_known_words_do_not_hide_a_reference_that_leads_elsewhere() -> None:
+    old = "1. Fees are due.\n2. Taxes are due.\n3. Section 1 applies to the Buyer at all times."
+    new = "1. Taxes are due.\n2. Section 1 applies to the Buyer at all times."
+    tail = "Section 1 applies to the Buyer at all times."
+    same = [_Same(old.index(tail), new.index(tail), len(tail)), _Same(old.index("Taxes"), 3, 14)]
+    assert "reference" in {c.kind for c in compare(old, new, same=same).substantive}
+
+
+def test_long_lists_of_harmless_differences_are_folded() -> None:
+    things = ("rent", "tax", "gas", "water", "repairs", "parking", "insurance", "heat", "waste")
+    old, new = (
+        "\n".join(
+            f"{n}. The Tenant pays for {what} each month." for n, what in enumerate(things, at)
+        )
+        for at in (1, 2)
+    )
+    assert "<summary>Renumbered (9)</summary>" in to_html(compare(old, new))

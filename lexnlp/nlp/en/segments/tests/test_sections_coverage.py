@@ -39,8 +39,8 @@ class TestGetDocumentSectionsWithTitles:
             assert section.title
             assert section.start < section.end
             assert text[section.title_start : section.title_end] == section.title
-        assert sections[0].title == "SECTION 1."
-        assert sections[1].title == "SECTION 2."
+        assert sections[0].title == "SECTION 1"
+        assert sections[1].title == "SECTION 2"
         assert sections[0].start == 0
         # return_text=False so section bodies are not stored
         assert sections[0].text == ""

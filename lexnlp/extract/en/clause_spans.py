@@ -54,7 +54,7 @@ def marker_class(marker: str) -> str:
     return f"({kind.upper() if body.isupper() else kind})"
 
 
-def is_sentence_end(text: str, dot: int) -> bool:
+def is_sentence_end(text: str, dot: int, abbreviation: re.Pattern = RE_ABBREVIATION_END) -> bool:
     """:return: whether the full stop at ``dot`` closes a sentence rather than an abbreviation or a number"""
     after = dot + 1
     while after < len(text) and text[after] in "\"”’')":
@@ -63,7 +63,7 @@ def is_sentence_end(text: str, dot: int) -> bool:
         return True
     if not text[after].isspace():
         return False
-    if RE_ABBREVIATION_END.search(text[max(0, dot - 12) : dot + 1]):
+    if abbreviation.search(text[max(0, dot - 12) : dot + 1]):
         # "... laws of the U.S. The Buyer" stays ambiguous; a new paragraph does not
         return bool(RE_BLANK_LINE.match(text, after))
     resume = after
@@ -72,7 +72,9 @@ def is_sentence_end(text: str, dot: int) -> bool:
     return resume >= len(text) or bool(RE_SENTENCE_RESUMES.match(text, resume))
 
 
-def iter_breaks(text: str, start: int, end: int) -> Generator[tuple[int, str]]:
+def iter_breaks(
+    text: str, start: int, end: int, abbreviation: re.Pattern = RE_ABBREVIATION_END
+) -> Generator[tuple[int, str]]:
     """
     Yield the places outside any brackets where a clause which starts at ``start`` may end.
 
@@ -89,7 +91,7 @@ def iter_breaks(text: str, start: int, end: int) -> Generator[tuple[int, str]]:
         elif char in ")]":
             # "(a)" and "a)" open nothing, but a lone ")" closes the bracket around the clause
             if depth == 0:
-                if not re.match(r"(?:^|\s)\(?\w{1,3}$", text[max(start - 1, pos - 4) : pos]):
+                if not re.search(r"(?:^|\s)\(?\w{1,3}$", text[max(start - 1, pos - 4) : pos]):
                     yield pos, ")"
                     return
             else:
@@ -105,7 +107,7 @@ def iter_breaks(text: str, start: int, end: int) -> Generator[tuple[int, str]]:
             # not "1,000" and "9:30"
             if not (text[pos - 1 : pos].isdigit() and text[pos + 1 : pos + 2].isdigit()):
                 yield pos, char
-        elif char == "." and depth == 0 and is_sentence_end(text, pos):
+        elif char == "." and depth == 0 and is_sentence_end(text, pos, abbreviation):
             yield pos, "."
             return
         pos += 1

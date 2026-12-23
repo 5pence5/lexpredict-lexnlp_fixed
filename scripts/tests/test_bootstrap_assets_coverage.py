@@ -454,7 +454,7 @@ class TestBootstrapContractModel:
         legacy_path.write_bytes(b"legacy-artifact")
         monkeypatch.setattr(catalog, "CATALOG", tmp_path / "catalog")
         monkeypatch.setattr(catalog, "get_path_from_catalog", lambda tag: legacy_path)
-        monkeypatch.setattr("cloudpickle.load", lambda handle: sentinel)
+        monkeypatch.setattr("lexnlp.ml.doc2vec.load_pickle", lambda handle: sentinel)
         monkeypatch.setattr(
             "lexnlp.extract.en.contracts.predictors.ProbabilityPredictorIsContract",
             _StubIsContractPredictor,

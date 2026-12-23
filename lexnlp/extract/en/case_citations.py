@@ -63,9 +63,11 @@ MAX_OPINION_PAGES = 150
 MAX_PARALLELS = 20
 MAX_PARENTHETICAL = 5000
 
-# Whitespace, or where it is missing before a date: "(6th Cir.2003)", which eyecite reads as no date at all
-_WHITESPACE_RE = re.compile(
-    r"\s+|(?<=[A-Za-z]\.)(?=(?:(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]{0,6}\.? ?\d{1,2}, ?)?"
+# Whitespace other than a single space, which stays as it is
+_WHITESPACE_RE = re.compile(r" \s+|[^\S ]\s*")
+# Where a space is missing before a date: "(6th Cir.2003)", which eyecite reads as no date at all
+_MISSING_SPACE_RE = re.compile(
+    r"\.(?<=[A-Za-z]\.)(?=(?:(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]{0,6}\.? ?\d{1,2}, ?)?"
     r"(?:1[6-9]|20)\d\d[)\]])"
 )
 _NUMBER_RANGE_DASH_RE = re.compile(r"(?<=\d)[‐‑–—](?=\d)")
@@ -142,13 +144,17 @@ class NormalizedText:
         parts, self._starts, self._shifts = [], [0], [0]
         position = length = 0
         line_start = 0
-        for space in _WHITESPACE_RE.finditer(source):
-            parts.append(source[position : space.start()])
-            length += space.start() - position
-            position = space.end()
+        gaps = [(match.start(), match.end()) for match in _WHITESPACE_RE.finditer(source)]
+        if missing := [(match.end(), match.end()) for match in _MISSING_SPACE_RE.finditer(source)]:
+            gaps = sorted(gaps + missing)
+        for start, end in gaps:
+            parts.append(source[position:start])
+            length += start - position
+            position = end
             replacement = " "
-            if "\n" in space.group() or "\r" in space.group():
-                if self._ends_paragraph(source, line_start, space):
+            space = source[start:end]
+            if "\n" in space or "\r" in space:
+                if self._ends_paragraph(source, line_start, start, end):
                     replacement = "\n"
                 line_start = position
             parts.append(replacement)
@@ -161,17 +167,17 @@ class NormalizedText:
         self.text = _NUMBER_RANGE_DASH_RE.sub("-", "".join(parts))
 
     @staticmethod
-    def _ends_paragraph(source: str, line_start: int, space: re.Match) -> bool:
-        if space.group().count("\n") > 1:
+    def _ends_paragraph(source: str, line_start: int, start: int, end: int) -> bool:
+        if source.count("\n", start, end) > 1:
             return True
-        line_end = source[max(line_start, space.start() - 12) : space.start()]
-        next_character = source[space.end() : space.end() + 1]
+        line_end = source[max(line_start, start - 12) : start]
+        next_character = source[end : end + 1]
         if next_character.islower() or next_character.isdigit() or next_character in "([§&":
             return False
         if _OPEN_LINE_END_RE.search(line_end):
             return False
         # a short line is a heading, or the last one of its paragraph
-        return space.start() - line_start < 40 or _SENTENCE_END_RE.search(line_end) is not None
+        return start - line_start < 40 or _SENTENCE_END_RE.search(line_end) is not None
 
     def to_source(self, start: int, end: int) -> tuple[int, int]:
         """Get the coordinates in the source, without whitespace at the ends."""
@@ -243,7 +249,7 @@ def get_case_citation_list(text: str, kinds: Iterable[str] | None = None) -> lis
     if not EYECITE_INSTALLED:
         raise ImportError("Case citations need eyecite: pip install lexnlp[citations]")
     normalized = NormalizedText(text)
-    found = eyecite_engine.find_citations(normalized.text)
+    found = eyecite_engine.find_citations(normalized.text, sections=False)
     # overlapping citations are listed by where their case name starts, which isn't the order they are read in
     found.sort(key=lambda citation: (citation.span()[0], citation.span()[1]))
     for citation in found:

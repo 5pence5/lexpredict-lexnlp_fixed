@@ -49,7 +49,9 @@ _STOP = (
 )  # fmt: skip
 
 
+BODIES = lx.word_set("commission service fund network office programme program register")
 _ACTIVE = lx.ACTION_VERBS - {"provide", "require", "set", "act", "commence", "terminate"}
+_ROLE = re.compile(r"(?:[^aeiou]or|er|ee|ant|ist)s?$")
 
 
 class People:
@@ -119,6 +121,44 @@ class People:
             ):
                 seen[t.low] += 1
         self.names = set(seen)
+        self.roles = self._roles()
+        self.bodies = self._bodies()
+
+    def _roles(self) -> set[str]:
+        """Return small-letter roles this text gives duties to, such as "the crofter"."""
+        toks = self.toks
+        seen: Counter[str] = Counter()
+        acts: set[str] = set()
+        for i in range(1, len(toks) - 3):
+            t = toks[i]
+            if (
+                toks[i + 1].low in ("shall", "must", "may")
+                and toks[i - 1].low in ("the", "a", "any", "every", "each")
+                and t.low not in lx.THING_NOUNS
+                and _ROLE.search(t.low)
+            ):
+                verb = toks[i + 2 + (toks[i + 2].low == "not")].low
+                seen[t.low] += verb not in lx.BE_FORMS
+                acts |= {t.low} if verb in _ACTIVE else set()
+        return {w for w, n in seen.items() if n > 1 and w in acts}
+
+    def _bodies(self) -> set[str]:
+        """Return words for things that this text uses for a body: "the Commission will issue"."""
+        toks = self.toks
+        found: set[str] = set()
+        for i in range(1, len(toks) - 3):
+            if (
+                toks[i].low in BODIES
+                and toks[i].cap
+                and toks[i - 1].low == "the"
+                and toks[i + 1].low in ("shall", "must", "may", "will", "agrees", "undertakes")
+            ):
+                k = i + 2 + (toks[i + 2].low == "not")
+                while k < len(toks) - 1 and is_adverb(toks[k]):
+                    k += 1
+                if toks[i + 1].low not in lx.MODALS or toks[k].low in _ACTIVE | {"close", "issue"}:
+                    found.add(toks[i].low)
+        return found
 
     def _modifier(self, i: int) -> bool:
         """Return whether the name follows an article, as in "the Closing"."""
@@ -139,15 +179,15 @@ class People:
         if t.low.endswith("'s"):
             return t.low in self.names
         low = t.low.rstrip("'")
-        if low in lx.PERSON_NOUNS or self.is_name(i):
+        if low in lx.PERSON_NOUNS or low in self.roles or self.is_name(i):
             return True
+        if low in self.bodies and t.cap:
+            return True
+        if i and (self.toks[i - 1].low, low) in (("this", "office"), ("air", "force")):
+            return True  # "this office may reevaluate its decision"
         if low in lx.THING_NOUNS or low in _STOP:
             return False
-        return (
-            t.cap
-            and re.search(r"(?:[^aeiou]or|er|ee|ant|ist)s?$", low) is not None
-            and len(low) > 4
-        )
+        return t.cap and _ROLE.search(low) is not None and len(low) > 4
 
     def _blank(self, i: int, b: int) -> int | None:
         """Return the end of a template's blank for a name, as in "[Local authority's name]"."""
@@ -210,12 +250,16 @@ class People:
                 and w.low in lx.PUBLIC_BODIES
                 and k + 2 < b
                 and self.toks[k + 1].low == "of"
-                and self.toks[k + 2].cap
-            ):  # "the State of New York"
-                e = k + 3
-                while e < b and self.toks[e].cap and self.toks[e].word:
+                and (self.toks[k + 2].cap or self.toks[k + 2].low == "the")
+            ):  # "the State of New York", "the Government of the Republic of Chad"
+                e = k + 2 + (self.toks[k + 2].low == "the")
+                first = e
+                while e < b and self.toks[e].word and self.toks[e].cap:
                     e += 1
-                return e
+                    if e + 1 < b and self.toks[e].low == "of" and self.toks[e + 1].cap:
+                        e += 1
+                if e > first:
+                    return e
             if not w.word:
                 if (
                     w.text == "."

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Tokens, noise, sentences and list labels, all with offsets into the source."""
 
 from __future__ import annotations
@@ -12,8 +13,8 @@ from . import lexicon as lx
 _TOKEN = re.compile(
     r"\d+(?:[.,]\d+)*"  # 5.2, 1,000.00
     r"|[A-Za-z](?:\.[A-Za-z])+\b\.?"  # U.S., e.g.
-    r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com  # noqa: RUF001
-    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*)?"  # words, 's  # noqa: RUF001
+    r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com
+    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*|\(e?s\)|\[e?s\])?"  # words, 's, (s)
     r"|\w+|[^\w\s[\]]"  # square brackets only mark a template's choices and blanks
 )
 # Page furniture left behind by filings: footers and lone page numbers.
@@ -24,13 +25,17 @@ _NOISE = re.compile(
     re.M,
 )
 _LABEL = re.compile(
-    r"\((?:[a-z]{1,2}|[ivx]{1,6}|[A-Z]|\d{1,2})\)|(?<![\w(.])(?:[a-zA-Z]|[ivx]{1,5}|\d{1,2})\)"
+    r"\((?:[a-z]{1,2}|[ivx]{1,6}|[IVX]{1,6}|[A-Z]|\d{1,2})\)|(?<![\w(.])(?:[a-zA-Z]|[ivx]{1,5}|\d{1,2})\)"
 )
 # Labels with no bracket. These count only at the start of a line or right after ":" or ";".
 _BARE_LABEL = re.compile(
     r"(?:(?<=\n)[ \t]{0,40}|(?:(?<=[:;])|(?<=:-)|(?<=[;,] and)|(?<=[;,] or))\s{0,9})"
-    r"(\d{1,2}(?:\.\d{1,2}){2,3}|[a-zA-Z]\.|[•●▪◦])(?=\s)"
+    r"(\d{1,2}(?:\.\d{1,2}){2,3}\.?|(?:[a-zA-Z]|[IVX]{2,4})\.)(?=\s)"
+    r"|([•●▪◦])(?=\s)"
 )
+_SHORT = re.compile(r"(\w+?)(n't|'ll|'re|'ve)")
+_EITHER = {"is/are": "are", "has/have": "have", "his/her": "his", "he/she": "he"}
+_FULL = {"n't": "not", "'ll": "will", "'re": "are", "'ve": "have"}
 _CITES = frozenset(
     [
         "section",
@@ -75,7 +80,7 @@ class Token:
     @property
     def word(self) -> bool:
         """Whether this is a word or number."""
-        return self.text[0].isalnum() and self.label is None
+        return (self.text[0].isalnum() or self.text[1:2].isalpha()) and self.label is None
 
     @property
     def cap(self) -> bool:
@@ -87,7 +92,7 @@ def tokenize(text: str) -> list[Token]:
     """Split a text into tokens, leaving out page furniture."""
     dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
-    bare = {m.start(1): m.end(1) for m in _BARE_LABEL.finditer(text)}
+    bare = {m.start(m.lastindex or 0): m.end() for m in _BARE_LABEL.finditer(text)}
     out: list[Token] = []
     pos, last, d = 0, 0, 0
     while m := _TOKEN.search(text, pos):
@@ -105,7 +110,15 @@ def tokenize(text: str) -> list[Token]:
             e = bare[s]
             label = text[s:e].rstrip(".")
         tok = text[s:e]
-        out.append(Token(s, e, tok, tok.lower().replace("’", "'"), text[last:s], label))  # noqa: RUF001
+        low = tok.lower().replace("’", "'")
+        low = _EITHER.get(low, re.sub(r"[(\[]e?s[)\]]$", "", low))
+        if label is None and (short := _SHORT.fullmatch(low)):  # "we'll", "won't"
+            cut = s + short.end(1)
+            first = {"wo": "will", "sha": "shall", "ca": "can"}.get(short[1], short[1])
+            out.append(Token(s, cut, text[s:cut], first, text[last:s]))
+            out.append(Token(cut, e, text[cut:e], _FULL[short[2]], ""))
+        else:
+            out.append(Token(s, e, tok, low, text[last:s], label))
         pos = last = e
     return out
 
@@ -115,7 +128,7 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
     if s and (text[s - 1].isalnum() or text[s - 1] == ")"):
         return True
     if re.match(
-        r"\([a-z]+\)\s+(?:above|below|hereof|of (?:this|the|such) (?:section|clause|paragraph))\b",
+        r"\(?[a-z]+\)\s+(?:above|below|hereof|of (?:this|the|such) (?:section|clause|paragraph))\b",
         text[s : s + 40],
         re.I,
     ):
@@ -159,7 +172,9 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
                 open_list = bool(t.label)
                 continue
         if ends_sentence(toks, i):
-            cut = not (t.label and open_list)
+            cut = not (t.label and open_list) or _outer(toks, cuts[-1], i)
+        elif open_list and p.text != ":" and _outer(toks, cuts[-1], i):
+            cut = True
         elif "\n" in t.gap and t.gap.count("\n") >= 2:
             starts = t.cap or t.label is not None or t.text[0].isdigit()
             ends = p.text in ".:;" or (p.word and p.cap)
@@ -173,6 +188,22 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
             open_list = False
     cuts.append(len(toks))
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
+
+
+def _outer(toks: list[Token], a: int, i: int) -> bool:
+    """Return whether the next clause starts at ``i``, after a list: "22.2 The Buyer", "D. The"."""
+    t = toks[i]
+    if "\n" not in t.gap or i + 1 >= len(toks) or not toks[i + 1].cap:
+        return False
+    if t.label is None:
+        return re.fullmatch(r"\d{1,2}\.\d{1,2}", t.text) is not None
+    if not t.text[0].isupper() or not t.text.endswith("."):
+        return False
+    first = toks[a].label
+    return t.label != "A" and (
+        (first is not None and first.isupper())
+        or not any(q.label and q.label.isupper() for q in toks[a:i])
+    )
 
 
 def _is_title(toks: list[Token], a: int, i: int) -> bool:
