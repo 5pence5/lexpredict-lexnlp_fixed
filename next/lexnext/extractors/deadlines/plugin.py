@@ -18,7 +18,7 @@ from lexnext import (
     TextView,
 )
 
-from .contract import read_contract_time
+from .contract import ContractTime, read_contract_time
 from .events import EventType, Role, event_type, role_of
 from .scan import Limit, Link, Relation, TimeScan, scan
 from .timeline import duration
@@ -26,6 +26,7 @@ from .timeline import duration
 # Every result contains one of these.
 _TRIGGERS = frozenset(
     [
+        "minute",
         "hour",
         "day",
         "week",
@@ -116,6 +117,8 @@ class RecurrenceValue:
 
     interval: int
     unit: Literal["hour", "day", "week", "month", "quarter", "year"]
+    times: int = 1
+    """How often in each interval: 2 for "twice a year"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,6 +129,8 @@ class BusinessDayValue:
     """Built-in calendars that must all be open."""
     unknown_places: tuple[str, ...] = ()
     """Places it names that have no built-in calendar."""
+    weekend: tuple[int, ...] = (5, 6)
+    """Weekdays that are never business days. Monday is 0."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +139,8 @@ class RollValue:
 
     roll: Literal["next", "previous", "modified_next"]
     scope: Literal["payment", "notice", "any"]
+    subject: str | None = None
+    """The one date the clause is about. ``None`` for any due date."""
 
 
 class TimeExtractor:
@@ -158,12 +165,15 @@ class TimeExtractor:
         nested=True,
     )
 
-    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
+    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Return everything about time in the text."""
         text = view.text
-        found = scan(text)
-        yield from self._facts(text, found)
+        found = scan(text, day_first=_day_first(context.locale))
+        contract = read_contract_time(text, found.dates, found.periods)
+        yield from self._facts(contract, found)
         for item in found.periods:
+            if contract.in_roll(item.quantity.start):
+                continue  # "it is due on the first Business Day before that day"
             quantity = item.quantity
             value: DurationValue | RangeValue | None = duration(quantity)
             low = duration(quantity, quantity.low) if quantity.low is not None else None
@@ -174,6 +184,10 @@ class TimeExtractor:
                 attributes["calendar_days"] = True
             if quantity.conflict is not None:
                 attributes["words_say"] = str(quantity.conflict)
+            if quantity.clear:
+                attributes["clear_days"] = True
+            if quantity.mixed:
+                attributes["mixed_units"] = True  # "1 month and 10 days" has no single count
             yield Candidate(
                 kind="duration",
                 start=quantity.start,
@@ -189,8 +203,7 @@ class TimeExtractor:
         for cue in found.cues:
             yield _deadline(text, cue.start, cue.end, cue.link, None, None)
 
-    def _facts(self, text: str, found: TimeScan) -> Iterator[Candidate]:
-        contract = read_contract_time(text, found.dates)
+    def _facts(self, contract: ContractTime, found: TimeScan) -> Iterator[Candidate]:
         effective = {
             d.date_start for d in contract.defined_dates if d.term.lower() == "effective date"
         }
@@ -208,7 +221,7 @@ class TimeExtractor:
                 kind="recurrence",
                 start=repeat.start,
                 end=repeat.end,
-                value=RecurrenceValue(repeat.interval, repeat.unit),  # type: ignore[arg-type]
+                value=RecurrenceValue(repeat.interval, repeat.unit, repeat.times),  # type: ignore[arg-type]
                 rule_id="recurring",
             )
         for definition in contract.business_days:
@@ -216,7 +229,9 @@ class TimeExtractor:
                 kind="calendar.business_day",
                 start=definition.start,
                 end=definition.end,
-                value=BusinessDayValue(definition.calendars, definition.unknown_places),
+                value=BusinessDayValue(
+                    definition.calendars, definition.unknown_places, definition.weekend
+                ),
                 rule_id="definition",
             )
         for rule in contract.rolls:
@@ -224,9 +239,15 @@ class TimeExtractor:
                 kind="calendar.roll",
                 start=rule.start,
                 end=rule.end,
-                value=RollValue(rule.roll, rule.scope),
+                value=RollValue(rule.roll, rule.scope, rule.subject),
                 rule_id="roll",
             )
+
+
+def _day_first(locale: str) -> bool:
+    """Return whether 03/04/2020 is 3 April there. Plain "en" is read as American."""
+    region = locale.replace("_", "-").upper().split("-")[1:]
+    return bool(region) and region[-1] not in ("US", "PH", "CA")
 
 
 def _deadline(
@@ -245,9 +266,8 @@ def _deadline(
         event = event_type(" ".join(text[slice(*link.trigger)].split()))
         if link.trigger[0] >= start:
             outer = (start, max(end, link.trigger[1]))
-    role = role_of(
-        link.relation, link.limit, text[max(0, start - 200) : start], text[end : end + 200]
-    )
+    trigger_end = link.trigger[1] if link.trigger else 0
+    role = role_of(text, (start, end), trigger_end, link.relation, link.limit)
     return Candidate(
         kind="deadline",
         start=outer[0],

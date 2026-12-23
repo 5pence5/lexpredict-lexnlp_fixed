@@ -40,6 +40,9 @@ _ONE_DAY = timedelta(days=1)
 _MAX_CLOSED_RUN = 366  # Longer closed runs mean a broken calendar, not a long holiday.
 
 
+_MAX_COUNT = 10_000
+
+
 def _no_holidays(_year: int) -> _Entries:
     return []
 
@@ -65,6 +68,8 @@ class BusinessCalendar:
     description: str
     weekend: frozenset[int] = SATURDAY_SUNDAY
     _rule: _Rule = field(default=_no_holidays, repr=False)
+    known: tuple[int, int] | None = None
+    """First and last year for which the holidays are known. ``None`` when there is no limit."""
     _cache: dict[int, dict[date, str]] = field(
         default_factory=dict, init=False, repr=False, compare=False
     )
@@ -117,6 +122,8 @@ class BusinessCalendar:
 
         ``n == 0`` returns ``d`` unchanged, even when it is not a business day.
         """
+        if abs(n) > _MAX_COUNT:
+            raise ValueError(f"cannot count more than {_MAX_COUNT} business days")
         d = _plain_date(d)
         step = _ONE_DAY if n > 0 else -_ONE_DAY
         for _ in range(abs(n)):
@@ -178,7 +185,15 @@ def joint(*calendars: BusinessCalendar) -> BusinessCalendar:
         + "; ".join(calendar.description for calendar in calendars),
         weekend=frozenset[int]().union(*(calendar.weekend for calendar in calendars)),
         _rule=rule,
+        known=_shared_years(calendars),
     )
+
+
+def _shared_years(calendars: Iterable[BusinessCalendar]) -> tuple[int, int] | None:
+    limits = [calendar.known for calendar in calendars if calendar.known is not None]
+    if not limits:
+        return None
+    return max(first for first, _ in limits), min(last for _, last in limits)
 
 
 def from_dates(
@@ -193,7 +208,11 @@ def from_dates(
     for day, name in named:
         by_year.setdefault(day.year, []).append((_plain_date(day), name))
     return BusinessCalendar(
-        code, f"User-supplied holidays ({code})", frozenset(weekend), lambda y: by_year.get(y, [])
+        code,
+        f"User-supplied holidays ({code})",
+        frozenset(weekend),
+        lambda y: by_year.get(y, []),
+        (min(by_year), max(by_year)) if by_year else None,
     )
 
 
@@ -534,8 +553,11 @@ def _canada_ontario(year: int) -> _Entries:
     return _with_substitutes(entries)
 
 
+_CHECKED_YEARS = (1995, 2040)
 _BUILT_IN: dict[str, BusinessCalendar] = {
-    code: BusinessCalendar(code, description, SATURDAY_SUNDAY, rule)
+    code: BusinessCalendar(
+        code, description, SATURDAY_SUNDAY, rule, None if rule is _no_holidays else _CHECKED_YEARS
+    )
     for code, description, rule in (
         ("WEEKENDS", "Saturdays and Sundays only", _no_holidays),
         ("US-FEDERAL", "United States federal holidays (5 U.S.C. 6103)", _us_federal),

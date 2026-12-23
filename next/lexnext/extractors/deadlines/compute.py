@@ -106,7 +106,10 @@ def count_from(
     if isinstance(event, datetime):
         event = event.date()
         assumptions.append("the time of day of the event was ignored")
-    count = _whole(period.count, unit)
+    amount = period.count
+    if unit in ("quarter", "year") and amount != amount.to_integral_value():
+        amount, unit = amount * _MONTHS[unit], "month"  # two and a half years are 30 months
+    count = _whole(amount, unit)
     if period.business:
         if unit != "day":
             raise ValueError("only days can be business days")
@@ -136,4 +139,16 @@ def count_from(
         result = moved
     elif roll is None and not period.business and not used.is_business_day(result):
         assumptions.append(f"{result.isoformat()} is not a business day, and no rule moves it")
+    if period.business or roll is not None:
+        assumptions.extend(unknown_years(used, event, result))
     return DueDate(result, tuple(steps), tuple(assumptions))
+
+
+def unknown_years(calendar: BusinessCalendar, *days: date) -> tuple[str, ...]:
+    """Return a note when a day lies outside the years whose holidays are known."""
+    if calendar.known is None:
+        return ()
+    first, last = calendar.known
+    if all(first <= day.year <= last for day in days):
+        return ()
+    return (f"the holidays of {calendar.code} are only known for {first} to {last}",)

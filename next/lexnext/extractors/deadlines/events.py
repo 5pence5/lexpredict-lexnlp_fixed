@@ -69,36 +69,60 @@ def event_type(text: str) -> EventType:
     return "earlier_reference" if _REFERENCE.match(" ".join(text.split())) else "other"
 
 
-_CURE: Final = re.compile(
-    r"\b(?:cur(?:e|es|ed|ing)|remed(?:y|ied|ies)|rectif\w+|correct(?:s|ed)?)\b", re.IGNORECASE
+_FIX: Final = r"(?:un)?(?:cur(?:e|es|ed|ing)|remed(?:y|ied|ies)|rectif\w+|correct(?:s|ed)?)"
+_CURE: Final = re.compile(rf"\b{_FIX}\b", re.IGNORECASE)
+_TO_CURE: Final = re.compile(
+    rf"\W*(?:(?:with)?in\s+which\s+)?(?:to\s+)?(?:\w+ly\s+)?{_FIX}\b", re.IGNORECASE
 )
 _NOTIFY: Final = re.compile(r"\b(?:notice|notif\w+)\b", re.IGNORECASE)
+_GIVES_NOTICE: Final = re.compile(
+    r"\W*(?:s\s+)?(?:(?:advance|prior|written|in|the|other|party|a|or|more|days)\s+){0,5}(?:notice|notification)\b",
+    re.IGNORECASE,
+)
 _SURVIVE: Final = re.compile(
     r"\b(?:surviv\w+|shall\s+not|will\s+not|retain|maintain|keep|preserve)\b", re.IGNORECASE
 )
 _PAY: Final = re.compile(
     r"\b(?:pay(?:s|ment|ments|able)?|paid|remit\w*|invoice[sd]?|reimburse\w*)\b", re.IGNORECASE
 )
-
-
+_LOOKS_BACK: Final = re.compile(
+    r"(?:\b(?:the|any|each|such|last|previous)\s+(?:\w+\s+){0,2}|\b(?:period|term)\s+of\s+)[\[(]?\s*$",
+    re.IGNORECASE,
+)
+_PRECEDING: Final = re.compile(
+    r"(?:['\u2019]?s?\s*)(?:period\s+)?(?:immediately\s+)?(?:preceding|ending)\b", re.IGNORECASE
+)
+_THE_DATE: Final = re.compile(r"\b(?:date|day)\s+(?:that\s+is\s+|which\s+is\s+|falling\s+)?$")
 _LAST_SENTENCE: Final = re.compile(r"[.;]\s+(?=[A-Z(])")
+_NEXT_PART: Final = re.compile(
+    r"[.;]\s+(?=[A-Z(\d])|,?\s+and\s+(?=(?:the\s+)?[A-Z]\w+\s+(?:shall|will|must|may)\b)"
+)
 
 
-def role_of(relation: str, limit: str, before: str, after: str) -> Role:
-    """Return what the deadline is for, judged by the words around it."""
+def role_of(text: str, span: tuple[int, int], trigger_end: int, relation: str, limit: str) -> Role:
+    """Return what a deadline is for, judged by the words around it.
+
+    ``span`` is the position of the amount or cue.
+    """
+    start, end = span
+    before = text[max(0, start - 200) : start]
+    after = _NEXT_PART.split(text[end : end + 200])[0]
     near = _LAST_SENTENCE.split(before[-160:])[-1]
-    if _CURE.search(near) or _CURE.match(after.lstrip()[:40].removeprefix("to ").lstrip()):
+    beyond = text[max(end, trigger_end) : max(end, trigger_end) + 60]
+    if _CURE.search(near) or _TO_CURE.match(after) or _TO_CURE.match(beyond):
         return "cure"
     if relation == "notice":
         return "notice"
+    pays = _PAY.search(near) or _PAY.search(after[:120])
     if relation == "before":
-        if _NOTIFY.search(near):
+        if _NOTIFY.search(near) or _GIVES_NOTICE.match(after):
             return "notice"
-        return "lookback" if limit in ("exact", "max") else "performance"
+        looks_back = trigger_end < end or _LOOKS_BACK.search(before) or _PRECEDING.match(after)
+        if limit != "min" and looks_back and not _THE_DATE.search(before):
+            return "lookback"
+        return "payment" if _PAY.search(near) else "performance"
     if limit == "exact" and (
         _SURVIVE.search(near) or re.search(r"\b(?:for|period\s+of)\s*$", before)
     ):
         return "survival"
-    if _PAY.search(near) or _PAY.search(after[:120]):
-        return "payment"
-    return "performance"
+    return "payment" if pays else "performance"

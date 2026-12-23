@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Final
 
 _AFTER_CHARS: Final = 700
+_BRACKET_CHARS: Final = 200
 _TOKEN: Final = re.compile(
     r"[A-Za-z][\w'’&/-]*(?:\.(?=\w))?|\d(?:[\d.,:/-]*\d)?\w*|\s+|.", re.DOTALL
 )
@@ -105,6 +106,8 @@ ACTIONS: Final = (
     r"do\s+so|the\s+(?:address|addressee)|reply|request|demand)"
 )
 _INFINITIVE: Final = re.compile(rf"to\s+(?:either\s+)?{ACTIONS}\b", re.IGNORECASE)
+_ACTION: Final = re.compile(rf"\s*{ACTIONS}\b(?!\s+of\b)")
+_AT_THE_RATE: Final = re.compile(r"at\s+(?:the|a)\s+rate\b", re.IGNORECASE)
 _TAKES_INFINITIVE: Final = re.compile(
     r"(?:fail(?:s|ed|ure|ures)?|right|rights|refus\w*|ability|inability|obligat\w*|option|intent\w*|"
     r"elect\w*|desire\w*|decision|decid\w*|request\w*|agree\w*|demand\w*|required|due|begin|begins|offer|"
@@ -118,10 +121,10 @@ _PURPOSE: Final = re.compile(
     re.IGNORECASE,
 )
 _JOINED: Final = re.compile(
-    r"(?:and|or)\s+(?:shall|will|may|must|within|thereafter|upon|by|at\s+(?:least|such|the)|in\s+(?:the|any)\s+"
-    r"(?:event|case|event)|if|unless|until|for\s+(?:a|such|so)|to\s+\w+|for|as\s+(?:soon|otherwise)|(?:such|any)\s+other\s+"
-    r"(?:time|period|date)|(?:promptly|immediately|no\s+later|not\s+later|after|before|on|during|every|each|earlier|such\s+\w+\s+(?:shall|will|must)|"
-    r"sooner|later|when|conclud\w+|continu\w+|ends?|ending|expires?)|\(?(?:\d+|one|two|three|five|six|ten|fifteen|twenty|thirty|sixty|ninety)\)?\s+(?:\(\d+\)\s+)?(?:\w+\s+)?(?:hour|day|week|month|year)s?\b)"
+    r"(?:and|or)\s+(?:not?\s+(?:less|more|later|earlier|fewer|sooner)\s+than|shall|will|may|must|within|thereafter|upon|by|at\s+(?:least|such|the)|in\s+(?:the|any)\s+"
+    r"(?:event|case|event)|if|unless|until|for\s+(?:a|such|so)|to\s+\w+|for|as\s+(?:soon|otherwise)|(?:such|any)\s+(?:other|longer|shorter|later|earlier|lesser|greater|additional|extended)\s+"
+    r"(?:time|period|date)|(?:promptly|immediately|no\s+later|not\s+later|after|before|on|during|every|each|be|(?:earlier|sooner)(?!\s+(?:terminat|expir|cancel|completion|of))|such\s+\w+\s+(?:shall|will|must)|"
+    r"later|when|conclud\w+|continu\w+|ends?|ending|expires?)|\(?(?:\d+|one|two|three|five|six|ten|fifteen|twenty|thirty|sixty|ninety)\)?\s+(?:\(\d+\)\s+)?(?:\w+\s+)?(?:hour|day|week|month|year)s?\b)"
     r"(?![\w-])",
     re.IGNORECASE,
 )
@@ -183,6 +186,7 @@ _FINAL_NOUNS: Final = frozenset(
 _DATED: Final = frozenset(
     ["date", "day", "time", "receipt", "giving", "delivery", "exercise", "result"]
 )
+_RELATIVE: Final = re.compile(r"\s*whi?(?:ch|om)\b", re.IGNORECASE)
 _MAX_WORDS: Final = 70
 _REDACTED: Final = re.compile(r"\[[\s*●•_]{1,12}\]")
 _LETTERED: Final = frozenset(
@@ -197,7 +201,9 @@ _QUOTED_NAME: Final = re.compile(r'["“][A-Z][^"”\n]{1,60}["”]')
 _UNIT_NEXT: Final = re.compile(r"\s+(?:day|month|year|week|hour|business)", re.IGNORECASE)
 _IN_THE_EVENT: Final = re.compile(r"in\s+(?:the|any)\s+(?:event|case)\b", re.IGNORECASE)
 _AND_VERB: Final = re.compile(r"and\s+(?!(?:the|any|each|such|its)\b)[a-z]")
-_SHARED: Final = re.compile(r"or\s+[^,.;]{1,50}?\s(?:after|following)\s+(?=\w)", re.IGNORECASE)
+_SHARED: Final = re.compile(
+    r"(?:or|and)\s+[^,.;]{1,50}?\s(?:after|following)\s+(?=\w)", re.IGNORECASE
+)
 _CITED: Final = frozenset(["section", "sections", "clause", "paragraph", "subsection", "article"])
 _VERBS: Final = frozenset(["is", "are", "was", "were", "has", "falls", "occurs"])
 _BEFORE_PROVIDED: Final = frozenset(
@@ -295,7 +301,7 @@ class _Reader:
         label = _LABEL.match(text, position)
         if self.choice and label:
             return label.end()
-        close = _closing(text, position, self.stop)
+        close = _closing(text, position, min(self.stop, position + _BRACKET_CHARS))
         if close is None:
             return None
         inside = text[position:close]
@@ -319,7 +325,12 @@ class _Reader:
             or (before_digit and self.end == position and _DATE_COMMA.match(text, position))
             or _COMPANY_COMMA.match(text, position)
             or (self.choice and _CHOICE_COMMA.match(text, position))
-            or (not self.clause and _LIST_AFTER_COMMA.match(text, position))
+            or (
+                not self.clause
+                and self.words[-1] not in _FINAL_NOUNS
+                and not _ACTION.match(text, position + 1)
+                and _LIST_AFTER_COMMA.match(text, position)
+            )
         )
 
     def _ends_before(self, word: str, position: int, after: int) -> bool:
@@ -353,6 +364,8 @@ class _Reader:
                 last == "Date" and text[position].isupper() and text[position + 1 : after].islower()
             )
             or (word == "of" and previous not in _DATED and _PURPOSE.match(text, position))
+            or (word == "at" and _AT_THE_RATE.match(text, position))
+            or (last == "Date" and _ACTION.match(text, position))
             or (word == "and" and _NEW_VERB.match(text, position))
             or (word == "and" and last in _FINAL_NOUNS and _AND_VERB.match(text, position))
             or (word in ("and", "or") and not self.choice and _JOINED.match(text, position))
@@ -367,6 +380,8 @@ class _Reader:
         following = self.text[after : after + 8].lower()
         return (
             (self.choice and word in ("upon", "if"))
+            or (word == "then" and previous in ("the", "its", "any", "such", "each", "their"))
+            or (word == "either" and previous in ("that", "which", "by", "of", "from", "on"))
             or (word == "upon" and re.match(r"\s+(?:which|whom)", following) is not None)
             or (word == "subject" and previous in ("the", "such", "a"))
             or (word == "provided" and previous in _BEFORE_PROVIDED)
@@ -398,6 +413,8 @@ def event_at(text: str, start: int, *, subject: bool = False) -> tuple[int, int]
     """Return the position of the event that begins at ``start``."""
     if shared := _SHARED.match(text, start):
         start = shared.end()  # "no more than 5 days before or 5 days after the delivery date"
+    if _RELATIVE.match(text, start):
+        return None  # "within 5 days, after which the goods are deemed accepted"
     found = trim(text, start, event_end(text, start, subject=subject))
     if found and text[slice(*found)].lower() in ("the", "a", "an", "such", "or", "and"):
         return None

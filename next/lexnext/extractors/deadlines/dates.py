@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 from itertools import pairwise
 from typing import Final
 
 from lexnext.core.values import DateValue
+
+from .quantities import COUNT, RESTATED, read_count
 
 _MONTHS: Final = [
     "January",
@@ -86,6 +89,8 @@ _DATE: Final = re.compile(
     rf"|(?P<d3>{_DAY}){_SUFFIX}\s+(?:of\s+)?(?P<m3>{_MONTH})(?:\s*,?\s*(?P<y3>{_YEAR}))?"
     # "March 1999"
     rf"|(?P<m4>{_MONTH})\s*,?\s+(?:of\s+)?(?P<y4>{_YEAR})"
+    # "15-Mar-2021"
+    rf"|(?P<d7>{_DAY})-(?P<m7>{_MONTH})-(?P<y7>{_YEAR}|\d\d)"
     # "1999-03-05"
     rf"|(?P<y5>{_YEAR})-(?P<m5>0[1-9]|1[0-2])-(?P<d5>0[1-9]|[12]\d|3[01])"
     # "3/5/1999", "3-5-98", "05.03.1999"
@@ -124,8 +129,31 @@ def _month(name: str) -> int:
     return _MONTH_NUMBER[name.rstrip(".").lower()]
 
 
-def find_dates(text: str) -> list[DateMention]:
-    """Return every calendar date, in order. Bare years are not dates."""
+def _full_year(year: int) -> int:
+    if year >= 100:
+        return year
+    return year + (1900 if year >= _TWO_DIGIT_PIVOT else 2000)
+
+
+def _day_leads(text: str) -> bool | None:
+    """Return whether the text writes the day first, if a date like 25/12/2019 shows it."""
+    leads = set()
+    for match in _DATE.finditer(text):
+        if match["n1"] and match["sep"] != ".":
+            first, second = int(match["n1"]), int(match["n2"])
+            if (first > 12) != (second > 12):
+                leads.add(first > 12)
+    return leads.pop() if len(leads) == 1 else None
+
+
+def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
+    """Return every calendar date, in order. Bare years are not dates.
+
+    "03/04/2020" is read as the other numeric dates in the text show. When they
+    show nothing, ``day_first`` decides. The other reading is kept as an alternative.
+    """
+    shown = _day_leads(text)
+    day_leads = day_first if shown is None else shown
     found: list[DateMention] = []
     for match in _DATE.finditer(text):
         if _FOOTER.search(text, max(0, match.start() - 24), match.start()):
@@ -133,13 +161,12 @@ def find_dates(text: str) -> list[DateMention]:
         value: DateValue | None = None
         others: tuple[DateValue, ...] = ()
         if match["n1"]:
-            first, second, year = int(match["n1"]), int(match["n2"]), int(match["y6"])
-            if year < 100:
-                year += 1900 if year >= _TWO_DIGIT_PIVOT else 2000
-            month_first, day_first = _value(year, first, second), _value(year, second, first)
-            if match["sep"] == ".":
-                month_first, day_first = day_first, month_first
-            readings = [r for r in (month_first, day_first) if r is not None]
+            first, second = int(match["n1"]), int(match["n2"])
+            year = _full_year(int(match["y6"]))
+            us_order, uk_order = _value(year, first, second), _value(year, second, first)
+            if match["sep"] == "." or day_leads:
+                us_order, uk_order = uk_order, us_order
+            readings = [r for r in (us_order, uk_order) if r is not None]
             if not readings:
                 continue
             value = readings[0]
@@ -160,6 +187,8 @@ def find_dates(text: str) -> list[DateMention]:
             )
         elif match["m4"]:
             value = _value(int(match["y4"]), _month(match["m4"]), None)
+        elif match["m7"]:
+            value = _value(_full_year(int(match["y7"])), _month(match["m7"]), int(match["d7"]))
         elif match["y5"]:
             value = _value(int(match["y5"]), int(match["m5"]), int(match["d5"]))
             if value is None:
@@ -180,6 +209,8 @@ class RecurringMention:
     end: int
     interval: int
     unit: str
+    times: int = 1
+    """How often in each interval: 2 for "twice a year" and "semi-monthly"."""
 
 
 _ADJECTIVES: Final[dict[str, tuple[int, str]]] = {
@@ -222,25 +253,31 @@ _NTH: Final = (
     r"twenty-fifth|thirtieth|final|1?\d\s?(?:s\s?t|n\s?d|r\s?d|t\s?h)|[23]\d\s?(?:s\s?t|n\s?d|r\s?d|t\s?h))\b"
     r"(?:\s*\(\d+\s*[a-z]*\s?[a-z]?\))?"
 )
-_COUNT_WORDS: Final = {
-    "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "nine": 9, "twelve": 12, "other": 2,
-}  # fmt: skip
+_TWICE: Final = frozenset(["semiweekly", "semimonthly", "halfmonthly", "halfweekly"])
+_TIMES: Final = re.compile(
+    rf"\b(?:(?P<once>once)|(?P<twice>twice)|(?P<count>{COUNT}){RESTATED}\s+times)\s+(?:in\s+)?$",
+    re.IGNORECASE,
+)
+_ONE_OFF: Final = re.compile(
+    r"\s+(?:immediately\s+|next\s+)?(?:following|after|in\s+which|during\s+which|preceding|before|prior\s+to|that)\b",
+    re.IGNORECASE,
+)
 _RECURRING: Final = re.compile(
     # "the first day of each month", "the 15th of the month"
     rf"(?:(?:the|a)\s+)?(?:\(?{_NTH}\)?\s+)(?:(?:business|working|calendar|trading)\s+)?(?:days?\s+)?of\s+"
     rf"(?:(?:the\s+)?(?:last|first|second)\s+(?:month|week)\s+(?:of|in)\s+)?"
-    rf"(?:each|every|the|any|such|a)\s+(?:and\s+every\s+)?(?:immediately\s+)?{_PERIOD}{_UNIT}\b"
+    rf"(?:(?P<all>each|every|any)|the|such|a)\s+(?:and\s+every\s+)?(?:immediately\s+)?{_PERIOD}{_UNIT}\b"
     # "first day of January, April, July and October"
     rf"|(?:the\s+)?{_NTH}\s+days?\s+of\s+(?P<months>{_MONTH}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){_MONTH}){{1,11}})(?:\s*,?\s*{_YEAR})?(?!\s*,?\s*\d)"
     # "every six months", "every other week"
-    rf"|(?:every|each)\s+(?P<count>\d{{1,3}}|two|three|four|five|six|nine|twelve|other)\s*(?:\(\d+\)\s*)?"
+    rf"|(?:every|each)\s+(?P<count>\d{{1,3}}(?!\d)|{COUNT}{RESTATED}|other)\s*"
     rf"(?:calendar\s+|consecutive\s+)?(?P<unit2>hour|day|week|month|quarter|year)s?\b"
     # "each calendar quarter", "per year", "in any fiscal year"
     rf"|(?:(?:each|every)\s+(?:and\s+every\s+)?|per\s+|any\s+(?=(?:such\s+)?(?:calendar|fiscal|contract|given|one)\s)){_PERIOD}(?P<unit3>hour|day|week|month|quarter|year)\b"
     # "five days a week"
     rf"|(?<=hours\s)a\s+(?P<unit4>day|week)\b|(?<=days\s)a\s+(?P<unit5>week|month|year)\b|(?<=times\s)an?\s+(?P<unit6>day|week|month|year)\b|once\s+an?\s+(?P<unit7>day|week|month|year)\b"
     rf"|\b(?P<onto>month|year|week)(?:-|\s)to(?:-|\s)(?:month|year|week)\b"
-    rf"|(?<![\w-])(?P<adjective>per\s+annum|(?:semi|bi|half)?[\s-]?(?:annual(?:ly)?|monthly|weekly|yearly)|hourly|daily|quarterly|quarter-annual(?:ly)?|fortnightly)\b(?![\w-])",
+    rf"|(?<![\w-])(?P<adjective>per\s+annum|(?:(?:semi|bi|half)[\s-]?)?(?:annual(?:ly)?|monthly|weekly|yearly)|hourly|daily|quarterly|quarter-annual(?:ly)?|fortnightly)\b(?![\w-])",
     re.IGNORECASE,
 )
 _NAME_FOLLOWS: Final = re.compile(r"\s+(?:[A-Z][\w&]*)")
@@ -262,7 +299,7 @@ def find_recurring(text: str) -> list[RecurringMention]:
     for match in _RECURRING.finditer(text):
         if match.start() and text[match.start() - 1].isalnum():
             continue
-        interval, unit = 1, "day"
+        interval, unit, times = 1, "day", 1
         if match["adjective"]:
             word = match["adjective"]
             if word[0].isupper() and not word.isupper() and _NAME_FOLLOWS.match(text, match.end()):
@@ -274,19 +311,28 @@ def find_recurring(text: str) -> list[RecurringMention]:
             key = " ".join(word.lower().split())
             key = key if key == "per annum" else re.sub(r"[\s-]", "", key)
             interval, unit = _ADJECTIVES[key]
+            times = 2 if key in _TWICE else 1
         elif match["months"]:
             interval, unit = _spacing(match["months"])
         elif match["count"]:
             word = match["count"].lower()
-            interval = _COUNT_WORDS.get(word) or int(word)
+            number = Decimal(2) if word == "other" else read_count(word)[0]
             unit = match["unit2"].lower()
-            if not interval:
+            if not number or number != int(number):
                 continue
+            interval = int(number)
         else:
             unit = next(
                 match[name].lower()
                 for name in ("unit", "unit3", "unit4", "unit5", "unit6", "unit7", "onto")
                 if match[name]
             )
-        found.append(RecurringMention(match.start(), match.end(), interval, unit))
+            if match["unit"] and not match["all"] and _ONE_OFF.match(text, match.end()):
+                continue  # "the first day of the month following the Closing"
+            if not match["unit"] and (
+                often := _TIMES.search(text, max(0, match.start() - 40), match.start())
+            ):
+                count = read_count(often["count"])[0] if often["count"] else None
+                times = 1 if often["once"] else 2 if often["twice"] else int(count or 1)
+        found.append(RecurringMention(match.start(), match.end(), interval, unit, times))
     return found

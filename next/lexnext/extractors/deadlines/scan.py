@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from typing import Final, Literal
 
 from .dates import DateMention, RecurringMention, find_dates, find_recurring
-from .quantities import NTH, Quantity, find_quantities, read_count
+from .quantities import COUNT, NTH, RESTATED, Quantity, find_quantities, read_count
 from .trigger import ABBREVIATIONS, ACTIONS, event_at, event_end, trim
 
 type Relation = Literal["after", "before", "notice", "by"]
@@ -78,7 +78,7 @@ _CONNECT: Final = re.compile(
     r"|(?P<late>(?:past\s+due|overdue|delinquent|in\s+arrears|late|old)\b)"
     r"|(?P<before>(?:immediately\s+|next\s+)?(?:prior\s+to|before|preceding|in\s+advance\s+of|ahead\s+of|previous\s+to)\s+|(?:period\s+)?(?:immediately\s+)?ending\s+(?:on\s+|upon\s+|with\s+|at\s+)?(?:and\s+including\s+)?)"
     r"|(?P<advance>(?:in\s+advance|beforehand|prior\s+(?=thereto)|in\s+advance\s+(?=thereof)|before\s*(?=hand))\b)"
-    r"|(?P<after>(?:(?:immediately|next|calculated|measured|counted|running|counting)\s+)?(?:after|following|from\s+and\s+after|from|since|upon|subsequent\s+to|as\s+from|as\s+of)\s+(?:and\s+including\s+)?(?:(?=prior))?"
+    r"|(?P<after>(?:(?:immediately|next|calculated|measured|counted|running|counting)\s+)?(?:after|following|from\s+and\s+after|from|since|upon|subsequent\s+to|as\s+from|as\s+of)(?:\s+|\s*,\s*(?=and\s+incl))(?:\(?and\s+including\)?\s*,?\s+)?(?:(?=prior))?"
     r"|(?:period\s+)?(?:beginning|commencing|starting|that\s+(?:begins|commences|starts)|to\s+commence|to\s+begin|begins|commences)\s+(?:on\s+|upon\s+|with\s+|from\s+|as\s+of\s+|immediately\s+(?:after|following|upon)\s+|after\s+|at\s+)?(?:and\s+including\s+)?)"
     r"|(?P<anniversary>anniversar(?:y|ies)\s+(?:date\s+)?(?:of|after|following|from)\s+)"
     r"|(?P<of>of\s+)"
@@ -86,7 +86,7 @@ _CONNECT: Final = re.compile(
     re.IGNORECASE,
 )
 _INCLUSIVE: Final = re.compile(
-    r"\bincluding\b|(?:beginning|commencing|starting|begins|commences|starts)\s+(?:on|with|from|as\s+of|at)\s+$",
+    r"\bincluding\b|(?:beginning|commencing|starting|begins?|commences?|starts|ending)\s+(?:(?:on|upon|with|from|as\s+of|at)\s+)?$",
     re.IGNORECASE,
 )
 _NOTICE: Final = re.compile(
@@ -105,8 +105,8 @@ _MAX: Final = (
     r"no\s+longer\s+than|no\s+greater\s+than|not\s+greater\s+than|maximum\s+of|prior\s+to\s+the\s+expir(?:ation|y)\s+of|later\s+than"
 )
 _MIN: Final = (
-    r"at\s+least|not?\s+less\s+than|not?\s+fewer\s+than|(?:a\s+)?minimum\s+of|(?:a\s+)?minimum|no\s+earlier\s+than|not\s+earlier\s+than|"
-    r"no\s+sooner\s+than|more\s+than|greater\s+than|in\s+excess\s+of|exceed(?:s|ing)?|longer\s+than|not\s+(?:be\s+)?less\s+than"
+    r"at\s+least|not?\s+less\s+than|not?\s+fewer\s+than|(?:a\s+)?minimum\s+of|(?:a\s+)?minimum|(?:not?\s+)?earlier\s+than|"
+    r"(?:not?\s+)?sooner\s+than|more\s+than|greater\s+than|in\s+excess\s+of|exceed(?:s|ing)?|longer\s+than|not\s+(?:be\s+)?less\s+than"
 )
 _CUE_GAP: Final = (
     r"(?:\s+(?:-{2,}|_{2,}|\([a-z]\)|the|a|an|any|each|such|full|initial|further|additional|period|periods|of|date|which|that|is|about|"
@@ -114,14 +114,33 @@ _CUE_GAP: Final = (
 )
 _CUE_MAX: Final = re.compile(rf"\b(?:{_MAX}){_CUE_GAP}", re.IGNORECASE)
 _CUE_MIN: Final = re.compile(rf"\b(?:{_MIN}){_CUE_GAP}", re.IGNORECASE)
-_CUE_RANGE: Final = re.compile(
-    r"\b(?:not?|between)\s+(?:more|less|fewer|earlier|later)\s+than\s+(?P<first>[^.;]{2,60}?)\s+(?:and|nor|or|but)\s+(?:not?\s+)?"
-    r"(?:more|less|fewer|earlier|later)\s+than\s*$",
+_BOUND: Final = (
+    r"(?:at\s+least|(?:a\s+)?(?:minimum|maximum)\s+of|up\s+to|"
+    r"(?:not?\s+)?(?:more|less|fewer|greater|longer|earlier|later|sooner)\s+than)"
+)
+_TWO_SIDED: Final = re.compile(
+    rf"\b(?:between\s+)?{_BOUND}\s+(?P<first>{COUNT}{RESTATED})(?:[\s-]{{1,3}}(?P<same>(?:\w+\s+){{0,2}}(?:hour|day|week|month|year)s?))?"
+    rf"['’]?\s*[,(]?\s*(?:and|nor|or|but)\s+(?:in\s+no\s+event\s+|in\s+any\s+event\s+)?{_BOUND}\s+$",
     re.IGNORECASE,
+)
+_NEGATED: Final = re.compile(
+    r"\b(?:in\s+no\s+(?:event|case)|not|never|cannot|no\s+\w+)\b(?!.*\b(?:if|unless|where|when|until|provided)\b)[^.;]*$",
+    re.IGNORECASE | re.DOTALL,
+)
+_FLIPS: Final = re.compile(
+    r"(?P<over>more|greater|longer|in\s+excess|exceed)|(?P<under>less|fewer)\s+than", re.IGNORECASE
+)
+_CLOCK: Final = (
+    r"(?:(?:\d{1,2}(?:[:.]\d\d)?\s*(?:[ap]\.?\s?m\b\.?|noon|midnight)|\d{1,2}[:.]\d\d|noon|midnight|"
+    r"(?:the\s+)?(?:close|end)\s+of\s+(?:business|trading))(?:\s*,)?(?:\s+(?:[A-Z][\w.]*\s+){1,4}time)?"
+    r"(?:\s*\([^()]{0,40}\))?\s*,?\s+(?:on\s+|of\s+)?)"
+)
+_AT_A_TIME: Final = re.compile(
+    rf"(?<=\s){_CLOCK}(?P<rest>(?:the\s+)?(?:date\s+(?:that|which)\s+is\s+)?)$", re.IGNORECASE
 )
 _BY_DATE: Final = re.compile(
     r"\b(?:by|no\s+later\s+than|not\s+later\s+than|on\s+or\s+(?:before|prior\s+to)|before|prior\s+to|until)\s+"
-    r"(?:(?:\d|noon|midnight|the\s+close|close)(?:[^.;,]|[ap]\.m\.,?|\d,){0,60}\s(?:on|of)\s+)?(?:the\s+)?(?:date\s+(?:that|which)\s+is\s+)?$",
+    r"(?:(?:\d|the\s+close|close)(?:[^.;,]|[ap]\.m\.,?|\d,){0,60}\s(?:on|of)\s+)?(?:the\s+)?(?:date\s+(?:that|which)\s+is\s+)?$",
     re.IGNORECASE,
 )
 _WITHIN: Final = re.compile(
@@ -223,7 +242,7 @@ def _lead_in(text: str, quantity: Quantity) -> tuple[int, int] | None:
 def _limit_before(text: str, start: int) -> tuple[Limit | None, str]:
     """Return the limit set by the words before an amount, and those words."""
     window_start = max(0, start - 110)
-    head = text[window_start:start]
+    head = _without_time(text[window_start:start])
     cut = max(head.rfind(";"), head.rfind(". "))
     if cut >= 0:
         head = head[cut + 1 :]
@@ -231,10 +250,20 @@ def _limit_before(text: str, start: int) -> tuple[Limit | None, str]:
     high = _CUE_MAX.search(head)
     if low and high:
         # The longer phrase wins: "not more than" contains "more than".
-        return ("min", low[0]) if low.start() < high.start() else ("max", high[0])
-    if low:
-        return "min", low[0]
-    return ("max", high[0]) if high else (None, "")
+        low, high = (low, None) if low.start() < high.start() else (None, high)
+    cue = low or high
+    if cue is None:
+        return None, ""
+    limit: Limit = "min" if low else "max"
+    flips = _FLIPS.match(cue[0])
+    if flips and _NEGATED.search(head[: cue.start()]):
+        limit = "max" if flips["over"] else "min"  # "in no event more than 15 days"
+    return limit, cue[0]
+
+
+def _without_time(head: str) -> str:
+    """Drop a time of day: "no later than 5.00 pm on the" becomes "no later than the"."""
+    return _AT_A_TIME.sub(lambda match: match["rest"], head)
 
 
 _THE_DATE: Final = re.compile(
@@ -249,12 +278,22 @@ _FROM_TIME_TO_TIME: Final = re.compile(r"time\s+to\s+time", re.IGNORECASE)
 _AFTER_A_PERIOD: Final = re.compile(r"\bafter\s+(?:a\s+period\s+of\s+)?$", re.IGNORECASE)
 
 
+_OR_MORE: Final = re.compile(r"\s+or\s+(?:(?P<more>more|longer)|less|fewer)\b", re.IGNORECASE)
+
+
+def _or_more(text: str, end: int) -> Limit | None:
+    match = _OR_MORE.match(text, end)
+    return None if match is None else "min" if match["more"] else "max"
+
+
 def link_period(text: str, quantity: Quantity) -> Link | None:
     """Return what the period is measured from, or ``None`` when it stands alone."""
     limit, cue = _limit_before(text, quantity.start)
     if quantity.low is not None and limit is None:
         limit = "range"
-    head = text[max(0, quantity.start - 60) : quantity.start]
+    head = _without_time(text[max(0, quantity.start - 80) : quantity.start])[-60:]
+    if limit is None:
+        limit = quantity.open or _or_more(text, quantity.end)
     by_date = quantity.ordinal and _BY_DATE.search(head) is not None
     if quantity.ordinal:
         # "on the third day after" is exact, "by the third day after" is a limit.
@@ -298,7 +337,8 @@ def _link_before(text: str, connect: re.Match[str], limit: Limit, head: str) -> 
         return Link("before", limit, there.span(1) if there else None, "in-advance")
     subject = _THE_DATE.search(head) is not None
     event = event_at(text, connect.end("before"), subject=subject)
-    return Link("before", limit, event, "before-event")
+    inclusive = _INCLUSIVE.search(connect["before"]) is not None
+    return Link("before", limit, event, "before-event", inclusive)
 
 
 def _link_after(
@@ -318,6 +358,8 @@ def _link_after(
         event = event_at(text, connect.end("elapsed"))
         return Link("after", "min", event, "elapsed") if event else None
     if connect["of"]:
+        if quantity.ordinal:
+            return None  # "the fifth day of the month following the Closing"
         # "within 10 days of X" is a deadline. "The first 10 days of X" is not.
         if _FOLLOWING.search(head):
             event = event_at(text, connect.end("of"))
@@ -384,11 +426,11 @@ _CUE: Final = re.compile(
     r"without\s+(?:(?:undue|unreasonable|further|any)\s+)?delay)"
     r"(?(soon)|\s*,?\s*(?:thereafter\b|(?:(?:after|upon|following|when|on)\s+))))"
     r"|(?P<late>(?:(?:but|and)\s+)?(?:in\s+(?:any|no)\s+(?:event|case)\s+)?(?P<latecore>(?:no|not)\s+(?:be\s+)?later\s+than|on\s+or\s+(?:before|prior\s+to))\s+)"
-    r"|(?P<by>by)\s+(?=(?:(?:the\s+)?(?:(?:end|close)(?=\s+of)|expiration|expiry|beginning|start|date|time|earlier|later|first|last|\d|(?:tenth|fifteenth|twentieth|fifth|thirtieth|twenty)[\w-]*)\b|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d|\d{1,2}[:/]\d|noon|midnight)))",
+    r"|(?P<by>by)\s+(?=(?:(?:the\s+)?(?:(?:end|close)(?=\s+of)|expiration|expiry|beginning|start|date|time|earlier|later|first|last|\d|\d{1,2}(?:st|nd|rd|th)|\d{1,2}(?=\s+(?:January|February|March|April|May|June|July|August|September|October|November|December))|(?:tenth|fifteenth|twentieth|fifth|thirtieth|twenty)[\w-]*)\b|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d|\d{1,2}[:/]\d|noon|midnight)))",
     re.IGNORECASE,
 )
 _BY_AGENT: Final = re.compile(
-    r"(?:the\s+)?(?:first|last|later|earlier|\d+)\s+(?:party|parties|person|class|named|paragraph|sentence|clause|and\s+second)|\d+(?:\.\d+)?\s*(?:%|percent)|first-class|\d+/\d+(?!/)|\d+\s+(?!a\.?m|p\.?m)[a-z]|(?:the\s+)?(?:date|time)\s+of\s+manufacture|\d[\d,]*\s*(?:dollars|shares)",
+    r"(?:the\s+)?(?:first|last|later|earlier|\d+)\s+(?:party|parties|person|class|named|paragraph|sentence|clause|and\s+second)|\d+(?:\.\d+)?\s*(?:%|percent)|first-class|\d+/\d+(?!/)|\d+\s+(?!a\.?m|p\.?m|noon|(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z.]*\b)[a-z]|(?:the\s+)?(?:date|time)\s+of\s+manufacture|\d[\d,]*\s*(?:dollars|shares)",
     re.IGNORECASE,
 )
 
@@ -454,6 +496,7 @@ def find_cues(text: str, quantities: list[Quantity]) -> list[CueItem]:
 
 _TO_AMOUNT: Final = re.compile(
     r"(?:the\s+)?(?:(?:date|day)\s+(?:(?:that|which)\s+)?(?:is\s+|falls\s+)?)?(?:(?:at\s+least|within|a\s+period\s+of|close\s+of\s+business\s+on\s+the|end\s+of\s+the|the)\s+)*$"
+    rf"|{_CLOCK}(?:the\s+)?$"
     r"|(?:noon|midnight|\d{1,2}(?::\d\d)?)\s*[^;]{0,60}\s(?:on|of)\s+(?:the\s+)?$",
     re.IGNORECASE,
 )
@@ -496,9 +539,43 @@ def _anniversaries(text: str) -> list[PeriodItem]:
 # ---------------------------------------------------------------- the whole text
 
 
-def scan(text: str) -> TimeScan:
-    """Find all periods, deadlines, dates and recurring times."""
-    dates = find_dates(text)
+def _two_sided(
+    text: str, quantity: Quantity, previous: Quantity | None
+) -> tuple[Quantity, bool] | None:
+    """Read "not less than 30 nor more than 60 days" as one range.
+
+    Also returns whether the first amount had a unit of its own.
+    """
+    if quantity.low is not None or quantity.count is None:
+        return None
+    match = _TWO_SIDED.search(text, max(0, quantity.start - 120), quantity.start)
+    if match is None:
+        return None
+    if match["same"]:
+        if (
+            previous is None
+            or previous.start != match.start("first")
+            or (previous.unit, previous.business) != (quantity.unit, quantity.business)
+        ):
+            return None
+        first = previous.count
+    else:
+        first = read_count(match["first"])[0]
+    if first is None:
+        return None
+    low, high = sorted([first, quantity.count])
+    return replace(quantity, count=high, low=low), match["same"] is not None
+
+
+_OF_NEXT: Final = re.compile(r"\s+of\b")
+
+
+def scan(text: str, *, day_first: bool = False) -> TimeScan:
+    """Find all periods, deadlines, dates and recurring times.
+
+    ``day_first`` says how to read "03/04/2020" when no other date in the text shows it.
+    """
+    dates = find_dates(text, day_first=day_first)
     recurring = find_recurring(text)
     taken = [
         (r.start, r.end)
@@ -524,29 +601,26 @@ def scan(text: str) -> TimeScan:
                 continue
         quantities.append(quantity)
     periods: list[PeriodItem] = []
+    dropped: set[int] = set()
     for index, quantity in enumerate(quantities):
-        head = text[max(0, quantity.start - 90) : quantity.start]
-        if (
-            index
-            and quantity.low is None
-            and (joined := _CUE_RANGE.search(head))
-            and quantities[index - 1].start >= quantity.start - 90 + joined.start("first") - 1
-            and quantities[index - 1].count is not None
-            and quantity.count is not None
-            and periods
-        ):
-            first = periods.pop().quantity
-            low, high = sorted([first, quantity], key=lambda q: q.count or 0)
-            both = replace(quantity, count=high.count, low=low.count)
-            link = link_period(text, both)
-            periods.append(PeriodItem(both, replace(link, limit="range") if link else None))
+        if both := _two_sided(text, quantity, quantities[index - 1] if index else None):
+            if both[1]:
+                periods.pop()  # the first amount has its own unit and was added on its own
+            joined = both[0]
+            # "(but not more than 60 days) before X": step over the bracket
+            reach = replace(joined, end=joined.end + (text[joined.end : joined.end + 1] == ")"))
+            link = link_period(text, reach)
+            periods.append(PeriodItem(joined, replace(link, limit="range") if link else None))
             continue
         link = link_period(text, quantity)
         if link is None and re.fullmatch(
             r"(?i)a", text[quantity.start : quantity.start + 2].strip()
         ):
             continue  # "a year" with nothing tied to it: "seven days a week", "a calendar year"
+        if link is None and quantity.ordinal and _OF_NEXT.match(text, quantity.end):
+            dropped.add(quantity.start)
+            continue  # "the first day of the month in which"
         periods.append(PeriodItem(quantity, link))
     periods = sorted([*periods, *_anniversaries(text)], key=lambda p: p.quantity.start)
-    cues = find_cues(text, quantities)
+    cues = find_cues(text, [q for q in quantities if q.start not in dropped])
     return TimeScan(tuple(periods), tuple(cues), tuple(dates), tuple(recurring))

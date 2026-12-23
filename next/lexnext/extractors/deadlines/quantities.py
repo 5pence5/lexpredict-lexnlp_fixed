@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
-from typing import Final
+from typing import Final, Literal
 
 _ONES: Final = [
     "one",
@@ -97,26 +97,31 @@ _BLANK: Final = r"\[[\s*_●•·.X-]{0,12}\]|\*{2,6}|_{2,40}|●"
 # Scanned filings split suffixes: "60t h", "10t h".
 _SUFFIX: Final = r"\s?(?:s\s?t|n\s?d|r\s?d|t\s?h)\b"
 
-_COUNT: Final = rf"(?:(?:{_CARDINAL})\b|(?:{_DIGITS})(?![\d/%])|{_BLANK})"
-_RESTATED: Final = rf"(?:[\s-]{{0,3}}\(\s*(?:{_COUNT}|_+\s*\d+\s*_+)\s*\))?"
+_HALF: Final = r"(?:\d{1,3}\s?(?:1/2|\u00bd)|\u00bd)"
+_AND_A_HALF: Final = r"(?:[\s-]+and[\s-]+(?:one|a)[\s-]half\b)?"
+COUNT: Final = (
+    rf"(?:{_HALF}|(?:{_CARDINAL})(?:\s+thousand)?\b{_AND_A_HALF}"
+    rf"|(?:{_DIGITS})(?![\d/%]){_AND_A_HALF}|{_BLANK})"
+)
+RESTATED: Final = rf"(?:[\s-]{{0,3}}\(\s*(?:{COUNT}|_+\s*\d+\s*_+)\s*\))?"
 NTH: Final = (
     rf"(?:(?:{_ORDINAL})\b|\d{{1,3}}{_SUFFIX})"
     rf"(?:\s{{0,3}}\(\s*(?:\d{{1,3}}(?:{_SUFFIX})?|(?:{_ORDINAL}))\s*\))?"
 )
 _QUALIFIER: Final = (
-    r"(?:(?:(?:full|whole|additional|more|further|complete|clear|"
+    r"(?:(?:(?:full|whole|additional|more|further|complete|(?P<clear>clear)|"
     r"(?P<calendar>calendar|consecutive|continuous|successive|running)|"
-    r"(?P<business>(?:[A-Z][\w.]{1,15}\s+)?(?:business|working|banking|trading)))"
+    r"(?P<business>(?:[A-Z][\w.]{1,15}\s+)?(?P<word>business|working|banking|trading)))"
     r"[\s-]{1,3}){1,3})?"
 )
-_UNIT: Final = r"(?P<unit>hour|day|week|month|quarter|year)s?\b"
+_UNIT: Final = r"(?P<unit>minute|hour|day|week|fortnight|month|quarter|year)s?\b"
 
 QUANTITY: Final = re.compile(
     rf"(?<![\w$£€.,/%-])(?:"
-    rf"(?:(?P<low>{_COUNT}{_RESTATED})\s{{0,3}}(?:to|or|-|\u2013|and|through)\s{{0,3}})?"
-    rf"(?P<count>{_COUNT}{_RESTATED}|half\s+an?|an?)"
+    rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?:to|or|-|\u2013|and|through)\s{{0,3}})?"
+    rf"(?P<count>{COUNT}{RESTATED}|half\s+an?|an?)"
     rf"|(?P<nth>{NTH}))"
-    rf"(?:[\s-]{{0,4}}){_QUALIFIER}{_UNIT}",
+    rf"(?:\s+or\s+(?P<open>more|longer|less|fewer))?(?:[\s-]{{0,4}}){_QUALIFIER}{_UNIT}",
     re.IGNORECASE,
 )
 _COMPOUND: Final = re.compile(
@@ -124,6 +129,10 @@ _COMPOUND: Final = re.compile(
     re.IGNORECASE,
 )
 _INNER: Final = re.compile(r"\(([^()]*)\)")
+_HALF_WORDS: Final = re.compile(
+    r"\b(?:and[\s-]+)?(?:one|an?)[\s-]half\b|\bhalf(?:\s+an?)?\b", re.IGNORECASE
+)
+_HALF_DIGITS: Final = re.compile(r"(\d{1,3})?\s?(?:1/2|\u00bd)")
 _NUMBER: Final = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
 _WORD: Final = re.compile(r"[a-z]+")
 
@@ -142,26 +151,40 @@ class Quantity:
     ordinal: bool
     conflict: Decimal | None = None
     """What the words say when they disagree with the digits: "thirty (60) days"."""
+    term: str | None = None
+    """The word before "day": business, working, banking or trading."""
+    clear: bool = False
+    """Whether these are "clear days", which leave out both end days."""
+    open: Literal["min", "max"] | None = None
+    """``min`` for "30 or more days", ``max`` for "30 or fewer days"."""
+    mixed: bool = False
+    """Whether months and days are added together, which one count cannot say."""
 
 
 def _digits(text: str) -> Decimal | None:
+    if half := _HALF_DIGITS.search(text):
+        return Decimal(half[1] or 0) + Decimal("0.5")
     match = _NUMBER.search(text)
     return Decimal(match[0].replace(",", "")) if match else None
 
 
 def _in_words(text: str) -> Decimal | None:
+    half = _HALF_WORDS.search(text)
+    if half:
+        text = text[: half.start()] + text[half.end() :]
     total = 0
-    found = False
+    found = half is not None
     for word in _WORD.findall(text.lower()):
         if word == "hundred":
             total = (total or 1) * 100
             found = True
-        elif word == "half":
-            return Decimal("0.5")
+        elif word == "thousand":
+            total = (total or 1) * 1000
+            found = True
         elif (value := _WORDS.get(word, _ORDINALS.get(word))) is not None:
             total += value
             found = True
-    return Decimal(total) if found else None
+    return Decimal(total) + (Decimal("0.5") if half else 0) if found else None
 
 
 def read_count(text: str) -> tuple[Decimal | None, Decimal | None]:
@@ -198,12 +221,18 @@ def find_quantities(text: str) -> list[Quantity]:
             # "10 and 5 days" is not a range: keep the amount next to the unit.
             start, low = match.start("count"), None
         unit = match["unit"].lower()
+        if unit == "fortnight":
+            unit, count = "week", None if count is None else count * 2
+            low = None if low is None else low * 2
         if bare and (unit == "day" or match["business"]):
             continue  # "a day" and "a Business Day" are rates or plain nouns
         if match["unit"][0].isupper() and (bare or (count is None and match[0][-1] not in "sS")):
             continue  # "a Contract Year" is a defined term, "[●] Week" a table heading
         if match["nth"] and unit not in ("day",):
             continue  # "first year", "second quarter": positions in a sequence
+        more = (match["open"] or "").lower()
+        if more and written.lower() == "one":
+            continue  # "one or more days"
         found.append(
             Quantity(
                 start=start,
@@ -215,6 +244,44 @@ def find_quantities(text: str) -> list[Quantity]:
                 calendar=match["calendar"] is not None and unit == "day",
                 ordinal=match["nth"] is not None,
                 conflict=conflict,
+                term=match["word"].lower() if match["word"] else None,
+                clear=match["clear"] is not None,
+                open=None if not more else "min" if more in ("more", "longer") else "max",
             )
         )
-    return found
+    return _joined(text, found)
+
+
+_PLUS: Final = re.compile(r"\s*,?\s*(?:and|plus)\s+|\s*,\s*", re.IGNORECASE)
+_IN_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}
+_IN_DAYS: Final = {"week": 7, "day": 1}
+_SIZE: Final = ["minute", "hour", "day", "week", "month", "quarter", "year"]
+
+
+def _joined(text: str, found: list[Quantity]) -> list[Quantity]:
+    """Make one period of "1 year and 6 months"."""
+    result: list[Quantity] = []
+    for item in found:
+        last = result[-1] if result else None
+        if (
+            last is None
+            or last.ordinal
+            or item.ordinal
+            or last.business
+            or item.business
+            or last.low is not None
+            or item.low is not None
+            or _SIZE.index(item.unit) >= _SIZE.index(last.unit)
+            or not _PLUS.fullmatch(text, last.end, item.start)
+        ):
+            result.append(item)
+            continue
+        whole = replace(item, start=last.start, count=None, mixed=True)
+        for sizes in (_IN_MONTHS, _IN_DAYS):
+            if last.unit in sizes and item.unit in sizes and not last.mixed:
+                small = sizes[item.unit]
+                if last.count is not None and item.count is not None:
+                    count = last.count * (sizes[last.unit] // small) + item.count
+                    whole = replace(item, start=last.start, count=count)
+        result[-1] = whole
+    return result

@@ -379,4 +379,6 @@ def test_event_types(words: str, kind: str) -> None:
     ],
 )
 def test_roles(relation: str, limit: str, before: str, after: str, role: str) -> None:
-    assert role_of(relation, limit, before, after) == role
+    text = f"{before}30 days{after}"
+    start = len(before)
+    assert role_of(text, (start, start + 7), len(text), relation, limit) == role
