@@ -1,0 +1,87 @@
+FACILITIES SERVICES AGREEMENT
+
+This agreement (the "Agreement") is dated 14 March 2025 and is made between:
+
+Brightwater Housing Association Limited, a company registered in England with number 04417720, whose registered office is at 9 Wharf Lane, Leeds (the "Client");
+
+Halden Facilities Services Limited, a company registered in England with number 07193346, whose registered office is at 2 Tannery Road, Bradford (the "Supplier"); and
+
+Halden Group Holdings Limited, a company registered in England with number 05528101, whose registered office is at 2 Tannery Road, Bradford (the "Guarantor").
+
+1. DEFINITIONS
+1.1 In this Agreement the following words have the meanings given to them below.
+"Business Day" means a day other than a Saturday, a Sunday or a public holiday in England.
+"Charges" means the sums payable for the Services, as set out in Schedule 1.
+"Commencement Date" means 1 April 2025.
+"Default Rate" means 4% a year above the base rate of the Bank of England.
+"Key Person" means each of the contract manager and the lead engineer.
+"Payment Period" means 30 days from the date on which the Client receives a valid invoice.
+"Properties" means the residential blocks managed by the Client in West Yorkshire.
+"Services" means the cleaning, repair and emergency call-out services described in Schedule 1.
+
+2. TERM
+2.1 This Agreement takes effect on the Commencement Date and continues for three years, unless it is ended earlier under clause 11.
+
+3. THE SERVICES
+3.1 The Supplier shall provide the Services at the Properties from the Commencement Date.
+3.2 The Supplier shall:
+(a) perform the Services with reasonable skill and care;
+(b) comply with the Client's site safety rules; and
+(c) replace any Key Person who leaves within 20 Business Days of the departure.
+3.3 The Supplier shall send the Client a written performance report within 5 Business Days after the end of each month and shall attend a review meeting whenever the Client asks for one. If a performance report is late, the Client may withhold £250 for each day of delay from the next invoice.
+
+4. CHARGES AND PAYMENT
+4.1 The Supplier shall invoice the Client for the Charges monthly in arrears.
+4.2 The Client shall pay each valid invoice within the Payment Period.
+4.3 If the Client does not pay a sum by its due date, that sum shall bear interest at the Default Rate from the due date until it is paid in full.
+4.4 The Client may dispute an invoice in good faith by written notice within 10 Business Days of receiving it, in which case it shall pay the undisputed part of the invoice within the Payment Period.
+
+5. RESPONSE TIMES AND SERVICE CREDITS
+5.1 The Supplier shall:
+(a) attend each emergency call-out at the Properties within 4 hours of the Client's call; and
+(b) complete each routine repair within 15 days of the Client's order.
+5.2 If the Supplier fails to comply with clause 5.1(a), it shall give the Client a credit of £400 for each missed call-out.
+5.3 Notwithstanding clause 5.2, the Supplier shall not be required to give a credit where the Client has refused access to the relevant building.
+
+6. THE CLIENT'S RESPONSIBILITIES
+6.1 The Client shall give the Supplier access to the Properties during normal working hours.
+6.2 The Client shall give the Supplier a copy of the asbestos register for each block before the Supplier starts work there.
+
+7. CONFIDENTIALITY
+7.1 Each party shall keep confidential all information about the business of another party which it receives in connection with this Agreement.
+7.2 No party shall use that information for any purpose other than performing or receiving the Services.
+7.3 Clauses 7.1 and 7.2 continue to apply for five years after this Agreement ends.
+
+8. INSURANCE
+8.1 The Supplier shall maintain public liability insurance of not less than £5,000,000 for each claim and shall show the Client evidence of that cover within 7 days of a written request.
+
+9. INDEMNITY
+9.1 The Supplier shall indemnify the Client against all losses arising from any breach by the Supplier of clause 7.
+
+10. LIMITS ON LIABILITY
+10.1 Nothing in this Agreement limits or excludes liability for death or personal injury caused by negligence, for fraud, or under clause 9.
+10.2 Subject to clause 10.1, the Supplier's total liability under or in connection with this Agreement shall not exceed £750,000 in any contract year.
+10.3 Subject to clause 10.1, no party shall be liable for loss of profit or loss of goodwill.
+
+11. ENDING THIS AGREEMENT
+11.1 Either the Client or the Supplier may end this Agreement by written notice if the other commits a material breach and does not put it right within 30 days of being asked to do so in writing.
+11.2 The Client may end this Agreement immediately by written notice if the Supplier is in breach of clause 8.
+11.3 If the Client has been in breach of clause 4.2 for more than 45 days, the Supplier may suspend the Services until it is paid.
+11.4 The Supplier shall return all keys, passes and tenant records to the Client within 14 days of the end of this Agreement.
+
+12. GUARANTEE
+12.1 If the Supplier fails to pay any sum due to the Client under this Agreement, the Guarantor shall pay that sum within 7 days of the Client's written demand.
+
+13. GENERAL
+13.1 The Supplier shall not subcontract any part of the Services without the Client's prior written consent.
+13.2 A notice under this Agreement shall be in writing and be delivered by hand or by first-class post to the registered office of the recipient.
+13.3 This Agreement is the entire agreement between the parties about the Services and replaces all earlier discussions, proposals and understandings.
+13.4 This Agreement is governed by the law of England and Wales.
+
+Schedule 1 - Services and Charges
+1. Daily cleaning of entrance halls, stairs, lifts and corridors at each of the Properties, including the removal of litter, the cleaning of internal glass and the emptying of shared bins.
+2. Routine repairs to shared doors, lighting, handrails, fencing and guttering, on receipt of an order placed through the Client's repairs desk.
+3. Emergency call-outs at any hour of the day or night where there is a risk to the safety of residents or of serious damage to a building.
+4. The Charges are £18,500 a month for cleaning and routine repairs, and £140 for each emergency call-out attended. All sums are stated without value added tax.
+
+Signed by the parties on the date stated at the top of this Agreement.

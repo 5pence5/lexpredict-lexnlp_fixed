@@ -18,6 +18,9 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+import subprocess
+import sys
+
 from lexnlp.extract.en.citations import get_citations
 from lexnlp.tests import lexnlp_tests
 from lexnlp.tests.dictionary_comparer import DictionaryComparer
@@ -77,3 +80,15 @@ def test_get_citations_as_dict():
     if errors:
         errors_str = "\n".join(errors)
         raise Exception("Citations test has errors:\n" + errors_str)
+
+
+def test_citations_work_without_eyecite():
+    """eyecite is optional. A fresh process is needed because it is imported once."""
+    code = (
+        "import sys; sys.modules['eyecite'] = None\n"
+        "from lexnlp.extract.en import case_citations, citations\n"
+        "assert not case_citations.EYECITE_INSTALLED\n"
+        "assert citations.get_citation_list('Roe v. Wade, 410 U.S. 113 (1973)')[0][:4] == (410, 'U.S.', 'United States Supreme Court Reports', 113)\n"
+    )
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stderr

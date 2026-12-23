@@ -23,6 +23,8 @@ from dataclasses import dataclass
 import regex as re
 from num2words import num2words
 
+from lexnlp.extract.en.times import find_time_zone
+
 MONTH_NUMBERS = {
     name: number
     for number, names in enumerate(
@@ -56,6 +58,8 @@ class DateMention:
     coords: tuple[int, int]
     # "day", "month", "year": the parts which the text does not state
     implied_parts: tuple[str, ...] = ()
+    # IANA name of the zone of a time of day, such as "America/New_York"
+    time_zone: str | None = None
 
 
 _MONTH_NAME = rf"(?P<month>{'|'.join(MONTH_NUMBERS)})"
@@ -116,6 +120,15 @@ DAYS_OF_MONTH_RE = re.compile(
     rf"(?P<second_date>(?P<second>\d{{1,2}})(?:{_ORDINAL_ENDING})?{_COMMA}{_YEAR})",
     re.IGNORECASE,
 )
+# "13-14 April 2016"
+DAY_RANGE_RE = re.compile(
+    rf"(?<![\w./\-])(?P<first_date>(?P<first>\d{{1,2}})(?:{_ORDINAL_ENDING})?)\s?[\-–—]\s?"
+    rf"(?P<second_date>(?P<second>\d{{1,2}})(?:{_ORDINAL_ENDING})?{_DAY_OF}{_MONTH}{_COMMA}{_YEAR_AFTER_DAY})",
+    re.IGNORECASE,
+)
+# "9/28/12-10/31/12"
+_NUMERIC_DATE = r"\d{1,2}/\d{1,2}/(?:(?:19|20)\d{2}|\d{2})"
+NUMERIC_RANGE_RE = re.compile(rf"(?<![\w./\-]){_NUMERIC_DATE}\s?(?P<dash>[\-–—])\s?{_NUMERIC_DATE}(?![\w/\-]|\.\d)")
 YEAR_FOLLOWS_RE = re.compile(
     r"\s*+(?:,?+\s*+(?:and(?:\s+ending(?:\s+on)?)?|or|to|through|until)\b|,|[\-–—])\s*+", re.IGNORECASE
 )
@@ -148,7 +161,7 @@ _CLOCK_TIME = (
 COMPACT_DATE_RE = re.compile(r"\d{1,2}[A-Z]{3,4}\d{2,4}", re.IGNORECASE)
 COMPACT_TIME_RE = re.compile(r"\s+(?P<hour>\d{2})(?P<minute>\d{2})(?P<second>)(?P<half>)(?![\w,.])")
 _TIME_ZONE = r"(?:\s*+(?:,\s*+)?(?:\(?[A-Z]{2,4}\)?|(?:\w+\s+){1,3}time)\b)?"
-TIME_BEFORE_RE = re.compile(rf"(?<![\w:.]){_CLOCK_TIME}{_TIME_ZONE}[\s,]*(?:on\s+)?$", re.IGNORECASE)
+TIME_BEFORE_RE = re.compile(rf"(?<![\w:.])(?P<time>{_CLOCK_TIME}){_TIME_ZONE}[\s,]*(?:on\s+)?$", re.IGNORECASE)
 TIME_AFTER_RE = re.compile(rf"(?:[\s,]*(?:at\s+)?|T){_CLOCK_TIME}Z?(?!\w)", re.IGNORECASE)
 MAX_TIME_LENGTH = 60
 
@@ -204,7 +217,7 @@ def _get_time(match: re.Match) -> datetime.time | None:
 
 def _add_time(text: str, mention: DateMention) -> DateMention:
     """
-    Time zones are not resolved: the time is the one which the text states.
+    The time is the one which the text states, and its zone is named beside it.
     """
     start, end = mention.coords
     offset = max(0, start - MAX_TIME_LENGTH)
@@ -213,16 +226,17 @@ def _add_time(text: str, mention: DateMention) -> DateMention:
         after = COMPACT_TIME_RE.match(text, end)
     before = None if after else TIME_BEFORE_RE.search(text[offset:start])
     if after:
-        time, coords = _get_time(after), (start, after.end())
+        time, coords, time_end = _get_time(after), (start, after.end()), after.end()
     elif before:
-        time, coords = _get_time(before), (offset + before.start(), end)
+        time, coords, time_end = _get_time(before), (offset + before.start(), end), offset + before.end("time")
     else:
         return mention
     if not time:
         return mention
     # Midnight is no different from a date without a time
     date = datetime.datetime.combine(mention.date, time) if time != datetime.time() else mention.date
-    return DateMention(date, coords, mention.implied_parts)
+    zone = find_time_zone(text, time_end)
+    return DateMention(date, coords, mention.implied_parts, zone[0] if zone else None)
 
 
 class _Mentions:
@@ -247,7 +261,18 @@ class _Mentions:
 
 
 def _find_complete_dates(text: str, mentions: _Mentions, day_first: bool) -> None:
-    for match in DAYS_OF_MONTH_RE.finditer(text):
+    for match in NUMERIC_RANGE_RE.finditer(text):
+        sides = [
+            (start, COMPLETE_DATE_RE.fullmatch(text[start:end].strip()))
+            for start, end in ((match.start(), match.start("dash")), (match.end("dash"), match.end()))
+        ]
+        dates = [_get_complete_date(side, day_first) if side else None for _, side in sides]
+        if all(dates) and dates[0] <= dates[1]:
+            for (start, side), date in zip(sides, dates, strict=True):
+                start += text[start].isspace()
+                mentions.add(date, (start, start + side.end()))
+
+    for match in (*DAYS_OF_MONTH_RE.finditer(text), *DAY_RANGE_RE.finditer(text)):
         year, month = _get_year(match), _get_month(match)
         first, second = (_make_date(year, month, int(match.group(group))) for group in ("first", "second"))
         if first and second and first < second:

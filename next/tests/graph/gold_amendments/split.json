@@ -1,0 +1,41 @@
+{
+ "dev": [
+  "adma_sanofi.txt",
+  "ambassador_ireland.txt",
+  "azul_atr.txt",
+  "bellring_1.txt",
+  "bellring_2.txt",
+  "bellring_3.txt",
+  "bioamber_cargill.txt",
+  "cisco_scansource.txt",
+  "gridiron_nfla.txt",
+  "ibm_msl.txt",
+  "movado_restated.txt",
+  "neon_peregrine.txt",
+  "netgear_ingram.txt",
+  "pcquote_1.txt",
+  "pcquote_2.txt",
+  "revmed_letter.txt",
+  "salesforce_subreseller.txt",
+  "tuniu_restated.txt",
+  "vivint_noncompete.txt",
+  "zebra_xplore.txt"
+ ],
+ "holdout": [
+  "aig_agl_restated.txt",
+  "cardlytics_boa.txt",
+  "ceres_iger.txt",
+  "cerus_porex.txt",
+  "columbia_fleet.txt",
+  "federated_1.txt",
+  "federated_2.txt",
+  "glu_fox_1.txt",
+  "glu_fox_2.txt",
+  "glu_fox_3.txt",
+  "smith_dairycrest.txt",
+  "sonos_iac.txt",
+  "thrivent_endorsement.txt",
+  "veoneer_jv.txt",
+  "zond_sagebrush.txt"
+ ]
+}

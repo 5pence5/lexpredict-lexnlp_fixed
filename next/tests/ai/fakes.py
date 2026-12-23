@@ -1,0 +1,121 @@
+"""A model whose replies are written in the test."""
+
+from __future__ import annotations
+
+import json
+import threading
+from collections.abc import Callable
+
+from lexnext.ai import Destination, Reply, Request, prompts
+
+type Said = str | dict | list | Reply | Exception
+type Script = Callable[[Request], Said]
+
+HERE = Destination("localhost", on_this_machine=True)
+
+
+class Fake:
+    """Answers from functions. Records every request.
+
+    ``read`` answers requests that show the document, ``judge`` those of the second look.
+    """
+
+    def __init__(
+        self,
+        read: Script | Said,
+        judge: Script | Said = "yes",
+        *,
+        name: str = "fake",
+        context_tokens: int = 8192,
+        destination: Destination = HERE,
+        allow_send_to: str | None = None,
+    ) -> None:
+        self.name = name
+        self.context_tokens = context_tokens
+        self.destination = destination
+        self.allow_send_to = allow_send_to
+        self.requests: list[Request] = []
+        self._read = read
+        self._judge = judge
+        self._lock = threading.Lock()
+
+    def generate(self, request: Request) -> Reply:
+        with self._lock:
+            self.requests.append(request)
+        judging = request.system == prompts.JUDGE
+        script = self._judge if judging else self._read
+        said = script(request) if callable(script) else script
+        if judging and said in ("yes", "no", "unclear"):
+            said = {"verdicts": [said] * request.document.count("Asked: ")}
+        if isinstance(said, Exception):
+            raise said
+        if isinstance(said, Reply):
+            return said
+        return Reply(said if isinstance(said, str) else json.dumps(said), f"{self.name}-1")
+
+    @property
+    def reads(self) -> list[Request]:
+        return [r for r in self.requests if r.system != prompts.JUDGE]
+
+    @property
+    def judged(self) -> list[Request]:
+        return [r for r in self.requests if r.system == prompts.JUDGE]
+
+
+def in_turn(*replies: Script | Said) -> Script:
+    """Give one reply after another. Asking once more is an error."""
+    waiting = iter(replies)
+
+    def script(request: Request) -> Said:
+        reply = next(waiting, None)
+        assert reply is not None, "one request too many"
+        return reply(request) if callable(reply) else reply
+
+    return script
+
+
+def says(*statements: tuple[str, str | list[str]]) -> dict:
+    """An answer to an open question, as (statement, quotes)."""
+    return {"statements": [{"quotes": _list(q), "statement": s} for s, q in statements]}
+
+
+NOTHING = says()
+
+
+def gives(**fields: list[tuple[object, str | list[str]]]) -> dict:
+    """Values of fields, as (value, quotes)."""
+    return {
+        name: [{"quotes": _list(quotes), "value": value} for value, quotes in items]
+        for name, items in fields.items()
+    }
+
+
+def _list(quotes: str | list[str]) -> list[str]:
+    return [quotes] if isinstance(quotes, str) else quotes
+
+
+def wanted(request: Request) -> list[str]:
+    """The names of the fields a request asks for."""
+    return list(request.schema["properties"])
+
+
+def is_correction(request: Request) -> bool:
+    return "An earlier attempt was thrown away" in request.task
+
+
+def filler(topic: str, characters: int = 700) -> str:
+    """A paragraph about nothing in particular."""
+    line = f"The parties have discussed {topic} at length and in good faith. "
+    return (line * (characters // len(line) + 1)).strip()
+
+
+def long_document(*facts: str) -> str:
+    """Each fact in a paragraph of its own, far enough apart for separate small windows."""
+    words = ("gardens", "rivers", "mountains", "lanterns", "harbours", "meadows", "orchards")
+    parts = []
+    for number, fact in enumerate(facts):
+        parts += [
+            fact,
+            *(filler(f"{words[number % len(words)]} {word}") for word in ("in", "on", "by")),
+        ]
+    return "\n\n".join(parts)

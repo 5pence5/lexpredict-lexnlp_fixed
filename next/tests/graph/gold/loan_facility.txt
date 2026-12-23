@@ -1,0 +1,88 @@
+TERM LOAN FACILITY AGREEMENT
+
+This facility agreement (this "Agreement") is dated 10 July 2025 and made between:
+
+(1) Calderwick Wind Farms Limited as borrower (the "Borrower");
+(2) Calderwick Energy Group plc as guarantor (the "Parent");
+(3) Northmoor Bank plc as lender (the "Lender"); and
+(4) Northmoor Agency Services Limited as agent of the Lender (the "Agent").
+
+1. INTERPRETATION
+"Business Day" means a day on which banks are open for general business in London.
+"Compliance Certificate" means a certificate in the form agreed with the Agent showing whether Clause 7 is met.
+"Default Margin" means two per cent. per annum.
+"Event of Default" means an event listed in Clause 9.1.
+"Facility" means the term loan facility of £12,000,000 made available under Clause 2.
+"Grace Period" means three Business Days after the due date.
+"Interest Payment Date" means the last day of March, June, September and December in each year.
+"Loan" means the amount borrowed under the Facility and not yet repaid.
+"Margin" means 3.25 per cent. per annum.
+"Reference Rate" means the compounded overnight rate published by the Bank of England.
+"Repayment Date" means 30 June 2032.
+
+2. THE FACILITY
+2.1 Subject to Clause 3, the Lender shall lend the Borrower up to the full amount of the Facility within five Business Days of a written request.
+2.2 The Borrower shall use the Loan only to build the wind farm at Calder Moor.
+2.3 Neither the Lender nor the Agent is obliged to check how the Loan is used.
+
+3. CONDITIONS
+3.1 The Lender is not required to make the Loan until the Agent has received the planning consent, the land lease and a legal opinion.
+3.2 The Agent shall tell the Borrower and the Lender promptly when it has received them.
+
+4. INTEREST
+4.1 Interest accrues on the Loan at the total of the Margin and the Reference Rate.
+4.2 The Borrower shall pay accrued interest on each Interest Payment Date.
+4.3 If the Borrower does not pay an amount on its due date, interest accrues on that amount at the Default Margin above the rate in Clause 4.1 until it is paid. Clause 4.2 applies to that interest as well.
+
+5. REPAYMENT
+5.1 The Borrower shall repay the Loan in equal half-yearly instalments of £1,000,000, starting on 31 December 2026. Any balance shall be repaid on the Repayment Date.
+5.2 The Borrower may repay the whole or part of the Loan early on giving the Agent not less than ten Business Days' notice. If it does so before 10 July 2027, it shall pay a fee of one per cent. of the amount repaid early.
+5.3 Amounts repaid may not be borrowed again.
+
+6. INFORMATION
+6.1 The Borrower shall deliver to the Agent:
+(a) its audited accounts within 120 days after the end of each financial year;
+(b) a Compliance Certificate within 30 days after the end of each quarter; and
+(c) a report on the building work each month until the wind farm is complete.
+6.2 If a Compliance Certificate is late, the Borrower shall pay the Agent an administration charge of £750.
+6.3 The Borrower and the Parent shall each notify the Agent of any Event of Default within one Business Day of becoming aware of it.
+6.4 The Agent shall pass each document it receives under this Clause to the Lender within two Business Days.
+
+7. FINANCIAL COVENANT
+7.1 The Borrower shall ensure that its operating cash flow is at least 120 per cent. of its debt payments in each financial year.
+7.2 If the Borrower does not comply with Clause 7.1, the Parent may put new share capital into the Borrower to make good the shortfall within twenty Business Days of the Compliance Certificate.
+7.3 While the Borrower is in breach of Clause 7.1, it shall not pay any dividend.
+
+8. GENERAL UNDERTAKINGS
+8.1 The Borrower shall not give security over any of its assets except to the Lender.
+8.2 Notwithstanding Clause 8.1, the Borrower may give security over equipment costing less than £100,000 in total.
+8.3 The wind farm shall be kept insured for its full replacement value. If it is not, the Agent may arrange the insurance and the Borrower shall repay the cost on demand.
+8.4 The Parent shall not sell any of its shares in the Borrower.
+
+9. DEFAULT
+9.1 Each of the following is an Event of Default:
+(a) the Borrower does not pay an amount due under this Agreement within the Grace Period;
+(b) any requirement of Clause 7 or Clause 8 is not met;
+(c) the Borrower or the Parent does not comply with any other term of this Agreement and, if that can be put right, it is not put right within 15 Business Days of notice from the Agent; and
+(d) the Borrower or the Parent becomes insolvent.
+9.2 While an Event of Default is continuing the Agent may:
+(a) cancel the Facility; and
+(b) demand immediate repayment of the Loan with accrued interest.
+9.3 The Agent shall not waive an Event of Default without the Lender's written consent.
+
+10. GUARANTEE
+10.1 If the Borrower does not pay an amount when it is due, the Parent shall pay that amount within five Business Days of the Agent's demand.
+10.2 The Parent's liability under Clause 10.1 shall not exceed £13,500,000, plus the cost of enforcing it.
+
+11. THE AGENT, COSTS AND TAX
+11.1 The Borrower shall pay the Agent a fee of £20,000 a year on each anniversary of this Agreement.
+11.2 The Agent is not liable for anything it does or fails to do under this Agreement unless it is grossly negligent or dishonest.
+11.3 If the law requires tax to be taken from a payment, the Borrower shall increase that payment so that the Lender receives the full amount.
+11.4 The reasonable costs of preparing this Agreement shall be paid by the Borrower within 14 days of an invoice.
+
+12. TRANSFERS, NOTICES AND LAW
+12.1 The Lender may transfer its rights to another bank after consulting the Borrower for ten days. Neither the Borrower nor the Parent may transfer any right or duty.
+12.2 A notice sent by email takes effect when it is received in readable form.
+12.3 English law governs this Agreement.
+
+This Agreement has been entered into on the date given at the beginning of it.
