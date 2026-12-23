@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import re
 import sys
+from importlib.util import find_spec
 from typing import Any
 
 import pytest
@@ -15,7 +16,7 @@ from .makepdf import paragraph, pdf, rule, text
 
 pytest.importorskip("pypdfium2")
 
-from lexnext.readers.pdf import Limits, PdfReadError, read_pdf
+from lexnext.readers.pdf import Limits, OcrMissingError, PdfReadError, read_pdf
 
 
 def kinds(doc: Document, kind: str) -> list[str]:
@@ -631,8 +632,16 @@ def test_file_is_tried_out_before_an_engine_of_the_caller_sees_it() -> None:
     with pytest.raises(PdfReadError):
         read_pdf(_greedy(), ocr="always", engine=engine, limits=limits)
     assert not engine.used
-    read_pdf(pdf(SIMPLE), ocr="always", engine=engine)
-    assert engine.used
+
+
+def test_missing_package_is_not_blamed_on_the_file() -> None:
+    engine = _Seen()
+    if find_spec("cv2"):
+        read_pdf(pdf(SIMPLE), ocr="always", engine=engine)
+        assert engine.used
+    else:
+        with pytest.raises(OcrMissingError, match=r"cv2|numpy"):
+            read_pdf(pdf(SIMPLE), ocr="always", engine=engine)
 
 
 def test_time_limits() -> None:
