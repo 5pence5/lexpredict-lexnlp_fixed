@@ -106,6 +106,43 @@ From the command line:
 
 By default all of a document is read, in several requests if needed. Answers from different parts are then put side by side and asked about again. `read="relevant"` reads only the passages that share most words with the question. It is much quicker, but then "not found" proves little, and the status says so. `max_requests` refuses a document that would take more first requests than you want.
 
+## How well it works
+
+One small local model, `qwen3:4b-instruct` in Ollama on four CPU cores, was asked
+132 questions about 22 public contracts from the development half of CUAD. The plan
+was 144 questions over 24 contracts; the model server reached a time limit before the
+last two, which were cut by file order and not by result.
+
+| | Answered | Withheld | Not found |
+|---|---|---|---|
+| CUAD marks a passage that answers it (78) | 53 | 17 | 8 |
+| CUAD marks nothing (54) | 3 | 7 | 44 |
+
+- All 58 quotes returned are in the contract word for word.
+- 51 of the 53 answers quote text that overlaps the passage CUAD marks. That shows
+  the right place was found, not that every answer is right.
+- A question took about 41 seconds.
+
+An exact quote does not make an answer right. All 56 answers were read against their
+quotes by an AI reviewer, not a lawyer, and these did not hold up:
+
+- "Yes, a party can end this without giving a reason", over a quote that lists the
+  reasons needed. The second look let it through.
+- A notice period for ending the contract given as the notice period for stopping a
+  renewal.
+- An appointment that is exclusive at first described as not exclusive.
+- Arguable: two exclusions of consequential loss given as a limit on liability.
+
+The 17 withheld answers are the main cost. The commonest causes were a quote that is
+not in the text, often because a page number or a ruled line splits the sentence, and
+a second look that did not agree.
+
+Read these numbers with care. The set is small, favours short contracts and rare
+clauses, and is not a random sample. In a check of 15 questions, 6 of the "marks
+nothing" labels were wrong or arguable. Not measured: larger or hosted models, and
+`fill()` with typed fields on real contracts. `tools/cuad_build.py` and
+`tools/cuad_run.py` repeat the run.
+
 ## What it does not do
 
 - A checked quote is not proof that the answer is right. The model may have missed a better clause, and the second look can be wrong.
