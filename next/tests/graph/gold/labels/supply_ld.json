@@ -1,0 +1,1203 @@
+{
+ "contract": "supply_ld",
+ "title": "Supply Agreement",
+ "date": "2025-09-01",
+ "clauses": [
+  {
+   "id": "c-Article-I",
+   "label": "Article I",
+   "heading": "DEFINED TERMS",
+   "parent": null,
+   "starts": "ARTICLE I -",
+   "ends": "of the Goods concerned."
+  },
+  {
+   "id": "c-1.1",
+   "label": "1.1",
+   "heading": "",
+   "parent": "c-Article-I",
+   "starts": "Section 1.1 \"Delivery",
+   "ends": "accepts that Purchase Order."
+  },
+  {
+   "id": "c-1.2",
+   "label": "1.2",
+   "heading": "",
+   "parent": "c-Article-I",
+   "starts": "Section 1.2 \"Goods\"",
+   "ends": "listed in Exhibit A."
+  },
+  {
+   "id": "c-1.3",
+   "label": "1.3",
+   "heading": "",
+   "parent": "c-Article-I",
+   "starts": "Section 1.3 \"Late",
+   "ends": "if that is lower."
+  },
+  {
+   "id": "c-1.4",
+   "label": "1.4",
+   "heading": "",
+   "parent": "c-Article-I",
+   "starts": "Section 1.4 \"Purchase",
+   "ends": "Buyer under Section 2.1."
+  },
+  {
+   "id": "c-1.5",
+   "label": "1.5",
+   "heading": "",
+   "parent": "c-Article-I",
+   "starts": "Section 1.5 \"Purchase",
+   "ends": "prices in Exhibit A."
+  },
+  {
+   "id": "c-1.6",
+   "label": "1.6",
+   "heading": "",
+   "parent": "c-Article-I",
+   "starts": "Section 1.6 \"Warranty",
+   "ends": "of the Goods concerned."
+  },
+  {
+   "id": "c-Article-II",
+   "label": "Article II",
+   "heading": "ORDERS AND FORECASTS",
+   "parent": null,
+   "starts": "ARTICLE II -",
+   "ends": "a commitment to buy."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-Article-II",
+   "starts": "Section 2.1 Buyer",
+   "ends": "Order is deemed accepted."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-Article-II",
+   "starts": "Section 2.2 Buyer",
+   "ends": "a commitment to buy."
+  },
+  {
+   "id": "c-Article-III",
+   "label": "Article III",
+   "heading": "DELIVERY",
+   "parent": null,
+   "starts": "ARTICLE III -",
+   "ends": "shipment at Seller's cost."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-Article-III",
+   "starts": "Section 3.1 Seller",
+   "ends": "before the Delivery Date."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-Article-III",
+   "starts": "Section 3.2 Seller",
+   "ends": "plan in that notice."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "",
+   "parent": "c-Article-III",
+   "starts": "Section 3.3 Seller",
+   "ends": "shipment at Seller's cost."
+  },
+  {
+   "id": "c-Article-IV",
+   "label": "Article IV",
+   "heading": "PRICE AND PAYMENT",
+   "parent": null,
+   "starts": "ARTICLE IV -",
+   "ends": "(90) days' written notice."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-Article-IV",
+   "starts": "Section 4.1 Buyer",
+   "ends": "of a correct invoice."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-Article-IV",
+   "starts": "Section 4.2 Any",
+   "ends": "Late Charge until paid."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-Article-IV",
+   "starts": "Section 4.3 Buyer",
+   "ends": "it under Section 8.1."
+  },
+  {
+   "id": "c-4.4",
+   "label": "4.4",
+   "heading": "",
+   "parent": "c-Article-IV",
+   "starts": "Section 4.4 Seller",
+   "ends": "(90) days' written notice."
+  },
+  {
+   "id": "c-Article-V",
+   "label": "Article V",
+   "heading": "INSPECTION AND WARRANTY",
+   "parent": null,
+   "starts": "ARTICLE V -",
+   "ends": "of the defective Goods."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-Article-V",
+   "starts": "Section 5.1 Buyer",
+   "ends": "would not have revealed."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-Article-V",
+   "starts": "Section 5.2 Seller",
+   "ends": "during the Warranty Period."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-Article-V",
+   "starts": "Section 5.3 If",
+   "ends": "of the defective Goods."
+  },
+  {
+   "id": "c-Article-VI",
+   "label": "Article VI",
+   "heading": "TOOLING AND RECORDS",
+   "parent": null,
+   "starts": "ARTICLE VI -",
+   "ends": "(7) years after shipment."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-Article-VI",
+   "starts": "Section 6.1 All",
+   "ends": "for any other customer."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-Article-VI",
+   "starts": "Section 6.2 Seller",
+   "ends": "(7) years after shipment."
+  },
+  {
+   "id": "c-Article-VII",
+   "label": "Article VII",
+   "heading": "INDEMNITY",
+   "parent": null,
+   "starts": "ARTICLE VII -",
+   "ends": "designs infringe a patent."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-Article-VII",
+   "starts": "Section 7.1 Seller",
+   "ends": "defect in the Goods."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-Article-VII",
+   "starts": "Section 7.2 Buyer",
+   "ends": "designs infringe a patent."
+  },
+  {
+   "id": "c-Article-VIII",
+   "label": "Article VIII",
+   "heading": "REMEDIES AND LIMITS",
+   "parent": null,
+   "starts": "ARTICLE VIII -",
+   "ends": "or to gross negligence."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-Article-VIII",
+   "starts": "Section 8.1 If",
+   "ends": "and not a penalty."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-Article-VIII",
+   "starts": "Section 8.2 If",
+   "ends": "Purchase Order without charge."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-Article-VIII",
+   "starts": "Section 8.3 Except",
+   "ends": "months before the claim."
+  },
+  {
+   "id": "c-8.4",
+   "label": "8.4",
+   "heading": "",
+   "parent": "c-Article-VIII",
+   "starts": "Section 8.4 The",
+   "ends": "or to gross negligence."
+  },
+  {
+   "id": "c-Article-IX",
+   "label": "Article IX",
+   "heading": "CONFIDENTIALITY",
+   "parent": null,
+   "starts": "ARTICLE IX -",
+   "ends": "to any other remedy."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-Article-IX",
+   "starts": "Section 9.1 Neither",
+   "ends": "need to know them."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-Article-IX",
+   "starts": "Section 9.2 If",
+   "ends": "to any other remedy."
+  },
+  {
+   "id": "c-Article-X",
+   "label": "Article X",
+   "heading": "TERM AND TERMINATION",
+   "parent": null,
+   "starts": "ARTICLE X -",
+   "ends": "doing so from Seller."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-Article-X",
+   "starts": "Section 10.1 This",
+   "ends": "until August 31, 2028."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-Article-X",
+   "starts": "Section 10.2 Either",
+   "ends": "after notice describing it."
+  },
+  {
+   "id": "c-10.3",
+   "label": "10.3",
+   "heading": "",
+   "parent": "c-Article-X",
+   "starts": "Section 10.3 On",
+   "ends": "doing so from Seller."
+  },
+  {
+   "id": "c-Article-XI",
+   "label": "Article XI",
+   "heading": "GENERAL",
+   "parent": null,
+   "starts": "ARTICLE XI -",
+   "ends": "ten or fewer pieces."
+  },
+  {
+   "id": "c-11.1",
+   "label": "11.1",
+   "heading": "",
+   "parent": "c-Article-XI",
+   "starts": "Section 11.1 Neither",
+   "ends": "anything in Article VIII."
+  },
+  {
+   "id": "c-11.2",
+   "label": "11.2",
+   "heading": "",
+   "parent": "c-Article-XI",
+   "starts": "Section 11.2 Neither",
+   "ends": "the other's written consent."
+  },
+  {
+   "id": "c-11.3",
+   "label": "11.3",
+   "heading": "",
+   "parent": "c-Article-XI",
+   "starts": "Section 11.3 Ohio",
+   "ends": "parties have signed it."
+  },
+  {
+   "id": "c-11.4",
+   "label": "11.4",
+   "heading": "",
+   "parent": "c-Article-XI",
+   "starts": "Section 11.4 Notwithstanding",
+   "ends": "ten or fewer pieces."
+  },
+  {
+   "id": "c-Exhibit-A",
+   "label": "Exhibit A",
+   "heading": "GOODS AND UNIT PRICES",
+   "parent": null,
+   "starts": "EXHIBIT A -",
+   "ends": "240 mm: $890.00 each."
+  },
+  {
+   "id": "c-Exhibit-A.1",
+   "label": "Exhibit A.1",
+   "heading": "",
+   "parent": "c-Exhibit-A",
+   "starts": "1. Propeller hub,",
+   "ends": "600 mm: $4,150.00 each."
+  },
+  {
+   "id": "c-Exhibit-A.2",
+   "label": "Exhibit A.2",
+   "heading": "",
+   "parent": "c-Exhibit-A",
+   "starts": "2. Shaft sleeve,",
+   "ends": "240 mm: $890.00 each."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Corvane Marine Industries, Inc.",
+   "aliases": ["Buyer", "Corvane"],
+   "forms": ["Corvane Marine Industries, Inc.", "Buyer", "Corvane"],
+   "count": 25,
+   "at": {
+    "clause": null,
+    "quote": "Corvane Marine Industries, Inc., a Delaware corporation (\"Buyer\" or \"Corvane\")"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Tolland Castings LLC",
+   "aliases": ["Seller", "Tolland"],
+   "forms": ["Tolland Castings LLC", "Seller", "Tolland"],
+   "count": 29,
+   "at": {
+    "clause": null,
+    "quote": "Tolland Castings LLC, an Ohio limited liability company (\"Seller\" or \"Tolland\")"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Agreement",
+   "forms": ["Agreement"],
+   "count": 6,
+   "at": {
+    "clause": null,
+    "quote": "This Supply Agreement (this \"Agreement\") is entered into as of September 1, 2025"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Buyer",
+   "forms": ["Buyer"],
+   "count": 22,
+   "at": {
+    "clause": null,
+    "quote": "Corvane Marine Industries, Inc., a Delaware corporation (\"Buyer\" or \"Corvane\")"
+   }
+  },
+  {
+   "id": "t3",
+   "term": "Seller",
+   "forms": ["Seller"],
+   "count": 26,
+   "at": {
+    "clause": null,
+    "quote": "Tolland Castings LLC, an Ohio limited liability company (\"Seller\" or \"Tolland\")"
+   }
+  },
+  {
+   "id": "t4",
+   "term": "Delivery Date",
+   "forms": ["Delivery Date"],
+   "count": 1,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Delivery Date\" means, for each Purchase Order, the date falling sixty (60) days after Seller accepts that Purchase Order."
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Goods",
+   "forms": ["Goods"],
+   "count": 13,
+   "at": {
+    "clause": "1.2",
+    "quote": "\"Goods\" means the propeller hubs and shaft sleeves listed in Exhibit A."
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Late Charge",
+   "forms": ["Late Charge"],
+   "count": 1,
+   "at": {
+    "clause": "1.3",
+    "quote": "\"Late Charge\" means one and one-half percent (1.5%) per month, or the highest rate allowed by law if that is lower."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Purchase Order",
+   "forms": ["Purchase Order", "Purchase Orders"],
+   "count": 8,
+   "at": {
+    "clause": "1.4",
+    "quote": "\"Purchase Order\" means a written order for Goods issued by Buyer under Section 2.1."
+   }
+  },
+  {
+   "id": "t8",
+   "term": "Purchase Price",
+   "forms": ["Purchase Price"],
+   "count": 6,
+   "at": {
+    "clause": "1.5",
+    "quote": "\"Purchase Price\" means the price of the Goods in a Purchase Order, worked out from the unit prices in Exhibit A."
+   }
+  },
+  {
+   "id": "t9",
+   "term": "Warranty Period",
+   "forms": ["Warranty Period"],
+   "count": 1,
+   "at": {
+    "clause": "1.6",
+    "quote": "\"Warranty Period\" means eighteen (18) months from delivery of the Goods concerned."
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["Exhibit A"],
+   "relation": "refers_to",
+   "at": {"clause": "1.2", "quote": "Exhibit A"}
+  },
+  {
+   "id": "r2",
+   "targets": ["2.1"],
+   "relation": "refers_to",
+   "at": {"clause": "1.4", "quote": "Section 2.1"}
+  },
+  {
+   "id": "r3",
+   "targets": ["Exhibit A"],
+   "relation": "refers_to",
+   "at": {"clause": "1.5", "quote": "Exhibit A"}
+  },
+  {
+   "id": "r4",
+   "targets": ["8.1"],
+   "relation": "refers_to",
+   "at": {"clause": "4.3", "quote": "Section 8.1"}
+  },
+  {
+   "id": "r5",
+   "targets": ["Exhibit A"],
+   "relation": "refers_to",
+   "at": {"clause": "4.4", "quote": "Exhibit A"}
+  },
+  {
+   "id": "r6",
+   "targets": ["5.2"],
+   "relation": "breach_of",
+   "at": {"clause": "5.3", "quote": "Section 5.2"}
+  },
+  {
+   "id": "r7",
+   "targets": ["3.1"],
+   "relation": "breach_of",
+   "at": {"clause": "8.1", "quote": "Section 3.1"}
+  },
+  {
+   "id": "r8",
+   "targets": ["8.4"],
+   "relation": "subject_to",
+   "at": {"clause": "8.3", "quote": "Except as stated in Section 8.4"}
+  },
+  {
+   "id": "r9",
+   "targets": ["8.3"],
+   "relation": "refers_to",
+   "at": {"clause": "8.4", "quote": "Section 8.3"}
+  },
+  {
+   "id": "r10",
+   "targets": ["Article VII"],
+   "relation": "refers_to",
+   "at": {"clause": "8.4", "quote": "Article VII"}
+  },
+  {
+   "id": "r11",
+   "targets": ["9.1"],
+   "relation": "breach_of",
+   "at": {"clause": "8.4", "quote": "Section 9.1"}
+  },
+  {
+   "id": "r12",
+   "targets": ["9.1"],
+   "relation": "breach_of",
+   "at": {"clause": "9.2", "quote": "Section 9.1"}
+  },
+  {
+   "id": "r13",
+   "targets": ["Article VIII"],
+   "relation": "notwithstanding",
+   "at": {"clause": "11.1", "quote": "This Section applies despite anything in Article VIII"}
+  },
+  {
+   "id": "r14",
+   "targets": ["3.3"],
+   "relation": "notwithstanding",
+   "at": {"clause": "11.4", "quote": "Notwithstanding Section 3.3"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1-1",
+   "kind": "permission",
+   "at": {"clause": "2.1", "quote": "Buyer may order Goods by sending Seller a Purchase Order."},
+   "bearer": {"clause": "2.1", "quote": "Buyer"},
+   "action": {"clause": "2.1", "quote": "order Goods by sending Seller a Purchase Order"},
+   "counterparties": [{"clause": "2.1", "quote": "Seller", "in": "Seller a"}]
+  },
+  {
+   "id": "n-2.1-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "Seller shall accept or reject each Purchase Order in writing within five (5) business days after receiving it."
+   },
+   "bearer": {"clause": "2.1", "quote": "Seller", "in": "Seller shall"},
+   "action": {"clause": "2.1", "quote": "accept or reject each Purchase Order in writing"},
+   "timing": [{"clause": "2.1", "quote": "within five (5) business days after receiving it"}]
+  },
+  {
+   "id": "n-2.1-3",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "If Seller does neither within that time, the Purchase Order is deemed accepted."
+   },
+   "action": {"clause": "2.1", "quote": "is deemed accepted"},
+   "conditions": [{"clause": "2.1", "quote": "If Seller does neither within that time"}]
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.2",
+    "quote": "Buyer shall provide Seller with a rolling six-month forecast by the tenth day of each calendar quarter."
+   },
+   "bearer": {"clause": "2.2", "quote": "Buyer"},
+   "action": {"clause": "2.2", "quote": "provide Seller with a rolling six-month forecast"},
+   "counterparties": [{"clause": "2.2", "quote": "Seller"}],
+   "timing": [{"clause": "2.2", "quote": "by the tenth day of each calendar quarter"}]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "Seller shall deliver the Goods in each Purchase Order to Buyer's plant in Mobile, Alabama on or before the Delivery Date."
+   },
+   "bearer": {"clause": "3.1", "quote": "Seller"},
+   "action": {
+    "clause": "3.1",
+    "quote": "deliver the Goods in each Purchase Order to Buyer's plant in Mobile, Alabama"
+   },
+   "timing": [{"clause": "3.1", "quote": "on or before the Delivery Date"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "Seller shall notify Buyer in writing within two (2) days after learning of any likely delay"
+   },
+   "bearer": {"clause": "3.2", "quote": "Seller"},
+   "action": {"clause": "3.2", "quote": "notify Buyer in writing"},
+   "counterparties": [{"clause": "3.2", "quote": "Buyer"}],
+   "timing": [{"clause": "3.2", "quote": "within two (2) days after learning of any likely delay"}]
+  },
+  {
+   "id": "n-3.2-2",
+   "kind": "obligation",
+   "at": {"clause": "3.2", "quote": "shall include a recovery plan in that notice"},
+   "bearer": {"clause": "3.2", "quote": "Seller"},
+   "action": {"clause": "3.2", "quote": "include a recovery plan in that notice"}
+  },
+  {
+   "id": "n-3.3-1",
+   "kind": "obligation",
+   "at": {"clause": "3.3", "quote": "Seller shall pack the Goods to prevent damage in transit"},
+   "bearer": {"clause": "3.3", "quote": "Seller", "in": "Seller shall"},
+   "action": {"clause": "3.3", "quote": "pack the Goods to prevent damage in transit"}
+  },
+  {
+   "id": "n-3.3-2",
+   "kind": "obligation",
+   "at": {"clause": "3.3", "quote": "shall enclose a mill certificate with each shipment"},
+   "bearer": {"clause": "3.3", "quote": "Seller", "in": "Seller shall"},
+   "action": {"clause": "3.3", "quote": "enclose a mill certificate with each shipment"}
+  },
+  {
+   "id": "n-3.3-3",
+   "kind": "permission",
+   "at": {
+    "clause": "3.3",
+    "quote": "If a shipment arrives without its mill certificate, Buyer may refuse the shipment at Seller's cost."
+   },
+   "bearer": {"clause": "3.3", "quote": "Buyer"},
+   "action": {"clause": "3.3", "quote": "refuse the shipment at Seller's cost"},
+   "conditions": [{"clause": "3.3", "quote": "If a shipment arrives without its mill certificate"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "Buyer shall pay the Purchase Price within forty-five (45) days after the later of delivery and receipt of a correct invoice."
+   },
+   "bearer": {"clause": "4.1", "quote": "Buyer"},
+   "action": {"clause": "4.1", "quote": "pay the Purchase Price"},
+   "timing": [
+    {
+     "clause": "4.1",
+     "quote": "within forty-five (45) days after the later of delivery and receipt of a correct invoice"
+    }
+   ]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "Any amount not paid when due accrues interest at the Late Charge until paid."
+   },
+   "action": {"clause": "4.2", "quote": "accrues interest at the Late Charge"},
+   "conditions": [{"clause": "4.2", "quote": "Any amount not paid when due"}],
+   "timing": [{"clause": "4.2", "quote": "until paid"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.3",
+    "quote": "Buyer may set off against the Purchase Price any amount that Seller owes it under Section 8.1."
+   },
+   "bearer": {"clause": "4.3", "quote": "Buyer"},
+   "action": {
+    "clause": "4.3",
+    "quote": "set off against the Purchase Price any amount that Seller owes it under Section 8.1"
+   }
+  },
+  {
+   "id": "n-4.4-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "4.4",
+    "quote": "Seller shall not raise the unit prices in Exhibit A before September 1, 2026."
+   },
+   "bearer": {"clause": "4.4", "quote": "Seller", "in": "Seller shall"},
+   "action": {"clause": "4.4", "quote": "raise the unit prices in Exhibit A"},
+   "timing": [{"clause": "4.4", "quote": "before September 1, 2026"}]
+  },
+  {
+   "id": "n-4.4-2",
+   "kind": "permission",
+   "at": {
+    "clause": "4.4",
+    "quote": "After that date Seller may raise them once in each calendar year by no more than three percent (3%), if it gives Buyer at least ninety (90) days' written notice."
+   },
+   "bearer": {"clause": "4.4", "quote": "Seller", "in": "Seller may"},
+   "action": {
+    "clause": "4.4",
+    "quote": "raise them once in each calendar year by no more than three percent (3%)"
+   },
+   "conditions": [{"clause": "4.4", "quote": "if it gives Buyer at least ninety (90) days' written notice"}],
+   "timing": [
+    {"clause": "4.4", "quote": "After that date"},
+    {"clause": "4.4", "quote": "at least ninety (90) days' written notice"}
+   ]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "Buyer shall inspect the Goods within fifteen (15) days after delivery."
+   },
+   "bearer": {"clause": "5.1", "quote": "Buyer"},
+   "action": {"clause": "5.1", "quote": "inspect the Goods"},
+   "timing": [{"clause": "5.1", "quote": "within fifteen (15) days after delivery"}]
+  },
+  {
+   "id": "n-5.1-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "Goods not rejected in writing within that period are deemed accepted, except for defects that a reasonable inspection would not have revealed."
+   },
+   "action": {"clause": "5.1", "quote": "are deemed accepted"},
+   "conditions": [{"clause": "5.1", "quote": "Goods not rejected in writing within that period"}],
+   "exceptions": [
+    {
+     "clause": "5.1",
+     "quote": "except for defects that a reasonable inspection would not have revealed"
+    }
+   ]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "Seller warrants that the Goods will be free from defects in material and workmanship during the Warranty Period."
+   },
+   "bearer": {"clause": "5.2", "quote": "Seller"},
+   "action": {
+    "clause": "5.2",
+    "quote": "warrants that the Goods will be free from defects in material and workmanship"
+   },
+   "timing": [{"clause": "5.2", "quote": "during the Warranty Period"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "If any Goods do not meet the warranty in Section 5.2, Seller shall, at its own cost and within twenty (20) days after Buyer's notice, repair or replace them."
+   },
+   "bearer": {"clause": "5.3", "quote": "Seller", "in": "Seller shall,"},
+   "action": {"clause": "5.3", "quote": "repair or replace them"},
+   "conditions": [{"clause": "5.3", "quote": "If any Goods do not meet the warranty in Section 5.2"}],
+   "timing": [{"clause": "5.3", "quote": "within twenty (20) days after Buyer's notice"}]
+  },
+  {
+   "id": "n-5.3-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "If Seller does not do so, it shall refund the Purchase Price of the defective Goods."
+   },
+   "bearer": {"clause": "5.3", "quote": "it", "in": "it shall"},
+   "action": {"clause": "5.3", "quote": "refund the Purchase Price of the defective Goods"},
+   "conditions": [{"clause": "5.3", "quote": "If Seller does not do so"}]
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "prohibition",
+   "at": {"clause": "6.1", "quote": "Seller shall not use them for any other customer."},
+   "bearer": {"clause": "6.1", "quote": "Seller"},
+   "action": {"clause": "6.1", "quote": "use them for any other customer"}
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.2",
+    "quote": "Seller shall keep heat and inspection records for each casting for seven (7) years after shipment."
+   },
+   "bearer": {"clause": "6.2", "quote": "Seller"},
+   "action": {"clause": "6.2", "quote": "keep heat and inspection records for each casting"},
+   "timing": [{"clause": "6.2", "quote": "for seven (7) years after shipment"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "Seller shall defend and indemnify Buyer against third-party claims for injury or property damage caused by a defect in the Goods."
+   },
+   "bearer": {"clause": "7.1", "quote": "Seller"},
+   "action": {
+    "clause": "7.1",
+    "quote": "defend and indemnify Buyer against third-party claims for injury or property damage"
+   },
+   "counterparties": [{"clause": "7.1", "quote": "Buyer"}],
+   "conditions": [{"clause": "7.1", "quote": "caused by a defect in the Goods"}]
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.2",
+    "quote": "Buyer shall defend and indemnify Seller against third-party claims that Buyer's own designs infringe a patent."
+   },
+   "bearer": {"clause": "7.2", "quote": "Buyer", "in": "Buyer shall"},
+   "action": {"clause": "7.2", "quote": "defend and indemnify Seller against third-party claims"},
+   "counterparties": [{"clause": "7.2", "quote": "Seller"}],
+   "conditions": [{"clause": "7.2", "quote": "that Buyer's own designs infringe a patent"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.1",
+    "quote": "If Seller misses the deadline in Section 3.1, Seller shall pay Buyer liquidated damages of one-half of one percent (0.5%) of the Purchase Price of the late Goods for each day of delay, up to a maximum of ten percent (10%) of that Purchase Price."
+   },
+   "bearer": {"clause": "8.1", "quote": "Seller", "in": "Seller shall"},
+   "action": {
+    "clause": "8.1",
+    "quote": "pay Buyer liquidated damages of one-half of one percent (0.5%) of the Purchase Price of the late Goods for each day of delay, up to a maximum of ten percent (10%) of that Purchase Price"
+   },
+   "counterparties": [{"clause": "8.1", "quote": "Buyer", "in": "Buyer liquidated"}],
+   "conditions": [{"clause": "8.1", "quote": "If Seller misses the deadline in Section 3.1"}]
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "8.2",
+    "quote": "If a delivery is more than thirty (30) days late, Buyer may cancel the affected Purchase Order without charge."
+   },
+   "bearer": {"clause": "8.2", "quote": "Buyer"},
+   "action": {"clause": "8.2", "quote": "cancel the affected Purchase Order without charge"},
+   "conditions": [{"clause": "8.2", "quote": "If a delivery is more than thirty (30) days late"}]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.3",
+    "quote": "neither party's total liability under this Agreement will exceed two hundred percent (200%) of the Purchase Price paid or payable in the twelve (12) months before the claim"
+   },
+   "bearer": {"clause": "8.3", "quote": "neither party"},
+   "action": {
+    "clause": "8.3",
+    "quote": "exceed two hundred percent (200%) of the Purchase Price paid or payable in the twelve (12) months before the claim"
+   }
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "9.1",
+    "quote": "Neither party shall disclose the other's drawings, prices or processes to anyone except employees and advisers who need to know them."
+   },
+   "bearer": {"clause": "9.1", "quote": "Neither party"},
+   "action": {"clause": "9.1", "quote": "disclose the other's drawings, prices or processes to anyone"},
+   "exceptions": [{"clause": "9.1", "quote": "except employees and advisers who need to know them"}]
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "right",
+   "at": {
+    "clause": "9.2",
+    "quote": "If a party breaches Section 9.1, the other party is entitled to seek an injunction in addition to any other remedy."
+   },
+   "bearer": {"clause": "9.2", "quote": "the other party"},
+   "action": {"clause": "9.2", "quote": "seek an injunction in addition to any other remedy"},
+   "conditions": [{"clause": "9.2", "quote": "If a party breaches Section 9.1"}]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.2",
+    "quote": "Either party may terminate this Agreement by written notice if the other is in material breach and has not cured the breach within thirty (30) days after notice describing it."
+   },
+   "bearer": {"clause": "10.2", "quote": "Either party"},
+   "action": {"clause": "10.2", "quote": "terminate this Agreement by written notice"},
+   "conditions": [
+    {
+     "clause": "10.2",
+     "quote": "if the other is in material breach and has not cured the breach within thirty (30) days after notice describing it"
+    }
+   ]
+  },
+  {
+   "id": "n-10.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.3",
+    "quote": "On termination or expiration, Seller shall return Buyer's patterns and molds within thirty (30) days."
+   },
+   "bearer": {"clause": "10.3", "quote": "Seller", "in": "Seller shall"},
+   "action": {"clause": "10.3", "quote": "return Buyer's patterns and molds"},
+   "timing": [
+    {"clause": "10.3", "quote": "On termination or expiration"},
+    {"clause": "10.3", "quote": "within thirty (30) days"}
+   ]
+  },
+  {
+   "id": "n-10.3-2",
+   "kind": "permission",
+   "at": {
+    "clause": "10.3",
+    "quote": "If Seller fails to return them in that time, Buyer may collect them and recover the cost of doing so from Seller."
+   },
+   "bearer": {"clause": "10.3", "quote": "Buyer", "in": "Buyer may"},
+   "action": {"clause": "10.3", "quote": "collect them and recover the cost of doing so from Seller"},
+   "counterparties": [{"clause": "10.3", "quote": "Seller", "in": "Seller."}],
+   "conditions": [{"clause": "10.3", "quote": "If Seller fails to return them in that time"}]
+  },
+  {
+   "id": "n-11.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "11.1",
+    "quote": "Neither party is liable for delay caused by fire, flood, war or government action, if it notifies the other within three (3) days of the event."
+   },
+   "bearer": {"clause": "11.1", "quote": "Neither party"},
+   "action": {"clause": "11.1", "quote": "liable for delay"},
+   "conditions": [
+    {"clause": "11.1", "quote": "caused by fire, flood, war or government action"},
+    {"clause": "11.1", "quote": "if it notifies the other within three (3) days of the event"}
+   ]
+  },
+  {
+   "id": "n-11.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "11.2",
+    "quote": "Neither party shall assign this Agreement without the other's written consent."
+   },
+   "bearer": {"clause": "11.2", "quote": "Neither party"},
+   "action": {"clause": "11.2", "quote": "assign this Agreement"},
+   "exceptions": [{"clause": "11.2", "quote": "without the other's written consent"}]
+  },
+  {
+   "id": "n-11.4-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "11.4",
+    "quote": "Seller is not required to enclose a mill certificate for a sample shipment of ten or fewer pieces"
+   },
+   "bearer": {"clause": "11.4", "quote": "Seller"},
+   "action": {"clause": "11.4", "quote": "enclose a mill certificate"},
+   "conditions": [{"clause": "11.4", "quote": "for a sample shipment of ten or fewer pieces"}]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1.1-1",
+   "relation": "within",
+   "value": 60.0,
+   "unit": "day",
+   "at": {
+    "clause": "1.1",
+    "quote": "the date falling sixty (60) days after Seller accepts that Purchase Order"
+   },
+   "trigger": {"clause": "1.1", "quote": "Seller accepts that Purchase Order"}
+  },
+  {
+   "id": "d-1.6-1",
+   "relation": "during",
+   "value": 18.0,
+   "unit": "month",
+   "at": {"clause": "1.6", "quote": "eighteen (18) months from delivery of the Goods concerned"},
+   "trigger": {"clause": "1.6", "quote": "delivery of the Goods concerned"}
+  },
+  {
+   "id": "d-2.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "2.1", "quote": "within five (5) business days after receiving it"},
+   "trigger": {"clause": "2.1", "quote": "receiving it"}
+  },
+  {
+   "id": "d-2.2-1",
+   "relation": "by",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "2.2", "quote": "by the tenth day of each calendar quarter"},
+   "trigger": {"clause": "2.2", "quote": "each calendar quarter"}
+  },
+  {
+   "id": "d-3.2-1",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "day",
+   "at": {"clause": "3.2", "quote": "within two (2) days after learning of any likely delay"},
+   "trigger": {"clause": "3.2", "quote": "learning of any likely delay"}
+  },
+  {
+   "id": "d-4.1-1",
+   "relation": "within",
+   "value": 45.0,
+   "unit": "day",
+   "at": {
+    "clause": "4.1",
+    "quote": "within forty-five (45) days after the later of delivery and receipt of a correct invoice"
+   },
+   "trigger": {"clause": "4.1", "quote": "the later of delivery and receipt of a correct invoice"}
+  },
+  {
+   "id": "d-4.4-1",
+   "relation": "before",
+   "date": "2026-09-01",
+   "at": {"clause": "4.4", "quote": "before September 1, 2026"}
+  },
+  {
+   "id": "d-4.4-2",
+   "relation": "at_least_before",
+   "value": 90.0,
+   "unit": "day",
+   "at": {"clause": "4.4", "quote": "at least ninety (90) days' written notice"}
+  },
+  {
+   "id": "d-5.1-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "day",
+   "at": {"clause": "5.1", "quote": "within fifteen (15) days after delivery"},
+   "trigger": {"clause": "5.1", "quote": "delivery"}
+  },
+  {
+   "id": "d-5.3-1",
+   "relation": "within",
+   "value": 20.0,
+   "unit": "day",
+   "at": {"clause": "5.3", "quote": "within twenty (20) days after Buyer's notice"},
+   "trigger": {"clause": "5.3", "quote": "Buyer's notice"}
+  },
+  {
+   "id": "d-6.2-1",
+   "relation": "during",
+   "value": 7.0,
+   "unit": "year",
+   "at": {"clause": "6.2", "quote": "for seven (7) years after shipment"},
+   "trigger": {"clause": "6.2", "quote": "shipment"}
+  },
+  {
+   "id": "d-8.2-1",
+   "relation": "after",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "8.2", "quote": "more than thirty (30) days late"}
+  },
+  {
+   "id": "d-10.1-1",
+   "relation": "by",
+   "date": "2028-08-31",
+   "at": {"clause": "10.1", "quote": "August 31, 2028"}
+  },
+  {
+   "id": "d-10.2-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "10.2", "quote": "within thirty (30) days after notice describing it"},
+   "trigger": {"clause": "10.2", "quote": "notice describing it"}
+  },
+  {
+   "id": "d-10.3-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "10.3", "quote": "within thirty (30) days"}
+  },
+  {
+   "id": "d-11.1-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "day",
+   "at": {"clause": "11.1", "quote": "within three (3) days of the event"},
+   "trigger": {"clause": "11.1", "quote": "the event"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-1.3-1",
+   "kind": "rate",
+   "value": "1.5",
+   "per": "month",
+   "at": {"clause": "1.3", "quote": "one and one-half percent (1.5%) per month"}
+  },
+  {
+   "id": "a-4.4-1",
+   "kind": "cap",
+   "value": "3",
+   "at": {"clause": "4.4", "quote": "no more than three percent (3%)"}
+  },
+  {
+   "id": "a-8.1-1",
+   "kind": "rate",
+   "value": "0.5",
+   "per": "day",
+   "cap": "10",
+   "cap_unit": "percent",
+   "at": {
+    "clause": "8.1",
+    "quote": "one-half of one percent (0.5%) of the Purchase Price of the late Goods for each day of delay, up to a maximum of ten percent (10%) of that Purchase Price"
+   },
+   "base": {"clause": "8.1", "quote": "the Purchase Price of the late Goods"}
+  },
+  {
+   "id": "a-8.3-1",
+   "kind": "cap",
+   "value": "200",
+   "at": {
+    "clause": "8.3",
+    "quote": "two hundred percent (200%) of the Purchase Price paid or payable in the twelve (12) months before the claim"
+   },
+   "base": {
+    "clause": "8.3",
+    "quote": "the Purchase Price paid or payable in the twelve (12) months before the claim"
+   }
+  },
+  {
+   "id": "a-Exhibit-A.1-1",
+   "kind": "fixed",
+   "value": "4150",
+   "currency": "USD",
+   "at": {"clause": "Exhibit A.1", "quote": "$4,150.00"}
+  },
+  {
+   "id": "a-Exhibit-A.2-1",
+   "kind": "fixed",
+   "value": "890",
+   "currency": "USD",
+   "at": {"clause": "Exhibit A.2", "quote": "$890.00"}
+  }
+ ]
+}

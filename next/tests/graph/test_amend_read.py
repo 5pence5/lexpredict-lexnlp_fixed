@@ -1,0 +1,529 @@
+# SPDX-License-Identifier: MIT
+from __future__ import annotations
+
+import time
+
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from lexnext.graph.amend_read import (
+    Instruction,
+    dates_in,
+    join_label,
+    labels_in,
+    normal_label,
+    read_amendment,
+    read_amendments,
+)
+
+from . import score_amendments
+
+UK = """DEED OF VARIATION
+
+THIS DEED is made on 3 March 2021 between Alpha Limited ("Supplier") and Beta plc ("Customer").
+
+This Deed amends the Services Agreement dated 1 June 2019 between the parties.
+
+The parties agree as follows:
+
+{}
+
+In all other respects the Agreement shall continue in full force and effect.
+"""
+US = """FIRST AMENDMENT TO SUPPLY AGREEMENT
+
+This First Amendment (this "Amendment") is entered into as of May 5, 2020 (the "Amendment Date")
+by and between Alpha, Inc. ("Seller") and Beta LLC ("Buyer").
+
+WHEREAS, the parties entered into that certain Supply Agreement dated as of January 2, 2018
+(the "Agreement"); and
+
+WHEREAS, the parties wish to amend Section 99 of the Agreement.
+
+NOW, THEREFORE, the parties agree as follows:
+
+{}
+
+Except as expressly amended hereby, the Agreement remains in full force and effect.
+
+IN WITNESS WHEREOF, the parties have signed this Amendment.
+"""
+
+
+def brief(text: str, i: Instruction) -> tuple[str | None, ...]:
+    old, new, anchor = (text[slice(*r)] if r else None for r in (i.old, i.new, i.anchor))
+    return i.op, i.target, old, new or anchor
+
+
+def read(form: str, body: str) -> list[tuple[str | None, ...]]:
+    text = form.format(body)
+    found = read_amendment(text)
+    for i in found.instructions:
+        assert 0 <= i.confidence <= 1
+        assert i.rule
+        for r in (i.range, i.old, i.new, i.anchor):
+            assert r is None or 0 <= r[0] < r[1] <= len(text)
+    return [brief(text, i) for i in found.instructions]
+
+
+@pytest.mark.parametrize("form", [UK, US])
+@pytest.mark.parametrize(
+    ("body", "wanted"),
+    [
+        (
+            '1. Section 4.2 is hereby deleted and replaced with the following:\n\n"4.2 Pay now."',
+            [("replace_clause", "4.2", None, "4.2 Pay now.")],
+        ),
+        (
+            "1. Clause 5.1 shall be deleted and replaced with the following:\n\n“5.1 Pay now.”\n\n"
+            "2. Clause 7 shall be deleted.",
+            [("replace_clause", "5.1", None, "5.1 Pay now."), ("delete_clause", "7", None, None)],
+        ),
+        (
+            "1. Section 8.1 is amended and restated in its entirety to read as follows:\n\n"
+            "8.1 Term. This Agreement continues until 2030.\n\n2. Section 9 is deleted.",
+            [
+                ("replace_clause", "8.1", None, "8.1 Term. This Agreement continues until 2030."),
+                ("delete_clause", "9", None, None),
+            ],
+        ),
+        (
+            '1. In clause 5.1, the words "30 days" shall be deleted and replaced with "45 days".',
+            [("replace_text", "5.1", "30 days", "45 days")],
+        ),
+        (
+            "1. In clause 5.1(a), the words 'the Supplier's agents' shall be substituted for the "
+            "words 'the Supplier'.",
+            [("replace_text", "5.1(a)", "the Supplier", "the Supplier's agents")],
+        ),
+        (
+            '1. In clause 5, for "ten" substitute "twenty".',
+            [("replace_text", "5", "ten", "twenty")],
+        ),
+        (
+            "1. Clauses 6, 7.2 and 8 shall be deleted in their entirety.",
+            [("delete_clause", label, None, None) for label in ("6", "7.2", "8")],
+        ),
+        (
+            '1. Section 3.2 is amended as follows:\n(a) by replacing "A" with "B";\n'
+            '(b) by deleting the words "or not"; and\n'
+            '(c) by adding the following at the end: "New text here."',
+            [
+                ("replace_text", "3.2", "A", "B"),
+                ("delete_text", "3.2", "or not", None),
+                ("append_text", "3.2", None, "New text here."),
+            ],
+        ),
+        (
+            '1. The following new Section 2.5 is hereby added:\n\n"2.5 Records. Keep them."',
+            [("insert_clause", "2.5", None, "2.5 Records. Keep them.")],
+        ),
+        (
+            '1. The definition of "Term" in Section 1.1 is replaced with the following: '
+            '"Term" means five years.',
+            [("replace_definition", "1.1", None, '"Term" means five years.')],
+        ),
+        (
+            "1. Clause 4 shall be varied so that the Supplier may invoice monthly.",
+            [("other", "4", None, None)],
+        ),
+        (
+            '1. Section 10 currently reads as follows: "Old words." '
+            'Section 10 is hereby amended to read as follows: "New words."',
+            [("replace_clause", "10", "Old words.", "New words.")],
+        ),
+    ],
+)
+def test_instructions(form: str, body: str, wanted: list[tuple[str | None, ...]]) -> None:
+    assert read(form, body) == wanted
+
+
+def flat(form: str, body: str) -> str:
+    """Give the same amendment as a text that has lost its line breaks."""
+    return " ".join(form.format(body).split())
+
+
+# Each group holds one drafting pattern in several phrasings.
+PATTERNS: dict[str, list[tuple[str, list[tuple[str | None, ...]]]]] = {
+    "substitution": [
+        (
+            '1. Clause 4 shall be amended by the substitution for "ten" of "six".',
+            [("replace_text", "4", "ten", "six")],
+        ),
+        (
+            '1. By the substitution of "six" for "ten" in clause 4.',
+            [("replace_text", "4", "ten", "six")],
+        ),
+        (
+            '1. The word "ten" in Section 4 is hereby deleted and "six" is inserted in its place.',
+            [("replace_text", "4", "ten", "six")],
+        ),
+        (
+            '1. Section 4 is amended by striking "ten" and inserting in lieu thereof "six".',
+            [("replace_text", "4", "ten", "six")],
+        ),
+    ],
+    "from old to new": [
+        (
+            "1. Section 4 is amended by changing the Price from $100 to $90.",
+            [("replace_text", "4", "$100", "$90")],
+        ),
+        (
+            "1. Clause 4 is varied by increasing the deposit from £500 to £600.",
+            [("replace_text", "4", "£500", "£600")],
+        ),
+        (
+            "1. The Royalty Rate set forth in Section 5.1 shall be reduced from 8% to 6%.",
+            [("replace_text", "5.1", "8%", "6%")],
+        ),
+    ],
+    "words between words": [
+        (
+            '1. Section 4 is amended by inserting "promptly" between the words "shall" and "pay".',
+            [("insert_text", "4", None, "promptly")],
+        ),
+        (
+            '1. In clause 4, insert the word "promptly" between "shall" and "pay".',
+            [("insert_text", "4", None, "promptly")],
+        ),
+        (
+            '1. The word "promptly" is inserted between the words "shall" and "pay" in clause 4.',
+            [("insert_text", "4", None, "promptly")],
+        ),
+    ],
+    "ranges and lists": [
+        (
+            "1. Sections 5.01 through 5.03 are hereby deleted.",
+            [("delete_clause", f"5.0{n}", None, None) for n in (1, 2, 3)],
+        ),
+        (
+            "1. Clauses 5.1 to 5.3 shall be deleted.",
+            [("delete_clause", f"5.{n}", None, None) for n in (1, 2, 3)],
+        ),
+        (
+            "1. Sections 5.1 (Price) and 5.2 (Tax) are hereby deleted in their entirety.",
+            [("delete_clause", "5.1", None, None), ("delete_clause", "5.2", None, None)],
+        ),
+    ],
+    "part of a clause named from inside": [
+        (
+            "1. Clause (y) of the proviso to Section 6.04(c) is hereby deleted.",
+            [("delete_clause", "6.04(c)(y)", None, None)],
+        ),
+        (
+            "1. Paragraph (b) of clause 6.4 shall be deleted.",
+            [("delete_clause", "6.4(b)", None, None)],
+        ),
+        (
+            "1. Paragraph 3 of Part 2 of Schedule 4 shall be deleted.",
+            [("delete_clause", "Schedule 4 > 2 > 3", None, None)],
+        ),
+    ],
+    "label before a colon": [
+        (
+            '1. Section 1.4: Delete "ten" and insert "six".',
+            [("replace_text", "1.4", "ten", "six")],
+        ),
+        (
+            "1. Section 3.3: Delete in its entirety.",
+            [("delete_clause", "3.3", None, None)],
+        ),
+        (
+            "1. Exhibit A: Replace with the attached Exhibit A.",
+            [("replace_clause", "Exhibit A", None, None)],
+        ),
+        (
+            '1. Clause 6.2: replace "ten" with "six".',
+            [("replace_text", "6.2", "ten", "six")],
+        ),
+    ],
+    "ordinal words as numbers": [
+        (
+            "FIRST: Section 4 is hereby deleted.\n\nSECOND: Section 6 is hereby deleted.",
+            [("delete_clause", "4", None, None), ("delete_clause", "6", None, None)],
+        ),
+        (
+            "First. Clause 4 shall be deleted.\n\nSecond. Clause 6 shall be deleted.",
+            [("delete_clause", "4", None, None), ("delete_clause", "6", None, None)],
+        ),
+        (
+            'FIRST: Section 4 shall read: "4. Pay."\n\nSECOND: Section 6 is hereby deleted.',
+            [("replace_clause", "4", None, "4. Pay."), ("delete_clause", "6", None, None)],
+        ),
+    ],
+    "deleted and the following inserted": [
+        (
+            "1. Section 4 is hereby deleted and the following inserted in lieu thereof: "
+            '"4. Pay at once."',
+            [("replace_clause", "4", None, "4. Pay at once.")],
+        ),
+        (
+            '1. Clause 4 shall be deleted and the following clause substituted: "4. Pay at once."',
+            [("replace_clause", "4", None, "4. Pay at once.")],
+        ),
+        (
+            "1. The Agreement is amended by deleting Section 4 in its entirety and inserting the "
+            'following in lieu thereof: "4. Pay at once."',
+            [("replace_clause", "4", None, "4. Pay at once.")],
+        ),
+    ],
+    "the amendment's own headings": [
+        (
+            "Article 1\nArticle 5 of the Agreement is cancelled.\n\n"
+            "Article 2\nArticle 9 of the Agreement is cancelled.",
+            [("delete_clause", "5", None, None), ("delete_clause", "9", None, None)],
+        ),
+        (
+            "Section 1. Amendment of Section 4. Section 4 is hereby deleted.",
+            [("delete_clause", "4", None, None)],
+        ),
+        (
+            '1. Clause 4 - Fees. In clause 4, "ten" shall be replaced by "six".',
+            [("replace_text", "4", "ten", "six")],
+        ),
+    ],
+    "a date named after the amendment": [
+        (
+            "1. Effective on the Amendment No. 4 Effective Date, Section 6.1 is hereby deleted.",
+            [("delete_clause", "6.1", None, None)],
+        ),
+        (
+            '1. As of the Amendment No. 4 Date, Section 6.1 is amended to read "6.1 Pay."',
+            [("replace_clause", "6.1", None, "6.1 Pay.")],
+        ),
+        (
+            "1. With effect from the Amendment No. 4 Effective Date, clause 6.1 shall be deleted.",
+            [("delete_clause", "6.1", None, None)],
+        ),
+    ],
+    "a change in words only": [
+        (
+            "1. The parties agree that the Initial Term under Section 10.1 is extended through "
+            "July 31, 2021.",
+            [("other", "10.1", None, None)],
+        ),
+        (
+            "1. Section 3 is hereby amended to provide for two deliveries each year.",
+            [("other", "3", None, None)],
+        ),
+        (
+            '1. The definition of "Territory" in Section 1.2 is hereby amended to include Canada.',
+            [("other", "1.2", None, None)],
+        ),
+    ],
+}
+
+
+@pytest.mark.parametrize("form", [UK, US])
+@pytest.mark.parametrize(
+    ("body", "wanted"),
+    [
+        pytest.param(*case, id=f"{name}-{n}")
+        for name, x in PATTERNS.items()
+        for n, case in enumerate(x)
+    ],
+)
+def test_drafting_patterns(form: str, body: str, wanted: list[tuple[str | None, ...]]) -> None:
+    assert read(form, body) == wanted
+    text = flat(form, body)
+    assert [brief(text, i) for i in read_amendment(text).instructions] == wanted
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "LEASE\n\n1. Changes. Any amendment to this Lease must be in writing. If Schedule 1 is "
+        "amended, the new Schedule 1 shall replace the old one.\n\n2. Term. Five years.",
+        "SERVICES AGREEMENT\n\n1. Data. The Supplier shall delete all data on termination.\n\n"
+        "2. Severance. An invalid provision shall be deemed deleted.",
+        "LOAN AGREEMENT\n\n1. The parties shall execute an amendment to this Agreement to confirm "
+        "the Start Date, and Section 2 shall be amended accordingly.\n\n2. The Start Date is open.",
+        "SUPPLY AGREEMENT\n\n1. Section 3 may be amended by notice.\n\n2. The Buyer shall pay.\n\n"
+        "3. An address may be changed by notice.",
+    ],
+)
+def test_an_ordinary_contract_has_no_instructions(text: str) -> None:
+    assert read_amendment(text).instructions == ()
+
+
+@pytest.mark.parametrize(
+    "opening",
+    [
+        "Dear Sirs\n\nServices Agreement dated 1 June 2019\n\nWe write to confirm our agreement to "
+        "amend the Services Agreement as follows:",
+        "Ladies and Gentlemen:\n\nThis letter sets forth our agreement with respect to certain "
+        "changes to the License Agreement dated June 1, 2010. We hereby agree as follows:",
+        "THIS DEED is made on 3 March 2021 between A Limited and B Limited and varies the Lease "
+        "dated 1 June 2019.\n\nThe parties agree as follows:",
+    ],
+)
+def test_an_amendment_without_a_title(opening: str) -> None:
+    text = f"{opening}\n\n1. the following shall be inserted as a new clause 21.5:\n\n" + (
+        '"21.5 The Borrower shall supply its budget."\n\n2. clause 6 shall be deleted.'
+    )
+    assert [brief(text, i) for i in read_amendment(text).instructions] == [
+        ("insert_clause", "21.5", None, "21.5 The Borrower shall supply its budget."),
+        ("delete_clause", "6", None, None),
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "AMENDED AND RESTATED SUPPLY AGREEMENT\n\nThis Amended and Restated Supply Agreement "
+        "amends and restates in its entirety the Supply Agreement dated May 1, 2015.\n\n"
+        "1. Section 4 shall be deleted if the Buyer asks.\n\n2. The Seller shall deliver.",
+        "AMENDED & RESTATED LOAN AGREEMENT\n\nThe parties wish to amend and restate the Loan "
+        "Agreement dated 1 May 2015 as set out here.\n\n1. The Lender shall lend.",
+    ],
+)
+def test_a_restated_agreement_is_one_change(text: str) -> None:
+    assert [i.op for i in read_amendment(text).instructions] == ["restate_agreement"]
+
+
+def test_running_headers_are_not_part_of_the_wording() -> None:
+    footer = "Source: Example Corp., 10-Q, 5/5/2020"
+    body = (
+        '1. Section 4 is hereby amended to read as follows:\n\n"4. Pay at once.\n\n'
+        f'{footer}\n\nPay in dollars."\n\n{footer}\n\n2. Section 5 is hereby deleted.\n\n{footer}'
+    )
+    text = US.format(body)
+    made = read_amendment(text).instructions
+    assert [(i.op, i.target) for i in made] == [("replace_clause", "4"), ("delete_clause", "5")]
+
+
+@pytest.mark.parametrize(
+    "piece", [" ", "\n", " \n", "\t", ". ", "“ ", "(a) ", "Section 5, ", "a, "]
+)
+def test_time_does_not_explode_on_repeated_marks(piece: str) -> None:
+    text = US.format("1. Section 4 is hereby deleted." + piece * (100_000 // len(piece)))
+    start = time.perf_counter()
+    read_amendments(text)
+    assert time.perf_counter() - start < 3
+
+
+@pytest.mark.parametrize(
+    ("body", "position", "anchor"),
+    [
+        ('1. In clause 9, after "the Fee" insert "and VAT".', "after text", "the Fee"),
+        ('1. In clause 9, insert "and VAT" before the words "at once".', "before text", "at once"),
+        (
+            '1. In clause 9, after the words "the Fee" there shall be inserted "and VAT".',
+            "after text",
+            "the Fee",
+        ),
+    ],
+)
+def test_words_next_to_other_words(body: str, position: str, anchor: str) -> None:
+    text = UK.format(body)
+    (i,) = read_amendment(text).instructions
+    assert (i.op, i.target, i.position) == ("insert_text", "9", position)
+    assert i.anchor
+    assert i.new
+    assert text[slice(*i.anchor)] == anchor
+    assert text[slice(*i.new)] == "and VAT"
+
+
+def test_place_of_a_new_clause() -> None:
+    text = UK.format("1. A new clause 5A shall be inserted after clause 5:\n\n5A. Audit\n\nYes.")
+    (i,) = read_amendment(text).instructions
+    assert (i.op, i.target, i.position) == ("insert_clause", "5A", "after 5")
+
+
+def test_everywhere() -> None:
+    text = US.format('1. All references to "Old Co" in the Agreement are replaced with "New Co".')
+    (i,) = read_amendment(text).instructions
+    assert i.everywhere
+    assert i.target is None
+
+
+def test_wording_in_an_attachment() -> None:
+    text = US.format("1. Exhibit A is deleted and replaced with Exhibit A attached hereto.")
+    (i,) = read_amendment(text).instructions
+    assert (i.op, i.target, i.new, i.attached) == ("replace_clause", "Exhibit A", None, True)
+
+
+def test_what_the_amendment_says_about_itself() -> None:
+    text = US.format("1. Section 9 is deleted.")
+    found = read_amendment(text)
+    assert (found.base_title, found.base_date) == ("Supply Agreement", "2018-01-02")
+    assert found.effective_date == "2020-05-05"
+    assert found.base_range
+    assert "Supply Agreement" in text[slice(*found.base_range)]
+    assert found.keeps_rest
+    assert text[slice(*found.keeps_rest)].startswith("Except as expressly amended")
+    assert {"Alpha, Inc.", "Beta LLC", "Seller", "Buyer"} <= set(found.parties)
+
+
+def test_a_recital_is_not_an_instruction() -> None:
+    assert [
+        i.target for i in read_amendment(US.format("1. Section 9 is deleted.")).instructions
+    ] == ["9"]
+
+
+@pytest.mark.parametrize("text", ["", " \n", "Hello.", "“", "1. Section", "The lease ended."])
+def test_nothing_to_read(text: str) -> None:
+    assert read_amendment(text).instructions == ()
+    assert len(read_amendments(text)) <= 1
+
+
+def test_labels_and_dates() -> None:
+    assert normal_label("5.1 (b)") == normal_label("5.1. b)") == "5.1(b)"
+    assert join_label("5.1", "(b)") == "5.1(b)"
+    assert labels_in("subject to Sections 3.1 and 3.2(a)") == ("3.1", "3.2(a)")
+    assert labels_in("no clause here") == ()
+    assert dates_in("on 1 June 2019 and July 4, 2020") == {"2019-06-01", "2020-07-04"}
+
+
+def test_scores_on_the_development_half_do_not_fall() -> None:
+    """The other half of the labels is for the final check only and is never read here."""
+    found = wanted = right = 0
+    for record, text in score_amendments.load("dev"):
+        quotes = score_amendments.place_quotes(record, text)
+        got = [i for a in read_amendments(text) for i in a.instructions]
+        wanted += len(quotes)
+        found += len(got)
+        right += sum(any(score_amendments.overlap(q, i.range) for i in got) for q in quotes)
+    assert right / wanted > 0.9
+    assert found < wanted * 1.1
+
+
+_BITS = st.sampled_from(
+    [
+        *('"', "“", "”", "'", "\n\n", "1. ", "(a) ", "word ", ". ", "; "),
+        *("Section 5 ", "clause 2.1 ", "Exhibit A ", "insert ", "after "),
+        *("is deleted ", "and replaced with ", "the following: "),
+    ]
+)
+
+
+@given(st.lists(_BITS, max_size=60).map("".join))
+@settings(max_examples=300, deadline=None)
+def test_any_text_gives_ranges_inside_it(text: str) -> None:
+    for form in ("{}", UK):
+        read(form, text.replace("{", "").replace("}", ""))
+
+
+@pytest.mark.parametrize(
+    "piece",
+    [
+        '{n}. Section {n}.1 is deleted and replaced with the following:\n\n"{n}.1 Pay."\n\n',
+        "“ ",
+        "'a ",
+        "Section 5, ",
+        "is hereby amended ",
+        "(a) ",
+        " ",
+        "\n",
+    ],
+)
+def test_time_grows_with_length_and_not_faster(piece: str) -> None:
+    def seconds(size: int) -> float:
+        parts = [piece.replace("{n}", str(n % 90 + 1)) for n in range(size // len(piece))]
+        start = time.perf_counter()
+        read_amendment("".join(parts))
+        return time.perf_counter() - start
+
+    small, large = min(seconds(10_000) for _ in range(3)), seconds(40_000)
+    assert large < 8 * small + 0.5

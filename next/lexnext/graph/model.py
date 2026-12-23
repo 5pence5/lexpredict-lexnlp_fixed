@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import Any
 
@@ -68,9 +68,11 @@ class Span:
             raise ValueError(f"empty or negative span: {self.doc}[{self.start}:{self.end}]")
 
     def contains(self, other: Span) -> bool:
+        """Return whether ``other`` lies inside this span."""
         return self.doc == other.doc and self.start <= other.start and other.end <= self.end
 
     def overlaps(self, other: Span) -> bool:
+        """Return whether the two share a position."""
         return self.doc == other.doc and self.start < other.end and other.start < self.end
 
 
@@ -80,6 +82,8 @@ def _frozen(attrs: Mapping[str, Any]) -> Mapping[str, Any]:
 
 @dataclass(frozen=True, slots=True)
 class Node:
+    """One thing the contract states."""
+
     id: str
     kind: str
     label: str
@@ -119,7 +123,7 @@ def _check_confidence(value: float) -> None:
 
 
 class ContractGraph:
-    """Nodes and edges over one or more documents. Adding is the only mutation."""
+    """Nodes and edges over one or more documents."""
 
     def __init__(self, documents: Mapping[str, str]) -> None:
         self.documents: dict[str, str] = dict(documents)
@@ -128,7 +132,13 @@ class ContractGraph:
         self._in: dict[str, list[Edge]] = defaultdict(list)
         self._seen: set[tuple[str, str, str]] = set()
 
+    def add_document(self, doc: str, text: str) -> None:
+        """Add another text that spans may point into."""
+        if self.documents.setdefault(doc, text) != text:
+            raise ValueError(f"two documents have the id {doc!r}")
+
     def add_node(self, node: Node) -> Node:
+        """Add a node. Its id must be new and its spans must be real."""
         if node.id in self._nodes:
             raise ValueError(f"duplicate node id: {node.id}")
         self._check_spans(node.spans)
@@ -149,6 +159,19 @@ class ContractGraph:
         self._in[edge.target].append(edge)
         return True
 
+    def mark(self, node_id: str, **attrs: Any) -> Node:
+        """Set attributes on a node that is already in the graph."""
+        node = self._nodes[node_id]
+        self._nodes[node_id] = replace(node, attrs={**node.attrs, **attrs})
+        return self._nodes[node_id]
+
+    def drop_edges(self, source: str, kind: str) -> None:
+        """Remove one kind of link from a node, so that better ones can be added."""
+        for edge in self.out(source, kind):
+            self._out[source].remove(edge)
+            self._in[edge.target].remove(edge)
+            self._seen.discard((edge.source, edge.target, edge.kind))
+
     def _check_spans(self, spans: Iterable[Span]) -> None:
         for span in spans:
             if span.doc not in self.documents:
@@ -163,31 +186,39 @@ class ContractGraph:
         return len(self._nodes)
 
     def node(self, node_id: str) -> Node:
+        """Return one node."""
         return self._nodes[node_id]
 
     def nodes(self, kind: str | None = None) -> Iterator[Node]:
+        """Yield the nodes, all or of one kind."""
         return (n for n in self._nodes.values() if kind is None or n.kind == kind)
 
     def edges(self, kind: str | None = None) -> Iterator[Edge]:
+        """Yield the links, all or of one kind."""
         return (e for edges in self._out.values() for e in edges if kind is None or e.kind == kind)
 
     def out(self, node_id: str, kind: str | None = None) -> list[Edge]:
+        """Return the links that start at a node."""
         return [e for e in self._out.get(node_id, ()) if kind is None or e.kind == kind]
 
     def into(self, node_id: str, kind: str | None = None) -> list[Edge]:
+        """Return the links that end at a node."""
         return [e for e in self._in.get(node_id, ()) if kind is None or e.kind == kind]
 
     def targets(self, node_id: str, kind: str) -> list[Node]:
+        """Return the nodes that a node links to."""
         return [self._nodes[e.target] for e in self.out(node_id, kind)]
 
     def sources(self, node_id: str, kind: str) -> list[Node]:
+        """Return the nodes that link to a node."""
         return [self._nodes[e.source] for e in self.into(node_id, kind)]
 
     def quote(self, span: Span) -> str:
+        """Return the literal text of a span."""
         return self.documents[span.doc][span.start : span.end]
 
     def clause_of(self, node_id: str) -> Node | None:
-        """The innermost clause that states this node."""
+        """Return the innermost clause that states this node."""
         for edge in self.into(node_id, "contains"):
             source = self._nodes[edge.source]
             if source.kind == "clause":
@@ -197,6 +228,8 @@ class ContractGraph:
     # -- saving and loading -------------------------------------------------
 
     def to_dict(self) -> dict[str, Any]:
+        """Return plain data that JSON can hold."""
+
         def spans(items: Iterable[Span]) -> list[list[Any]]:
             return [[s.doc, s.start, s.end] for s in items]
 
@@ -229,10 +262,12 @@ class ContractGraph:
         }
 
     def to_json(self, **kwargs: Any) -> str:
+        """Return the JSON text."""
         return json.dumps(self.to_dict(), ensure_ascii=False, **kwargs)
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> ContractGraph:
+        """Build from plain data, checking it."""
         if data.get("schema") != SCHEMA_VERSION:
             raise ValueError(f"unsupported graph schema: {data.get('schema')!r}")
         graph = cls(data["documents"])
@@ -244,4 +279,5 @@ class ContractGraph:
 
     @classmethod
     def from_json(cls, text: str) -> ContractGraph:
+        """Build from JSON text."""
         return cls.from_dict(json.loads(text))

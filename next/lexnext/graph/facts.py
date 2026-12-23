@@ -30,6 +30,8 @@ type RefRelation = Literal["refers_to", "subject_to", "notwithstanding", "breach
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Fact:
+    """What every record has: an id, a position and a confidence."""
+
     id: str
     start: int
     end: int
@@ -38,6 +40,7 @@ class Fact:
 
     @property
     def range(self) -> Range:
+        """Return the position as a pair."""
         return (self.start, self.end)
 
 
@@ -143,6 +146,7 @@ class Facts:
     metadata: Mapping[str, str] = field(default_factory=dict)
 
     def all(self) -> Iterator[Fact]:
+        """Yield every record, clauses first."""
         for name in _TYPES:
             yield from getattr(self, name)
 
@@ -162,12 +166,16 @@ class Facts:
                     raise ValueError(f"{where}: range {start}:{end} is not inside the text")
             if isinstance(fact, Reference) and not clause_ids.issuperset(fact.targets):
                 raise ValueError(f"{where}: points at a clause that does not exist")
-            if isinstance(fact, Clause) and fact.parent is not None and fact.parent not in clause_ids:
+            if (
+                isinstance(fact, Clause)
+                and fact.parent is not None
+                and fact.parent not in clause_ids
+            ):
                 raise ValueError(f"{where}: parent {fact.parent!r} does not exist")
         parents = {c.id: c.parent for c in self.clauses}
-        for clause_id in parents:
+        for clause_id, parent in parents.items():
             path = {clause_id}
-            step = parents[clause_id]
+            step = parent
             while step is not None:
                 if step in path:
                     raise ValueError(f"Clause {clause_id!r}: is its own ancestor")
@@ -175,12 +183,14 @@ class Facts:
                 step = parents[step]
 
     def to_dict(self) -> dict[str, Any]:
+        """Return plain data that JSON can hold."""
         data = dataclasses.asdict(self)
         data["metadata"] = dict(self.metadata)
         return data
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> Facts:
+        """Build from plain data, checking it."""
         values = dict(data)
         for name, kind in _TYPES.items():
             values[name] = tuple(kind(**_tupled(raw)) for raw in values.get(name, ()))
@@ -189,10 +199,12 @@ class Facts:
         return facts
 
     def to_json(self, **kwargs: Any) -> str:
+        """Return the JSON text."""
         return json.dumps(self.to_dict(), ensure_ascii=False, **kwargs)
 
     @classmethod
     def from_json(cls, text: str) -> Facts:
+        """Build from JSON text."""
         return cls.from_dict(json.loads(text))
 
 
