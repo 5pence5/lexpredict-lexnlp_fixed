@@ -68,7 +68,20 @@ def _name_before(text: str, start: int, end: int) -> tuple[int, int] | None:
         ):
             continue  # "resident in the State of Florida"
         person = PERSON_RE.fullmatch(name) and not _NOT_PEOPLE.search(name)
-        if not (looks_organisational(name) or person) or _NOT_A_NAME.match(name):
+        # "of Alder (the "Company")": no ending, but the label says it is a company.
+        bare = (
+            re.match(r"\s*\((?:the\s+)?[\"“]?$", text[span[1] : end + 1])
+            and re.search(
+                r"(?i)\b(?:of|by|with|at|between|from)\s+$", text[max(start, at - 9) : at]
+            )
+            and re.match(
+                r"(?i)(?:Company|Corporation|Employer|Bank|Firm)\b",
+                text[end : end + 16].lstrip('("“ ').removeprefix("the ").lstrip('"“ '),
+            )
+            and not _NOT_PEOPLE.search(name)
+            and not GOVERNMENT_RE.match(name)
+        )
+        if not (looks_organisational(name) or person or bare) or _NOT_A_NAME.match(name):
             continue
         if has_form(name) or person or span[1] >= end - 3:
             floor = span[1]

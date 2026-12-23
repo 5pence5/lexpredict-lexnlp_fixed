@@ -452,3 +452,27 @@ def test_names_that_were_cut_short(name):
         name,
         ["Lessor"],
     )
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "THE SECRETARY OF STATE FOR TRANSPORT",
+        "THE SCOTTISH MINISTERS",
+        "His Majesty's Revenue and Customs",
+        "THE COAL AUTHORITY",
+    ],
+)
+def test_public_bodies_as_parties(name):
+    assert roles(
+        f'This Contract is made between:\n\n(1) {name} (the "Authority"); and\n\n'
+        '(2) Birch Limited (the "Supplier").\n\nBACKGROUND'
+    ) == [(name, ["Authority"]), ("Birch Limited", ["Supplier"])]
+
+
+def test_employer_without_a_company_ending():
+    text = (
+        "May 1, 2020\n\nMs. Ann Reed\n\nDear Ann:\n\nThis letter confirms your employment as the "
+        'President and Chief Executive Officer of Alder (the "Company"). You start in June.'
+    )
+    assert roles(text) == [("Ann Reed", []), ("Alder", ["Company"])]

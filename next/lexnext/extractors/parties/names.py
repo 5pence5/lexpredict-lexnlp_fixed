@@ -228,6 +228,10 @@ _PUBLIC_BODY = re.compile(
     rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s(?i:and|&)\s(?=(?i:{_POLICY})\b){_LIST}"
     rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
 )
+_NAMED_BODY = re.compile(
+    r"(?i:the\s+)?(?i:commissioners\s+for\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
+)
+_MINISTRY = re.compile(rf"\s+(?i:for)\s+(?:(?i:the)\s+)?{_LIST}")
 _OF_PLACE = re.compile(
     rf"(?i:of)\s+(?:(?i:the)\s+)?(?=[A-Z])(?i:{PLACE})(?!\s+(?i:inc|corp|ltd|llc))"
 )
@@ -250,8 +254,15 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     """Read a party name that starts at ``pos``; return its range, or ``None``."""
     pos = _skip_space(text, pos, limit)
     start = pos + 4 if text.startswith("the ", pos) else pos
-    end = _public_body(text, start, limit)
+    named = _NAMED_BODY.match(text, start, limit)
+    end = named.end() if named else _public_body(text, start, limit)
     span = (start, end) if end else _read_name(text, pos, limit)
+    if (
+        span
+        and re.search(r"(?i)\b(?:secretary\s+of\s+state|minister)$", text[slice(*span)])
+        and (field := _MINISTRY.match(text, span[1], limit))
+    ):
+        return span[0], field.end()
     if span and not end and has_form(text[slice(*span)]):
         office = re.compile(r"(?i)(?:\w+\s){0,3}?(?:department|ministry)\sof\s.*?(?=\sand\s)")
         if two := office.match(text, *span):
