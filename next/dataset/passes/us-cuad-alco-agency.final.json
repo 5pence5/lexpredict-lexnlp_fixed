@@ -1,0 +1,1195 @@
+{
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "Article I",
+   "heading": "GENERAL UNDERTAKING",
+   "at": "8|ARTICLE I"
+  },
+  {
+   "id": "c1.01",
+   "label": "1.01",
+   "heading": "Appointment",
+   "parent": "cI",
+   "at": "9|Section 1.01"
+  },
+  {
+   "id": "c1.02",
+   "label": "1.02",
+   "heading": "Powers",
+   "parent": "cI",
+   "at": "11|Section 1.02"
+  },
+  {
+   "id": "c1.03",
+   "label": "1.03",
+   "heading": "Master Lease",
+   "parent": "cI",
+   "at": "12|Section 1.03"
+  },
+  {
+   "id": "cII",
+   "label": "Article II",
+   "heading": "DUTIES OF AGENT",
+   "at": "15|ARTICLE II"
+  },
+  {
+   "id": "c2.01",
+   "label": "2.01",
+   "heading": "Equipment Orders",
+   "parent": "cII",
+   "at": "16|Section 2.01"
+  },
+  {
+   "id": "c2.01a",
+   "label": "2.01(a)",
+   "parent": "c2.01",
+   "at": "17|(a) Lessor"
+  },
+  {
+   "id": "c2.01b",
+   "label": "2.01(b)",
+   "parent": "c2.01",
+   "at": "17|(b) the Company"
+  },
+  {
+   "id": "c2.01i",
+   "label": "2.01(i)",
+   "parent": "c2.01",
+   "at": "20|(i) the Company"
+  },
+  {
+   "id": "c2.01ii",
+   "label": "2.01(ii)",
+   "parent": "c2.01",
+   "at": "20|(ii) all of"
+  },
+  {
+   "id": "c2.01iii",
+   "label": "2.01(iii)",
+   "parent": "c2.01",
+   "at": "21|(iii) the aggregate"
+  },
+  {
+   "id": "c2.01iv",
+   "label": "2.01(iv)",
+   "parent": "c2.01",
+   "at": "22|(iv) the Equipment"
+  },
+  {
+   "id": "c2.01v",
+   "label": "2.01(v)",
+   "parent": "c2.01",
+   "at": "22|(v) the Purchase"
+  },
+  {
+   "id": "c2.01vi",
+   "label": "2.01(vi)",
+   "parent": "c2.01",
+   "at": "23|(vi) each"
+  },
+  {
+   "id": "c2.01vii",
+   "label": "2.01(vii)",
+   "parent": "c2.01",
+   "at": "23|(vii) with"
+  },
+  {
+   "id": "c2.01viii",
+   "label": "2.01(viii)",
+   "parent": "c2.01",
+   "at": "23|(viii) all"
+  },
+  {
+   "id": "c2.01A",
+   "label": "2.01(A)",
+   "parent": "c2.01",
+   "at": "24|(A) condition"
+  },
+  {
+   "id": "c2.01B",
+   "label": "2.01(B)",
+   "parent": "c2.01",
+   "at": "25|(B) not"
+  },
+  {
+   "id": "c2.01C",
+   "label": "2.01(C)",
+   "parent": "c2.01",
+   "at": "25|(C) not"
+  },
+  {
+   "id": "c2.01D",
+   "label": "2.01(D)",
+   "parent": "c2.01",
+   "at": "25|(D) otherwise"
+  },
+  {
+   "id": "c2.02",
+   "label": "2.02",
+   "heading": "Receipt of and Payment for Equipment",
+   "parent": "cII",
+   "at": "26|Section 2.02"
+  },
+  {
+   "id": "c2.03",
+   "label": "2.03",
+   "heading": "Payment of Purchase Price",
+   "parent": "cII",
+   "at": "27|Section 2.03"
+  },
+  {
+   "id": "c2.03i",
+   "label": "2.03(i)",
+   "parent": "c2.03",
+   "at": "27|(i) describes"
+  },
+  {
+   "id": "c2.03ii",
+   "label": "2.03(ii)",
+   "parent": "c2.03",
+   "at": "27|(ii) if"
+  },
+  {
+   "id": "c2.03A",
+   "label": "2.03(A)",
+   "parent": "c2.03",
+   "at": "28|(A) Lessor's"
+  },
+  {
+   "id": "c2.03B",
+   "label": "2.03(B)",
+   "parent": "c2.03",
+   "at": "28|(B) the"
+  },
+  {
+   "id": "c2.04",
+   "label": "2.04",
+   "heading": "Books and Records",
+   "parent": "cII",
+   "at": "29|Section 2.04"
+  },
+  {
+   "id": "c2.05",
+   "label": "2.05",
+   "heading": "Economic Terms",
+   "parent": "cII",
+   "at": "30|Section 2.05"
+  },
+  {
+   "id": "c2.05.1",
+   "label": "2.05.1",
+   "heading": "Maximum Aggregate Capitalized Lessor's Cost",
+   "parent": "c2.05",
+   "at": "31|1. Maximum Aggregate Capitalized Lessor's Cost"
+  },
+  {
+   "id": "c2.05.2",
+   "label": "2.05.2",
+   "heading": "Basic Term Lease Rate Factor",
+   "parent": "c2.05",
+   "at": "32|2. Basic Term Lease Rate Factor"
+  },
+  {
+   "id": "c2.05.3",
+   "label": "2.05.3",
+   "heading": "Basic Term (No. of Months)",
+   "parent": "c2.05",
+   "at": "33|3. Basic Term (No. of Months)"
+  },
+  {
+   "id": "c2.05.4",
+   "label": "2.05.4",
+   "heading": "Equipment Type",
+   "parent": "c2.05",
+   "at": "34|4. Equipment Type"
+  },
+  {
+   "id": "c2.05.5",
+   "label": "2.05.5",
+   "heading": "Agency Agreement Expiration Date and Last Delivery Date",
+   "parent": "c2.05",
+   "at": "35|5. Agency Agreement Expiration Date and Last Delivery Date"
+  },
+  {
+   "id": "cIII",
+   "label": "Article III",
+   "heading": "TERMINATION",
+   "at": "36|ARTICLE III"
+  },
+  {
+   "id": "c3.01",
+   "label": "3.01",
+   "heading": "Termination",
+   "parent": "cIII",
+   "at": "37|Section 3.01"
+  },
+  {
+   "id": "c3.01a",
+   "label": "3.01(a)",
+   "parent": "c3.01",
+   "at": "38|(a) So long"
+  },
+  {
+   "id": "c3.01b",
+   "label": "3.01(b)",
+   "parent": "c3.01",
+   "at": "39|(b) In the"
+  },
+  {
+   "id": "c3.01c",
+   "label": "3.01(c)",
+   "parent": "c3.01",
+   "at": "40|(c) Any"
+  },
+  {
+   "id": "cInst",
+   "label": "AGENCY AGREEMENT INSTRUCTIONS BEFORE EQUIPMENT IS ORDERED",
+   "heading": "AGENCY AGREEMENT INSTRUCTIONS BEFORE EQUIPMENT IS ORDERED",
+   "at": "44|AGENCY AGREEMENT INSTRUCTIONS BEFORE EQUIPMENT IS ORDERED"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "General Electric Capital Corporation",
+   "kind": "company",
+   "role": "Lessor",
+   "aliases": [
+    "Lessor",
+    "LESSOR"
+   ],
+   "at": "3|General Electric Capital Corporation"
+  },
+  {
+   "id": "p2",
+   "name": "Duckwall-Alco Stores, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "COMPANY"
+   ],
+   "at": "3|Duckwall-Alco Stores, Inc."
+  },
+  {
+   "id": "p3",
+   "name": "Supplier",
+   "kind": "class",
+   "role": "Supplier",
+   "aliases": [
+    "Suppliers"
+   ],
+   "at": "9#1|Supplier",
+   "note": "Not a signatory. Defined label; the Lessor's payment and the Company's disclosure are owed to it."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#1|Agreement",
+   "meaning": "3|THIS AGENCY AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "3|Lessor",
+   "meaning": "3|General Electric Capital Corporation",
+   "party": "p1",
+   "note": "Includes its successors and assigns."
+  },
+  {
+   "id": "d3",
+   "term": "3|Company",
+   "meaning": "3|Duckwall-Alco Stores, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "5#1|Lease",
+   "meaning": "5|the Master Lease Agreement and all Schedules entered into from time to time thereunder"
+  },
+  {
+   "id": "d5",
+   "term": "5#1|Equipment",
+   "meaning": "5|all equipment leased thereunder"
+  },
+  {
+   "id": "d6",
+   "term": "9#1|Supplier",
+   "meaning": "9|the respective supplier thereof",
+   "party": "p3"
+  },
+  {
+   "id": "d7",
+   "term": "9|Suppliers",
+   "meaning": "9|the respective supplier thereof",
+   "party": "p3"
+  },
+  {
+   "id": "d8",
+   "term": "16|Purchase Order",
+   "meaning": "16|jointly approved purchase agreement, purchase order or invoice"
+  },
+  {
+   "id": "d9",
+   "term": "23#1|Software",
+   "meaning": "23|any documentation, technical or confidential business information and/or software relating to the Equipment"
+  },
+  {
+   "id": "d10",
+   "term": "27|Purchase Documentation",
+   "meaning": "27|documentation (\"Purchase Documentation\"), in form >> of passage of title thereto to Lessor",
+   "note": "The description follows the label, so the span runs over it."
+  },
+  {
+   "id": "d11",
+   "term": "30#2|Economic Terms",
+   "meaning": "31|1. Maximum >> October 31, 2006",
+   "note": "The meaning is the list that follows."
+  },
+  {
+   "id": "d12",
+   "term": "31|Maximum Aggregate Capitalized Lessor's Cost",
+   "meaning": "31|$14,500,000.00",
+   "note": "Defined by its entry in the Economic Terms."
+  },
+  {
+   "id": "d13",
+   "term": "35|Agency Agreement Expiration Date",
+   "meaning": "35|October 31, 2006",
+   "note": "Defined by its entry in the Economic Terms."
+  },
+  {
+   "id": "d14",
+   "term": "35|Last Delivery Date",
+   "meaning": "35|October 31, 2006",
+   "note": "Defined by its entry in the Economic Terms."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "11|Except as may be otherwise expressly provided in this Agreement"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "14|EXCEPT AS PROVIDED IN ANY OTHER AGREEMENT"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "16|Upon the written acknowledgment >> purchase order or invoice"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "17|Upon and as of the date of acceptance >> provided for in the Lease"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "23|in the event the Company does not elect to exercise any purchase option that may be provided for in the Lease"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "38|So long as no default exists and is continuing hereunder or under the Lease"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "39|In the event the Company is in default hereunder or under the Lease"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "45|When issuing a Purchase Order >> Agency Agreement"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2005-11-09",
+   "role": "agreement",
+   "at": "3|November 9, 2005"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2005-11-09",
+   "role": "other",
+   "at": "5|November 9, 2005",
+   "note": "Date of the Master Lease Agreement."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-10-31",
+   "role": "expiry",
+   "at": "35|October 31, 2006",
+   "note": "Also the Last Delivery Date."
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "38|____________ (______30________) days",
+   "note": "The words are blank; only the figure is filled in."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "anchor": "14|THE DATE OF THIS AGREEMENT",
+   "at": "14|AFTER THE DATE OF THIS AGREEMENT"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t3"
+   ],
+   "anchor": "22|Last Delivery Date",
+   "at": "22|on or before the Last Delivery Date specified in Section 2:05"
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "anchor": "23|Last Basic Term Commencement Date",
+   "at": "23|by no later than the Last Basic Term Commencement Date specified in Section 2.05",
+   "note": "Section 2.05 gives no such date."
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": "27|Lease Commencement Date for any Schedule",
+   "at": "27|On or before the Lease Commencement Date for any Schedule"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": "28|the latter of >> applicable Lease Commencement Date",
+   "at": "28|Upon the latter of >> applicable Lease Commencement Date"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": "29|the Company's normal business hours",
+   "at": "29|during the Company's normal business hours"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": "38|written notice to the other party",
+   "at": "38|upon ____________ (______30________) days written notice to the other party"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "39|immediately"
+  },
+  {
+   "id": "l9",
+   "relation": "before",
+   "anchor": "50|funding",
+   "at": "50|prior to funding"
+  },
+  {
+   "id": "l10",
+   "relation": "after",
+   "anchor": "23|a termination or the expiration of the Lease",
+   "at": "23|after a termination or the expiration of the Lease"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "14500000",
+   "currency": "USD",
+   "role": "cost cap",
+   "at": "31|$14,500,000.00"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "role": "price cap",
+   "at": "22|then current Fair Market Value of such Equipment"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "price",
+   "at": "28|aggregate Purchase Price for all Equipment purchased hereunder in connection with such schedule",
+   "cap": "a1"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "role": "rent",
+   "at": "32|Basic Term Lease Rate Factor",
+   "note": "Figure left to be agreed."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "9|agrees to",
+   "action": "9|accept such appointment, as the agent of Lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "10|may",
+   "action": "10|be made by Lessor",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A right to modify the Company's powers, stated as a limit on them."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "11|is hereby granted the authority to",
+   "action": "11#1|act, and >> duties under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "The object is shared with n4, so the span runs over the second verb."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "11|agrees to",
+   "action": "11|act, on behalf >> duties under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "13|may",
+   "action": "13|enter into Equipment Schedules to the Lease",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": "14|NOTHING IN THIS AGREEMENT SHALL BE OR SHALL BE DEEMED TO BE, A COMMITMENT",
+   "action": "14|EXECUTE OR OTHERWISE ENTER INTO ANY EQUIPMENT SCHEDULES",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "16|may",
+   "action": "16|order, receive, accept the Equipment to be leased in accordance with the Economic Terms",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "17#1|shall be unconditionally obligated to",
+   "action": "17|purchase such Equipment pursuant to the terms of the applicable Purchase Order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "17#1|shall be unconditionally obligated to",
+   "action": "17|lease such Equipment to the Company >> applicable completed Schedule",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "17#2|shall be unconditionally obligated to",
+   "action": "17|lease such Equipment from Lessor >> applicable completed Schedule",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "18#1|shall",
+   "action": "18|be in accordance with the Economic Terms set forth in Section 2.05 hereof",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "20#1|must",
+   "action": "20|disclose to all Suppliers that it is ordering the Equipment as agent for Lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Performed to the Suppliers, for the Lessor's benefit."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "20#2|must",
+   "action": "20|meet at least one of the general description categories contained in Section 2:05",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "21|must",
+   "action": "21|be less than, or equal to, the Maximum Aggregate Capitalized Lessor's Cost specified in Section 2:05",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "22#1|must",
+   "action": "22|be delivered to, and accepted by, the Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "22|must not",
+   "action": "22|be more than the then current Fair Market Value of such Equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "23#1|must",
+   "action": "23|qualify for all the Tax Benefits >> acceptance thereof from the Supplier",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "23#1|will",
+   "action": "23|grant Lessor a license to use the Software",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "23#2|will",
+   "action": "23|allow Lessor to grant a sublicense to the Company to use such Software pursuant to the Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "23#3|will",
+   "action": "23|allow Lessor to grant a sublicense to a third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "23#2|must",
+   "action": "23|be completed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "A limit on the Company's agency, so read as its duty. All conditions precedent set forth in the Lease."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|condition Lessor's obligation to pay for and purchase the Equipment on the Company's acceptance of such Equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "24|shall",
+   "action": "25|not permit passage of title or risk of loss for the Equipment earlier than such acceptance by the Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The 'not' stands apart from the shared trigger."
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "24|shall",
+   "action": "25|not permit the Supplier or any other person >> any of the Equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The 'not' stands apart from the shared trigger."
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "25|be on terms and conditions acceptable to Lessor in its sole discretion",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "26|agrees to",
+   "action": "26|perform all obligations of the purchaser in the time and manner required by the applicable Purchase Order",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|present to Lessor documentation >> of passage of title thereto to Lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|pay the Supplier or reimburse the Company, as the case may be, for the aggregate Purchase Price >> with such schedule",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "29#1|shall",
+   "action": "29|maintain full and accurate books and records of all Equipment orders, receipts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Words are missing after 'receipts and'."
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "29#2|shall",
+   "action": "29|be maintained in a form acceptable to Lessor in its sole discretion",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "29#3|shall",
+   "action": "29|be open for inspection and examination by Lessor and its respective representatives and/or accountants",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|conform with the following \"Economic Terms\"",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a4"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "38|may",
+   "action": "38|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "39|may",
+   "action": "39|elect to terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": "45|incorporate the following in the Purchase Order or Sales Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "An instruction in the imperative, so no trigger word."
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "48|should",
+   "action": "48|indicate that General Electric Capital Corporation is the \"Sold to\" party >> party for delivery",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it."
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "49#1|should",
+   "action": "49|be mailed directly to General Electric Capital Corporation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it."
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "49#2|should",
+   "action": "49|reference the appropriate Purchase Order/Sales Agreement Number",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it."
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "50|will also require",
+   "action": "50|a complete set of Lease documentation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "Read as a duty on the Company to supply it; could be a right of the Lessor to demand it."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "c2.01",
+    "c2.05"
+   ],
+   "at": "9|Section's 2.01 and 2.05"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cI"
+   ],
+   "at": "16|Article I"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": "18|Section 2.05"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": "20|Section 2:05"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": "21|Section 2:05"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": "22|Section 2:05"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2.05"
+   ],
+   "at": "23|Section 2.05"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c3.01"
+   ],
+   "at": "40|Section 3.01"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n34",
+   "at": "39|In the event the Company is in default hereunder or under the Lease"
+  }
+ ],
+ "end": "41|IN WITNESS"
+}

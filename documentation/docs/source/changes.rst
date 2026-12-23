@@ -40,6 +40,31 @@ Added
   held-out SOTA evidence; representative legal, layout and multilingual
   evaluation remains a promotion gate.
 
+* Both contract models now ship inside the package, so ``is_contract`` and
+  ``detect_contract_type`` work without a download, a training run or gensim.
+  ``is_contract(..., scan_whole_document=True)`` also finds a contract that
+  starts later in the text.
+* ``scripts/contract_benchmark.py`` scores the contract models on contracts,
+  court opinions and government notices they were not trained on.  CI fails when
+  a score drops below its limit.  Only labels, links and checksums are stored.
+* ``detect_contract_type`` answers "OTHER CONTRACT" when a contract fits none of
+  the types the model knows.  The model also knows more types, including UK
+  tenancies, grants, frameworks and data sharing agreements.
+* ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
+  openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
+
+Changed
+~~~~~~~
+
+* Contract-type probabilities are calibrated.  The previous default model was so
+  unsure of right answers that ``detect_contract_type`` almost never answered on
+  full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to
+  match the new probabilities.
+* The contract-type model has no "NOT A CONTRACT" type any more.  Use
+  ``is_contract`` first.
+* The contract-type predictor no longer trains a model on first use when the
+  released one cannot be loaded.
+
 Security
 ~~~~~~~~
 
@@ -60,9 +85,27 @@ Security
   seconds in each.  It is now 0.0006 seconds and linear.  This was a
   denial-of-service exposure on attacker-supplied document text.
 
+Changed
+~~~~~~~
+
+* English dates are read by a grammar (``lexnlp.extract.en.date_grammar``) instead
+  of ``DateFinder`` and its classifier.  ``DateAnnotation.implied_parts`` names the
+  day or year which the text does not state, scores are fixed for each kind of
+  mention, a bare "12/21" is no longer a date, and times carry no time zone.
+* English business, working, banking and trading days have the duration type
+  ``business day`` instead of ``day``, and count as 7/5 of a calendar day in
+  ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
+  not counted, so this is an estimate: ``DurationAnnotation.has_business_days`` marks
+  it, also in sums such as "2 weeks and 3 business days", and ``value_dict`` keeps
+  the stated number.
+
 Fixed
 ~~~~~
 
+* Spanish and Portuguese periods and clock times ("5 dias", "13d-3", "10:30") are no
+  longer reported as dates counted from the current day.
+* German, Spanish and Portuguese dates start at the day, not at the preposition in front
+  of it, and pieces of Brazilian case numbers are not dates.
 * The multi-locale date dispatcher was unusable outside English.  It passed
   five positional arguments to parsers that accept three, so German, Spanish
   and Portuguese raised ``TypeError`` on every call.

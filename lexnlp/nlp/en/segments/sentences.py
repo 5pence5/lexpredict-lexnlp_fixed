@@ -26,7 +26,7 @@ from typing import Any
 from nltk.tokenize.punkt import PunktSentenceTokenizer, PunktTrainer
 
 from lexnlp.extract.en.en_language_tokens import EnLanguageTokens
-from lexnlp.ml.model_io import load_bundled_model
+from lexnlp.ml.model_io import lazy_bundled_model
 
 # Setup module path
 
@@ -34,9 +34,6 @@ from lexnlp.ml.model_io import load_bundled_model
 MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
 # Load segmenters
-SENTENCE_SEGMENTER_MODEL: PunktSentenceTokenizer = load_bundled_model(
-    os.path.join(MODULE_PATH, "./sentence_segmenter.pickle")
-)
 # Abbreviations which are also ordinary words: most of the time "the Act." ends a sentence.
 ORDINARY_WORDS = frozenset(
     [
@@ -112,8 +109,16 @@ ORDINARY_WORDS = frozenset(
 )
 # Punkt looks the abbreviations up in lower case and without the final dot
 extra_abbreviations = {a.rstrip(".").lower() for a in EnLanguageTokens.abbreviations} - ORDINARY_WORDS
-SENTENCE_SEGMENTER_MODEL._params.abbrev_types.update(extra_abbreviations)
-SENTENCE_SEGMENTER_MODEL._params.abbrev_types.update(["no", "l", "sec", "secs", "para", "paras", "exh", "sched"])
+
+
+def _add_legal_abbreviations(model: PunktSentenceTokenizer) -> None:
+    model._params.abbrev_types.update(extra_abbreviations)
+    model._params.abbrev_types.update(["no", "l", "sec", "secs", "para", "paras", "exh", "sched"])
+
+
+SENTENCE_SEGMENTER_MODEL: PunktSentenceTokenizer = lazy_bundled_model(
+    os.path.join(MODULE_PATH, "./sentence_segmenter.pickle"), prepare=_add_legal_abbreviations
+)
 
 
 PRE_PROCESS_TEXT_REMOVE = re.compile(

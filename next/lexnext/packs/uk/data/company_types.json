@@ -1,0 +1,517 @@
+[
+  {
+    "id": "private-limited-shares",
+    "name": "Private company limited by shares",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd.",
+      "Cyfyngedig",
+      "Cyf",
+      "Cyf."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies Act 2006, ss 3, 4 and 59",
+    "register": "Companies House"
+  },
+  {
+    "id": "private-limited-guarantee",
+    "name": "Private company limited by guarantee",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd.",
+      "Cyfyngedig",
+      "Cyf",
+      "Cyf."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies Act 2006, ss 3, 4 and 59; a name may omit 'Limited' under ss 60 to 62",
+    "register": "Companies House"
+  },
+  {
+    "id": "private-unlimited",
+    "name": "Private unlimited company",
+    "abbreviations": [
+      "Unlimited",
+      "Anghyfyngedig"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies Act 2006, ss 3 and 4; the ending is optional",
+    "register": "Companies House"
+  },
+  {
+    "id": "public-limited",
+    "name": "Public limited company",
+    "abbreviations": [
+      "Public Limited Company",
+      "PLC",
+      "P.L.C.",
+      "Cwmni Cyfyngedig Cyhoeddus",
+      "CCC",
+      "C.C.C."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies Act 2006, ss 4 and 58",
+    "register": "Companies House"
+  },
+  {
+    "id": "community-interest-company",
+    "name": "Community interest company",
+    "abbreviations": [
+      "Community Interest Company",
+      "CIC",
+      "C.I.C.",
+      "Cwmni Buddiant Cymunedol",
+      "CBC",
+      "C.B.C."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies (Audit, Investigations and Community Enterprise) Act 2004, s 33(1) and (2)",
+    "register": "Companies House"
+  },
+  {
+    "id": "community-interest-plc",
+    "name": "Community interest public limited company",
+    "abbreviations": [
+      "Community Interest Public Limited Company",
+      "Community Interest PLC",
+      "Community Interest P.L.C.",
+      "Cwmni Buddiant Cymunedol Cyhoeddus Cyfyngedig",
+      "Cwmni Buddiant Cymunedol CCC",
+      "Cwmni Buddiant Cymunedol C.C.C."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies (Audit, Investigations and Community Enterprise) Act 2004, s 33(3) and (4)",
+    "register": "Companies House"
+  },
+  {
+    "id": "limited-liability-partnership",
+    "name": "Limited liability partnership",
+    "abbreviations": [
+      "Limited Liability Partnership",
+      "LLP",
+      "Partneriaeth Atebolrwydd Cyfyngedig",
+      "PAC"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Limited Liability Partnerships Act 2000, Sch, para 2",
+    "register": "Companies House"
+  },
+  {
+    "id": "limited-partnership",
+    "name": "Limited partnership",
+    "abbreviations": [
+      "Limited Partnership",
+      "LP",
+      "L.P.",
+      "Partneriaeth Cyfyngedig",
+      "PC",
+      "P.C."
+    ],
+    "jurisdictions": [
+      "gb-eaw",
+      "gb-nir"
+    ],
+    "legal_basis": "Limited Partnerships Act 1907, ss 5 and 8B",
+    "register": "Companies House"
+  },
+  {
+    "id": "scottish-limited-partnership",
+    "name": "Scottish limited partnership",
+    "abbreviations": [
+      "Limited Partnership",
+      "LP",
+      "L.P.",
+      "SLP"
+    ],
+    "jurisdictions": [
+      "gb-sct"
+    ],
+    "legal_basis": "Limited Partnerships Act 1907, ss 5 and 8B; Partnership Act 1890, s 4(2) (legal personality)",
+    "register": "Companies House"
+  },
+  {
+    "id": "private-fund-limited-partnership",
+    "name": "Private fund limited partnership",
+    "abbreviations": [
+      "Limited Partnership",
+      "LP",
+      "L.P.",
+      "PFLP",
+      "SPFLP"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Limited Partnerships Act 1907, s 8D",
+    "register": "Companies House"
+  },
+  {
+    "id": "scottish-qualifying-partnership",
+    "name": "Scottish qualifying partnership",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb-sct"
+    ],
+    "legal_basis": "Scottish Partnerships (Register of People with Significant Control) Regulations 2017 (SI 2017/694)",
+    "register": "Companies House"
+  },
+  {
+    "id": "general-partnership",
+    "name": "General partnership",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Partnership Act 1890",
+    "register": null
+  },
+  {
+    "id": "charitable-incorporated-organisation",
+    "name": "Charitable incorporated organisation",
+    "abbreviations": [
+      "Charitable Incorporated Organisation",
+      "CIO",
+      "C.I.O.",
+      "Sefydliad Elusennol Corfforedig",
+      "SEC",
+      "S.E.C."
+    ],
+    "jurisdictions": [
+      "gb-eaw"
+    ],
+    "legal_basis": "Charities Act 2011, Part 11 and s 212",
+    "register": "Charity Commission for England and Wales"
+  },
+  {
+    "id": "scottish-charitable-incorporated-organisation",
+    "name": "Scottish charitable incorporated organisation",
+    "abbreviations": [
+      "Scottish Charitable Incorporated Organisation",
+      "SCIO",
+      "S.C.I.O."
+    ],
+    "jurisdictions": [
+      "gb-sct"
+    ],
+    "legal_basis": "Charities and Trustee Investment (Scotland) Act 2005, Part 1, Chapter 7 and s 52",
+    "register": "Office of the Scottish Charity Regulator"
+  },
+  {
+    "id": "co-operative-society",
+    "name": "Co-operative society",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd.",
+      "Cyfyngedig",
+      "Cyf",
+      "Cyf."
+    ],
+    "jurisdictions": [
+      "gb-eaw",
+      "gb-sct"
+    ],
+    "legal_basis": "Co-operative and Community Benefit Societies Act 2014, ss 2 and 10",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "community-benefit-society",
+    "name": "Community benefit society",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd.",
+      "Cyfyngedig",
+      "Cyf",
+      "Cyf."
+    ],
+    "jurisdictions": [
+      "gb-eaw",
+      "gb-sct"
+    ],
+    "legal_basis": "Co-operative and Community Benefit Societies Act 2014, ss 2 and 10",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "northern-ireland-registered-society",
+    "name": "Registered society (Northern Ireland)",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd."
+    ],
+    "jurisdictions": [
+      "gb-nir"
+    ],
+    "legal_basis": "Co-operative and Community Benefit Societies Act (Northern Ireland) 1969, s 5",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "industrial-and-provident-society",
+    "name": "Industrial and provident society (older name for a registered society)",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd.",
+      "Cyfyngedig",
+      "Cyf",
+      "Cyf."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Industrial and Provident Societies Act 1965 (repealed 1 August 2014); Industrial and Provident Societies Act (Northern Ireland) 1969 (since renamed)",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "credit-union",
+    "name": "Credit union",
+    "abbreviations": [
+      "Credit Union",
+      "Credit Union Limited",
+      "Credit Union Ltd",
+      "Undeb Credyd"
+    ],
+    "jurisdictions": [
+      "gb-eaw",
+      "gb-sct"
+    ],
+    "legal_basis": "Credit Unions Act 1979, s 3",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "credit-union-northern-ireland",
+    "name": "Credit union (Northern Ireland)",
+    "abbreviations": [
+      "Credit Union",
+      "Credit Union Limited",
+      "Credit Union Ltd"
+    ],
+    "jurisdictions": [
+      "gb-nir"
+    ],
+    "legal_basis": "Credit Unions (Northern Ireland) Order 1985",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "building-society",
+    "name": "Building society",
+    "abbreviations": [
+      "Building Society"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Building Societies Act 1986",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "incorporated-friendly-society",
+    "name": "Incorporated friendly society",
+    "abbreviations": [
+      "Limited",
+      "Ltd",
+      "Ltd.",
+      "Cyfyngedig",
+      "Cyf",
+      "Cyf."
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Friendly Societies Act 1992, Sch 3, para 9",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "registered-friendly-society",
+    "name": "Registered friendly society",
+    "abbreviations": [
+      "Friendly Society"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Friendly Societies Act 1974",
+    "register": "FCA Mutuals Public Register"
+  },
+  {
+    "id": "commonhold-association",
+    "name": "Commonhold association",
+    "abbreviations": [
+      "Commonhold Association Limited",
+      "Commonhold Association Ltd",
+      "Commonhold Association Ltd.",
+      "Cymdeithas Cydradd-Ddaliad Cyfyngedig",
+      "Cymdeithas Cydradd-Ddaliad Cyf",
+      "Cymdeithas Cydradd-Ddaliad Cyf."
+    ],
+    "jurisdictions": [
+      "gb-eaw"
+    ],
+    "legal_basis": "Commonhold and Leasehold Reform Act 2002, s 34; Commonhold Regulations 2004 (SI 2004/1829), reg 12",
+    "register": "Companies House"
+  },
+  {
+    "id": "right-to-manage-company",
+    "name": "Right to manage company",
+    "abbreviations": [
+      "RTM Company Limited",
+      "RTM Company Ltd"
+    ],
+    "jurisdictions": [
+      "gb-eaw"
+    ],
+    "legal_basis": "Commonhold and Leasehold Reform Act 2002, s 73; for England, RTM Companies (Model Articles) (England) Regulations 2009 (SI 2009/2767)",
+    "register": "Companies House"
+  },
+  {
+    "id": "investment-company-variable-capital",
+    "name": "Investment company with variable capital (open-ended investment company)",
+    "abbreviations": [
+      "ICVC",
+      "OEIC",
+      "Investment Company with Variable Capital",
+      "Open-Ended Investment Company",
+      "Cwmni Buddsoddi â Chyfalaf Newidiol",
+      "Cwmni Buddsoddiant Penagored"
+    ],
+    "jurisdictions": [
+      "gb-eaw",
+      "gb-sct"
+    ],
+    "legal_basis": "Open-Ended Investment Companies Regulations 2001 (SI 2001/1228)",
+    "register": "Financial Conduct Authority"
+  },
+  {
+    "id": "protected-cell-company",
+    "name": "Protected cell company",
+    "abbreviations": [
+      "Protected Cell Company",
+      "PCC Limited",
+      "PCC Ltd"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Risk Transformation Regulations 2017 (SI 2017/1212), reg 17",
+    "register": "Financial Conduct Authority"
+  },
+  {
+    "id": "uk-societas",
+    "name": "United Kingdom Societas",
+    "abbreviations": [
+      "UK Societas",
+      "United Kingdom Societas"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Regulation (EC) No 2157/2001 as retained, art 11; SI 2018/1298",
+    "register": "Companies House"
+  },
+  {
+    "id": "societas-europaea",
+    "name": "European public limited-liability company",
+    "abbreviations": [
+      "SE",
+      "Societas Europaea"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Regulation (EC) No 2157/2001, art 11, until 31 December 2020 for UK registrations",
+    "register": "Companies House"
+  },
+  {
+    "id": "uk-economic-interest-grouping",
+    "name": "UK Economic Interest Grouping",
+    "abbreviations": [
+      "UK Economic Interest Grouping",
+      "UKEIG"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Regulation (EEC) No 2137/85 as retained, arts 1 and 5; SI 2018/1299",
+    "register": "Companies House"
+  },
+  {
+    "id": "european-economic-interest-grouping",
+    "name": "European Economic Interest Grouping",
+    "abbreviations": [
+      "European Economic Interest Grouping",
+      "EEIG"
+    ],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Regulation (EEC) No 2137/85, until 31 December 2020 for UK registrations",
+    "register": "Companies House"
+  },
+  {
+    "id": "overseas-company",
+    "name": "Overseas company with a UK establishment",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies Act 2006, Part 34",
+    "register": "Companies House"
+  },
+  {
+    "id": "overseas-entity",
+    "name": "Registered overseas entity",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Economic Crime (Transparency and Enforcement) Act 2022, s 3",
+    "register": "Register of Overseas Entities (Companies House)"
+  },
+  {
+    "id": "unregistered-company",
+    "name": "Unregistered company",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Companies Act 2006, s 1043",
+    "register": "Companies House"
+  },
+  {
+    "id": "royal-charter-body",
+    "name": "Body incorporated by royal charter",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb"
+    ],
+    "legal_basis": "Royal prerogative",
+    "register": "Privy Council Office"
+  },
+  {
+    "id": "further-education-corporation",
+    "name": "Further education or sixth form college corporation",
+    "abbreviations": [],
+    "jurisdictions": [
+      "gb-eaw"
+    ],
+    "legal_basis": "Further and Higher Education Act 1992, Part I",
+    "register": "Companies House"
+  }
+]

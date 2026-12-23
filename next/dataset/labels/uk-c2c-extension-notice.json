@@ -1,0 +1,626 @@
+{
+ "format": "1.0",
+ "id": "uk-c2c-extension-notice",
+ "language": "en",
+ "title": "Trenitalia c2c rail contract: notice of variation",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "contract extension",
+ "split": "test",
+ "group": "dft-rail",
+ "publisher": "Department for Transport",
+ "page": "https://www.gov.uk/government/publications/trenitalia-c2c-limited-2021-rail-contract",
+ "url": "https://assets.publishing.service.gov.uk/media/64b94e8c06f78d000d742613/trenitalia-c2c-ltd-notice-of-variation.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "c04dabe185261971e770bc1bddbb9a4afeed1102e198da720a430a3943d093ba",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 810,
+    "end": 949,
+    "quote": "1. Words and expressions defined in the National Rail Contract have the same meaning when used herein unless the context otherwise implies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 951,
+    "end": 1378,
+    "quote": "2. Pursuant to clause 2.2 of the National Rail Contract, the Secretary of State is permitted to extend the duration of the National Rail Contract by giving notice to the Operator by no later than 23 April 2023 that the National Rail Contract will continue beyond the Expiry Date. The Expiry Date as defined under limb (a) of the Expiry Date definition in the National Rail Contract is 01:59 on 23 July 2023 (the \"Expiry Date\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1380,
+    "end": 1759,
+    "quote": "3. The Secretary of State hereby gives Notice to the Operator that the National Rail Contract shall continue after the Expiry Date on the terms set out in the National Rail Contract for twenty-six\n\n(26) Reporting Periods following the Expiry Date. Pursuant to limb (c) of the definition of Expiry Date in the National Rail Contract, the updated Expiry Date shall be 20 July 2025."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1761,
+    "end": 2016,
+    "quote": "4. The Parties agree that nothing in this Notice shall, of itself, constitute a Cost Budget Change Event, Financial Target Amendment Event and/or Operational Performance Target Amendment Event, as applicable for the purposes of the National Rail Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 2018,
+    "end": 2185,
+    "quote": "5. In the event of any conflict between the provisions of this Notice and provisions of the National Rail Contract the provisions of this Notice shall take precedence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 2187,
+    "end": 2401,
+    "quote": "6. This Notice is supplemental to and shall be read and construed together with the National Rail Contract. References to the National Rail Contract shall be to the National Rail Contract as amended by this Notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 2403,
+    "end": 2839,
+    "quote": "7. This Notice will:\n\na. be published alongside the National Rail Contract published on the website of the Department for Transport, pursuant to the Secretary of State’s Freedom of Information Act 2000 Publication Scheme; and\n\nb. be included in the register of Rail Contracts the Secretary of State is required to keep under Section 73 of the Railways Act 1993, unless the Operator proposes otherwise, and the Secretary of State agrees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7.a",
+   "parent": "c7",
+   "at": {
+    "start": 2425,
+    "end": 2628,
+    "quote": "a. be published alongside the National Rail Contract published on the website of the Department for Transport, pursuant to the Secretary of State’s Freedom of Information Act 2000 Publication Scheme; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7.b",
+   "parent": "c7",
+   "at": {
+    "start": 2630,
+    "end": 2839,
+    "quote": "b. be included in the register of Rail Contracts the Secretary of State is required to keep under Section 73 of the Railways Act 1993, unless the Operator proposes otherwise, and the Secretary of State agrees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 2841,
+    "end": 2937,
+    "quote": "8. This Notice shall be governed and construed in accordance with the laws of England and Wales."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Transport",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "SECRETARY OF STATE",
+    "SECRETARY OF STATE FOR TRANSPORT"
+   ],
+   "at": {
+    "start": 139,
+    "end": 171,
+    "quote": "Secretary of State for Transport"
+   },
+   "mentions": [
+    {
+     "start": 139,
+     "end": 171,
+     "quote": "Secretary of State for Transport"
+    },
+    {
+     "start": 654,
+     "end": 686,
+     "quote": "SECRETARY OF STATE FOR TRANSPORT"
+    },
+    {
+     "start": 693,
+     "end": 711,
+     "quote": "SECRETARY OF STATE"
+    },
+    {
+     "start": 1012,
+     "end": 1030,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1387,
+     "end": 1405,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2552,
+     "end": 2570,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2683,
+     "end": 2701,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2813,
+     "end": 2831,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 3003,
+     "end": 3035,
+     "quote": "Secretary of State for Transport"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Trenitalia c2c Limited",
+   "kind": "company",
+   "role": "Operator",
+   "aliases": [
+    "Operator",
+    "OPERATOR",
+    "TRENITALIA C2C LIMITED"
+   ],
+   "at": {
+    "start": 177,
+    "end": 199,
+    "quote": "Trenitalia c2c Limited"
+   },
+   "mentions": [
+    {
+     "start": 177,
+     "end": 199,
+     "quote": "Trenitalia c2c Limited"
+    },
+    {
+     "start": 390,
+     "end": 412,
+     "quote": "Trenitalia c2c Limited"
+    },
+    {
+     "start": 718,
+     "end": 740,
+     "quote": "TRENITALIA C2C LIMITED"
+    },
+    {
+     "start": 747,
+     "end": 755,
+     "quote": "OPERATOR"
+    },
+    {
+     "start": 1121,
+     "end": 1129,
+     "quote": "Operator"
+    },
+    {
+     "start": 1433,
+     "end": 1441,
+     "quote": "Operator"
+    },
+    {
+     "start": 2776,
+     "end": 2784,
+     "quote": "Operator"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 585,
+    "end": 607,
+    "quote": "NATIONAL RAIL CONTRACT"
+   },
+   "meaning": {
+    "start": 556,
+    "end": 757,
+    "quote": "NATIONAL RAIL CONTRACT (THE “NATIONAL RAIL CONTRACT”) DATED 19 JULY 2021 ENTERED INTO BETWEEN THE SECRETARY OF STATE FOR TRANSPORT (THE “SECRETARY OF STATE”) AND TRENITALIA C2C LIMITED (THE “OPERATOR”)"
+   },
+   "uses": [
+    {
+     "start": 556,
+     "end": 578,
+     "quote": "NATIONAL RAIL CONTRACT"
+    },
+    {
+     "start": 585,
+     "end": 607,
+     "quote": "NATIONAL RAIL CONTRACT"
+    },
+    {
+     "start": 768,
+     "end": 790,
+     "quote": "NATIONAL RAIL CONTRACT"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 693,
+    "end": 711,
+    "quote": "SECRETARY OF STATE"
+   },
+   "meaning": {
+    "start": 650,
+    "end": 686,
+    "quote": "THE SECRETARY OF STATE FOR TRANSPORT"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 654,
+     "end": 672,
+     "quote": "SECRETARY OF STATE"
+    },
+    {
+     "start": 693,
+     "end": 711,
+     "quote": "SECRETARY OF STATE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 747,
+    "end": 755,
+    "quote": "OPERATOR"
+   },
+   "meaning": {
+    "start": 718,
+    "end": 740,
+    "quote": "TRENITALIA C2C LIMITED"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 747,
+     "end": 755,
+     "quote": "OPERATOR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1364,
+    "end": 1375,
+    "quote": "Expiry Date"
+   },
+   "meaning": {
+    "start": 1336,
+    "end": 1357,
+    "quote": "01:59 on 23 July 2023"
+   },
+   "note": "Clause 3 later moves this date to 20 July 2025.",
+   "uses": [
+    {
+     "start": 1218,
+     "end": 1229,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1235,
+     "end": 1246,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1280,
+     "end": 1291,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1364,
+     "end": 1375,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1499,
+     "end": 1510,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1615,
+     "end": 1626,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1670,
+     "end": 1681,
+     "quote": "Expiry Date"
+    },
+    {
+     "start": 1725,
+     "end": 1736,
+     "quote": "Expiry Date"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 2765,
+    "end": 2838,
+    "quote": "unless the Operator proposes otherwise, and the Secretary of State agrees"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "agreement",
+   "at": {
+    "start": 114,
+    "end": 129,
+    "quote": "9 February 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "agreement",
+   "at": {
+    "start": 477,
+    "end": 492,
+    "quote": "9 February 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2021-07-19",
+   "role": "other",
+   "at": {
+    "start": 616,
+    "end": 628,
+    "quote": "19 JULY 2021"
+   },
+   "note": "Date of the contract being extended, not of this notice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2023-04-23",
+   "role": "deadline",
+   "at": {
+    "start": 1147,
+    "end": 1160,
+    "quote": "23 April 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2023-07-23",
+   "role": "expiry",
+   "at": {
+    "start": 1345,
+    "end": 1357,
+    "quote": "23 July 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "renewal",
+   "at": {
+    "start": 1566,
+    "end": 1600,
+    "quote": "twenty-six\n\n(26) Reporting Periods"
+   },
+   "note": "26 Reporting Periods. The Reporting Period is not one of the units and is not defined here, so value and unit are left out.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2025-07-20",
+   "role": "expiry",
+   "at": {
+    "start": 1746,
+    "end": 1758,
+    "quote": "20 July 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "signature",
+   "at": {
+    "start": 3120,
+    "end": 3135,
+    "quote": "9 February 2023"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 1130,
+    "end": 1160,
+    "quote": "by no later than 23 April 2023"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 1031,
+    "end": 1046,
+    "quote": "is permitted to"
+   },
+   "action": {
+    "start": 1047,
+    "end": 1229,
+    "quote": "extend the duration of the National Rail Contract by giving notice to the Operator by no later than 23 April 2023 that the National Rail Contract will continue beyond the Expiry Date"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Restates a right held under the National Rail Contract, which clause 3 then uses. The deadline sits in the middle of the action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2418,
+    "end": 2422,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2428,
+    "end": 2623,
+    "quote": "be published alongside the National Rail Contract published on the website of the Department for Transport, pursuant to the Secretary of State’s Freedom of Information Act 2000 Publication Scheme"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive. The Secretary of State's own publication scheme shows who must publish.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2418,
+    "end": 2422,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2633,
+    "end": 2763,
+    "quote": "be included in the register of Rail Contracts the Secretary of State is required to keep under Section 73 of the Railways Act 1993"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Passive. The Secretary of State keeps the register.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 966,
+    "end": 976,
+    "quote": "clause 2.2"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1264,
+    "end": 1272,
+    "quote": "limb (a)"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 1640,
+    "end": 1648,
+    "quote": "limb (c)"
+   },
+   "external": true,
+   "found_by": "a"
+  }
+ ],
+ "consequences": []
+}

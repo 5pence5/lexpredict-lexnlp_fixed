@@ -1,0 +1,787 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "6|1. mPhase may"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "7|2. mPhase agrees"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "8|3. In the"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "9|4. mPhase agrees"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "10|5. mPhase agrees"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "11|6. This"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "12|7. Lucent"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "13|8. If"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "14|9. mPhase"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "15|10. In the"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "18|11. The Term"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "20|12. Upon"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "22|13. Neither"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "23|14. This"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "24|15. The validity"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "25|16. This"
+  },
+  {
+   "id": "cA",
+   "label": "Schedule A",
+   "at": "31|Schedule A"
+  },
+  {
+   "id": "cB",
+   "label": "Schedule B",
+   "at": "38|Schedule B",
+   "heading": "Co-Branding Guidelines"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pL",
+   "name": "Lucent Technologies Inc.",
+   "kind": "company",
+   "at": "3|Lucent Technologies Inc.",
+   "role": "Lucent",
+   "aliases": [
+    "Lucent",
+    "Lucent Technologies"
+   ]
+  },
+  {
+   "id": "pM",
+   "name": "mPhase Technologies Inc.",
+   "kind": "company",
+   "at": "3|mPhase Technologies Inc.",
+   "role": "mPhase",
+   "aliases": [
+    "mPhase",
+    "mPhase, Inc."
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#1|Lucent",
+   "meaning": "3|Lucent Technologies Inc.",
+   "party": "pL"
+  },
+  {
+   "id": "d2",
+   "term": "3#2|mPhase",
+   "meaning": "3|mPhase Technologies Inc.",
+   "party": "pM"
+  },
+  {
+   "id": "d3",
+   "term": "3|Party",
+   "meaning": "3|Lucent Technologies Inc. >> Connecticut 068545"
+  },
+  {
+   "id": "d4",
+   "term": "3|Parties",
+   "meaning": "3|Lucent Technologies Inc. >> Connecticut 068545"
+  },
+  {
+   "id": "d5",
+   "term": "4|Approved Uses",
+   "meaning": "4|use the Lucent Technologies name >> printed marketing materials"
+  },
+  {
+   "id": "d6",
+   "term": "4|Goods",
+   "meaning": "4|multi-access product"
+  },
+  {
+   "id": "d7",
+   "term": "6|Lucent Co-Branding Logo",
+   "meaning": "6|exact logo shown on Schedule A of this Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "at": "8|In the event that mPhase's use >> INNOVATION RING DESIGN",
+   "kind": "condition"
+  },
+  {
+   "id": "x2",
+   "at": "8|upon written notification to mPhase",
+   "kind": "condition"
+  },
+  {
+   "id": "x3",
+   "at": "10|in the event of such a breach",
+   "kind": "condition"
+  },
+  {
+   "id": "x4",
+   "at": "13|If Lucent determines >> current level of quality",
+   "kind": "condition"
+  },
+  {
+   "id": "x5",
+   "at": "15|In the event that mPhase becomes aware >> by third parties",
+   "kind": "condition"
+  },
+  {
+   "id": "x6",
+   "at": "18|with the written consent of Lucent",
+   "kind": "condition"
+  },
+  {
+   "id": "x7",
+   "at": "20|Upon termination of this Agreement",
+   "kind": "condition"
+  },
+  {
+   "id": "x8",
+   "at": "23|without the prior written consent of Lucent",
+   "kind": "exception"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "3|21st day of January 2003",
+   "value": "2003-01-21",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "16|9/11/2003",
+   "value": "2003-09-11",
+   "role": "other",
+   "note": "Filing footer."
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "18|one (1) year",
+   "value": "1",
+   "unit": "year",
+   "role": "term"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "18|one year",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "19|thirty (30) days",
+   "value": "30",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "29|1/28/03",
+   "value": "2003-01-28",
+   "role": "signature"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": "29|01/21/03",
+   "value": "2003-01-21",
+   "role": "signature"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "37|9/11/2003",
+   "value": "2003-09-11",
+   "role": "other",
+   "note": "Filing footer."
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "49|9/11/2003",
+   "value": "2003-09-11",
+   "role": "other",
+   "note": "Filing footer."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "15|promptly"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": "18|upon each annual expiration",
+   "anchor": "18|each annual expiration"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "at": "19|at least thirty (30) days prior to the desired date of termination",
+   "times": [
+    "t5"
+   ],
+   "anchor": "19|desired date of termination"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "20|immediately"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "at": "46|prior to implementation",
+   "anchor": "46|implementation"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "at": "47|prior to any use of the materials",
+   "anchor": "47|any use of the materials"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "6|may",
+   "action": "6|apply only the exact logo >> for mPhase's Goods",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "7#1|agrees to",
+   "action": "7|abide by the guidelines appearing on Schedule B >> Lucent Co-Branding Logo",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "7|may",
+   "action": "7|be updated from time to time",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ],
+   "note": "Passive; the guidelines are Lucent's."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "7#2|agrees to",
+   "action": "7|abide by those updates as well as the guidelines provided herein",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "8#2|may",
+   "action": "8|terminate this Agreement",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "10|agrees not to",
+   "action": "10|adopt any designation >> INNOVATION RING DESIGN",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "10|may",
+   "action": "10|terminate this Agreement without notice",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "12|maintain the quality of its Goods >> current quality of their Goods",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|so notify mPhase, in writing",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "13|shall have the right to",
+   "action": "13|terminate this Agreement",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "14|agrees to",
+   "action": "14|allow Lucent to inspect the Approved Uses >> terms of this Agreement",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "15|agrees to",
+   "action": "15|promptly notify Lucent",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "15|agrees to",
+   "action": "15|to cooperate fully, at Lucent's expense >> parties",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": "17|Nothing contained in this paragraph shall be construed to require",
+   "action": "17|enforce any rights against third parties",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "18|shall have the right to",
+   "action": "18|annually renew this agreement for a period of one year",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "18|shall not",
+   "action": "18|be unreasonably withheld",
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pM"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "19|must",
+   "action": "19|give written notice to the other party",
+   "bearers": [
+    "pL",
+    "pM"
+   ],
+   "counterparties": [
+    "pL",
+    "pM"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "20#1|shall",
+   "action": "20|immediately cease use of the Lucent Co-Branding Logo",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "exemption",
+   "trigger": "20|shall have no obligation to",
+   "action": "20|remove such Co-Branding Logo >> date of such termination",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "exemption",
+   "trigger": "22|shall",
+   "action": "22|be liable to the other for special, incidental, or consequential damages",
+   "bearers": [
+    "pL",
+    "pM"
+   ],
+   "counterparties": [
+    "pL",
+    "pM"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "23|shall not",
+   "action": "23|be assigned by mPhase",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "41|can never",
+   "action": "41|appear on co-branded offers",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "42|can never",
+   "action": "42|be combined to form >> part of one company",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "43|must",
+   "action": "43|always maintain a staging of 1/2 the diameter of the Innovation Ring of clearspace",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|be reproduced in black or with the Innovation Ring in Lucent Red with black type",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "45|may not",
+   "action": "45|be altered in any way from the form >> by Lucent Technologies",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "46|it is important that",
+   "action": "46|a form of each new or initial use >> be reviewed individually",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "47|should",
+   "action": "47|be sent to Corporate Identity >> for approval",
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "6|Schedule A",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "7|Schedule B",
+   "targets": [
+    "cB"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "8|Schedule A",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "14|Schedule B",
+   "targets": [
+    "cB"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "17|this paragraph",
+   "targets": [
+    "c10"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "25|Schedules and Addenda",
+   "targets": [
+    "cA",
+    "cB"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "45|Schedule A",
+   "targets": [
+    "cA"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "n7",
+   "at": "10|Any attempt to do so",
+   "duty": "n6"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "n9",
+   "at": "13|mPhase's Goods are no longer maintained at the current level of quality",
+   "duty": "n8"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n10",
+   "at": "13|mPhase's Goods are no longer maintained at the current level of quality",
+   "duty": "n8"
+  }
+ ],
+ "end": "26|IN WITNESS",
+ "notes": "'Source:' filing footers are in the text; their dates are labelled with role other."
+}

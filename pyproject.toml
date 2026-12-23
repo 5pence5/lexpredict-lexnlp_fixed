@@ -129,6 +129,9 @@ arrow = ["pyarrow>=17"]
 # en_core_web_sm`` after enabling this extra, or override the model name
 # via the ``LEXNLP_SPACY_MODEL`` env var.
 ner = ["spacy>=3.7"]
+# Optional GLiNER2.5 model for organisations and people that have no legal form
+# in their name (lexnlp.extract.ner.gliner_backend). Pulls in PyTorch.
+gliner = ["gliner2[local]>=2.2,<3"]
 
 # PEP 735 dependency groups (uv/pip install --group) mirror the
 # contributor-facing dev/test extras above.

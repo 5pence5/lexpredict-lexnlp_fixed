@@ -1,0 +1,826 @@
+{
+ "end": "42|For the United States",
+ "clauses": [
+  {
+   "id": "cA",
+   "label": "Background",
+   "heading": "Background",
+   "at": "7|Background"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "",
+   "at": "8|1. This matter",
+   "parent": "cA"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "",
+   "at": "10|2. The Department",
+   "parent": "cA"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "",
+   "at": "14|3. The parties",
+   "parent": "cA"
+  },
+  {
+   "id": "cB",
+   "label": "Facts",
+   "heading": "Facts",
+   "at": "15|Facts"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "",
+   "at": "16|4. The Borough",
+   "parent": "cB"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "",
+   "at": "17|5. Because of",
+   "parent": "cB"
+  },
+  {
+   "id": "cC",
+   "label": "Jurisdiction",
+   "heading": "Jurisdiction",
+   "at": "18|Jurisdiction"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "",
+   "at": "19|6. The ADA",
+   "parent": "cC"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "",
+   "at": "20|7. Title II",
+   "parent": "cC"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "",
+   "at": "21|8. Under the ADA",
+   "parent": "cC"
+  },
+  {
+   "id": "cD",
+   "label": "Remedial Action",
+   "heading": "Remedial Action",
+   "at": "22|Remedial Action"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "",
+   "at": "23|9. The Borough",
+   "parent": "cD"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "",
+   "at": "24|10. The Borough",
+   "parent": "cD"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "",
+   "at": "25|11. The Borough",
+   "parent": "cD"
+  },
+  {
+   "id": "c11a",
+   "label": "11(a)",
+   "heading": "",
+   "at": "26|a. Borough officials",
+   "parent": "c11"
+  },
+  {
+   "id": "c11b",
+   "label": "11(b)",
+   "heading": "",
+   "at": "27|b. The Borough",
+   "parent": "c11"
+  },
+  {
+   "id": "c11c",
+   "label": "11(c)",
+   "heading": "",
+   "at": "28|c. Until",
+   "parent": "c11"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "",
+   "at": "32|12. Within 30 days",
+   "parent": "cD"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "",
+   "at": "33|13. No later",
+   "parent": "cD"
+  },
+  {
+   "id": "cE",
+   "label": "Implementation and Enforcement of the Agreement",
+   "heading": "Implementation and Enforcement of the Agreement",
+   "at": "34|Implementation and Enforcement of the Agreement"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "",
+   "at": "35|14. The Department",
+   "parent": "cE"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "",
+   "at": "36|15. Failure by",
+   "parent": "cE"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "",
+   "at": "37|16. This agreement",
+   "parent": "cE"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "",
+   "at": "38|17. The effective",
+   "parent": "cE"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "",
+   "at": "39|18. This Agreement",
+   "parent": "cE"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "",
+   "at": "41|19. The signer",
+   "parent": "cE"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "United States"
+   ],
+   "at": "3|UNITED STATES OF AMERICA"
+  },
+  {
+   "id": "p2",
+   "name": "United States Department of Justice, Civil Rights Division, Coordination and Review Section",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "Department",
+    "Department of Justice",
+    "United States Department of Justice",
+    "U.S. Department of Justice"
+   ],
+   "at": "8|United States Department of Justice, Civil Rights Division, Coordination and Review Section",
+   "note": "The text uses \"Department\" and \"Department of Justice\" for the same body."
+  },
+  {
+   "id": "p3",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": "12|Attorney General",
+   "not_in": [
+    "Acting Assistant Attorney General",
+    "Assistant Attorney General"
+   ],
+   "note": "An office acting for the United States."
+  },
+  {
+   "id": "p4",
+   "name": "Borough of Olyphant, Pennsylvania",
+   "kind": "public_body",
+   "role": "Borough",
+   "aliases": [
+    "BOROUGH OF OLYPHANT, PENNSYLVANIA",
+    "Borough"
+   ],
+   "at": "5|BOROUGH OF OLYPHANT, PENNSYLVANIA"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "8|ADA",
+   "meaning": "8|the Americans with Disabilities Act of 1990"
+  },
+  {
+   "id": "d2",
+   "term": "8#2|Department",
+   "meaning": "8|United States Department of Justice, Civil Rights Division, Coordination and Review Section",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "8#2|Borough",
+   "meaning": "8|Borough of Olyphant, Pennsylvania",
+   "party": "p4"
+  },
+  {
+   "id": "d4",
+   "term": "16|Municipal Building",
+   "meaning": "16|a building",
+   "note": "The words \"located in Olyphant, Pennsylvania\" follow the term."
+  },
+  {
+   "id": "d5",
+   "term": "38|effective date",
+   "meaning": "38|the date of the last signature below"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "26|upon request"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "28|upon request >> attend the meeting"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "30|If a request is received >> publication of the meeting's agenda"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "35|If the Department of Justice believes >> has been violated"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "37|on request"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "deadline",
+   "at": "23|July 31, 1998",
+   "value": "1998-07-31"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "deadline",
+   "at": "24|July 31, 1998",
+   "value": "1998-07-31"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "25|10 days",
+   "value": "10",
+   "unit": "day"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "notice",
+   "at": "29|two days",
+   "value": "2",
+   "unit": "day"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "notice",
+   "at": "30|two days",
+   "value": "2",
+   "unit": "day"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "32|30 days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "deadline",
+   "at": "33|September 1, 1998",
+   "value": "1998-09-01"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "35|ten (10) days",
+   "value": "10",
+   "unit": "day",
+   "note": "Cure period."
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": "45#8|________________________",
+   "note": "Blank."
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": "55#8|________________________",
+   "note": "Blank."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "at": "23|by July 31, 1998",
+   "times": [
+    "t1"
+   ]
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": "24|by July 31, 1998",
+   "times": [
+    "t2"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "25|within 10 days of the effective date of this Agreement",
+   "times": [
+    "t3"
+   ],
+   "anchor": "25|effective date of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "at": "28|Until an accessible permanent location is found",
+   "anchor": "28|an accessible permanent location is found"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "at": "29|prior to the publication of the meeting's agenda",
+   "anchor": "29|publication of the meeting's agenda"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "32|Within 30 days of the effective date of this Agreement",
+   "times": [
+    "t6"
+   ],
+   "anchor": "32|effective date of this Agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "at": "33|No later than September 1, 1998",
+   "times": [
+    "t7"
+   ]
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "at": "35|following written notice >> to cure the alleged violation",
+   "times": [
+    "t8"
+   ],
+   "anchor": "35|written notice to the Borough of the possible violation"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "35|period of ten (10) days",
+   "times": [
+    "t8"
+   ],
+   "anchor": "35|written notice to the Borough of the possible violation"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "13|agrees to refrain from",
+   "action": "13|undertaking further investigation",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "13|agrees to refrain from",
+   "action": "13|filing civil suit in this matter",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "23#1|will",
+   "action": "23|construct an accessible ramp >> accessible parking area",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "23#3|will",
+   "action": "23|comply with the requirements >> § 4.8",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "24#1|will",
+   "action": "24|alter the restroom facilities >> § 4.22",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "24#3|will",
+   "action": "24|install signage on the second floor restrooms indicating where the accessible restroom is located",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|make the following modifications to its policies",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "26#1|will",
+   "action": "26|conduct business in the first floor conference room >> due to disability",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "note": "The actors are the Borough's officials, under a policy the Borough must adopt."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "26#2|will",
+   "action": "26|be posted in a conspicuous place >> make such a request",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|continue to take all possible steps >> Municipal Building rooms",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "28|will",
+   "action": "28|be moved to an accessible location",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "29#1|shall not",
+   "action": "29|exceed two days prior to the meeting date",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "note": "Limits the notice the Borough may ask for. The two days are a ceiling on that notice, not a time to act by, so there is no deadline record."
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "29#2|shall not",
+   "action": "29|be required",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [],
+   "note": "Read as a limit on what the Borough may require. Could be read as an exemption of the person asking, who is not a party."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|make reasonable efforts to move the meeting to an accessible location",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|be included in all announcements >> Municipal Building",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "32|will",
+   "action": "32|submit to the Department >> paragraph 11, above",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|submit to the Department >> paragraphs 9 and 10, above",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "35#1|may",
+   "action": "35|review compliance with this Agreement at any time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "35#2|may",
+   "action": "35|institute a civil action in Federal district court",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "35|has the opportunity to",
+   "action": "35|cure the alleged violation",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "37|may",
+   "action": "37|be made available to any person",
+   "bearers": [
+    "p2",
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [],
+   "amounts": []
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": "32|paragraph 11"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c9",
+    "c10"
+   ],
+   "at": "33|paragraphs 9 and 10"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n21",
+   "at": "35|this Agreement or any requirement thereof has been violated"
+  }
+ ]
+}

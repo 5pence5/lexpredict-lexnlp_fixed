@@ -1,0 +1,823 @@
+{
+ "notes": "The Company's duty to design and develop the site is only implied (1 and Exhibit A), so it is not a norm. Exhibit A lists work with no duty words. \"Hourly Rate\" is capitalised but not defined; it is read as the $40 in clause 3. \"Scope of Work\" is the title of Exhibit A, so its mentions are labelled as references.",
+ "end": "23|AGREED AND ACCEPTED",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Website Design and Development",
+   "at": "4|1. Website Design"
+  },
+  {
+   "id": "c1a",
+   "label": "1(a)",
+   "heading": "Change Orders",
+   "parent": "c1",
+   "at": "5|(a) Change Orders"
+  },
+  {
+   "id": "c1b",
+   "label": "1(b)",
+   "heading": "Due Dates and Delays",
+   "parent": "c1",
+   "at": "7|(b) Due Dates"
+  },
+  {
+   "id": "c1c",
+   "label": "1(c)",
+   "heading": "Client Submitted Content",
+   "parent": "c1",
+   "at": "9|(c) Client Submitted"
+  },
+  {
+   "id": "c1d",
+   "label": "1(d)",
+   "heading": "Company License and Credit",
+   "parent": "c1",
+   "at": "13|(d) Company License"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Payment Terms",
+   "at": "17|2. Payment Terms"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Business Hours; Rush Work",
+   "at": "18|3. Business Hours"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Customer Service",
+   "at": "21|4. Customer Service"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "heading": "Scope of Work",
+   "at": "30|Exhibit A"
+  },
+  {
+   "id": "cA1",
+   "label": "Exhibit A Stage 1",
+   "parent": "cA",
+   "at": "32|Stage 1:"
+  },
+  {
+   "id": "cA2",
+   "label": "Exhibit A Stage 2",
+   "parent": "cA",
+   "at": "33|Stage 2:"
+  },
+  {
+   "id": "cA3",
+   "label": "Exhibit A Stage 3",
+   "parent": "cA",
+   "at": "34|Stage 3:"
+  },
+  {
+   "id": "cA1.1",
+   "label": "Exhibit A Stage 1.1",
+   "parent": "cA1",
+   "at": "32|1. Search"
+  },
+  {
+   "id": "cA1.2",
+   "label": "Exhibit A Stage 1.2",
+   "parent": "cA1",
+   "at": "32|2. Development"
+  },
+  {
+   "id": "cA1.3",
+   "label": "Exhibit A Stage 1.3",
+   "parent": "cA1",
+   "at": "32|3. Development"
+  },
+  {
+   "id": "cA1.4",
+   "label": "Exhibit A Stage 1.4",
+   "parent": "cA1",
+   "at": "32|4. Designing"
+  },
+  {
+   "id": "cA1.5",
+   "label": "Exhibit A Stage 1.5",
+   "parent": "cA1",
+   "at": "32|5. Development"
+  },
+  {
+   "id": "cA2.6",
+   "label": "Exhibit A Stage 2.6",
+   "parent": "cA2",
+   "at": "33|6. Emotional"
+  },
+  {
+   "id": "cA2.7",
+   "label": "Exhibit A Stage 2.7",
+   "parent": "cA2",
+   "at": "33|7. Adaptive"
+  },
+  {
+   "id": "cA2.8",
+   "label": "Exhibit A Stage 2.8",
+   "parent": "cA2",
+   "at": "33|8. Design"
+  },
+  {
+   "id": "cA2.9",
+   "label": "Exhibit A Stage 2.9",
+   "parent": "cA2",
+   "at": "33|9. Development"
+  },
+  {
+   "id": "cA3.10",
+   "label": "Exhibit A Stage 3.10",
+   "parent": "cA3",
+   "at": "34|10. Search"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Natalija Tunevic",
+   "kind": "person",
+   "role": "Client",
+   "aliases": [
+    "Client"
+   ],
+   "at": "3|Natalija Tunevic",
+   "note": "Signs as director of FreeCook. \"Client\" also appears inside the term \"Client Website\"."
+  },
+  {
+   "id": "p2",
+   "name": "Mitchell Vitalis",
+   "kind": "person",
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "at": "3|Mitchell Vitalis",
+   "note": "Described as director of Mitchell's Web Advance, PLC, which is probably the real party."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Agreement",
+   "meaning": "3|This Website Design, Development and Hosting Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|Client",
+   "meaning": "3|Natalija Tunevic",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|Company",
+   "meaning": "3|Mitchell Vitalis",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "4|Contract Price",
+   "meaning": "4|sum of $5,000"
+  },
+  {
+   "id": "d5",
+   "term": "4|Client Website",
+   "meaning": "4|a website for Client"
+  },
+  {
+   "id": "d6",
+   "term": "5|Change Order",
+   "meaning": "5|changes to the Scope of Work >> Additional Work"
+  },
+  {
+   "id": "d7",
+   "term": "6|Additional Work",
+   "meaning": "6|the addition or revision of pages >> changes in the Scope of Work"
+  },
+  {
+   "id": "d8",
+   "term": "18|normal business hours",
+   "meaning": "18|9 a.m. to 5 p.m. UTC +2, Monday through Friday"
+  },
+  {
+   "id": "d9",
+   "term": "21#2|Customer Service",
+   "meaning": "21|customer service"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "8|if Company does not receive >> changed by Client",
+   "note": "The due dates may slip in these cases."
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "22|except as specified in this Section"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2018-01-11",
+   "role": "agreement",
+   "at": "3|January 11, 2018"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "12",
+   "unit": "week",
+   "role": "term",
+   "at": "8|12 weeks",
+   "note": "How long the project lasts."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2018-02-08",
+   "role": "other",
+   "at": "8|February 8, 2018",
+   "note": "Start of the project."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2018-05-03",
+   "role": "deadline",
+   "at": "8|May 3, 2018"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "19|following business day"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2018-01-11",
+   "role": "signature",
+   "at": "24|Jan. 11, 2018"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2018-06-05",
+   "role": "other",
+   "at": "25|6/5/2018",
+   "note": "Filing date in the source line."
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2018-01-11",
+   "role": "signature",
+   "at": "26|Jan. 11, 2018"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2018-06-05",
+   "role": "other",
+   "at": "28|6/5/2018"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2018-06-05",
+   "role": "other",
+   "at": "36|6/5/2018"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "7|in the time frame specified in the Scope of Work"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "times": [
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "at": "8|12 weeks from February 8, 2018 to May 3, 2018"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "anchor": "11|submission for final publication",
+   "at": "11|prior to submission for final publication"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": "17|signing of this Agreement",
+   "at": "17|Upon the signing of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": "17|completion of the Scope of Work",
+   "at": "17|on completion of the Scope of Work"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "times": [
+    "t5"
+   ],
+   "at": "19|the following business day"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "anchor": "21|normal business hours set forth",
+   "at": "21|during the normal business hours set forth"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "5000",
+   "currency": "USD",
+   "role": "price",
+   "at": "4|$5,000"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "change costs",
+   "at": "6|costs of any such changes"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "5000",
+   "currency": "USD",
+   "role": "price",
+   "at": "17|$5,000"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "1900",
+   "currency": "USD",
+   "role": "deposit",
+   "at": "17|$1,900"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "3100",
+   "currency": "USD",
+   "role": "balance",
+   "at": "17|$3,100"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "value": "40",
+   "currency": "USD",
+   "per": "hour",
+   "role": "hourly rate",
+   "at": "20|$40"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "25",
+   "role": "surcharge",
+   "base": "20|standard hourly rate of $40",
+   "at": "20|twenty-five percent (25%)"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "4|agrees to",
+   "action": "4|pay to Company the sum of $5,000 >> Exhibit A",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "5|must",
+   "action": "5|be submitted to and accepted by Company in writing as a \"Change Order\"",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Changes are submitted to the Company, so by the Client."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "6#1|shall",
+   "action": "6|be added to the Contract Price",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "The Client pays the Contract Price, so bears the added cost."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "7|will",
+   "action": "7|use its best efforts to deliver the Client Website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "9|must",
+   "action": "9|be typewritten, proofread and delivered >> plaint text electronic document",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "10#1|will",
+   "action": "10|be returned to Client for resubmission",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": "10|will not",
+   "action": "10|make any attempt >> written content submitted by Client",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Reads as a disclaimer, so an exemption, though worded \"will not\"."
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "11|is Client's sole responsibility to",
+   "action": "11|check the accuracy of the written content",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "11|is Client's sole responsibility to",
+   "action": "11|correct any errors",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "12|may",
+   "action": "12|elect to pay Company the Hourly Rate >> specified above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "13|hereby grants to Company",
+   "action": "13|use Client's trade names >> products and services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "14#1|may",
+   "action": "14|be used in any Company marketing >> testimonials)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Unsolicited positive feedback from the Client."
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "15|may",
+   "action": "15|use and display the graphics >> development work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "16|shall be entitled to",
+   "action": "16|place an unobtrusive credit in the footer on each page of Client's website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "17|agrees to",
+   "action": "17|pay to Company a total of $5,000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|make a prepayment of $1,900",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|pay the remaining $3,100",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "19|will",
+   "action": "19|be processed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Email or telephone correspondence received after normal business hours."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|pay an additional surcharge >> content and materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6",
+    "a7"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|provide customer service >> website hosting services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": "22|is not obligated to",
+   "action": "22|provide any Customer Service",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "22|may",
+   "action": "22|alter or cease providing the Customer Service >> without any liability to Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "4|Scope of Work"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "4|Exhibit A"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "5|Scope of Work"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "6|Scope of Work"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "7|Scope of Work"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "8#1|Scope of Work"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "8#2|Scope of Work"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "17|Scope of Work"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "22|this Section"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n5",
+   "norm": "n6",
+   "at": "10|content submitted by Client in any other manner or format"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c1b",
+   "norm": "n19",
+   "at": "19|Client's failure to meet scheduled times >> content and materials",
+   "note": "The scheduled times are those behind the due dates in 1(b); no single labelled duty states them."
+  }
+ ]
+}
