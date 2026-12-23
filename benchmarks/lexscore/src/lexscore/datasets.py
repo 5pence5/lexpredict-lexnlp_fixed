@@ -490,7 +490,7 @@ TASKS: dict[str, Task] = {
 
 
 #: Label types whose value is a person or company, compared without case, article or closing full stop.
-NAMED = {"obligation", "prohibition", "permission", "exemption", "party_role", "party_alias"}
+NAMED = {"obligation", "prohibition", "permission", "exemption", "party_role", "party_alias", "party_label"}
 #: Label types that cover many lines, such as a whole table of contents.
 REGIONS = {"contents", "signature", "schedule"}
 
@@ -528,6 +528,7 @@ def label_tasks(path: Path) -> dict[str, Task]:
         ai_labels = False
         exhaustive = True
         by_line = kind in REGIONS
+        clause = kind == "deadline"  # A whole phrase, whose edges are a matter of taste.
         for row in rows:
             if row["language"] != language or kind not in row["types"]:
                 continue
@@ -553,10 +554,11 @@ def label_tasks(path: Path) -> dict[str, Task]:
             language,
             lambda documents=documents: iter(documents),
             exhaustive,
-            ("overlap" if by_line else "exact") + ("_f1" if exhaustive else "_recall"),
+            "value_accuracy" if clause else ("overlap" if by_line else "exact") + ("_f1" if exhaustive else "_recall"),
             Path(path).name,
             "Each line counts as one answer." if by_line else "",
             ai_labels=ai_labels,
             by_line=by_line,
+            exact_labels=not clause,
         )
     return tasks

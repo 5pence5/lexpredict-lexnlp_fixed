@@ -98,6 +98,9 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 | `distance` | `10 mile` |
 | `clause` | path of numbers, `4 > 4.2 > (a)`; the span is the number and heading |
 | `contents`, `signature`, `schedule` | none; the span is the whole region and is scored line by line |
+| `deadline` | `30 day after`, `5 business_day before` or `2026-12-23`; scored on value, because its edges are a matter of taste |
+| `party_role`, `party_alias`, `party_label` | the party's full legal name. A label is either a role or an alias |
+| `obligation`, `prohibition`, `permission`, `exemption` | who is bound or free, or `none`; the span is the words that carry the force |
 | `party`, `company`, `court`, `law`, `citation`, `definition` | optional |
 
 ## Use your own scorer
@@ -111,6 +114,11 @@ your own code, and write one line per document and part:
 
 `lexscore counts new.jsonl --before old.jsonl` then shows each part with its range and says whether it changed.
 Add `group` when several documents are related, such as passages from one contract.
+
+## Score a language model that runs locally
+
+`LEXSCORE_MODEL=model.gguf lexscore run local_llm --labels mine.jsonl --timeout 900 --workers 1`, with
+`llama-cpp-python` installed. Nothing leaves the machine. Expect about a minute for each page without a graphics card.
 
 ## Add a tool
 

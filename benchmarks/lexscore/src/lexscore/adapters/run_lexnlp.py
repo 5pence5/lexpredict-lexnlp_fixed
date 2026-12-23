@@ -34,6 +34,15 @@ def number(value):
     return None if value is None else format(value, "f")
 
 
+#: Contract structure, which one function reads.
+OUTLINE = {
+    "clause": lambda outline: ((c.start, c.heading_end, " > ".join(c.path)) for c in outline.clauses),
+    "contents": lambda outline: ((r.start, r.end, None) for r in outline.contents),
+    "signature": lambda outline: ((r.start, r.end, None) for r in outline.signatures),
+    "schedule": lambda outline: ((r.start, r.end, None) for r in outline.attachments),
+}
+
+
 def duration(annotation):
     """Business days stay business days. Everything else is in calendar days."""
     if annotation.duration_type == "business day":
@@ -58,6 +67,13 @@ def build(capability, language):
         from lexnlp.nlp.en.segments.sentences import get_sentence_span
 
         return lambda text: ((start, end, None) for start, end, _ in get_sentence_span(text))
+    if capability in OUTLINE:
+        try:
+            from lexnlp.nlp.en.segments.outline import get_outline
+        except ModuleNotFoundError as error:
+            raise NotImplementedError from error
+        read = OUTLINE[capability]
+        return lambda text: read(get_outline(text))
     try:
         module, name = WHERE[capability][language]
         extract = getattr(importlib.import_module(module), name)

@@ -1,5 +1,7 @@
 """Ask the new LexNLP 3.0 library (working name lexnext) for its answers."""
 
+import re
+
 from protocol import serve
 
 LOCALES = {"en": "en-US", "de": "de-DE", "es": "es-ES", "pt": "pt-BR"}
@@ -16,11 +18,16 @@ KINDS = {
     "party": {"party", "mention.party"},
     "party_role": {"party"},
     "party_alias": {"party"},
+    "party_label": {"party"},
+    "deadline": {"deadline"},
     "obligation": {"obligation"},
     "prohibition": {"prohibition"},
     "permission": {"permission"},
     "exemption": {"exemption"},
 }
+
+
+PARTY_PARTS = {"party_role": ("role",), "party_alias": ("alias",), "party_label": ("role", "alias")}
 
 
 def plain(number):
@@ -41,12 +48,20 @@ def written(value):
     return None
 
 
-def answers(capability, found):
+def deadline(rule):
+    """``30 day after`` for a period. None for a deadline that is a date."""
+    if rule.offset is None:
+        return None
+    direction = {"after": " after", "before": " before", "notice": " before"}.get(rule.relation, "")
+    return written(rule.offset) + direction
+
+
+def answers(capability, text, found):
     for item in found:
         if capability in ("money", "percent") and item.kind != capability:
             continue  # money.cap and the like cover whole clauses around an amount
-        if capability in ("party_role", "party_alias"):
-            wanted = ("role", "alias") if capability == "party_role" else ("alias",)
+        if capability in PARTY_PARTS:
+            wanted = PARTY_PARTS[capability]
             for part in item.parts:
                 if part.role in wanted:
                     yield part.start, part.end, item.value.name
@@ -57,6 +72,10 @@ def answers(capability, found):
         elif capability in ("obligation", "prohibition", "permission", "exemption"):
             trigger = next(p for p in item.parts if p.role == "trigger")
             yield trigger.start, trigger.end, item.value.actor or "none"
+        elif capability == "deadline":
+            # "Promptly" and "on demand" are deadlines without a number, which labels leave out.
+            if item.value.offset or re.search(r"\b(1[89]|20)\d\d\b", text[item.start : item.end]):
+                yield item.start, item.end, deadline(item.value)
         elif capability == "clause":
             heading = next((p for p in item.parts if p.role == "heading"), item)
             yield item.start, heading.end, item.value.label
@@ -75,7 +94,7 @@ def build(capability, language):
         extract("Test.", locale=locale, kinds=kinds)
     except CoreError as error:
         raise NotImplementedError from error
-    return lambda text: answers(capability, extract(text, locale=locale, kinds=kinds).extractions)
+    return lambda text: answers(capability, text, extract(text, locale=locale, kinds=kinds).extractions)
 
 
 if __name__ == "__main__":
