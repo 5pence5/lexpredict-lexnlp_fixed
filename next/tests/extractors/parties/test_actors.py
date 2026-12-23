@@ -122,3 +122,13 @@ def test_share_plan_does_not_turn_staff_into_parties():
         "3. The agent shall hold the shares. The agent may sell. The agent will report.\n"
     )
     assert [p.name for p in extract_parties(text).parties] == ["ALDER FOODS, INC."]
+
+
+def test_heading_that_goes_on_after_a_name_leaves_no_space_in_it():
+    text = (
+        "EXCHANGE OF NOTES BETWEEN THE GOVERNMENT OF THE REPUBLIC OF ALDERIA AND THE GOVERNMENT OF "
+        "THE REPUBLIC OF BOREA \nCONCERNING THE CLEARANCE OF ARREARS\n\nThe Government agrees.\n"
+    )
+    parties = extract_parties(text).parties
+    assert [p.name for p in parties][-1] == "GOVERNMENT OF THE REPUBLIC OF BOREA"
+    assert all(text[p.start : p.end] == text[p.start : p.end].strip() for p in parties)
