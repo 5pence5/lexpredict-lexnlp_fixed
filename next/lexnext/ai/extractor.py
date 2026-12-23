@@ -27,7 +27,7 @@ class FieldExtractor:
     fields. The other quotes are its evidence. If the model fails on any part of
     the document, the extractor fails too, instead of quietly finding less.
 
-    Values that failed the checks, and different values for a field that is not
+    Values that failed the checks or are doubtful, and different values for a field that is not
     ``many``, give no candidate. Use :func:`~lexnext.ai.fill` to see those.
 
     A model may answer differently on another day, so results are only as
@@ -60,7 +60,8 @@ class FieldExtractor:
             raise ModelError("not_read", "the model did not read the whole document")
         for field in self._fields:
             for found in filled[field.name].found:
-                yield self._candidate(field, found)
+                if found.support != "doubtful":
+                    yield self._candidate(field, found)
 
     def _candidate(self, field: Field, found: Found) -> Candidate:
         first, *others = found.quotes

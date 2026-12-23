@@ -19,7 +19,7 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 .. currentmodule:: lexnlp.extract.en.regulations
 
 
-Extracting constraints
+Extracting regulations
 ----------------------
 .. autofunction:: get_regulations
 
@@ -31,15 +31,15 @@ Example ::
     [('Code of Federal Regulations', '123 CFR 456')]
     >>> text = "As enacted in Pub. L. 555-666"
     >>> print(list(lexnlp.extract.en.regulations.get_regulations(text)))
-    [('no less than', 'the rate shall be', '')]
+    [('Public Law', 'Public Law No. 555-666')]
 
 
 
-Customizing regulation extraction
----------------------------------
+More regulation citations
+-------------------------
 
 .. note::
     The LexPredict Legal Dictionary repository contains a large number of additional regulatory citations
     and resources.  See, for example, the file below for a list of US State code citations, e.g., Ill. Comp. Stat.
-    or 	Mo. Rev. Stat:
+    or Mo. Rev. Stat:
     https://github.com/LexPredict/lexpredict-legal-dictionary/blob/master/en/legal/us_state_code_citations.csv

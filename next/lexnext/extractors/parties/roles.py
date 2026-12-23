@@ -107,6 +107,34 @@ for _word in [
     "insurer",
     "insured",
     "reinsurer",
+    "respondent",
+    "authority",
+    "agency",
+    "ministers",
+    "commission",
+    "department",
+    "retiring party",
+    "continuing party",
+    "operating company",
+    "arranger",
+    "vendor",
+    "claimant",
+    "obligee",
+    "leaseholder",
+    "freeholder",
+    "council",
+    "applicant",
+    "registered provider",
+    "bidder",
+    "relator",
+    "secured party",
+    "defendant",
+    "minister",
+    "discloser",
+    "disclosing party",
+    "receiving party",
+    "tenderer",
+    "permit holder",
 ]:
     ROLE_CAPACITY.setdefault(_word, None)
 
@@ -135,12 +163,14 @@ def only_role(name: str) -> bool:
     return (
         is_role(name)
         and bool(first)
+        and not re.search(r"(?i)\b(?:association|union|federation|institute)\s+of\b", name)
         and (
             len(first) == 1
             or is_role(first[0])
             or first[0].lower()
             in {
                 "administrative",
+                "secured",
                 "collateral",
                 "syndication",
                 "documentation",

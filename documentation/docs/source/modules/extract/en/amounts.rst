@@ -30,19 +30,19 @@ Example ::
     >>> import lexnlp.extract.en.amounts
     >>> text = "There are ten cows in the dozen acre pasture."
     >>> print(list(lexnlp.extract.en.amounts.get_amounts(text)))
-    [10, 12]
+    [Decimal('10.0'), Decimal('12.0')]
 
     >>> text = "Twenty-seven days until the one-hundred and one dogs arrive."
     >>> print(list(lexnlp.extract.en.amounts.get_amounts(text)))
-    [27, 101]
+    [Decimal('27.0'), Decimal('101.0')]
 
     >>> text = "There are 10K documents."
     >>> print(list(lexnlp.extract.en.amounts.get_amounts(text)))
-    [10000.0]
+    [Decimal('10000.0')]
 
     >>> text = "There is 10 trill Zimbabwean Paper Money for sale on eBay"
     >>> print(list(lexnlp.extract.en.amounts.get_amounts(text)))
-    [10000000000000.0]
+    [Decimal('10000000000000.0')]
 
 Converting text to numbers
 --------------------------
@@ -55,4 +55,3 @@ Example ::
     71
     >>> print(lexnlp.extract.en.amounts.text2num("one billion and seventy"))
     1000000070
-

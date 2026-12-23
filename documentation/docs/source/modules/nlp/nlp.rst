@@ -21,8 +21,8 @@ Extraction methods follow a simple `get_X` pattern as demonstrated below::
     ['cows', 'pasture']
 
 The methods in this package are primarily built on the Natural Language Toolkit (NLTK),
-but some functionality from the Stanford NLP, gensim, and spaCy packages is available
-to users depending on their use case.
+but some functionality from the Stanford NLP and gensim packages is available
+to users depending on their use case.  Sentences are split with NUPunkt and LexNLP's own rules for layout.
 
 Tokenization and related methods
 --------------------------------
@@ -49,6 +49,8 @@ layout/multi-span extensions are recorded in :ref:`segmentation_v2_design`.
 * :ref:`Pages <nlp_en_segments_pages>`
 
 * :ref:`Titles <nlp_en_segments_titles>`
+
+* :ref:`Clauses and their nesting <nlp_en_segments_outline>`
 
 * :ref:`Utilities <nlp_en_segments_utils>`
 

@@ -321,14 +321,67 @@ def test_extractors_get_the_layer_in_their_own_view():
     assert [e.text for e in result] == ["The  Buyer\n   pays.", "The Supplier\ndelivers."]
 
 
+def test_a_schedule_heading_may_begin_with_a_name():
+    text = (
+        "1. Terms. The Buyer shall pay.\n\n2. Law. English law applies.\n\n"
+        "Acme Co., Schedule C—Depositories\n\nFirst Bank.\n\n"
+        "Under Acme Co., Schedule C the Buyer pays.\n"
+    )
+    found = [
+        text[b.start : b.end] for b in outline(Document(text)).blocks if b.kind == "attachment"
+    ]
+    assert len(found) == 1
+    assert found[0].endswith("the Buyer pays.")
+
+
+def _labels(text):
+    return [b.label.full for b in outline(Document(text)).blocks if b.kind == "clause"]
+
+
+def test_dotted_letters_inside_a_line_need_a_second_one():
+    start = "1. Term. It lasts a year.\n\n2. End. It ends if: "
+    assert len(_labels(start + "a. the Term expires; or\n\nb. a party dies.\n")) == 4
+    assert len(_labels(start + "a. the Term expires.\n")) == 2
+
+
+def test_a_cited_number_alone_on_its_line_is_no_clause():
+    text = (
+        "5. Accounts\n\n5.1 They show:\n\n5.1.1 costs under Schedule\n\n5.1;\n\n"
+        "5.1.2 notes; and\n\n5.1.3 take-up.\n\n5.2 They are audited.\n"
+    )
+    assert _labels(text) == ["5", "5.1", "5.1.1", "5.1.2", "5.1.3", "5.2"]
+
+
+def test_a_schedule_title_may_stand_in_square_brackets():
+    text = (
+        "1. Terms. The Buyer pays.\n\n2. Law. English law.\n\n"
+        "[Schedule 1: Changes]\n\nClause 3 goes.\n"
+    )
+    assert [b.kind for b in outline(Document(text)).blocks if b.label][-1] == "attachment"
+
+
+def test_a_schedule_title_printed_on_each_page_does_not_break_a_list():
+    head = "Schedule 16: Invoicing and Payment\n\n"
+    text = (
+        f"{head}1.1 Invoices are monthly.\n\n2.1 Each shows:\n\n(A) the fee;\n\n(B) the tax;\n\n"
+        f"{head}(C) the total; and\n\n(D) the date.\n\n2.2 Late ones are void.\n\n"
+        f"{head}3.1 Disputes go to the board.\n"
+    )
+    blocks = [b for b in outline(Document(text)).blocks if b.label]
+    assert sum(b.kind == "attachment" for b in blocks) == 1
+    letters = [b.label.full for b in blocks if "(" in b.label.full]
+    assert [x[-3:] for x in letters] == ["(A)", "(B)", "(C)", "(D)"]
+
+
 def test_long_text_takes_time_in_proportion():
     import time
 
     def seconds(times):
         document = Document(CONTRACT * times)
-        start = time.perf_counter()
+        start = time.process_time()  # other programs on the machine do not count
         sentences(document)
-        return time.perf_counter() - start
+        return time.process_time() - start
 
     seconds(5)
-    assert min(seconds(400) for _ in range(2)) < 8 * min(seconds(100) for _ in range(3))
+    # Linear cost gives 4, quadratic gives 16.
+    assert min(seconds(400) for _ in range(3)) < 9 * min(seconds(100) for _ in range(3))

@@ -387,3 +387,58 @@ def test_long_repeated_text_takes_no_longer_than_its_length(unit: str, quote: st
         omits_a_condition(document, span, sentence_around(document, span))
         near(document, span)
     assert time.perf_counter() - started < 5
+
+
+PAGE_BREAK = (
+    "Page one.\n\n1\n\nThe Supplier shall deliver the goods within thirty\n\n2\n\n"
+    "days of the order.\n\n3\n\nThe end."
+)
+
+
+def test_a_quote_may_pass_over_a_page_number() -> None:
+    quote = "The Supplier shall deliver the goods within thirty days of the order."
+    found = QuoteFinder(PAGE_BREAK).find(quote)
+    assert not isinstance(found, Failure)
+    (match,) = found
+    assert match.over_page_break
+    assert not match.exact
+    assert PAGE_BREAK[match.span.start : match.span.end].split("\n\n")[1] == "2"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # A figure alone on its line, with no pages numbered before or after it.
+        "The Buyer shall pay the sum of\n\n5\n\nthousand dollars.",
+        # Blanks to be filled in.
+        "The Buyer shall pay the sum of ________ thousand dollars.",
+        # A line that changes the meaning, however often it returns.
+        "A\n\nnot applicable here\n\nB\n\nnot applicable here\n\nThe Buyer shall pay the sum of"
+        "\n\nnot applicable here\n\nthousand dollars.",
+        # A heading.
+        "A\n\nExhibit 1\n\nB\n\nExhibit 2\n\nThe Buyer shall pay the sum of"
+        "\n\nExhibit 3\n\nthousand dollars.",
+    ],
+)
+def test_what_is_not_page_furniture_may_not_be_left_out(text: str) -> None:
+    found = QuoteFinder(text).find("The Buyer shall pay the sum of thousand dollars.")
+    assert found == Failure("not_in_text")
+
+
+@pytest.mark.parametrize(
+    "between",
+    ["\n\nSource: ACME, 10-K, 3/3/2006\n\n", "\n\n<PAGE>\n\n", "        ------------- "],
+)
+def test_a_quote_may_pass_over_headers_and_rules(between: str) -> None:
+    other = "A.\n\nSource: ACME, 10-K, 3/3/2006\n\nB.\n\nSource: ACME, 10-K, 3/3/2006\n\n"
+    text = f"{other}The term starts with the first race{between}of the season."
+    found = QuoteFinder(text).find("The term starts with the first race of the season.")
+    assert not isinstance(found, Failure)
+    assert found[0].over_page_break
+
+
+def test_a_quote_beside_a_page_break_is_an_ordinary_one() -> None:
+    found = QuoteFinder(PAGE_BREAK).find("The Supplier shall deliver the goods")
+    assert not isinstance(found, Failure)
+    assert found[0].exact
+    assert not found[0].over_page_break

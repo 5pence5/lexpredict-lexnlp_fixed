@@ -19,8 +19,8 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 .. currentmodule:: lexnlp.extract.en.percents
 
 
-Extracting conditions
----------------------
+Extracting percents
+-------------------
 .. autofunction:: get_percents
 
 Example ::
@@ -28,8 +28,7 @@ Example ::
     >>> import lexnlp.extract.en.percents
     >>> text = "At a discount of 1%"
     >>> print(list(lexnlp.extract.en.percents.get_percents(text)))
-    [('%', 1.0, 0.01)]
+    [('%', Decimal('1.0'), Decimal('0.01'))]
     >>> text = "At a discount of 10 basis points"
     >>> print(list(lexnlp.extract.en.percents.get_percents(text)))
-    [('basis points', 10.0, 0.001)]
-
+    [('basis points', Decimal('10.0'), Decimal('0.001'))]

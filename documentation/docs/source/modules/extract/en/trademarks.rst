@@ -19,7 +19,7 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 .. currentmodule:: lexnlp.extract.en.trademarks
 
 
-Extracting conditions
+Extracting trademarks
 ---------------------
 .. autofunction:: get_trademarks
 
@@ -32,5 +32,3 @@ Example ::
     >>> text = "Customer agrees to purchase a minimum quantity of 1000 Widget® units"
     >>> print(list(lexnlp.extract.en.trademarks.get_trademarks(text)))
     ['Widget®']
-
-

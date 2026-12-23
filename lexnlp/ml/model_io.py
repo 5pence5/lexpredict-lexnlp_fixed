@@ -379,7 +379,11 @@ def load_model(
     outside the allow-list triggers a load failure, so an
     attacker-controlled artifact cannot smuggle unknown types past the
     skops gate even with ``trusted=True``. The default (``trusted=False``)
-    keeps the original fail-closed path.
+    accepts only the types which skops itself trusts.
+
+    None of this applies to ``.pickle``, ``.cloudpickle`` and ``.joblib``
+    files: loading one runs any code it contains, whatever ``trusted`` says.
+    Load those formats only from a source you trust.
     """
 
     path = Path(path)
