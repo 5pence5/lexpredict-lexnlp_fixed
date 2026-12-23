@@ -581,3 +581,27 @@ def test_labels_with_a_loose_last_letter_and_short_words() -> None:
 def test_the_meaning_is_whole(text: str, term: str, meaning: str) -> None:
     first = analyze(text).definitions[0]
     assert (first.term, text[slice(*first.body)]) == (term, meaning)
+
+
+def test_a_statement_about_a_term_is_not_its_definition() -> None:
+    text = (
+        "1. Definitions\n“Contract” means any contract to which the\nCompany is a party, provided "
+        "that the Borrower or the\nSubsidiary is the survivor.\n(i)\nThere is a change in rank.\n"
+        "Grant is the amount payable each year.\n"
+    )
+    assert "Company" not in (terms := [d.term for d in analyze(text).definitions])
+    assert not {"Subsidiary", "There"} & set(terms)
+
+
+def test_a_bracket_at_the_end_of_a_statement_ends_the_meaning() -> None:
+    text = (
+        "1. Tax. The seller pays all duties (collectively, “Taxes”) shall be the rule. "
+        "It sells the box (the “Box”) and is free to go.\n"
+        "New works (the “Works”) shall be and stay with the buyer.\n"
+        "2. Loss. A “substantial portion” of the Property shall be deemed to mean any half of it.\n"
+    )
+    found = {d.term: text[slice(*d.body)] for d in analyze(text).definitions}
+    assert found["Taxes"].endswith("“Taxes”)")
+    assert found["Box"].endswith("“Box”)")
+    assert found["Works"].endswith("“Works”)")
+    assert found["substantial portion"].endswith("any half of it.")

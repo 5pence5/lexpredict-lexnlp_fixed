@@ -333,7 +333,10 @@ class _Finder:
                 self._add(
                     items,
                     "inline",
-                    (sentence_start(text, start), _bracket_end(text, self.brackets[start] + 1)),
+                    (
+                        sentence_start(text, start),
+                        _bracket_end(text, start, self.brackets[start] + 1),
+                    ),
                     "bracket",
                 )
 
@@ -726,12 +729,19 @@ def _continues_list(text: str, quotes: list[_Quote], i: int, taken: set[int]) ->
 
 # The "Trigger Date" of this Agreement as used herein shall be ...
 _OF_THIS = re.compile(
-    r"\s+(?:of|under|for)\s+(?:this|the)\s+[A-Z][a-z]+(?:,?\s+as\s+used\s+(?:herein|in\s+this\s+\w+),?)?"
+    r"\s+(?:of|under|for)\s+(?:this|the)\s+(?:Agreement|Contract|Lease|Deed|Licen[cs]e|Plan)(?:,?\s+as\s+used\s+(?:herein|in\s+this\s+\w+),?)?"
     r"\s+(?=(?:shall|will|is|are|means?)\b)"
 )
 # The rest of a sentence that goes on after (the "Price"): "shall be ten dollars"
-_GOES_ON = re.compile(r"\s*,?\s*(?:(?:shall|will)\s+(?:be|mean|equal)|is|are|means?|equals?)\b")
-_NEXT_ITEM = re.compile(r"\s*(?:\([a-z\d]{1,4}\)|[a-z\d]{1,3}[.)])\s")
+_GOES_ON = re.compile(
+    r"\s*,?\s*(?:(?:(?:shall|will)\s+)?(?:means?|equals?)|(?:shall|will)\s+be"
+    r"(?=\s+(?:(?:the|an?)\b|equal|calculated|determined|US|USD|EUR|GBP|[$£€\d]|(?:one|two|three|four|five|six"
+    r"|seven|eight|nine|ten|twenty|thirty|fifty)\b)))\b",
+    re.IGNORECASE,
+)
+_NEXT_ITEM = re.compile(
+    r"\s*(?:\([a-z\d]{1,4}\)|[a-z\d]{1,3}[.)])\s(?!\s*[“\"])"
+)  # not (b) “Company” means
 
 
 def _verb_after_aside(text: str, pos: int) -> re.Match[str] | None:
@@ -787,9 +797,11 @@ def _accept_verb(text: str, verb: re.Match[str], named: bool, opening: bool, fir
     return True
 
 
-def _bracket_end(text: str, pos: int) -> int:
+def _bracket_end(text: str, start: int, pos: int) -> int:
     """End of a definition in brackets, which may go on: (the "Price") shall be ten dollars."""
-    return sentence_end(text, pos, len(text)) if _GOES_ON.match(text, pos) else pos
+    if _GATHERS.search(text, start, pos) or not _GOES_ON.match(text, pos):
+        return pos
+    return sentence_end(text, pos, len(text))
 
 
 def _through_list(text: str, pos: int, end: int, ceiling: int) -> int:
@@ -870,8 +882,18 @@ _IS_THE = re.compile(
     r"[ ]is[ ](?:the|an?|any|all|each|those)[ ]"
 )
 _COMMON_OPENERS = re.compile(
-    r"(?:Source|This|That|The|It|In|If|Any|No|By|Such|Nothing|Each|All|For|Which|What|Neither)\b"
+    r"(?:Source|This|That|There|The|It|In|If|Any|No|By|Such|Nothing|Each|All|For|Which|What|Neither)\b"
 )
+
+
+def _starts_entry(text: str, outline: Outline, pos: int) -> bool:
+    """Whether a line opens an entry in a list of definitions, and is no broken line or item."""
+    clause = outline.at(pos)
+    if clause is None or clause.marks:
+        return False
+    before = text[:pos].rstrip(" \t\r\n\xa0")
+    title = clause.heading is not None and len(before) == clause.heading[1]
+    return title or before[-1:] == "."
 
 
 def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
@@ -920,6 +942,7 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
             start in taken
             or _COMMON_OPENERS.match(m["term"])
             or not _in_definitions(text, outline, start, strict=True)
+            or not _starts_entry(text, outline, start)
         ):
             continue
         group += 1
