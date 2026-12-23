@@ -56,4 +56,17 @@ Values are `Decimal`. Unlike things are refused rather than guessed: two currenc
 - English only.
 - Calculations that run over several sentences, or are set out in tables, are not joined into one.
 - Formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
-- Agreement with labels made by AI readers, on 80 CUAD passages scored once and not used for tuning: amounts with the right value and span 93% precision and 93% recall; limits 97%; formulas 67% precision and 51% recall; purpose 43%. On the 124 passages used for tuning, formulas reach 84% and 84%, and purpose 77%, so expect the lower figures on new contracts. No lawyer has checked the labels.
+- The purpose is right about three times in four. Check it before relying on it.
+
+## How well it works
+
+Agreement with labels made by AI readers, on 140 passages from contracts that were not used for tuning, scored once. No lawyer has checked the labels. The ranges are 95% intervals.
+
+| Part | Found and right | Of those returned, right | F1 |
+| --- | --- | --- | --- |
+| Amount, with the right value | 223 of 233 | 96% | 96 (90 to 99) |
+| Limit (cap, floor, range and so on) | 218 of 233 | 94% | 94 (90 to 97) |
+| Purpose | 172 of 233 | 74% | 74 (65 to 82) |
+| Formula, matching in full | 77 of 98 | 79% | 79 (71 to 87) |
+
+Two AI readers gave the same purpose 90.5% of the time, so about 90 is the most to expect there.
