@@ -382,3 +382,11 @@ def test_roles(relation: str, limit: str, before: str, after: str, role: str) ->
     text = f"{before}30 days{after}"
     start = len(before)
     assert role_of(text, (start, start + 7), len(text), relation, limit) == role
+
+
+@pytest.mark.parametrize("day", ["1 May 2026", "the 1st May 2026", "the 1st day of May 2026"])
+def test_the_month_of_may_is_not_a_verb(day: str) -> None:
+    text = f"The Buyer shall pay by {day}."
+    (cue,) = scan(text).cues
+    assert cue.link.trigger is not None
+    assert text[slice(*cue.link.trigger)] == day

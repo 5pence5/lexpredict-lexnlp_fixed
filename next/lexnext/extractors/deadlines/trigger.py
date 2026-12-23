@@ -9,6 +9,7 @@ from typing import Final
 
 _AFTER_CHARS: Final = 700
 _BRACKET_CHARS: Final = 200
+_BESIDE_MAY: Final = re.compile(r"(?:\d|\d\s?(?:st|nd|rd|th)|\bof)\s+$", re.IGNORECASE)
 _TOKEN: Final = re.compile(
     r"[A-Za-z][\w'’&/-]*(?:\.(?=\w))?|\d(?:[\d.,:/-]*\d)?\w*|\s+|.", re.DOTALL
 )
@@ -344,6 +345,10 @@ class _Reader:
         previous = last.lower()
         if word in _STOPS and not self._harmless(word, previous, after):
             return True
+        if text[position:after] in ("May", "MAY") and _BESIDE_MAY.search(
+            text, max(self.start, position - 8), position
+        ):
+            return False  # the month: "1 May 2026", "the 1st day of May"
         if word in _MODALS:
             if self.subject or not (self.clause or _short_subject(self.words)):
                 return True
