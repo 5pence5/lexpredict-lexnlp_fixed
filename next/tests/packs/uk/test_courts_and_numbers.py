@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from lexnext import extract
-from lexnext.packs.uk.companies import company_type
+from lexnext.packs.uk.companies import company_types
 from lexnext.packs.uk.courts import UKCourts
 from lexnext.packs.uk.numbers import UKNumbers
 from lexnext.testing import check_extractor, check_hostile, check_scaling
@@ -92,9 +92,9 @@ def test_other_numbers(text: str) -> None:
         ("Acme Inc", None),
     ],
 )
-def test_company_type(name: str, kind: str | None) -> None:
-    result = company_type(name)
-    assert (result.id if result else None) == kind
+def test_company_types(name: str, kind: str | None) -> None:
+    result = company_types(name)
+    assert (result[0].id if result else None) == kind
 
 
 SAMPLES = [

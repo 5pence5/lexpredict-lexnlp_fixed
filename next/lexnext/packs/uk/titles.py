@@ -9,7 +9,7 @@ from importlib.resources import files
 
 from lexnext import LazyResource
 
-TOKEN = re.compile(r"\(?[^\s(]+|\(")
+TOKEN = re.compile(r"\(?[Nn]os?\.(?=[0-9])|\(?[^\s(]+|\(")
 _REGNAL_PATH_PARTS = 4
 # The same instrument is listed under both types. The site treats the first as canonical.
 _CANONICAL = {"nisi": "uksi", "wsi": "uksi"}

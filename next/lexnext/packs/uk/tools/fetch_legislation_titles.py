@@ -69,16 +69,30 @@ def fetch(url: str) -> str:
     raise RuntimeError(f"could not download {url}")
 
 
+# Long lists are asked for year by year: the site stops answering deep pages of a long list.
+FIRST_YEARS = {"uksi": 1948, "nisr": 1974, "ssi": 1999, "wsi": 1999}
+
+
+def lists(kind: str) -> list[tuple[str, str]]:
+    """Return the lists that make up a type, as pairs of cache name and address path."""
+    first = FIRST_YEARS.get(kind)
+    if first is None:
+        return [(kind, kind)]
+    this_year = time.gmtime().tm_year
+    return [(f"{kind}-y{year}", f"{kind}/{year}") for year in range(this_year, first - 1, -1)]
+
+
 def main() -> None:
     """Download every page of every requested type into the cache."""
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
-    for kind in sys.argv[2:] or TYPES:
+    wanted = [item for kind in sys.argv[2:] or TYPES for item in lists(kind)]
+    for kind, path in wanted:
         page = 1
         while True:
             target = cache / f"{kind}-{page:04d}.csv"
             if not target.exists():
-                body = fetch(f"{BASE}/{kind}/data.csv?results-count={PAGE_SIZE}&page={page}")
+                body = fetch(f"{BASE}/{path}/data.csv?results-count={PAGE_SIZE}&page={page}")
                 slim = io.StringIO()
                 writer = csv.writer(slim, lineterminator="\n")
                 writer.writerow(["ID", "TITLE", "YEAR", "NUMBER", "UPDATED"])

@@ -47,6 +47,15 @@ COURTS = LazyResource(_load_courts)
 # Courts of this name exist in many countries, so the name alone settles little.
 _SHARED = frozenset(
     {
+        "Administrative Court", "Business List", "Revenue List", "Financial List", "Competition List",
+        "Court of King's Bench", "Court of Queen's Bench", "Queen's Bench Division", "King's Bench Division",
+        "Queen's Bench", "King's Bench", "Parole Board", "Upper Tribunal", "Lands Tribunal", "Copyright Tribunal",
+        "Patents Court", "Admiralty Court", "Mercantile Court", "Property Chamber", "Tax Chamber",
+        "Lands Chamber", "Exchequer Court", "Court of Exchequer", "Assize Court", "Assizes", "EAT", "CAT",
+        "county court", "crown court", "magistrates' court", "employment tribunal", "Employment Tribunal",
+        "Employment Tribunals", "Industrial Tribunal", "Industrial Tribunals", "Coroners Court",
+        "Court of Common Pleas", "Consistory Court", "Consistory Courts", "Technology and Construction Court",
+        "Employment Appeal Tribunal", "Mental Health Review Tribunal", "Appeals List", "High Court Judge",
         "Supreme Court", "High Court", "Court of Appeal", "Crown Court", "County Court", "Family Court",
         "Chancery Division", "Commercial Court", "Youth Court", "Companies Court", "Court Martial",
         "Divisional Court", "Court of Chancery", "House of Lords", "Privy Council", "Family Division",
@@ -55,6 +64,7 @@ _SHARED = frozenset(
         "Court of Probate", "District Court", "Magistrates' Court", "Magistrates' Courts",
     }
 )  # fmt: skip
+_SHARED_UPPER = frozenset(name.upper() for name in _SHARED)
 _SEATED = frozenset(
     {
         "Sheriff Court",
@@ -96,10 +106,71 @@ _PLACES = {
     "scottish": "gb-sct", "scotland": "gb-sct", "northern": "gb-nir", "the": "gb",
 }  # fmt: skip
 _UK_SIGNS = re.compile(
-    r"\b(?:England|Scotland|Wales|Northern Ireland|United Kingdom|UK|EWHC|EWCA|UKSC|UKHL|CSOH|CSIH|"
-    r"NIQB|NIKB|King's Bench|Queen's Bench|Senior Courts|solicitor|barrister|\u00a3)|\u00a3"
+    r"\b(?:(?i:England|Scotland|Wales|Northern Ireland|United Kingdom)|UK|English|Scottish|EWHC|EWCA|UKSC|UKHL|CSOH|CSIH|"
+    r"NIQB|NIKB|Senior Courts|UKEAT|ICR|IRLR|WLR|All ER)\b"
+)
+_NEAR = 1500
+_WORD_BEFORE = re.compile(r"(?P<word>U\.\s?S\.|[A-Z][A-Za-z]+(?:['\u2019]s)?)\s{1,3}$")
+_HARMLESS = frozenset(
+    [
+        "The",
+        "A",
+        "An",
+        "In",
+        "At",
+        "By",
+        "To",
+        "From",
+        "Before",
+        "And",
+        "Or",
+        "Of",
+        "For",
+        "Any",
+        "Each",
+        "This",
+        "That",
+        "If",
+        "When",
+        "Where",
+        "While",
+        "As",
+        "But",
+        "His",
+        "Her",
+        "London",
+        "English",
+        "UK",
+        "British",
+        "Birmingham",
+        "Manchester",
+        "Leeds",
+        "Bristol",
+        "Cardiff",
+        "Liverpool",
+        "Newcastle",
+        "Central",
+        "Commercial",
+        "Royal",
+        "Under",
+        "Our",
+        "Your",
+        "Its",
+        "Whether",
+        "However",
+        "Although",
+        "Since",
+        "Until",
+        "After",
+        "On",
+        "Both",
+        "Either",
+        "Neither",
+        "THE",
+    ]
 )
 _SPOKEN_CODES = frozenset({"EAT", "CAT"})
+_SPOKEN = re.compile(r"\b(?:[Tt]he|THE)\s$")
 _LOWER_CASE = frozenset(
     {"County Court", "Crown Court", "Magistrates' Court", "Employment Tribunal"}
 )
@@ -129,6 +200,8 @@ def _load_names() -> _Names:
             found[code] = (court,)
         for name in _LOWER_CASE & {court.name}:
             found[name.lower()] = (court,)
+    for name in [n for n in found if " " in n]:
+        found[name.upper()] = found[name]  # "IN THE HIGH COURT OF JUSTICE"
     words = [
         re.escape(name).replace(r"\ ", r"\s{1,3}").replace("'", "['\u2019]")
         for name in sorted(found, key=len, reverse=True)
@@ -161,20 +234,26 @@ class UKCourts:
             if isinstance(law.value, ReferenceValue) and law.value.status == "resolved"
         ]
         spans = sorted((law.start, law.end) for law in laws)
-        british: bool | None = True if laws else None
         for match in names.pattern.finditer(text):
             place = bisect_right(spans, (match.start(), 1 << 60)) - 1
             if place >= 0 and spans[place][1] > match.start():
                 continue  # the Employment Tribunals Act 1996
             name = _plain(match[0])
             courts = names.courts[name]
-            shared = name in _SHARED
+            shared = name in _SHARED or (name.isupper() and name in _SHARED_UPPER)
+            if name in _SPOKEN_CODES and not _SPOKEN.search(
+                text[max(0, match.start() - 5) : match.start()]
+            ):
+                continue
             if shared:
-                if _ELSEWHERE.match(text, match.end()):
+                word = _WORD_BEFORE.search(text, max(0, match.start() - 30), match.start())
+                if _ELSEWHERE.match(text, match.end()) or (
+                    word and word["word"] not in _HARMLESS and name not in _SEATED
+                ):
                     continue
-                if british is None:
-                    british = _UK_SIGNS.search(text) is not None
-                if not british:
+                near = max(0, match.start() - _NEAR), match.end() + _NEAR
+                law = bisect_right(spans, (near[1], 0)) - 1
+                if not (law >= 0 and spans[law][1] > near[0]) and not _UK_SIGNS.search(text, *near):
                     continue
             start = match.start()
             fields: dict[str, str] = {}
@@ -203,8 +282,7 @@ class UKCourts:
                 rule_id="shared-name" if shared else "name",
             )
         for match in _COURTS_OF.finditer(text):
-            word = (match["adjective"] or match["place"]).split()[0].lower()
-            code = _PLACES[word]
+            code = _PLACES[(match["adjective"] or match["place"]).split()[0].lower()]
             yield Candidate(
                 kind="citation.court",
                 start=match.start(),

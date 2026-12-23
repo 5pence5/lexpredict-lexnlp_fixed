@@ -7,7 +7,7 @@ import json
 import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from importlib.resources import files
 
 from lexnext import (
@@ -26,11 +26,12 @@ from .pinpoints import (
     Pairs,
     Provision,
     after_work,
+    chain_after,
     chain_before,
     find_provisions,
     url_path,
 )
-from .titles import TITLES, TOKEN, TitleTable, normalise
+from .titles import TITLES, TOKEN, TitleTable, normalise, normalise_title
 
 SITE = "https://www.legislation.gov.uk/"
 _MAX_TITLE_WORDS = 60
@@ -45,9 +46,14 @@ _SI = re.compile(
     r"\s{0,2}(?P<year>(?:19|20)[0-9]{2})\s{0,2}" + _NO + r"\s{0,2}(?P<number>[0-9]{1,4})(?![0-9])"
     r"(?P<series>(?:\s{0,2}\((?:W|C|N\.?\s?I|L|S|Cy)\.?\s?[0-9]{1,4}\)){0,3})"
 )
+_SI_WORDS = re.compile(
+    r"(?<![A-Za-z.])(?:Statutory\s{1,2}Instruments?\s{1,2}(?:[Nn]o\.?\s{0,2})?(?P<year>(?:19|20)[0-9]{2})\s?(?:/|[Nn]o\.?)\s?(?P<number>[0-9]{1,4})"
+    r"|(?:Statutory\s{1,2}Instrument|S\.?\s?I\.?)\s{1,2}[Nn]o\.?\s{0,2}(?P<number2>[0-9]{1,4})\s?/\s?(?P<year2>(?:19|20)[0-9]{2}))(?![0-9])"
+    r"(?P<welsh>\s{0,2}\((?:W|Cy)\.?\s?[0-9]{1,4}\))?"
+)
 _NEXT_INSTRUMENT = re.compile(
     r"\s{0,2}(?:,(?:\s{1,2}and)?|and|or)\s{1,2}(?:(?P<year>(?:19|20)[0-9]{2})/(?P<number>[0-9]{1,4})(?![0-9/])"
-    r"|(?P<bare>[0-9]{2,4})(?=[,;.)]|\s{1,2}and\b|\s*$))"
+    r"|(?P<bare>[0-9]{3,4})(?=[,;.)]|\s{1,2}and\b|\s*$))"
 )
 _MEASURE = re.compile(
     r"(?<![0-9])(?P<year>(?:19|20)[0-9]{2})\s{1,2}Measure\s{1,2}No\.?\s{0,2}(?P<number>[0-9]{1,2})(?![0-9])"
@@ -62,14 +68,14 @@ _CHAPTER = re.compile(
 )
 _REGNAL = re.compile(
     r"(?<![0-9])(?P<session>[0-9]{1,2}(?:\s?(?:&|and|-|,)\s?[0-9]{1,2}){0,2})\s{1,2}"
-    r"(?P<monarch>Vict|Geo|Edw|Eliz|Will(?:iam)?\.?\s?(?:&|and)\s?Mar(?:y)?|Will|Anne?|Cha|Ja|Jac|Hen|Ric)\.?"
+    r"(?P<monarch>Vict|Geo|Edw|Eliz|Will(?:iam)?\.?\s?(?:&|and)\s?Mar(?:y)?|Will|Anne?|Cha|Car|Ja|Jac|Hen|Ric)\.?"
     r"\s{0,2}(?P<which>[1-8]|II|IV|VI{0,2}|III|I)?\.?"
     r"(?:,?\s{0,2}(?:sess|st|stat)\.?\s?(?P<part>[1-3]))?"
     r",?\s{0,2}(?:c|ch|cap)\.?\s{0,2}(?P<number>[0-9]{1,3})(?![0-9])"
 )
 _ROMAN = {"I": "1", "II": "2", "III": "3", "IV": "4", "V": "5", "VI": "6", "VII": "7"}
 _LATER_CHAPTER = re.compile(
-    r"\s{0,2}[(\[]\s?(?P<kind>c(?:h|ap)?\.?|asp|anaw|asc|nawm)\s{0,2}(?P<number>[0-9]{1,3})"
+    r"\s{0,2}[(\[]\s?(?P<kind>chapter|c(?:h|ap)?\.?|asp|anaw|asc|nawm)\s{0,2}(?P<number>[0-9]{1,3})"
     r"(?P<ni>\s?\(N\.?\s?I\.?\))?\s?[)\]]"
 )
 _CHAPTER_TYPES = {
@@ -83,9 +89,12 @@ _CHAPTER_TYPES = {
 
 # -- titles -------------------------------------------------------------------------------------
 
-_YEAR = re.compile(r"(?<![0-9A-Za-z/.\-])(?:1[2-9][0-9]{2}|20[0-9]{2})(?![0-9/]|\.[0-9])")
+_YEAR = re.compile(
+    r"(?<![0-9A-Za-z/.\-])(?:1[2-9][0-9]{2}|20[0-9]{2})(?![0-9/]|\.[0-9]{3}|\.[0-9]{1,2}[.0-9])"
+)
+_NEXT_YEAR = re.compile(r"(?:1[2-9][0-9]{2}|20[0-9]{2})(?![0-9/])")
 _MORE_YEARS = re.compile(
-    r"(?:\s{0,2},\s{0,2}(?:and\s{1,2})?|\s{1,2}(?:and|to|or|&)\s{1,2}|\s?[-\u2013]\s?)"
+    r"(?:\s{0,2},\s{0,2}(?:and\s{1,2})?|\s{1,2}(?i:and|to|or|&)\s{1,2}|\s?[-\u2013]\s?)"
 )
 _FALLBACK_WORDS = frozenset({"act", "measure", "regulations", "order", "rules", "scheme"})
 _CONNECTORS = frozenset(
@@ -138,15 +147,22 @@ _NOT_FIRST = frozenset(
         "both",
     ]
 )
+_COUNTRIES = (
+    r"(?:Cth|NSW|Vic|Qld|WA|SA|Tas|ACT|NT|NZ|Ir|Irl|BVI|US|USA|U\.S\.|the\s{1,2}United\s{1,2}States|(?:the\s{1,2})?Republic|"
+    r"(?:the\s{1,2}Republic\s{1,2}of\s{1,2})?(?:Ireland|India|South\s{1,2}Africa|Singapore|Zambia|Kenya|Ghana|Malta|Cyprus)|"
+    r"Australia|Canada|New\s{1,2}Zealand|Malaysia|Nigeria|Pakistan|Bangladesh|Sri\s{1,2}Lanka|Uganda|Tanzania|Zimbabwe|"
+    r"Botswana|Namibia|Jamaica|Barbados|Trinidad(?:\s{1,2}and\s{1,2}Tobago)?|(?:the\s{1,2})?Bahamas|Belize|Bermuda|Mauritius|"
+    r"Gibraltar|Jersey|Guernsey|(?:the\s{1,2})?Isle\s{1,2}of\s{1,2}Man|(?:the\s{1,2})?Cayman(?:\s{1,2}Islands)?|"
+    r"(?:the\s{1,2})?British\s{1,2}Virgin\s{1,2}Islands|Hong\s{1,2}Kong|Papua\s{1,2}New\s{1,2}Guinea|Fiji|Queensland|"
+    r"New\s{1,2}South\s{1,2}Wales|Victoria|Tasmania|Ontario|Alberta|British\s{1,2}Columbia|Quebec)"
+)
 _FOREIGN = re.compile(
-    r"\s{0,2}(?:\((?:Cth|NSW|Vic|Qld|WA|SA|Tas|ACT|NT|NZ|Ir|Ireland|Irl|Singapore|Malaysia|India|"
-    r"Canada|Australia|Jersey|Guernsey|Cayman(?: Islands)?|BVI|Bermuda|Hong Kong|Ghana|Kenya|Nigeria|"
-    r"South Africa|Isle of Man)\)|of (?:Ireland|Australia|Canada|New Zealand|Singapore|India|Malaysia|"
-    r"Bermuda|South Africa|the Cayman Islands|the British Virgin Islands|the Isle of Man|Jersey|Guernsey))"
+    rf"\s{{0,2}}(?:\({_COUNTRIES}\)|(?:\([^()\n]{{0,40}}\)\s{{0,2}})?of\s{{1,2}}{_COUNTRIES}\b)"
 )
 _FOREIGN_BEFORE = re.compile(
-    r"\b(?:Irish|Australian|Canadian|Indian|Singapore|Malaysian|Cayman|Bermudian|Jersey|Guernsey|"
-    r"BVI|Hong Kong|New Zealand)\b"
+    rf"(?:\b(?:Irish|Australian|Canadian|Indian|Singaporean|Malaysian|Bermudian|Zambian|Kenyan|Nigerian|"
+    rf"Ghanaian|Pakistani|Maltese|Cypriot|Manx|Jamaican|South\s{{1,2}}African|American|Federal|{_COUNTRIES[3:-1]}))"
+    r"(?:['\u2019]s)?\s{1,3}(?:the\s{1,3})?$"
 )
 
 # -- short forms --------------------------------------------------------------------------------
@@ -159,7 +175,11 @@ _BARE = re.compile(
     r"\s{0,2}\((?:the\s{1,2})?(?P<name>[A-Z][A-Za-z]{1,10}(?:\s(?:19|20)[0-9]{2})?)\)"
 )
 _MEANS = re.compile(
-    r"""["\u201c\u2018'](?:the\s{1,2})?(?P<name>[^"\u201d\u2019']{2,60})["\u201d\u2019']\s{0,2}:?\s{0,2}(?:means|refers\sto|is|shall\smean)?\s{0,2}(?:the\s{1,2})?$"""
+    r"""["\u201c\u2018'](?:the\s{1,2})?(?P<name>[^"\u201d\u2019']{2,60})["\u201d\u2019']\s{0,2}(?:means|refers\sto|shall\smean|:|=|\u2013|\u2014|-)"""
+    r"""\s{0,2}:?\s{0,2}(?:(?i:part|section|schedule|chapter)s?\s[^"\u201c;.]{1,40}\s(?:of|to)\s{1,2})?(?:the\s{1,2})?$"""
+)
+_ANY_QUOTED = re.compile(
+    r"""["\u201c\u2018](?:the\s{1,2})?(?P<name>[A-Z][^"\u201d\u2019\n]{1,40})["\u201d\u2019]"""
 )
 _CLASS_NAME = re.compile(rf"\b(?:{_CLASS_WORDS})\b")
 _YEAR_SHORT = re.compile(
@@ -171,17 +191,22 @@ _BACK = re.compile(
 _PROVISION_OF_ACT = re.compile(
     r"[0-9)A-Z]\s{1,3}(?:of|to|in|under)\s{1,3}the\s{1,3}(?P<act>Act)\b(?!\s{1,2}[12])"
 )
+_WORD = re.compile(r"[A-Za-z0-9]+")
+_DATED = re.compile(r",?\s{1,2}[12][0-9]")
 _BACK_REACH = 3000
 _RELATIVE_REACH = 1500
+_RELATIVE_CLASS = {"regulation": "Regulations", "rule": "Rules", "part": "Rules"}
 _RELATIVE_UNITS = frozenset({"section", "subsection", "regulation", "rule", "part"})
 _OWN_SECTIONS = re.compile(
-    r"\b[Ss]ections?\s{1,3}[0-9][0-9.()a-z]{0,12}\s{1,3}(?:of\s{1,3}(?:this|the)\s{1,3}(?:Agreement|Contract|Deed|Lease|Plan)"
-    r"|(?:above|below|hereof))\b"
+    r"\b(?:[Tt]his|THIS)\s{1,3}(?i:agreement|contract|deed|lease|plan|policy|guarantee|note|indenture|undertaking|document|charter)\b"
+    r"|\b[Ss]ections?\s{1,3}[0-9][0-9.()a-z]{0,12}\s{1,3}(?:above|below|hereof)\b"
+    r"|[a-z,]\s{1,3}Sections?\s{1,3}[0-9]|\bSection\s{1,3}[0-9]{1,3}\.[0-9]"
 )
-"""Shows that the document calls its own clauses sections."""
+"""Shows that a bare "section 3" can be a clause of the document itself."""
 _FOLLOWED = re.compile(
     r"\s{0,3}(?:of|to|in|under)\s{1,3}(?:the|this|that|any|each|such|an?|its|[A-Z])\b"
 )
+_OTHER_LAW = re.compile(r"\s(?:of\s(?:the\s)?)?[A-Z][A-Za-z]*[A-Z]{2,6}(?![A-Za-z])")
 _HEADING = re.compile(r"(?:^|\n)\s{0,3}$")
 _ACT_TYPES = frozenset(
     [
@@ -202,10 +227,14 @@ _ACT_TYPES = frozenset(
         "gbla",
     ]
 )
+_IN_SCHEDULE = frozenset({"paragraph", "part", "chapter"})
 _COURT_RULES = frozenset({"uksi/1998/3132", "uksi/2010/2955"})
 _PROCEDURE = re.compile(r"\bProcedure\b.{0,60}\bRules\b|\bRules of the Court\b|\bCourt Rules\b")
+_BARE_RULE = re.compile(
+    r"\s{0,2}(?:rr?\.?\s{0,2})?(?P<number>[0-9]{1,2}[A-Z]?(?:\.[0-9]{1,3}[A-Z]{0,2})?)(?P<groups>(?:\([0-9A-Za-z]{1,4}\)){0,5}(?:\s{1,2}(?:and|or|to)\s{1,2}(?:\([0-9A-Za-z]{1,4}\)){1,4})?)(?![0-9A-Za-z.]*[0-9A-Za-z])"
+)
 _PRACTICE_DIRECTION = re.compile(
-    r"\b(?:CPR\s{1,2})?(?:PD|Practice\s{1,2}Direction)\s{1,2}(?P<number>[0-9]{1,2}[A-Z]{1,2})\b"
+    r"\b(?:CPR\s{1,2})?(?:PD\s{0,2}|Practice\s{1,2}Direction\s{1,2})(?P<number>[0-9]{1,2}[A-Z]{0,2})\b"
     r"(?:,?\s{0,2}(?:at\s{1,2})?para(?:graph)?s?\.?\s{0,2}(?P<para>[0-9]{1,2}(?:\.[0-9]{1,2}){0,2}))?"
 )
 
@@ -220,9 +249,7 @@ SCORES = {
     "relative": 0.5,
     "back-reference": 0.7,
     "practice-direction": 0.9,
-    "title-unknown": 0.4,
     "undefined-act": 0.5,
-    "year-short-unknown": 0.3,
     "foreign": 0.0,
 }
 """Order of trust between rules. These are not probabilities."""
@@ -241,22 +268,22 @@ class _Mention:
     year: str | None = None
     antecedent: _Mention | None = None
     key: str = ""
-    fields: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
 class _Nicknames:
     pattern: re.Pattern[str]
     optional: dict[str, str]
-    required: dict[str, str]
-    assimilated: dict[str, tuple[str, str]]
+    required: dict[str, list[str]]
+    fixed: dict[str, tuple[str, str]]
+
+
+_RESUSCITATION = re.compile(r"(?i:cardiopulmonary|resuscitat|first\s{1,2}aid|defibrillat)")
 
 
 def _load_nicknames() -> _Nicknames:
     raw = json.loads(files(__package__).joinpath("data", "nicknames.json").read_text("utf-8"))
-    names = sorted(
-        (*raw["optional_year"], *raw["assimilated"], *raw["undated"]), key=len, reverse=True
-    )
+    names = sorted((*raw["optional_year"], *raw["fixed"]), key=len, reverse=True)
     dated = sorted(raw["required_year"], key=len, reverse=True)
     pattern = re.compile(
         rf"(?<![A-Za-z0-9])(?:(?P<free>{'|'.join(map(re.escape, names))})(?:\s{{1,2}}(?P<year>(?:19|20)[0-9]{{2}}))?"
@@ -266,13 +293,18 @@ def _load_nicknames() -> _Nicknames:
         pattern,
         raw["optional_year"],
         raw["required_year"],
-        {
-            name: (path, title)
-            for name, (path, title) in (*raw["assimilated"].items(), *raw["undated"].items())
-        },
+        {name: (path, title) for name, (path, title) in raw["fixed"].items()},
     )
 
 
+_UNKNOWN_LAW = re.compile(
+    r"(?<![A-Za-z0-9\[(])(?:[A-Z][A-Za-z]{0,3}[A-Z]{1,5}"
+    r"(?:\s{1,2}(?:18|19|20)[0-9]{2}|(?=,?\s(?:sections?|ss?\b|regs?\b|regulations?|art\b|articles?)\.?\s?[0-9]))"
+    r"|U\.?\s?S\.?\s?C(?:ode)?\b\.?"
+    r"|(?:[A-Z][A-Za-z]{1,20}\s{1,2}){1,4}(?:Code|Act)\b(?:\s{1,2}of\s{1,2}[12][0-9]{3})?)"
+    r"(?![A-Za-z0-9])(?!,?\s{1,2}[12][0-9]{3})"
+)
+"""Laws this pack does not know. They stop "section 5" from attaching to a law named before."""
 _NICKNAMES = LazyResource(_load_nicknames)
 
 
@@ -305,10 +337,15 @@ def _si_paths(match: re.Match[str], table: TitleTable) -> tuple[str, ...]:
         return (f"wsi/{year}/{number}",)
     if "(NI" in series:
         return (f"nisi/{year}/{number}",)
+    return (_instrument_path(year, number, table),)
+
+
+def _instrument_path(year: str, number: str, table: TitleTable) -> str:
+    """Return the path of an S.I., which is filed apart when it is Welsh or for N.I."""
     for kind in ("wsi", "nisi"):
         if table.get(f"{kind}/{year}/{number}"):
-            return (f"{kind}/{year}/{number}",)
-    return (f"uksi/{year}/{number}",)
+            return f"{kind}/{year}/{number}"
+    return f"uksi/{year}/{number}"
 
 
 def _chapter_paths(
@@ -338,7 +375,7 @@ def _regnal_paths(match: re.Match[str], table: TitleTable) -> tuple[str, ...]:
     monarch = match["monarch"].rstrip(".")
     if "Mar" in monarch:
         monarch = "WillandMar"
-    monarch = {"Anne": "Ann", "Jac": "Ja"}.get(monarch, monarch)
+    monarch = {"Anne": "Ann", "Jac": "Ja", "Car": "Cha"}.get(monarch, monarch)
     monarch += _ROMAN.get(match["which"] or "", match["which"] or "")
     endings = [f"{word}{match['part']}" for word in ("Sess", "St", "st")] if match["part"] else [""]
     session = "-".join(re.findall(r"[0-9]+", match["session"]))
@@ -362,10 +399,7 @@ def _more_instruments(text: str, first: re.Match[str], table: TitleTable) -> Ite
         number = match["number"] or match["bare"]
         path = f"{series}/{year}/{number}"
         if series in {"uksi", "wsi", "nisi"}:
-            path = next(
-                (p for p in (f"{k}/{year}/{number}" for k in ("wsi", "nisi")) if table.get(p)),
-                f"uksi/{year}/{number}",
-            )
+            path = _instrument_path(year, number, table)
         start = match.start("year") if match["year"] else match.start("bare")
         yield _Mention(start, match.end(), "number", (path,), year=year)
         end = match.end()
@@ -376,6 +410,10 @@ def _numbers(text: str, table: TitleTable) -> Iterator[_Mention]:
         paths = _si_paths(match, table)
         yield _Mention(match.start(), match.end(), "number", paths, year=match["year"])
         yield from _more_instruments(text, match, table)
+    for match in _SI_WORDS.finditer(text):
+        year, number = match["year"] or match["year2"], match["number"] or match["number2"]
+        path = f"wsi/{year}/{number}" if match["welsh"] else _instrument_path(year, number, table)
+        yield _Mention(match.start(), match.end(), "number", (path,), year=year)
     for match in _MEASURE.finditer(text):
         path = f"ukcm/{match['year']}/{match['number']}"
         yield _Mention(match.start(), match.end(), "number", (path,), year=match["year"])
@@ -457,7 +495,7 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
                 yield _Mention(found[0], match.end(), "title", found[1], year=year)
                 done = match.end()
                 while (gap := _MORE_YEARS.match(text, done)) and (
-                    more := _YEAR.match(text, gap.end())
+                    more := _NEXT_YEAR.match(text, gap.end())
                 ):
                     again = _lookup(words, more[0], table)
                     if not again:
@@ -477,38 +515,46 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
         elif last in _FALLBACK_WORDS and words[-1][1][:1].isupper():
             start = _guess_start(words)
             if start is not None:
-                rule = "foreign" if _is_foreign(text, start, match) else "title-unknown"
-                yield _Mention(start, match.end(), rule, (), year=year)
+                yield _Mention(start, match.end(), "title-unknown", (), year=year)
 
 
 def _is_foreign(text: str, start: int, year: re.Match[str]) -> bool:
+    """Say whether the words around a title give it to another country."""
     return bool(
-        _FOREIGN.match(text, year.end())
-        or _FOREIGN_BEFORE.search(text, max(0, start - 15), year.start())
+        _FOREIGN.match(text, year.end()) or _FOREIGN_BEFORE.search(text, max(0, start - 45), start)
     )
 
 
-def _nicknames(text: str, table: TitleTable) -> Iterator[_Mention]:
+def _nicknames(text: str, table: TitleTable, defined: set[str]) -> Iterator[_Mention]:
+    """Find well-known short names, except those that the document defines itself."""
     names = _NICKNAMES.get()
     for match in names.pattern.finditer(text):
         name = match["free"]
+        written = " ".join(match[0].split())
+        if written in defined or name in defined:
+            continue
+        if name == "CPR" and (
+            re.match(r"\s?[0-9]{2,4}/[0-9]", text[match.end() : match.end() + 7])
+            or _RESUSCITATION.search(text, max(0, match.start() - 2000), match.end() + 2000)
+        ):
+            continue
         if name == "Bill of Rights" and not _REGNAL.match(text, match.end() + 2):
             continue  # other countries have one too
-        if name in names.assimilated:
-            path, title = names.assimilated[name]
+        if name in names.fixed:
+            path, title = names.fixed[name]
             yield _Mention(match.start(), match.end("free"), "nickname", (path,), "named", title)
             continue
         if name:
             title = names.optional[name]
-            end = match.end()
             if match["year"] and match["year"] != title[-4:]:
-                end = match.end("free")
+                title = title[:-4] + match["year"]
+            titles = [title]
         else:
-            title = f"{names.required[match['dated']]} {match['must']}"
-            end = match.end()
-        paths = table.by_title(" ".join(filter(None, map(normalise, TOKEN.findall(title)))))
-        if paths:
-            yield _Mention(match.start(), end, "nickname", paths, "named", year=title[-4:])
+            titles = [f"{stem} {match['must']}" for stem in names.required[match["dated"]]]
+        paths = tuple(dict.fromkeys(p for t in titles for p in table.by_title(normalise_title(t))))
+        rule = "nickname" if paths else "foreign"
+        year = match["year"] or match["must"] or titles[0][-4:]
+        yield _Mention(match.start(), match.end(), rule, paths, "named", year=year)
 
 
 def _merge_number(text: str, title: _Mention, number: _Mention) -> _Mention | None:
@@ -534,9 +580,15 @@ def _merge_number(text: str, title: _Mention, number: _Mention) -> _Mention | No
 
 def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
     """Return the mentions that stand on their own, in order and without overlaps."""
-    found = [*_titles(text, table), *_numbers(text, table), *_nicknames(text, table)]
+    known = [*_titles(text, table), *_numbers(text, table)]
+    defined = {" ".join(m["name"].split()) for m in _ANY_QUOTED.finditer(text)}
+    for mention in known:
+        bare = _BARE.match(text, mention.end)
+        if bare:
+            defined.add(" ".join(bare["name"].split()))
+    found = [*known, *_nicknames(text, table, defined)]
     # Longest first at the same place, so that a title beats a nickname inside it.
-    found.sort(key=lambda m: (m.start, -m.end))
+    found.sort(key=lambda m: (m.start, -m.end, not m.works))
     kept: list[_Mention] = []
     for mention in found:
         while kept and mention.start < kept[-1].end and mention.end - mention.start > (
@@ -555,8 +607,13 @@ def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
                 kept[-1] = merged
                 continue
         kept.append(mention)
+    named = {w for m in kept if m.rule.startswith("title") and len(m.works) == 1 for w in m.works}
     result = []
     for mention in kept:
+        if mention.rule == "nickname" and len(mention.works) > 1:
+            # "CA 1989" is the Children Act where the document names that Act in full.
+            meant = tuple(w for w in mention.works if w in named)
+            mention.works = meant if len(meant) == 1 else mention.works
         if mention.rule.startswith("title") and mention.year:
             chapter = _LATER_CHAPTER.match(text, mention.end)
             if chapter:
@@ -579,11 +636,10 @@ def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
                 mention = replace(  # noqa: PLW2901
                     mention, end=later.end(), rule="title-and-number", works=works
                 )
-        # "Purchase Order 2019" is not an instrument unless a number says so.
+        # An unknown title without a number is a foreign law, a purchase order or a slip. It is
+        # not reported, but "that Act" must not jump over it to an earlier one.
         if mention.rule == "title-unknown":
-            words = text[mention.start : mention.end - 4].split()
-            if not words or words[-1].strip(",") not in {"Act", "Measure", "Regulations"}:
-                continue
+            mention.rule = "foreign"
         if mention.title is None:
             work = table.get(mention.works[0]) if len(mention.works) == 1 else None
             if work and work.title:
@@ -619,8 +675,8 @@ def _aliases(text: str, full: list[_Mention]) -> list[tuple[str, int, _Mention]]
     for index, mention in enumerate(full):
         before = _MEANS.search(text, max(0, mention.start - 100), mention.start)
         # "Act" means the Companies Act 2006, but "director" does not mean the Act.
-        if before and _is_name_for(before["name"], mention) and "means" in before[0]:
-            found.append((before["name"], 0, mention))
+        if before and _is_name_for(before["name"], mention):
+            found.append((" ".join(before["name"].split()), -1, mention))
             continue
         limit = full[index + 1].start if index + 1 < len(full) else len(text)
         after = _QUOTED.match(text, mention.end)
@@ -628,6 +684,15 @@ def _aliases(text: str, full: list[_Mention]) -> list[tuple[str, int, _Mention]]
         after = after or bare
         if after and after.end() <= limit and _is_name_for(after["name"], mention):
             found.append((" ".join(after["name"].split()), after.end(), mention))
+    defined = {name for name, _, _ in found} | {m["name"] for m in _ANY_QUOTED.finditer(text)}
+    for name, stems in _NICKNAMES.get().required.items():
+        # "s 98 ERA" after "the Employment Rights Act 1996". Two letters could mean anything.
+        if len(name) > 2 and name not in defined:
+            found += [
+                (name, mention.end, mention)
+                for mention in full
+                if mention.works and (mention.title or "").rpartition(" ")[0] in stems
+            ]
     return found
 
 
@@ -650,11 +715,9 @@ def _undated(text: str, full: list[_Mention]) -> Iterator[_Mention]:
             known = stems.setdefault(stem, [])
             if stem.count(" ") and all(m.works != mention.works for m in known):
                 known.append(mention)
-    names = [re.escape(s).replace(r"\ ", r"\s{1,2}") for s in stems if stems[s]]
-    if not names:
-        return
-    pattern = "|".join(sorted(names, key=len, reverse=True))
-    for match in re.finditer(rf"\b(?:{pattern})(?![A-Za-z0-9])(?!,?\s{{1,2}}[12][0-9])", text):
+    for match in _find_names(text, stems):
+        if _DATED.match(text, match.end()):
+            continue
         known = [m for m in stems[" ".join(match[0].split())] if m.start < match.start()]
         if known:
             works = tuple(dict.fromkeys(w for m in known for w in m.works))
@@ -664,33 +727,57 @@ def _undated(text: str, full: list[_Mention]) -> Iterator[_Mention]:
             )  # fmt: skip
 
 
-def _short_mentions(text: str, full: list[_Mention]) -> list[_Mention]:
-    found: list[_Mention] = list(_undated(text, full))
-    aliases = _aliases(text, full)
-    by_name: dict[str, list[tuple[int, _Mention]]] = {}
-    for name, since, mention in aliases:
-        by_name.setdefault(name, []).append((since, mention))
-    if by_name:
-        names = "|".join(
-            re.escape(n).replace(r"\ ", r"\s{1,2}") for n in sorted(by_name, key=len, reverse=True)
+def _find_names(text: str, names: Iterable[str]) -> Iterator[re.Match[str]]:
+    """Find any of many names. The cost does not grow with how many there are."""
+    by_first: dict[str, list[str]] = {}
+    for name in names:
+        first = _WORD.search(name)
+        if first and first.start() == 0:
+            by_first.setdefault(first[0], []).append(name)
+    patterns = {
+        first: re.compile(
+            "(?:"
+            + "|".join(
+                re.escape(n).replace(r"\ ", r"\s{1,2}")
+                for n in sorted(group, key=len, reverse=True)
+            )
+            + ")(?![A-Za-z0-9])"
         )
-        for match in re.finditer(rf"(?<![A-Za-z0-9])(?:{names})(?![A-Za-z0-9])", text):
-            name = " ".join(match[0].split())
-            choices = [m for since, m in by_name.get(name, ()) if since <= match.start()]
-            if not choices:
+        for first, group in by_first.items()
+    }
+    for word in _WORD.finditer(text):
+        pattern = patterns.get(word[0])
+        match = pattern.match(text, word.start()) if pattern else None
+        if match:
+            yield match
+
+
+def _short_mentions(text: str, full: list[_Mention]) -> list[_Mention]:
+    found: list[_Mention] = []
+    by_name: dict[str, tuple[list[int], list[_Mention]]] = {}
+    for name, since, mention in _aliases(text, full):
+        starts, targets = by_name.setdefault(name, ([], []))
+        # A definitions clause covers the whole document, so the first one also looks back.
+        starts.append(since if since >= 0 else (mention.start if starts else 0))
+        targets.append(mention)
+    for match in _find_names(text, by_name):
+        name = " ".join(match[0].split())
+        starts, targets = by_name[name]
+        index = bisect_right(starts, match.start()) - 1
+        if index < 0:
+            continue
+        if _CLASS_NAME.fullmatch(name):
+            lead = text[max(0, match.start() - 5) : match.start()]
+            follow = text[match.end() : match.end() + 6]
+            if not re.search(r"\b(?i:the)\s{1,2}$", lead) or re.match(r"\s(?:of\s)?[12]\d", follow):
                 continue
-            if _CLASS_NAME.fullmatch(name):
-                lead = text[max(0, match.start() - 5) : match.start()]
-                follow = text[match.end() : match.end() + 6]
-                if not re.search(r"\b[Tt]he\s{1,2}$", lead) or re.match(
-                    r"\s(?:of\s)?[12]\d", follow
-                ):
-                    continue
-            target = choices[-1]
-            found.append(
-                _Mention(match.start(), match.end(), "defined", target.works, "short",
-                         target.title, target.year, target)
-            )  # fmt: skip
+        target = targets[index]
+        rule = "foreign" if target.rule == "foreign" else "defined"
+        found.append(
+            _Mention(match.start(), match.end(), rule, target.works, "short",
+                     target.title, target.year, target)
+        )  # fmt: skip
+    found.extend(_undated(text, full))
     seen: dict[str, dict[tuple[str, ...], _Mention]] = {}
     for mention in full:
         if mention.year and mention.works:
@@ -702,7 +789,7 @@ def _short_mentions(text: str, full: list[_Mention]) -> list[_Mention]:
         earlier = [m for m in choices if m.start < match.start()] or choices
         if not earlier:
             found.append(
-                _Mention(match.start("name"), match.end(), "year-short-unknown", (), "short",
+                _Mention(match.start("name"), match.end(), "foreign", (), "short",
                          year=match["year"])
             )  # fmt: skip
             continue
@@ -715,6 +802,18 @@ def _short_mentions(text: str, full: list[_Mention]) -> list[_Mention]:
     return found
 
 
+def _unknown_laws(text: str, _: list[_Mention]) -> list[_Mention]:
+    """Find laws this pack cannot name, so that nothing is attached across them."""
+    return [_Mention(m.start(), m.end(), "foreign", ()) for m in _UNKNOWN_LAW.finditer(text)]
+
+
+def _blocks(mention: _Mention, word: str) -> bool:
+    """Say whether an unknown law could be the one that "that Act" means."""
+    if mention.rule != "foreign":
+        return False
+    return mention.title is None or re.search(rf"\b{word}\b", mention.title) is not None
+
+
 def _back_references(text: str, mentions: list[_Mention]) -> list[_Mention]:
     """Resolve "that Act" to the law of that class named last."""
     starts = [m.start for m in mentions]
@@ -722,7 +821,7 @@ def _back_references(text: str, mentions: list[_Mention]) -> list[_Mention]:
     for match in _BACK.finditer(text):
         for index in range(bisect_left(starts, match.start()) - 1, -1, -1):
             mention = mentions[index]
-            if match.start() - mention.end > _BACK_REACH or mention.rule == "foreign":
+            if match.start() - mention.end > _BACK_REACH or _blocks(mention, match["class"]):
                 break
             if _same_class(mention, match["class"]):
                 target = mention.antecedent or mention
@@ -743,7 +842,7 @@ def _undefined_act(text: str, mentions: list[_Mention]) -> list[_Mention]:
     for match in _PROVISION_OF_ACT.finditer(text):
         for index in range(bisect_left(starts, match.start("act")) - 1, -1, -1):
             mention = mentions[index]
-            if match.start() - mention.end > _RELATIVE_REACH or mention.rule == "foreign":
+            if match.start() - mention.end > _RELATIVE_REACH or _blocks(mention, "Act"):
                 break
             if _same_class(mention, "Act"):
                 found.append(
@@ -757,7 +856,7 @@ def _undefined_act(text: str, mentions: list[_Mention]) -> list[_Mention]:
 def _all_mentions(text: str, table: TitleTable) -> list[_Mention]:
     """Return every mention in order, without overlaps. Full references win."""
     mentions = _full_mentions(text, table)
-    for step in (_short_mentions, _back_references, _undefined_act):
+    for step in (_short_mentions, _unknown_laws, _back_references, _undefined_act):
         taken = [(m.start, m.end) for m in mentions]
         added: list[_Mention] = []
         for mention in sorted(step(text, mentions), key=lambda m: (m.start, -m.end)):
@@ -770,12 +869,21 @@ def _all_mentions(text: str, table: TitleTable) -> list[_Mention]:
 # -- putting it together ------------------------------------------------------------------------
 
 
+def _link(work: str, path: Pairs) -> str:
+    """Return the closest page that the site is known to have."""
+    if work.partition("/")[0] in {"aep", "aosp", "aip", "apgb"}:
+        path = ()  # old Acts number their sections in several ways
+    elif path and path[0][0] == "schedule" and len(path) > 1 and path[1][0] not in _IN_SCHEDULE:
+        path = path[:1]
+    return f"{SITE}{work}/{url_path(path)}".rstrip("/")
+
+
 def _value(mention: _Mention, item: Item | None, table: TitleTable) -> ReferenceValue:
     path = item.path if item else ()
     works = mention.works
     tail = url_path(path)
     ids = tuple(f"ukleg:{w}/{tail}" if tail else f"ukleg:{w}" for w in works)
-    fields = dict(mention.fields)
+    fields: dict[str, str] = {}
     if item and item.range_with:
         fields["range_with"] = item.range_with
     if len(works) == 1:
@@ -792,7 +900,7 @@ def _value(mention: _Mention, item: Item | None, table: TitleTable) -> Reference
             pinpoint=path,
             title=mention.title,
             date=work.year if work else mention.year,
-            url=f"{SITE}{works[0]}/{tail}".rstrip("/"),
+            url=_link(works[0], path),
             fields=tuple(fields.items()),
         )
     return ReferenceValue(
@@ -808,21 +916,35 @@ def _value(mention: _Mention, item: Item | None, table: TitleTable) -> Reference
 
 
 def _provisions_after(
-    text: str, provisions: list[Provision], starts: list[int], mention: _Mention
+    text: str, provisions: list[Provision], starts: list[int], mention: _Mention, stop: int
 ) -> list[Item]:
+    if mention.works[:1] == ("uksi/1998/3132",) or mention.works[:1] == ("uksi/2010/2955",):
+        rule = _BARE_RULE.match(text, mention.end)
+        if rule:
+            unit = "rule" if "." in rule["number"] else "part"
+            found = find_provisions(f"{unit} {rule['number']}{rule['groups']}")
+            shift = rule.start("number") - len(unit) - 1
+            return [
+                replace(i, start=i.start + shift, end=i.end + shift) for i in after_work(found[0])
+            ]
     index = bisect_left(starts, mention.end)
     if index == len(provisions):
         return []
     provision = provisions[index]
     gap = text[mention.end : provision.start]
-    if len(gap) > 4 or gap.strip(" ,\n\t\r(") or not provision.items:
+    if len(gap) > 4 or gap.strip(" ,\n\t\r(\u00a0") or ("\n" in gap and "," not in gap):
+        return []
+    if not provision.items:
         return []
     # "under the 2006 Act, section 5 of this Agreement" is a clause of the agreement.
     if re.match(
         r"\s{1,3}(?:of|to|in|above|below|shall|will)\b", text[provision.end : provision.end + 10]
     ):
         return []
-    return after_work(provision)
+    # "the Bribery Act 2010 and s 7 LGA 1972": the section belongs to what follows.
+    if re.match(r"\s[A-Z]{2,6}\s(?:19|20)[0-9]{2}", text[provision.end : provision.end + 14]):
+        return []
+    return chain_after(text, provisions, index, stop)
 
 
 class UKLegislation:
@@ -850,12 +972,13 @@ class UKLegislation:
         for number, mention in enumerate(mentions):
             if mention.rule != "foreign":
                 mention.key = f"m{number}"
-        for mention in mentions:
+        for number, mention in enumerate(mentions):
+            following = mentions[number + 1].start if number + 1 < len(mentions) else len(text)
             items = self._attached(text, provisions, ends, mention, used)
             start = items[0].start if items else mention.start
             end = mention.end
             if not items:
-                items = _provisions_after(text, provisions, starts, mention)
+                items = _provisions_after(text, provisions, starts, mention, following)
                 end = items[-1].end if items else end
                 if items:
                     items[0] = replace(items[0], start=start)
@@ -864,7 +987,7 @@ class UKLegislation:
             used = end
             spans.append((start, end))
             last.append(items[-1].path if items else ())
-            if mention.rule != "foreign" and mention.works[:1] != ("",):
+            if mention.rule != "foreign":
                 yield from self._emit(mention, items, start, end, table)
         yield from self._relative(text, provisions, mentions, spans, last, table)
         yield from self._practice_directions(text, mentions)
@@ -926,33 +1049,49 @@ class UKLegislation:
                 continue
             if place + 1 < len(spans) and spans[place + 1][0] < provision.end:
                 continue
+            if _OTHER_LAW.match(text, provision.end):
+                continue
             if _FOLLOWED.match(text, provision.end) or _HEADING.search(
                 text, max(0, provision.start - 3), provision.start
             ):
                 continue
             index = bisect_left(starts, provision.start) - 1
+            near: list[int] = []
             while index >= 0 and provision.start - mentions[index].end <= _RELATIVE_REACH:
                 mention = mentions[index]
-                if mention.rule == "foreign":
+                if _blocks(mention, _RELATIVE_CLASS.get(provision.unit, "Act")):
                     break
-                if len(mention.works) == 1 and _unit_fits(provision.unit, mention.works[0]):
-                    parent: Pairs = ()
-                    if provision.unit == "subsection":
-                        parent = last[index][:1]
-                        if not parent or parent[0][0] != "section":
-                            break
-                    target = replace(
-                        mention,
-                        rule="relative",
-                        form="relative",
-                        antecedent=mention.antecedent or mention,
-                        key="",
-                    )
-                    items = after_work(provision, parent)
-                    last[index] = items[0].path
-                    yield from self._emit(target, items, provision.start, provision.end, table)
-                    break
+                if (
+                    mention.works
+                    and _unit_fits(provision.unit, mention.works[0])
+                    and all(mentions[n].works != mention.works for n in near)
+                ):
+                    near.append(index)
                 index -= 1
+            if not near:
+                continue
+            mention = mentions[near[0]]
+            parent: Pairs = ()
+            if provision.unit == "subsection":
+                # "Subsection (3)" continues the section named last, whatever else is in reach.
+                near = near[:1]
+                parent = last[near[0]][:1]
+                if not parent or parent[0][0] != "section":
+                    continue
+            only = len(near) == 1
+            target = replace(
+                mention,
+                rule="relative",
+                form="relative",
+                works=tuple(dict.fromkeys(w for n in near for w in mentions[n].works)),
+                title=mention.title if only else None,
+                year=mention.year if only else None,
+                antecedent=(mention.antecedent or mention) if only else None,
+                key="",
+            )
+            items = after_work(provision, parent)
+            last[near[0]] = items[0].path
+            yield from self._emit(target, items, provision.start, provision.end, table)
 
     @staticmethod
     def _practice_directions(text: str, mentions: list[_Mention]) -> Iterator[Candidate]:

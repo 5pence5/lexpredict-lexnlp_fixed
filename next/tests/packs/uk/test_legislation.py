@@ -120,11 +120,9 @@ def test_that_act_never_jumps_over_a_foreign_act() -> None:
     assert [i for _, i in found(text)] == ["ukpga/1968/60"]
 
 
-def test_an_unknown_act_is_reported_as_unresolved() -> None:
-    (only,) = extract("the Widget Safety Act 2031", locale="en", kinds=["citation.legislation"])
-    assert only.text == "Widget Safety Act 2031"
-    assert only.value.status == "unresolved"
-    assert only.value.id is None
+def test_an_unknown_act_is_left_alone_and_blocks_that_act() -> None:
+    text = "the Theft Act 1968 and the Widget Safety Act 2031, section 5 of that Act"
+    assert [f[0] for f in found(text)] == ["Theft Act 1968"]
 
 
 def test_a_title_and_number_that_disagree_give_both() -> None:

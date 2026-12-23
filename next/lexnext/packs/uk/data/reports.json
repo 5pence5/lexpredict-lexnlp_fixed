@@ -4367,5 +4367,20 @@
     "series_suffixes": [],
     "start_year": 1724,
     "end_year": 1733
+  },
+  {
+    "abbr": "St Tr",
+    "variants": [
+      "St. Tr.",
+      "State Tr",
+      "How St Tr"
+    ],
+    "name": "State Trials",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1163,
+    "end_year": 1820
   }
 ]

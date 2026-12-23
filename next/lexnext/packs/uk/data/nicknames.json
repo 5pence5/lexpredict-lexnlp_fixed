@@ -16,7 +16,6 @@
     "TOLATA": "Trusts of Land and Appointment of Trustees Act 1996",
     "TLATA": "Trusts of Land and Appointment of Trustees Act 1996",
     "HGCRA": "Housing Grants, Construction and Regeneration Act 1996",
-    "FOIA": "Freedom of Information Act 2000",
     "FOISA": "Freedom of Information (Scotland) Act 2002",
     "LASPO": "Legal Aid, Sentencing and Punishment of Offenders Act 2012",
     "PECR": "Privacy and Electronic Communications (EC Directive) Regulations 2003",
@@ -33,36 +32,127 @@
     "Rules of the Court of Session": "Act of Sederunt (Rules of the Court of Session 1994) 1994"
   },
   "required_year": {
-    "CA": "Companies Act",
-    "IA": "Insolvency Act",
-    "ERA": "Employment Rights Act",
-    "EqA": "Equality Act",
-    "LPA": "Law of Property Act",
-    "SOGA": "Sale of Goods Act",
-    "SGA": "Sale of Goods Act",
-    "SCA": "Senior Courts Act",
-    "HRA": "Human Rights Act",
-    "DPA": "Data Protection Act",
-    "CRA": "Consumer Rights Act",
-    "CTA": "Corporation Tax Act",
-    "ITA": "Income Tax Act",
-    "IHTA": "Inheritance Tax Act",
-    "TMA": "Taxes Management Act",
-    "VATA": "Value Added Tax Act",
-    "CAA": "Capital Allowances Act",
-    "FA": "Finance Act",
-    "LTA": "Landlord and Tenant Act",
-    "LRA": "Land Registration Act",
-    "TCPA": "Town and Country Planning Act",
-    "HA": "Housing Act",
-    "MCA": "Mental Capacity Act",
-    "MHA": "Mental Health Act",
-    "CJA": "Criminal Justice Act",
-    "TA": "Trustee Act",
-    "WTR": "Working Time Regulations",
-    "PCR": "Public Contracts Regulations"
+    "CA": [
+      "Companies Act",
+      "Competition Act",
+      "Children Act"
+    ],
+    "IA": [
+      "Insolvency Act",
+      "Immigration Act",
+      "Interpretation Act"
+    ],
+    "ERA": [
+      "Employment Rights Act"
+    ],
+    "EqA": [
+      "Equality Act"
+    ],
+    "LPA": [
+      "Law of Property Act"
+    ],
+    "SOGA": [
+      "Sale of Goods Act"
+    ],
+    "SGA": [
+      "Sale of Goods Act"
+    ],
+    "SCA": [
+      "Senior Courts Act"
+    ],
+    "HRA": [
+      "Human Rights Act"
+    ],
+    "DPA": [
+      "Data Protection Act"
+    ],
+    "CRA": [
+      "Consumer Rights Act",
+      "Contracts (Rights of Third Parties) Act"
+    ],
+    "CTA": [
+      "Corporation Tax Act"
+    ],
+    "ITA": [
+      "Income Tax Act"
+    ],
+    "IHTA": [
+      "Inheritance Tax Act"
+    ],
+    "TMA": [
+      "Taxes Management Act"
+    ],
+    "VATA": [
+      "Value Added Tax Act"
+    ],
+    "CAA": [
+      "Capital Allowances Act"
+    ],
+    "FA": [
+      "Finance Act"
+    ],
+    "LTA": [
+      "Landlord and Tenant Act"
+    ],
+    "LRA": [
+      "Land Registration Act"
+    ],
+    "TCPA": [
+      "Town and Country Planning Act"
+    ],
+    "HA": [
+      "Housing Act",
+      "Highways Act"
+    ],
+    "MCA": [
+      "Mental Capacity Act",
+      "Matrimonial Causes Act",
+      "Magistrates' Courts Act"
+    ],
+    "MHA": [
+      "Mental Health Act"
+    ],
+    "CJA": [
+      "Criminal Justice Act"
+    ],
+    "TA": [
+      "Trustee Act",
+      "Theft Act"
+    ],
+    "WTR": [
+      "Working Time Regulations"
+    ],
+    "PCR": [
+      "Public Contracts Regulations"
+    ],
+    "LGA": [
+      "Local Government Act"
+    ],
+    "OLA": [
+      "Occupiers' Liability Act"
+    ],
+    "EA": [
+      "Education Act",
+      "Enterprise Act",
+      "Equality Act",
+      "Environment Act",
+      "Extradition Act"
+    ],
+    "BA": [
+      "Bribery Act"
+    ],
+    "LA": [
+      "Limitation Act"
+    ],
+    "MA": [
+      "Misrepresentation Act"
+    ],
+    "FOIA": [
+      "Freedom of Information Act",
+      "Freedom of Information (Scotland) Act"
+    ]
   },
-  "assimilated": {
+  "fixed": {
     "UK GDPR": [
       "eur/2016/679",
       "UK General Data Protection Regulation"
@@ -106,9 +196,7 @@
     "UK Prospectus Regulation": [
       "eur/2017/1129",
       "UK Prospectus Regulation"
-    ]
-  },
-  "undated": {
+    ],
     "Statute of Frauds": [
       "aep/Cha2/29/3",
       "Statute of Frauds (1677)"
@@ -121,13 +209,33 @@
       "aep/WillandMarSess2/1/2",
       "Bill of Rights [1688]"
     ],
-    "Act of Settlement": [
-      "aep/Will3/12-13/2",
-      "Act of Settlement (1700)"
-    ],
     "Bill of Rights": [
       "aep/WillandMarSess2/1/2",
       "Bill of Rights [1688]"
+    ],
+    "Act of Settlement 1701": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
+    ],
+    "Act of Settlement 1700": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
+    ],
+    "Statute of Frauds 1677": [
+      "aep/Cha2/29/3",
+      "Statute of Frauds (1677)"
+    ],
+    "Supreme Court Act 1981": [
+      "ukpga/1981/54",
+      "Senior Courts Act 1981"
+    ],
+    "Health and Safety at Work Act 1974": [
+      "ukpga/1974/37",
+      "Health and Safety at Work etc. Act 1974"
+    ],
+    "Act of Settlement": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
     ]
   }
 }

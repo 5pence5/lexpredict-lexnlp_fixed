@@ -30,6 +30,9 @@ BAILII = "https://www.bailii.org/"
 # High Court and Court of Protection numbers run through all divisions, so the number alone
 # identifies the judgment and a missing "(Ch)" does not matter.
 _SHARED_NUMBERS = frozenset({"EWHC", "EWCOP"})
+_SHARED_SINCE = 2002
+_BAILII_BY_NUMBER = frozenset({"UKSC", "UKHL", "UKPC", "EWCA", "EWHC"})
+"""Courts whose BAILII pages are named by number alone."""
 _DIVISION_ALIASES = {
     "QBD": "QB", "KBD": "KB", "CH": "CH", "COMMERCIAL": "COMM", "FAMILY": "FAM", "CIVIL": "CIV",
     "CRIMINAL": "CRIM", "ADMIRALTY": "ADMLTY", "PATENTS": "PAT",
@@ -59,8 +62,8 @@ def _load_neutral() -> _NeutralTable:
     pattern = re.compile(
         r"[\[(]\s?(?P<year>1[5-9][0-9]{2}|20[0-9]{2})\s?[\])]\s{0,3}"
         rf"(?P<code>{names})(?![A-Za-z])\.?\s{{0,3}}"
-        r"(?:\(?(?P<middle>[A-Z][A-Za-z&]{1,9}\.?|[DB](?=[0-9]))\)?\s{0,3})?"
-        r"(?P<number>[A-Z]{0,3}[0-9][0-9A-Z_]{0,12}(?:[/_][0-9A-Z]{2,8}){0,2})(?![0-9A-Za-z])"
+        r"(?:\(?(?P<middle>[A-Z][A-Za-z&]{1,9}\.?)\)?\s{0,3})?"
+        r"(?P<number>(?:[A-Z]{1,2}\s?)?[0-9][0-9A-Z_]{0,12}(?:[/_][0-9A-Z]{2,8}){0,2})(?![0-9A-Za-z])"
         r"(?:\s{0,3}[(\[](?P<suffix>[A-Z][A-Za-z0-9]{0,10}(?:\s{1,3}Court)?)[)\]])?",
         re.IGNORECASE,
     )
@@ -69,7 +72,14 @@ def _load_neutral() -> _NeutralTable:
 
 _NEUTRAL = LazyResource(_load_neutral)
 _UNSPACED = re.compile(
-    r"(?<![A-Za-z0-9\[])(?P<year>20[0-9]{2})\s?(?P<code>UT|CSIH|CSOH|HCJAC|SAC|FAI)\s?(?P<number>[0-9]{1,4})(?![0-9])"
+    r"(?<![A-Za-z0-9\[])(?P<year>20[0-9]{2})\s?(?P<code>UT(?=[0-9])|CSIH|CSOH|HCJAC|FAI)\s?(?P<number>[0-9]{1,4})(?![0-9])"
+)
+
+_EMPLOYMENT_APPEAL = re.compile(
+    r"\bUKEAT[A-Z]{0,2}/(?P<number>[0-9]{4})/(?P<year>[0-2][0-9])(?:/[A-Z]{2,4})?(?![0-9A-Za-z])"
+)
+_SHERIFF_COURT = re.compile(
+    r"(?<![\[(0-9])(?P<year>20[0-9]{2})\s{1,2}SC\s{1,2}(?P<division>[A-Z]{3,4})\s{1,2}(?P<number>[0-9]{1,3})(?![0-9])"
 )
 
 # -- law reports --------------------------------------------------------------------------------
@@ -79,7 +89,7 @@ _REPORT = re.compile(
     r"(?P<volume>[0-9]{1,3}\s{1,3})?"
     r"(?P<abbr>[A-Z][A-Za-z&.'\u2019]{0,12}(?:\s{1,3}(?:&\s{0,3})?[A-Za-z][A-Za-z&.'\u2019]{0,9}){0,4})"
     r"(?P<series>\s{0,3}\((?!at\b)[A-Z][A-Za-z. ]{0,11}\))?\s{0,3}"
-    r"(?P<page>[A-Z]?[0-9]{1,5}[A-Z]?)(?![0-9A-Za-z])"
+    r"(?P<page>[A-Z]?[0-9]{1,5}[A-Za-z]?)(?![0-9A-Za-z])"
 )
 _FOLLOWING = re.compile(
     r"\s{0,3}[,;=]\s{0,3}(?P<volume>[0-9]{1,3})\s{1,3}(?P<abbr>[A-Z][A-Za-z&.'\u2019]{0,12}(?:\s{1,3}(?:&\s{0,3})?[A-Za-z][A-Za-z&.'\u2019]{0,9}){0,3})"
@@ -138,7 +148,7 @@ _AT_PARAGRAPH = re.compile(
 )
 _AT_PAGE = re.compile(
     r"(?:\s{0,3},)?\s{1,3}(?:at\s{1,3}(?:pp?\.?\s{0,2})?|pp?\.?\s{0,2})(?P<page>[0-9]{1,4})[A-H]?(?![0-9\]])"
-    r"|\s{0,3},\s{0,3}(?P<bare>[0-9]{1,4})(?:[A-H]|\s?[-\u2013]\s?[0-9]{1,4})?(?=\s{0,3}(?:[,.;:)\n]|$))"
+    r"|\s{0,3},\s{0,3}(?P<bare>[0-9]{1,4})(?:[A-H])?(?:\s?[-\u2013]\s?(?:[0-9]{1,4}[A-H]?|[A-H]))?(?=\s{0,3}(?:[,.;:)\n]|$))"
 )
 _BETWEEN = re.compile(
     r"(?:\s{0,3}[,;=]\s{0,3}|\s{1,3}|\s{0,3},?\s{0,3}(?:reported|also reported) at\s{1,3})"
@@ -307,7 +317,7 @@ def case_name(text: str, end: int, floor: int) -> tuple[int, int] | None:
             broken = re.search(
                 r"(?<![A-Z])(?<!Co)(?<!Ltd)(?<!No)(?<!Inc)(?<!Bros)[.;?!]\s{1,3}[A-Z]", right
             )
-            if not broken and right.count("(") <= right.count(")") + 1:
+            if not broken and right[-1] != ":" and right.count("(") <= right.count(")") + 1:
                 start = _left_party(text, low, last.start())
                 if start is not None:
                     return _trim_lead(text, start, last.start()), stop
@@ -345,6 +355,9 @@ def _neutral(text: str) -> Iterable[_Citation]:
     table = _NEUTRAL.get()
     for match in table.pattern.finditer(text):
         code = " ".join(match["code"].split()).upper()
+        written = match["code"]
+        if len(code) < 4 and (written.islower() or match[0][0] == "("):
+            continue  # "(2015) cat 5" is a cable
         middle, suffix = match["middle"], match["suffix"]
         division = re.sub(r"[.\s]|Court", "", middle or suffix or "").upper()
         division = _DIVISION_ALIASES.get(division, division)
@@ -361,12 +374,16 @@ def _neutral(text: str) -> Iterable[_Citation]:
             yield _Citation(match.start(), end, "neutral-unknown-division", 0.4, None,
                             _jurisdiction_of_code(code, table), year=match["year"])  # fmt: skip
             continue
-        year, number = match["year"], match["number"].upper()
+        year, number = match["year"], match["number"].upper().replace(" ", "")
+        if number.isdigit():
+            number = str(int(number))  # "UKFTT 00123" and "UKFTT 123" are one case
+        if code == "UKPC" and number.startswith("D"):
+            court = table.courts[("UKPC", "D")]
         if code == "SC" and court is None:
             if not middle or not middle.isupper():
                 continue
             key = f"sc/{middle.lower()}"
-        elif code in _SHARED_NUMBERS and not (court and court.id.count("/") > 1):
+        elif code in _SHARED_NUMBERS and (int(year) >= _SHARED_SINCE or court is None):
             key = code.lower()
         else:
             assert court is not None  # noqa: S101
@@ -374,7 +391,7 @@ def _neutral(text: str) -> Iterable[_Citation]:
         sure = court is not None and (court.start_year is None or int(year) >= court.start_year)
         citation = _Citation(
             match.start(), end, "neutral" if sure else "neutral-retrospective",
-            1.0 if sure else 0.8, f"ukncn:{key}/{year}/{number}",
+            1.0 if sure else 0.8, f"ukncn:{key}/{year}/{number.lower()}",
             court.jurisdiction if court else _jurisdiction_of_code(code, table),
             court.id if court else None, year,
         )  # fmt: skip
@@ -383,9 +400,14 @@ def _neutral(text: str) -> Iterable[_Citation]:
         elif number.isdigit():
             if court.on_find_case_law and sure:
                 citation.url = f"{FIND_CASE_LAW}{court.id}/{year}/{number}"
-            if court.bailii_path:
+            if court.bailii_path and code in _BAILII_BY_NUMBER:
                 citation.fields["bailii"] = f"{BAILII}{court.bailii_path}/{year}/{number}.html"
         yield citation
+
+
+def _other_neutral(text: str) -> Iterable[_Citation]:
+    """Find the older and looser forms, such as "UKEAT/0123/19" and "2016 SC EDIN 12"."""
+    table = _NEUTRAL.get()
     for match in _UNSPACED.finditer(text):
         court = table.courts.get((match["code"], ""))
         if court:
@@ -393,6 +415,20 @@ def _neutral(text: str) -> Iterable[_Citation]:
                 match.start(), match.end(), "neutral", 0.8,
                 f"ukncn:{court.id}/{match['year']}/{match['number']}",
                 court.jurisdiction, court.id, match["year"],
+            )  # fmt: skip
+
+    for match in _EMPLOYMENT_APPEAL.finditer(text):
+        year = 2000 + int(match["year"])
+        yield _Citation(
+            match.start(), match.end(), "neutral", 0.95,
+            f"ukncn:ukeat/{year}/{match['number']}", "gb", "ukeat", str(year),
+        )  # fmt: skip
+    for match in _SHERIFF_COURT.finditer(text):
+        court = table.courts.get(("SC", match["division"]))
+        if court:
+            yield _Citation(
+                match.start(), match.end(), "neutral", 0.9,
+                f"ukncn:{court.id}/{match['year']}/{match['number']}", "gb-sct", court.id, match["year"],
             )  # fmt: skip
 
 
@@ -429,14 +465,19 @@ def _reports(text: str) -> Iterable[_Citation]:
                 continue
             if not fit:
                 continue
-            exact = [r for r in fit if _in_years(r, int(match["year"]))] or fit
+            exact = [r for r in fit if _in_years(r, int(match["year"]))]
+            if not exact and len(abbr) == 1:
+                continue
+            exact = exact or fit
             report = exact[0]
             place = f"{volume}/{match['page']}" if volume else match["page"]
             if series:
                 place = f"{series.lower().replace(' ', '-')}/{place}"
             slug = _slug(report)
             # In the older style the volume says where to look and the year is only a help.
-            if report.year_style == "round" and volume:
+            if volume and (
+                report.year_style == "round" or (style == "round" and report.volume == "required")
+            ):
                 work = f"ukrep:{slug}/{place}"
             else:
                 work = f"ukrep:{slug}/{match['year']}/{place}"
@@ -523,7 +564,8 @@ class UKCases:
         text = view.text
         found: list[_Citation] = []
         for citation in sorted(
-            (*_neutral(text), *_reports(text)), key=lambda c: (c.start, -c.score, -c.end)
+            (*_neutral(text), *_other_neutral(text), *_reports(text)),
+            key=lambda c: (c.start, -c.score, -c.end),
         ):
             if not found or citation.start >= found[-1].end:
                 found.append(citation)

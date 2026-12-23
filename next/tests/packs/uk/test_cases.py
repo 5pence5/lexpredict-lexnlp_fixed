@@ -33,7 +33,7 @@ def found(text: str) -> list[tuple[str, str | None]]:
         ("[2001] 1 All ER (Comm) 193", "ukrep:all-er-comm/2001/1/193"),
         ("(1854) 9 Exch 341", "ukrep:exch/9/341"),
         ("(1868) LR 3 HL 330", "ukrep:lr-hl/3/330"),
-        ("(1988) 10 Cr.App.R.(S.) 5", "ukrep:cr-app-r-s/1988/10/5"),
+        ("(1988) 10 Cr.App.R.(S.) 5", "ukrep:cr-app-r-s/10/5"),
         ("1932 SC (HL) 31", "ukrep:sc/1932/hl/31"),
         ("1996 S.L.T. 669", "ukrep:slt/1996/669"),
         ("[1998] 1 Lloyd\u2019s Rep 337", "ukrep:lloyds-rep/1998/1/337"),

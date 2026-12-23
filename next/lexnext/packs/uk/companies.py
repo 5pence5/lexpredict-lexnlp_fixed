@@ -31,14 +31,14 @@ def _load(name: str) -> Any:
 _PREFIXES = LazyResource[dict[str, dict[str, Any]]](lambda: _load("company_prefixes.json"))
 
 
-def _load_types() -> tuple[re.Pattern[str], dict[str, CompanyType]]:
-    known: dict[str, CompanyType] = {}
+def _load_types() -> tuple[re.Pattern[str], dict[str, tuple[CompanyType, ...]]]:
+    known: dict[str, tuple[CompanyType, ...]] = {}
     for row in _load("company_types.json"):
         kind = CompanyType(
             row["id"], row["name"], tuple(row["jurisdictions"]), row["legal_basis"], row["register"]
         )
-        for ending in row["abbreviations"]:
-            known.setdefault(_reduce(ending), kind)
+        for ending in {_reduce(e) for e in row["abbreviations"]}:
+            known[ending] = (*known.get(ending, ()), kind)
     words = "|".join(re.escape(k) for k in sorted(known, key=len, reverse=True))
     return re.compile(rf"(?:^|\s)(?P<ending>{words})$"), known
 
@@ -50,11 +50,14 @@ def _reduce(name: str) -> str:
 _TYPES = LazyResource(_load_types)
 
 
-def company_type(name: str) -> CompanyType | None:
-    """Return the type that a company's name shows, such as ``plc`` or ``Cyfyngedig``."""
+def company_types(name: str) -> tuple[CompanyType, ...]:
+    """Return the types a company's name can show, most common first.
+
+    "Limited" fits several: a company limited by shares or by guarantee, and most societies.
+    """
     pattern, known = _TYPES.get()
     match = pattern.search(_reduce(name))
-    return known[match["ending"]] if match else None
+    return known[match["ending"]] if match else ()
 
 
 def describe_company_number(number: str) -> dict[str, str]:
