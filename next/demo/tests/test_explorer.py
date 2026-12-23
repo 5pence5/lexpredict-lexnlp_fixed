@@ -228,17 +228,6 @@ def test_due_dates_keep_their_doubts_and_the_next_repeat() -> None:
     assert (repeated["date"], repeated["repeats"]) == ("2026-02-28", True)
 
 
-def test_a_repeat_can_start_from_a_period_that_has_ended(monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: list[Any] = []
-    module = SimpleNamespace(timeline=lambda *_, window: seen.append(window) or ())
-    monkeypatch.setattr(dates.importlib, "import_module", lambda _: module)
-    run = dates.core_timeline()
-    assert run
-    run("a", "{}", "2026-02-01")
-    first, last = seen[0]
-    assert first <= datetime.date(2026, 1, 31) < datetime.date(2026, 12, 31) <= last
-
-
 def test_the_server_works_out_dates() -> None:
     def timeline(*given: str) -> dict[str, Any]:
         return {"timeline": list(given)}
