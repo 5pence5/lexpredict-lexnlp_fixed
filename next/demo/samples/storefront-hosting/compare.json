@@ -1,0 +1,1970 @@
+{
+ "schema": "comparison/1",
+ "offset_unit": "codepoint",
+ "matches": [
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.2",
+     "heading": null,
+     "start": 0,
+     "end": 12
+    }
+   ],
+   "new": [
+    {
+     "label": "10.2",
+     "heading": null,
+     "start": 0,
+     "end": 12
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": null,
+     "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
+     "start": 34,
+     "end": 72
+    }
+   ],
+   "new": [
+    {
+     "label": null,
+     "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
+     "start": 34,
+     "end": 72
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": null,
+     "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
+     "start": 92,
+     "end": 497
+    }
+   ],
+   "new": [
+    {
+     "label": null,
+     "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
+     "start": 92,
+     "end": 497
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": null,
+     "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
+     "start": 517,
+     "end": 625
+    }
+   ],
+   "new": [
+    {
+     "label": null,
+     "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
+     "start": 517,
+     "end": 625
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1",
+     "heading": "HDI's Responsibilities",
+     "start": 627,
+     "end": 653
+    }
+   ],
+   "new": [
+    {
+     "label": "1",
+     "heading": "HDI's Responsibilities",
+     "start": 627,
+     "end": 653
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.1",
+     "heading": null,
+     "start": 673,
+     "end": 1187
+    }
+   ],
+   "new": [
+    {
+     "label": "1.1",
+     "heading": null,
+     "start": 673,
+     "end": 1187
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.2",
+     "heading": null,
+     "start": 1207,
+     "end": 1396
+    }
+   ],
+   "new": [
+    {
+     "label": "1.2",
+     "heading": null,
+     "start": 1207,
+     "end": 1404
+    }
+   ],
+   "similarity": 0.9877,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.3",
+     "heading": null,
+     "start": 1416,
+     "end": 1485
+    }
+   ],
+   "new": [
+    {
+     "label": "1.3",
+     "heading": null,
+     "start": 1424,
+     "end": 1492
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.4",
+     "heading": null,
+     "start": 1505,
+     "end": 1558
+    }
+   ],
+   "new": [
+    {
+     "label": "1.4",
+     "heading": null,
+     "start": 1512,
+     "end": 1565
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.4",
+     "heading": null,
+     "start": 1560,
+     "end": 1953
+    }
+   ],
+   "new": [
+    {
+     "label": "1.4",
+     "heading": null,
+     "start": 1567,
+     "end": 1960
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.5",
+     "heading": null,
+     "start": 1973,
+     "end": 2385
+    }
+   ],
+   "new": [
+    {
+     "label": "1.5",
+     "heading": null,
+     "start": 1980,
+     "end": 2392
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.6",
+     "heading": null,
+     "start": 2405,
+     "end": 2793
+    }
+   ],
+   "new": [
+    {
+     "label": "1.6",
+     "heading": null,
+     "start": 2412,
+     "end": 2810
+    }
+   ],
+   "similarity": 0.8255,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.8",
+     "heading": null,
+     "start": 3001,
+     "end": 3109
+    }
+   ],
+   "new": [
+    {
+     "label": "1.7",
+     "heading": null,
+     "start": 2830,
+     "end": 2938
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": true
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "1.8",
+     "heading": null,
+     "start": 3155,
+     "end": 3470
+    }
+   ],
+   "new": [
+    {
+     "label": "1.7",
+     "heading": null,
+     "start": 2984,
+     "end": 3299
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "2",
+     "heading": "Company's Responsibilities",
+     "start": 3472,
+     "end": 3502
+    }
+   ],
+   "new": [
+    {
+     "label": "2",
+     "heading": "Company's Responsibilities",
+     "start": 3301,
+     "end": 3331
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "2.1",
+     "heading": null,
+     "start": 3522,
+     "end": 3689
+    }
+   ],
+   "new": [
+    {
+     "label": "2.1",
+     "heading": null,
+     "start": 3351,
+     "end": 3518
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "2.2",
+     "heading": null,
+     "start": 3709,
+     "end": 3796
+    }
+   ],
+   "new": [
+    {
+     "label": "2.2",
+     "heading": null,
+     "start": 3538,
+     "end": 3625
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "3",
+     "heading": "Fees; Payment",
+     "start": 3798,
+     "end": 3815
+    }
+   ],
+   "new": [
+    {
+     "label": "3",
+     "heading": "Fees; Payment",
+     "start": 3627,
+     "end": 3644
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "3.1",
+     "heading": null,
+     "start": 3835,
+     "end": 4123
+    }
+   ],
+   "new": [
+    {
+     "label": "3.1",
+     "heading": null,
+     "start": 3664,
+     "end": 3952
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "3.2",
+     "heading": null,
+     "start": 4147,
+     "end": 4340
+    }
+   ],
+   "new": [
+    {
+     "label": "3.2",
+     "heading": null,
+     "start": 3976,
+     "end": 4169
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "3.3",
+     "heading": null,
+     "start": 4360,
+     "end": 4563
+    }
+   ],
+   "new": [
+    {
+     "label": "3.3",
+     "heading": null,
+     "start": 4189,
+     "end": 4392
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "3.4",
+     "heading": null,
+     "start": 4627,
+     "end": 5006
+    }
+   ],
+   "new": [
+    {
+     "label": "3.4",
+     "heading": null,
+     "start": 4456,
+     "end": 4835
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4",
+     "heading": "Term; Termination; Termination Payment",
+     "start": 5008,
+     "end": 5050
+    }
+   ],
+   "new": [
+    {
+     "label": "4",
+     "heading": "Term; Termination; Termination Payment",
+     "start": 4837,
+     "end": 4879
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4.1",
+     "heading": "Term; Termination",
+     "start": 5070,
+     "end": 5646
+    }
+   ],
+   "new": [
+    {
+     "label": "4.1",
+     "heading": "Term; Termination",
+     "start": 4899,
+     "end": 5474
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4.2",
+     "heading": "Termination Payment",
+     "start": 5666,
+     "end": 5690
+    }
+   ],
+   "new": [
+    {
+     "label": "4.2",
+     "heading": "Termination Payment",
+     "start": 5494,
+     "end": 5518
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4.2(a)",
+     "heading": null,
+     "start": 5710,
+     "end": 6036
+    }
+   ],
+   "new": [
+    {
+     "label": "4.2(a)",
+     "heading": null,
+     "start": 5538,
+     "end": 5864
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4.2(b)",
+     "heading": null,
+     "start": 6056,
+     "end": 6107
+    }
+   ],
+   "new": [
+    {
+     "label": "4.2(b)",
+     "heading": null,
+     "start": 5884,
+     "end": 5935
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4.2(b)",
+     "heading": null,
+     "start": 6153,
+     "end": 6408
+    }
+   ],
+   "new": [
+    {
+     "label": "4.2(b)",
+     "heading": null,
+     "start": 5981,
+     "end": 6236
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "4.2(c)",
+     "heading": null,
+     "start": 6429,
+     "end": 6603
+    }
+   ],
+   "new": [
+    {
+     "label": "4.2(c)",
+     "heading": null,
+     "start": 6257,
+     "end": 6430
+    }
+   ],
+   "similarity": 0.8148,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "5",
+     "heading": "Site; Site Management",
+     "start": 6605,
+     "end": 6630
+    }
+   ],
+   "new": [
+    {
+     "label": "5",
+     "heading": "Site; Site Management",
+     "start": 6432,
+     "end": 6457
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "5.1",
+     "heading": "URL",
+     "start": 6651,
+     "end": 6873
+    }
+   ],
+   "new": [
+    {
+     "label": "5.1",
+     "heading": "URL",
+     "start": 6478,
+     "end": 6700
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "5.2",
+     "heading": null,
+     "start": 6894,
+     "end": 7369
+    }
+   ],
+   "new": [
+    {
+     "label": "5.2",
+     "heading": null,
+     "start": 6721,
+     "end": 7238
+    }
+   ],
+   "similarity": 0.9549,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "5.3",
+     "heading": null,
+     "start": 7390,
+     "end": 7656
+    }
+   ],
+   "new": [
+    {
+     "label": "5.3",
+     "heading": null,
+     "start": 7259,
+     "end": 7525
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "5.4",
+     "heading": null,
+     "start": 7676,
+     "end": 7723
+    }
+   ],
+   "new": [
+    {
+     "label": "5.4",
+     "heading": null,
+     "start": 7545,
+     "end": 7592
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "5.4",
+     "heading": null,
+     "start": 7769,
+     "end": 8165
+    }
+   ],
+   "new": [
+    {
+     "label": "5.4",
+     "heading": null,
+     "start": 7638,
+     "end": 8034
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6",
+     "heading": "Exclusivity",
+     "start": 8167,
+     "end": 8182
+    }
+   ],
+   "new": [
+    {
+     "label": "6",
+     "heading": "Exclusivity",
+     "start": 8036,
+     "end": 8051
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6.1",
+     "heading": null,
+     "start": 8202,
+     "end": 8778
+    }
+   ],
+   "new": [
+    {
+     "label": "6.1",
+     "heading": null,
+     "start": 8071,
+     "end": 8647
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6.1",
+     "heading": null,
+     "start": 8798,
+     "end": 8933
+    }
+   ],
+   "new": [
+    {
+     "label": "6.1",
+     "heading": null,
+     "start": 8667,
+     "end": 8802
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6.1",
+     "heading": null,
+     "start": 8939,
+     "end": 9163
+    }
+   ],
+   "new": [
+    {
+     "label": "6.1",
+     "heading": null,
+     "start": 8808,
+     "end": 9032
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6.2",
+     "heading": null,
+     "start": 9183,
+     "end": 9293
+    }
+   ],
+   "new": [
+    {
+     "label": "6.2",
+     "heading": null,
+     "start": 9052,
+     "end": 9162
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6.2",
+     "heading": null,
+     "start": 9340,
+     "end": 9428
+    }
+   ],
+   "new": [
+    {
+     "label": "6.2",
+     "heading": null,
+     "start": 9209,
+     "end": 9297
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "6.3",
+     "heading": null,
+     "start": 9448,
+     "end": 9904
+    }
+   ],
+   "new": [
+    {
+     "label": "6.3",
+     "heading": null,
+     "start": 9317,
+     "end": 9772
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "7",
+     "heading": "Cross-Promotions",
+     "start": 9906,
+     "end": 9926
+    }
+   ],
+   "new": [
+    {
+     "label": "7",
+     "heading": "Cross-Promotions",
+     "start": 9774,
+     "end": 9794
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "7.1",
+     "heading": "Joint Efforts",
+     "start": 9946,
+     "end": 10591
+    }
+   ],
+   "new": [
+    {
+     "label": "7.1",
+     "heading": "Joint Efforts",
+     "start": 9814,
+     "end": 10459
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "7.2",
+     "heading": "Mutual Covenants as to Advertisements",
+     "start": 10611,
+     "end": 10849
+    }
+   ],
+   "new": [
+    {
+     "label": "7.2",
+     "heading": "Mutual Covenants as to Advertisements",
+     "start": 10479,
+     "end": 10717
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "7.2",
+     "heading": "Mutual Covenants as to Advertisements",
+     "start": 10895,
+     "end": 11163
+    }
+   ],
+   "new": [
+    {
+     "label": "7.2",
+     "heading": "Mutual Covenants as to Advertisements",
+     "start": 10763,
+     "end": 11031
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "8",
+     "heading": "Confidentiality",
+     "start": 11165,
+     "end": 11184
+    }
+   ],
+   "new": [
+    {
+     "label": "8",
+     "heading": "Confidentiality",
+     "start": 11033,
+     "end": 11052
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "8.1",
+     "heading": null,
+     "start": 11204,
+     "end": 12445
+    }
+   ],
+   "new": [
+    {
+     "label": "8.1",
+     "heading": null,
+     "start": 11072,
+     "end": 12313
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "8.1",
+     "heading": null,
+     "start": 12491,
+     "end": 12542
+    }
+   ],
+   "new": [
+    {
+     "label": "8.1",
+     "heading": null,
+     "start": 12359,
+     "end": 12410
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "8.2",
+     "heading": "HDI Obligations",
+     "start": 12562,
+     "end": 12995
+    }
+   ],
+   "new": [
+    {
+     "label": "8.2",
+     "heading": "HDI Obligations",
+     "start": 12430,
+     "end": 12837
+    }
+   ],
+   "similarity": 0.9205,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "8.3",
+     "heading": "Company's Obligations",
+     "start": 13015,
+     "end": 13627
+    }
+   ],
+   "new": [
+    {
+     "label": "8.3",
+     "heading": "Company's Obligations",
+     "start": 12857,
+     "end": 13469
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "9",
+     "heading": "Warranties",
+     "start": 13672,
+     "end": 13686
+    }
+   ],
+   "new": [
+    {
+     "label": "9",
+     "heading": "Warranties",
+     "start": 13514,
+     "end": 13528
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "9(a)",
+     "heading": null,
+     "start": 13707,
+     "end": 14072
+    }
+   ],
+   "new": [
+    {
+     "label": "9(a)",
+     "heading": null,
+     "start": 13549,
+     "end": 13914
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "9(a)",
+     "heading": null,
+     "start": 14078,
+     "end": 14434
+    }
+   ],
+   "new": [
+    {
+     "label": "9(a)",
+     "heading": null,
+     "start": 13920,
+     "end": 14276
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "9(b)",
+     "heading": null,
+     "start": 14499,
+     "end": 14997
+    }
+   ],
+   "new": [
+    {
+     "label": "9(b)",
+     "heading": null,
+     "start": 14341,
+     "end": 14839
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10",
+     "heading": "General Provisions",
+     "start": 14999,
+     "end": 15022
+    }
+   ],
+   "new": [
+    {
+     "label": "10",
+     "heading": "General Provisions",
+     "start": 14841,
+     "end": 14864
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.1",
+     "heading": "Notices",
+     "start": 15043,
+     "end": 15570
+    }
+   ],
+   "new": [
+    {
+     "label": "10.1",
+     "heading": "Notices",
+     "start": 14885,
+     "end": 15412
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.2",
+     "heading": "No Joint Venture",
+     "start": 15591,
+     "end": 16085
+    }
+   ],
+   "new": [
+    {
+     "label": "10.2",
+     "heading": "No Joint Venture",
+     "start": 15433,
+     "end": 15927
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.2",
+     "heading": "No Joint Venture",
+     "start": 16131,
+     "end": 16338
+    }
+   ],
+   "new": [
+    {
+     "label": "10.2",
+     "heading": "No Joint Venture",
+     "start": 15973,
+     "end": 16180
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.3",
+     "heading": "Assignment",
+     "start": 16358,
+     "end": 16631
+    }
+   ],
+   "new": [
+    {
+     "label": "10.3",
+     "heading": "Assignment",
+     "start": 16200,
+     "end": 16473
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.4",
+     "heading": "Waiver of Breach",
+     "start": 16651,
+     "end": 17253
+    }
+   ],
+   "new": [
+    {
+     "label": "10.4",
+     "heading": "Waiver of Breach",
+     "start": 16493,
+     "end": 17095
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.5",
+     "heading": "Governing Law",
+     "start": 17273,
+     "end": 17541
+    }
+   ],
+   "new": [
+    {
+     "label": "10.5",
+     "heading": "Governing Law",
+     "start": 17115,
+     "end": 17383
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.6",
+     "heading": "Severability",
+     "start": 17561,
+     "end": 17678
+    }
+   ],
+   "new": [
+    {
+     "label": "10.6",
+     "heading": "Severability",
+     "start": 17403,
+     "end": 17520
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.6",
+     "heading": "Severability",
+     "start": 17724,
+     "end": 17890
+    }
+   ],
+   "new": [
+    {
+     "label": "10.6",
+     "heading": "Severability",
+     "start": 17566,
+     "end": 17732
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.7",
+     "heading": "Survival",
+     "start": 17910,
+     "end": 18100
+    }
+   ],
+   "new": [
+    {
+     "label": "10.7",
+     "heading": "Survival",
+     "start": 17752,
+     "end": 17942
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.7",
+     "heading": "Entire Agreement",
+     "start": 18120,
+     "end": 18483
+    }
+   ],
+   "new": [
+    {
+     "label": "10.7",
+     "heading": "Entire Agreement",
+     "start": 17962,
+     "end": 18325
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.8",
+     "heading": "Headings; Counterparts",
+     "start": 18503,
+     "end": 18856
+    }
+   ],
+   "new": [
+    {
+     "label": "10.8",
+     "heading": "Headings; Counterparts",
+     "start": 18345,
+     "end": 18698
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": "10.8",
+     "heading": "Headings; Counterparts",
+     "start": 18885,
+     "end": 18986
+    }
+   ],
+   "new": [
+    {
+     "label": "10.8",
+     "heading": "Headings; Counterparts",
+     "start": 18727,
+     "end": 18828
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": null,
+     "heading": "THE DEERSKIN COMPANIES, INC. HANOVER DIRECT, INC",
+     "start": 18988,
+     "end": 19052
+    }
+   ],
+   "new": [
+    {
+     "label": null,
+     "heading": "THE DEERSKIN COMPANIES, INC. HANOVER DIRECT, INC",
+     "start": 18830,
+     "end": 18894
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": null,
+     "heading": "By By ------------------------------ --------------------------",
+     "start": 19054,
+     "end": 19173
+    }
+   ],
+   "new": [
+    {
+     "label": null,
+     "heading": "By By ------------------------------ --------------------------",
+     "start": 18896,
+     "end": 19015
+    }
+   ],
+   "similarity": 0.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "matched",
+   "old": [
+    {
+     "label": null,
+     "heading": "By By ------------------------------ --------------------------",
+     "start": 19181,
+     "end": 19298
+    }
+   ],
+   "new": [
+    {
+     "label": null,
+     "heading": "By By ------------------------------ --------------------------",
+     "start": 19023,
+     "end": 19140
+    }
+   ],
+   "similarity": 1.0,
+   "moved": false,
+   "renumbered": false
+  },
+  {
+   "status": "removed",
+   "old": [
+    {
+     "label": "1.7",
+     "heading": null,
+     "start": 2813,
+     "end": 2981
+    }
+   ],
+   "new": [],
+   "similarity": 0.0,
+   "moved": false,
+   "renumbered": false
+  }
+ ],
+ "changes": [
+  {
+   "kind": "party",
+   "direction": "changed",
+   "substantive": true,
+   "explained": true,
+   "summary": "Party changed: “HDI” became “The Company”.",
+   "old": {
+    "start": 1211,
+    "end": 1214,
+    "text": "HDI",
+    "value": null,
+    "clause": {
+     "label": "1.2",
+     "heading": null,
+     "start": 1207,
+     "end": 1396
+    }
+   },
+   "new": {
+    "start": 1211,
+    "end": 1222,
+    "text": "The Company",
+    "value": null,
+    "clause": {
+     "label": "1.2",
+     "heading": null,
+     "start": 1207,
+     "end": 1404
+    }
+   },
+   "rule": "party.replaced"
+  },
+  {
+   "kind": "other",
+   "direction": "changed",
+   "substantive": true,
+   "explained": false,
+   "summary": "Wording changed: “no later than” became “within”.",
+   "old": {
+    "start": 2501,
+    "end": 2514,
+    "text": "no later than",
+    "value": null,
+    "clause": {
+     "label": "1.6",
+     "heading": null,
+     "start": 2405,
+     "end": 2793
+    }
+   },
+   "new": {
+    "start": 2508,
+    "end": 2514,
+    "text": "within",
+    "value": null,
+    "clause": {
+     "label": "1.6",
+     "heading": null,
+     "start": 2412,
+     "end": 2810
+    }
+   },
+   "rule": "words.changed"
+  },
+  {
+   "kind": "other",
+   "direction": "changed",
+   "substantive": true,
+   "explained": false,
+   "summary": "Wording changed: “without penalty” became “upon payment of a fee of $25,000”.",
+   "old": {
+    "start": 2777,
+    "end": 2792,
+    "text": "without penalty",
+    "value": null,
+    "clause": {
+     "label": "1.6",
+     "heading": null,
+     "start": 2405,
+     "end": 2793
+    }
+   },
+   "new": {
+    "start": 2777,
+    "end": 2809,
+    "text": "upon payment of a fee of $25,000",
+    "value": null,
+    "clause": {
+     "label": "1.6",
+     "heading": null,
+     "start": 2412,
+     "end": 2810
+    }
+   },
+   "rule": "words.changed"
+  },
+  {
+   "kind": "clause_removed",
+   "direction": "removed",
+   "substantive": true,
+   "explained": true,
+   "summary": "Clause removed: “1.7 HDI shall distribute the Site through the world wide … distribution channels.”.",
+   "old": {
+    "start": 2813,
+    "end": 2981,
+    "text": "1.7 HDI shall distribute the Site through the world wide protocol of the Internet using distribution channels used by HDI sites and other similar distribution channels.",
+    "value": null,
+    "clause": {
+     "label": "1.7",
+     "heading": null,
+     "start": 2813,
+     "end": 2981
+    }
+   },
+   "new": {
+    "start": null,
+    "end": null,
+    "text": "",
+    "value": null,
+    "clause": null
+   },
+   "rule": "clause.unmatched"
+  },
+  {
+   "kind": "renumbered",
+   "direction": "changed",
+   "substantive": false,
+   "explained": true,
+   "summary": "1.8 is now 1.7.",
+   "old": {
+    "start": 3001,
+    "end": 3005,
+    "text": "1.8 ",
+    "value": null,
+    "clause": {
+     "label": "1.8",
+     "heading": null,
+     "start": 3001,
+     "end": 3109
+    }
+   },
+   "new": {
+    "start": 2830,
+    "end": 2834,
+    "text": "1.7 ",
+    "value": null,
+    "clause": {
+     "label": "1.7",
+     "heading": null,
+     "start": 2830,
+     "end": 2938
+    }
+   },
+   "rule": "layout.renumbered"
+  },
+  {
+   "kind": "duration",
+   "direction": "decreased",
+   "substantive": true,
+   "explained": true,
+   "summary": "Time period shortened from 10 days to 5 days.",
+   "old": {
+    "start": 3612,
+    "end": 3625,
+    "text": "ten (10) days",
+    "value": "10 days",
+    "clause": {
+     "label": "2.1",
+     "heading": null,
+     "start": 3522,
+     "end": 3689
+    }
+   },
+   "new": {
+    "start": 3441,
+    "end": 3454,
+    "text": "five (5) days",
+    "value": "5 days",
+    "clause": {
+     "label": "2.1",
+     "heading": null,
+     "start": 3351,
+     "end": 3518
+    }
+   },
+   "rule": "value.duration"
+  },
+  {
+   "kind": "duration",
+   "direction": "decreased",
+   "substantive": true,
+   "explained": true,
+   "summary": "Notice period shortened from 90 days to 60 days.",
+   "old": {
+    "start": 5496,
+    "end": 5512,
+    "text": "ninety (90) days",
+    "value": "90 days",
+    "clause": {
+     "label": "4.1",
+     "heading": "Term; Termination",
+     "start": 5070,
+     "end": 5646
+    }
+   },
+   "new": {
+    "start": 5325,
+    "end": 5340,
+    "text": "sixty (60) days",
+    "value": "60 days",
+    "clause": {
+     "label": "4.1",
+     "heading": "Term; Termination",
+     "start": 4899,
+     "end": 5474
+    }
+   },
+   "rule": "value.duration"
+  },
+  {
+   "kind": "amount",
+   "direction": "decreased",
+   "substantive": true,
+   "explained": true,
+   "summary": "Amount lowered from $800,000 to $600,000.",
+   "old": {
+    "start": 5981,
+    "end": 5989,
+    "text": "$800,000",
+    "value": "$800,000",
+    "clause": {
+     "label": "4.2(a)",
+     "heading": null,
+     "start": 5710,
+     "end": 6036
+    }
+   },
+   "new": {
+    "start": 5809,
+    "end": 5817,
+    "text": "$600,000",
+    "value": "$600,000",
+    "clause": {
+     "label": "4.2(a)",
+     "heading": null,
+     "start": 5538,
+     "end": 5864
+    }
+   },
+   "rule": "value.amount"
+  },
+  {
+   "kind": "other",
+   "direction": "changed",
+   "substantive": true,
+   "explained": false,
+   "summary": "Wording changed: “eight” became “four”.",
+   "old": {
+    "start": 6501,
+    "end": 6506,
+    "text": "eight",
+    "value": null,
+    "clause": {
+     "label": "4.2(c)",
+     "heading": null,
+     "start": 6429,
+     "end": 6603
+    }
+   },
+   "new": {
+    "start": 6329,
+    "end": 6333,
+    "text": "four",
+    "value": null,
+    "clause": {
+     "label": "4.2(c)",
+     "heading": null,
+     "start": 6257,
+     "end": 6430
+    }
+   },
+   "rule": "words.changed"
+  },
+  {
+   "kind": "standard",
+   "direction": "changed",
+   "substantive": true,
+   "explained": true,
+   "summary": "Standard added: “which shall not be unreasonably withheld”.",
+   "old": {
+    "start": null,
+    "end": null,
+    "text": "",
+    "value": null,
+    "clause": {
+     "label": "5.2",
+     "heading": null,
+     "start": 6894,
+     "end": 7369
+    }
+   },
+   "new": {
+    "start": 7197,
+    "end": 7237,
+    "text": "which shall not be unreasonably withheld",
+    "value": null,
+    "clause": {
+     "label": "5.2",
+     "heading": null,
+     "start": 6721,
+     "end": 7238
+    }
+   },
+   "rule": "standard.word"
+  },
+  {
+   "kind": "duration",
+   "direction": "decreased",
+   "substantive": true,
+   "explained": true,
+   "summary": "Term shortened from 2 years to 1 year.",
+   "old": {
+    "start": 9506,
+    "end": 9515,
+    "text": "two years",
+    "value": "2 years",
+    "clause": {
+     "label": "6.3",
+     "heading": null,
+     "start": 9448,
+     "end": 9904
+    }
+   },
+   "new": {
+    "start": 9375,
+    "end": 9383,
+    "text": "one year",
+    "value": "1 year",
+    "clause": {
+     "label": "6.3",
+     "heading": null,
+     "start": 9317,
+     "end": 9772
+    }
+   },
+   "rule": "value.duration"
+  },
+  {
+   "kind": "standard",
+   "direction": "strengthened",
+   "substantive": true,
+   "explained": true,
+   "summary": "Standard changed (strengthened): “reasonable measures and reasonable efforts” became “its best efforts”.",
+   "old": {
+    "start": 12800,
+    "end": 12842,
+    "text": "reasonable measures and reasonable efforts",
+    "value": null,
+    "clause": {
+     "label": "8.2",
+     "heading": "HDI Obligations",
+     "start": 12562,
+     "end": 12995
+    }
+   },
+   "new": {
+    "start": 12668,
+    "end": 12684,
+    "text": "its best efforts",
+    "value": null,
+    "clause": {
+     "label": "8.2",
+     "heading": "HDI Obligations",
+     "start": 12430,
+     "end": 12837
+    }
+   },
+   "rule": "standard.efforts"
+  }
+ ],
+ "renamed_terms": [],
+ "impacts": [],
+ "run": {
+  "source": "commits fbc99a5 6465b57 8e62d91 78b473c fb84fbd db579e6 b4f4567",
+  "date": "2026-12-23"
+ }
+}

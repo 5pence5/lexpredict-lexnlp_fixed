@@ -11,11 +11,12 @@ from __future__ import annotations
 import argparse
 import datetime
 import importlib
+import json
 import sys
 from pathlib import Path
 
 from build_samples import SAMPLES, one_per_line
-from explorer import CORE, read_text
+from explorer import CORE, core_comparer, edited, read_text
 
 
 def main() -> int:
@@ -44,6 +45,16 @@ def main() -> int:
         live = path.with_name("live.json")
         live.write_text(one_per_line(result), encoding="utf-8", newline="")
         print(f"{path.parent.name}: {len(result['extractions'])} facts")
+    comparer = core_comparer()
+    if comparer is None:
+        return 0
+    for path in sorted(SAMPLES.glob("*/edits.json")):
+        folder = path.parent
+        result = comparer(read_text(folder / "contract.txt"), edited(folder)).to_dict()
+        result["run"] = {"source": args.source, "date": datetime.date.today().isoformat()}
+        text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
+        (folder / "compare.json").write_text(text, encoding="utf-8", newline="")
+        print(f"{folder.name}: {len(result['changes'])} changes")
     return 0
 
 

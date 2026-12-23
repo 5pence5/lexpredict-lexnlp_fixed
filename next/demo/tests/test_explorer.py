@@ -83,7 +83,10 @@ def server() -> Any:
             raise RuntimeError("secret clause")
         return {"schema": "extraction/1", "extractions": [], "relations": []}
 
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), explorer.make_handler([], engine))
+    def comparer(old: str, new: str) -> dict[str, Any]:
+        return {"changes": [old, new]}
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), explorer.make_handler([], engine, comparer))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     yield httpd.server_port
     httpd.shutdown()
@@ -105,6 +108,27 @@ def test_the_server_runs_the_extractor(server: int) -> None:
     )
     assert (status, json.loads(body)["schema"]) == (200, "extraction/1")
     assert ask(server, "GET", "/")[0] == 200
+
+
+def test_the_server_compares_two_versions(server: int) -> None:
+    body = json.dumps({"old": "a", "new": "b"})
+    headers = {"Content-Type": "application/json"}
+    status, reply = ask(server, "POST", "/api/compare", body, **headers)
+    assert (status, json.loads(reply)["changes"]) == (200, ["a", "b"])
+    assert ask(server, "POST", "/api/compare", json.dumps({"old": "a"}), **headers)[0] == 400
+    assert json.loads(ask(server, "GET", "/api/status")[1])["compare"] is True
+
+
+def test_the_recorded_comparison_matches_both_versions() -> None:
+    found = [s for s in explorer.load_samples() if s["compare"]]
+    assert found
+    for sample in found:
+        newer = sample["compare"]
+        assert "changes that Claude made" in newer["about"]
+        for change in newer["result"]["changes"]:
+            for side, text in ((change["old"], sample["text"]), (change["new"], newer["text"])):
+                if side["start"] is not None:
+                    assert text[side["start"] : side["end"]] == side["text"]
 
 
 def test_the_server_refuses_other_sites(server: int) -> None:

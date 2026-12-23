@@ -36,6 +36,28 @@ def read_text(path: Path) -> str:
         return handle.read()
 
 
+def edited(folder: Path) -> str:
+    """Return a sample's newer version: its text with the changes listed in edits.json."""
+    text = read_text(folder / "contract.txt")
+    for old, new in json.loads(read_text(folder / "edits.json"))["edits"]:
+        if text.count(old) != 1:
+            raise ValueError(f"This must occur once in {folder.name}: {old!r}")
+        text = text.replace(old, new)
+    return text
+
+
+def load_comparison(folder: Path) -> dict[str, Any] | None:
+    """Return the newer version and its recorded comparison, when there is one."""
+    recorded = folder / "compare.json"
+    if not recorded.is_file():
+        return None
+    return {
+        "about": json.loads(read_text(folder / "edits.json"))["about"],
+        "text": edited(folder),
+        "result": json.loads(read_text(recorded)),
+    }
+
+
 def load_samples() -> list[dict[str, Any]]:
     """Return every sample as the page expects it."""
     samples = []
@@ -51,6 +73,7 @@ def load_samples() -> list[dict[str, Any]]:
                 "result": result,
                 # Real extractor output, when some has been recorded.
                 "live": json.loads(read_text(live)) if live.is_file() else None,
+                "compare": load_comparison(folder),
             }
         )
     return samples
@@ -90,8 +113,19 @@ def core_engine() -> Callable[[str], Any]:
     return lambda text: core.extract(text, locale="en")
 
 
+def core_comparer() -> Callable[[str, str], Any] | None:
+    """Return the 3.0 core's version comparison, or None when this copy has none."""
+    try:
+        found: Callable[[str, str], Any] = importlib.import_module(f"{CORE}.compare").compare
+    except ModuleNotFoundError:
+        return None
+    return found
+
+
 def make_handler(
-    opened: list[dict[str, Any]], engine: Callable[[str], Any] | None
+    opened: list[dict[str, Any]],
+    engine: Callable[[str], Any] | None,
+    comparer: Callable[[str, str], Any] | None = None,
 ) -> type[BaseHTTPRequestHandler]:
     """Return a request handler for one run."""
 
@@ -122,13 +156,24 @@ def make_handler(
             elif self.path.partition("?")[0] in ("/", "/index.html"):
                 self.reply(build_page(), "text/html")
             elif self.path == "/api/status":
-                self.reply_json({"engine": engine is not None, "opened": opened})
+                self.reply_json(
+                    {
+                        "engine": engine is not None,
+                        "compare": comparer is not None,
+                        "opened": opened,
+                    }
+                )
             else:
                 self.reply_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
 
         def do_POST(self) -> None:
             length = self.headers.get("Content-Length", "")
-            if self.path != "/api/extract" or engine is None:
+            tasks: dict[str, tuple[Callable[..., Any] | None, tuple[str, ...]]] = {
+                "/api/extract": (engine, ("text",)),
+                "/api/compare": (comparer, ("old", "new")),
+            }
+            run, names = tasks.get(self.path, (None, ()))
+            if run is None:
                 self.reply_json({"error": "No extractor is connected."}, HTTPStatus.NOT_FOUND)
             # A web page elsewhere cannot send this content type without permission.
             elif not self.is_local() or self.headers.get_content_type() != "application/json":
@@ -138,13 +183,14 @@ def make_handler(
                     {"error": "The contract is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE
                 )
             else:
-                self.extract(int(length))
+                self.work(run, names, int(length))
 
-        def extract(self, length: int) -> None:
-            assert engine is not None  # noqa: S101 - checked in do_POST
+        def work(self, run: Callable[..., Any], names: tuple[str, ...], length: int) -> None:
+            """Run the extractor or the comparison on the texts that were sent."""
             try:
-                text = json.loads(self.rfile.read(length))["text"]
-                if not isinstance(text, str):
+                body = json.loads(self.rfile.read(length))
+                texts = [body[name] for name in names]
+                if not all(isinstance(text, str) for text in texts):
                     raise TypeError
             except (ValueError, KeyError, TypeError):
                 self.reply_json(
@@ -153,7 +199,7 @@ def make_handler(
                 )
                 return
             try:
-                result = engine(text)
+                result = run(*texts)
                 self.reply_json(result.to_dict() if hasattr(result, "to_dict") else result)
             except Exception as error:
                 # The message may quote the contract, so only the type is passed on.
@@ -189,6 +235,7 @@ def main() -> int:
         print(f"Wrote {args.build}")
         return 0
     engine = load_engine(args.engine) if args.engine else core_engine() if args.live else None
+    comparer = core_comparer() if args.live else None
     opened = []
     if args.text:
         text = read_text(args.text)
@@ -204,7 +251,9 @@ def main() -> int:
         parser.error("--result needs --text")
     # Bound to this computer only: contracts are confidential.
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(opened, engine))
+        server = ThreadingHTTPServer(
+            ("127.0.0.1", args.port), make_handler(opened, engine, comparer)
+        )
     except OSError as error:
         raise SystemExit(
             f"Port {args.port} is not available ({error.strerror}). Try --port 0."

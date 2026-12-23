@@ -88,6 +88,22 @@ const url = "file://" + path.resolve(page_file);
     await page.click("[data-mode=sample]");
     assert.match(await page.innerText("#label"), /^Sample written by Claude/);
 
+    /* Changes between two versions, only where there are two. */
+    assert.ok(await page.locator("#tabs [data-to=changes]").isHidden());
+    await page.selectOption("#contract", "storefront-hosting");
+    await page.click("#tabs [data-to=changes]");
+    assert.match(await page.innerText("#changes"), /changes that claude made/i);
+    assert.match(await page.locator(".change", { hasText: "$800,000 to $600,000" }).innerText(), /Section 4\.2\(a\)/);
+    assert.ok(!/undefined|\bnull\b|\[object|NaN/.test(await page.innerText("#changes")));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    await shot("changes");
+    await page.locator("#changes .pick button", { hasText: "Same meaning" }).click();
+    assert.equal(await page.locator(".change:not([data-level=same])").count(), 0);
+    await page.locator("#changes .pick button", { hasText: "All" }).click();
+    await page.locator(".change", { hasText: "$800,000 to $600,000" }).getByRole("button").click();
+    assert.ok(await page.evaluate(() => { const box = document.getElementById("text").getBoundingClientRect(); return [...document.querySelectorAll("#paper p")].some((p) => { const r = p.getBoundingClientRect(); return p.textContent.includes("$800,000") && r.top < box.bottom && r.bottom > box.top; }); }));
+    await page.selectOption("#contract", "terpene-supply");
+
     /* A new event date moves the due date. */
     await page.click("#tabs [data-to=dates]");
     await page.locator("#events summary").click();

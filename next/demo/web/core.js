@@ -426,13 +426,39 @@
     };
   }
 
+  /* Join a comparison to both versions. As with facts, a change whose words do not match the text is refused. */
+  function loadChanges(oldText, newText, result) {
+    if (!result || !Array.isArray(result.changes)) throw new Error("This is not a comparison result: it has no list of changes.");
+    if (result.offset_unit !== undefined && result.offset_unit !== "codepoint") throw new Error("The positions in this comparison are not Unicode code points.");
+    const texts = { old: [oldText, toUnits(oldText)], new: [newText, toUnits(newText)] };
+    const changes = [], refused = [];
+    const side = (which, raw) => {
+      if (!raw || raw.start === null || raw.start === undefined) return raw && raw.clause ? { clause: raw.clause, words: null } : null;
+      const [text, units] = texts[which];
+      if (!Number.isInteger(raw.start) || !Number.isInteger(raw.end) || raw.start < 0 || raw.start > raw.end || raw.end > units.length) return undefined;
+      const from = units.at(raw.start), to = units.at(raw.end);
+      if (text.slice(from, to) !== raw.text) return undefined;
+      /* The words around the change, kept inside its clause. */
+      const c = raw.clause && Number.isInteger(raw.clause.start) && raw.clause.start >= 0 && raw.clause.end <= units.length ? raw.clause : null;
+      const left = Math.max(c ? units.at(c.start) : 0, from - 90), right = Math.max(to, Math.min(c ? units.at(c.end) : text.length, to + 90));
+      const before = text.slice(left, from).replace(/\s+/g, " "), after = text.slice(to, right).replace(/\s+/g, " ");
+      return { clause: raw.clause || null, from, to, words: clip(clean(raw.text), 600), before: (c && left > units.at(c.start) ? "…" : "") + before, after: after + (c && right < units.at(c.end) ? "…" : "") };
+    };
+    for (const raw of result.changes) {
+      const before = side("old", raw.old), after = side("new", raw.new);
+      if (before === undefined || after === undefined) { refused.push(raw); continue; }
+      changes.push({ kind: String(raw.kind), direction: raw.direction, summary: String(raw.summary || words(raw.kind)), before, after, level: raw.substantive === false ? "same" : raw.explained === false ? "check" : "change" });
+    }
+    return { changes, refused };
+  }
+
   function matches(fact, query) {
     if (!query) return true;
     const hay = [fact.text, titleOf(fact), kindName(fact.kind), showValue(fact.value), ...Object.values(fact.attributes)].join(" ").toLowerCase().replace(/\s+/g, " ");
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches };
+  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }

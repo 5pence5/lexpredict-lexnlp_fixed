@@ -12,7 +12,8 @@ Python 3.13 and nothing else, works offline, and listens only on your computer.
 **The three contracts open with sample facts that Claude, an AI model, wrote by
 reading them.** They are not extractor output and no lawyer has checked them. "Real
 output" switches to what the 3.0 extractors really found, mistakes included, and
-the Checks view lists the differences. So far that covers money and percentages.
+the Checks view lists the differences. So far that covers parties,
+duties, money, deadlines, defined terms, references and drafting problems.
 
 The explorer reads the 3.0 core's `extraction/1` format, so
 real results open the same way:
@@ -23,6 +24,9 @@ real results open the same way:
 | Run the 3.0 core on a contract | `python explorer.py --live --text contract.txt` |
 | Use another extractor | `python explorer.py --engine package.module:function` |
 | Make one page to send or open on a phone | `python explorer.py --build explorer.html` |
+
+With `--live`, the Changes view also compares a contract with a newer version of it
+that you choose. Both stay on your computer.
 
 "Open yours" in the page does the first of these without the command line. Files
 are read in the browser and stay on your computer.
@@ -36,6 +40,9 @@ are read in the browser and stay on your computer.
   from the day after the event. Business days skip weekends, not holidays.
 - **Facts:** search everything, by kind and confidence.
 - **Checks:** undefined terms, wrong cross-references and other drafting problems.
+- **Changes:** what differs between two versions, with the words before and after.
+  "Check this" marks wording that no rule could explain. The hosting agreement has
+  an example, whose newer version holds changes that Claude made for the demo.
 
 A fact is shown only if its quote matches the text at its position. Any other is
 left out and counted on screen. Kinds and links the explorer does not know still
@@ -46,7 +53,7 @@ appear, under "Other facts" and by their own name.
 - `web/`: the page. `core.js` holds the logic and `app.js` the screen.
 - `samples/`: the contracts and their sample facts. See `samples/README.md`.
 - `build_samples.py`: turns the sample facts into results.
-- `record_live.py`: runs the real extractors on the samples and keeps what they return.
+- `record_live.py`: runs the real extractors and the comparison on the samples and keeps what they return.
 - `SOURCES.md`: where the contracts come from.
 
 ## Tests

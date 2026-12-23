@@ -223,3 +223,18 @@ test("the values of the clause, terms, deadline and payment extractors are shown
   assert.equal(X.titleOf(get("reference.clause")), "Section 9");
   assert.equal(X.titleOf(get("finding.drafting")), "Section 9 is missing");
 });
+
+test("changes are joined to both versions, and one that does not match is refused", () => {
+  const before = "😀 Pay within 10 days of the invoice.", after = "😀 Pay within 5 days of the invoice. No refunds.";
+  const at = (text, words) => { const start = [...text.slice(0, text.indexOf(words))].length; return { start, end: start + [...words].length, text: words, clause: { label: "1", heading: null, start: 0, end: [...text].length } }; };
+  const none = { start: null, end: null, text: "", clause: null };
+  const { changes, refused } = X.loadChanges(before, after, { offset_unit: "codepoint", changes: [
+    { kind: "duration", summary: "Shorter", substantive: true, explained: true, old: at(before, "10 days"), new: at(after, "5 days") },
+    { kind: "other", summary: "Added", substantive: true, explained: false, old: none, new: at(after, "No refunds.") },
+    { kind: "renumbered", summary: "Same", substantive: false, explained: true, old: at(before, "Pay"), new: at(after, "Pay") },
+    { kind: "other", summary: "Wrong", substantive: true, explained: false, old: { ...at(before, "Pay"), text: "Owe" }, new: none }] });
+  assert.deepEqual(changes.map((c) => c.level), ["change", "check", "same"]);
+  assert.equal(changes[0].before.before + "|" + changes[0].before.words + "|" + changes[0].before.after, "😀 Pay within |10 days| of the invoice.");
+  assert.equal(changes[1].before, null);
+  assert.equal(refused.length, 1);
+});

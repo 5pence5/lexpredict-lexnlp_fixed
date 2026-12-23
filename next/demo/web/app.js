@@ -20,7 +20,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const samples = JSON.parse($("samples").textContent);
   const opened = [];
-  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, trail: [] };
+  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, level: "", trail: [] };
 
   const remember = (key, value) => { try { localStorage.setItem("explorer:" + key, value); } catch { /* private mode */ } };
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
@@ -55,6 +55,7 @@
     state.picked = null;
     state.trail = [];
     state.who = "";
+    state.level = "";
     state.query = ""; state.group = ""; state.floor = 0;
     state.events.clear();
     $("card").hidden = true;
@@ -476,7 +477,75 @@
     if (state.doc.run) $("checks").append(...drawComparison());
   }
 
-  function drawPanels() { drawDuties(); drawDates(); drawFacts(); drawChecks(); }
+  /* ---- Changes between two versions ---- */
+
+  const LEVELS = { change: "Changed", check: "Check this", same: "Same meaning" };
+
+  function changeRow(c) {
+    const label = (side) => (side && side.clause && (side.clause.label ? section(side.clause.label) : side.clause.heading)) || "";
+    const from = label(c.before), to = label(c.after);
+    const words = (side, tag, name) => side && side.words && h("p", {}, h("span", {}, name), side.before, h(tag, {}, side.words), side.after);
+    return h("article", { class: "change", "data-level": c.level },
+      h("em", {}, LEVELS[c.level]), " ", h("strong", {}, c.summary),
+      h("small", {}, from && to && from !== to ? `${from}, now ${to}` : from || to),
+      words(c.before, "del", "Before"), words(c.after, "ins", "After"),
+      c.before && c.before.words && h("button", { type: "button", onclick: () => { if (!wide.matches) view("text"); scrollToFact({ n: -1, from: c.before.from }); } }, "See it in the contract"));
+  }
+
+  function drawChanges() {
+    const { entry } = state.doc, data = entry.compare;
+    const tab = document.querySelector("#tabs [data-to=changes]");
+    tab.hidden = !data && !state.comparer;
+    if (tab.hidden && document.body.dataset.view === "changes") view("text");
+    const choose = state.comparer && h("form", { onsubmit: (e) => e.preventDefault() },
+      h("label", { for: "newer" }, data ? "Compare with another version (.txt)" : "Choose a newer version of this contract (.txt)"),
+      h("input", { type: "file", id: "newer", accept: ".txt,text/plain", onchange: (e) => compareWith(entry, e.currentTarget.files[0]) }),
+      h("p", { id: "newer-error", role: "alert" }));
+    if (!data) { fill($("changes"), h("h2", {}, "Compare two versions"), h("p", { class: "soft" }, "Both versions stay on this computer."), choose); return; }
+    const { changes, refused } = X.loadChanges(entry.text, data.text, data.result);
+    const { run } = data.result;
+    const box = h("div");
+    const list = () => pages(box, changes.filter((c) => !state.level || c.level === state.level), changeRow);
+    const some = (level) => changes.filter((c) => c.level === level).length;
+    fill($("changes"),
+      h("h2", {}, changes.length ? `${count(changes.length, "difference")} in the newer version` : "No differences found"),
+      data.about ? h("p", {}, data.about) : data.name ? h("p", {}, `Compared with ${data.name}.`) : null,
+      h("p", { class: "soft" }, run ? `This list is real output from the 3.0 comparison, run ${run.date} and not corrected. ` : "", "“Check this” means the words differ and no rule knows what that means. A change can be missed, so this does not replace reading both versions.", refused.length ? ` ${count(refused.length, "change")} left out because the words do not match the text.` : ""),
+      changes.length ? h("div", { class: "pick", role: "group", "aria-label": "Which differences to show" }, [["", "All"], ...Object.entries(LEVELS).filter(([id]) => some(id)).map(([id, name]) => [id, `${name} ${some(id)}`])].map(([id, name]) => h("button", {
+        type: "button", "aria-pressed": String(state.level === id),
+        onclick: (e) => { state.level = id; for (const b of e.currentTarget.parentNode.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); list(); },
+      }, name))) : null,
+      box, choose);
+    list();
+  }
+
+  /* Bytes, not file.text(): that would drop a byte order mark and move every position. */
+  async function readText(file) {
+    const bytes = await file.arrayBuffer();
+    try { return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Error("The contract is not a UTF-8 text file."); }
+  }
+
+  async function send(path, body) {
+    const reply = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => { throw new Error("The extractor could not be reached."); });
+    const result = await reply.json();
+    if (!reply.ok) throw new Error(result.error || "The extractor failed.");
+    return result;
+  }
+
+  async function compareWith(entry, file) {
+    if (!file) return;
+    $("newer-error").textContent = "Comparing…";
+    try {
+      const text = await readText(file);
+      const result = await send("api/compare", { old: entry.text, new: text });
+      X.loadChanges(entry.text, text, result);
+      entry.compare = { text, result, name: file.name };
+      state.level = "";
+      if (state.doc.entry === entry) drawChanges();
+    } catch (error) { if ($("newer-error")) $("newer-error").textContent = error.message; }
+  }
+
+  function drawPanels() { drawDuties(); drawDates(); drawFacts(); drawChecks(); drawChanges(); }
 
   function view(name) {
     document.body.dataset.view = name;
@@ -508,17 +577,10 @@
     if (!textFile) return fail("Choose the contract's text file.");
     if (!resultFile && !state.engine) return fail("Choose the extraction result as well.");
     try {
-      /* Bytes, not file.text(): that would drop a byte order mark and move every position. */
-      const bytes = await textFile.arrayBuffer();
-      let text;
-      try { text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Error("The contract is not a UTF-8 text file."); }
+      const text = await readText(textFile);
       let result;
       if (resultFile) result = JSON.parse(await resultFile.text());
-      else {
-        const reply = await fetch("api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).catch(() => { throw new Error("The extractor could not be reached."); });
-        result = await reply.json();
-        if (!reply.ok) throw new Error(result.error || "The extractor failed.");
-      }
+      else result = await send("api/extract", { text });
       const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.txt$/i, ""), text, result };
       const doc = X.load(text, result);
       if (result.extractions.length && !doc.facts.length) throw new Error("None of the facts match this text. Check that the two files belong together.");
@@ -586,6 +648,8 @@
   if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
     fetch("api/status").then((r) => r.json()).catch(() => ({ /* a plain file server */ })).then((s) => {
       state.engine = Boolean(s.engine);
+      state.comparer = Boolean(s.compare);
+      drawChanges();
       $("own-engine").hidden = !state.engine;
       try {
         for (const entry of s.opened || []) add(entry);
