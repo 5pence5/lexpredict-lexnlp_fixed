@@ -593,15 +593,16 @@ def test_letters_stored_out_of_order() -> None:
     assert read_pdf(pdf(page)).text.strip() == "NAME"
 
 
-def test_high_mark_of_a_footnote() -> None:
+@pytest.mark.parametrize("size", [6, 6.8])
+def test_high_mark_of_a_footnote(size: float) -> None:
     page = text(
         72, 90, "1.1 The Buyer pays the price in full on the first day of every month.", size=12
     )
     page += text(108, 110, "(a) any person who visits the school;", size=12)
-    page += text(72, 696, "7", size=6) + text(
+    page += text(72, 696, "7", size=size) + text(
         78, 700, "Income under the agreement is meant.", size=8.5
     )
-    page += text(72, 716, "8", size=6) + text(78, 720, "Funding bodies may differ.", size=8.5)
+    page += text(72, 716, "8", size=size) + text(78, 720, "Funding bodies may differ.", size=8.5)
     doc = read_pdf(pdf(page))
     notes = [b.label.text for b in doc.blocks if b.kind == "footnote" and b.label]
     assert notes == ["7", "8"]

@@ -204,9 +204,9 @@ def _region(things: list[_Thing], edges: _Edges) -> Region:
 
 def _mark_raised(line: Line) -> None:
     size = max(w.size for w in line.words)
-    base = middle([w.base for w in line.words if w.size > 0.8 * size])
+    base = middle([w.base for w in line.words if w.size >= 0.82 * size])
     for word in line.words:
-        word.raised = word.size < 0.8 * size and base - word.base > 0.15 * size
+        word.raised = word.size < 0.82 * size and base - word.base > 0.15 * size
 
 
 def _set_leading(lines: list[Line]) -> None:
