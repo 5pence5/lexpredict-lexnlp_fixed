@@ -106,8 +106,6 @@ From the command line:
 
 By default all of a document is read, in several requests if needed. Answers from different parts are then put side by side and asked about again. `read="relevant"` reads only the passages that share most words with the question. It is much quicker, but then "not found" proves little, and the status says so. `max_requests` refuses a document that would take more first requests than you want.
 
-@@RESULTS@@
-
 ## What it does not do
 
 - A checked quote is not proof that the answer is right. The model may have missed a better clause, and the second look can be wrong.
