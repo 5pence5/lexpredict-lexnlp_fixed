@@ -199,21 +199,27 @@ def _documents(text: str, found: Iterable[Found]) -> tuple[frozenset[str], froze
 _LIMIT = re.compile(
     r"\b(?P<how>for\s+(?:the\s+)?purposes?\s+of|(?:as|when)\s+used\s+in|used\s+in|in)\s+"
     r"(?:(?P<this>this)\s+)?"
-    r"(?:sub-?)?(?P<word>section|clause|article|paragraph|schedule|exhibit|annex|appendix|part)\b"
-    r"(?:\s+(?P<label>\d+(?:\.\d+)*(?:\([a-z0-9]+\))*))?(?(this)|(?<=[\d)]))",
+    r"(?P<sub>sub-?)?(?P<word>section|clause|article|paragraph|schedule|exhibit|annex|appendix|part)\b"
+    r"(?:\s+(?P<mark>\([a-z0-9]{1,5}\)))?(?:\s+(?P<label>\d+(?:\.\d+)*(?:\([a-z0-9]+\))*))?(?(this)|(?<=[\d)]))",
     re.IGNORECASE,
 )
 
 
 _NO_LIMIT = re.compile(
-    r"[^.:;]{0,12}\b(?:and|or)\s+(?:elsewhere|throughout|otherwise)\b", re.IGNORECASE
+    r"[^.:;]{0,12}\b(?:and|or)\s+(?:elsewhere|throughout|otherwise)\b"
+    r"|[^.:;\"“]{0,60}\b(?:in|to|of|throughout|and)\s+this\s+(?:agreement|contract|deed|lease|licen[cs]e)\b",
+    re.IGNORECASE,
 )
+# "For the purposes of clause 5, "Storm" means", and not "Section 11 of the Act"
+_THEN_TERM = re.compile(r"\s*,?\s*(?:the\s+)?(?:(?:words?|terms?|expressions?)\s+)?[\"“‘']")
 
 
 def _limit(text: str, start: int, end: int, *, opening: bool) -> re.Match[str] | None:
     """Find "for the purposes of this Section". A mere "in this Section" must open the sentence."""
     for m in _LIMIT.finditer(text, start, end):
-        if m["this"] is None and not m["how"].lower().startswith("for"):
+        if m["this"] is None and not (
+            m["how"].lower().startswith("for") and _THEN_TERM.match(text, m.end())
+        ):
             continue  # "as used in Section 5" may be a pointer to that section
         if _NO_LIMIT.match(text, m.end()):
             continue
@@ -284,6 +290,11 @@ class _Scopes:
                 return typed
             if word == "part" or not label:
                 return None
+        marked = [c for c in chain if c.marks]
+        if m["mark"]:  # "this paragraph (c)"
+            marked = [c for c in marked if c.marks[-1] == m["mark"].strip("()")]
+        if marked and (m["mark"] or (m["sub"] and not label)):
+            return marked[0].id
         numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
         if label:
             head = number(label.split("(")[0])

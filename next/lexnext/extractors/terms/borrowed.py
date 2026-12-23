@@ -17,9 +17,10 @@ from .model import Range
 _G = r"[\s\xa0]+"
 _WORD = r"[A-Z][\w’'&./-]*(?<![.’'])"
 _NAME = (
-    rf"(?:(?:19|20)\d\d{_G})?{_WORD}"
+    rf"(?:(?:Rule|Regulation){_G}\d[\w.-]*\w"
+    rf"|(?:(?:19|20)\d\d{_G})?{_WORD}"
     rf"(?:,?{_G}(?:(?:of|and|for|the|on|in|to|&){_G}){{0,2}}{_WORD}){{0,9}}(?:{_G}(?:19|20)\d\d)?"
-    rf"(?:{_G}(?:[a-z]+{_G})?(?:agreement|lease|deed|contract|mortgage|licen[cs]e)\b)?"
+    rf"(?:{_G}(?:[a-z]+{_G})?(?:agreement|lease|deed|contract|mortgage|licen[cs]e)\b)?)"
 )
 # "Section 1.1 of the", "the recitals to that certain"
 _PLACE = (
@@ -32,13 +33,23 @@ _FROM = re.compile(
     rf"{_PLACE}{_WHICH}[\"“]?(?P<name>{_NAME})"
 )
 _MEANING = re.compile(
-    r"\b(?:defined|definitions?|meanings?|assigned|ascribed|given|attributed)\b", re.IGNORECASE
+    r"\b(?:defined(?!\s+as\b)|definitions?|meanings?|assigned|ascribed|given|attributed)\b",
+    re.IGNORECASE,
 )
 _SELF = re.compile(
-    r"(?:Section|Article|Clause|Paragraph|Part|Schedule|Exhibit|Annex|Appendix|Recital|Preamble"
+    r"[IVX]+$|(?:Section|Article|Clause|Paragraph|Part|Schedule|Exhibit|Annex|Appendix|Recital|Preamble"
     r"|Definitions?|Attachment|Addendum|Condition|Background|Introduction)s?\b(?!.*\b(?:Agreement"
     r"|Deed|Contract|Lease)\b)",
     re.IGNORECASE | re.DOTALL,
+)
+# "instructions issued by the Commission" names who wrote it, not the document
+_ISSUED = re.compile(
+    rf"\b(?:promulgated|issued|adopted|published|made|prepared|given|provided|delivered|established)"
+    rf"(?:{_G}by[^.;]{{1,60}})?{_G}$",
+    re.IGNORECASE,
+)
+_TRADE = re.compile(
+    r"\b(?:EXW|Ex[ -]Works|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DAT|DDP|DDU)\b", re.I
 )
 _ASIDE = re.compile(
     rf"(?<=[\s\xa0(\[,])(?:as{_G}(?:such{_G}(?:terms?|phrase|expression){_G}(?:is|are){_G})?"
@@ -73,6 +84,8 @@ def source_in(text: str, start: int, end: int, own: frozenset[str]) -> Source | 
         name = " ".join(m["name"].split())
         if " " not in name and re.match(r"(?:such|any|each)\b", m["which"] or "", re.I):
             continue  # "as defined in such Phase"
+        if m[0][:2] in {"by", "un"} and _ISSUED.search(text, max(start, m.start() - 80), m.start()):
+            continue
         if name.lower() in own or _SELF.match(name) or not _MEANING.search(text, start, m.start()):
             continue
         return Source(*m.span("name"), name)
@@ -93,6 +106,9 @@ def asides(text: str, own: frozenset[str]) -> list[tuple[Range, Source, int]]:
         stop = min(len(text), m.end() + 160)
         close = re.compile(r"[);\n]|\.\s").search(text, m.end(), stop)
         found = source_in(text, m.end() - 7, close.start() if close else stop, own)
+        if found and found.name.lower().startswith("incoterms"):
+            trade = _TRADE.search(text, start, end)  # "by Airspan CIP (as defined in ...)"
+            start, end = trade.span() if trade else (start, start)
         if found is not None and start < end:
             out.append(((start, end), found, close.start() if close else found.end))
     return out
