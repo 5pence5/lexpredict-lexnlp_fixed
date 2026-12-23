@@ -702,3 +702,26 @@ def test_minister_named_only_in_the_definitions():
         "Customer",
         "Secretary of State for Transport",
     ]
+
+
+def test_minister_and_licensee_named_in_model_clauses():
+    text = (
+        "“the Licensee” means the person to whom this licence is granted;\n\n"
+        "“the Minister” means the Secretary of State for Trade and Industry;\n\n"
+        "The Licensee shall pay. The Licensee shall keep records. The Licensee must report. "
+        "The Minister may revoke this licence. The Minister may inspect. The Minister shall reply."
+    )
+    parties = extract_parties(text).parties
+    assert [(p.name, p.role) for p in parties] == [
+        (None, "Licensee"),
+        ("Secretary of State for Trade and Industry", "Minister"),
+    ]
+
+
+def test_security_form_with_roles_only():
+    text = (
+        "SECURITY AGREEMENT\n\nFor value received, the Debtor grants to Secured Party a security "
+        "interest. Debtor shall insure. Debtor must pay. Debtor will report. Secured Party may "
+        "inspect. Secured Party may sell. Secured Party shall give notice."
+    )
+    assert [p.role for p in extract_parties(text).parties] == ["Debtor", "Secured Party"]

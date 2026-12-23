@@ -277,6 +277,12 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         and (field := _MINISTRY.match(text, span[1], limit))
     ):
         return span[0], field.end()
+    if (
+        span
+        and text[span[0] : span[1]].endswith(" AS")
+        and re.match(r"\s+(?:REGARDS|FOLLOWS|TO|THE|AN?)\b", text[span[1] : span[1] + 12])
+    ):
+        return span[0], span[1] - 3  # "... IN IRELAND AS REGARDS THE GATEWAY"
     if span and not end and has_form(text[slice(*span)]):
         office = re.compile(r"(?i)(?:\w+\s){0,3}?(?:department|ministry)\sof\s.*?(?=\sand\s)")
         if two := office.match(text, *span):

@@ -141,6 +141,15 @@ def _with_bodies(text: str, drafts: list[Draft]) -> list[Draft]:
     return drafts
 
 
+def _without_bare_roles(drafts: list[Draft]) -> list[Draft]:
+    """Drop a reading that has only roles for names: "by and between Bank and Borrower"."""
+    bare = all(
+        d.name and (only_role(d.name) or _MINISTER.match(d.name)) and not has_form(d.name)
+        for d in drafts
+    )
+    return [] if bare else drafts
+
+
 def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     """Return one record for each party to the contract in ``text``.
 
@@ -153,11 +162,7 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     if _NO_CONTRACT.search(text, 0, 700):
         return PartyResult(())
     drafts = tidy(text, _merge(read_introduction(text)))
-    if drafts and all(
-        d.name and (only_role(d.name) or _MINISTER.match(d.name)) and not has_form(d.name)
-        for d in drafts
-    ):
-        drafts = []  # "by and between Bank and Borrower", named above
+    drafts = _without_bare_roles(drafts)
     drafts = _with_bodies(text, drafts)
     if len(drafts) < 2:
         # Of two readings, keep the one that finds more, and add what only the other has.
@@ -169,6 +174,7 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
                 if other.name and not any(d.name and _alike(d.name, other.name) for d in drafts):
                     drafts.append(other)
     drafts = tidy(text, drafts)
+    drafts = _without_bare_roles(drafts)
     add_shared_labels(text, drafts)
     if len(drafts) < 2:
         signed = parties_from_signatures(text)

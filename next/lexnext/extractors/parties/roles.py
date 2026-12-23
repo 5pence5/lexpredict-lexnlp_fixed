@@ -127,6 +127,9 @@ for _word in [
     "registered provider",
     "bidder",
     "relator",
+    "secured party",
+    "defendant",
+    "minister",
     "discloser",
     "disclosing party",
     "receiving party",
@@ -166,6 +169,7 @@ def only_role(name: str) -> bool:
             or first[0].lower()
             in {
                 "administrative",
+                "secured",
                 "collateral",
                 "syndication",
                 "documentation",

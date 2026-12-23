@@ -19,7 +19,7 @@ from .roles import is_role, only_role
 
 _BODY = re.compile(
     r"(?i)\b(?:office|england|scotland|wales|ministers|governments?|commissioners?|treasury|"
-    r"services?|administration|secretary\s+of\s+state|inspectorate|executive|union|"
+    r"services?|administration|secretary\s+of\s+state|inspectorate|executive|unions?|"
     r"chancellor|police|nhs|regulator|survey|corps|bureau)\b"
 )
 _BETWEEN = re.compile(

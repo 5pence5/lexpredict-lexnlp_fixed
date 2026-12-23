@@ -84,6 +84,11 @@ def _ends_with(name: str, other: str) -> bool:
     return len(name) > len(other) and name.lower().endswith(" " + other.lower())
 
 
+def _is_two(name: str, names: list[str]) -> bool:
+    """Tell whether a name is two others, read across the columns of a signature page."""
+    return any(name.lower() == f"{a} {b}".lower() for a in names for b in names if a != b)
+
+
 def _incorporated(name: str) -> bool:
     return bool(re.search(r"(?i)\b(?:inc(?:orporated)?|corp(?:oration)?|co(?:mpany)?)\.?$", name))
 
@@ -119,4 +124,5 @@ def tidy(text: str, drafts: list[Draft]) -> list[Draft]:
         d
         for d in out
         if not (d.name and _TITLED.search(d.name) and any(_ends_with(d.name, n) for n in names))
+        and not (d.source == "signature" and _is_two(d.name or "", names))
     ]
