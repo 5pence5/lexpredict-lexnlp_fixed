@@ -6,6 +6,7 @@ from importlib import resources
 
 import pytest
 from lexscore import datasets
+from lexscore.cli import scored
 from lexscore.datasets import (
     accepted_values,
     canonical,
@@ -67,10 +68,10 @@ def test_partial_dates_are_not_full(text):
 
 
 def test_values_are_compared_as_numbers():
-    assert canonical("USD 1500.00") == "USD 1500"
-    assert canonical("2.50") == "2.5"
-    assert canonical("100") == "100"
-    assert canonical("2020-01-10") == "2020-01-10"
+    assert canonical("USD 1500.00", "money") == "USD 1500"
+    assert canonical("2.50", "money") == "2.5"
+    assert canonical("100", "money") == "100"
+    assert canonical("2020-01-10", "money") == "2020-01-10"
 
 
 def test_month_and_year_lengths():
@@ -114,6 +115,25 @@ def test_types_labelled_in_part_are_scored_on_finds_only(tmp_path):
     assert not tasks["mine-money-en"].exhaustive
     assert tasks["mine-money-en"].headline == "exact_recall"
     assert tasks["mine-date-en"].exhaustive
+
+
+def test_clause_numbers_keep_their_trailing_zero():
+    assert accepted_values("clause", "4 > 4.10") == ("4 > 4.10",)
+    assert canonical("4 > 4.10", "clause") == "4 > 4.10"
+
+
+def test_a_long_region_is_scored_on_its_lines(tmp_path):
+    text = "Contents\nPayment 1\n\nTerm 2\nThis agreement"
+    end = text.index("\nThis")
+    path = tmp_path / "mine.jsonl"
+    row = label(text=text, types=["contents"], spans=[{"start": 0, "end": end, "type": "contents"}])
+    del row["sha256"]
+    path.write_text(json.dumps(row), encoding="utf-8")
+    task = label_tasks(path)["mine-contents-en"]
+    document = next(task.load())
+    assert len(document.answers) == 3
+    [counts] = scored(task, [document], {"predictions": [[[9, len(text), None]]]})
+    assert (counts["gold"], counts["predicted"], counts["overlap"]) == (3, 3, 2)
 
 
 def test_label_file_with_altered_text_is_refused(tmp_path):

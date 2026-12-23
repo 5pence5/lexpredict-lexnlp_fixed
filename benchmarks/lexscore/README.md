@@ -96,6 +96,8 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 | `percent` | `2.5` |
 | `ratio` | `3:1` |
 | `distance` | `10 mile` |
+| `clause` | path of numbers, `4 > 4.2 > (a)`; the span is the number and heading |
+| `contents`, `signature`, `schedule` | none; the span is the whole region and is scored line by line |
 | `party`, `company`, `court`, `law`, `citation`, `definition` | optional |
 
 ## Add a tool

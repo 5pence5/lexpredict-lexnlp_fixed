@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 
-from .scoring import LOOSE_EDGES, WHITESPACE, Answer, Document
+from .scoring import LOOSE_EDGES, WHITESPACE, Answer, Document, lines_of
 
 _HF = "https://huggingface.co/datasets"
 _SENTENCES = f"{_HF}/rcds/MultiLegalSBD/resolve/990afcdbdacf55f5d39a3ff8ff3a497d5445d5a5/data"
@@ -411,6 +411,8 @@ class Task:
     exact_labels: bool = True
     #: True until a person has checked the labels: scores are agreement, not accuracy.
     ai_labels: bool = False
+    #: True for long regions, which are scored on the lines they cover.
+    by_line: bool = False
 
 
 _SBD = "MultiLegalSBD, CC BY 4.0"
@@ -487,6 +489,10 @@ TASKS: dict[str, Task] = {
 # --- Labels supplied as a file ------------------------------------------------
 
 
+#: Label types that cover many lines, such as a whole table of contents.
+REGIONS = {"contents", "signature", "schedule"}
+
+
 def accepted_values(kind: str, value: str | None) -> tuple[str, ...]:
     """Turn a labelled value into the values a tool may return for it."""
     if value is None:
@@ -494,11 +500,13 @@ def accepted_values(kind: str, value: str | None) -> tuple[str, ...]:
     if kind == "duration":
         match = re.fullmatch(r"(\d+) (day|week|month|quarter|year)", value)
         return duration_values(int(match[1]), match[2]) if match else (value,)
-    return (canonical(value),)
+    return (canonical(value, kind),)
 
 
-def canonical(value: str) -> str:
+def canonical(value: str, kind: str) -> str:
     """Write numbers inside a value one way: ``USD 1500.00`` becomes ``USD 1500``."""
+    if kind == "clause":  # Clause 4.10 is not clause 4.1.
+        return value
     return re.sub(r"(\d+)\.(\d*?)0*(?!\d)", lambda m: f"{m[1]}.{m[2]}" if m[2] else m[1], value)
 
 
@@ -514,6 +522,7 @@ def label_tasks(path: Path) -> dict[str, Task]:
         documents: list[Document] = []
         ai_labels = False
         exhaustive = True
+        by_line = kind in REGIONS
         for row in rows:
             if row["language"] != language or kind not in row["types"]:
                 continue
@@ -524,9 +533,10 @@ def label_tasks(path: Path) -> dict[str, Task]:
                 raise ValueError(f"{row['id']}: this is not the text that was labelled")
             spans = [s for s in row["spans"] if s["type"] == kind]
             answers = [
-                Answer(((s["start"], s["end"]),), accepted_values(kind, s.get("value")))
+                Answer((span,), accepted_values(kind, s.get("value")))
                 for s in spans
                 if not s.get("ignore")
+                for span in (lines_of(text, (s["start"], s["end"])) if by_line else [(s["start"], s["end"])])
             ]
             ignore = [(s["start"], s["end"]) for s in spans if s.get("ignore")]
             group = row.get("group", row["id"])
@@ -538,8 +548,10 @@ def label_tasks(path: Path) -> dict[str, Task]:
             language,
             lambda documents=documents: iter(documents),
             exhaustive,
-            "exact_f1" if exhaustive else "exact_recall",
+            ("overlap" if by_line else "exact") + ("_f1" if exhaustive else "_recall"),
             Path(path).name,
+            "Each line counts as one answer." if by_line else "",
             ai_labels=ai_labels,
+            by_line=by_line,
         )
     return tasks

@@ -14,7 +14,18 @@ from pathlib import Path
 from . import __version__
 from .datasets import TASKS, Task, label_tasks
 from .runner import ToolError, adapter_names, run
-from .scoring import METRICS, Document, Prediction, by_group, difference, interval, score_document, total, trim
+from .scoring import (
+    METRICS,
+    Document,
+    Prediction,
+    by_group,
+    difference,
+    interval,
+    lines_of,
+    score_document,
+    total,
+    trim,
+)
 
 
 def tasks_from(arguments: argparse.Namespace) -> dict[str, Task]:
@@ -61,9 +72,16 @@ def load(path: Path) -> dict:
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+def predictions_for(task: Task, document: Document, found: list) -> list[Prediction]:
+    predictions = [Prediction(*p) for p in found]
+    if not task.by_line:
+        return predictions
+    return [Prediction(*line, p.value) for p in predictions for line in lines_of(document.text, (p.start, p.end))]
+
+
 def scored(task: Task, documents: list[Document], saved: dict) -> list[dict[str, int]]:
     return [
-        score_document(d, (Prediction(*p) for p in found), task.edges)
+        score_document(d, predictions_for(task, d, found), task.edges)
         for d, found in zip(documents, saved["predictions"], strict=True)
     ]
 
@@ -174,6 +192,7 @@ HEADLINES = {
     "exact_f1": "exact F1",
     "overlap_f1": "overlap F1",
     "exact_recall": "exact finds",
+    "overlap_recall": "overlap finds",
     "value_accuracy": "right value",
 }
 
@@ -264,14 +283,19 @@ def command_misses(arguments: argparse.Namespace) -> None:
     lines = []
     for document, found in zip(documents, saved["predictions"], strict=True):
         text = document.text
-        spans = {s: p[2] for p in found if (s := trim(text, (p[0], p[1]), task.edges))}
+        spans = {
+            s: p.value
+            for p in predictions_for(task, document, found)
+            if (s := trim(text, (p.start, p.end), task.edges))
+        }
         matched = set()
         for answer in document.answers:
             gold = {s for span in answer.spans if (s := trim(text, span, task.edges))}
             touching = [s for s in spans if any(s[0] < g[1] and g[0] < s[1] for g in gold)]
             matched.update(touching)
             right_value = not answer.values or any(spans[s] in answer.values for s in touching)
-            right = right_value if task.headline == "value_accuracy" else bool(gold & spans.keys()) and right_value
+            hit = bool(touching) if task.by_line else bool(gold & spans.keys())
+            right = right_value if task.headline == "value_accuracy" else hit and right_value
             if gold and not right:
                 got = [(text[a:b], spans[a, b]) for a, b in touching]
                 lines.append(

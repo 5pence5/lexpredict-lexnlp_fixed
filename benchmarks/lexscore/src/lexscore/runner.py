@@ -81,7 +81,7 @@ def _start(command: Sequence[str], environment: dict[str, str], timeout: float) 
 
 
 def _work(
-    command: Sequence[str], environment: dict[str, str], documents: Sequence[Document], timeout: float
+    command: Sequence[str], environment: dict[str, str], documents: Sequence[Document], timeout: float, kind: str
 ) -> list[Result]:
     results = []
     tool: _Tool | None = None
@@ -101,7 +101,7 @@ def _work(
                 tool = None
             reply = reply or {}
             predictions = [
-                Prediction(start, end, None if value is None else canonical(value))
+                Prediction(start, end, None if value is None else canonical(value, kind))
                 for start, end, value in reply.get("spans", [])
             ]
             results.append(Result(document.id, predictions, reply.get("seconds", timeout), error))
@@ -137,6 +137,8 @@ def run(
     order = sorted(range(len(documents)), key=lambda i: -len(documents[i].text))
     shards = [order[i::workers] for i in range(workers) if order[i::workers]]
     with ThreadPoolExecutor(max_workers=max(1, len(shards))) as pool:
-        done = pool.map(lambda shard: _work(command, environment, [documents[i] for i in shard], timeout), shards)
+        done = pool.map(
+            lambda shard: _work(command, environment, [documents[i] for i in shard], timeout, capability), shards
+        )
         results = {i: r for shard, part in zip(shards, done, strict=True) for i, r in zip(shard, part, strict=True)}
     return [results[i] for i in range(len(documents))]

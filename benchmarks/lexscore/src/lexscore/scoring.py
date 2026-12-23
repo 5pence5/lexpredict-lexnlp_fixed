@@ -58,6 +58,19 @@ def trim(text: str, span: Span, edges: str) -> Span | None:
     return (start, end) if start < end else None
 
 
+def lines_of(text: str, span: Span) -> list[Span]:
+    """Cut a long span into the lines it covers."""
+    start, end = max(0, span[0]), min(len(text), span[1])
+    lines = []
+    while start < end:
+        stop = text.find("\n", start, end)
+        stop = end if stop < 0 else stop
+        if stop > start:
+            lines.append((start, stop))
+        start = stop + 1
+    return lines
+
+
 def _shared(a: Span, b: Span) -> int:
     return min(a[1], b[1]) - max(a[0], b[0])
 
