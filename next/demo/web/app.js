@@ -26,9 +26,17 @@
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
   const count = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
   const score = (fact) => (typeof fact.confidence === "number" ? Math.round(fact.confidence * 100) + "%" : null);
-  const place = (fact) => (fact.clause ? `Section ${fact.clause.attributes.number}`.replace(/^Section (?=[A-Z][a-z])/, "") : "Opening paragraphs");
+  const place = (fact) => {
+    const { clause } = fact;
+    if (!clause) return !state.doc.clauses.length ? "" : state.doc.clauses[0].from > fact.from ? "Opening paragraphs" : "Outside the numbered sections";
+    const { number } = clause.attributes;
+    return number ? (/^[A-Z][a-z]/.test(number) ? String(number) : `Section ${number}`) : X.titleOf(clause);
+  };
+  const dots = (...parts) => parts.filter(Boolean).join(" · ");
+  const depthOf = (clause) => Math.min(6, Math.max(1, Math.trunc(Number(clause && clause.attributes.depth)) || 1));
+  const factsOf = (mark) => mark.dataset.ids.split(" ").map((n) => state.doc.facts[n]);
   const longDate = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-  const shown = (fact) => fact.kind !== "clause" && !state.off.has(fact.group);
+  const shown = (fact) => !X.isClause(fact) && !state.off.has(fact.group);
   const linked = (fact, kind) => fact.out.filter((l) => l.kind === kind).map((l) => l.fact);
 
   /* ---- Loading ---- */
@@ -42,22 +50,25 @@
     state.picked = null;
     state.trail = [];
     state.who = "";
+    state.query = ""; state.group = ""; state.floor = 0;
     state.events.clear();
     $("card").hidden = true;
     document.body.classList.remove("picked");
+    $("panel").inert = false;
+    $("tabs").inert = false;
     $("contract").value = entry.key;
     $("summary").textContent = doc.sample ? doc.sample.summary : "";
-    const real = doc.facts.length - doc.clauses.length;
+    const real = doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f)).length;
     const verdict = doc.refused.length
       ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
       : `All ${doc.facts.length} quotes match the text exactly. `;
-    fill($("label"), doc.sample ? h("b", {}, "Hand-made sample, not real output") : `${count(real, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null);
+    fill($("label"), doc.sample ? h("b", {}, "Hand-made sample, not real output") : `${count(real, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
     fill($("origin"), doc.sample ? "A person wrote these facts by hand and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
-    doc.issues.length ? `${count(doc.issues.length, "extractor problem")} reported. ` : "",
+    doc.issues.map((i) => `Problem in ${i.extractor_id || "the engine"}: ${i.message || i.code}. `),
     doc.sample ? `Source: ${doc.sample.source}, from the CUAD dataset (CC BY 4.0).` : "");
     $("jump").replaceChildren(h("option", { value: "" }, doc.clauses.length ? "Go to section…" : "No sections found"),
-      ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(Math.max(0, (c.attributes.depth || 1) - 1)) + X.titleOf(c))));
+      ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(depthOf(c) - 1) + X.titleOf(c))));
     drawChips(); drawPaper(); drawStrip(); drawPanels();
     $("text").scrollTop = 0;
     remember("contract", entry.key);
@@ -71,7 +82,7 @@
 
   function drawChips() {
     const totals = new Map();
-    for (const f of state.doc.facts) if (f.kind !== "clause" && !X.isMention(f)) totals.set(f.group, (totals.get(f.group) || 0) + 1);
+    for (const f of state.doc.facts) if (!X.isClause(f) && !X.isMention(f)) totals.set(f.group, (totals.get(f.group) || 0) + 1);
     $("chips").replaceChildren(...X.GROUPS.filter((g) => totals.has(g.id)).map((g) => h("button", {
       type: "button", "data-g": g.id, "aria-pressed": String(!state.off.has(g.id)),
       onclick: (e) => {
@@ -91,7 +102,7 @@
   function markFor(part, ends) {
     const facts = part.facts.filter(shown);
     const text = state.doc.text.slice(part.from, part.to);
-    const bold = part.facts.some((f) => f.kind === "clause");
+    const bold = state.doc.headings && part.facts.some(X.isClause);
     if (!facts.length) return bold ? h("b", {}, text) : text;
     const classes = new Set();
     let fill = null;
@@ -104,7 +115,7 @@
     }
     if (classes.has("wave")) classes.delete("line");
     const best = facts[0];
-    const mark = h("mark", { class: [...classes].join(" "), "data-g": (fill || best).group, "data-ids": facts.map((f) => f.id).join(" ") }, bold ? h("b", {}, text) : text);
+    const mark = h("mark", { class: [...classes].join(" "), "data-g": (fill || best).group, "data-ids": facts.map((f) => f.n).join(" ") }, bold ? h("b", {}, text) : text);
     /* One tab stop per fact, on its first piece. Repeated names are reachable from the fact they belong to. */
     const first = facts.find((f) => f.from === part.from && !X.isMention(f));
     if (first) { mark.tabIndex = 0; mark.setAttribute("role", "button"); mark.setAttribute("aria-label", `${X.kindName(first.kind)}: ${X.titleOf(first)}. ${X.clean(text)}`); }
@@ -119,24 +130,21 @@
   function drawPaper() {
     const { doc } = state;
     const ends = new Map();
-    for (const f of doc.facts) ends.set(f.to, [...(ends.get(f.to) || []), f]);
-    const starts = doc.clauses;
-    let depth = 1, c = 0, cursor = 0;
-    const pieces = X.paragraphs(doc.text).map((p) => {
-      while (c < starts.length && starts[c].from < p.from) { depth = starts[c].attributes.depth || 1; c += 1; }
-      let own = depth;
-      if (c < starts.length && starts[c].from < p.to && !doc.text.slice(p.from, starts[c].from).trim()) own = starts[c].attributes.depth || 1;
-      while (cursor < doc.facts.length && doc.facts[cursor].from < p.from) cursor += 1;
-      const parts = X.segments(doc.facts, p.from, p.to);
-      return h("p", { class: p.page && "page", "data-d": String(Math.min(3, own)) }, parts.map((part) => markFor(part, ends)));
+    for (const f of doc.facts) if (ends.has(f.to)) ends.get(f.to).push(f); else ends.set(f.to, [f]);
+    let live = [], next = 0;
+    const pieces = doc.paragraphs.map((p) => {
+      live = live.filter((f) => f.to > p.from);
+      for (; next < doc.facts.length && doc.facts[next].from < p.to; next += 1) live.push(doc.facts[next]);
+      const parts = X.segments(live, p.from, p.to);
+      return h("p", { class: p.page && "page", "data-d": String(Math.min(3, depthOf(p.clause))) }, parts.map((part) => markFor(part, ends)));
     });
     $("paper").replaceChildren(...pieces);
     paint();
   }
 
   function paint() {
-    const id = state.picked && state.picked.id;
-    const near = new Set(state.picked ? [...state.picked.out, ...state.picked.in].filter((l) => !X.isMention(l.fact)).map((l) => l.fact.id) : []);
+    const id = state.picked && String(state.picked.n);
+    const near = new Set(state.picked ? [...state.picked.out, ...state.picked.in].filter((l) => !X.isMention(l.fact)).map((l) => String(l.fact.n)) : []);
     for (const mark of document.querySelectorAll("#paper mark")) {
       const ids = mark.dataset.ids.split(" ");
       mark.classList.toggle("on", ids.includes(id));
@@ -157,7 +165,7 @@
   function visibleRange() {
     const box = $("text").getBoundingClientRect();
     const top = Math.max(box.top, $("tools").getBoundingClientRect().bottom);
-    const paragraphs = [...$("paper").children], bounds = X.paragraphs(state.doc.text);
+    const paragraphs = [...$("paper").children], bounds = state.doc.paragraphs;
     let from = null, to = 0;
     paragraphs.forEach((p, i) => {
       const r = p.getBoundingClientRect();
@@ -178,9 +186,9 @@
   }
 
   function scrollToFact(fact) {
-    let node = [...document.querySelectorAll("#paper mark")].find((m) => m.dataset.ids.split(" ").includes(fact.id));
+    let node = [...document.querySelectorAll("#paper mark")].find((m) => m.dataset.ids.split(" ").includes(String(fact.n)));
     if (!node) {
-      const i = X.paragraphs(state.doc.text).findIndex((p) => p.from <= fact.from && fact.from < p.to);
+      const i = state.doc.paragraphs.findIndex((p) => p.from <= fact.from && fact.from < p.to);
       node = $("paper").children[i];
     }
     if (!node) return;
@@ -194,24 +202,35 @@
   /* ---- Selected fact ---- */
 
   function pick(fact, { scroll = true, focus = true } = {}) {
+    if (!state.picked) state.opener = document.activeElement;
     state.picked = fact;
-    if (location.hash !== "#f-" + fact.id) { state.quiet = true; location.hash = "f-" + fact.id; }
+    const hash = "#f-" + encodeURIComponent(fact.id);
+    if (location.hash !== hash) { state.quiet = true; location.hash = hash; }
     if (state.off.has(fact.group)) { state.off.delete(fact.group); drawChips(); drawPaper(); drawStrip(); }
     document.body.classList.add("picked");
     drawCard(fact);
     paint();
     if (scroll) scrollToFact(fact);
+    /* What the card covers cannot be reached until it closes. */
+    $("panel").inert = wide.matches;
+    $("tabs").inert = !wide.matches;
     if (focus) $("card").focus({ preventScroll: true });
   }
 
   function unpick() {
+    const last = state.picked;
     state.picked = null;
+    $("panel").inert = false;
+    $("tabs").inert = false;
     state.trail = [];
     $("card").hidden = true;
     document.body.classList.remove("picked");
     $("card").classList.remove("tall");
     paint();
     history.replaceState(null, "", location.pathname + location.search);
+    const mark = last && [...document.querySelectorAll("#paper mark[tabindex]")].find((m) => factsOf(m).includes(last));
+    const back = state.opener && state.opener.isConnected && state.opener !== document.body && state.opener.offsetParent ? state.opener : mark;
+    if (back) back.focus({ preventScroll: true });
   }
 
   function follow(fact) { state.trail.push(state.picked); pick(fact); $("card").scrollTop = 0; }
@@ -219,7 +238,7 @@
   function linkCard(fact) {
     const amount = fact.kind === "term.definition" ? fact.attributes.meaning : fact.kind === "party" ? fact.attributes.role : X.clip(X.clean(fact.text), 90);
     return h("button", { type: "button", class: "item", "data-g": fact.group, onclick: () => follow(fact) },
-      h("strong", {}, X.titleOf(fact)), h("small", {}, [X.kindName(fact.kind), place(fact), amount].filter(Boolean).join(" · ")));
+      h("strong", {}, X.titleOf(fact)), h("small", {}, dots(X.kindName(fact.kind), place(fact), amount)));
   }
 
   function useCard(fact) {
@@ -238,15 +257,15 @@
     const about = target ? target.attributes : a;
     const title = X.titleOf(fact);
     const value = X.showValue(fact.value);
-    if (value && value !== title && !target && fact.kind !== "clause") add("Value", value);
+    if (value && value !== title && !target && !X.isClause(fact)) add("Value", value);
     const known = { meaning: "Meaning", label: "What it is", condition: "When", role: "Role", entity_type: "Type", jurisdiction: "Formed in", expression: "Worked out as", anchor: "Clock starts" };
     for (const [key, name] of Object.entries(known)) if (about[key] !== title) add(name, about[key]);
     const quiet = new Set([...Object.keys(known), "message", "short", "term", "action", "title", "number", "depth", "direction", "redacted"]);
-    for (const [key, v] of Object.entries(about)) if (!quiet.has(key)) add(X.words(key), String(v));
+    for (const [key, v] of Object.entries(about)) if (!quiet.has(key) && v !== null) add(X.words(key), String(v));
     for (const p of target ? [] : fact.parts) add(X.words(p.role), X.clip(p.text, 200));
     if (X.isKind(fact.kind, "deadline")) {
       const result = X.due(fact, null);
-      if (result.date && !X.showValue(fact.value).includes(String(result.date.getFullYear()))) add("Falls on", longDate(result.date));
+      if (result.date && result.rule) add("Falls on", longDate(result.date));
     }
     const s = score(fact);
     if (!X.isMention(fact)) add("Confidence", s ? h("span", {}, h("meter", { min: "0", max: "1", low: "0.75", high: "0.9", optimum: "1", value: String(fact.confidence), "aria-hidden": "true" }), s, state.doc.sample ? " (sample number)" : "") : "Not measured yet");
@@ -258,11 +277,11 @@
     };
     for (const l of fact.out) put(l.kind, true, l.fact);
     for (const l of fact.in) put(l.kind, false, l.fact);
-    if (fact.kind === "clause") {
+    if (X.isClause(fact)) {
       const inside = state.doc.facts.filter((f) => f.clause === fact && !X.isMention(f));
       if (inside.length) groups.set("In this section", inside);
     }
-    const siblings = state.doc.facts.filter((f) => f !== fact && f.kind !== "clause" && !X.isMention(f) && f.from < fact.to && f.to > fact.from && ![...fact.out, ...fact.in].some((l) => l.fact === f));
+    const siblings = state.doc.facts.filter((f) => f !== fact && !X.isClause(f) && !X.isMention(f) && f.from < fact.to && f.to > fact.from && ![...fact.out, ...fact.in].some((l) => l.fact === f));
     if (siblings.length) groups.set("In the same words", siblings);
 
     const map = [...groups].map(([name, list]) => {
@@ -280,8 +299,8 @@
         !wide.matches && h("button", { type: "button", onclick: (e) => { const tall = card.classList.toggle("tall"); e.currentTarget.textContent = tall ? "Less" : "More"; } }, card.classList.contains("tall") ? "Less" : "More"),
         h("button", { type: "button", onclick: unpick }, "Close")),
       h("h2", {}, title),
-      a.message && h("p", {}, a.message),
-      h("blockquote", {}, X.clean(fact.text), h("footer", {}, `${place(fact)} · matches the contract word for word `)),
+      a.message && h("p", {}, String(a.message)),
+      h("blockquote", {}, X.clean(fact.text), h("footer", {}, dots(place(fact), "matches the contract word for word"))),
       !wide.matches && document.body.dataset.view !== "text" && h("button", { type: "button", class: "main", onclick: () => { view("text"); drawCard(fact); scrollToFact(fact); card.focus({ preventScroll: true }); } }, "See it in the contract"),
       h("dl", {}, rows),
       map.length > 0 && h("div", { class: "map" }, map),
@@ -293,69 +312,88 @@
 
   /* ---- Duties: who owes what to whom, in contract order ---- */
 
-  const isDuty = (f) => f.group === "duty";
+  /* Long lists arrive a page at a time, so a 300-page contract still opens quickly on a phone. */
+  const PAGE = 150;
+  function pages(box, list, row) {
+    let done = 0;
+    const more = h("button", { type: "button", onclick: () => { const first = box.children[done]; add(); if (first) box.children[done > PAGE ? done - PAGE : 0].focus({ preventScroll: true }); } }, "Show more");
+    const add = () => {
+      more.remove();
+      box.append(...list.slice(done, done + PAGE).map(row));
+      done += PAGE;
+      if (done < list.length) { more.textContent = `Show more (${list.length - done} left)`; box.append(more); }
+    };
+    box.replaceChildren();
+    add();
+  }
+
+  const trouble = () => (state.doc.issues.length ? " Some extractors reported problems, so facts may be missing." : "");
+
   function drawDuties() {
-    const parties = state.doc.facts.filter((f) => f.kind === "party");
-    const short = (p) => p.attributes.short || X.titleOf(p);
-    const duties = state.doc.facts.filter(isDuty);
-    const [left, right] = parties;
-    const bearers = (f) => X.side(state.doc, f, "obligation.bearer", "actor");
-    const kinds = [["", "All"], ["obligation", "Must"], ["prohibition", "Must not"], ["permission", "May"]];
-    const list = duties.filter((f) => !state.who || X.isKind(f.kind, state.who) || (state.who === "permission" && X.isKind(f.kind, "right")));
+    const { parties } = state.doc;
+    const duties = state.doc.facts.filter((f) => f.group === "duty");
+    const pair = parties.length === 2 ? parties : [];
+    const box = h("div");
     const row = (f) => {
-      const who = bearers(f), to = X.side(state.doc, f, "obligation.counterparty", "counterparty").filter((p) => !who.includes(p));
-      const both = who.includes(left) && who.includes(right);
-      const side = both ? "both" : who.includes(right) ? "right" : "";
+      const { who, toward } = f;
+      const both = pair.length > 0 && pair.every((p) => who.includes(p));
+      const side = both ? "both" : pair[1] && who.includes(pair[1]) ? "right" : "";
       const verb = X.isKind(f.kind, "prohibition") ? ["must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : ["may", "may"];
-      const names = both ? "Both" : who.length ? who.map(short).join(", ") : X.clip(X.part(f, "actor"), 40) || "No party named";
+      const names = both ? "Both" : who.map((p) => p.name).join(", ") || X.clip(X.part(f, "actor"), 50) || "No party named:";
       const a = f.attributes.action || (X.part(f, "action") && X.titleOf(f));
       const when = f.attributes.condition || X.part(f, "condition");
       const tags = [...linked(f, "has_deadline"), ...linked(f, "has_amount")];
       const tagText = (t) => (t.group === "time" ? X.clip(X.clean(t.text), 60) : X.titleOf(t) + (t.kind === "formula" ? ": " + (t.attributes.expression || "") : ""));
-      return h("button", { type: "button", class: `step ${side} ${!to.length && !both ? "one" : ""}`, onclick: () => { state.trail = []; pick(f); } },
+      return h("button", { type: "button", class: `step ${side} ${!toward.length && !both ? "one" : ""}`, onclick: () => { state.trail = []; pick(f); } },
         h("span", { class: "do" }, names, " ", h("em", { class: verb[1] }, verb[0]), " ", a ? a.charAt(0).toLowerCase() + a.slice(1) : "… “" + X.clip(X.clean(f.text), 120) + "”"),
-        h("span", { class: "arrow", "aria-hidden": "true" }),
+        pair.length > 0 && h("span", { class: "arrow", "aria-hidden": "true" }),
         h("small", {}, place(f), " ", tags.map((t) => h("span", { class: "tag", "data-g": t.group }, tagText(t))), when ? h("span", { style: "display:block" }, "When: " + X.clip(when, 120)) : null));
     };
+    const list = () => pages(box, duties.filter((f) => !state.who || X.isKind(f.kind, state.who) || (state.who === "permission" && X.isKind(f.kind, "right"))), row);
     fill($("duties"),
       h("h2", {}, "Who owes what"),
-      duties.length ? h("div", { class: "pick", role: "group", "aria-label": "Kind of duty" }, kinds.map(([id, name]) => h("button", { type: "button", "aria-pressed": String(state.who === id), onclick: () => { state.who = id; drawDuties(); } }, name))) : h("p", { class: "soft" }, "This result has no duties or rights."),
-      parties.length === 2 && duties.length ? h("div", { class: "sides" }, parties.map((p) => h("b", {}, short(p), h("small", {}, p.attributes.role || "")))) : null,
-      h("div", {}, list.map(row)));
+      duties.length ? h("div", { class: "pick", role: "group", "aria-label": "Kind of duty" }, [["", "All"], ["obligation", "Must"], ["prohibition", "Must not"], ["permission", "May"]].map(([id, name]) => h("button", {
+        type: "button", "aria-pressed": String(state.who === id),
+        onclick: (e) => { state.who = id; for (const b of e.currentTarget.parentNode.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); list(); },
+      }, name))) : h("p", { class: "soft" }, "This result has no duties or rights." + trouble()),
+      pair.length && duties.length ? h("div", { class: "sides" }, pair.map((p) => h("b", {}, p.name, h("small", {}, p.role)))) : null,
+      box);
+    list();
   }
 
   /* ---- Dates ---- */
 
   function drawDates() {
-    const list = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline"));
-    const dates = state.doc.facts.filter((f) => X.isKind(f.kind, "date") && f.value && X.due(f, null).date);
-    const events = [...new Set(list.filter((f) => X.due(f, null).why === "Needs a start date").map((f) => X.anchorOf(f).name))];
+    const timed = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline") || (X.isKind(f.kind, "date") && f.value));
+    const isDeadline = (f) => X.isKind(f.kind, "deadline");
+    const events = [...new Set(timed.filter((f) => isDeadline(f) && X.due(f, null).why === "Needs a start date").map((f) => X.anchorOf(f).name))];
     const eventDate = (name) => X.parseDay(state.events.has(name) ? state.events.get(name) : state.start);
-    const rows = [], loose = [];
-    for (const f of list) {
-      const start = X.anchorOf(f);
-      const result = X.due(f, start.fixed ? null : eventDate(start.name));
-      const text = f.attributes.action || X.clip(X.clean(f.text), 90);
-      if (result.date) rows.push({ date: result.date, fact: f, text, note: result.fixed ? "Fixed in the contract" : `${X.showValue(f.value)} ${f.attributes.direction === "before" ? "before" : "after"} ${start.name}` });
-      else loose.push({ fact: f, text, why: result.why });
-    }
-    for (const f of dates) rows.push({ date: X.due(f, null).date, fact: f, text: f.attributes.label || X.titleOf(f), note: "Date in the contract" });
-    rows.sort((a, b) => a.date - b.date);
-    const pickRow = (f) => () => { state.trail = []; pick(f); };
     const today = X.parseDay(X.isoDay(new Date()));
     const gap = (d) => { const n = Math.round((d - today) / 864e5); return n === 0 ? "today" : n > 0 ? (n < 90 ? `in ${count(n, "day")}` : "") : (n > -90 ? `${count(-n, "day")} ago` : "passed"); };
-    const out = h("div", {}, rows.map((r) => h("button", { type: "button", class: "item due", "data-g": "time", onclick: pickRow(r.fact) }, h("b", {}, longDate(r.date), h("small", {}, gap(r.date))), h("span", {}, h("strong", {}, r.text), h("small", {}, `${r.note} · ${place(r.fact)}`)))));
+    const open = (f) => () => { state.trail = []; pick(f); };
+    const box = h("div"), rest = h("div");
+    /* Only the lists are redrawn: replacing a date box would lose what is being typed in it. */
+    const list = () => {
+      const rows = [], loose = [];
+      for (const f of timed) {
+        const start = X.anchorOf(f), result = X.due(f, start.fixed ? null : eventDate(start.name));
+        const text = f.attributes.action || (isDeadline(f) ? "" : f.attributes.label || X.titleOf(f)) || X.clip(X.clean(f.text), 90);
+        if (result.date) rows.push({ date: result.date, fact: f, text, note: result.rule ? result.rule + start.name : isDeadline(f) ? "Fixed in the contract" : "Date in the contract" });
+        else loose.push({ fact: f, text, why: result.why });
+      }
+      rows.sort((a, b) => a.date - b.date);
+      pages(box, rows, (r) => h("button", { type: "button", class: "item due", "data-g": "time", onclick: open(r.fact) }, h("b", {}, longDate(r.date), h("small", {}, gap(r.date))), h("span", {}, h("strong", {}, r.text), h("small", {}, dots(r.note, place(r.fact))))));
+      const looseBox = h("div");
+      pages(looseBox, loose, (r) => h("button", { type: "button", class: "item", "data-g": "time", onclick: open(r.fact) }, h("strong", {}, r.text), h("small", {}, dots(`“${X.clip(X.clean(r.fact.text), 80)}”`, r.why, place(r.fact)))));
+      fill(rest, loose.length ? [h("h3", {}, "Without a countable date"), looseBox] : null, rows.length ? h("p", { class: "soft" }, "Counted from the day after the event. Business days skip weekends but not public holidays. Check any date you rely on.") : null);
+    };
     fill($("dates"),
       h("h2", {}, "When things are due"),
-      list.length || dates.length ? null : h("p", { class: "soft" }, "This result has no dates or deadlines."),
-      events.length ? h("p", {}, "Most deadlines here start from an event. Set when it happens and the due dates follow. Every event starts as today, as an example.") : null,
-      events.length ? h("details", { id: "events", open: state.eventsOpen }, h("summary", {}, `Set ${count(events.length, "event date")}`), events.map((name, i) => h("div", { class: "when" }, h("label", { for: "event-" + i }, name.charAt(0).toUpperCase() + name.slice(1)), h("input", { type: "date", id: "event-" + i, value: state.events.get(name) ?? state.start, onchange: (e) => { state.events.set(name, e.currentTarget.value); const { id } = e.currentTarget; const y = $("panel").scrollTop; state.eventsOpen = true; drawDates(); $(id).focus(); $("panel").scrollTop = y; } })))) : null,
-      out,
-      loose.length ? h("h3", {}, "Deadlines without a countable date") : null,
-      loose.length ? h("div", {}, loose.map((r) => h("button", { type: "button", class: "item", "data-g": "time", onclick: pickRow(r.fact) }, h("strong", {}, r.text), h("small", {}, `“${X.clip(X.clean(r.fact.text), 80)}” · ${r.why} · ${place(r.fact)}`)))) : null,
-      rows.length ? h("p", { class: "soft" }, "Counted from the day after the event. Business days skip weekends but not public holidays. Check any date you rely on.") : null);
-    const box = $("events");
-    if (box) box.addEventListener("toggle", () => { state.eventsOpen = box.open; });
+      timed.length ? null : h("p", { class: "soft" }, "This result has no dates or deadlines." + trouble()),
+      events.length ? h("p", {}, "Some deadlines start from an event. Set when it happens and the due dates follow. Every event starts as today, as an example.") : null,
+      events.length ? h("details", { id: "events" }, h("summary", {}, `Set ${count(events.length, "event date")}`), events.map((name, i) => h("div", { class: "when" }, h("label", { for: "event-" + i }, name.charAt(0).toUpperCase() + name.slice(1)), h("input", { type: "date", id: "event-" + i, value: state.start, onchange: (e) => { state.events.set(name, e.currentTarget.value); list(); } })))) : null,
+      box, rest);
+    list();
   }
 
   /* ---- All facts, and checks ---- */
@@ -363,13 +401,13 @@
   function factRow(f) {
     const extra = f.attributes.message || (f.attributes.label && f.attributes.label !== X.titleOf(f) ? f.attributes.label : null) || f.attributes.meaning || X.clip(X.clean(f.text), 110);
     return h("button", { type: "button", class: "item", "data-g": f.group, onclick: () => { state.trail = []; pick(f); } },
-      h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, [extra, place(f), score(f) ? score(f) + " confident" : "Confidence not measured"].join(" · ")));
+      h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, dots(String(extra), place(f), score(f) ? score(f) + " confident" : "Confidence not measured")));
   }
 
   function drawFactList() {
     const list = state.doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f) && (!state.group || f.group === state.group) && (typeof f.confidence !== "number" || f.confidence * 100 >= state.floor) && X.matches(f, state.query));
-    $("fact-count").textContent = count(list.length, "fact") + (state.floor > 50 ? `, ${state.floor}% confident or more, plus any not measured` : "");
-    $("fact-list").replaceChildren(...(list.length ? list.map(factRow) : [h("p", {}, "Nothing matches. Try fewer words or a lower confidence.")]));
+    $("fact-count").textContent = count(list.length, "fact") + (state.floor > 0 ? `, ${state.floor}% confident or more, plus any not measured` : "");
+    if (list.length) pages($("fact-list"), list, factRow); else fill($("fact-list"), h("p", {}, "Nothing matches. Try fewer words or a lower confidence."));
   }
 
   function drawFacts() {
@@ -381,7 +419,7 @@
       h("input", { type: "search", id: "search", placeholder: "Search, such as “invoice” or “30 days”", value: state.query, oninput: (e) => { state.query = e.currentTarget.value; drawFactList(); } }),
       h("label", { for: "group", class: "hide" }, "Kind of fact"),
       h("select", { id: "group", onchange: (e) => { state.group = e.currentTarget.value; drawFactList(); } }, h("option", { value: "" }, "All kinds"), X.GROUPS.filter((g) => have.has(g.id)).map((g) => h("option", { value: g.id, selected: g.id === state.group }, g.name))),
-      h("div", {}, h("label", { for: "floor" }, "Lowest confidence to show"), h("input", { type: "range", id: "floor", min: "50", max: "99", value: String(Math.max(50, state.floor)), oninput: (e) => { state.floor = Number(e.currentTarget.value); drawFactList(); } })),
+      h("div", {}, h("label", { for: "floor" }, "Lowest confidence to show"), h("input", { type: "range", id: "floor", min: "0", max: "99", value: String(state.floor), oninput: (e) => { state.floor = Number(e.currentTarget.value); drawFactList(); } })),
       h("p", { class: "soft", id: "fact-count", role: "status" }), h("div", { id: "fact-list" }));
     drawFactList();
   }
@@ -389,8 +427,9 @@
   function drawChecks() {
     const list = state.doc.facts.filter((f) => f.group === "check").sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
     fill($("checks"),h("h2", {}, list.length ? `${count(list.length, "drafting problem")} to look at` : "Drafting checks"),
-      h("p", { class: "soft" }, list.length ? "Surest first. Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems."),
-      h("div", {}, list.map(factRow)));
+      h("p", { class: "soft" }, list.length ? "Surest first. Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
+      h("div", { id: "check-list" }));
+    pages($("check-list"), list, factRow);
   }
 
   function drawPanels() { drawDuties(); drawDates(); drawFacts(); drawChecks(); }
@@ -410,6 +449,13 @@
 
   /* ---- Your own files ---- */
 
+  function add(entry) {
+    X.load(entry.text, entry.result);
+    opened.push(entry);
+    fillPicker();
+    try { show(entry); } catch (error) { opened.pop(); fillPicker(); show(all()[0]); throw error; }
+  }
+
   async function openOwn(event) {
     event.preventDefault();
     const fail = (message) => { $("own-error").textContent = message; };
@@ -419,22 +465,23 @@
     if (!resultFile && !state.engine) return fail("Choose the extraction result as well.");
     try {
       /* Bytes, not file.text(): that would drop a byte order mark and move every position. */
-      const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await textFile.arrayBuffer());
+      const bytes = await textFile.arrayBuffer();
+      let text;
+      try { text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Error("The contract is not a UTF-8 text file."); }
       let result;
       if (resultFile) result = JSON.parse(await resultFile.text());
       else {
-        const reply = await fetch("api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+        const reply = await fetch("api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).catch(() => { throw new Error("The extractor could not be reached."); });
         result = await reply.json();
         if (!reply.ok) throw new Error(result.error || "The extractor failed.");
       }
       const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.txt$/i, ""), text, result };
       const doc = X.load(text, result);
       if (result.extractions.length && !doc.facts.length) throw new Error("None of the facts match this text. Check that the two files belong together.");
-      opened.push(entry);
-      fillPicker(); show(entry);
+      add(entry);
       $("own").close();
     } catch (error) {
-      fail(error instanceof SyntaxError ? "The result file is not valid JSON." : error instanceof TypeError ? "The contract is not a UTF-8 text file, or the extractor could not be reached." : error.message);
+      fail(error instanceof SyntaxError ? "The result file is not valid JSON." : error.message);
     }
     return undefined;
   }
@@ -444,19 +491,19 @@
   $("contract").addEventListener("change", (e) => { history.replaceState(null, "", location.pathname + location.search); show(all().find((s) => s.key === e.currentTarget.value)); layout(); });
   $("jump").addEventListener("change", (e) => { const f = state.doc.byId.get(e.currentTarget.value); if (f) scrollToFact(f); e.currentTarget.value = ""; });
   $("scores").addEventListener("change", () => keepPlace(drawPaper));
-  $("tabs").addEventListener("click", (e) => { const to = e.target.dataset.to; if (!to) return; if (state.picked) unpick(); view(to); if (to !== "text") $("panel").scrollTop = 0; });
+  $("tabs").addEventListener("click", (e) => { const to = e.target.dataset.to; if (!to) return; if (state.picked) unpick(); view(to); if (to !== "text") { $("panel").scrollTop = 0; $("panel").focus({ preventScroll: true }); } });
   const choose = (mark) => {
-    const ids = mark.dataset.ids.split(" ");
+    const here = factsOf(mark);
     /* A second tap on the same words moves to the next fact there. */
-    const at = state.picked ? ids.indexOf(state.picked.id) : -1;
+    const at = here.indexOf(state.picked);
     state.trail = [];
-    pick(state.doc.byId.get(ids[(at + 1) % ids.length]), { scroll: !wide.matches });
+    pick(here[(at + 1) % here.length], { scroll: !wide.matches });
   };
   $("paper").addEventListener("click", (e) => { const mark = e.target.closest("mark"); if (mark && !String(getSelection())) choose(mark); });
   $("paper").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("mark")) { e.preventDefault(); choose(e.target); } });
   $("strip").addEventListener("click", (e) => {
     const box = $("strip").getBoundingClientRect(), at = ((e.clientX - box.left) / box.width) * state.doc.text.length;
-    scrollToFact({ id: "", from: X.paragraphs(state.doc.text).reduce((best, p) => (p.from <= at ? p.from : best), 0) });
+    scrollToFact({ n: -1, from: state.doc.paragraphs.reduce((best, p) => (p.from <= at ? p.from : best), 0) });
   });
   let waiting = false;
   $("text").addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; moveWindow(); }); } }, { passive: true });
@@ -466,15 +513,16 @@
   $("own-form").addEventListener("submit", openOwn);
   const fromHash = () => {
     if (state.quiet) { state.quiet = false; return; }
-    const id = location.hash.replace(/^#f-/, "");
+    let id;
+    try { id = decodeURIComponent(location.hash.replace(/^#(f-)?/, "")); } catch { return; }
     if (!id) { if (state.picked) unpick(); return; }
     const entry = state.doc && state.doc.byId.has(id) ? null : all().find((s) => s.result.extractions.some((f) => f.id === id));
     if (entry) show(entry);
     const fact = state.doc.byId.get(id);
-    if (fact && fact !== state.picked) pick(fact);
+    if (fact && fact !== state.picked) { if (state.trail.at(-1) === fact) state.trail.pop(); else state.trail = []; pick(fact); }
   };
   addEventListener("hashchange", fromHash);
-  wide.addEventListener("change", () => { view(document.body.dataset.view); if (state.picked) drawCard(state.picked); });
+  wide.addEventListener("change", () => { view(document.body.dataset.view); if (state.picked) { drawCard(state.picked); $("panel").inert = wide.matches; $("tabs").inert = !wide.matches; } });
   const watcher = new ResizeObserver(layout);
   watcher.observe(document.querySelector("header"));
 
@@ -483,6 +531,13 @@
   view("text");
   if (location.hash.startsWith("#f-")) fromHash();
   if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-    fetch("api/status").then((r) => r.json()).then((s) => { state.engine = Boolean(s.engine); $("own-engine").hidden = !state.engine; for (const e of s.opened || []) opened.push(e); if (opened.length) { fillPicker(); show(opened[0]); } }).catch(() => { /* a plain file server */ });
+    fetch("api/status").then((r) => r.json()).catch(() => ({ /* a plain file server */ })).then((s) => {
+      state.engine = Boolean(s.engine);
+      $("own-engine").hidden = !state.engine;
+      try {
+        for (const entry of s.opened || []) add(entry);
+        if (location.hash.startsWith("#f-")) fromHash();
+      } catch (error) { $("own-error").textContent = "Your result could not be opened. " + error.message; $("own").showModal(); }
+    });
   }
 }

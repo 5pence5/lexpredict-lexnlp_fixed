@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 import sys
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -22,13 +23,33 @@ HAND = "sample.hand"
 AUTO = "sample.links"
 VERSION = "0"
 KINDS = {
-    "party", "term.definition", "obligation", "prohibition", "permission", "deadline", "date",
-    "duration", "money", "percent", "formula", "reference.clause", "governing_law",
-    "finding.undefined_term", "finding.wrong_reference", "finding.numbering", "finding.inconsistent",
+    "party",
+    "term.definition",
+    "obligation",
+    "prohibition",
+    "permission",
+    "deadline",
+    "date",
+    "duration",
+    "money",
+    "percent",
+    "formula",
+    "reference.clause",
+    "governing_law",
+    "finding.undefined_term",
+    "finding.wrong_reference",
+    "finding.numbering",
+    "finding.inconsistent",
 }
 RELATIONS = {
-    "obligation.bearer", "obligation.counterparty", "has_deadline", "has_amount",
-    "anchored_to", "depends_on", "reference.points_to", "finding.about",
+    "obligation.bearer",
+    "obligation.counterparty",
+    "has_deadline",
+    "has_amount",
+    "anchored_to",
+    "depends_on",
+    "reference.points_to",
+    "finding.about",
 }
 VALUE_FIELDS = {
     "money": {"amount", "currency"},
@@ -147,18 +168,78 @@ def make_relation(kind: str, source: str, target: str, rule: str | None = None) 
     }
 
 
-def find_uses(text: str, names: dict[str, tuple[str, str]], taken: list[tuple[int, int]]) -> list[tuple[int, int, str]]:
+def find_uses(
+    text: str, names: dict[str, tuple[str, str]], taken: list[tuple[int, int]]
+) -> list[tuple[int, int, str]]:
     """Find later uses of terms and party names, longest name first."""
     if not names:
         return []
     ordered = sorted(names, key=len, reverse=True)
-    pattern = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(n) + ("" if n.endswith("s") else "s?") for n in ordered) + r")(?![\w-])")
+    pattern = re.compile(
+        r"(?<![\w-])(?:"
+        + "|".join(re.escape(n) + ("" if n.endswith("s") else "s?") for n in ordered)
+        + r")(?![\w-])"
+    )
     found = []
     for match in pattern.finditer(text):
         name = match[0] if match[0] in names else match[0][:-1]
         if not any(match.start() < end and start < match.end() for start, end in taken):
             found.append((match.start(), match.end(), name))
     return found
+
+
+def add_uses(
+    text: str,
+    facts: dict[str, dict[str, Any]],
+    relations: list[dict[str, Any]],
+    not_uses: list[str],
+) -> list[dict[str, Any]]:
+    """Return every fact plus later uses of names, and add a link for each use."""
+    names: dict[str, tuple[str, str]] = {}
+    taken = []
+    for fact in facts.values():
+        if fact["kind"] == "party":
+            names[fact["attributes"]["short"]] = ("party.mention", fact["id"])
+            taken.append((fact["start"], fact["end"]))
+    for fact in facts.values():
+        if fact["kind"] == "term.definition":
+            names.setdefault(fact["attributes"]["term"], ("term.use", fact["id"]))
+            # Only the quoted term itself is skipped: a definition may use other terms.
+            at = fact["text"].find(fact["attributes"]["term"])
+            if at < 0:
+                raise SampleError(
+                    f"definition does not contain its term: {fact['attributes']['term']}"
+                )
+            taken.append((fact["start"] + at, fact["start"] + at + len(fact["attributes"]["term"])))
+    # A name in quotation marks is being defined, not used.
+    for name in names:
+        for match in re.finditer(r'["“]' + re.escape(name) + r'["”]', text):
+            taken.append(match.span())
+    # Words marked as undefined, and phrases such as "Content License Agreement", are not uses.
+    taken += [
+        (f["start"], f["end"]) for f in facts.values() if f["kind"] == "finding.undefined_term"
+    ]
+    for phrase in not_uses:
+        spans = [match.span() for match in re.finditer(re.escape(phrase), text)]
+        if not spans:
+            raise SampleError(f"not_uses: not in the text: {phrase!r}")
+        taken += spans
+    everything = list(facts.values())
+    for start, end, name in find_uses(text, names, taken):
+        kind, target = names[name]
+        fact = make_fact(
+            text, kind, (start, end), value={"type": "text", "normalized": name}, rule="exact_name"
+        )
+        everything.append(fact)
+        relations.append(
+            make_relation(
+                "party.refers_to" if kind == "party.mention" else "term.refers_to",
+                fact["id"],
+                target,
+                "exact_name",
+            )
+        )
+    return everything
 
 
 def build(folder: Path) -> dict[str, Any]:
@@ -180,8 +261,14 @@ def build(folder: Path) -> dict[str, Any]:
             raise SampleError(f"{key}: repeated clause number, add a suffix such as '6 (second)'")
         position = span[0]
         depth = clause.get("depth", 1 + number.count("(") if "(second)" not in number else 1)
-        facts[key] = make_fact(text, "clause", span, value={"type": "text", "normalized": clause["title"]},
-                               confidence=0.99, attributes={"number": number, "title": clause["title"], "depth": depth})
+        facts[key] = make_fact(
+            text,
+            "clause",
+            span,
+            value={"type": "text", "normalized": clause["title"]},
+            confidence=0.99,
+            attributes={"number": number, "title": clause["title"], "depth": depth},
+        )
 
     for item in source["facts"]:
         key = item["key"]
@@ -193,8 +280,14 @@ def build(folder: Path) -> dict[str, Any]:
         if confidence is None or not 0.5 <= confidence <= 0.99:
             raise SampleError(f"{key}: confidence must be between 0.5 and 0.99")
         check_value(item.get("value"), key)
-        facts[key] = make_fact(text, item["kind"], locate(text, item, key), value=item.get("value"),
-                               confidence=confidence, attributes=item.get("attributes"))
+        facts[key] = make_fact(
+            text,
+            item["kind"],
+            locate(text, item, key),
+            value=item.get("value"),
+            confidence=confidence,
+            attributes=item.get("attributes"),
+        )
 
     relations = []
     for from_key, kind, to_key in source["relations"]:
@@ -205,46 +298,18 @@ def build(folder: Path) -> dict[str, Any]:
                 raise SampleError(f"relation {kind}: no fact called {key!r}")
         relations.append(make_relation(kind, facts[from_key]["id"], facts[to_key]["id"]))
 
-    names: dict[str, tuple[str, str]] = {}
-    taken = []
-    for fact in facts.values():
-        if fact["kind"] == "party":
-            names[fact["attributes"]["short"]] = ("party.mention", fact["id"])
-            taken.append((fact["start"], fact["end"]))
-    for fact in facts.values():
-        if fact["kind"] == "term.definition":
-            names.setdefault(fact["attributes"]["term"], ("term.use", fact["id"]))
-            # Only the quoted term itself is skipped: a definition may use other terms.
-            at = fact["text"].find(fact["attributes"]["term"])
-            if at < 0:
-                raise SampleError(f"definition does not contain its term: {fact['attributes']['term']}")
-            taken.append((fact["start"] + at, fact["start"] + at + len(fact["attributes"]["term"])))
-    # A name in quotation marks is being defined, not used.
-    for name in names:
-        for match in re.finditer(r'["“]' + re.escape(name) + r'["”]', text):
-            taken.append(match.span())
-    # Words marked as undefined, and phrases such as "Content License Agreement", are not uses.
-    taken += [(f["start"], f["end"]) for f in facts.values() if f["kind"] == "finding.undefined_term"]
-    for phrase in source.get("not_uses", []):
-        spans = [match.span() for match in re.finditer(re.escape(phrase), text)]
-        if not spans:
-            raise SampleError(f"not_uses: not in the text: {phrase!r}")
-        taken += spans
-    everything = list(facts.values())
-    for start, end, name in find_uses(text, names, taken):
-        kind, target = names[name]
-        fact = make_fact(text, kind, (start, end), value={"type": "text", "normalized": name}, rule="exact_name")
-        everything.append(fact)
-        relations.append(make_relation("party.refers_to" if kind == "party.mention" else "term.refers_to", fact["id"], target, "exact_name"))
+    everything = add_uses(text, facts, relations, source.get("not_uses", []))
 
     by_kind: dict[str, list[dict[str, Any]]] = {}
     for fact in everything:
         by_kind.setdefault(fact["kind"], []).append(fact)
     for kind, group in by_kind.items():
         group.sort(key=lambda f: f["start"])
-        for left, right in zip(group, group[1:], strict=False):
+        for left, right in pairwise(group):
             if right["start"] < left["end"]:
-                raise SampleError(f"two {kind} facts overlap: {left['text'][:50]!r} / {right['text'][:50]!r}")
+                raise SampleError(
+                    f"two {kind} facts overlap: {left['text'][:50]!r} / {right['text'][:50]!r}"
+                )
 
     everything.sort(key=lambda f: (f["start"], -f["end"], f["kind"], f["id"]))
     return {
@@ -267,6 +332,18 @@ def build(folder: Path) -> dict[str, Any]:
     }
 
 
+def one_per_line(result: dict[str, Any]) -> str:
+    """Return JSON with one fact or link on each line, so that changes are easy to review."""
+    lines = []
+    for key, value in result.items():
+        if key in ("extractions", "relations"):
+            items = ",\n".join(json.dumps(item, ensure_ascii=False) for item in value)
+            lines.append(f"{json.dumps(key)}: [\n{items}\n]")
+        else:
+            lines.append(f"{json.dumps(key)}: {json.dumps(value, ensure_ascii=False)}")
+    return "{\n" + ",\n".join(lines) + "\n}\n"
+
+
 def main() -> int:
     """Build or check every sample."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -275,7 +352,9 @@ def main() -> int:
     args = parser.parse_args()
     failed = False
     for folder in sorted(SAMPLES.iterdir()):
-        if not (folder / "contract.txt").is_file() or (args.names and folder.name not in args.names):
+        if not (folder / "contract.txt").is_file() or (
+            args.names and folder.name not in args.names
+        ):
             continue
         try:
             result = build(folder)
@@ -283,15 +362,20 @@ def main() -> int:
             print(f"{folder.name}: {error}", file=sys.stderr)
             failed = True
             continue
-        output = json.dumps(result, indent=1, ensure_ascii=False) + "\n"
+        output = one_per_line(result)
         path = folder / "result.json"
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != output:
-                print(f"{folder.name}: result.json is out of date, run build_samples.py", file=sys.stderr)
+                print(
+                    f"{folder.name}: result.json is out of date",
+                    file=sys.stderr,
+                )
                 failed = True
         else:
             path.write_text(output, encoding="utf-8", newline="")
-        print(f"{folder.name}: {len(result['extractions'])} facts, {len(result['relations'])} links")
+        print(
+            f"{folder.name}: {len(result['extractions'])} facts, {len(result['relations'])} links"
+        )
     return 1 if failed else 0
 
 

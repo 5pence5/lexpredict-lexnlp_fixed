@@ -37,7 +37,7 @@
     </div>
     <article id="paper"></article>
   </section>
-  <section id="panel">
+  <section id="panel" tabindex="-1" aria-label="Facts from the contract">
     <div id="duties"></div>
     <div id="dates"></div>
     <div id="facts"></div>
@@ -48,12 +48,12 @@
 <dialog id="own" aria-labelledby="own-title">
   <form id="own-form">
     <h2 id="own-title">Open your own contract</h2>
-    <p>The files are read in this browser and are not sent anywhere.</p>
+    <p>Files you choose here are read in this browser and are not sent to any website.</p>
     <label for="own-text">Contract text (.txt)</label>
     <input type="file" id="own-text" accept=".txt,text/plain">
     <label for="own-result">Extraction result (.json)</label>
     <input type="file" id="own-result" accept=".json,application/json">
-    <p id="own-engine" hidden>Leave out the result to run the connected extractor on this computer.</p>
+    <p id="own-engine" hidden>Leave out the result to send the text to the extractor connected on this computer.</p>
     <p id="own-error" role="alert"></p>
     <div class="row"><button type="submit" class="main">Open</button><button type="button" id="own-close">Cancel</button></div>
   </form>

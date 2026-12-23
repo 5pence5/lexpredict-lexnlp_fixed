@@ -42,7 +42,14 @@ def load_samples() -> list[dict[str, Any]]:
     for name in ORDER:
         folder = HERE / "samples" / name
         result = json.loads(read_text(folder / "result.json"))
-        samples.append({"key": name, "title": result["sample"]["title"], "text": read_text(folder / "contract.txt"), "result": result})
+        samples.append(
+            {
+                "key": name,
+                "title": result["sample"]["title"],
+                "text": read_text(folder / "contract.txt"),
+                "result": result,
+            }
+        )
     return samples
 
 
@@ -50,7 +57,9 @@ def build_page() -> str:
     """Return the whole explorer as one HTML page with no outside requests."""
     web = HERE / "web"
     # "</" would end the script element early; "\u003c" means the same in JSON.
-    data = json.dumps(load_samples(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    data = json.dumps(load_samples(), ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
     page = read_text(web / "index.html")
     for name in ("style.css", "core.js", "app.js"):
         page = page.replace("/*{{" + name + "}}*/", read_text(web / name))
@@ -62,7 +71,8 @@ def load_engine(name: str) -> Callable[[str], Any]:
     module, _, function = name.partition(":")
     if not function:
         raise SystemExit("--engine needs the form package.module:function")
-    return getattr(importlib.import_module(module), function)
+    found: Callable[[str], Any] = getattr(importlib.import_module(module), function)
+    return found
 
 
 def core_engine() -> Callable[[str], Any]:
@@ -71,11 +81,15 @@ def core_engine() -> Callable[[str], Any]:
     try:
         core = importlib.import_module(CORE)
     except ModuleNotFoundError as error:
-        raise SystemExit(f"--live needs the 3.0 core ({CORE}), which is not in this copy yet") from error
+        raise SystemExit(
+            f"--live needs the 3.0 core ({CORE}), which is not in this copy yet"
+        ) from error
     return lambda text: core.extract(text, locale="en")
 
 
-def make_handler(opened: list[dict[str, Any]], engine: Callable[[str], Any] | None) -> type[BaseHTTPRequestHandler]:
+def make_handler(
+    opened: list[dict[str, Any]], engine: Callable[[str], Any] | None
+) -> type[BaseHTTPRequestHandler]:
     """Return a request handler for one run."""
 
     class Handler(BaseHTTPRequestHandler):
@@ -95,7 +109,9 @@ def make_handler(opened: list[dict[str, Any]], engine: Callable[[str], Any] | No
         def is_local(self) -> bool:
             """Refuse other host names, so a website cannot reach this server by DNS rebinding."""
             host = self.headers.get("Host", "").lower()
-            return (host.rpartition(":")[0] if host[-1:].isdigit() and ":" in host else host) in LOCAL_HOSTS
+            return (
+                host.rpartition(":")[0] if host[-1:].isdigit() and ":" in host else host
+            ) in LOCAL_HOSTS
 
         def do_GET(self) -> None:
             if not self.is_local():
@@ -115,26 +131,35 @@ def make_handler(opened: list[dict[str, Any]], engine: Callable[[str], Any] | No
             elif not self.is_local() or self.headers.get_content_type() != "application/json":
                 self.reply_json({"error": "Refused"}, HTTPStatus.FORBIDDEN)
             elif not length.isdigit() or int(length) > MAX_BODY:
-                self.reply_json({"error": "The contract is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+                self.reply_json(
+                    {"error": "The contract is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE
+                )
             else:
                 self.extract(int(length))
 
         def extract(self, length: int) -> None:
+            assert engine is not None  # noqa: S101 - checked in do_POST
             try:
                 text = json.loads(self.rfile.read(length))["text"]
                 if not isinstance(text, str):
                     raise TypeError
             except (ValueError, KeyError, TypeError):
-                self.reply_json({"error": "Expected a JSON object with the contract text."}, HTTPStatus.BAD_REQUEST)
+                self.reply_json(
+                    {"error": "Expected a JSON object with the contract text."},
+                    HTTPStatus.BAD_REQUEST,
+                )
                 return
             try:
                 result = engine(text)
                 self.reply_json(result.to_dict() if hasattr(result, "to_dict") else result)
-            except Exception as error:  # noqa: BLE001 - any extractor failure is reported to the page
+            except Exception as error:
                 # The message may quote the contract, so only the type is passed on.
-                self.reply_json({"error": f"The extractor failed ({type(error).__name__})."}, HTTPStatus.INTERNAL_SERVER_ERROR)
+                self.reply_json(
+                    {"error": f"The extractor failed ({type(error).__name__})."},
+                    HTTPStatus.INTERNAL_SERVER_ERROR,
+                )
 
-        def log_message(self, format: str, *args: Any) -> None:
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
             """Keep the terminal quiet."""
 
     return Handler
@@ -142,12 +167,16 @@ def make_handler(opened: list[dict[str, Any]], engine: Callable[[str], Any] | No
 
 def main() -> int:
     """Run the command line."""
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--text", type=Path, help="a contract as UTF-8 text")
     parser.add_argument("--result", type=Path, help="its extraction/1 result")
     parser.add_argument("--engine", help="extractor to connect, as package.module:function")
     parser.add_argument("--live", action="store_true", help="connect the 3.0 core")
-    parser.add_argument("--build", type=Path, metavar="FILE", help="write one self-contained page and stop")
+    parser.add_argument(
+        "--build", type=Path, metavar="FILE", help="write one self-contained page and stop"
+    )
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser window")
     args = parser.parse_args()
@@ -171,7 +200,12 @@ def main() -> int:
     elif args.result:
         parser.error("--result needs --text")
     # Bound to this computer only: contracts are confidential.
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(opened, engine))
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(opened, engine))
+    except OSError as error:
+        raise SystemExit(
+            f"Port {args.port} is not available ({error.strerror}). Try --port 0."
+        ) from error
     address = f"http://localhost:{server.server_port}/"
     print(f"Contract explorer: {address}  (Ctrl+C stops it)")
     if not args.no_browser:

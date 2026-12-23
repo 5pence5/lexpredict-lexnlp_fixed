@@ -68,18 +68,70 @@ test("an unknown kind or value type still shows", () => {
   assert.equal(X.linkName("constructor", true), "Constructor");
 });
 
-test("who must act is found from parts when there is no link", () => {
-  const text = "Acme Ltd shall pay. Acme shall not wait.";
+test("who must act is found from parts, but only by exact name", () => {
+  const text = "Acme Ltd and Acme. Acme shall pay. Customers of Acme shall not wait.";
+  const part = (role, start, words) => ({ role, start, end: start + words.length });
   const doc = X.load(text, wrap([
     fact("party", 0, "Acme Ltd", { attributes: { short: "Acme" } }),
-    fact("prohibition", 20, "Acme shall not wait", { parts: [{ role: "actor", start: 20, end: 24 }, { role: "action", start: 35, end: 39 }] }),
+    fact("party", 13, "Acme"),
+    fact("obligation", 19, "Acme shall pay", { parts: [part("actor", 19, "Acme"), part("action", 30, "pay")] }),
+    fact("prohibition", 35, "Customers of Acme shall not wait", { parts: [part("actor", 35, "Customers of Acme")] }),
   ]));
-  const duty = doc.facts[1];
-  assert.equal(X.side(doc, duty, "obligation.bearer", "actor")[0].kind, "party");
-  assert.equal(X.titleOf(duty), "wait");
+  assert.equal(doc.parties.length, 1);
+  assert.deepEqual(doc.facts[2].who, doc.parties);
+  assert.equal(X.titleOf(doc.facts[2]), "pay");
+  assert.deepEqual(doc.facts[3].who, []);
+});
+
+test("direction comes from the words when the result does not give one", () => {
+  const start = X.parseDay("2027-01-15");
+  const at = (text) => X.load(text, wrap([fact("deadline", 0, text, { value: days(10) })])).facts[0];
+  assert.equal(iso(X.due(at("at least 10 days before delivery"), start).date), "2027-01-05");
+  assert.equal(iso(X.due(at("within 10 days"), start).date), "2027-01-25");
+  assert.ok(X.due(at("10 days"), start).why);
+});
+
+test("different events do not share a clock", () => {
+  const text = "10 days after delivery, 10 days after notice";
+  const doc = X.load(text, wrap([fact("deadline", 0, "10 days after delivery"), fact("deadline", 24, "10 days after notice")]));
+  assert.notEqual(X.anchorOf(doc.facts[0]).name, X.anchorOf(doc.facts[1]).name);
+});
+
+test("clauses that cover their whole text end where they end", () => {
+  const body = "x".repeat(150);
+  const text = `5 ${body} (a) ${body} rest $5\n\nafter $6`;
+  const clause = (start, end, number) => fact("clause.payment", start, text.slice(start, end), { attributes: { number } });
+  const doc = X.load(text, wrap([
+    clause(0, text.indexOf("\n"), "5"), clause(text.indexOf("(a)"), text.indexOf(" rest"), "5(a)"),
+    fact("money", text.indexOf("$5"), "$5"), fact("money", text.indexOf("$6"), "$6"),
+  ]));
+  const [five, six] = doc.facts.filter((f) => f.kind === "money");
+  assert.equal(five.clause.attributes.number, "5");
+  assert.equal(six.clause, null);
+});
+
+test("Windows line endings still make paragraphs", () => {
+  assert.equal(X.paragraphs("a\r\n\r\nb\r\nc").length, 2);
+});
+
+test("ranges say whether the end counts", () => {
+  const five = { type: "percent", percent: "5" };
+  assert.equal(X.showValue({ type: "range", low: five, high: null, low_inclusive: false, high_inclusive: false }), "more than 5%");
+  assert.equal(X.showValue({ type: "range", low: null, high: five, low_inclusive: false, high_inclusive: true }), "at most 5%");
 });
 
 test("money keeps its digits", () => {
   assert.equal(X.showValue({ type: "money", amount: "1234567.50", currency: "USD" }), "$1,234,567.50");
   assert.equal(X.showValue({ type: "money", amount: "10", currency: null }), "10 (currency not stated)");
+});
+
+test("the samples mark headings, so every fact after one belongs to it", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const root = path.join(__dirname, "..", "samples");
+  for (const name of fs.readdirSync(root).filter((n) => !n.includes("."))) {
+    const doc = X.load(fs.readFileSync(path.join(root, name, "contract.txt"), "utf8"), JSON.parse(fs.readFileSync(path.join(root, name, "result.json"), "utf8")));
+    assert.ok(doc.headings, name);
+    assert.equal(doc.refused.length + doc.brokenLinks, 0);
+    assert.equal(doc.parties.length, 2);
+  }
 });

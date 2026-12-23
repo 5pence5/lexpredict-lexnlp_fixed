@@ -84,6 +84,17 @@ const url = "file://" + path.resolve(page_file);
     await page.locator("#events").getByLabel("Invoice date").dispatchEvent("change");
     assert.match(await page.locator("#dates .item", { hasText: "Pay the invoice" }).innerText(), /Mar 2, 2027/);
 
+    /* The date can be typed, and focus stays in the box. */
+    await page.locator("#events").getByLabel("Invoice date").click({ position: { x: 14, y: 20 } });
+    await page.keyboard.type("02152027");
+    assert.equal(await page.locator("#events").getByLabel("Invoice date").inputValue(), "2027-02-15");
+
+    /* Closing a card returns to where it was opened from. */
+    await page.locator("#dates .item", { hasText: "Pay the invoice" }).focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
+    assert.match(await page.evaluate(() => document.activeElement.innerText), /Pay the invoice/);
+
     /* Search. */
     await page.click("#tabs [data-to=facts]");
     await page.fill("#search", "target margin");

@@ -753,7 +753,7 @@
    "value": null,
    "confidence": 0.93,
    "attributes": {
-    "message": "\"Content\" is capitalized like a defined term but is never defined. The Company's duty to supply \"all Content\" within ten days therefore has no stated scope."
+    "message": "\"Content\" is capitalized like a defined term but is never defined. The Agreement does not say exactly what the Company must supply within ten days."
    }
   },
   {
@@ -982,7 +982,7 @@
    "value": null,
    "confidence": 0.8,
    "attributes": {
-    "message": "The Agreement is effective only once the site is live. Yet earlier duties, such as supplying content within 10 days and launching within 60, run from signature, so they fall due before the stated Effective Date."
+    "message": "The Agreement is effective only once the site is live. Yet the duties to supply content within 10 days and launch within 60 run from signature, so they are meant to bind before the stated Effective Date."
    }
   },
   {
@@ -1020,9 +1020,9 @@
    "kind": "permission",
    "quote": "terminated by either Party hereto upon ninety (90) days written notice to the other",
    "value": null,
-   "confidence": 0.88,
+   "confidence": 0.7,
    "attributes": {
-    "action": "End the agreement by giving 90 days' written notice"
+    "action": "Stop automatic renewal or end the agreement on 90 days' notice"
    }
   },
   {
@@ -1130,16 +1130,6 @@
    "confidence": 0.98,
    "attributes": {
     "label": "Deducted from 12 months' Net Sales"
-   }
-  },
-  {
-   "key": "chkpenalty",
-   "kind": "finding.inconsistent",
-   "quote": "In the event the Company terminates this Agreement",
-   "value": null,
-   "confidence": 0.65,
-   "attributes": {
-    "message": "This applies whenever the Company terminates, with no exception for a late launch. Section 1.6 says the Company may terminate for late launch \"without penalty\", and the text does not say which rule wins."
    }
   },
   {
@@ -1336,7 +1326,7 @@
    "kind": "finding.inconsistent",
    "quote": "sole responsibility",
    "value": null,
-   "confidence": 0.88,
+   "confidence": 0.75,
    "attributes": {
     "message": "Each party appoints its own General Manager, and each manager is given \"sole\" responsibility for the same bookkeeping and operations. Two people cannot both be solely responsible, and the text does not divide the work."
    }
@@ -1939,7 +1929,7 @@
    "kind": "finding.inconsistent",
    "quote": "for a period of two years from the expiration or termination of this Agreement",
    "value": null,
-   "confidence": 0.8,
+   "confidence": 0.65,
    "attributes": {
     "message": "Section 6.3 already sets its own two-year period, but only from the \"expiration date\". Here the two years run from \"expiration or termination\", so it is unclear whether HDI's non-compete continues after an early termination."
    }
@@ -2213,11 +2203,6 @@
    "p30"
   ],
   [
-   "pay",
-   "has_amount",
-   "m11"
-  ],
-  [
    "feeform",
    "has_amount",
    "p30"
@@ -2363,11 +2348,6 @@
    "tpform"
   ],
   [
-   "termpay",
-   "has_amount",
-   "m800"
-  ],
-  [
    "tpform",
    "has_amount",
    "m800"
@@ -2376,16 +2356,6 @@
    "termpay",
    "depends_on",
    "quit"
-  ],
-  [
-   "chkpenalty",
-   "finding.about",
-   "termpay"
-  ],
-  [
-   "chkpenalty",
-   "finding.about",
-   "latequit"
   ],
   [
    "nopay",

@@ -9,6 +9,7 @@
     { id: "term", name: "Defined terms", kinds: ["term", "definition"] },
     { id: "ref", name: "References", kinds: ["reference", "citation", "identifier"] },
     { id: "check", name: "Drafting checks", kinds: ["finding", "check"] },
+    { id: "clause", name: "Clause types", kinds: ["clause"] },
     { id: "other", name: "Other facts", kinds: [] },
   ];
 
@@ -28,6 +29,7 @@
 
   const words = (s) => { const t = String(s).replace(/[._]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
   const isKind = (kind, parent) => kind === parent || kind.startsWith(parent + ".");
+  const isClause = (fact) => isKind(fact.kind, "clause");
   const isMention = (fact) => fact.kind === "term.use" || fact.kind === "party.mention";
   const groupOf = (kind) => (GROUPS.find((g) => g.kinds.some((k) => isKind(kind, k))) || GROUPS[GROUPS.length - 1]).id;
   const linkName = (kind, outward) => {
@@ -62,7 +64,13 @@
       case "date": return showDate(value);
       case "duration": return `${value.count} ${value.business ? "business " : ""}${value.unit}${value.count === "1" ? "" : "s"}`;
       case "text": return value.normalized;
-      case "range": return `${value.low ? showValue(value.low) : "no minimum"} to ${value.high ? showValue(value.high) : "no maximum"}`;
+      case "range": {
+        const low = value.low && (value.low_inclusive === false ? "more than " : value.high ? "" : "at least ") + showValue(value.low);
+        const high = value.high && (value.high_inclusive === false ? "less than " : value.low ? "" : "at most ") + showValue(value.high);
+        return [low, high].filter(Boolean).join(" to ");
+      }
+      case "identifier": return String(value.value ?? "") + (value.valid === false ? " (check digit does not match)" : "");
+      case "reference": return String(value.title ?? "");
       default: {
         /* A plug-in's own type: show its plain fields. */
         const plain = Object.entries(value).filter(([k, v]) => k !== "type" && v !== null && v !== "" && typeof v !== "object");
@@ -76,33 +84,57 @@
 
   const part = (fact, role) => (fact.parts || []).filter((p) => p.role === role).map((p) => p.text).join("; ");
 
-  /* The parties on one side of a duty: linked ones first, otherwise by the name used in the text. */
-  function side(doc, fact, link, role) {
-    const linked = fact.out.filter((l) => l.kind === link).map((l) => l.fact);
-    if (linked.length) return linked;
-    const words = ` ${part(fact, role).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `;
-    return doc.facts.filter((f) => f.kind === "party" && [f.attributes.short, showValue(f.value), f.text].some((n) => n && words.includes(` ${String(n).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `)));
+  const plain = (s) => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "");
+
+  /* One entry per party, however many times an extractor found it. */
+  function mergeParties(facts) {
+    const parties = [], byName = new Map();
+    for (const fact of facts) {
+      if (fact.kind !== "party") continue;
+      const names = [fact.attributes.short, showValue(fact.value), clean(fact.text)].map(plain).filter(Boolean);
+      let party = names.map((n) => byName.get(n)).find(Boolean);
+      if (!party) { party = { name: fact.attributes.short || titleOf(fact), role: fact.attributes.role || "", facts: [] }; parties.push(party); }
+      party.facts.push(fact);
+      for (const n of names) if (!byName.has(n)) byName.set(n, party);
+    }
+    return { parties, byName };
+  }
+
+  /* The parties on one side of a duty: linked ones first, otherwise words that are exactly a party's name.
+     "Customers of Acme" is not Acme. */
+  function side({ parties, byName }, fact, link, role) {
+    const linked = new Set(fact.out.filter((l) => l.kind === link).map((l) => l.fact));
+    if (linked.size) return parties.filter((p) => p.facts.some((f) => linked.has(f)));
+    const text = part(fact, role);
+    if (!text) return [];
+    const whole = byName.get(plain(text));
+    if (whole) return [whole];
+    const found = text.split(/\s*(?:,|;|\band\b|\bor\b)\s*/i).filter(Boolean).map((t) => byName.get(plain(t)));
+    return found.length && found.every(Boolean) ? [...new Set(found)] : [];
   }
 
   function titleOf(fact) {
     const a = fact.attributes || {};
-    if (fact.kind === "clause") return [a.number, a.title].filter(Boolean).join(" ") || clean(fact.text);
+    if (isClause(fact)) return [a.number, a.title].filter(Boolean).join(" ") || clip(clean(fact.text), 60);
     if (a.redacted && !fact.value) return "Amount removed from the public copy";
     if (isKind(fact.kind, "finding")) return { "finding.undefined_term": `“${clip(clean(fact.text), 50)}” is not defined`, "finding.wrong_reference": "Points to the wrong section", "finding.numbering": "Numbering problem", "finding.inconsistent": "Unclear or inconsistent wording" }[fact.kind] || words(fact.kind);
     if (a.action) return a.action;
     const act = part(fact, "action");
     if (act) return clip([act, part(fact, "object")].filter(Boolean).join(" "), 90);
-    return a.term || showValue(fact.value) || a.label || clip(clean(fact.text), 90);
+    /* The words themselves say more than the fields of a plug-in's own type. */
+    const own = fact.value && String(fact.value.type).includes(".");
+    return a.term || (!own && showValue(fact.value)) || a.label || clip(clean(fact.text), 90);
   }
 
   const kindName = (kind) => ({
     obligation: "Must", prohibition: "Must not", permission: "May", right: "May", "term.definition": "Defined term",
     "term.use": "Use of a defined term", "party.mention": "Mention of a party", governing_law: "Governing law",
-    percent: "Percentage", clause: "Section", "reference.clause": "Reference",
+    percent: "Percentage", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
   }[kind] || (isKind(kind, "finding") ? "Drafting check" : words(kind)));
 
   /* Join a result to its text. A fact whose quote does not match the text is refused, not repaired. */
   function load(text, result) {
+    if (typeof text !== "string") throw new Error("There is no contract text.");
     if (!result || !Array.isArray(result.extractions)) throw new Error("This file is not an extraction result: it has no list of extractions.");
     if (result.schema !== undefined && !String(result.schema).startsWith("extraction/1")) throw new Error(`This explorer reads extraction/1 results, not ${clip(String(result.schema), 40)}.`);
     if (result.offset_unit !== undefined && result.offset_unit !== "codepoint") throw new Error("The positions in this result are not Unicode code points.");
@@ -112,7 +144,7 @@
       const good = raw && typeof raw.id === "string" && typeof raw.kind === "string" && Number.isInteger(raw.start) && Number.isInteger(raw.end)
         && raw.start >= 0 && raw.start < raw.end && raw.end <= units.length && text.slice(units.at(raw.start), units.at(raw.end)) === raw.text;
       if (!good || byId.has(raw.id)) { refused.push(raw); continue; }
-      const fact = { ...raw, attributes: raw.attributes || {}, from: units.at(raw.start), to: units.at(raw.end), group: groupOf(raw.kind), out: [], in: [] };
+      const fact = { ...raw, n: 0, attributes: raw.attributes || {}, from: units.at(raw.start), to: units.at(raw.end), group: groupOf(raw.kind), out: [], in: [] };
       /* Named pieces, such as who acts and when. They may lie outside the fact itself. */
       fact.parts = (Array.isArray(raw.parts) ? raw.parts : []).filter((p) => p && Number.isInteger(p.start) && Number.isInteger(p.end) && p.start >= 0 && p.start < p.end && p.end <= units.length)
         .map((p) => ({ role: String(p.role), text: clean(text.slice(units.at(p.start), units.at(p.end))) }));
@@ -120,7 +152,7 @@
       byId.set(fact.id, fact);
     }
     let brokenLinks = 0, blockLinks = 0;
-    for (const link of result.relations || []) {
+    for (const link of Array.isArray(result.relations) ? result.relations : []) {
       /* A link to a block of the original file: the result does not carry the blocks. */
       if (link.target_type === "block") { blockLinks += 1; continue; }
       const source = byId.get(link.source_id), target = byId.get(link.target_id);
@@ -129,13 +161,34 @@
       target.in.push({ kind: link.kind, fact: source, confidence: link.confidence ?? null });
     }
     facts.sort((a, b) => a.from - b.from || b.to - a.to);
-    const clauses = facts.filter((f) => f.kind === "clause");
-    let c = -1;
+    facts.forEach((fact, n) => { fact.n = n; });
+    const clauses = facts.filter(isClause);
+    /* Some extractors mark a clause's heading, others the whole clause. A heading governs what follows it. */
+    const lengths = clauses.map((f) => f.to - f.from).sort((a, b) => a - b);
+    const filled = (c) => { for (let i = c.n + 1; i < facts.length && facts[i].from < c.to; i += 1) if (facts[i].to <= c.to && ["clause", "duty", "time", "money"].includes(facts[i].group)) return true; return false; };
+    const headings = lengths.length > 0 && lengths[lengths.length >> 1] < 120 && !clauses.some(filled);
+    let last = null, open = [], next = 0;
+    const clauseAt = (position) => {
+      while (next < clauses.length && clauses[next].from <= position) { last = clauses[next]; open.push(last); next += 1; }
+      open = open.filter((f) => f.to > position);
+      return headings ? last : open.reduce((best, f) => (!best || f.to - f.from <= best.to - best.from ? f : best), null);
+    };
+    const blocks = paragraphs(text);
+    let b = 0;
+    /* Facts and paragraphs are walked together, in reading order. */
     for (const fact of facts) {
-      while (c + 1 < clauses.length && clauses[c + 1].from <= fact.from) c += 1;
-      fact.clause = fact.kind === "clause" ? null : clauses[c] || null;
+      while (b < blocks.length && blocks[b].start <= fact.from) { blocks[b].clause = clauseAt(blocks[b].start); b += 1; }
+      const clause = clauseAt(fact.from);
+      fact.clause = isClause(fact) ? null : clause;
     }
-    return { text, facts, byId, clauses, refused, brokenLinks, blockLinks, sample: result.sample || null, issues: result.issues || [] };
+    for (; b < blocks.length; b += 1) blocks[b].clause = clauseAt(blocks[b].start);
+    const people = mergeParties(facts);
+    for (const fact of facts) {
+      if (fact.group !== "duty") continue;
+      fact.who = side(people, fact, "obligation.bearer", "actor");
+      fact.toward = side(people, fact, "obligation.counterparty", "counterparty").filter((p) => !fact.who.includes(p));
+    }
+    return { text, facts, byId, clauses, headings, paragraphs: blocks, parties: people.parties, refused, brokenLinks, blockLinks, sample: result.sample || null, issues: Array.isArray(result.issues) ? result.issues : [] };
   }
 
   /* Cut [from, to) wherever a fact starts or ends. Facts may nest or cross. */
@@ -154,8 +207,8 @@
 
   function paragraphs(text) {
     const list = [];
-    const pattern = /[^\n]+(?:\n[^\n]+)*/g;
-    for (let m; (m = pattern.exec(text));) if (m[0].trim()) list.push({ from: m.index, to: m.index + m[0].length, page: /^\s*(-?\s*\d{1,3}\s*-?|Source: .*\d{4})\s*$/.test(m[0]) });
+    const pattern = /[^\r\n]+(?:\r?\n[^\r\n]+)*/g;
+    for (let m; (m = pattern.exec(text));) if (m[0].trim()) list.push({ from: m.index, to: m.index + m[0].length, start: m.index + m[0].search(/\S/), clause: null, page: /^\s*(-?\s*\d{1,3}\s*-?|Source: .*\d{4})\s*$/.test(m[0]) });
     return list;
   }
 
@@ -189,19 +242,37 @@
   function anchorOf(fact) {
     const linked = fact.out.find((l) => l.kind === "anchored_to" && fullDate(l.fact.value));
     if (linked) return { fixed: fullDate(linked.fact.value), name: showDate(linked.fact.value) };
-    return { fixed: null, name: clean(String(fact.attributes.anchor || "")) || "the event in the contract" };
+    const event = fact.out.find((l) => l.kind === "anchored_to");
+    return { fixed: null, name: clean(String(fact.attributes.anchor || part(fact, "trigger") || (event && titleOf(event.fact)) || "")) || `the event in “${clip(clean(fact.text), 60)}”` };
+  }
+
+  /* -1 counts back from the event, 1 counts forward, 0 is not stated. */
+  function direction(fact) {
+    if (fact.attributes.direction) return fact.attributes.direction === "before" ? -1 : 1;
+    const back = /\b(before|prior|in advance|preceding)\b/i.test(fact.text), on = /\b(after|within|from|following|of)\b/i.test(fact.text);
+    return back ? (/\b(after|following)\b/i.test(fact.text) ? 0 : -1) : on ? 1 : 0;
+  }
+
+  /* A plug-in's own value may hold a period or date one level down. */
+  function timeOf(value) {
+    if (!value || ["duration", "date"].includes(value.type)) return value;
+    return Object.values(value).find((v) => v && ["duration", "date"].includes(v.type)) || value;
   }
 
   /* Returns {date} when the contract gives enough to work one out, otherwise {why}. */
   function due(fact, eventDate) {
-    const own = fullDate(fact.value);
+    const value = timeOf(fact.value);
+    const own = fullDate(value);
     if (own) return { date: own, fixed: true };
-    if (!fact.value || fact.value.type !== "duration") return { why: "No fixed number of days" };
-    if (["second", "minute", "hour"].includes(fact.value.unit)) return { why: "Counted in " + fact.value.unit + "s" };
+    if (value && value.type === "date") return { why: "Only part of a date is given" };
+    if (!value || value.type !== "duration") return { why: "No fixed number of days" };
+    if (["second", "minute", "hour"].includes(value.unit)) return { why: "Counted in " + value.unit + "s" };
+    const sign = direction(fact);
+    if (!sign) return { why: "Not clear whether it runs before or after the event" };
     const start = anchorOf(fact).fixed || eventDate;
     if (!start) return { why: "Needs a start date" };
-    const date = shift(start, fact.value, fact.attributes.direction === "before" ? -1 : 1);
-    return date ? { date, fixed: Boolean(anchorOf(fact).fixed) } : { why: "Cannot be counted" };
+    const date = shift(start, value, sign);
+    return date ? { date, fixed: Boolean(anchorOf(fact).fixed), rule: `${showValue(value)} ${sign < 0 ? "before" : "after"} ` } : { why: "Cannot be counted" };
   }
 
   function matches(fact, query) {
@@ -210,7 +281,7 @@
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, side, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, matches };
+  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, matches };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }

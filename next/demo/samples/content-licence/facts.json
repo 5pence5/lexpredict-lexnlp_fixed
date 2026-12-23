@@ -1384,16 +1384,6 @@
    }
   },
   {
-   "key": "k_soft",
-   "kind": "finding.undefined_term",
-   "quote": "various software products it has all right title and interest to",
-   "value": null,
-   "confidence": 0.85,
-   "attributes": {
-    "message": "The definition names no product, and \"it\" could mean WebMD or Emdeon. The license is limited to this software, so its scope is uncertain."
-   }
-  },
-  {
    "key": "k_surv",
    "kind": "finding.inconsistent",
    "quote": "representations, warranties and indemnities",
@@ -2275,16 +2265,6 @@
    "k_due",
    "finding.about",
    "dl_pay"
-  ],
-  [
-   "k_soft",
-   "finding.about",
-   "d_soft"
-  ],
-  [
-   "k_soft",
-   "finding.about",
-   "lic"
   ],
   [
    "k_surv",

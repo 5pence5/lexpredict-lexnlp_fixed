@@ -769,7 +769,7 @@
    "kind": "finding.inconsistent",
    "quote": "in the form attached hereto as Exhibit A",
    "value": null,
-   "confidence": 0.92,
+   "confidence": 0.8,
    "attributes": {
     "message": "Exhibit A is the purchase order form here, but Section 1 says Exhibit A holds the product specifications."
    }
@@ -1780,16 +1780,6 @@
    "confidence": 0.98,
    "attributes": {
     "label": "Section 1"
-   }
-  },
-  {
-   "key": "chk.19",
-   "kind": "finding.wrong_reference",
-   "quote": "specifications set forth in Section 1",
-   "value": null,
-   "confidence": 0.74,
-   "attributes": {
-    "message": "Section 1 gives only the 94% d-limonene minimum and sends the reader to Exhibit A for the specifications. This should probably point to Exhibit A."
    }
   },
   {
@@ -3118,21 +3108,6 @@
    "ref.19-1",
    "reference.points_to",
    "clause:1"
-  ],
-  [
-   "chk.19",
-   "finding.about",
-   "ref.19-1"
-  ],
-  [
-   "chk.19",
-   "finding.about",
-   "def.product"
-  ],
-  [
-   "chk.19",
-   "finding.about",
-   "ref.exA1"
   ],
   [
    "ob.wlaw",

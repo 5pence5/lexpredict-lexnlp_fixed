@@ -21,7 +21,8 @@ DEMO = Path(__file__).resolve().parents[1]
 
 def load(name: str) -> ModuleType:
     spec = importlib.util.spec_from_file_location(name, DEMO / f"{name}.py")
-    assert spec and spec.loader
+    assert spec
+    assert spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -32,7 +33,12 @@ build_samples = load("build_samples")
 
 
 def test_results_are_up_to_date() -> None:
-    done = subprocess.run([sys.executable, str(DEMO / "build_samples.py"), "--check"], capture_output=True, text=True, check=False)
+    done = subprocess.run(
+        [sys.executable, str(DEMO / "build_samples.py"), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
     assert done.returncode == 0, done.stderr
 
 
@@ -40,7 +46,7 @@ def test_results_are_up_to_date() -> None:
 def test_every_fact_quotes_the_text(sample: dict[str, Any]) -> None:
     ids = set()
     for fact in sample["result"]["extractions"]:
-        assert sample["text"][fact["start"]:fact["end"]] == fact["text"]
+        assert sample["text"][fact["start"] : fact["end"]] == fact["text"]
         ids.add(fact["id"])
     assert len(ids) == len(sample["result"]["extractions"])
     for link in sample["result"]["relations"]:
@@ -56,7 +62,10 @@ def test_samples_say_so_and_hold_no_contact_details(sample: dict[str, Any]) -> N
 def test_an_ambiguous_quote_stops_the_build() -> None:
     with pytest.raises(build_samples.SampleError, match="more than once"):
         build_samples.locate("pay and pay", {"quote": "pay"}, "x")
-    assert build_samples.locate("pay and pay", {"quote": "pay", "within": "and pay"}, "x") == (8, 11)
+    assert build_samples.locate("pay and pay", {"quote": "pay", "within": "and pay"}, "x") == (
+        8,
+        11,
+    )
 
 
 def test_the_page_is_self_contained() -> None:
@@ -79,7 +88,9 @@ def server() -> Any:
     httpd.server_close()
 
 
-def ask(port: int, method: str, path: str, body: str | None = None, **headers: str) -> tuple[int, str]:
+def ask(
+    port: int, method: str, path: str, body: str | None = None, **headers: str
+) -> tuple[int, str]:
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
     connection.request(method, path, body, {k.replace("_", "-"): v for k, v in headers.items()})
     reply = connection.getresponse()
@@ -87,7 +98,9 @@ def ask(port: int, method: str, path: str, body: str | None = None, **headers: s
 
 
 def test_the_server_runs_the_extractor(server: int) -> None:
-    status, body = ask(server, "POST", "/api/extract", json.dumps({"text": "a"}), Content_Type="application/json")
+    status, body = ask(
+        server, "POST", "/api/extract", json.dumps({"text": "a"}), Content_Type="application/json"
+    )
     assert (status, json.loads(body)["schema"]) == (200, "extraction/1")
     assert ask(server, "GET", "/")[0] == 200
 
@@ -98,6 +111,8 @@ def test_the_server_refuses_other_sites(server: int) -> None:
 
 
 def test_an_extractor_failure_does_not_repeat_contract_text(server: int) -> None:
-    status, body = ask(server, "POST", "/api/extract", '{"text": "fail"}', Content_Type="application/json")
+    status, body = ask(
+        server, "POST", "/api/extract", '{"text": "fail"}', Content_Type="application/json"
+    )
     assert status == 500
     assert "secret" not in body

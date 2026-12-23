@@ -133,7 +133,7 @@ body[data-view=text] #panel, body:not([data-view=text]) #text { display: none }
 .due.start > b, .due.start strong { color: var(--soft); font-weight: 400 }
 
 #card { background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: 0 max(16px, 2vw) 28px }
-#card:focus { outline: none }
+#card:focus, #panel:focus { outline: none }
 #card .top { position: sticky; top: 0; background: var(--bg); display: flex; gap: 8px; align-items: center; padding: 10px 0; z-index: 1 }
 #card .top em { flex: 1; font-style: normal; font-weight: 600; color: var(--c); font-size: 15px }
 #card .top button { padding: 6px 12px; font-size: 14px }
@@ -182,3 +182,9 @@ dialog form { display: grid; gap: 10px }
 }
 @media (max-width: 380px) { .when { grid-template-columns: 1fr } .due { grid-template-columns: 88px minmax(0, 1fr) } }
 @media (prefers-reduced-motion: no-preference) { #card { animation: up .16s ease-out } @keyframes up { from { transform: translateY(16px); opacity: 0 } } }
+@media (max-height: 500px) {
+  /* A phone on its side, or a page zoomed to 400%: the contract comes first. */
+  #tools { position: static }
+  #strip, #summary { display: none }
+  header { padding-top: 4px }
+}
