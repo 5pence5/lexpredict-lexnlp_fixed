@@ -13,7 +13,7 @@ _TOKEN = re.compile(
     r"\d+(?:[.,]\d+)*"  # 5.2, 1,000.00
     r"|[A-Za-z](?:\.[A-Za-z])+\b\.?"  # U.S., e.g.
     r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com  # noqa: RUF001
-    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*)?"  # words, hyphens, 's  # noqa: RUF001
+    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*)?"  # words, 's  # noqa: RUF001
     r"|\w+|[^\w\s[\]]"  # square brackets only mark a template's choices and blanks
 )
 # Page furniture left behind by filings: footers and lone page numbers.
