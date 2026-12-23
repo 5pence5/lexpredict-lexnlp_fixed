@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: MIT
+import copy
+import pickle
+
 import pytest
 
 from lexnext.graph import ContractGraph, Edge, Node, Span, build_graph
@@ -60,3 +63,29 @@ def test_facts_are_checked():
 
 def test_an_empty_contract_is_fine():
     assert len(build_graph(Facts(doc="d", text=""))) == 1
+
+
+def test_nothing_handed_out_can_change_the_graph():
+    graph = ContractGraph({"d": "text"})
+    given = ["X"]
+    graph.add_node(Node("p", "party", "X", attrs={"aliases": given, "more": {"a": [1]}}))
+    given.append("Y")
+    graph.to_dict()["nodes"][0]["attrs"]["aliases"].append("Z")
+    assert graph.node("p").attrs["aliases"] == ("X",)
+    assert graph.to_dict()["nodes"][0]["attrs"] == {"aliases": ["X"], "more": {"a": [1]}}
+
+
+def test_a_graph_can_be_copied_and_sent_to_another_process():
+    graph = ContractGraph({"d": "text"})
+    for name in ("a", "b"):
+        graph.add_node(Node(name, "clause", name, (Span("d", 0, 4),), attrs={"x": [1, 2]}))
+    graph.add_edge(Edge("a", "b", "contains", "test", attrs={"scope": "duty"}))
+    for twin in (copy.deepcopy(graph), pickle.loads(pickle.dumps(graph))):
+        assert twin.to_dict() == graph.to_dict()
+
+
+def test_facts_keep_their_own_metadata():
+    given = {"by": "me"}
+    facts = Facts.from_dict({"doc": "d", "text": "t", "metadata": given})
+    given["by"] = "you"
+    assert facts.metadata["by"] == "me"

@@ -122,9 +122,16 @@ class Consolidated:
         return out
 
     def locate(self, doc: str, start: int, end: int) -> Range | None:
-        """Where a range of a source document is now, or ``None`` if it is no longer there whole."""
+        """Where a range of a source document is now, or ``None`` if it is no longer there whole.
+
+        Wording that was put in several places gives the first. ``places`` gives all.
+        """
+        return next(iter(self.places(doc, start, end)), None)
+
+    def places(self, doc: str, start: int, end: int) -> list[Range]:
+        """Every place where a range of a source document stands whole, in order."""
         sources = self._sources.get(doc)
-        return sources.find(start, end) if sources and start < end else None
+        return sources.find(start, end) if sources and start < end else []
 
 
 class _Sources:
@@ -140,17 +147,16 @@ class _Sources:
             end = s.source + s.end - s.start
             self.ends.append(max(end, self.ends[-1]) if self.ends else end)
 
-    def find(self, start: int, end: int) -> Range | None:
-        best: Range | None = None
+    def find(self, start: int, end: int) -> list[Range]:
+        out: list[Range] = []
         i = bisect_right(self.starts, start) - 1
         while i >= 0 and self.ends[i] >= end:
             s = self.segments[i]
             if s.source + s.end - s.start >= end:
                 at = s.start + start - s.source
-                if best is None or at < best[0]:
-                    best = (at, at + end - start)
+                out.append((at, at + end - start))
             i -= 1
-        return best
+        return sorted(out)
 
 
 # ----------------------------------------------------------- text being changed
@@ -262,19 +268,32 @@ class _Work:
                 if m.start < start < m.end and id(m) not in owners:
                     rest = _tight(old, start, m.end)
                     m.end = start if rest[0] == rest[1] else m.end
-        kept = [m for m in self.spots if not start <= m.start < m.end <= end]
-        for group in (self.clauses, self.terms, self.spots):
+        for group in (self.clauses, self.terms):
             for m in group:
                 _move(m, start, end, len(added), owns=id(m) in owners)
             group[:] = [m for m in group if not m.gone]
-        if start < end:  # wording that was replaced as a whole is no longer there
-            self.spots = [m for m in kept if not m.gone]
+        shift = len(added) - (end - start)
+        spots: list[_Mark] = []
+        for m in self.spots:  # there can be thousands, one for each replaced word
+            if m.start >= end:
+                m.start += shift
+                m.end += shift
+            elif m.end > start:
+                if start <= m.start and m.end <= end:
+                    continue  # wording that was replaced as a whole is no longer there
+                _move(m, start, end, len(added), owns=False)
+                if m.gone:
+                    continue
+            spots.append(m)
+        self.spots = spots
 
     def removed(self, start: int, end: int) -> tuple[Origin, ...]:
         """Where the text in a range came from."""
         out: list[Origin] = []
         pos = 0
         for p in self.pieces:
+            if pos >= end:
+                break
             low, high = max(start, pos), min(end, pos + len(p.text))
             if low < high and p.doc is not None:
                 out.append((p.doc, p.source + low - pos, p.source + high - pos))
@@ -450,6 +469,7 @@ _NTH = {
     for word in words.split()
 }
 _NTH |= {"last": -1, "final": -1, "penultimate": -2}
+_NTH_UNIT = re.compile(rf"\b(?:{'|'.join(_NTH)})\b")
 
 
 def _unit(work: _Work, m: _Mark, unit: str) -> Range:
@@ -519,6 +539,17 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
 # ----------------------------------------------------------- applying one change
 
 
+_WHY_NOT = {
+    "qualified_change": "The change is limited, conditional or has an exception",
+    "conditional_change": "The change only happens on a condition",
+    "unclear_change": "It is unclear which words or which clause the change means",
+    "renumbered_rest": "Other clauses are renumbered, which was not done here",
+}
+_SINCE_RENUMBERED = (
+    "An earlier amendment renumbered clauses, so check that this is the clause meant"
+)
+
+
 @dataclass(slots=True)
 class _Done:
     clause: _Mark | None
@@ -542,7 +573,8 @@ class _Applier:
             return [self._restate()]
         if i.op == "other":
             raise _NotApplied(
-                "not_mechanical", "The amendment describes the effect, not the wording"
+                "not_mechanical",
+                _WHY_NOT.get(i.rule, "The amendment describes the effect, not the wording"),
             )
         if i.op in {"delete_clause", "delete_text"}:
             return self._delete_clause(i) if i.op == "delete_clause" else self._replace_text(i)
@@ -703,6 +735,8 @@ class _Applier:
         if side in {"after", "before"} and beside:
             next_to = _clause(work, beside)
             parent = next_to.parent
+            if side == "after":
+                next_to = self._past_new(next_to, label)
         else:
             next_to, parent, note = self._by_number(label, beside if side == "in" else None)
             side = "after"
@@ -733,6 +767,23 @@ class _Applier:
         done.clause = work.clauses[-1]
         self._bring_clauses(i.new, done.spot.start, done.clause, label)
         return done
+
+    def _past_new(self, after: _Mark, label: str) -> _Mark:
+        """Step over clauses that amendments added there and that have a lower number."""
+        order = _order(label)
+        for m in self.work.children(after.parent):
+            other = _order(m.label)
+            if m.start < after.end or m is after:
+                continue
+            if m.clause is None or ":new:" not in m.clause.id or not order or not other:
+                break
+            if _key(other[0]) != _key(order[0]):
+                break
+            roman = len(order[1]) > 1 or len(other[1]) > 1
+            if _rank(other[1], roman=roman) > _rank(order[1], roman=roman):
+                break
+            after = m
+        return after
 
     def _by_number(
         self, label: str, holder: str | None
@@ -792,15 +843,13 @@ class _Applier:
         if i.term and _name(i.term) != _name(quoted):  # not a term that is renamed
             low, high = _definition(self.work, i.term, m)
         spots = _find(text, quoted, low, high)
-        if len(spots) > 1 and i.unit and m is not None and not i.everywhere:
-            try:  # "the word X in the second sentence"
-                first, last = _unit(self.work, m, i.unit)
-            except _NotApplied:
-                first, last = low, high
-            spots = [s for s in spots if first <= s[0] and s[1] <= last] or spots
+        if spots and i.unit and m is not None and _NTH_UNIT.search(i.unit):
+            first, last = _unit(self.work, m, i.unit)  # "the word X in the second sentence"
+            spots = [s for s in spots if first <= s[0] and s[1] <= last]
         if not spots:
             where = f"clause {i.target}" if i.target else "the contract"
-            raise _NotApplied("old_wording_not_found", f"The old wording is not in {where}")
+            part = f"the {i.unit.removeprefix('the ')} of " if i.unit and i.target else ""
+            raise _NotApplied("old_wording_not_found", f"The old wording is not in {part}{where}")
         return spots, any(text[a:b] != quoted for a, b in spots)
 
     def _replace_text(self, i: Instruction) -> list[_Done]:
@@ -1067,7 +1116,8 @@ def consolidate(
 
     An amendment without a known date keeps its place after the one before it.
     With ``as_of``, amendments that take effect later, or whose date is not
-    known, are not applied, and each of their instructions is reported.
+    known, are not applied, and each of their instructions is reported. So is a
+    single instruction with a later date of its own.
     """
     texts = {base.doc: base.text}
     for facts, _ in amendments:
@@ -1076,6 +1126,7 @@ def consolidate(
     work = _Work(base)
     done: list[tuple[Instruction, str, _Done]] = []
     problems: list[Problem] = []
+    renumbered = False
     for facts, amendment, date in _in_order(amendments):
         applier = _Applier(work, facts, amendment)
         blocked: tuple[Code, str] | None = None
@@ -1083,14 +1134,20 @@ def consolidate(
             blocked = "no_effective_date", "The date this amendment takes effect is not known"
         elif as_of is not None and date is not None and date > as_of.isoformat():
             blocked = "not_in_effect", f"It takes effect on {date}"
+        uncertain = renumbered
         for i in amendment.instructions:
-            if blocked:
-                problems.append(
-                    Problem(instruction=i, doc=facts.doc, code=blocked[0], reason=blocked[1])
-                )
+            stop = blocked
+            if not stop and as_of is not None and (i.effective or "") > as_of.isoformat():
+                stop = "not_in_effect", f"It takes effect on {i.effective}"
+            if stop:
+                problems.append(Problem(instruction=i, doc=facts.doc, code=stop[0], reason=stop[1]))
                 continue
+            renumbered = renumbered or i.rule == "renumbered_rest"
             try:
-                done += [(i, facts.doc, d) for d in applier.apply(i)]
+                for d in applier.apply(i):
+                    if uncertain and i.target:
+                        d.notes.append(_SINCE_RENUMBERED)
+                    done.append((i, facts.doc, d))
             except _NotApplied as why:
                 problems.append(
                     Problem(instruction=i, doc=facts.doc, code=why.code, reason=why.reason)
@@ -1217,22 +1274,23 @@ def carry_facts(
             continue
         done.add(facts.doc)
 
-        def from_amendment(start: int, end: int, doc: str = facts.doc) -> Range | None:
-            return consolidated.locate(doc, start, end)
-
         for name in _CARRIED:
             for fact in getattr(facts, name):
-                moved = _moved(fact, from_amendment, f"{facts.doc}:")
-                if moved is None:
-                    if isinstance(fact, Party | Term):
-                        _add_mentions(out[name], fact, from_amendment)
-                    continue
-                if isinstance(moved, Reference):
+                spots = consolidated.places(facts.doc, fact.start, fact.end)
+                copies = [_moved(fact, _beside(consolidated, facts.doc, at), f"{facts.doc}:")
+                          for at in spots]  # fmt: skip
+                if not any(copies) and isinstance(fact, Party | Term):
+                    _add_mentions(out[name], fact, _beside(consolidated, facts.doc, None))
+                for moved in copies:
+                    if moved is None:
+                        continue
+                    if not isinstance(moved, Reference):
+                        out[name].append(moved)
+                        continue
                     cited = labels_in(facts.text[fact.start : fact.end])
                     found = [by_label.get(_key(x), []) for x in cited]
                     targets = tuple(dict.fromkeys(ids[0] for ids in found if len(ids) == 1))
-                    moved = dataclasses.replace(moved, targets=targets)
-                out[name].append(moved)
+                    out[name].append(dataclasses.replace(moved, targets=targets))
     for n, term in enumerate(out["terms"]):
         more = uses_left.pop(_name(term.term), ())
         if more:
@@ -1278,6 +1336,20 @@ def _moved(fact: Fact, where: Callable[[int, int], Range | None], prefix: str = 
             if values[item.name] is None:
                 return None
     return dataclasses.replace(fact, **values)
+
+
+def _beside(
+    consolidated: Consolidated, doc: str, near: Range | None
+) -> Callable[[int, int], Range | None]:
+    """Find ranges of a document, in the copy nearest to ``near`` when there are several."""
+
+    def where(start: int, end: int) -> Range | None:
+        places = consolidated.places(doc, start, end)
+        if near is None:
+            return next(iter(places), None)
+        return min(places, key=lambda r: abs(r[0] - near[0]), default=None)
+
+    return where
 
 
 def _survivors(

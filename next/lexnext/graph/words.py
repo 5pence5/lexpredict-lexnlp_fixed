@@ -30,6 +30,7 @@ _IRREGULAR: Final = {
     "sold": "sell", "built": "build", "bought": "buy", "left": "leave", "leaves": "leave",
     "written": "write", "begun": "begin", "met": "meet", "lost": "lose", "loss": "lose",
     "losses": "lose",
+    "repaid": "repay", "paying": "pay", "pays": "pay",
     "notice": "notify",
     "notices": "notify",
 }  # fmt: skip
@@ -219,6 +220,8 @@ def stem(word: str) -> str:
     word = word.lower()
     word = _IRREGULAR.get(word, word)
     for ending in _ENDINGS:
+        if ending == "y" and len(word) > 1 and word[-2] in "aeiou":
+            continue  # "repay" and "delay" keep it, as "repaying" and "delaying" do
         if word.endswith(ending) and len(word) - len(ending) >= 4:
             word = word[: -len(ending)]
             break
@@ -270,6 +273,15 @@ FAILURE: Final = re.compile(
       | without\s+its | otherwise\s*(?=,|$) | in\s+default\s+of
     )\b""",
     re.I | re.X,
+)
+# "Is not in default", "has not breached clause 2", "without delay": no failure at all.
+NO_FAILURE: Final = re.compile(
+    r"(?:\b(?:not|no|never|neither|without)|n['\u2019]t)\s+"
+    r"(?:(?:yet|been|in|a|an|any|having|itself|then|materially|otherwise|committed|commit|be|is|has"
+    r"|have|undue|unreasonable|further|such|material)\s+){0,4}"
+    r"(?:default(?:s|ed|ing)?|breach\w*|fail(?:s|ed|ure|ures|ing)?|miss(?:es|ed|ing)?|late|delay\w*"
+    r"|arrears|violat\w*|contraven\w*|overdue|unpaid|outstanding)\b(?!\s+(?:rate|interest))",
+    re.I,
 )
 # Parties who have not agreed something have not broken anything.
 NOT_AGREED: Final = re.compile(r"\bnot\s+(?:yet\s+)?(?:been\s+)?(?:agree|reach\w*\s+agree)", re.I)
@@ -450,7 +462,7 @@ ANY_LOSS: Final = frozenset(
     )
 )
 SUMS_AT_MOST: Final = re.compile(
-    r"^\W*(?:the|all|any)?\s*(?:\w+\s+){0,3}?(credits|damages|deductions|penalties|reductions)\b"
+    r"^\W*+(?:(?:the|all|any)\s+)?(?:\w+\s+){0,3}?(credits|damages|deductions|penalties|reductions)\b"
     r"[^.;]{0,60}?\b(?:exceed|more\s+than|limited|capped)\b",
     re.I,
 )

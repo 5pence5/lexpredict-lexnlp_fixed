@@ -557,7 +557,7 @@ class _Reader:
         kind: AmountKind = "fixed" if said.currency else "percent"
         if said.value is None:
             kind = "formula"
-        elif said.per:
+        elif said.rate:
             kind = "rate"
         base = (
             said.base if said.base and 0 <= said.base[0] < said.base[1] <= len(self.text) else None
@@ -590,7 +590,7 @@ class _Reader:
             kind=kind,
             value=value,
             currency=currency,
-            per=_UNITS[per[1].lower()][0] if per else None,
+            per=_per(per[1]) if per else None,
         )
 
 
@@ -602,6 +602,8 @@ class _Sum:
     currency: str | None = None
     per: Unit | None = None
     base: Range | None = None
+    rate: bool = False
+    """Whether it is so much for each of something, also where ``per`` cannot say of what."""
 
 
 def _touches(place: Range, others: list[Range]) -> bool:
@@ -639,8 +641,15 @@ def _iso(value: object) -> str | None:
 
 
 def _per(name: object) -> Unit | None:
+    """Return the unit of a rate. A rate per quarter or minute has no unit here, so it has none."""
     key = str(name or "").lower().replace(" ", "_").replace("working_", "business_")
-    return _UNITS[key][0] if key in _UNITS else None
+    unit, times = _UNITS.get(key, (None, 1))
+    return unit if times == 1 else None
+
+
+def _known(name: object) -> bool:
+    """Whether this is the name of a unit of time."""
+    return str(name or "").lower().replace(" ", "_").replace("working_", "business_") in _UNITS
 
 
 def _read_sum(formula: object) -> _Sum:
@@ -657,7 +666,8 @@ def _read_sum(formula: object) -> _Sum:
             number = number.scaleb(2)
         if not percent and not currency:
             return _Sum()
-        return _Sum(_number(number), currency, _per(getattr(quantity, "per", None)))
+        each = getattr(quantity, "per", None)
+        return _Sum(_number(number), currency, _per(each), rate=_known(each))
     if kind not in {"Mul", "Add"}:
         return _Sum()
     items = getattr(formula, "items", ())
@@ -668,8 +678,9 @@ def _read_sum(formula: object) -> _Sum:
     for item in items:
         if type(item).__name__ != "Var" or kind == "Add":
             continue
-        if (unit := _per(getattr(item, "counts", None))) is not None:
-            out = replace(out, per=out.per or unit)
+        counts = getattr(item, "counts", None)
+        if _known(counts):
+            out = replace(out, per=out.per or _per(counts), rate=True)
         elif out.currency is None and out.base is None and getattr(item, "end", None):
             out = replace(out, base=(item.start, item.end))
     return out

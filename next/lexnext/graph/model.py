@@ -77,7 +77,21 @@ class Span:
 
 
 def _frozen(attrs: Mapping[str, Any]) -> Mapping[str, Any]:
-    return MappingProxyType(dict(attrs))
+    return MappingProxyType({k: _fixed(v) for k, v in attrs.items()})
+
+
+def _fixed(value: Any) -> Any:
+    """Return a copy that nobody can change."""
+    if isinstance(value, Mapping):
+        return _frozen(value)
+    return tuple(_fixed(v) for v in value) if isinstance(value, list | tuple) else value
+
+
+def _plain(value: Any) -> Any:
+    """Return a copy in the types that JSON has."""
+    if isinstance(value, Mapping):
+        return {k: _plain(v) for k, v in value.items()}
+    return [_plain(v) for v in value] if isinstance(value, list | tuple) else value
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,6 +111,11 @@ class Node:
         _check_confidence(self.confidence)
         object.__setattr__(self, "attrs", _frozen(self.attrs))
 
+    def __reduce__(self) -> tuple[Any, ...]:
+        """Let a graph be copied and sent to another process."""
+        attrs = _plain(self.attrs)
+        return Node, (self.id, self.kind, self.label, self.spans, self.confidence, attrs)
+
 
 @dataclass(frozen=True, slots=True)
 class Edge:
@@ -115,6 +134,11 @@ class Edge:
             raise ValueError(f"unknown edge kind: {self.kind}")
         _check_confidence(self.confidence)
         object.__setattr__(self, "attrs", _frozen(self.attrs))
+
+    def __reduce__(self) -> tuple[Any, ...]:
+        """Let a graph be copied and sent to another process."""
+        ends = (self.source, self.target, self.kind, self.rule)
+        return Edge, (*ends, self.evidence, self.confidence, _plain(self.attrs))
 
 
 def _check_confidence(value: float) -> None:
@@ -243,7 +267,7 @@ class ContractGraph:
                     "label": n.label,
                     "spans": spans(n.spans),
                     "confidence": n.confidence,
-                    "attrs": dict(n.attrs),
+                    "attrs": _plain(n.attrs),
                 }
                 for n in self._nodes.values()
             ],
@@ -255,7 +279,7 @@ class ContractGraph:
                     "rule": e.rule,
                     "evidence": spans(e.evidence),
                     "confidence": e.confidence,
-                    "attrs": dict(e.attrs),
+                    "attrs": _plain(e.attrs),
                 }
                 for e in self.edges()
             ],

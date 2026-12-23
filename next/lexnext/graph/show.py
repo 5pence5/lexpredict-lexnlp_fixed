@@ -57,7 +57,10 @@ def to_markdown(answer: Answer) -> str:
 
 def _match(match: Match, breach: bool) -> Iterable[str]:
     who = " and ".join(match.who) or "Not stated"
-    yield f"- **{who}** {_VERB[match.kind]}: {_cite(match.quote)}"
+    verb = _VERB[match.kind]
+    if match.kind == "exemption" and match.amounts:
+        verb = "has limited liability"  # it is bound, up to a sum
+    yield f"- **{who}** {verb}: {_cite(match.quote)}"
     for title, quotes in (
         ("Time", match.deadlines),
         ("Amount", match.amounts),

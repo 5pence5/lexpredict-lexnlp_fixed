@@ -39,6 +39,7 @@ from .words import (
     LIMIT_START,
     MISSED,
     MONEY_BACK,
+    NO_FAILURE,
     NOT_AGREED,
     OWING,
     PAY_AT_MOST,
@@ -108,6 +109,13 @@ _RELEASE: Final = re.compile(
     r"\breleases?\s+(?:\w+\s+){0,2}?(?:half|part|rest|balance|remainder|retention|deposit)\b", re.I
 )
 _LIABLE: Final = re.compile(rf"{LIABILITY.pattern}|{PAY_AT_MOST.pattern}", re.I)
+# Words for money in general, which do not say which sum is meant.
+_ANY_SUM: Final = frozenset(
+    content(
+        "pay payment payable sum amount money invoice fee charge price rent due owed owing full"
+        " instalment make receive interest undisputed properly debt"
+    )
+)
 _LEAD: Final = 90  # how far back from a reference to look for "notwithstanding"
 
 
@@ -187,6 +195,8 @@ class _Duty:
     who: Who = UNKNOWN
     words: set[str] = field(default_factory=set)
     timed: bool = False
+    denied: bool = False
+    """Whether it takes a right away, which nobody can break."""
 
 
 class _Builder:
@@ -602,6 +612,7 @@ class _Builder:
         for duty in self.duties:
             weights.update(duty.words)
             duty.timed = duty.timed or bool(duty.norm.timing)
+            duty.denied = bool(DENIAL.search(self.says(duty.norm.range)))
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
@@ -780,7 +791,7 @@ class _Builder:
         norm = duty.norm
         out = [
             c for c in norm.conditions
-            if (FAILURE.search(self.says(c)) or self.listed_events(c))
+            if (FAILURE.search(NO_FAILURE.sub(" ", self.says(c))) or self.listed_events(c))
             and not NOT_AGREED.search(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
@@ -825,7 +836,7 @@ class _Builder:
             and self.may_fail(d, at_fault)
             # Two things that follow from one failure are not breaches of each other.
             and not any(c[0] < place[1] and place[0] < c[1] for c in d.norm.conditions)
-            and not DENIAL.search(self.says(d.norm.range))
+            and not d.denied
         ]
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
@@ -853,12 +864,21 @@ class _Builder:
                 goods |= {"charge", "fee", "price", "rent", "invoice"}
             # Interest that is itself unpaid counts, but interest does not run on interest.
             every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
-            for duty in targets:
-                if self.is_payment(duty, goods, at_fault, interest=every):
-                    self.breach(duty, remedy, "duty", "unpaid", place, 0.8)
+            owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+            for duty in self.which_sum(owed, goods, words):
+                self.breach(duty, remedy, "duty", "unpaid", place, 0.8)
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights)
+
+    @staticmethod
+    def which_sum(owed: list[_Duty], goods: set[str], words: set[str]) -> list[_Duty]:
+        """Keep the sum a failure names: "the balance" is not the deposit."""
+        apart = words - _ANY_SUM
+        if len(owed) < 2 or not apart or len(goods) > 1:
+            return owed
+        shared = [len(apart & d.words) for d in owed]
+        return [d for d, n in zip(owed, shared, strict=True) if n == max(shared)]
 
     def this_article(self, remedy: _Duty, place: Range) -> list[Reference]:
         """Read "the insurance required by this Article" as a reference to the whole of it."""

@@ -192,6 +192,7 @@ class Facts:
     def from_dict(cls, data: Mapping[str, Any]) -> Facts:
         """Build from plain data, checking it."""
         values = dict(data)
+        values["metadata"] = dict(values.get("metadata", {}))
         for name, kind in _TYPES.items():
             values[name] = tuple(kind(**_tupled(raw)) for raw in values.get(name, ()))
         facts = cls(**values)

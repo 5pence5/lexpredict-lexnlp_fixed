@@ -10,6 +10,11 @@ from typing import Final
 
 from .facts import Facts, Range
 
+# "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
+_COMPOUND: Final = re.compile(
+    r"\s+(?!(?:Ltd|Limited|Inc|Incorporated|Corp|Corporation|Company|Group\s+(?:Ltd|Limited|plc)"
+    r"|Shall|Must|Will|May|Agrees?|And|Or)\b)[A-Z][a-z]+(?:-[A-Z]?[a-z]+)*\b"
+)
 _ALL: Final = re.compile(
     r"\b(?:each|every|either|neither|no|any|both|all|a|one|the|such|that|whichever|defaulting"
     r"|breaching|non-\w+)\s+(?:of\s+(?:the|them)\s*)?(?:\w+\s+)?(?:part(?:y|ies)|sides?)\b(?!['\u2019]s)",
@@ -54,6 +59,10 @@ class Who:
 UNKNOWN: Final = Who()
 
 
+def _key(name: str) -> str:
+    return " ".join(name.split()).casefold()
+
+
 class Parties:
     """Finds the parties named, or meant, in any range of one document."""
 
@@ -64,7 +73,7 @@ class Parties:
         for party in facts.parties:
             for name in (party.name, *party.aliases):
                 if name.strip():
-                    names.setdefault(" ".join(name.split()).lower(), set()).add(party.id)
+                    names.setdefault(_key(name), set()).add(party.id)
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
         found: dict[Range, str] = {}
@@ -72,17 +81,19 @@ class Parties:
             for mention in party.mentions:
                 found[mention] = party.id
         if self._names:
-            by_length = sorted(self._names, key=len, reverse=True)
+            as_given = {" ".join(n.split()) for p in facts.parties for n in (p.name, *p.aliases)}
+            by_length = sorted((n for n in as_given if n), key=lambda n: (-len(n), n))
             pattern = "|".join(re.escape(n).replace(r"\ ", r"\s+") for n in by_length)
             for match in re.finditer(rf"(?<!\w)(?:{pattern})(?!\w)", self._text, re.I):
-                if match[0][0].isupper():
-                    party_id = self._names[" ".join(match[0].split()).lower()]
+                said = " ".join(match[0].split())
+                party_id = self._names.get(_key(said))
+                if party_id and (said[0].isupper() or said in as_given):
                     found.setdefault(match.span(), party_id)
         self._mentions = sorted((s, e, p) for (s, e), p in found.items())
         self._roles = tuple(
             term.term.lower()
             for term in facts.terms
-            if term.term.lower() not in self._names
+            if _key(term.term) not in self._names
             and _ROLE.search(self._text[term.start : term.end])
         )
         self._role = (
@@ -104,11 +115,11 @@ class Parties:
 
     def lookup(self, name: str) -> str | None:
         """Return the party with exactly this name or role name."""
-        return self._names.get(re.sub(r"^the\s+", "", " ".join(name.split()).lower()))
+        return self._names.get(re.sub(r"^the\s+", "", _key(name)))
 
     @property
     def names(self) -> dict[str, str]:
-        """Lower-case name to party id."""
+        """Name without its capitals to party id."""
         return dict(self._names)
 
     def named_in(self, start: int, end: int) -> list[tuple[int, int, str]]:
@@ -117,13 +128,17 @@ class Parties:
         for s, e, party in self._mentions:
             if s >= end:
                 break
-            if s >= start and e <= end and not self._possessive(e, end):
+            if s >= start and e <= end and not self._possessive(e, end) and not self._part(e, end):
                 if out and s < out[-1][1]:  # keep the longer of two overlapping mentions
                     if e - s > out[-1][1] - out[-1][0]:
                         out[-1] = (s, e, party)
                     continue
                 out.append((s, e, party))
         return out
+
+    def _part(self, position: int, end: int) -> bool:
+        """Whether a name is only the first word of the name of a thing."""
+        return bool(_COMPOUND.match(self._text, position, end))
 
     def _possessive(self, position: int, end: int) -> bool:
         if re.search(

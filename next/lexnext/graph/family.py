@@ -8,9 +8,9 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from .amend_apply import Change, Consolidated, Origin, Problem, carry_facts, consolidate
-from .amend_read import Amendment, read_amendment
+from .amend_read import Amendment, read_amendments
 from .build import build_graph
-from .facts import Facts
+from .facts import Clause, Facts
 from .model import ContractGraph, Edge, Node, Span
 from .query import Match, Quote, describe
 
@@ -86,7 +86,9 @@ def build_family(
     afresh. Without it, facts are carried over from the documents they were
     found in, and a fact whose words were partly changed is left out.
     """
-    pairs: list[tuple[Facts, Amendment]] = [(a, read_amendment(a.text)) for a in amendments]
+    pairs: list[tuple[Facts, Amendment]] = [
+        (a, part) for a in amendments for part in read_amendments(a.text)
+    ]
     merged = consolidate(base, pairs, as_of)
     facts = carry_facts(base, pairs, merged)
     if read is not None:
@@ -99,25 +101,54 @@ def build_family(
 
 def _with_known_clauses(fresh: Facts, carried: Facts) -> Facts:
     """Give freshly read clauses the ids they had before, so that changes still find them."""
-    known: dict[str, str] = {}
-    for clause in carried.clauses:
-        known.setdefault(clause.label.lower().replace(" ", ""), clause.id)
+    known: dict[str, list[str]] = {}
+    for clause, label in zip(carried.clauses, _full_labels(carried), strict=True):
+        known.setdefault(label, []).append(clause.id)
+    taken = {f.id for f in fresh.all()} | {f.id for f in carried.all()}
     ids: dict[str, str] = {}
-    used: set[str] = {f.id for f in fresh.all()}
-    for clause in fresh.clauses:
-        old = known.get(clause.label.lower().replace(" ", ""))
-        if old is not None and old not in used:
-            ids[clause.id] = old
-            used.add(old)
+    for clause, label in zip(fresh.clauses, _full_labels(fresh), strict=True):
+        same = known.get(label)
+        if same:
+            ids[clause.id] = same.pop(0)
+            continue
+        name = clause.id  # a new clause must not get the id of another one
+        while name in taken:
+            name = f"new:{name}"
+        taken.add(name)
+        ids[clause.id] = name
+    others = {f.id for f in fresh.all()} - set(ids)
+    renamed = {x: f"fact:{x}" for x in others & set(ids.values())}
     data = fresh.to_dict()
+    for kind, items in data.items():
+        if kind == "clauses" or not isinstance(items, list):
+            continue
+        for raw in items:
+            raw["id"] = renamed.get(raw["id"], raw["id"])
     for raw in data["clauses"]:
-        raw["id"] = ids.get(raw["id"], raw["id"])
+        raw["id"] = ids[raw["id"]]
         raw["parent"] = ids.get(raw["parent"], raw["parent"])
     for raw in data["references"]:
         raw["targets"] = [ids.get(t, t) for t in raw["targets"]]
     data["doc"], data["title"] = carried.doc, carried.title
     data["date"], data["metadata"] = carried.date, dict(carried.metadata)
     return Facts.from_dict(data)
+
+
+def _full_labels(facts: Facts) -> list[str]:
+    """Give each clause its label with those of the clauses around it."""
+    clauses = {c.id: c for c in facts.clauses}
+    out: list[str] = []
+    for clause in facts.clauses:
+        parts: list[str] = []
+        step: Clause | None = clause
+        while step is not None and len(parts) < _DEEPEST:
+            parts.append("".join(step.label.lower().split()))
+            step = clauses.get(step.parent) if step.parent else None
+        out.append(" > ".join(reversed(parts)))
+    return out
+
+
+_DEEPEST = 20
 
 
 def _add_amendments(
@@ -127,11 +158,19 @@ def _add_amendments(
     merged: Consolidated,
 ) -> None:
     contract = f"doc:{facts.doc}"
+    seen: set[str] = set()
+    dates: dict[str, set[str | None]] = {}
     for doc, amendment in pairs:
+        dates.setdefault(doc.doc, set()).add(amendment.effective_date or doc.date)
+    for doc, amendment in pairs:
+        if doc.doc in seen:
+            continue
+        seen.add(doc.doc)
         graph.add_document(doc.doc, doc.text)
         node_id = f"doc:{doc.doc}"
         effective = amendment.effective_date or doc.date
-        attrs = {"effective": effective} if effective else {}
+        # A file with several amendments has no one date.
+        attrs = {"effective": effective} if effective and len(dates[doc.doc]) == 1 else {}
         graph.add_node(Node(node_id, "document", doc.title or doc.doc, attrs=attrs))
         where = amendment.base_range
         named = (Span(doc.doc, *where),) if where else ()

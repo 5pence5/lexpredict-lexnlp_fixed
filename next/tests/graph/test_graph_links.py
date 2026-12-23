@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from lexnext.graph import Amount, ContractGraph, Facts, Reference, Term, build_graph
+from lexnext.graph import Amount, ContractGraph, Facts, Norm, Reference, Term, build_graph
 
 from .helpers import GOLD, at, clause, load, norm, party
 from .score_links import score
@@ -650,7 +650,7 @@ def test_a_remedy_with_no_known_cause_is_marked():
     graph = build_graph(adrift())
     assert not links(graph, "on_breach")
     assert {n.id for n in graph.nodes("duty") if n.attrs.get("unlinked")} == {"vines"}
-    assert graph.node("vines").attrs["at_fault"] == ["p"]
+    assert graph.node("vines").attrs["at_fault"] == ("p",)
     assert ContractGraph.from_json(graph.to_json()).to_dict() == graph.to_dict()
 
 
@@ -811,3 +811,102 @@ def test_who_acts_is_read_after_by(said, bound):
         norms=(norm(text, "a", said, bearer=said.split(" m")[0]),),
     )
     assert {e.target for e in build_graph(facts).edges("bound")} == bound
+
+
+def test_an_unpaid_balance_is_not_an_unpaid_deposit():
+    found = breaches(
+        "Pike shall pay the deposit. Pike shall pay the balance. "
+        "If Pike fails to pay the balance, Pike shall pay a fine. "
+        "If Pike fails to pay any sum due, Orla may stop.",
+        [
+            duty("deposit", "Pike shall pay the deposit", "Pike"),
+            duty("balance", "Pike shall pay the balance", "Pike"),
+            duty(
+                "fine",
+                "If Pike fails to pay the balance, Pike shall pay a fine",
+                "Pike",
+                conditions=["If Pike fails to pay the balance"],
+            ),
+            duty(
+                "stop",
+                "If Pike fails to pay any sum due, Orla may stop",
+                "Orla",
+                kind="permission",
+                conditions=["If Pike fails to pay any sum due"],
+            ),
+        ],
+    )
+    assert {a for a, b in found if b == "fine"} == {"balance"}
+    assert {"deposit", "balance"} <= {a for a, b in found if b == "stop"}
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If Pike is not in default under this Agreement",
+        "If Pike has not breached this Agreement",
+        "If Pike does not miss a mowing of the lawn",
+        "If Pike has not failed to mow the lawn",
+        "If the mowing of the lawn is never late",
+    ],
+)
+def test_a_reward_for_keeping_a_promise_is_no_remedy(condition):
+    assert two_steps(condition) == set()
+
+
+def test_a_thing_named_after_a_party_is_not_the_party():
+    facts = contract(
+        "Pike Data shall be deleted. Pike shall rest. The Pike Personnel shall smile.",
+        [
+            duty("data", "Pike Data shall be deleted", "Pike Data"),
+            duty("rest", "Pike shall rest", "Pike"),
+            duty("smile", "The Pike Personnel shall smile", "The Pike Personnel"),
+        ],
+    )
+    assert links(build_graph(facts), "bound") == {("rest", "p")}
+
+
+@pytest.mark.parametrize("name", ["eBay", "3M Company", "de Vries BV", "\u0130nan Ltd"])
+def test_names_that_do_not_start_with_a_plain_capital(name):
+    text = f"{name} shall smile."
+    facts = Facts(
+        doc="d",
+        text=text,
+        parties=(party(text, "p", name),),
+        norms=(norm(text, "n", f"{name} shall smile", bearer=name),),
+    )
+    assert links(build_graph(facts), "bound") == {("n", "p")}
+
+
+def test_an_old_letter_in_a_name_does_not_stop_the_build():
+    text = "Miss Jones shall smile. Mi\u017fs Jones shall rest."
+    facts = Facts(
+        doc="d",
+        text=text,
+        parties=(party(text, "p", "Miss Jones"),),
+        norms=(norm(text, "n", "Mi\u017fs Jones shall rest", bearer="Mi\u017fs Jones"),),
+    )
+    assert links(build_graph(facts), "bound") == {("n", "p")}
+
+
+def test_a_long_gap_in_a_cap_does_not_slow_the_build():
+    text = "Orla shall smile. " + " " * 12_000 + "It is limited to \u00a35."
+    start = text.index("smile. ") + 7
+    facts = Facts(
+        doc="d",
+        text=text,
+        norms=(Norm(id="n", start=start, end=len(text), kind="exemption"),),
+        amounts=(
+            Amount(
+                id="a",
+                start=len(text) - 3,
+                end=len(text) - 1,
+                kind="cap",
+                value="5",
+                currency="GBP",
+            ),
+        ),
+    )
+    begun = time.perf_counter()
+    build_graph(facts)
+    assert time.perf_counter() - begun < 1

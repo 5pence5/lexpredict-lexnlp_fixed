@@ -1,11 +1,17 @@
 # SPDX-License-Identifier: MIT
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
 
 from lexnext.graph import (
+    ContractGraph,
+    Deadline,
+    Facts,
     Length,
+    Node,
     Query,
+    Term,
     ask,
     build_graph,
     cost_of_delay,
@@ -16,7 +22,7 @@ from lexnext.graph import (
 )
 from lexnext.graph.timing import read_date, read_length, read_relation
 
-from .helpers import load
+from .helpers import at, load, norm, party
 from .test_graph_links import adrift, contract, duty
 
 
@@ -177,3 +183,178 @@ def test_another_partys_duty_is_no_answer_to_what_must_x_pay():
         ],
     )
     assert not ask(build_graph(facts), "What must Pike pay towards the grant?")
+
+
+def pair():
+    """Return a contract where the two parties have duties that are easy to mix up."""
+    text = [
+        ("invoice", "Pike", "obligation", "Pike shall pay each invoice within 30 days", 30),
+        ("rebate", "Orla", "obligation", "Orla shall pay Pike a rebate within 5 days", 5),
+        ("stop", "Orla", "permission", "If Pike fails to pay an invoice, Orla may stop", None),
+        ("insure", "Pike", "obligation", "Pike shall keep insurance", None),
+        ("sub", "Orla", "prohibition", "Orla shall not subcontract within 20 days", 20),
+        ("bill", "Orla", "permission", "Orla may send bills within 15 days", 15),
+        ("late", "Orla", "obligation", "Orla shall sweep up after the Works Period", None),
+    ]
+    facts = contract(
+        ". ".join(row[3] for row in text) + ". Works Period means within 9 days of today.",
+        [
+            duty(
+                name, said, who, kind=kind,
+                **({"timing": [f"within {days} days"]} if days else {}),
+                **({"conditions": ["If Pike fails to pay an invoice"]} if name == "stop" else {}),
+                **({"timing": ["after the Works Period"]} if name == "late" else {}),
+            )
+            for name, who, kind, said, days in text
+        ],
+    )  # fmt: skip
+    limits = [(d, f"within {d} days") for *_, d in text if d] + [(9, "within 9 days of today")]
+    use = facts.text.index("Works Period")
+    start = facts.text.index("Works Period means")
+    return build_graph(
+        replace(
+            facts,
+            deadlines=tuple(
+                Deadline(id=f"d{n}", start=at(facts.text, q)[0], end=at(facts.text, q)[1],
+                         relation="within", value=n, unit="day")
+                for n, q in limits
+            ),
+            terms=(
+                Term(id="t", start=start, end=len(facts.text) - 1, term="Works Period",
+                     uses=((use, use + 12),)),
+            ),
+        )
+    )  # fmt: skip
+
+
+def found(question, **rest):
+    return {m.duty for m in ask(pair(), question, **rest).matches}
+
+
+@pytest.mark.parametrize(
+    ("question", "duties"),
+    [
+        ("What happens if Pike doesn't pay Orla?", {"invoice"}),
+        ("What are Pike's obligations within 60 days?", {"invoice"}),
+        ("What are the obligations of Orla within 60 days?", {"rebate"}),
+        ("What must Orla not do within 60 days?", {"sub"}),
+        ("What may Orla do within 60 days?", {"bill"}),
+        ("What is Orla allowed to do within 60 days?", {"bill"}),
+        ("What must Pike do in 1,000 days?", {"invoice"}),
+        ("What must Pike do within one hundred and twenty days?", {"invoice"}),
+        ("What must Orla do within the next month?", {"rebate"}),
+    ],
+)
+def test_who_and_what_a_question_is_about(question, duties):
+    assert found(question) == duties
+
+
+def test_our_obligations_are_those_of_whoever_asks():
+    assert found("What are our obligations within 60 days?", asked_by="p") == {"invoice"}
+    assert found("What are our obligations within 60 days?") == {"invoice", "rebate"}
+
+
+@pytest.mark.parametrize(
+    "question", ["Must Orla have insurance?", "Can Pike subcontract?", "What must the sweeper pay?"]
+)
+def test_what_binds_somebody_else_is_no_answer(question):
+    answer = ask(pair(), question)
+    assert not answer
+    assert "Nothing states this for" in answer.reason or "the sweeper" in answer.reason
+
+
+def test_what_a_party_is_owed_names_who_is_bound():
+    answer = ask(pair(), "Does Pike get a rebate?")
+    assert [m.duty for m in answer.matches] == ["rebate"]
+    assert answer.matches[0].notes == ("This binds Orla Ltd, not Pike Ltd.",)
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["What must Pike do in no less than 30 days?", "What must Pike do within several days?"],
+)
+def test_a_time_limit_that_cannot_be_used_is_not_dropped(question):
+    answer = ask(pair(), question)
+    assert not answer
+    assert "time limit" in answer.reason
+
+
+def test_a_party_that_is_not_in_the_contract_is_an_error():
+    with pytest.raises(ValueError, match="no party has the id"):
+        find(pair(), Query(party="Orla"))
+    with pytest.raises(ValueError, match="no party has the id"):
+        ask(pair(), "What must we do?", asked_by="Orla")
+
+
+def test_a_breach_of_a_clause_leads_to_that_clause():
+    facts = contract(
+        "1 Pike shall keep records. 2 If clause 1 is breached, Pike shall pay a fine. "
+        "3 Pike shall repay the loan.",
+        [
+            duty("keep", "Pike shall keep records", "Pike"),
+            duty("fine", "If clause 1 is breached, Pike shall pay a fine", "Pike",
+                 conditions=["If clause 1 is breached"]),
+            duty("loan", "Pike shall repay the loan", "Pike"),
+        ],
+        clauses=[("1", "1 Pike shall keep records."), ("2", "2 If clause 1 is breached"),
+                 ("3", "3 Pike shall repay the loan.")],
+        refs=[("clause 1", "c1")],
+    )  # fmt: skip
+    graph = build_graph(facts)
+    for question in (
+        "What happens if clause 1 is breached?",
+        "What happens if Pike breaches clause 1?",
+        "What is the penalty for breach of clause 1?",
+    ):
+        matches = ask(graph, question).matches
+        assert [m.duty for m in matches] == ["keep"]
+        assert [c.duty for c in matches[0].consequences] == ["fine"]
+    assert [m.duty for m in ask(graph, "When must the loan be repaid?").matches] == ["loan"]
+
+
+def test_the_word_the_is_not_a_party():
+    text = "The Royal Bank plc shall lend. Jones Ltd shall repay the loan."
+    graph = build_graph(
+        Facts(
+            doc="d",
+            text=text,
+            parties=(party(text, "b", "The Royal Bank plc"), party(text, "j", "Jones Ltd")),
+            norms=(
+                norm(text, "lend", "The Royal Bank plc shall lend", bearer="The Royal Bank plc"),
+                norm(text, "repay", "Jones Ltd shall repay the loan", bearer="Jones Ltd"),
+            ),
+        )
+    )
+    answer = ask(graph, "What does the agreement say about how to repay the loan?")
+    assert (answer.query.party, [m.duty for m in answer.matches]) == (None, ["repay"])
+    assert ask(graph, "What must the Royal Bank do?").query.party == "b"
+
+
+@pytest.mark.parametrize(
+    ("amount", "late", "cost"),
+    [
+        ({"kind": "rate", "value": "1", "per": "day", "cap": "5000", "cap_unit": "currency"},
+         100, 5000),
+        ({"kind": "rate", "value": "1", "per": "day", "cap": "5000", "cap_unit": "currency"},
+         2, 2000),
+        ({"kind": "percent", "value": "1", "per": "day", "cap": "10", "cap_unit": "percent"},
+         50, 10_000),
+        ({"kind": "rate", "value": "1", "per": "day", "cap": "5"}, 100, None),
+        ({"kind": "fixed", "value": "500", "per": "day"}, 3, None),
+        ({"kind": "rate", "value": "500", "currency": "GBP"}, 5, None),
+        ({"kind": "fixed", "value": "500", "currency": "GBP"}, 0, 0),
+        ({"kind": "fixed", "value": "500", "currency": "GBP"}, 5, 500),
+        ({"kind": "fixed", "value": "NaN", "currency": "GBP"}, 1, None),
+        ({"kind": "fixed", "value": "Infinity", "per": "day", "currency": "GBP"}, 0, None),
+    ],
+)  # fmt: skip
+def test_what_a_delay_costs(amount, late, cost):
+    graph = ContractGraph({"d": "text"})
+    graph.add_node(Node("a", "amount", "x", attrs=amount))
+    assert cost_of_delay(graph, "a", late, Decimal(100_000)) == cost
+
+
+def test_a_liability_cap_is_not_shown_as_no_liability(services):
+    said = to_markdown(ask(services, "What is the most the Supplier can be made to pay?"))
+    assert "has limited liability" in said
+    assert "not bound" not in said

@@ -527,3 +527,153 @@ def test_time_grows_with_length_and_not_faster(piece: str) -> None:
 
     small, large = min(seconds(10_000) for _ in range(3)), seconds(40_000)
     assert large < 8 * small + 0.5
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Clause 2 (other than clause 2.1) is deleted.",
+        "All of clause 2 except clause 2.1 is deleted.",
+        "Clause 2.2 is deleted except for the first sentence.",
+        "Clause 2.1 is deleted if the Customer fails to pay by 1 May 2021.",
+        "If the Customer defaults, clause 2.1 is deleted.",
+        "Upon receipt of £10,000, clause 2.1 shall be deleted.",
+        "Subject to payment of £10,000, clause 2.1 is deleted.",
+        "Clause 2.2 is deleted for the period from 1 May 2021 to 1 July 2021.",
+        "Clause 2.2 is deleted in respect of invoices issued after 1 May 2021.",
+        "For the purposes of the Berlin site, clause 2.1 is deleted.",
+        'Clause 2.1 is amended by deleting everything after "30 days".',
+        'The words after "Fee" in clause 2.1 are deleted.',
+        'Clause 2.1 is amended by replacing all words before "The Buyer" with "Pay."',
+        'Clause 2.2 is amended by deleting the words "Invoices" through "resolution".',
+        'Clause 2.2 is amended by deleting the words from "Invoices" to "resolution".',
+        'In clause 2.2, replace the words beginning with "All" and ending with "due" with "A".',
+        'In clause 2.1, the words "Fee" and "tax" are replaced with "Charge".',
+        "Clause 2.1 and the last sentence of clause 2.2 are deleted.",
+        "The first sentence of clause 2.1 and clause 2.2 are deleted.",
+        "Clause 2.1 is amended by deleting the first sentence and the last sentence.",
+        "All references to clause 2.2 are deleted.",
+        "Clause 2.1 of the Loan Agreement dated 1 May 2018 is deleted.",
+        "Clause 2.2 is moved to follow clause 4.1.",
+        "Clause 2.1 is reinstated.",
+    ],
+)
+def test_a_change_that_is_limited_or_unclear_is_left_to_a_person(body):
+    found = read(UK, f"1. {body}")
+    assert found
+    assert {op for op, *_ in found} == {"other"}
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Neither clause 2.1 nor clause 2.2 is deleted.",
+        "No part of clause 2.1 is deleted.",
+        "Clause 2.1 is in no way amended or deleted.",
+    ],
+)
+def test_a_denied_change_is_no_change(body):
+    assert read(UK, f"1. {body}") == []
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        ('In clause 2.1, "Fee" is replaced with "Charge" and "tax" is replaced with "VAT".',
+         [("replace_text", "2.1", "Fee", "Charge"), ("replace_text", "2.1", "tax", "VAT")]),
+        ('In clause 2.1, replace "Fee" by "Charge" and "tax" by "VAT".',
+         [("replace_text", "2.1", "Fee", "Charge"), ("replace_text", "2.1", "tax", "VAT")]),
+        ('In clause 2.1, "a" is replaced with "b", and in clause 4.1, "c" is replaced with "d".',
+         [("replace_text", "2.1", "a", "b"), ("replace_text", "4.1", "c", "d")]),
+        ('In clause 2.2, "4%" is replaced with "5%" and "30 days" is deleted.',
+         [("replace_text", "2.2", "4%", "5%"), ("delete_text", "2.2", "30 days", None)]),
+        ('In clause 2.1, insert "monthly" after "Fee" and insert "all" before "tax".',
+         [("insert_text", "2.1", None, "monthly"), ("insert_text", "2.1", None, "all")]),
+        ('Clause 2.2 is amended by deleting "It is fixed." and adding "Cap." at the end.',
+         [("delete_text", "2.2", "It is fixed.", None), ("append_text", "2.2", None, "Cap.")]),
+        ('For "30 days" in clause 4.1 substitute "60 days".',
+         [("replace_text", "4.1", "30 days", "60 days")]),
+        ("Clause 2.1 of the Services Agreement is deleted.",
+         [("delete_clause", "2.1", None, None)]),
+    ],
+)  # fmt: skip
+def test_each_change_in_a_sentence_is_read(body, expected):
+    assert read(UK, f"1. {body}") == expected
+
+
+def test_fewer_new_clauses_than_old_ones_delete_the_rest():
+    body = '1. Clauses 2.1, 2.2 and 2.3 are deleted and replaced with:\n\n"2.1 One.\n\n2.2 Two."'
+    assert read(UK, body) == [
+        ("replace_clause", "2.1", None, "2.1 One."),
+        ("replace_clause", "2.2", None, "2.2 Two."),
+        ("delete_clause", "2.3", None, None),
+    ]
+
+
+@pytest.mark.parametrize(
+    "closing",
+    [
+        "This Deed is governed by English law.",
+        "Governing law. This Deed is governed by English law.",
+        "The Agreement otherwise remains in full force and effect.",
+        "The parties have signed this Deed on the date above.",
+    ],
+)
+def test_the_amendments_own_last_words_are_not_contract_text(closing):
+    body = f"1. Clause 2.1 is replaced with the following:\n\n2.1 Pay.\n\n{closing}"
+    assert read(UK, body) == [("replace_clause", "2.1", None, "2.1 Pay.")]
+
+
+def test_an_instruction_can_have_its_own_date():
+    for body in (
+        "Clause 2.2 is deleted effective 1 January 2030.",
+        "With effect from 1 January 2030, clause 2.2 is deleted.",
+    ):
+        (found,) = read_amendment(UK.format(f"1. {body}")).instructions
+        assert (found.op, found.effective) == ("delete_clause", "2030-01-01")
+
+
+def test_renumbering_the_rest_is_reported():
+    found = read(
+        UK, "1. Clause 2.1 is deleted and the remaining clauses are renumbered accordingly."
+    )
+    assert [op for op, *_ in found] == ["delete_clause", "other"]
+
+
+@pytest.mark.parametrize(
+    ("said", "date"),
+    [
+        ("and takes effect on 1 January 2022", "2022-01-01"),
+        ("and shall take effect from 1 January 2022", "2022-01-01"),
+        ("and comes into force on 1 January 2022", "2022-01-01"),
+        ("with effect from 1 January 2022", "2022-01-01"),
+        ("and takes effect 30 days after signature", None),
+        ("", "2021-03-03"),
+    ],
+)
+def test_the_day_it_takes_effect_is_not_the_day_it_is_made(said, date):
+    text = (
+        f"AMENDMENT NO. 1\n\nThis Amendment is made on 3 March 2021 {said}. It amends the "
+        "Services Agreement dated 1 June 2019.\n\nThe parties agree as follows:\n\n"
+        "1. Clause 2.1 is deleted.\n"
+    )
+    assert read_amendment(text).effective_date == date
+
+
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "Amendment to Agreement\n",
+        '1. Clause 2.1 is replaced with the following: "Pay the Fee."\n\n',
+        "clause 2.1 is deleted and ",
+        '"a" is replaced with "b" and ',
+    ],
+)
+def test_repeated_text_takes_linear_time(unit):
+    times = []
+    for size in (15_000, 60_000):
+        text = UK.format(unit * (size // len(unit)))
+        start = time.perf_counter()
+        read_amendments(text)
+        times.append(time.perf_counter() - start)
+    assert times[1] < times[0] * 9 + 0.1  # four times the text, with room for noise

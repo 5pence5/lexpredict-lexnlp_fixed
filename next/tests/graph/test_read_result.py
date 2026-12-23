@@ -400,3 +400,13 @@ Buyer 0.5% of the Price for each week of delay, up to 5% of the Price.
     rate = graph.node(only(graph.out(pay.id, "amount")).target)
     assert (rate.attrs["value"], rate.attrs["per"], rate.attrs["cap"]) == ("0.5", "week", "5")
     assert [a.kind for a in facts.amounts] == ["rate", "cap"]
+
+
+@pytest.mark.parametrize(
+    ("each", "kind", "per"),
+    [("week", "rate", "week"), ("business day", "rate", "business_day"),
+     ("quarter", "rate", None), ("minute", "rate", None), (None, "fixed", None)],
+)  # fmt: skip
+def test_a_rate_is_never_given_the_wrong_unit(each, kind, per):
+    amount = only(money(MoneyTerm(Const(Quantity(Decimal(50), "GBP", each)))).facts().amounts)
+    assert (amount.kind, amount.value, amount.per) == (kind, "50", per)

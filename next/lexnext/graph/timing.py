@@ -40,16 +40,22 @@ _TENS: Final = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eight
 _NUMBERS: Final = {
     **{w: i for i, w in enumerate(_SMALL)},
     **{w: 20 + 10 * i for i, w in enumerate(_TENS)},
-    **{f"{t}{j}{u}": 20 + 10 * i + n for i, t in enumerate(_TENS)
-       for n, u in enumerate(_SMALL[:10]) if n for j in "- "},
-    "a": 1, "an": 1, "couple of": 2, "fortnight": 14, "hundred": 100, "one hundred": 100,
-}  # fmt: skip
+}
 _NUMBER: Final = "|".join(sorted(map(re.escape, _NUMBERS), key=len, reverse=True))
+_WORDS: Final = rf"(?:{_NUMBER}|hundred|thousand)\b"
+_HALF: Final = r"(?:[\s-]++and[\s-]++a[\s-]++half\b)"
 _LENGTH: Final = re.compile(
-    rf"""(?<![\w.,])(?:(?P<word>{_NUMBER})\s*(?:\(\s*(?P<paren>\d+)\s*\))?|(?P<digits>\d+(?:\.\d+)?))
-        [\s-]*(?:(?:calendar|consecutive|full|clear|whole)\s+)?
-        (?P<business>(?:business|working|banking)\s+)?
-        (?P<unit>hour|day|week|month|year)s?\b""",
+    rf"""(?<![\w.,/])(?:
+          (?P<half>half\s++an?)\b
+        | (?P<word>(?:a\s++couple\s++of|couple\s++of|(?:an?[\s-]++)?{_WORDS}
+              (?:[\s-]++(?:and[\s-]++)?{_WORDS}){{0,8}}+|an?)\b)
+          \s*+(?:\(\s*+(?P<paren>\d+(?:,\d{{3}})*)\s*+\))?
+        | (?P<digits>\d{{1,3}}(?:,\d{{3}})+|\d+(?:\.\d+)?)
+        )
+        (?P<more>and\s++a\s++half\b|{_HALF})?
+        [\s-]*+(?:(?:calendar|consecutive|full|clear|whole)\s++)?
+        (?P<business>(?:business|working|banking)\s++)?
+        (?P<unit>hour|day|week|fortnight|month|year)s?\b (?P<after>{_HALF})?""",
     re.I | re.X,
 )
 _MONTHS: Final = [
@@ -121,6 +127,9 @@ class Length:
         """Whether this is no longer than a limit: "yes", "no" or "depends" on the calendar."""
         if self.unit == limit.unit:
             return "yes" if self.value <= limit.value else "no"
+        if {self.unit, limit.unit} == {"month", "year"}:
+            mine, most = (x.value * (12 if x.unit == "year" else 1) for x in (self, limit))
+            return "yes" if mine <= most else "no"
         low, high = self.days()
         limit_low, limit_high = limit.days()
         if high <= limit_low:
@@ -133,16 +142,46 @@ class Length:
         return f"{number} {unit}" if self.value == 1 else f"{number} {unit}s"
 
 
+def _count(words: str) -> float:
+    """Return the number that words such as "one hundred and twenty" stand for."""
+    total = part = 0
+    for word in re.split(r"[\s-]+", words.lower()):
+        if word in {"a", "an", "of", "and"}:
+            continue
+        if word == "couple":
+            return 2
+        if word == "hundred":
+            part = max(part, 1) * 100
+        elif word == "thousand":
+            total, part = total + max(part, 1) * 1000, 0
+        else:
+            value = _NUMBERS[word]
+            fits = part % 100 == 0 or (part % 100 >= 20 and part % 10 == 0 and value < 10)
+            if not fits:  # "twenty or thirty": two numbers, of which the last counts
+                total = part = 0
+            part += value
+    return total + part or 1
+
+
 def read_length(text: str) -> tuple[Length, Range] | None:
     """Return the first length of time in a text, and where it is."""
     match = _LENGTH.search(text)
     if not match:
         return None
-    if match["digits"] or match["paren"]:
-        value = float(match["digits"] or match["paren"])
+    digits = match["digits"] or match["paren"]
+    if match["half"]:
+        value = 0.5
     else:
-        value = float(_NUMBERS[match["word"].lower()])
-    unit = "business_day" if match["business"] else match["unit"].lower()
+        value = float(digits.replace(",", "")) if digits else _count(match["word"])
+    if match["more"] or match["after"]:
+        value += 0.5
+    unit = match["unit"].lower()
+    if unit == "fortnight":
+        value, unit = value * 2, "week"
+    if match["business"]:
+        if unit != "day":
+            return None  # "two working weeks" has no agreed length
+        unit = "business_day"
     return Length(value, cast("Unit", unit)), match.span()
 
 

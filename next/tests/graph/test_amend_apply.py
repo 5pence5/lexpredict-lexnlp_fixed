@@ -646,3 +646,54 @@ def test_long_contract_with_many_changes_is_fast() -> None:
     carry_facts(base, [pair], result)
     assert time.perf_counter() - start < 10
     assert len(result.changes) == 200
+
+
+def test_a_named_sentence_is_always_respected():
+    one = amendment('1. In the second sentence of clause 2.2, "4%" is replaced with "5%".')
+    done = consolidate(facts("base", BASE), [one])
+    assert done.text == BASE
+    assert [p.code for p in done.problems] == ["old_wording_not_found"]
+
+
+def test_an_instruction_waits_for_its_own_date():
+    one = amendment(
+        "1. Clause 2.1 is deleted effective 1 January 2030.\n\n2. Clause 2.2 is deleted."
+    )
+    done = consolidate(facts("base", BASE), [one], datetime.date(2022, 1, 1))
+    assert [c.label for c in done.changes] == ["2.2"]
+    assert [p.code for p in done.problems] == ["not_in_effect"]
+
+
+def test_clauses_added_after_the_same_clause_keep_their_order():
+    new = 'New clause 2.2{0} is inserted after clause 2.2: "2.2{0} Clause {0}."'
+    one = amendment("\n\n".join(f"{n}. " + new.format(x) for n, x in enumerate("AB", 1)))
+    done = consolidate(facts("base", BASE), [one])
+    assert not done.problems
+    assert done.text.index("2.2A") < done.text.index("2.2B") < done.text.index("2.3 The")
+
+
+def test_changes_after_an_unapplied_renumbering_carry_a_warning():
+    first = amendment(
+        "1. Clause 2.1 is deleted and the remaining clauses are renumbered accordingly.", "a1"
+    )
+    second = amendment("1. Clause 2.2 is deleted.", "a2")
+    done = consolidate(facts("base", BASE), [first, second])
+    assert [bool(c.notes) for c in done.changes] == [False, True]
+
+
+def test_wording_used_twice_brings_its_duty_twice():
+    duty = "The Customer shall pay tax."
+    given, read = amendment(f'1. Clauses 2.1 and 2.3 are each deleted and replaced with: "{duty}"')
+    start = given.text.index(duty)
+    norm = Norm(id="n", start=start, end=start + len(duty), kind="obligation",
+                bearer=(start, start + 12))  # fmt: skip
+    pairs = [(dataclasses.replace(given, norms=(norm,)), read)]
+    base = facts("base", BASE)
+    done = consolidate(base, pairs)
+    carried = carry_facts(base, pairs, done)
+    assert len(carried.norms) == 2
+    assert len({n.id for n in carried.norms}) == 2
+    for n in carried.norms:
+        assert carried.text[n.start : n.end] == duty
+        assert n.bearer
+        assert n.start == n.bearer[0]
