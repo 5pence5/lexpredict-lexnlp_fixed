@@ -36,7 +36,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `finding.drafting` | Undefined, unused or doubly defined terms, and broken references | `terms.fault` |
 
 Relation kinds have their own names: `clause.part_of`, `term.refers_to`, `mention.refers_to`, `reference.points_to`,
-`citation.antecedent`, `payment.based_on` (a formula uses an amount the document defines) and
+`citation.antecedent`, `citation.parallel` (two citations of one case), `payment.based_on` (a formula uses an amount the document defines) and
 `anchored_to` (a deadline starts from a date).
 
 Overlaps are settled within one exact kind. Use sub-kinds for things that should not compete.

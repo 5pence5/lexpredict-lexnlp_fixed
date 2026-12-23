@@ -660,7 +660,7 @@ requires-dist = [
     { name = "pypdfium2", marker = "extra == 'ocr'", specifier = ">=5.0" },
     { name = "pypdfium2", marker = "extra == 'pdf'", specifier = ">=5.0" },
     { name = "rapidocr", marker = "extra == 'ocr'", specifier = ">=3.9" },
-    { name = "tokenizers", marker = "extra == 'models'", specifier = ">=0.20,<1" },
+    { name = "tokenizers", marker = "extra == 'models'", specifier = ">=0.21,<1" },
 ]
 provides-extras = ["claude", "models", "pdf", "ocr"]
 
@@ -678,7 +678,7 @@ dev = [
     { name = "pytest-xdist", specifier = ">=3.6" },
     { name = "ruff", specifier = ">=0.15" },
     { name = "safetensors", specifier = ">=0.4" },
-    { name = "tokenizers", specifier = ">=0.20,<1" },
+    { name = "tokenizers", specifier = ">=0.21,<1" },
     { name = "types-jsonschema" },
 ]
 
