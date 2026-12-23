@@ -583,10 +583,9 @@ class _Builder:
         carried = self._last_decimal(box) if article is not None and not runs else None
 
         # A title in capitals carries on the count whose titles are in capitals.
+        newest = runs[::-1]
         nearest = (
-            sorted(reversed(runs), key=lambda x: mark.loud and not x.mark.loud)
-            if len(n) == 1
-            else runs[::-1]
+            sorted(newest, key=lambda x: mark.loud and not x.mark.loud) if len(n) == 1 else newest
         )
         for fits in (_succeeds, lambda old, new: self._skips(i, mark, old, new)):
             for node in nearest:
