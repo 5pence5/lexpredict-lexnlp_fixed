@@ -96,7 +96,9 @@ class Checker:
             start += 1
         while original[end - 1].isspace():
             end -= 1
-        quote = Quote(start, end, original[start:end], match.exact, widened, places)
+        quote = Quote(
+            start, end, original[start:end], match.exact, widened, places, match.over_page_break
+        )
         return Proof(quote, shown, sentence)
 
     def _look_up(

@@ -12,6 +12,10 @@ from ``non-exclusive``.
 Even an exact quote can mislead by what it omits. When the rest of the sentence
 holds a word such as "not", "except" or "unless", the quote is widened to the
 whole sentence.
+
+A page break can put a page number, a running header or a ruled line in the
+middle of a sentence. A quote may pass over those. It still covers them in the
+source, and the match says so.
 """
 
 from __future__ import annotations
@@ -20,7 +24,8 @@ import re
 import unicodedata
 from array import array
 from bisect import bisect_left
-from collections.abc import Iterable
+from collections import Counter
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Final
@@ -78,11 +83,18 @@ class Comparable:
 
     __slots__ = ("positions", "text")
 
-    def __init__(self, source: str) -> None:
+    def __init__(self, source: str, leave_out: Sequence[Span] = ()) -> None:
         pieces: list[str] = []
         positions = array("q")
         last_dash = -2
+        gaps = iter(leave_out)
+        gap = next(gaps, None)
         for index, char in enumerate(source):
+            if gap is not None and index >= gap.start:
+                if index < gap.end:
+                    char = " "  # noqa: PLW2901
+                else:
+                    gap = next(gaps, None)
             if char.isspace():
                 if pieces and (pieces[-1] == " " or _binds_right(pieces)):
                     continue
@@ -293,6 +305,8 @@ class Match:
     span: Span
     exact: bool
     """Whether it matched character for character, or only word for word."""
+    over_page_break: bool = False
+    """Whether it passes over a page number, a running header or a ruled line."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -319,14 +333,78 @@ def _occurrences(needle: str, haystack: str) -> Iterable[int]:
         position = following
 
 
+# A ruled line, as under a heading. Underscores are left alone: they are blanks to fill in.
+_RULE: Final = re.compile(r"(?<=\s)(?<![$\u00a3\u20ac]\s)[-=*\u2013\u2014]{4,200}(?=\s)")
+_LINE_ALONE: Final = re.compile(r"(?<=\n)[^\S\n]*(\S[^\n]{0,200})(?=\n|\Z)")
+_NUMBERED_PAGE: Final = re.compile(
+    r"(?:[-\u2013\u2014][^\S\n]?|page[^\S\n]+)?(?:[a-z]-)?(\d{1,3})"
+    r"(?:[^\S\n]+of[^\S\n]+\d{1,3})?(?:[^\S\n]?[-\u2013\u2014])?",
+    re.IGNORECASE,
+)
+_PAGE_MARK: Final = re.compile(r"<PAGE>", re.IGNORECASE)
+_BELONGS: Final = re.compile(
+    r"^(?:exhibit|schedule|annex|appendix|attachment|article|section|clause|part|item)\b|[:;,]$",
+    re.IGNORECASE,
+)
+"""Lines that may return often and still say something, such as a heading."""
+_REPEATS: Final = 3
+"""How often a line must return, apart from its figures, to count as a running header."""
+
+
+def page_furniture(text: str) -> tuple[Span, ...]:
+    """Return what belongs to the page and not to the text: numbers, headers, ruled lines.
+
+    A bare number counts only when the page before or after it is numbered too,
+    so that a figure in a table is not taken for one. A line with a word such as
+    "not" or "except" never counts.
+    """
+    found = [Span(*match.span()) for match in _RULE.finditer(text)]
+    lines = []
+    for match in _LINE_ALONE.finditer(text):
+        before = text[max(0, match.start() - 80) : match.start()]
+        after = text[match.end() : match.end() + 80]
+        apart = _BLANK_LINE.search(before + "\n") or _BLANK_LINE.match(after) or "\f" in before
+        if apart:
+            lines.append((Span(*match.span(1)), match.group(1).strip()))
+    numbers = [
+        (span, int(page.group(1)))
+        for span, line in lines
+        if (page := _NUMBERED_PAGE.fullmatch(line)) is not None
+    ]
+    for index, (span, number) in enumerate(numbers):
+        others = {n for _, n in numbers[max(0, index - 2) : index]}
+        later = {n for _, n in numbers[index + 1 : index + 3]}
+        if number - 1 in others or number + 1 in later:
+            found.append(span)
+    looks = Counter(_without_figures(line) for _, line in lines)
+    for span, line in lines:
+        look = _without_figures(line)
+        letters = sum(char.isalpha() for char in look)
+        repeated = letters >= MIN_HEADER_LETTERS and looks[look] >= _REPEATS
+        if (
+            repeated and not _CUES.search(line) and not _BELONGS.search(line)
+        ) or _PAGE_MARK.fullmatch(line):
+            found.append(span)
+    return merge_spans(found)
+
+
+MIN_HEADER_LETTERS: Final = 6
+
+
+def _without_figures(line: str) -> str:
+    return " ".join(re.sub(r"\d+", "0", line).split())
+
+
 class QuoteFinder:
     """Looks up quotes in one text. Build it once and reuse it."""
 
-    __slots__ = ("_comparable", "text")
+    __slots__ = ("_bare", "_comparable", "_furniture", "text")
 
     def __init__(self, text: str) -> None:
         self.text: Final = text
         self._comparable: Comparable | None = None
+        self._bare: Comparable | None = None
+        self._furniture: tuple[Span, ...] | None = None
 
     def find(
         self, quote: str, *, within: Iterable[Span] | None = None
@@ -360,12 +438,30 @@ class QuoteFinder:
                     found[span] = False
             if found:
                 return tuple(Match(span, exact) for span, exact in sorted(found.items()))
+            over = [s for s in self._over_page_breaks(candidate) if _inside(s, allowed)]
+            whole = [s for s in over if not cuts_a_word(self.text, s.start, s.end)]
+            if whole:
+                return tuple(Match(span, exact=False, over_page_break=True) for span in whole)
+            cut = cut or bool(over)
         return Failure("cuts_a_word" if cut else "not_in_text")
 
     def _loose(self, quote: str) -> Iterable[Span]:
         if self._comparable is None:
             self._comparable = Comparable(self.text)
-        source = self._comparable
+        yield from self._look(quote, self._comparable)
+
+    def _over_page_breaks(self, quote: str) -> Iterable[Span]:
+        if self._furniture is None:
+            self._furniture = page_furniture(self.text)
+        if not self._furniture:
+            return
+        if self._bare is None:
+            self._bare = Comparable(self.text, self._furniture)
+        for span in self._look(quote, self._bare):
+            if any(span.contains(part) for part in self._furniture):
+                yield span
+
+    def _look(self, quote: str, source: Comparable) -> Iterable[Span]:
         needle = Comparable(quote).text.strip()
         if not needle:
             return

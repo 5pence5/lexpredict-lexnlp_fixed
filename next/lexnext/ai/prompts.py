@@ -121,6 +121,17 @@ def correction(problems: Sequence[str]) -> str:
     )
 
 
+def lead_note(facts: Sequence[str]) -> str:
+    """Return the note about facts that other programs found in the passages shown."""
+    if not facts:
+        return ""
+    lines = "\n".join(f"- {fact}" for fact in facts)
+    return (
+        "\n\nA program noted these in the passages above. They may have nothing to do with "
+        f"what is asked, so use one only if the document says it does:\n{lines}"
+    )
+
+
 PROBLEMS: Final[Mapping[str, str]] = {
     "not_in_text": "This quote is not in the document word for word: {quote}",
     "cuts_a_word": "This quote starts or stops in the middle of a word or number: {quote}",

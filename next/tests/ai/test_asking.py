@@ -28,6 +28,7 @@ from lexnext.ai import (
 )
 from lexnext.ai.asking import _MESSAGES
 from lexnext.ai.results import Answer, FieldResult
+from lexnext.core.model import Extraction, Provenance
 from tests.ai.fakes import (
     NOTHING,
     Fake,
@@ -774,8 +775,104 @@ def test_too_many_requests_are_refused_before_the_first() -> None:
     with pytest.raises(ValueError, match="requests"):
         fill(text, [LAW_FIELD], model=model, max_requests=1, **SMALL)
     assert model.requests == []
-    ask_many(text, ["Fee?", "Law?"], model=model, max_requests=needed, **SMALL)
+    options = {**SMALL, "look_again": False}
+    ask_many(text, ["Fee?", "Law?"], model=model, max_requests=needed, **options)
     assert len(model.requests) == needed
+
+
+# Looking again
+
+LONG = long_document(FEE, LAW, "The term ends on 1 March 2027.")
+
+
+def only_when_short(request: Request) -> Said:
+    """Overlook the fee unless little else is shown."""
+    return GOOD if FEE in request.document and len(request.document) < 3000 else NOTHING
+
+
+def test_what_the_first_reading_missed_is_looked_for_again() -> None:
+    model = Fake(only_when_short)
+    answer = ask(LONG, "Which fee shall the Buyer pay?", model=model)
+    check_sound(answer, LONG)
+    assert (answer.status, codes(answer)) == ("answered", ["found_on_second_reading"])
+    assert purposes(answer) == ["read", "again", "judge"]
+    assert answer.read_all
+    off = ask(LONG, "Which fee shall the Buyer pay?", model=model, look_again=False)
+    assert off.status == "not_found"
+
+
+def test_looking_again_changes_nothing_when_it_finds_nothing_sound() -> None:
+    model = Fake(lambda r: BAD if len(r.document) < 3000 else NOTHING)
+    answer = ask(LONG, "Which fee shall the Buyer pay?", model=model)
+    assert (answer.status, codes(answer)) == ("not_found", [])
+
+
+def test_a_short_document_is_not_read_twice() -> None:
+    model = Fake(NOTHING)
+    assert purposes(ask(TEXT, "Which fee is due?", model=model)) == ["read"]
+
+
+def test_facts_show_where_to_look_again() -> None:
+    engine_facts = [
+        Extraction(
+            id="1",
+            kind="date",
+            start=LONG.index("1 March 2027"),
+            end=LONG.index("1 March 2027") + len("1 March 2027"),
+            text="1 March 2027",
+            value=DateValue(2027, 3, 1),
+            alternatives=(),
+            locale="en",
+            confidence=None,
+            raw_score=None,
+            evidence=(),
+            parts=(),
+            attributes=(),
+            provenance=Provenance("test", "1", None, "en", "source"),
+        )
+    ]
+
+    def read(request: Request) -> Said:
+        if "date: 1 March 2027" in request.task:
+            return says(("It expires on 1 March 2027.", "The term ends on 1 March 2027."))
+        return NOTHING
+
+    model = Fake(read)
+    answer = ask(LONG, "When does it expire?", model=model, facts=engine_facts)
+    check_sound(answer, LONG)
+    assert answer.text == "It expires on 1 March 2027."
+    end = Field("end", "the last day", "date")
+    given = gives(end=[("2027-03-01", "The term ends on 1 March 2027.")])
+    model = Fake(lambda r: given if "date: 1 March 2027" in r.task else gives(end=[]))
+    result = fill(LONG, [end], model=model, facts=engine_facts)["end"]
+    assert (result.value, codes(result)) == (DateValue(2027, 3, 1), ["found_on_second_reading"])
+    with pytest.raises(ValueError, match="another document"):
+        ask("x" + LONG, "When?", model=model, facts=engine_facts)
+
+
+def test_facts_are_masked_before_they_are_sent() -> None:
+    text = long_document("The Seller is Acme Ltd and it was founded in York.", LAW)
+    start = text.index("Acme Ltd")
+    fact = Extraction(
+        id="1",
+        kind="party",
+        start=start,
+        end=start + 8,
+        text="Acme Ltd",
+        value=None,
+        alternatives=(),
+        locale="en",
+        confidence=None,
+        raw_score=None,
+        evidence=(),
+        parts=(),
+        attributes=(),
+        provenance=Provenance("test", "1", None, "en", "source"),
+    )
+    model = Fake(NOTHING)
+    ask(text, "Who is the seller?", model=model, facts=[fact], mask={"Acme Ltd": "Co One"})
+    assert "party: Co One" in model.requests[-1].task
+    assert not any("Acme" in r.document + r.task for r in model.requests)
 
 
 AWAY = Destination("api.example.com", on_this_machine=False)

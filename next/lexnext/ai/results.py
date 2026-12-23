@@ -31,6 +31,9 @@ type Status = Literal[
     The model could not be used or its replies could not be read. ``issues`` says why.
 """
 
+type Purpose = Literal["read", "correct", "again", "combine", "judge"]
+"""Why a request was sent."""
+
 type Support = Literal["stated", "judged", "unchecked"]
 """How it was checked that the quotes say what the answer says.
 
@@ -56,6 +59,9 @@ class Quote:
     """True when the model left out part of the sentence that could change the meaning."""
     places: int
     """How often these words occur in what the model was shown. The first place is given."""
+    over_page_break: bool = False
+    """True when a page number, running header or ruled line stands in the middle of
+    ``text``, and the model left it out."""
 
     @property
     def span(self) -> Span:
@@ -71,6 +77,7 @@ class Quote:
             "exact": self.exact,
             "widened": self.widened,
             "places": self.places,
+            "over_page_break": self.over_page_break,
         }
 
 
@@ -95,7 +102,7 @@ class Statement:
 class Call:
     """A record of one request, for an audit trail. Holds no document text."""
 
-    purpose: Literal["read", "correct", "combine", "judge"]
+    purpose: Purpose
     model: str
     host: str
     left_this_machine: bool

@@ -15,6 +15,7 @@ from lexnext.ai import prompts
 from lexnext.ai.errors import ContextOverflowError, ModelError
 from lexnext.ai.evidence import Checker, Problem, Proof, Verified, says_absent
 from lexnext.ai.fields import Field, FieldValue, check_fields
+from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
 from lexnext.ai.prompts import Claim, Item
 from lexnext.ai.quotes import merge_spans
@@ -25,6 +26,7 @@ from lexnext.ai.results import (
     FieldResult,
     Filled,
     Found,
+    Purpose,
     Statement,
     Status,
     Support,
@@ -54,6 +56,8 @@ _MESSAGES: Final[Mapping[str, str]] = {
     "not_supported": "the quotes do not say what the answer said",
     "withheld_in_part": "something more was said that failed the checks, so this may be incomplete",
     "retracted": "a first answer failed the checks, and the model then found nothing",
+    "found_on_second_reading": "the first reading missed this; a closer look at the likeliest "
+    "passages found it",
     "said_absent": "the model said the document is silent, which no quote can prove",
     "part_not_read": "part of the document could not be read by the model",
     "read_in_part": "only the most relevant part of the document was read",
@@ -93,6 +97,7 @@ class _Session:
     complete: bool
     budget: int
     seal: str
+    leads: tuple[Lead, ...] = ()
     calls: list[Call] = field(default_factory=list)
 
 
@@ -110,6 +115,8 @@ class Asker:
             say what the answer says. ``auto`` does this for everything that code
             cannot check: open answers, yes-or-no and choices.
         judge: The model for the second look. The same model when not given.
+        look_again: Whether to read the few likeliest passages once more when nothing
+            was found, or when what was found failed the checks.
         correct: How often the model may try again after failing the checks.
         window_tokens: The most document text in one request.
         fields_at_once: How many fields go into one request.
@@ -126,6 +133,7 @@ class Asker:
         read: HowMuch = "all",
         second_look: SecondLook = "auto",
         judge: Model | None = None,
+        look_again: bool = True,
         correct: int = 1,
         window_tokens: int | None = None,
         fields_at_once: int = 6,
@@ -143,6 +151,7 @@ class Asker:
         self.mask: Final = mask if isinstance(mask, Mask) else Mask(mask)
         self.read: Final = read
         self.second_look: Final = second_look
+        self.look_again: Final = look_again
         self.correct: Final = correct
         self.fields_at_once: Final = fields_at_once
         self.max_requests: Final = max_requests
@@ -156,25 +165,36 @@ class Asker:
 
     # What callers use
 
-    def ask(self, document: str | Document, question: str) -> Answer:
-        """Answer one open question."""
-        return self.ask_many(document, [question])[0]
+    def ask(self, document: str | Document, question: str, *, facts: Iterable[Fact] = ()) -> Answer:
+        """Answer one open question. See :meth:`ask_many` for ``facts``."""
+        return self.ask_many(document, [question], facts=facts)[0]
 
-    def ask_many(self, document: str | Document, questions: Iterable[str]) -> tuple[Answer, ...]:
-        """Answer several questions about one document."""
+    def ask_many(
+        self, document: str | Document, questions: Iterable[str], *, facts: Iterable[Fact] = ()
+    ) -> tuple[Answer, ...]:
+        """Answer several questions about one document.
+
+        ``facts`` are results of ``extract()`` for the same document. They show where
+        to look again. The model is told what they say, but still has to quote the
+        document, so a wrong fact cannot become an answer by itself.
+        """
         asked = _questions(questions)
         document = _document(document)
-        sessions = [self._open(document, question) for question in asked]
+        found = tuple(facts)
+        sessions = [self._open(document, question, found) for question in asked]
         self._check_plan(sessions, [prompts.answer_task(self.mask.hide(q)) for q in asked])
         outcomes = self._read_all(sessions, asked, self._read_question)
         return self._each(self._conclude, list(zip(sessions, asked, outcomes, strict=True)))
 
-    def fill(self, document: str | Document, fields: Iterable[Field]) -> Filled:
-        """Find the value of each field."""
+    def fill(
+        self, document: str | Document, fields: Iterable[Field], *, facts: Iterable[Fact] = ()
+    ) -> Filled:
+        """Find the value of each field. See :meth:`ask_many` for ``facts``."""
         wanted = check_fields(tuple(fields))
         document = _document(document)
         groups = self._groups(wanted)
-        sessions = [self._open(document, _query(group)) for group in groups]
+        found = tuple(facts)
+        sessions = [self._open(document, _query(group), found) for group in groups]
         self._check_plan(
             sessions,
             [prompts.fields_task(group, self.mask.hide) for group in groups],
@@ -259,7 +279,7 @@ class Asker:
                     sessions[index].calls.extend(calls)
         return results
 
-    def _open(self, document: Document, query: str) -> _Session:
+    def _open(self, document: Document, query: str, facts: tuple[Fact, ...] = ()) -> _Session:
         view = self.mask.view(document)
         text = view.text
         passages = split_passages(text)
@@ -279,6 +299,7 @@ class Asker:
             complete=len(shown) == len(passages),
             budget=self._budget,
             seal=seal,
+            leads=leads(view, facts),
         )
 
     def _check_plan(
@@ -322,7 +343,7 @@ class Asker:
         session: _Session,
         model: Model,
         request: Request,
-        purpose: Literal["read", "correct", "combine", "judge"],
+        purpose: Purpose,
     ) -> Reply:
         """Send a request. This is the only place where text goes to a model."""
         destination = model.destination
@@ -362,7 +383,7 @@ class Asker:
         task: str,
         schema: Mapping[str, Any],
         examine: Callable[[str, Window], _Outcome[T]],
-        purpose: Literal["read", "combine"] = "read",
+        purpose: Purpose = "read",
     ) -> list[_Outcome[T]]:
         """Read one window. Splits it when it turns out too long for the model."""
         note = ""
@@ -440,9 +461,18 @@ class Asker:
         """Bring together what the windows gave for one question."""
         hidden = self.mask.hide(question)
         outcomes = [outcome for part in parts for outcome in part]
+        again = self._look_again(
+            session,
+            outcomes,
+            hidden,
+            kinds_for(question),
+            prompts.answer_task(hidden),
+            prompts.ANSWER_SCHEMA,
+            partial(self._examine_answer, session, hidden),
+        )
         # A part with a failed check gives nothing at all, not the half that passed.
-        answers = [o.good for o in outcomes if o.good and not o.problems]
-        codes = _codes(outcomes)
+        answers = [again.good] if again else [o.good for o in outcomes if o.good and not o.problems]
+        codes = ["found_on_second_reading"] if again else _codes(outcomes)
         statements = _once(statement for good in answers for statement in good)
         if len(answers) > 1 and len(statements) > 1:
             combined = self._combine(
@@ -476,7 +506,7 @@ class Asker:
             codes.append("not_supported")
         read, read_all = _coverage(session, outcomes)
         status = _status(outcomes, bool(kept), bool(statements) and not kept, read_all)
-        if kept and any(o.problems for o in outcomes):
+        if kept and not again and any(o.problems for o in outcomes):
             codes.append("withheld_in_part")
         if self.read == "relevant" and not session.complete:
             codes.append("read_in_part")
@@ -491,6 +521,35 @@ class Asker:
             document_sha256=session.document.sha256,
             prompt_version=prompts.PROMPT_VERSION,
         )
+
+    def _look_again[T](
+        self,
+        session: _Session,
+        outcomes: Sequence[_Outcome[T]],
+        query: str,
+        kinds: Sequence[str],
+        task: str,
+        schema: Mapping[str, Any],
+        examine: Callable[[str, Window], _Outcome[T]],
+    ) -> _Outcome[T] | None:
+        """Read the likeliest passages once more. ``None`` unless that gave a sound answer."""
+        if not self.look_again or any(o.failure or (o.good and not o.problems) for o in outcomes):
+            return None
+        text = session.checker.view.text
+        useful = useful_leads(session.leads, kinds)
+        shown = focus(text, split_passages(text), query, useful)
+        if not shown:
+            return None
+        note = prompts.lead_note(listed(text, shown, useful))
+        if not note and any(set(shown) >= set(w.passages) for w in session.windows):
+            return None  # it would see what it has already seen
+        windows = make_windows(text, shown, session.budget)
+        if len(windows) != 1:
+            return None
+        results = self._read_window(session, windows[0], task + note, schema, examine, "again")
+        if len(results) != 1 or results[0].problems or results[0].failure or not results[0].good:
+            return None
+        return results[0]
 
     def _combine[T](
         self,
@@ -680,7 +739,10 @@ class Asker:
         self, session: _Session, wanted: Field, outcomes: Sequence[_Outcome[Found]]
     ) -> FieldResult:
         """Bring together what the windows gave for one field."""
-        codes = _codes(outcomes)
+        again = self._look_again_for(session, wanted, outcomes)
+        if again:
+            outcomes = [replace(o, good=(), problems=()) for o in outcomes] + [again]
+        codes = _codes(outcomes) + (["found_on_second_reading"] if again else [])
         # Each value stands by itself, so good ones are kept next to refused ones.
         found = _same_values(v for o in outcomes for v in o.good)
         others: tuple[Verified[Found], ...] = ()
@@ -726,6 +788,23 @@ class Asker:
             read=read,
             read_all=read_all,
             issues=tuple(_issue(code) for code in dict.fromkeys(codes)),
+        )
+
+    def _look_again_for(
+        self, session: _Session, wanted: Field, outcomes: Sequence[_Outcome[Found]]
+    ) -> _Outcome[Found] | None:
+        def examine(text: str, window: Window) -> _Outcome[Found]:
+            items = prompts.read_fields(text, [wanted])[wanted.name]
+            return self._examine(session, wanted, items, window)
+
+        return self._look_again(
+            session,
+            outcomes,
+            self.mask.hide(_query([wanted])),
+            kinds_for(wanted.description, wanted.type),
+            prompts.fields_task([wanted], self.mask.hide),
+            prompts.fields_schema([wanted]),
+            examine,
         )
 
     def _choose(
@@ -841,20 +920,37 @@ def _status[T](
 # Shortcuts
 
 
-def ask(document: str | Document, question: str, *, model: Model, **options: Any) -> Answer:
+def ask(
+    document: str | Document,
+    question: str,
+    *,
+    model: Model,
+    facts: Iterable[Fact] = (),
+    **options: Any,
+) -> Answer:
     """Answer one question about a document. Options are those of :class:`Asker`."""
-    return Asker(model, **options).ask(document, question)
+    return Asker(model, **options).ask(document, question, facts=facts)
 
 
 def ask_many(
-    document: str | Document, questions: Iterable[str], *, model: Model, **options: Any
+    document: str | Document,
+    questions: Iterable[str],
+    *,
+    model: Model,
+    facts: Iterable[Fact] = (),
+    **options: Any,
 ) -> tuple[Answer, ...]:
     """Answer several questions about a document. Options are those of :class:`Asker`."""
-    return Asker(model, **options).ask_many(document, questions)
+    return Asker(model, **options).ask_many(document, questions, facts=facts)
 
 
 def fill(
-    document: str | Document, fields: Iterable[Field], *, model: Model, **options: Any
+    document: str | Document,
+    fields: Iterable[Field],
+    *,
+    model: Model,
+    facts: Iterable[Fact] = (),
+    **options: Any,
 ) -> Filled:
     """Find the value of each field in a document. Options are those of :class:`Asker`."""
-    return Asker(model, **options).fill(document, fields)
+    return Asker(model, **options).fill(document, fields, facts=facts)
