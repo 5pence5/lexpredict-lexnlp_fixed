@@ -55,6 +55,11 @@ _INLINE_LETTER = re.compile(
     r"(?:(?<=[.:;]\s)|(?<=[ \xa0]{2})|(?<=; and )"
     r"|(?<=; or ))(?P<id>[A-Z])\.(?=[ \xa0]{1,4}[A-Z\"“][\w’']*[ ,.])"
 )
+# "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
+_INSERTED = re.compile(
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
+    r"(?=[ \t\xa0]+[A-Z\"“(\[])"
+)
 _SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
 _CITED = re.compile(
     r"(?:\b(?:sections?|articles?|clauses?|paragraphs?|paras?|items?|parts?|exhibits?"
@@ -84,7 +89,7 @@ class _Mark:
 
     start: int
     end: int
-    kind: str  # attachment, part, article, decimal, bracket, letter
+    kind: str  # attachment, part, article, decimal, inserted, bracket, letter
     text: str
     number: tuple[int, ...] = ()
     readings: list[tuple[str, int]] = field(default_factory=list)
@@ -94,7 +99,7 @@ class _Mark:
     weak: bool = False  # nothing before it ends a sentence, as in "2. GRANT OF RIGHTS 2.1 The"
 
 
-@dataclass(slots=True)
+@dataclass(slots=True, eq=False)
 class _Node:
     mark: _Mark
     kind: ClauseKind
@@ -130,11 +135,29 @@ def _before(text: str, pos: int) -> str:
     return text[i] if i >= 0 else ""
 
 
+_TITLE_LINE = re.compile(
+    r"\s*(?:(?:ARTICLE|Article)[ \t\xa0]+[\w-]+\b[^\n]{0,80}|[^a-z\n]{4,90})\s*"
+)
+
+
+def _under_title(text: str, pos: int) -> bool:
+    """Whether the line above is an article heading or is all in capitals."""
+    above = text[max(0, pos - 160) : pos].rstrip().rsplit("\n", 1)[-1]
+    return bool(_TITLE_LINE.fullmatch(above)) and any(c.isalpha() for c in above)
+
+
 def _opens_text(text: str, pos: int) -> bool:
     """Whether a sentence, a quote or a bracket starts here."""
     m = re.compile(r"[\s_*]*").match(text, pos)
     at = m.end() if m else pos
     return at >= len(text) or text[at].isupper() or text[at] in "\"“'‘([_*{"
+
+
+def _after_quote(text: str, pos: int) -> bool:
+    """Whether a quotation mark opens right before this position."""
+    if text[pos - 1 : pos] not in {'"', "“"} or pos == 0:
+        return False
+    return pos == 1 or text[pos - 2].isspace() or text[pos - 2] in "([:"
 
 
 class _Collector:
@@ -154,6 +177,9 @@ class _Collector:
         self._decimals()
         self._brackets()
         self._letters()
+        self._inserted()
+        # New wording that an amendment quotes is numbered for the other document.
+        self.marks = [m for m in self.marks if not _after_quote(self.text, m.start)]
         self.marks.sort(key=lambda x: (x.start, -x.end))
         out: list[_Mark] = []
         for mark in self.marks:
@@ -249,8 +275,11 @@ class _Collector:
             value = number(m["id"] if not m["id"].islower() else "")
             if value is None or self._cited(m.start()):
                 continue
-            if not _opens_text(text, m.end()) and not re.match(
-                r"\s*[-–—:]", text[m.end() : m.end() + 4]
+            alone = line and re.match(r"[ \t\xa0]*(?:\r?\n|$)", text[m.end() : m.end() + 20])
+            if not (
+                alone
+                or _opens_text(text, m.end())
+                or re.match(r"\s*[-–—:]", text[m.end() : m.end() + 4])
             ):
                 continue
             prior = _before(text, m.start())
@@ -258,7 +287,7 @@ class _Collector:
                 prior in _STOPS
                 or prior == ""
                 or word.isupper()
-                or (line and _blank_line(text, m.start()))
+                or (line and (_blank_line(text, m.start()) or _under_title(text, m.start())))
             ):
                 continue
             if not line and _CITED.search(text[max(0, m.start() - 16) : m.start()]):
@@ -346,6 +375,14 @@ class _Collector:
                 self.marks.append(
                     _Mark(m.start(), m.end(), "bracket", m["id"], readings=options, line=line)
                 )
+
+    def _inserted(self) -> None:
+        """Find "2A." and "5.1A", clauses that were added between two others."""
+        for m in _INSERTED.finditer(self.text):
+            if self._cited(m.start("id")):
+                continue
+            digits = tuple(int(x) for x in re.findall(r"\d+", m["id"]))
+            self.marks.append(_Mark(m.start("id"), m.end(), "inserted", m["id"], digits, line=True))
 
     def _letters(self) -> None:
         text = self.text
@@ -435,6 +472,7 @@ class _Builder:
                 self.brackets.setdefault(reading, []).append(i)
             if mark.kind == "decimal":
                 self.decimals.setdefault(mark.number, []).append(i)
+        self.names: set[str] = set()  # of the attachments at the top
         self.bounds = [i for i, m in enumerate(marks) if m.kind == "attachment"]
 
     def build(self) -> _Node:
@@ -445,6 +483,8 @@ class _Builder:
                 self._article(mark)
             elif mark.kind == "decimal":
                 self._decimal(i, mark)
+            elif mark.kind == "inserted":
+                self._insert(mark)
             else:
                 self._listed(i, mark)
         return self.root
@@ -468,9 +508,7 @@ class _Builder:
             if node.kind in {"attachment", "part"} and _RANKS[node.mark.word] < rank:
                 parent = node
         name = _attachment_name(mark)
-        again = any(
-            _attachment_name(n.mark) == name for n in self.root.children if n.kind == "attachment"
-        )
+        again = name in self.names
         if (
             again
             and self.stack[1:]
@@ -485,6 +523,8 @@ class _Builder:
             and self.stack[1].kind != "part"
         ):
             return
+        if mark.kind == "attachment" and parent is self.root:
+            self.names.add(name)
         self._push(_Node(mark, "part" if mark.kind == "part" else "attachment", parent))
 
     def _article(self, mark: _Mark) -> None:
@@ -523,7 +563,7 @@ class _Builder:
 
         # A title in capitals carries on the count whose titles are in capitals.
         nearest = (
-            sorted(runs, key=lambda x: (mark.loud and not x.mark.loud, -runs.index(x)))
+            sorted(runs[::-1], key=lambda x: mark.loud and not x.mark.loud)
             if len(n) == 1
             else runs[::-1]
         )
@@ -557,6 +597,8 @@ class _Builder:
                     return
                 # The first count in a container is its main numbering, whatever list came before.
                 parent = self.stack[-1] if runs or article is not None else box
+                if n == (1,) and (list_ := _open_list(runs)) is not None:
+                    parent = list_.parent or box  # the next of several lists in one place
                 self._push(_Node(mark, "clause", parent, number=n, style="decimal"))
             return
         if (
@@ -569,6 +611,25 @@ class _Builder:
             self._push(
                 _Node(mark, "clause", self.stack[-1], number=n, style="decimal", confidence=0.6)
             )
+
+    def _insert(self, mark: _Mark) -> None:
+        """Place "2A" after 2, "2B" after 2A, and "2A.1" inside 2A."""
+        depth = self.stack.index(self._container())
+        runs = [x for x in reversed(self.stack[depth:]) if x.style == "decimal"]
+        base, _, last = mark.text.rpartition(".")
+        if base and not mark.text[-1].isalpha():
+            above = next((x for x in runs if _printed(x.mark) == base), None)
+            if above is None or int(last) != len(above.children) + 1:
+                return
+            parent: _Node | None = above
+        else:
+            letter = mark.text[-1]
+            before = mark.text[:-1] + ("" if letter == "A" else chr(ord(letter) - 1))
+            twin = next((x for x in runs if _printed(x.mark) == before), None)
+            if twin is None:
+                return
+            parent = twin.parent
+        self._push(_Node(mark, "clause", parent or self.root, number=mark.number, style="decimal"))
 
     def _last_decimal(self, box: _Node) -> _Node | None:
         node = box
@@ -718,6 +779,19 @@ class _Builder:
         return second < 1 << 30 and second <= self._next_at(i, style, 1)
 
 
+def _open_list(runs: Sequence[_Node]) -> _Node | None:
+    """Return the item of a "1, 2, 3" list that is open inside another numbered clause."""
+    for i in range(len(runs) - 1, 0, -1):
+        if len(runs[i].number) == 1:
+            return runs[i]
+    return None
+
+
+def _printed(mark: _Mark) -> str:
+    """Return the number alone: "5.1" for "Section 5.1."."""
+    return mark.text.strip(".) ").split()[-1]
+
+
 def _succeeds(old: tuple[int, ...], new: tuple[int, ...]) -> bool:
     if new == (*old, 1):
         return True
@@ -803,12 +877,16 @@ def _contents_end(text: str, marks: list[_Mark], first: int) -> int:
     end += 1
     while (
         end + 1 < len(marks)
+        and _twin_key(marks[end]) not in starts
         and gap[end] < 1500
         and last.get(_twin_key(marks[end]), end) > end
         and _twin_key(marks[end + 1]) in starts
     ):
         end += 1
     return end
+
+
+_SHORT_TEXT = re.compile(r"\S[ \t\r]*\n[ \t\r]*\n[^\n]*\w[^\n]*\.\s*\Z")
 
 
 def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Mark]]:
@@ -848,6 +926,11 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
                     r"\n\s*\n\s*\n\s*$",
                     text[max(0, marks[where[k]].start - 12) : marks[where[k]].start],
                 )
+                here = marks[where[k]]
+                if names[k] not in later and _SHORT_TEXT.search(
+                    text[here.end : here.start + gap[where[k]]]
+                ):
+                    continue  # a title, then a sentence of its own
                 if (
                     names[k] in later
                     or (k < j and not own_page)
@@ -919,6 +1002,8 @@ def _heading(text: str, start: int, end: int) -> Range | None:
     big = [w for w in words if w.lower() not in small]
     if not big or not title[0].isupper() or len(words) > 14:
         return None
+    if re.match(r"(?:In|For|As|The following)\b", title) and re.search(r"\bthis\b|follow", title):
+        return None  # "In this Agreement:" leads into a list
     if words[-1].lower() in small - {"on", "in", "not"} | {
         "that",
         "if",
@@ -949,6 +1034,7 @@ class Outline:
     titles: list[Range] = field(
         default_factory=list
     )  # places that look like citations but name the thing itself
+    text: str = ""
     _starts: list[int] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -1042,7 +1128,7 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
         if m.start in kept or m.kind == "attachment" or (m.kind == "article" and m.line)
     ]
     return Outline(
-        clauses, [(_attachment_name(m), (m.start, m.end)) for m in listed], titles=titles
+        clauses, [(_attachment_name(m), (m.start, m.end)) for m in listed], titles=titles, text=text
     )
 
 
@@ -1129,7 +1215,7 @@ def outline_document(document: Any) -> Outline | None:
                 confidence=float(getattr(block, "confidence", None) or 1.0),
             )
         )
-    return Outline(clauses, titles=[(c.start, c.label_end) for c in clauses])
+    return Outline(clauses, titles=[(c.start, c.label_end) for c in clauses], text=text)
 
 
 def _strip(text: str, start: int, end: int) -> Range | None:

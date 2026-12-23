@@ -36,7 +36,7 @@ _GAP = r"[ \t\xa0]*(?:\r?\n[ \t\xa0]*)?"  # spaces, and at most one line break
 _MARK = r"(?:[ \xa0]?\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
-    r"(?:[A-Z](?![A-Za-z])|[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
+    r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
     rf"{_MARK}*"
 )
 _WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
@@ -67,8 +67,8 @@ _SEPARATOR = re.compile(
 _NOT_A_LABEL = re.compile(
     rf"{_GAP}(?:\([^()]{{1,12}}\){_GAP})?(?:calendar|business|working|consecutive|days?|weeks?"
     rf"|months?|years?|hours?|minutes?"
-    r"|percent|per cent|times|copies|million|thousand|shares|units|[a-z]+ly\b|other|more"
-    r"|or more|others|different"
+    r"|percent|per cent|times|copies|million|thousand|shares|units|monthly|weekly|daily|quarterly"
+    rf"|yearly|annual(?:ly)?|or more|others|different|(?:other|more)(?!{_GAP}than\b)"
     r"|January|February|March|April|May|June|July|August|September|October|November|December)\b"
 )
 _BLANK = re.compile(
@@ -86,6 +86,10 @@ _LINK_OUT = re.compile(
     rf"{_GAP},?{_GAP}(?:of|to|in|under|from|contained in|set forth in"
     rf"|set out in){_GAP}(?P<this>this|the|such|said|that|its)?{_GAP}(?:foregoing |above )?",
     re.IGNORECASE,
+)
+_ONLY_ONE = re.compile(
+    rf"{_GAP},?{_GAP}(?:of|to|in){_GAP}the{_GAP}(?P<word>Schedule|Annex(?:ure)?|Appendix)"
+    rf"(?![\w’'-])(?!{_GAP}[\dA-Z(])"
 )
 _DEFINITION_OF = re.compile(
     rf"{_GAP}(?:of|in|to){_GAP}(?:the|such){_GAP}(?:foregoing )?definitions?{_GAP}(?:of|for)?{_GAP}"
@@ -120,6 +124,8 @@ class Mention:
     container: Mention | None = None  # "Schedule 2" in "paragraph 3 of Schedule 2"
     of_term: tuple[int, int] | None = None  # "Plants" in "of the definition of Plants"
     outer: bool = False  # it is the container of another mention
+    silent: bool = False  # "the Schedule", with no number: a container and nothing more
+    main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
 
 
 def _clean(label: str) -> str:
@@ -171,6 +177,10 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
         m = _ATTACHMENT_LABEL.match(text, at)
         if m is None or m["id"] in NOT_IDS:
             return None
+        if "\n" in text[pos:at] and text[max(0, pos - len(word) - 20) : pos - len(word)].rstrip(
+            " \t\xa0"
+        )[-1:] in {"", "\n"}:
+            return None  # the title SCHEDULE, and "1." of its first paragraph
         if not word[0].isupper() and not m["id"].isdigit():
             return None
         return m.start("id"), m.end("id"), m["id"]
@@ -315,6 +325,11 @@ def _join(text: str, mentions: list[Mention]) -> None:
         if term := _DEFINITION_OF.match(text, here.end):
             here.of_term = term.span("term")
             here.end = term.end()
+            continue
+        if here.keyword not in ATTACHMENTS and (only := _ONLY_ONE.match(text, here.end)):
+            span = only.span("word")
+            word = only["word"].lower().removesuffix("ure")
+            here.container = Mention(*span, word, [Item(*span, "", word)], outer=True, silent=True)
             continue
         if after is None or after.start - here.end > 60 or after.blank or after.start < here.end:
             continue

@@ -26,15 +26,39 @@ _SELF_AFTER = re.compile(
 _ATTACHED = re.compile(
     rf"{_O},?{_O}(?:is{_G})?(?:attached|annexed|appended|hereto)\b", re.IGNORECASE
 )
+_MAIN_AFTER = re.compile(
+    rf"{_O},?{_O}(?:hereof\b|of{_G}this{_G}(?:[A-Z][\w’'-]*[\s\xa0]+){{0,6}}"
+    r"(?:agreement|contract|deed|lease|licen[cs]e|guarantee|indenture|terms|policy)\b)",
+    re.IGNORECASE,
+)
+# A full stop ends a name, unless it belongs to "U.S.", "Inc." or the like, and
+# so does "Section 4", which cites something new.
+_CITES = (
+    r"(?!(?:Section|Article|Clause|Paragraph|Schedule|Exhibit|Annex|Appendix|Part)s?"
+    r"[\s\xa0]+[\dIVXA-Z(]\S{0,6}(?![\w]))"
+)
+_NAME_WORD = (
+    r"(?:(?:[A-Z]\.){2,}|(?:Inc|Ltd|Co|Corp|No|St)\.(?=[\s\xa0,)]*[A-Z\d,)])"
+    r"|[A-Z0-9(][\w’'&\-/)]*(?:\.[\w’'&\-/)]+)*)"
+)
+_NAME_GAP = r"(?:[ \t\xa0]+|[ \t\xa0]*\r?\n[ \t\xa0]*(?!\d|[A-Z]\b))"
 _NAME = (
-    r"[A-Z0-9][\w’'&.\-/]*"
-    r"(?:[\s\xa0]+(?:(?:of|and|for|the|on|in|to|&)[\s\xa0]+){0,2}[A-Z0-9(][\w’'&.\-/)]*){0,10}"
+    rf"{_CITES}(?!\(){_NAME_WORD}"
+    rf"(?:{_NAME_GAP}(?:(?:of|and|for|the|on|in|to"
+    rf"|&){_NAME_GAP}){{0,2}}{_CITES}{_NAME_WORD}){{0,10}}"
 )
 _OTHER_AFTER = re.compile(
-    rf"(?:{_O}\([^()\n]{{1,80}}\))?{_O},?{_O}(?:of|to|in|under|and{_G}of){_G}(?:(?:the|that"
-    rf"|such|said|each|an?|any|its|their|certain|applicable|your"
-    rf"|our){_G}){{0,3}}(?P<name>{_NAME}|agreement|lease|act|code|statute)"
+    rf"(?:{_O}\([^()\n]{{1,80}}\))?{_O}"
+    rf"(?:,{_O}as{_G}(?:so{_G})?(?:amended|modified|supplemented|restated)[^,.;\n]{{0,40}},)?,?{_O}"
+    rf"(?P<how>of|to|in|under|and{_G}of){_G}(?P<which>(?:(?:the|that|such|said|each|an?|any|its"
+    rf"|their|certain|applicable|your|our|original|existing|previous|prior|earlier|underlying"
+    rf"|other|another){_G}){{0,3}})(?P<name>{_NAME}|agreement|contract|lease|act|code|statute|deed"
+    rf"|by-?laws|charter|articles{_G}of{_G}(?:association|incorporation)|constitution)"
 )
+_ANOTHER = re.compile(
+    r"\b(?:an?|its|their|original|existing|previous|prior|earlier|underlying|other|another|that)\b"
+)
+_MADE_WITH = re.compile(rf"{_G}(?:dated|made|entered|between|by{_G}and{_G}between)\b")
 _OWNER = re.compile(rf"^(?:{_NAME})[’']s?{_G}(?P<rest>{_NAME})$")
 _LAW = re.compile(
     r"\b(?:Act|Acts|Code|Law|Laws|Statutes?|Regulations?|Rules?|Constitution|Directive"
@@ -45,8 +69,16 @@ _INSTRUMENT = re.compile(
     r"\b(?:Agreement|Contract|Lease|Licen[cs]e|Deed|Indenture|Plan|Policy|Note|Warrant"
     r"|Guarantee|Guaranty|Mortgage|Statement|Certificate|Charter|Articles|By-?laws|Bylaws"
     r"|Memorandum|Addendum|Amendment|Terms|Conditions|Declaration|Order|Protocol|Schedule"
-    r"|Definitions|Letter|Report|Form)s?\b",
-    re.IGNORECASE,
+    r"|Definitions|Letter|Report|Form)s?(?:\s+(?:of|for|with|on|to|between|dated|No)\b.*"
+    r"|\s*[(\d].*)?$",
+    re.IGNORECASE | re.DOTALL,
+)
+_HOLDER = re.compile(rf"{_G}(?:holders?|years?|periods?|dates?|terms?|amounts?)\b", re.IGNORECASE)
+# "Article 2 GDPR", "section 5 LPA 1925", "Section 2, Companies Act 2006"
+_ACT_AFTER = re.compile(
+    rf"{_O},?{_O}(?P<name>(?:UK{_G}|EU{_G})?GDPR\b|[A-Z]{{2,6}}{_G}(?:19|20)\d\d\b"
+    rf"|(?:[A-Z][\w’'-]*{_G}(?:(?:of|and|the|\([^()\n]{{1,40}}\)){_G}){{0,2}}){{1,8}}"
+    rf"(?:Act|Regulations|Order|Rules){_G}(?:19|20)\d\d\b)"
 )
 _LAW_BEFORE = re.compile(
     r"(?:\b(?:U\.\s?S\.\s?C\.|U\.?S\.?C\.?|C\.\s?F\.\s?R\.|C\.?F\.?R\.?|USC|CFR|Code|Act"
@@ -138,9 +170,11 @@ class Resolver:
         self.outline = outline
         # Numbers that a PDF tore off their text say where nothing is.
         self.hollow = _hollow(outline.clauses)
+        self.articles = any(c.kind == "article" for c in outline.clauses)
         self.boxes: dict[str | None, dict[tuple[int, ...], list[Clause]]] = {}
         self.attachments: dict[str, list[Clause]] = {}
         self.parts: list[Clause] = []
+        self.added: dict[tuple[str | None, str], Clause] = {}  # "2A", by attachment and number
         self.box_of: dict[str, str | None] = {}
         for clause in outline.clauses:
             box = outline.container(clause)
@@ -149,6 +183,8 @@ class Resolver:
                 self.attachments.setdefault(_key(clause.full), []).append(clause)
             elif clause.kind == "part":
                 self.parts.append(clause)
+            elif clause.number and not clause.marks and re.search(r"\d[A-Z]", clause.full):
+                self.added.setdefault((self.box_of[clause.id], clause.full), clause)
             elif clause.number and not clause.marks:
                 self.boxes.setdefault(self.box_of[clause.id], {}).setdefault(
                     clause.number, []
@@ -179,6 +215,8 @@ class Resolver:
         if found:
             here = {c.id for c in self.outline.chain(self.outline.at(at))}
             near = [c for c in found if c.parent is not None and c.parent in here]
+            if not label:
+                near = [c for c in found if c.id in here] or near
             return Resolution(
                 "resolved", [_largest(near or found)], 1.0 if len(found) == 1 else 0.8
             )
@@ -189,12 +227,27 @@ class Resolver:
     # --- numbered clauses ----------------------------------------------------
 
     def numbered(
-        self, keyword: str, label: str, at: int, box: Clause | None, *, only: bool = False
+        self,
+        keyword: str,
+        label: str,
+        at: int,
+        box: Clause | None,
+        *,
+        only: bool = False,
+        main: bool = False,
     ) -> Resolution:
-        """Find "5.1(b)" as seen from position ``at``; look in ``box`` first."""
+        """Find "5.1(b)" as seen from position ``at``; look in ``box`` first.
+
+        ``main`` says that it belongs to the body, whatever attachment cites it.
+        """
         head, marks = split_label(label)
         if not head:
             return self.bracketed(marks, at, box if only else None)
+        if re.fullmatch(r"[\d.]*\d[A-Z][\d.]*", head) and (
+            added := self.added.get((box.id if box and (only or not main) else None, head))
+            or (None if only else self.added.get((None, head)))
+        ):
+            return self._descend([added], marks)
         num = number(head)
         suffix = ""
         if num is None and (m := re.fullmatch(r"([\d.]+)([A-Z])", head)):
@@ -209,7 +262,9 @@ class Resolver:
         order = [box.id if box else None]
         if not only and None not in order:
             order.append(None)
-            if keyword == "clause":  # UK drafting: clauses are in the body, paragraphs in schedules
+            if (
+                main or keyword == "clause"
+            ):  # UK drafting: clauses are in the body, paragraphs in schedules
                 order.reverse()
         for rank, name in enumerate(order):
             found = [
@@ -251,6 +306,8 @@ class Resolver:
         if len(found) > 1:
             typed = [c for c in found if (c.kind == "article") == (keyword == "article")]
             found = typed or found
+        if keyword == "article" and self.articles and found[0].kind != "article":
+            return found[:1], False  # its articles are numbered, and this is something else
         if len(found) > 1:
             # A numbered list inside a clause is not what "Section 2" means.
             main = [c for c in found if not self._inside_clause(c)]
@@ -458,7 +515,13 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         return resolver.numbered(mention.keyword, item.label, at, box)
     if mention.keyword == "part":
         return resolver.part(item.label, box)
-    return resolver.numbered(mention.keyword, item.label, at, box)
+    main = mention.main and box is not None and not _is_form(outline, box)
+    return resolver.numbered(mention.keyword, item.label, at, box, main=main)
+
+
+def _is_form(outline: Outline, box: Clause) -> bool:
+    """Whether an attachment is an agreement of its own, so that "this Agreement" means itself."""
+    return bool(_FORM.search(outline.text, box.start, min(box.end, box.start + 400)))
 
 
 def _opens_line(text: str, pos: int) -> bool:
@@ -484,6 +547,11 @@ _STRUCTURE = re.compile(
     r"(?:Section|Article|Clause|Paragraph|Schedule|Exhibit|Annex|Appendix|Part|Attachment"
     r"|Recital|Definition|Preamble)s?\b",
     re.I,
+)
+_FORM = re.compile(
+    r"\b(?:FORM\s+OF|Form\s+of|AGREEMENT|CONTRACT|DEED|LEASE|GUARANT(?:EE|Y)|INDENTURE"
+    r"|This\s+(?:[A-Z][\w-]*\s+){0,4}(?:Agreement|Contract|Deed|Lease|Guarantee)"
+    r"\s+(?:is\s+)?(?:made|dated|entered))\b"
 )
 _FORMS = re.compile(r"Schedule\s+(?:13[DGE]\b|14[A-FN]\b|TO\b|K-1\b)")
 
@@ -517,12 +585,15 @@ def _scope(
     if m := _FORMS.match(text, mention.start):
         return "external", m[0]
     after = text[mention.end : mention.end + 260]
-    if (m := _SELF_AFTER.match(after)) or _ATTACHED.match(after):
+    mention.main = _MAIN_AFTER.match(after) is not None
+    if _SELF_AFTER.match(after) or _ATTACHED.match(after):
         return "internal", ""
     if re.match(r"[\s\xa0]*,?[\s\xa0]*there(?:of|to|in|under)\b", after) or (
         mention.items and re.search(r"\d-\d{3}", mention.items[0].label)
     ):
         return "external", ""
+    if mention.keyword not in ATTACHMENTS and (m := _ACT_AFTER.match(after)):
+        return "external", " ".join(m["name"].split())
     before = text[max(0, mention.start - 60) : mention.start]
     if m := _LAW_BEFORE.search(before):
         return "external", m[0].strip(" ,(")
@@ -542,15 +613,28 @@ def _scope(
         if owner := _OWNER.match(name):
             name = owner["rest"]
         low = " ".join(name.lower().split())
+        behind = after[m.end() :]
+        if name.islower():
+            if _ANOTHER.search(m["which"]) or _MADE_WITH.match(behind):
+                return "external", name
+        elif low in own and re.match(rf"{_G}dated\b", behind) and "the" not in m["which"]:
+            return "external", name
         if low in own:
             return "internal", ""
         if low in foreign:
             return "external", name
-        titled = re.match(r"[\s,]*of[\s\xa0]+(?:the|that|such|said)[\s\xa0]+", after)
-        if titled and name[0].isupper() and " " in name and not _STRUCTURE.match(name):
+        if _LAW.search(name):
             return "external", name
-        if _LAW.search(name) or (_INSTRUMENT.search(name) and not _STRUCTURE.match(name)):
+        if not name[0].isupper() or _STRUCTURE.match(name):
+            return ("external", name) if name.islower() and low != "agreement" else ("unknown", "")
+        direct = m["how"].endswith("of") or mention.keyword in ATTACHMENTS
+        if not direct or _HOLDER.match(behind):
+            return "unknown", ""
+        titled = re.search(r"\b(?:the|that|such|said)\b", m["which"])
+        short = re.fullmatch(r"[A-Z]{2,6}", name)
+        if _INSTRUMENT.search(name) or (titled and (" " in name or short)):
             return "external", name
+        return "unknown", name if titled else ""
     return "unknown", ""
 
 
@@ -575,7 +659,8 @@ def resolve_mentions(
     ]
     kept = {id(m) for m in mentions}
     for mention in mentions:
-        if mention.container is not None and id(mention.container) not in kept:
+        box = mention.container
+        if box is not None and not box.silent and id(box) not in kept:
             mention.container = None
     scopes = _scopes(text, mentions, own, foreign)
     highest = max((c.number[0] for c in outline.clauses if c.number and not c.marks), default=0)
@@ -604,6 +689,8 @@ def resolve_mentions(
             scope, instrument = scopes[id(mention)]
             for item in mention.items:
                 filled = _fill(resolver, mention, item, blank, scope, highest)
+                if scope == "unknown" and instrument:  # "Section 3 of the Lender"
+                    filled.confidence = round(filled.confidence * 0.7, 3)
                 if item.until and out and out[-1].mention == blank.mention:
                     filled.targets = _between(outline, out[-1].targets, filled.targets)
                 if filled.scope == "external":

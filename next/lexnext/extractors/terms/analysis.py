@@ -31,6 +31,12 @@ _INTRODUCED = re.compile(
 )
 
 
+_OWN_TITLE = re.compile(
+    r"\b(?:This|this|THIS)\s+(?P<name>(?:[A-Z][\w’'&-]*\s+){1,6}"
+    r"(?i:agreement|contract|lease|deed|licen[cs]e|indenture|guarant(?:ee|y)|plan|policy))\b"
+)
+
+
 def analyze(source: Any) -> Analysis:
     """Find and link the clauses, defined terms and references of one contract.
 
@@ -121,11 +127,15 @@ def _emphasis(document: Any) -> list[Range]:
 
 def _documents(text: str, found: Iterable[Found]) -> tuple[frozenset[str], frozenset[str]]:
     """Which defined names mean this contract, and which mean another document."""
-    own: set[str] = set()
+    own = {
+        " ".join(m["name"].lower().split())
+        for m in _OWN_TITLE.finditer(text, 0, min(len(text), 6000))
+    }
     foreign: set[str] = set()
     for d in found:
         name = " ".join(d.term.lower().split())
-        if not _DOCUMENT.search(name):
+        acronym = d.kind == "inline" and re.fullmatch(r"[A-Z]{2,6}", d.term)
+        if not (_DOCUMENT.search(name) or acronym):
             continue
         passage = text[d.body[0] : d.start] if d.kind == "inline" else text[d.end : d.body[1]][:200]
         hits = [m["how"].lower() for m in _INTRODUCED.finditer(passage)]
@@ -140,6 +150,8 @@ def _documents(text: str, found: Iterable[Found]) -> tuple[frozenset[str], froze
             )
         else:
             this = bool(hits) and hits[0] == "this"
+        if this and acronym and not hits:
+            continue  # a company or a law, not a document
         (own if this else foreign).add(name)
     if not {"agreement", "contract"} & (own | foreign):
         own |= {"agreement", "contract"}
