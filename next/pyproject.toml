@@ -20,9 +20,6 @@ classifiers = [
 ]
 dependencies = []
 
-[project.scripts]
-lexnext = "lexnext.cli:main"
-
 [dependency-groups]
 dev = [
   "hypothesis>=6.120",
@@ -33,6 +30,9 @@ dev = [
   "ruff>=0.15",
   "types-jsonschema",
 ]
+
+[project.scripts]
+lexnext = "lexnext.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["lexnext"]
