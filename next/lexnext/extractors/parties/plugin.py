@@ -18,6 +18,7 @@ from .extract import extract_parties
 from .records import Party, PartyKind, PartyResult
 
 VERSION: Final = "1.1.0"
+_MODEL_VERSION: Final = "1.1.1"
 REFERS_TO: Final = "mention.refers_to"
 
 
@@ -123,7 +124,7 @@ class ModelPartyExtractor(PartyExtractor):
     """
 
     spec = replace(
-        PartyExtractor.spec, id="parties.model", version=f"{VERSION}+prompt.{PROMPT_VERSION}"
+        PartyExtractor.spec, id="parties.model", version=f"{_MODEL_VERSION}+prompt.{PROMPT_VERSION}"
     )
 
     def __init__(self, model: Model) -> None:
@@ -131,6 +132,13 @@ class ModelPartyExtractor(PartyExtractor):
 
     def _read(self, text: str) -> PartyResult:
         return read_parties(text, model=self._model)
+
+
+def _rule_of(party: Party) -> str:
+    """Say which reading found a party."""
+    if party.rules_agree is not None:
+        return "model_and_rules" if party.rules_agree else "model_only"
+    return "introduction" if party.in_introduction else "signature"
 
 
 def _candidates(found: PartyResult) -> Iterator[Candidate]:
@@ -141,7 +149,7 @@ def _candidates(found: PartyResult) -> Iterator[Candidate]:
             end=party.end,
             value=to_record(party),
             raw_score=party.score,
-            rule_id="introduction" if party.in_introduction else "signature",
+            rule_id=_rule_of(party),
             evidence=tuple(Span(s.start, s.end) for s in party.signatories),
             parts=_parts(party),
             key=party.id,
