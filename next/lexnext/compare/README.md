@@ -39,16 +39,16 @@ Every change has positions in both texts, in code points. `old` or `new` is `Non
 
 ## Measured
 
-On 11 pairs of versions whose text was not looked at while writing the rules (8 with edits made to imitate negotiation, 3 real published revisions, 85 labelled changes). The labels were written by an AI and not checked by a lawyer.
+All labels were written by an AI and not checked by a lawyer. "Right" means that a report is a labelled change of substance.
 
-| | This package | Word-by-word diff |
-|---|---|---|
-| Changes of substance reported | 97.6% | 95.3% |
-| Reports that are changes of substance | 52% | 25% |
-| Reports in total | 188 | 453 |
-| Clauses paired correctly, of those that should be | 98.7% | 85.0% |
+| Test pairs | | This package | Word-by-word diff |
+|---|---|---|---|
+| 22 real pairs, first run, nothing tuned on them: 12 signed contracts with their restated versions, 10 published terms | Changes reported | 97.5% | 99.0% |
+| | Reports that are right | 25% | 23% |
+| 11 older pairs, 8 of them with edits made to imitate negotiation | Changes reported | 97.6% | 95.3% |
+| | Reports that are right | 52% | 25% |
 
-A rule named 75% of the labelled changes, and 70% of those reports were right. The other changes sit in `unexplained`, where about one in three is a change of substance. Totals for these pairs were checked several times during the work, so expect somewhat lower figures on new contracts. The rules were never compared with a commercial product.
+**On real contracts this version raises about as many false alarms as a word diff.** Many come from files that break their lines in different places. Changes that a rule named were right 34% of the time there. The rules were never compared with a commercial product.
 
 300,000 characters of very repetitive text take about 3 seconds.
 
