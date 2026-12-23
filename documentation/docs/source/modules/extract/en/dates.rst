@@ -42,7 +42,7 @@ Example ::
     ``threshold=0.8`` to leave out those whose year is a guess.  ``score`` is fixed for each kind
     of mention and is not a probability.  A bare "12/21" is not reported, and neither are
     dates which recur ("March 31 of each year") or have a blank ("March __, 2021").
-    The time zone of a time of day is not resolved.
+    ``DateAnnotation.time_zone`` names the zone of a time of day, and ``date`` itself carries none.
 
 
 

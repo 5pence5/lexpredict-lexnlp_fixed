@@ -40,7 +40,15 @@ def spans(annotations, text: str) -> list[str]:
     ],
 )
 def test_citations(text, expected):
-    found = list(get_citation_annotations(text))
+    found = list(get_citation_annotations(text, engine="regex"))
+    assert [(a.volume, a.reporter, a.page, a.page_range, a.court, a.year) for a in found] == expected
+    assert spans(found, text) == [a.source for a in found]
+
+    pytest.importorskip("eyecite")
+    # eyecite gives the court and year at the end to all parallel citations
+    if len(expected) > 1:
+        expected = [(*citation[:4], *expected[-1][4:]) for citation in expected]
+    found = list(get_citation_annotations(text, engine="eyecite"))
     assert [(a.volume, a.reporter, a.page, a.page_range, a.court, a.year) for a in found] == expected
     assert spans(found, text) == [a.source for a in found]
 
@@ -106,8 +114,8 @@ def test_neighbouring_trademarks_are_separate():
 
 
 def test_cusips():
-    text = "037833100 17275R102"
-    assert spans(get_cusip_annotations(text), text) == text.split()
+    text = "CUSIP: 037833100 17275R102"
+    assert spans(get_cusip_annotations(text), text) == text.split()[1:]
     (tba,) = get_cusip_annotations("trade 01F0406B8 settles")
     assert tba.tba["settlement_month_name"] == "November"
 

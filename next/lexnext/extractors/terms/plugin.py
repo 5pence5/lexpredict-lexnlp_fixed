@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from lexnext import (
     Candidate,
@@ -87,11 +87,32 @@ class TermsExtractor:
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Analyse the document and return every record as a candidate."""
         analysis = analyze(context.document)
-        yield from (_clause(c) for c in analysis.clauses)
-        yield from (_definition(d) for d in analysis.definitions)
-        yield from _uses(analysis)
-        yield from (_reference(r) for r in analysis.references if r.scope == "internal")
-        yield from _findings(analysis.findings)
+        text = context.document.text
+        yield from (_trimmed(text, c) for c in _candidates(analysis))
+
+
+def _candidates(analysis: Analysis) -> Iterator[Candidate]:
+    yield from (_clause(c) for c in analysis.clauses)
+    yield from (_definition(d) for d in analysis.definitions)
+    yield from _uses(analysis)
+    yield from (_reference(r) for r in analysis.references if r.scope == "internal")
+    yield from _findings(analysis.findings)
+
+
+def _trimmed(text: str, c: Candidate) -> Candidate:
+    """Leave out white space at the ends, such as a line separator that Word put there."""
+
+    def inner(start: int, end: int) -> Range:
+        whole = text[start:end]
+        first = start + len(whole) - len(whole.lstrip())
+        return (first, start + len(whole.rstrip())) if first < end else (start, end)
+
+    start, end = inner(c.start, c.end)
+    parts = tuple(Part(p.role, *inner(p.start, p.end)) for p in c.parts)
+    evidence = tuple(Span(*inner(e.start, e.end)) for e in c.evidence)
+    if (start, end, parts, evidence) == (c.start, c.end, c.parts, c.evidence):
+        return c
+    return replace(c, start=start, end=end, parts=parts, evidence=evidence)
 
 
 def _clause(c: Clause) -> Candidate:

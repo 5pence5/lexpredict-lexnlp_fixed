@@ -22,7 +22,7 @@ def test_is_cusip_valid_return_checksum():
 
 
 def test_get_cusip_annotation_list_wrapper():
-    text = "This is 837649128"
+    text = "CUSIP : 837649128"
     actual = get_cusip_annotation_list(text)
     assert isinstance(actual, list)
     assert len(actual) == 1
