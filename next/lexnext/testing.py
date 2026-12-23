@@ -160,8 +160,10 @@ def check_hostile(
     where = _locale_of(extractor, locale)
     patterns = {**_HOSTILE, **{f"extra pattern {i}": text for i, text in enumerate(extra)}}
     for name, unit in patterns.items():
-        # Start small, so that exponential cost is reported and does not hang.
-        for size in (characters // 100, characters // 10, characters):
+        # Exponential cost doubles with every step or two. Growing slowly at first
+        # means that it is reported within seconds and never hangs.
+        sizes = [*range(10, 60), *range(60, 200, 20), characters // 100, characters // 10]
+        for size in (*sorted(size for size in sizes if size < characters), characters):
             text = "x " + unit * (size // len(unit)) + " x"
             begin = time.perf_counter()
             engine.extract(text, locale=where, extractors=[extractor.spec.id])

@@ -80,7 +80,14 @@ class Registry:
         self.codec.by_class[kind.cls] = kind
 
     def add_value(self, tag: str, cls: type[Any]) -> None:
-        """Register a frozen dataclass as a value type, using its type hints."""
+        """Register a frozen dataclass as a value type, using its type hints.
+
+        Registering the same class under the same tag again is harmless, so
+        plug-ins that share a class can each register it.
+        """
+        known = self.codec.by_tag.get(tag)
+        if known is not None and known.cls is cls:
+            return
         self.add_value_type(value_type(tag, cls))
 
     def add_calibration(self, table: Calibration | Mapping[str, Any]) -> None:
