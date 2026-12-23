@@ -92,6 +92,7 @@ articles = ["um", "uma", "uns", "umas"]
 of = ["de"]
 cents = ["cêntimo(|s)", "cent(|s)", "centavo(|s)"]
 cents_link = ["e"]
+only_after = ["rea(l|is)"]  # "garantias reais 5" is no money
 infix = { "$" = "PTE" }
 
 [money.larger]
@@ -106,7 +107,7 @@ CHF = ["CHF", "franco(|s) suíço(|s)"]
 FRF = ["FRF", "franco(|s) francês", "franco(|s) franceses"]
 DEM = ["DEM", "marco(|s) alem(ão|ães)"]
 ESP = ["ESP", "peseta(|s)"]
-BRL = ["BRL", "R$", "rea(l|is)( brasileiro| brasileiros)"]
+BRL = ["BRL", "R$", "rea(l|is)(| brasileiro| brasileiros)"]
 MOP = ["MOP", "pataca(|s)"]
 AOA = ["AOA", "kwanza(|s)"]
 MZN = ["MZN", "metica(l|is)"]

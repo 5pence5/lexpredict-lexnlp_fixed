@@ -8,12 +8,13 @@ import unicodedata
 from bisect import bisect_right
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, replace
-from functools import cache
+from functools import cache, lru_cache
 from importlib.resources import files
 from typing import Any, Final
 
 from lexnext import ReferenceValue
 
+from .abroad import abroad
 from .eu_law import Instrument, eu_law, eu_reader
 from .eu_tables import act_names
 from .provisions import SAME, Chain, Item, reader
@@ -87,8 +88,12 @@ class ReferenceReader:
         self._by_id: dict[str, Law] = {}
         self._cited: dict[str, list[Law]] = {}
         self._countries = {c: language.compile(p) for c, p in data.get("countries", {}).items()}
+        self._abroad = abroad(language.code)
+        self._home = lru_cache(maxsize=4)(self._count_home)
         self._load_laws(data)
         self._load_courts(data)
+        held = {x.jurisdiction.partition("-")[0] for x in self._by_id.values()}
+        self._held = frozenset((held | {language.country}) - {"eu", "int", ""})
         link = data["provisions"]
         self._link = language.compile(link.get("link", ""), ignore_case=True)
         self._link_back = language.compile(link.get("link_back", r"[\s,:]{1,4}"), ignore_case=True)
@@ -324,11 +329,15 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ courts
 
-    def court_value(self, court: Court) -> ReferenceValue:
-        """Describe a court as a reference."""
-        country = {"cjeu": "eu", "eugc": "eu", "eucst": "eu", "echr": "int"}
+    def court_value(self, court: Court, text: str = "") -> ReferenceValue:
+        """Describe a court as a reference. The text tells whether it is one of another country."""
+        above = {"cjeu": "eu", "eugc": "eu", "eucst": "eu", "echr": "int"}
+        if court.id not in above:
+            meant = self._abroad.beside(text, court.start, court.end) or self._elsewhere(text)
+            if meant and meant not in self._held:
+                return ReferenceValue(meant, "named", "unresolved", title=court.name)
         return ReferenceValue(
-            country.get(court.id, self._language.country),
+            above.get(court.id, self._language.country),
             "named",
             title=court.name,
             court=court.id,
@@ -448,7 +457,7 @@ class ReferenceReader:
         found = self._add_aliases(text, found)
         return self._add_same(places, found)
 
-    def _home(self, text: str) -> str:
+    def _count_home(self, text: str) -> str:
         """Say whose laws a name means when countries with one language share it, such as "Grondwet"."""
         counts = {
             country: sum(1 for _ in signs.finditer(text))
@@ -785,8 +794,44 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ joining provisions to laws
 
-    def find(self, text: str) -> list[Mention]:  # noqa: PLR0915
+    def find(self, text: str) -> list[Mention]:
         """List every reference, in the order of the text."""
+        return [self._as_abroad(text, m) for m in self._find(text)]
+
+    @staticmethod
+    def _own_annex(chain: Chain, law: Instrument | None) -> bool:
+        """Say whether this is "Annex B" with no law beside it: in a contract, an annex of its own."""
+        return law is None and all(item.path[0][0] == "annex" for item in chain.items)
+
+    def _as_abroad(self, text: str, mention: Mention) -> Mention:
+        """Take back the law of the own country where another country's is meant."""
+        value = mention.value
+        country = value.jurisdiction.partition("-")[0]
+        if country not in self._held:
+            return mention
+        meant = self._abroad.beside(text, mention.start, mention.end) or self._elsewhere(text)
+        if meant is None or meant in self._held:
+            return mention
+        return replace(
+            mention,
+            value=ReferenceValue(
+                meant,
+                value.form,
+                "unresolved",
+                pinpoint=value.pinpoint,
+                date=value.date,
+                fields=tuple(f for f in value.fields if f[0] in ("range_to", "docket")),
+            ),
+        )
+
+    def _elsewhere(self, text: str) -> str | None:
+        """Return the country of the text if the pack does not hold its law."""
+        if self._countries:
+            return self._home(text)
+        country = self._abroad.where(text)
+        return country.code if country else None
+
+    def _find(self, text: str) -> list[Mention]:  # noqa: PLR0915
         places = Places(text)
         instruments = self._instruments(text, places)
         starts = {f.start: f for f in instruments}
@@ -856,7 +901,8 @@ class ReferenceReader:
         if self._keeps or self._amends:
             chains = self._kept(text, chains, instruments)
         for chain, law, after in self._pointed_back(text, self._carried(chains)):
-            drafts += self._chain_mentions(chain, law, after=after)
+            if not self._own_annex(chain, law):
+                drafts += self._chain_mentions(chain, law, after=after)
         for i, item in enumerate(instruments):
             if (
                 item.rule == "foreign"

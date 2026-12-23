@@ -8,7 +8,7 @@ file. ``Decimal`` is used throughout, so no amount is ever rounded.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from decimal import Decimal
 from functools import cache, lru_cache
@@ -16,12 +16,15 @@ from typing import Final
 
 from lexnext import DateValue, MoneyValue, NumberValue, PercentValue
 
+from .abroad import abroad
 from .rules import Rules, any_of, expand, fold, rules
 from .scan import Finder, Places
 
 _BLANK: Final = " \u00a0\u202f\u2009"
 _NAME_GOES_ON: Final = re.compile(r"-[^\W\d_a-zß-ÿ][a-zß-ÿ]")
 _WORD: Final = re.compile(r"[^\W\d_]+")
+_SHARED: Final = {"PESO"}  # a word for the money of many countries, and of none by itself
+_NAMED: Final = re.compile(r"fran[cç]ais|FRF|FF", re.IGNORECASE)
 _HUNDRED: Final = 100
 _THOUSAND: Final = 1000
 _MAX_DIGITS: Final = 24
@@ -54,6 +57,7 @@ class ValueReader:
 
     def __init__(self, language: Rules) -> None:
         self._language = language
+        self._abroad = abroad(language.code)
         numbers = language.data["numbers"]
         self._decimal: str = numbers["decimal"]
         self._morphemes: dict[str, int] = {
@@ -82,6 +86,7 @@ class ValueReader:
         self._other = other
         self._digits = (
             r"(?<![\w.,/])(?:"
+            r"\d{1,3}(?:['’]\d{3}){1,3}[.,]\d{3}(?:[.,]\d{1,2})?|"  # 27'725,000 in Peru: the apostrophe marks millions
             rf"\d{{1,3}}(?:([{marks}{spaces}])\d{{3}})(?:\1\d{{3}})*(?:{decimal}(?:\d+|-{{1,2}}|–)|(?!\1){re.escape(other)}\d{{1,2}}(?!\d))?"
             rf"|\d{{1,3}}(?:{re.escape(other)}\d{{3}})+{decimal}\d+"
             rf"|\d{{1,3}}(?:{decimal}\d{{3}})+{re.escape(other)}\d+"
@@ -102,6 +107,11 @@ class ValueReader:
     def parse_number(self, text: str) -> Decimal | None:
         """Read digits with this language's separators: ``2.924,10`` gives 2924.10."""
         text = re.sub(r"[,.](?:-{1,2}|–)$", "", text)
+        if ("'" in text or "’" in text) and (
+            millions := re.fullmatch(r"([\d'’]+)[.,](\d{3})(?:[.,](\d{1,2}))?", text)
+        ):
+            whole = re.sub(r"\D", "", millions[1]) + millions[2]
+            return Decimal(f"{whole}.{millions[3]}" if millions[3] else whole)
         for blank in _BLANK + "'’":
             text = text.replace(blank, "")
         comma, dot = text.rfind(self._decimal), text.rfind(self._other)
@@ -185,7 +195,12 @@ class ValueReader:
             for i in range(1, len(parts)):
                 if parts[i] == ("plus", 20) and parts[i - 1] == ("plus", 4):
                     parts[i - 1 : i + 1] = [("plus", 80), ("plus", 0)]  # four times twenty
-        if parts and len(parts) <= _MAX_WORDS and (amount := _compose(parts)) < 10**_MAX_DIGITS:
+        if (
+            parts
+            and len(parts) <= _MAX_WORDS
+            and _ordered(parts)
+            and (amount := _compose(parts)) < 10**_MAX_DIGITS
+        ):
             yield _Words(start, end, amount, count)
 
     # ------------------------------------------------------------ money
@@ -222,9 +237,12 @@ class ValueReader:
         loose = [w for w in plain if len(w) > 3]
         either = rf"(?:{any_of(exact)}|(?i:{any_of(loose)}))"
         self._after = re.compile(rf"(?:\s{{1,4}}(?i:{of}))?\s{{0,4}}({either})")
-        self._before = re.compile(rf"(?<![\w.])({any_of(exact)}|(?i:{any_of(loose)}))\s{{0,3}}\Z")
+        only_after = {s for w in money.get("only_after", []) for s in expand(w)}
+        early = [s for w in loose for s in expand(w) if s not in only_after]
+        self._before = re.compile(rf"(?<![\w.])({any_of(exact)}|(?i:{any_of(early)}))\s{{0,3}}\Z")
         self._cents = re.compile(
-            rf"(?:\s{{1,4}}(?:{link}))?\s{{1,4}}(\d{{1,2}}|[^\W\d_]+)\s{{1,4}}(?:{cents})", re.I
+            rf"(?:\s{{1,4}}(?:{link}))?\s{{1,4}}(\d{{1,2}}|[^\W\d_]+(?:[\s-]{{1,3}}[^\W\d_]+){{0,3}}?)\s{{1,4}}(?:{cents})",
+            re.I,
         )
         self._not_before = self._language.compile(money.get("not_before", "(?!)"))
         self._not_after = self._language.compile(money.get("not_after", "(?!)"))
@@ -242,6 +260,8 @@ class ValueReader:
     def money(self, text: str) -> Iterator[Found[MoneyValue]]:
         """Yield amounts of money, in digits or in words."""
         found: list[Found[MoneyValue]] = []
+        country = self._abroad.where(text)
+        local = country.money if country else {}
         if self._infixed is not None:
             for match in self._infixed.finditer(text):
                 whole = self.parse_number(match[1])
@@ -252,10 +272,12 @@ class ValueReader:
         for number in self._number.finditer(text):
             amount_ = self.parse_number(number[0])
             if amount_ is not None:
-                found += self._amount(text, number.start(), number.end(), amount_, "money.digits")
+                found += self._amount(
+                    text, number.start(), number.end(), amount_, "money.digits", local
+                )
         for words in self.words(text):
             found += self._amount(
-                text, words.start, words.end, Decimal(words.amount), "money.words"
+                text, words.start, words.end, Decimal(words.amount), "money.words", local
             )
         last = -1
         for item in sorted(found, key=lambda f: (f.start, -f.end)):
@@ -264,13 +286,21 @@ class ValueReader:
                 last = item.end
 
     def _amount(
-        self, text: str, start: int, end: int, amount: Decimal, rule: str
+        self,
+        text: str,
+        start: int,
+        end: int,
+        amount: Decimal,
+        rule: str,
+        local: Mapping[str, str],
     ) -> Iterator[Found[MoneyValue]]:
         if scale := self._scale.match(text, end):
             amount = amount.scaleb(self._scales[fold(scale[1])])
             end = scale.end()
         if after := self._after.match(text, end):
-            code = self._currencies[fold(after[1])]
+            code = self._currency(after[1], local)
+            if code is None:
+                return
             amount *= self._times.get(fold(after[1]), 1)
             end = after.end()
             if self._not_after.match(text, end) or self._not_before.search(
@@ -284,17 +314,29 @@ class ValueReader:
             yield Found(start, end, MoneyValue(_plain(amount), code), rule)
         elif (before := self._before.search(text[max(0, start - 24) : start])) is not None:
             begin = max(0, start - 24) + before.start()
-            code = self._currencies[fold(before[1])]
-            yield Found(begin, end, MoneyValue(_plain(amount), code), rule)
+            code = self._currency(before[1], local)
+            if code is not None:
+                yield Found(begin, end, MoneyValue(_plain(amount), code), rule)
         elif (cents := self._bare_cents.match(text, end)) and amount < _HUNDRED:
-            code = self._language.data["money"].get("cents_of", "EUR")
+            code = local.get("CENTS") or self._language.data["money"].get("cents_of", "EUR")
             yield Found(start, cents.end(), MoneyValue(amount.scaleb(-2), code), rule + ".cents")
+
+    def _currency(self, written: str, local: Mapping[str, str]) -> str | None:
+        """Return the code of a currency. "Francs", "pesos" and "$" are those of the text's country."""
+        code = self._currencies[fold(written)]
+        if written in local:
+            return local[written]
+        if code in local and not _NAMED.search(written):
+            return local[code]
+        return None if code in _SHARED else code
 
     def _small(self, word: str) -> int | None:
         if word.isdigit():
             return int(word)
-        parts = self._split(fold(word))
-        return _compose(parts) if parts else None
+        read = next(self.words(word), None)
+        if read is None or (read.start, read.end) != (0, len(word)):
+            return None
+        return read.amount if read.amount < _HUNDRED else None
 
     # ------------------------------------------------------------ percentages and plain numbers
 
@@ -395,6 +437,17 @@ def iso(value: DateValue) -> str:
         if value.day:
             parts.append(f"{value.day:02}")
     return "-".join(parts)
+
+
+def _ordered(parts: list[tuple[str, int]]) -> bool:
+    """Say whether no scale comes twice, as in "55 million 450 million", which is no number."""
+    seen: list[int] = []
+    for kind, value in parts:
+        if kind == "times" and value > _HUNDRED:
+            if value in seen:
+                return False
+            seen = [*(v for v in seen if v > value), value]  # a larger scale begins anew
+    return True
 
 
 def _compose(parts: list[tuple[str, int]]) -> int:

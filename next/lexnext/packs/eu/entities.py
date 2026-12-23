@@ -188,7 +188,7 @@ class CompanyReader:
     def _plain_name(text: str, start: int, end: int, rule: str) -> Company:
         """Describe a name that has no legal form beside it, without its quotes."""
         inner = text[start:end]
-        start += len(inner) - len(inner.lstrip('«„“" \u00a0'))
+        start += len(inner) - len(inner.lstrip('«„“" \u00a0\n\t'))
         end -= len(inner) - len(inner.rstrip(" \u00a0\n"))
         return Company(start, end, " ".join(text[start:end].split()), "", None, rule)
 

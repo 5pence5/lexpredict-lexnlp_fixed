@@ -77,7 +77,7 @@ class References:
                 kind="citation.court",
                 start=court.start,
                 end=court.end,
-                value=reader.court_value(court),
+                value=reader.court_value(court, view.text),
                 raw_score=0.95,
                 rule_id="court",
             )

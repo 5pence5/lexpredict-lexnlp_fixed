@@ -105,6 +105,7 @@ More fields, all of them optional:
 | `[eu_cases] opinion` | Word for an Opinion of the Court |
 | `[[court]] home_names`, `home` | Names that mean this court only in a text from the country `home` (a key of `[countries]`): "Bundesverwaltungsgericht" in an Austrian text |
 | `[[court]] pattern` | Instead of names, a pattern with a group `name`: "the Riigikohus (Supreme Court, Estonia)". Later mentions of the name are found too |
+| `[money] only_after` | Currency words that count only behind the amount: "10 reais", but not "garantias reais 10" |
 | `[[case]]`, `[[act]]`, `[[other]]` | `jurisdiction`, `score`, `ignore_case`, and for acts `kind` and `title` |
 | `[companies] introduces_many`, `list_link`, `list_words` | Words before a list of names ("les sociétés Alfa, Beta transports et Gamma"), what may stand between two of them, and the words that part them |
 | `[companies] name_words` | Small words that may belong to a name after its first word: "la société Axa assurances". Other small words end it |
@@ -141,6 +142,28 @@ A number without a label counts only when its shape is distinctive and its check
 Two mentions of the same law have the same `work_id`, whichever way it is written. A law with an official number uses it
 (`esleg:rdleg/1/2010`), also when the text uses its name. A code without a number has a short name (`deleg:bgb`).
 Years have four digits. Official identifiers that the citation does not settle by itself, such as ELI, are in `fields`.
+
+## Texts from other countries
+
+French is written in Tunis as well as in Paris, and "code minier" there is not the French code. `data/abroad.toml` lists 61
+countries that share French, Spanish, Portuguese or Italian and whose law the pack does not hold. A text that names one
+of them more often than the language's own country gets no law, case or court of the own country: the reference stays,
+with the `jurisdiction` of that country, `status` "unresolved" and no identifier, title or address. EU law is not
+affected. A country named right after the law wins over that ("code civil belge", "code civil français"). A text that
+names no country counts as one from the language's own country.
+
+| Field | Meaning |
+|---|---|
+| `home`, `home_strong` | Patterns that speak for the own country. A strong one counts three times |
+| `home_beside`, `link` | The own country right after a law, and words that may stand before a country there |
+| `countries.<code>.names`, `strong` | Names of a country, its people and towns; strong ones count three times |
+| `countries.<code>.over` | A country whose short name also means this one, once this one's full name is there (Congo) |
+| `countries.<code>.money` | What "francs" (`FRF`), "pesos" (`PESO`), "$" and lone cents (`CENTS`) mean there |
+
+Checked on 74 contracts, mostly about mines, oil and forests in Africa and Latin America: no French or Spanish law is
+left in those that name another country. Of 1,260 decisions, statutes and notices from France, Spain and Portugal, 66 of
+them about foreign nationals, one is taken for foreign: a French notice that lists companies in Switzerland and Canada.
+The countries were chosen with those contracts at hand, so expect somewhat worse on others.
 
 ## How good it is
 
