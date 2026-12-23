@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import re
 
-_LABEL = re.compile(r"^\(?(?:[A-Z]|[a-z]|\d{1,2}|[ivx]{1,5})[.)](?=\s|$)[\s\-\u2013]*")
+_LABEL = re.compile(
+    r"(?i)^(?:article|section|clause)\s+(?:\d+(?:\.\d+)*|[ivx]+)[.:]?(?=\s|$)\s*"
+    r"|^\d+(?:\.\d+)+\.?(?=\s|$)\s*"
+    r"|^\(?(?:[A-Z]|[a-z]|\d{1,2}|[ivx]{1,5})[.)](?=\s|$)[\s\-\u2013]*"
+)
 _FORMAL = re.compile(
     r"(?i)\b(?:whereas|now,? therefore|now|therefore|witnesseth|in witness whereof|aforesaid|"
     r"(?:second |third |fourth |fifth )?amended\s*(?:and|&)\s*restated|agreement|and|the|of|this)\b"
@@ -24,6 +28,10 @@ _POINTER = re.compile(r"(?i)\W*(?:as )?defined (?:below|above|herein)\W*")
 _VERSION_LINE = re.compile(r"(?i)\b(?:updated|revised|modified|version|effective)\b")
 _LOUD = re.compile(
     r"(?i)\b(?:no|not|never|without|shall|must|may|will|only|unless|except|if|waiv\w*|exclusive)\b|[$%\u00a3\u20ac]"
+)
+# A figure, a date or a company says more than a heading does.
+_FACT = re.compile(
+    r"\d|\b(?:Ltd|Limited|LLC|L\.L\.C|Inc|plc|PLC|LLP|L\.P|GmbH|Corp|LTD|LIMITED|INC)\b"
 )
 _STARTS = re.compile(r"(?:^|[\n.;:])[\s]*(?:\(?\w{1,4}[.)]\s*)?$")
 
@@ -90,6 +98,7 @@ def tidied(
         0 < len(words) <= 6
         and titled
         and not _LOUD.search(only)
+        and not _FACT.search(_LABEL.sub("", only.strip()))
         and _STARTS.search(before)
         and re.match(r"\s*(?:[.:]|\n|$)", after)
     ):

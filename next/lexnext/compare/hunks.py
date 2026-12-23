@@ -156,6 +156,15 @@ def diff(
     return [Hunk(old, new, *item) for item in joined]
 
 
+def in_order(a: Sequence[Token], b: Sequence[Token]) -> float:
+    """Return the share of the smaller passage found in the other in runs of three or more words."""
+    x, y = ([t.key for t in side if not t.light] for side in (a, b))
+    if not x or not y or _cost(x, y) > _COSTLY:
+        return overlap(a, b)
+    blocks = SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks()
+    return sum(m.size for m in blocks if m.size >= 3) / min(len(x), len(y))
+
+
 def overlap(a: Sequence[Token], b: Sequence[Token]) -> float:
     """Return the share of the smaller passage's content found in the other."""
     x = Counter(t.key for t in a if not t.light)

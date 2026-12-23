@@ -15,7 +15,7 @@ from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
 from lexnext.compare.classify import label_shift as _shift
 from lexnext.compare.describe import shorten, summarize
 from lexnext.compare.effects import Reader, assess
-from lexnext.compare.hunks import Hunk, diff, overlap
+from lexnext.compare.hunks import Hunk, diff, in_order, overlap
 from lexnext.compare.lexicon import NEGATIONS
 from lexnext.compare.model import (
     Change,
@@ -33,11 +33,26 @@ from lexnext.compare.tokens import Token, Tokenizer, term_key
 
 _MAY_BE_FORM = CATCH_ALL | {
     "clause.unmatched", "duty.sentence", "definition.words", "value.one_sided", "value.number",
-    "law.place", "condition.words", "party.swapped",
+    "law.place", "condition.words", "party.swapped", "reference.only",
 }  # fmt: skip
 _LABELLED = re.compile(r"[^:\n]{2,40}(?::| [-\u2013\u2014])\s+\S")
 _SENTENCE = re.compile(r"(?:The|Each|Either|Any|All|No|Both|An?)\s+(?:\w+\s+){1,4}?[a-z]{4,}\b")
 """Lines such as "Territory: Europe" and "The Customer waives any claim" are not mere headings."""
+_COMPANY = re.compile(r"\b(?:Ltd|Limited|LLC|L\.L\.C|Inc|plc|PLC|LLP|GmbH|Corp|LTD|LIMITED|INC)\b")
+_FIRM = re.compile(
+    r"^(?:[A-Z&][\w'\u2019.&-]*,?\s+){1,7}(?:Ltd|Limited|LLC|L\.L\.C|Inc|plc|PLC|LLP|GmbH|Corp"
+    r"|LTD|LIMITED|INC)\.?$"
+)
+_TIDY = {
+    "tidy.heading": "Only a heading or a name on its own line",
+    "tidy.signature": "Only a note about the signature page",
+    "tidy.version": "Only the date of this version",
+    "tidy.number": "Only the number of a clause",
+}
+_NUMBERED = re.compile(r"(?i)\W*(?:(?:article|section|clause)\s+)?\d")
+_LETTERS = re.compile(r"[\W_]+")
+_FOLLOWS = 8
+_LINE = 100
 _LONG = 6
 """Content words from which a passage may have moved from elsewhere."""
 
@@ -144,8 +159,10 @@ class _Comparer:
         self.new_terms = defined_terms(new.text, new_units)
         terms = self.old_terms | self.new_terms
         self.parties = party_terms(old.text, self.old_terms) | party_terms(new.text, self.new_terms)
-        self.old = self._side(old.text, old_units, Tokenizer(terms, old_facts))
-        self.new = self._side(new.text, new_units, Tokenizer(terms, new_facts))
+        self.plain = [f" {_LETTERS.sub(' ', text)} ".lower() for text in (old.text, new.text)]
+        self.read = (Tokenizer(terms, old_facts), Tokenizer(terms, new_facts))
+        self.old = self._side(old.text, old_units, self.read[0])
+        self.new = self._side(new.text, new_units, self.read[1])
         blanks = Counter(
             side is self.old for side in (self.old, self.new) for u in side.tokens for t in u
             if t.kind == "blank"
@@ -194,6 +211,7 @@ class _Comparer:
         self._settle_tidying()
         self._settle_repeats()
         self._join_neighbours()
+        self._join_replaced()
         self.changes.sort(key=self._order)
         self._assess()
         return Comparison(
@@ -408,7 +426,12 @@ class _Comparer:
             for a, b in zip(old[i:i1], new[j:j1], strict=False):
                 before = " ".join(self.old_text[a.start : a.end].lower().split())
                 after = " ".join(self.new_text[b.start : b.end].lower().split())
-                if a.kind != "term" and not a.refs and _letters(before) != _letters(after):
+                renamed = a.value is None and re.findall(r"\d+", before) != re.findall(
+                    r"\d+", after
+                )
+                if a.kind == "term" or a.refs or renamed:
+                    continue
+                if _letters(before) != _letters(after):
                     self._add(
                         Finding("wording", "changed", False, "words.synonym", [a], [b]), None, None
                     )
@@ -461,9 +484,16 @@ class _Comparer:
         if i in self.match.moved:
             where = self._ref(b)
             self._append(
-                "moved", old, new, a, b, f"{self._ref(a).name} moved and is now {where.name}."
+                "moved",
+                old,
+                new,
+                a,
+                b,
+                f"{self._ref(a).name} moved and is now {where.name}."
+                if self._ref(a).name != where.name
+                else f"{where.name} moved to another place.",
             )
-        if a.full != b.full and (a.full or b.full):
+        if _plain(a.full or "") != _plain(b.full or ""):
             self._append(
                 "renumbered",
                 old,
@@ -558,8 +588,15 @@ class _Comparer:
         gained = {t.start for h in hunks for t in h.after}
         if not lost or not gained:
             return
-        pairs = unmoved(self.old.tokens, self.new.tokens, self.old_text, self.new_text)
-        same = {a: b for a, b in pairs.items() if a in lost and b in gained}
+        full = (self._with_labels(self.old), self._with_labels(self.new))
+        pairs = unmoved(full[0], full[1], self.old_text, self.new_text)
+        # Numbers and headings are compared elsewhere. A line break can put them into the text.
+        apart = [self._apart(side) for side in (self.old, self.new)]
+        same = {
+            a: b
+            for a, b in pairs.items()
+            if (a in lost and (b in gained or b in apart[1])) or (a in apart[0] and b in gained)
+        }
         if not same:
             return
         back = {b: a for a, b in same.items()}
@@ -586,6 +623,21 @@ class _Comparer:
             residues.extend(_Residue(h, a, b) for h in left)
         self.residues = residues
 
+    def _with_labels(self, side: Side) -> list[list[Token]]:
+        """Return the tokens of each clause with those of its number in front."""
+        read = self.read[side is self.new]
+        return [
+            [*read(side.text, u.start, u.body), *tokens] if u.body > u.start else tokens
+            for u, tokens in zip(side.units, side.tokens, strict=True)
+        ]
+
+    @staticmethod
+    def _apart(side: Side) -> set[int]:
+        """Return where the tokens of clause numbers and headings could start."""
+        return {
+            n for u in side.units for n in range(u.start, u.heading[1] if u.heading else u.body)
+        }
+
     def _settle_residues(self) -> None:
         """Pair text dropped in one place with text that turned up in another."""
         gone = [r for r in self.residues if self._weight(r.hunk.before) >= _LONG]
@@ -596,7 +648,7 @@ class _Comparer:
                 if a is b:
                     continue
                 score = overlap(a.hunk.before, b.hunk.after)
-                if score >= 0.6:
+                if score >= 0.6 and in_order(a.hunk.before, b.hunk.after) >= 0.5:
                     options.append((score, a, b))
         options.sort(key=lambda o: (-o[0], o[1].hunk.before[0].start))
         done_old: set[int] = set()
@@ -664,6 +716,43 @@ class _Comparer:
                 self.changes = [c for c in self.changes if not any(c is r for r in run)]
                 self.changes.append(merged)
 
+    def _join_replaced(self) -> None:
+        """Report a name or address that took the place of another as one change."""
+        waiting: dict[int, tuple[list[Change], list[Change]]] = {}
+        for c in self.changes:
+            ref = c.old_clause or c.new_clause
+            text = c.old_text + c.new_text
+            if c.rule != "clause.unmatched" or not c.substantive or not ref or len(text) > _LINE:
+                continue
+            side, matched = (self.old, self.forward) if c.old else (self.new, self.backward)
+            span = c.old or c.new
+            assert span is not None  # noqa: S101
+            n = _locate([u.start for u in side.units], span.start) - 1
+            while n >= 0 and n not in matched:
+                n -= 1
+            anchor = matched.get(n, -1) if c.old else n
+            waiting.setdefault(anchor, ([], []))[c.old is None].append(c)
+        for gone, came in waiting.values():
+            if len(gone) != len(came):
+                continue
+            for a, b in zip(gone, came, strict=True):
+                firms = [bool(_COMPANY.search(t)) for t in (a.old_text, b.new_text)]
+                if firms[0] != firms[1]:
+                    continue
+                what = "Party" if firms[0] else "Line"
+                self.changes[self.changes.index(a)] = replace(
+                    a,
+                    kind="party" if firms[0] else "other",
+                    direction="changed",
+                    new=b.new,
+                    new_text=b.new_text,
+                    new_clause=b.new_clause,
+                    summary=f"{what} replaced: “{shorten(a.old_text)}” became "
+                    f"“{shorten(b.new_text)}”.",
+                    rule="party.entity" if firms[0] else "line.replaced",
+                )
+                self.changes.remove(b)
+
     def _settle_tidying(self) -> None:
         """Set aside labels, headings, spelling and other differences of form."""
         for n, c in enumerate(self.changes):
@@ -679,6 +768,7 @@ class _Comparer:
                     rule = "tidy.version"
             elif c.rule in _MAY_BE_FORM:
                 rule = tidied(c.old_text, c.new_text, self.old_text, self.new_text, at_old, at_new)
+                rule = rule or self._only_a_number(c)
             if rule:
                 self.changes[n] = replace(
                     c,
@@ -687,8 +777,26 @@ class _Comparer:
                     substantive=False,
                     explained=True,
                     rule=rule,
-                    summary=f"Only the form differs: “{shorten(c.old_text or c.new_text)}”.",
+                    summary=f"{_TIDY.get(rule, 'Only the form differs')}: "
+                    f"“{shorten(c.old_text or c.new_text)}”.",
                 )
+
+    def _only_a_number(self, change: Change) -> str | None:
+        """Recognise a clause number that the other version has in front of the same words."""
+        passage = change.old_text or change.new_text
+        if (change.old_text and change.new_text) or len(passage) > 40:
+            return None
+        if not _NUMBERED.match(passage):
+            return None
+        here = self.old_text if change.old else self.new_text
+        span = change.old or change.new
+        assert span is not None  # noqa: S101
+        follows = _LETTERS.sub(" ", here[span.end : span.end + 40]).lower().strip()
+        if len(follows) < _FOLLOWS:
+            return None
+        known = f" {_LETTERS.sub(' ', passage).lower().strip()} {follows[:20]}"
+        counts = [text.count(known) for text in self.plain]
+        return "tidy.number" if counts[0] == counts[1] > 0 else None
 
     def _same_target(self, old: str, new: str) -> bool:
         """Return whether a number still leads to much the same words, however they were matched."""
@@ -794,7 +902,7 @@ class _Comparer:
         if not substantive or (unit.children and _whole(unit, matched)):
             pass
         elif not words or (unit.title_only and not self._speaks(side, unit)):
-            kind, substantive = "heading", False
+            kind, substantive, end = "heading", False, unit.end
         elif unit.defines:
             kind = "definition"
         elif words <= 2 and unit.end == end:
@@ -825,7 +933,8 @@ class _Comparer:
         tokens = side.tokens[unit.index]
         ends = side.text[unit.start : unit.end].rstrip().endswith(".")
         listed = unit.parent and side.text[unit.parent.start : unit.parent.end].rstrip()[-1:] == ":"
-        return bool(listed and ends) or any(
+        signs = _COMPANY.search(side.text[unit.start : unit.end])
+        return bool(signs or (listed and ends)) or any(
             self._operative(t) and (ends or not self._is_party(t)) for t in tokens
         )
 
@@ -842,6 +951,8 @@ class _Comparer:
         elif not finding.substantive:
             summary = f"Same meaning: “{shorten(old_text)}” and “{shorten(new_text)}”."
         else:
+            if finding.rule in CATCH_ALL and _FIRM.match(old_text) and _FIRM.match(new_text):
+                finding = replace(finding, kind="party", rule="party.entity")
             summary = summarize(finding, old_text, new_text)
             if finding.rule == "party.replaced" and new and a and b:
                 summary = self._shifted(new, old_text, new_text) or summary

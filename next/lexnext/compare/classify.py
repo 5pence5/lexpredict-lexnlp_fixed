@@ -185,6 +185,25 @@ def role(tokens: Sequence[Token], text: str, unit: Unit | None) -> str:
     return ""
 
 
+_LAW_NAME = re.compile(
+    r"((?:[A-Z][\w'\u2019&-]*(?:\s+(?:of|and|the|for|on|in|to))?,?\s+){0,8}"
+    r"(?:Act|Regulations?|Order|Rules?|Directive|Code|Measure|Statute)"
+    r"(?:\s*\([A-Z][\w ]{0,30}\))?),?\s*$"
+)
+
+
+def _law_year(a: Token, b: Token, setting: Setting) -> Finding | None:
+    """Report another edition of a law: "Data Protection Act 1998" and "2018"."""
+    names = []
+    for token, text in ((a, setting.old_text), (b, setting.new_text)):
+        name = _LAW_NAME.search(text[max(0, token.start - 160) : token.start])
+        year = text[token.start : token.end]
+        if name is None or not re.fullmatch(r"(?:1[6-9]|20)\d\d", year):
+            return None
+        names.append(f"{' '.join(name[1].split())} {year}")
+    return Finding("law", "changed", True, "law.year", [a], [b], *names)
+
+
 def _counted(shown: str, token: Token, text: str) -> str:
     """Add what is counted: "8 equal payments"."""
     after = re.match(r"\s+((?:[a-z]+\s+){0,2}?[a-z]{2,}s)\b", text[token.end : token.end + 50])
@@ -205,6 +224,11 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
             if a.value is None or b.value is None:
                 continue
             shown = [show_value(a.value), show_value(b.value)]
+            if kind == "number" and (law := _law_year(a, b, setting)):
+                findings.append(law)
+                old.remove(a)
+                new.remove(b)
+                continue
             if kind == "number":
                 shown = [
                     _counted(shown[0], a, setting.old_text),

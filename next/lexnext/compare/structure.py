@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from itertools import pairwise
 from statistics import median
 
 from lexnext import Block, Document
@@ -84,9 +85,13 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
     for line in text.split("\n"):
         lines.append((position, position + len(line)))
         position += len(line) + 1
-    lengths = [b - a for a, b in lines if b - a > 40]
+    lengths = sorted(b - a for a, b in lines if b - a > 40)
     width = median(lengths) if lengths else 0.0
     wrapped = 0 < width <= 110
+    # Lines wrapped at a greater width all end just short of the same length.
+    limit = lengths[len(lengths) * 95 // 100] if lengths else 0
+    full = [n for n in lengths if 0.85 * limit <= n <= 1.05 * limit]
+    wide = not wrapped and limit <= _WIDEST and len(full) >= 0.3 * len(lengths)
     found: list[tuple[int, int]] = []
     fresh = True
     resume = False
@@ -106,9 +111,13 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
         if found and resume and text[a].islower():
             fresh = False
         resume = False
-        if not fresh and found and not wrapped and _runs_on(text[slice(*found[-1])], text[a:b]):
-            found[-1] = (found[-1][0], b)
-            continue
+        if not fresh and found and not wrapped:
+            before = text[slice(*found[-1])]
+            last_line = before.rsplit("\n", 1)[-1]
+            filled = wide and len(last_line) + len(text[a:b].split(maxsplit=1)[0]) >= 0.97 * limit
+            if _runs_on(before, text[a:b]) or (filled and not _LABEL.match(text[a:b])):
+                found[-1] = (found[-1][0], b)
+                continue
         if not fresh and wrapped and found:
             before = text[found[-1][0] : found[-1][1]]
             last_line = before.rsplit("\n", 1)[-1]
@@ -122,9 +131,29 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
                 continue
         found.append((a, b))
         fresh = False
-    return found
+    return [part for whole in found for part in _parts(text, *whole)]
 
 
+_LONG = 3000
+_INSIDE = re.compile(
+    r"(?<=[.;:])\s*(?=(?:(?:ARTICLE|SECTION|Section)\s+)?"
+    r"(?:\d{1,2}(?:\.\d{1,2})*\.?|\([a-z]{1,4}\)|[a-z]\.)\s*[\"\u201c]?[A-Z][a-z]+)"
+)
+
+
+def _parts(text: str, start: int, end: int) -> list[tuple[int, int]]:
+    """Split a very long paragraph at the numbers inside it.
+
+    Some files have lost all their line breaks, and then a whole contract is one line.
+    """
+    if end - start < _LONG:
+        return [(start, end)]
+    cuts = [m.end() for m in _INSIDE.finditer(text, start, end) if m.end() > start]
+    edges = [start, *cuts, end]
+    return [(a, a + len(text[a:b].rstrip())) for a, b in pairwise(edges) if text[a:b].strip()]
+
+
+_WIDEST = 250
 _HANGING = re.compile(
     r"(?:,|\b(?:the|a|an|this|that|such|any|of|to|in|by|for|with|and|or|is|are|be|shall|may|its))$"
 )
@@ -139,7 +168,7 @@ def _runs_on(before: str, line: str) -> bool:
 
 def _is_title(text: str) -> bool:
     words = re.findall(r"[^\W\d_][\w'\u2019\-]*|&|/", text)
-    if not 0 < len(words) <= 14:
+    if not 0 < len(words) <= 14 or {w.lower() for w in words} <= {"and", "or", "either", "&", "/"}:
         return False
     if re.search(r"(?i)\b(?:shall|will|may not|must|agrees?)\b", text):
         return False

@@ -538,3 +538,97 @@ def test_an_item_takes_the_number_of_the_clause_above() -> None:
     (change,) = compare(document("30 days"), document("60 days")).substantive
     assert change.new_clause is not None
     assert change.new_clause.label == "1"
+
+
+# Problems found on real pairs of sister contracts
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (
+            "1.1 Fees. The Buyer shall pay the\nSeller within 30 days.\n"
+            "1.2 Tax. The Buyer shall pay\nall taxes.",
+            "1.1 Fees. The Buyer shall pay the Seller within 30 days.\n"
+            "1.2 Tax. The Buyer shall pay all taxes.",
+        ),
+        (
+            "The Parties agree as follows:\nARTICLE 1\nEMPLOYMENT\n1.1 Role. The Company shall "
+            "employ the Executive.",
+            "The Parties agree as follows: ARTICLE 1 EMPLOYMENT\n1.1 Role. The Company shall "
+            "employ the Executive.",
+        ),
+    ],
+)
+def test_line_breaks_change_nothing(old: str, new: str) -> None:
+    assert not compare(old, new).substantive
+    assert not compare(new, old).substantive
+
+
+def test_page_heads_and_contents_numbers_are_no_changes() -> None:
+    filler = "Then more text follows here. " * 30
+    clauses = [f"{n}. The Buyer shall pay fee number {n} on time. {filler}" for n in range(1, 7)]
+    old = "\n".join(clauses)
+    new = "\n".join(
+        f"{c}\nSupply Agreement for Widgets   Page {n}" for n, c in enumerate(clauses, 3)
+    )
+    assert len(compare(old, new).substantive) <= 1  # the first one could be a title
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [("Widget\t50\n", "Widget\t60\n"), ("Total due 500\n", "Total due 600\n")],
+)
+def test_figures_at_the_end_of_a_line_are_kept(old: str, new: str) -> None:
+    filler = "The goods are described in the catalogue that the Seller keeps. " * 12 + "\n"
+    rows = "Bolt\t10\nNut\t12\nPin\t9\nScrew\t14\n"
+    before = rows + "".join(filler + old for _ in range(5))
+    after = rows + "".join(filler + old for _ in range(4)) + filler + new
+    assert compare(before, after).substantive
+
+
+def test_another_edition_of_a_law_is_no_larger_number() -> None:
+    old = "1. The Agent shall comply with the Data Protection Act 1998 at all times."
+    [change] = compare(old, old.replace("1998", "2018")).substantive
+    assert (change.kind, change.rule) == ("law", "law.year")
+    assert change.old_value == "Data Protection Act 1998"
+
+
+def test_a_replaced_party_is_one_change() -> None:
+    old = "1. Notices go to the Seller.\n\nACME LIMITED\n10 High Street"
+    new = "1. Notices go to the Seller.\n\nZENITH INC\n20 Low Road"
+    rules = [c.rule for c in compare(old, new).substantive]
+    assert rules == ["party.entity", "line.replaced"]
+
+
+def test_a_new_party_in_the_signature_block_is_reported() -> None:
+    old = "1. The Fund shall pay.\n\nSigned for and on behalf of\n\nACME LIMITED"
+    [change] = compare(old, old + "\n\nBOLT HOLDINGS LIMITED").substantive
+    assert change.new_text == "BOLT HOLDINGS LIMITED"
+
+
+def test_wider_use_is_not_the_same_meaning() -> None:
+    old = "1. The Licensee may use the images for non-commercial purposes only."
+    assert compare(old, old.replace("non-", "commercial or non-")).substantive
+
+
+def test_text_on_the_same_subject_has_not_moved() -> None:
+    old = "1. The Manager owns all rights in the project and in every work.\n2. Fees are due."
+    new = (
+        "1. Fees are due.\n2. The parties agree jointly on all use of the project rights and work."
+    )
+    assert not [
+        c for c in compare(old, new).neutral if c.kind == "moved" and "Manager" in c.old_text
+    ]
+
+
+def test_a_contract_on_one_line_is_split() -> None:
+    clauses = [
+        f"{n}. Payment. The Buyer shall pay the Seller fee {n} within {n + 20} days of the invoice."
+        for n in range(1, 60)
+    ]
+    old = " ".join(clauses)
+    new = "\n".join(clauses).replace("within 45 days", "within 90 days")
+    for a, b in ((old, new), (new, old)):
+        [change] = compare(a, b).substantive
+        assert change.kind == "duration"

@@ -53,12 +53,13 @@ All labels were written by an AI and not checked by a lawyer. The 22 pairs are r
 | 11 pairs not used for tuning, 123 changes | This package | Word-by-word diff |
 |---|---|---|
 | Changes reported | 97.6% | 98.4% |
-| Reports that are changes of substance | 45% | 30% |
-| False alarms | 208 | 475 |
+| Reports that are changes of substance | 49% | 30% |
+| False alarms | 174 | 475 |
 
-- Changes that a rule named were right 62% of the time, and those left in `unexplained` 34%.
-- `ranked()` puts real changes higher: of the first N reports, where N is the number of real changes, 65% were right.
-- On the half used for tuning, 53% of reports were right.
+- Changes that a rule named were right 62% of the time, and those left in `unexplained` 40%.
+- `ranked()` puts real changes higher: of the first N reports, where N is the number of real changes, 66% were right.
+- On the half used for tuning, 56% of reports were right.
+- Layout: 33 contracts were compared with themselves after their lines were broken in four other ways. The right answer is no change. Over all 132 comparisons, 12 false changes were left, from 130 before this was worked on. These contracts were used for tuning.
 - Who a change helps was read through by an AI on about 60 cases and then narrowed to plain ones. It has not been measured.
 
 The rules were never compared with a commercial product. 300,000 characters of very repetitive text take about 4 seconds.

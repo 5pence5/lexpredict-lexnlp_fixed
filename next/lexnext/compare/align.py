@@ -20,6 +20,7 @@ _COMMON = 200
 _ROUNDS = 3
 _GOOD = 0.42
 _POSSIBLE = 0.18
+_SHARED = 0.25
 
 
 @dataclass(slots=True)
@@ -249,10 +250,33 @@ def align(old: Side, new: Side) -> Alignment:
                 + 0.3 * below
             )
         pairs = _assign(scores)
+    _fill_gaps(old, new, bags_old, bags_new, pairs)
     result = Alignment(pairs, {p: similar.get(p, 0.0) for p in pairs.items()}, {}, {}, set())
     _attach_pieces(old, new, weight, bags_old, bags_new, result)
     result.moved = _moved(old, new, pairs)
     return result
+
+
+def _fill_gaps(
+    old: Side,
+    new: Side,
+    bags_old: list[Counter[str]],
+    bags_new: list[Counter[str]],
+    pairs: dict[int, int],
+) -> None:
+    """Match two clauses that are each alone between the same neighbours and share some words."""
+    taken = set(pairs.values())
+    ends = {**pairs, -1: -1, len(old.units): len(new.units)}
+    for i in range(len(old.units)):
+        j = ends.get(i - 1, -2) + 1
+        if i in pairs or j <= -1 or j in taken or ends.get(i + 1) != j + 1:
+            continue
+        a, b = old.units[i], new.units[j]
+        most = max(bags_old[i].total(), bags_new[j].total())
+        common = (bags_old[i] & bags_new[j]).total()
+        if a.defines or b.defines or a.title_only or b.title_only or common < _SHARED * most:
+            continue
+        pairs[i] = j
 
 
 def _label_pairs(old: Side, new: Side) -> list[tuple[int, int]]:
