@@ -125,6 +125,30 @@ def test_a_list_inside_a_sentence_does_not_take_the_next_letter():
     assert found == ["1", "2", "2(a)", "2(a)(a)", "2(a)(b)", "2(b)"]
 
 
+DUTY = "The Contractor shall act in good time."
+
+
+def numbers(text):
+    clauses = outline(Document(text)).blocks_of("clause")
+    names = {b.id: b.label.full for b in clauses if b.label}
+    return [(b.label.full, names.get(b.parent)) for b in clauses if b.label]
+
+
+def test_a_count_goes_on_after_a_gap():
+    text = f"4. Loss\n\n4.1 {DUTY}\n\n(i) direct loss; or\n\n(ii) other loss.\n\n4.15 {DUTY}"
+    assert numbers(f"1. A\n\n2. B\n\n3. C\n\n{text}")[-2:] == [("4.1(ii)", "4.1"), ("4.15", "4")]
+
+
+def test_stray_numbers_do_not_end_a_count():
+    text = f"1. Terms\n\n1.1 {DUTY}\n\n1.2 {DUTY}\n\n2. {DUTY}\n\n1.9 {DUTY}\n\n1.10 {DUTY}"
+    assert numbers(text)[-2:] == [("1.9", "1"), ("1.10", "1")]
+
+
+def test_a_wrapped_citation_does_not_go_on_with_the_count():
+    text = f"1. Terms\n\n1.1 {DUTY}\n\n1.2 This does not limit clauses 1.1 and\n1.9 The end."
+    assert numbers(text)[-1] == ("1.2", "1")
+
+
 def test_a_price_list_is_not_a_table_of_contents():
     text = "1 Apples 1.00\n2 Pears 2.00\n3 Plums 3.00\n4 Figs 4.00\n5 Limes 5.00\n"
     assert not outline(Document(text)).blocks_of("contents")

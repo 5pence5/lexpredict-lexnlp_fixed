@@ -92,6 +92,7 @@ _CITED = re.compile(
 )
 _STOPS = frozenset('.;:!?)]"”’*_|')
 _FILING = re.compile(r"\s*(?:\d+\s+)?(?:EX(?:HIBIT)?[-. ]*)", re.IGNORECASE)
+_STRAY = 3  # how many items may break a count that then goes on
 _FAR = 40_000  # how far ahead a list may keep its next item
 
 _RANKS = {
@@ -496,6 +497,13 @@ def _own_paragraph(text: str, pos: int) -> bool:
     return _blank_line(text, pos) and not re.search(r"(?:[;,:]|\b(?:and|or))$", before)
 
 
+_UNFINISHED = re.compile(
+    r"(?:,|\b(?:and|or|to|of|in|the|by|with|under|from|per|than|clauses?|sections?|articles?|"
+    r"paragraphs?|items?|rules?|regulations?|schedules?|versions?))\s*$",
+    re.IGNORECASE,
+)
+
+
 class _Builder:
     def __init__(self, text: str, marks: list[_Mark]) -> None:
         self.text = text
@@ -510,16 +518,23 @@ class _Builder:
             if mark.kind == "decimal":
                 self.decimals.setdefault(mark.number, []).append(i)
         self.names: set[str] = set()  # of the attachments at the top
+        self.sections: list[_Node] = []  # numbers such as 5.1, in the attachment that is open
         self.bounds = [i for i, m in enumerate(marks) if m.kind == "attachment"]
 
     def build(self) -> _Node:
         for i, mark in enumerate(self.marks):
             if mark.kind in {"attachment", "part"}:
                 self._attachment(mark)
+                self.sections.clear()
             elif mark.kind == "article":
                 self._article(mark)
             elif mark.kind == "decimal":
+                before = self.stack[-1]
                 self._decimal(i, mark)
+                if self.stack[-1] is before:
+                    self._resume(i, mark)
+                if self.stack[-1] is not before and len(mark.number) > 1:
+                    self.sections.append(self.stack[-1])
             elif mark.kind == "inserted":
                 self._insert(mark)
             else:
@@ -646,6 +661,51 @@ class _Builder:
             self._push(
                 _Node(mark, "clause", self.stack[-1], number=n, style="decimal", confidence=0.6)
             )
+
+    def _resume(self, i: int, mark: _Mark) -> None:
+        """Take up the count again after a gap, or after a stray number that broke it."""
+        n = mark.number
+        if (
+            len(n) not in {2, 3}
+            or not mark.line
+            or mark.weak
+            or not _opens_text(self.text, mark.end)
+            or _UNFINISHED.search(self.text[max(0, mark.start - 40) : mark.start])
+        ):
+            return
+        highest = max((node.number for node in self.sections), default=(0,))
+        near = [m.number for m in self.marks[i + 1 : i + 60] if m.kind == "decimal" and m.line]
+        if n <= highest or any(highest < k < n for k in near):
+            return
+        same = n[0] == highest[0]
+        if not same and not {(*n[:-1], n[-1] + 1), (n[0] + 1, 1), (n[0] + 1,)} & set(near):
+            return  # one large number alone is more likely a citation or a figure
+        sibling = next((x for x in reversed(self.sections) if x.number[:-1] == n[:-1]), None)
+        above = next((x for x in reversed(self.sections) if x.number == n[:-1]), None)
+        parent = above or (sibling and sibling.parent) or self._container()
+        parent = self._reopen(parent)
+        self._push(_Node(mark, "clause", parent, number=n, style="decimal", confidence=0.6))
+
+    def _reopen(self, node: _Node) -> _Node:
+        """Make a node the open one again, and return it, or what it is in if it is long closed.
+
+        A few stray items that came after it move inside it, because it now goes on past them.
+        """
+        chain = [node]
+        while chain[0].parent is not None:
+            chain.insert(0, chain[0].parent)
+        self.stack = [chain[0]]
+        for above, here in pairwise(chain):
+            place = above.children.index(here)
+            later = above.children[place + 1 :]
+            if len(later) > _STRAY or any(x.kind != "clause" for x in later):
+                break
+            del above.children[place + 1 :]
+            for stray in later:
+                stray.parent = here
+            here.children.extend(later)
+            self.stack.append(here)
+        return self.stack[-1]
 
     def _insert(self, mark: _Mark) -> None:
         """Place "2A" after 2, "2B" after 2A, and "2A.1" inside 2A."""
