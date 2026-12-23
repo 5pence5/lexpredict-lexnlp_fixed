@@ -21,7 +21,7 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 | `deadline` | "within 10 days after receipt", "on 30 days' notice", "no later than the Closing", "promptly after a breach" |
 | `duration` | "thirty (30) days", "six to nine months", "1 year and 6 months" |
 | `recurrence` | "each calendar quarter", "the first day of each month", "twice a year" |
-| `date`, `date.effective` | "the 5th day of March, 2020", "15-Mar-2021" |
+| `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021" |
 | `calendar.business_day` | the contract's definition of Business Day, matched to a holiday calendar |
 | `calendar.roll` | "if it is not a Business Day, the next Business Day" |
 

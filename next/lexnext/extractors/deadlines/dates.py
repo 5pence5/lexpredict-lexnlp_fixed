@@ -10,7 +10,7 @@ from typing import Final
 
 from lexnext.core.values import DateValue
 
-from .quantities import COUNT, RESTATED, read_count
+from .quantities import COUNT, RESTATED, YEAR_WORDS, read_count, read_year
 
 _MONTHS: Final = [
     "January",
@@ -32,14 +32,15 @@ _MONTH_NUMBER: Final = {
     "sept": 9,
 }
 _MONTH: Final = (
-    r"(?:January|February|March|April|May|June|July|August|September|October|November|December"
-    r"|JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER"
+    r"(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"(?:\.(?=\s+\d))?|JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER"
     r"|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b\.?)"
 )
 _BLANK: Final = r"\[[\s*_●•·.X-]{0,12}\]|_{2,40}|●|\*{2,6}"
 _DAY: Final = r"(?:3[01]|[12]\d|0?[1-9])"
-_SUFFIX: Final = r"(?:\s?(?:s\s?t|n\s?d|r\s?d|t\s?h)\b)?"
+_SUFFIX: Final = r"(?:\s{0,3}(?:s\s?t|n\s?d|r\s?d|t\s?h)\b)?"
 _YEAR: Final = r"(?:1[89]\d\d|20\d\d|21\d\d)(?!\d)"
+_YEAR_IN_WORDS: Final = rf"(?i:{YEAR_WORDS})"
 _WORD_DAYS: Final = [
     "first",
     "second",
@@ -75,22 +76,29 @@ _WORD_DAYS: Final = [
 ]
 _WORD_DAY: Final = "|".join(sorted(_WORD_DAYS, key=len, reverse=True))
 
+_WEEKDAY: Final = r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day"
+
 # A page number above a date is no day: "1", a blank line, "May 3, 2016".
 _PAGE_BREAK: Final = r"[^\S\n]*\n[^\S\n]*\n"
 _MONTH_FIRST: Final = rf"{_MONTH}\s+{_DAY}{_SUFFIX}\s*,?\s*{_YEAR}"
 
 _DATE: Final = re.compile(
-    rf"(?<![\w/.-])(?:"
+    rf"(?:(?<![\w/.])|(?<=\bthe)(?=\d)|(?<=__))(?<![\w/.]-)(?:"
     # "the 5th day of March, 1999", "____ day of June, 2001"
-    rf"(?:the\s+)?(?:(?P<d1>{_DAY}){_SUFFIX}|(?P<w1>(?i:{_WORD_DAY}))(?:\s*\(\d+[a-z ]*\))?"
+    rf"(?:(?P<d1>{_DAY}){_SUFFIX}|(?P<w1>(?i:{_WORD_DAY}))(?:\s*\(\d+[a-z ]*\))?"
     rf"|(?P<b1>{_BLANK}))"
-    rf"\s+(?i:day)\s+(?i:of)\s*,?\s*(?:(?P<m1>{_MONTH})|(?P<bm1>{_BLANK}))"
-    rf"\s*[,.]?\s*(?:(?:in\s+the\s+year\s+)?(?P<y1>{_YEAR})|(?P<by1>(?:20)?(?:{_BLANK})))"
+    rf"\s+(?i:day)\s+(?i:of)\s*,?\s*(?:{_WEEKDAY}\s*,?\s*)?(?:(?P<m1>{_MONTH})|(?P<bm1>{_BLANK}))"
+    rf"\s*[,.]?\s*(?:(?:in\s+the\s+year\s+(?:of\s+(?i:our)\s+Lord\s*,?\s+)?)?(?P<y1>{_YEAR}|{_YEAR_IN_WORDS})|(?P<by1>(?:20)?(?:{_BLANK})))"
+    # "the 1st day of July", with no year and no list of months after it
+    rf"|(?:(?P<d9>{_DAY}){_SUFFIX}|(?P<w9>(?i:{_WORD_DAY})))\s+(?i:day)\s+(?i:of)\s+(?P<m9>{_MONTH})"
+    rf"(?!\s*(?:,|and\b|or\b)\s*(?:(?:and|or)\s+)?{_MONTH})(?!\s*,?\s*(?:\d|{_BLANK}))"
     # "March 5, 1999", "March 5", "March [●], 2018"
     rf"|(?P<m2>{_MONTH})\s+(?:(?P<d2>{_DAY}){_SUFFIX}(?![\d%:])|(?P<b2>{_BLANK}))"
-    rf"(?:\s*,?\s*(?P<y2>{_YEAR}))?"
+    rf"(?:\s*,?\s*(?P<y2>{_YEAR}|{_YEAR_IN_WORDS}))?"
     # "5 March 1999", "5th of March 1999"
-    rf"|(?P<d3>{_DAY}){_SUFFIX}(?!{_PAGE_BREAK})\s+(?!{_MONTH_FIRST})(?:of\s+)?(?P<m3>{_MONTH})(?:\s*,?\s*(?P<y3>{_YEAR}))?"
+    rf"|(?P<d3>{_DAY}){_SUFFIX}(?!{_PAGE_BREAK})\s+(?!{_MONTH_FIRST})(?:of\s+)?(?P<m3>{_MONTH})(?:\s*,?\s*(?:of\s+)?(?P<y3>{_YEAR}|{_YEAR_IN_WORDS}))?"
+    # "1July 2015"
+    rf"|(?P<d8>{_DAY})(?P<m8>{_MONTH})\s+(?P<y8>{_YEAR})"
     # "March 1999"
     rf"|(?P<m4>{_MONTH})\s*,?\s+(?:of\s+)?(?P<y4>{_YEAR})"
     # "15-Mar-2021"
@@ -99,12 +107,15 @@ _DATE: Final = re.compile(
     rf"|(?P<y5>{_YEAR})-(?P<m5>0[1-9]|1[0-2])-(?P<d5>0[1-9]|[12]\d|3[01])"
     # "3/5/1999", "3-5-98", "05.03.1999"
     rf"|(?P<n1>\d{{1,2}})(?P<sep>[/.-])(?P<n2>\d{{1,2}})(?P=sep)(?P<y6>{_YEAR}|(?<!\.)(?<!\.\d)(?<!\.\d\d)\d\d)"
-    rf")(?![\w/])"
+    rf")(?![^\W_]|/)"
 )
-_BLANK_DATE: Final = re.compile(
-    rf"(?<!\w)(?:the\s+)?(?:{_BLANK}\s*)?day\s+of\s*(?:{_BLANK})?\s*,\s*{_YEAR}"
+# "Date: 4.5.20". Elsewhere such a number is a clause.
+_DOTTED: Final = re.compile(
+    r"\b(?i:dated?|signed|agreement|contract)(?:\s+(?:on|of\s+signature))?[^\S\n]*[:-]?[^\S\n]*"
+    r"(?P<d>\d{1,2})\.(?P<m>\d{1,2})\.(?P<y>\d\d)(?![\w.])(?=\.?\s|,|$)"
 )
-# Page furniture that filings repeat: "ACME INC, 10-K, 3/30/2020".
+_BLANK_DATE: Final = re.compile(rf"(?<!\w)(?:{_BLANK}\s*)?day\s+of\s*(?:{_BLANK})?\s*,\s*{_YEAR}")
+# Page furniture that filings repeat: "ACME INC, 10-K, 3/30/2020". It is not contract text.
 _FOOTER: Final = re.compile(
     r"\b(?:10-?[KQ]|8-?K|S-?[1348]|F-?[134]|20-?F|6-?K|10-?12[BG]|10-?KSB|10-?QSB|SB-?2|424B\d|N-?\w{1,5}|POS\s\w{2,4}|40-?F|11-?K|T-?3|1-[AK]|DEF\s?14A|SC\s?\w{1,5})"
     r"(?:/A|12G|SB|405)?(?:/A)?,\s*$"
@@ -178,17 +189,26 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
         elif match["m1"] or match["bm1"]:
             if match["m1"] and match["y1"] and not match["b1"]:
                 day = int(match["d1"]) if match["d1"] else _WORD_DAYS.index(match["w1"].lower()) + 1
-                value = _value(int(match["y1"]), _month(match["m1"]), day)
+                value = _value(read_year(match["y1"]), _month(match["m1"]), day)
         elif match["m2"]:
             if match["d2"]:
                 year_text = match["y2"]
                 value = _value(
-                    int(year_text) if year_text else None, _month(match["m2"]), int(match["d2"])
+                    read_year(year_text) if year_text else None,
+                    _month(match["m2"]),
+                    int(match["d2"]),
                 )
         elif match["m3"]:
             value = _value(
-                int(match["y3"]) if match["y3"] else None, _month(match["m3"]), int(match["d3"])
+                read_year(match["y3"]) if match["y3"] else None,
+                _month(match["m3"]),
+                int(match["d3"]),
             )
+        elif match["m9"]:
+            day = int(match["d9"]) if match["d9"] else _WORD_DAYS.index(match["w9"].lower()) + 1
+            value = _value(None, _month(match["m9"]), day)
+        elif match["m8"]:
+            value = _value(int(match["y8"]), _month(match["m8"]), int(match["d8"]))
         elif match["m4"]:
             value = _value(int(match["y4"]), _month(match["m4"]), None)
         elif match["m7"]:
@@ -198,6 +218,10 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
             if value is None:
                 continue
         found.append(DateMention(match.start(), match.end(), value, others))
+    for match in _DOTTED.finditer(text):
+        value = _value(_full_year(int(match["y"])), int(match["m"]), int(match["d"]))
+        if value is not None:
+            found.append(DateMention(match.start("d"), match.end("y"), value))
     taken = {(m.start, m.end) for m in found}
     for match in _BLANK_DATE.finditer(text):
         if not any(s < match.end() and match.start() < e for s, e in taken):
@@ -278,6 +302,8 @@ _RECURRING: Final = re.compile(
     rf"(?:calendar\s+|consecutive\s+)?(?P<unit2>hour|day|week|month|quarter|year)s?\b"
     # "each calendar quarter", "per year", "in any fiscal year"
     rf"|(?:(?:each|every)\s+(?:and\s+every\s+)?|per\s+|any\s+(?=(?:such\s+)?(?:calendar|fiscal|contract|given|one)\s)){_PERIOD}(?P<unit3>hour|day|week|month|quarter|year)\b"
+    # English quarter days: "quarterly in advance on the usual quarter days"
+    rf"|(?:(?:each\s+of\s+)?the\s+(?:usual|four|four\s+usual|English)|each(?:\s+usual)?)\s+(?P<unit8>quarter)\s+days?\b"
     # "five days a week"
     rf"|(?<=hours\s)a\s+(?P<unit4>day|week)\b|(?<=days\s)a\s+(?P<unit5>week|month|year)\b|(?<=times\s)an?\s+(?P<unit6>day|week|month|year)\b|once\s+an?\s+(?P<unit7>day|week|month|year)\b"
     rf"|\b(?P<onto>month|year|week)(?:-|\s)to(?:-|\s)(?:month|year|week)\b"
@@ -310,7 +336,10 @@ def find_recurring(text: str) -> list[RecurringMention]:
                 before = text[: match.start()].rstrip()[-1:]
                 if before not in ("", "."):
                     continue  # "Annual Fee" is a name
-            if word.isupper() and re.match(r"\s+[A-Z]{2}", text[match.end() : match.end() + 8]):
+            if word.isupper() and re.match(
+                r"\s+(?!(?:IN|ON|BY|AND|OR|AT|TO|FOR)\b)[A-Z]{2}",
+                text[match.end() : match.end() + 8],
+            ):
                 continue  # "ANNUAL PERCENTAGE RATE"
             key = " ".join(word.lower().split())
             key = key if key == "per annum" else re.sub(r"[\s-]", "", key)
@@ -328,7 +357,7 @@ def find_recurring(text: str) -> list[RecurringMention]:
         else:
             unit = next(
                 match[name].lower()
-                for name in ("unit", "unit3", "unit4", "unit5", "unit6", "unit7", "onto")
+                for name in ("unit", "unit3", "unit4", "unit5", "unit6", "unit7", "unit8", "onto")
                 if match[name]
             )
             if match["unit"] and not match["all"] and _ONE_OFF.match(text, match.end()):

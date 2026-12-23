@@ -187,6 +187,33 @@ def _in_words(text: str) -> Decimal | None:
     return Decimal(total) + (Decimal("0.5") if half else 0) if found else None
 
 
+YEAR_WORDS: Final = (
+    rf"(?:(?:one|two)\s+thousand(?:\s*,?\s+(?:and\s+)?(?:{_alternatives(_ONES[:9])})\s+hundred\b)?"
+    rf"(?:\s*,?\s+(?:and\s+)?{_BELOW_100}\b)?"
+    rf"|(?:seventeen|eighteen|nineteen)\s+hundred\b(?:\s+(?:and\s+)?{_BELOW_100}\b)?"
+    rf"|(?:eighteen|nineteen|twenty)\s+(?:{_TEN})(?:[\s-]{{1,3}}(?:{_alternatives(_ONES[:9])}))?\b)"
+)
+
+
+def read_year(text: str) -> int | None:
+    """Return the year in "1960", "one thousand nine hundred and sixty" or "nineteen sixty"."""
+    if text.strip().isdigit():
+        return int(text)
+    words = _WORD.findall(text.lower())
+    if "thousand" not in words and "hundred" not in words:
+        words = [words[0], "hundred", *words[1:]]
+    total = part = 0
+    for word in words:
+        if word == "thousand":
+            total, part = part * 1000, 0
+        elif word == "hundred":
+            total, part = total + part * 100, 0
+        else:
+            part += _WORDS.get(word, 0)
+    year = total + part
+    return year if 1700 <= year < 2200 else None
+
+
 def read_count(text: str) -> tuple[Decimal | None, Decimal | None]:
     """Return the number, and what the words say if they disagree with the digits."""
     digits = _digits(text)

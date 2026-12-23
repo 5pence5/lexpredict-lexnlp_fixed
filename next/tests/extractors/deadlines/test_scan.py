@@ -219,9 +219,18 @@ def test_not_cues(text: str) -> None:
     ("text", "value"),
     [
         ("January 5, 2020", DateValue(2020, 1, 5)),
-        ("the 5th day of March, 1999", DateValue(1999, 3, 5)),
-        ("the twenty-second day of June, 2001", DateValue(2001, 6, 22)),
+        ("5th day of March, 1999", DateValue(1999, 3, 5)),
+        ("twenty-second day of June, 2001", DateValue(2001, 6, 22)),
         ("22nd day of June, 2001", DateValue(2001, 6, 22)),
+        ("Twelfth day of May, Nineteen hundred and twenty-three", DateValue(1923, 5, 12)),
+        (
+            "second day of July in the year of Our Lord one thousand nine hundred and nineteen",
+            DateValue(1919, 7, 2),
+        ),
+        ("20th day of Friday, March 2020", DateValue(2020, 3, 20)),
+        ("23rd of January of 1996", DateValue(1996, 1, 23)),
+        ("1July 2015", DateValue(2015, 7, 1)),
+        ("first day of July", DateValue(None, 7, 1)),
         ("5 March 1999", DateValue(1999, 3, 5)),
         ("March 2004", DateValue(2004, 3)),
         ("December 31", DateValue(None, 12, 31)),
@@ -240,6 +249,19 @@ def test_dates(text: str, value: DateValue | None) -> None:
     else:
         assert found.value == value
     assert text[found.start : found.end] == text
+
+
+@pytest.mark.parametrize(
+    ("text", "words"),
+    [
+        ("made the 5th day of March, 1999.", "5th day of March, 1999"),
+        ("made the7th day of October, 1983.", "7th day of October, 1983"),
+        ("_____June 16, 2023_____", "June 16, 2023"),
+    ],
+)
+def test_a_date_starts_after_its_article(text: str, words: str) -> None:
+    (found,) = find_dates(text)
+    assert text[found.start : found.end] == words
 
 
 def test_ambiguous_date_gives_both_readings() -> None:
