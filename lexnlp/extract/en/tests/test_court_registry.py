@@ -47,6 +47,8 @@ TEXAS = "lexnlp:us/texas/appellate-court/{}-court-of-appeals-of-texas"
         ("Tex. Civ. App.—Dallas", TEXAS.format("fifth")),
         ("Fifteenth Court of Appeals of Texas", TEXAS.format("fifteenth")),
         ("Texas Business Court", "texbizct"),
+        ("District Court of Guam", "gud"),
+        ("District Court of Appeal of the State of California", "calctapp"),
         ("Navajo Nation Supreme Court", "navajo"),
         ("Court of Appeals of Maryland", "md"),
         ("Supreme Court of Maryland", "md"),
@@ -241,6 +243,8 @@ def test_ambiguous_court_in_text_claims_no_state():
     [court] = get_court_annotation_list("the Marion County Circuit Court entered judgment")
     assert court.is_ambiguous
     assert (court.court_id, court.jurisdiction) == ("", "")
+    [court] = get_court_annotation_list("the Saginaw County Circuit Court entered judgment")
+    assert court.candidate_ids == ()
     [court] = get_court_annotation_list("the Marion County Circuit Court, Oregon, entered judgment")
     assert (court.court_id, court.jurisdiction) == ("orccmarion", "Oregon")
 

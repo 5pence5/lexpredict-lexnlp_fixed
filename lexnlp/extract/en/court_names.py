@@ -153,6 +153,7 @@ _CAPITALIZED_WORDS_RE = re.compile(
     # a longer word with a full stop ends a sentence
     rf"(?:(?<!\w{{5}})\.)?{_WS}){{1,4}}$"
 )
+_COUNTY_BEFORE_RE = re.compile(rf"\w{_WS}County{_WS}$", re.IGNORECASE)
 _PAGE_RE = re.compile(r"\d\s*$")
 _DECISION_YEAR_RE = re.compile(rf",?\s(?:{_MONTH}\s(?:\d{{1,2}},\s)?)?{_YEAR}(?=[),;\s])")
 
@@ -507,6 +508,11 @@ class EnCourtsParser(UniversalCourtsParser):
                 or _resolve(_normalize(text[item.start : item.end]), None, None).court is not None
             )
         if not is_certain:
+            # "Saginaw County Circuit Court", if unknown, is none of the courts which are just called "Circuit Court"
+            if item.court.name == item.court.court_type and _COUNTY_BEFORE_RE.search(
+                text, max(0, item.start - 20), item.start
+            ):
+                courts = ()
             return {"candidate_ids": [court.court_id for court in courts]}
         court = courts[0]
         return {
