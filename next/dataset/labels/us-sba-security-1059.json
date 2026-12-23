@@ -1,0 +1,2400 @@
+{
+ "format": "1.0",
+ "id": "us-sba-security-1059",
+ "language": "en",
+ "title": "SBA Form 1059, Security Agreement",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "security",
+ "split": "dev",
+ "group": "sba-security-1059",
+ "publisher": "US Small Business Administration",
+ "page": "https://www.sba.gov/about-sba/open-government/about-the-sba-gov-website/",
+ "url": "https://cdn.www.sba.gov/app/uploads/2017/11/23210036/tools_sbf_finasst1059_0.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "6d520f726d207070d09e416443b2ab43fbbfdfad2a67b03221c7b9793d15628b",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 230,
+    "end": 533,
+    "quote": "1. DEFINITIONS.\n\nUnless otherwise specified, all terms used in this Agreement will have the meanings ascribed to them under the Official Text of the Uniform Commercial Code, as it may be amended from time to time, (“UCC”). “SBA” means the Small Business Administration, an Agency of the U.S. Government."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GRANT OF SECURITY INTEREST",
+   "at": {
+    "start": 535,
+    "end": 712,
+    "quote": "2. GRANT OF SECURITY INTEREST.\n\nFor value received, the Debtor grants to the Secured Party a security interest in the property described below in paragraph 4 (the “Collateral”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "OBLIGATIONS SECURED",
+   "at": {
+    "start": 714,
+    "end": 1525,
+    "quote": "3. OBLIGATIONS SECURED.\n\nThis Agreement secures the payment and performance of: (a) all obligations under a Note dated , made by , made payable to , in the amount of $ (“Note”), including all costs and expenses (including reasonable attorney’s fees), incurred by Secured Party in the disbursement, administration and collection of the loan evidenced by the Note; (b) all costs and expenses (including reasonable attorney’s fees), incurred by Secured Party in the protection, maintenance and enforcement of the security interest hereby granted; (c) all obligations of the Debtor in any other agreement relating to the Note; and (d) any modifications, renewals, refinancings, or extensions of the foregoing obligations.\n\nThe Note and all other obligations secured hereby are collectively called the “Obligations.”"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": {
+    "start": 794,
+    "end": 1076,
+    "quote": "(a) all obligations under a Note dated , made by , made payable to , in the amount of $ (“Note”), including all costs and expenses (including reasonable attorney’s fees), incurred by Secured Party in the disbursement, administration and collection of the loan evidenced by the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": {
+    "start": 1077,
+    "end": 1257,
+    "quote": "(b) all costs and expenses (including reasonable attorney’s fees), incurred by Secured Party in the protection, maintenance and enforcement of the security interest hereby granted;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": {
+    "start": 1258,
+    "end": 1340,
+    "quote": "(c) all obligations of the Debtor in any other agreement relating to the Note; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": {
+    "start": 1341,
+    "end": 1525,
+    "quote": "(d) any modifications, renewals, refinancings, or extensions of the foregoing obligations.\n\nThe Note and all other obligations secured hereby are collectively called the “Obligations.”"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "COLLATERAL DESCRIPTION",
+   "at": {
+    "start": 1527,
+    "end": 2293,
+    "quote": "4. COLLATERAL DESCRIPTION.\n\nThe Collateral in which this security interest is granted is all of the Debtor’s property described below, and indicated by an “X” or other mark on the applicable line, now owned or hereafter acquired, together with all replacements, accessions, proceeds, and products.\n\na. Equipment f. Chattel paper\n\nb. Fixtures g. General intangibles\n\nc. Inventory h. Documents\n\nd. Accounts i. Farm products\n\ne. Instruments j. Deposit accounts\n\nk. Investment property\n\nl. Titled motor vehicles, including mobile or manufactured homes (list make, model, and serial #):\n\nm. Other: Insert specific description of other forms of Collateral not included in categories a through k above (for example, specific commercial tort claim, letter-of-credit rights):"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.a",
+   "label": "4.a",
+   "parent": "c4",
+   "at": {
+    "start": 1826,
+    "end": 1838,
+    "quote": "a. Equipment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.f",
+   "label": "4.f",
+   "parent": "c4",
+   "at": {
+    "start": 1839,
+    "end": 1855,
+    "quote": "f. Chattel paper"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.b",
+   "label": "4.b",
+   "parent": "c4",
+   "at": {
+    "start": 1857,
+    "end": 1868,
+    "quote": "b. Fixtures"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.g",
+   "label": "4.g",
+   "parent": "c4",
+   "at": {
+    "start": 1869,
+    "end": 1891,
+    "quote": "g. General intangibles"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.c",
+   "label": "4.c",
+   "parent": "c4",
+   "at": {
+    "start": 1893,
+    "end": 1905,
+    "quote": "c. Inventory"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.h",
+   "label": "4.h",
+   "parent": "c4",
+   "at": {
+    "start": 1906,
+    "end": 1918,
+    "quote": "h. Documents"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.d",
+   "label": "4.d",
+   "parent": "c4",
+   "at": {
+    "start": 1920,
+    "end": 1931,
+    "quote": "d. Accounts"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.i",
+   "label": "4.i",
+   "parent": "c4",
+   "at": {
+    "start": 1932,
+    "end": 1948,
+    "quote": "i. Farm products"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.e",
+   "label": "4.e",
+   "parent": "c4",
+   "at": {
+    "start": 1950,
+    "end": 1964,
+    "quote": "e. Instruments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.j",
+   "label": "4.j",
+   "parent": "c4",
+   "at": {
+    "start": 1965,
+    "end": 1984,
+    "quote": "j. Deposit accounts"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.k",
+   "label": "4.k",
+   "parent": "c4",
+   "at": {
+    "start": 1986,
+    "end": 2008,
+    "quote": "k. Investment property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.l",
+   "label": "4.l",
+   "parent": "c4",
+   "at": {
+    "start": 2010,
+    "end": 2108,
+    "quote": "l. Titled motor vehicles, including mobile or manufactured homes (list make, model, and serial #):"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.m",
+   "label": "4.m",
+   "parent": "c4",
+   "at": {
+    "start": 2110,
+    "end": 2293,
+    "quote": "m. Other: Insert specific description of other forms of Collateral not included in categories a through k above (for example, specific commercial tort claim, letter-of-credit rights):"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "RESTRICTIONS ON COLLATERAL TRANSFER",
+   "at": {
+    "start": 2295,
+    "end": 2929,
+    "quote": "5. RESTRICTIONS ON COLLATERAL TRANSFER.\n\nDebtor will not sell, lease, license or otherwise transfer (including by granting security interests, liens, or other encumbrances in) all or any part of the Collateral or Debtor’s interest in t he Collateral without Secured Party’s written or electronically communicated approval, except that Debtor may sell inventory in the ordinary course of business on customary terms. Debtor may collect and use amounts due on accounts and other rights to payment arising or created in the ordinary course of business, until notified otherwise by Secured Party in writing or by electronic communication."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "MAINTENANCE AND LOCATION OF COLLATERAL; INSPECTION; INSURANCE",
+   "at": {
+    "start": 2931,
+    "end": 4168,
+    "quote": "6. MAINTENANCE AND LOCATION OF COLLATERAL; INSPECTION; INSURANCE.\n\nDebtor must promptly notify Secured Party by written or electronic communication of any change in location of the Collateral, specifying the new location. Debtor hereby grants to Secured Party the right to inspect the Collateral at all reasonable times and upon reasonable notice. Debtor must: (a) maintain the Collateral in good condition; (b) pay promptly all taxes, judgments, or charges of any kind levied or assessed thereon; (c) keep current all rent or mortgage payments due, if any, on premises where the Collateral is located; and (d) maintain hazard insurance on the Collateral, with an insurance company and in an amount approved by Secured Party (but in no event less than the replacement cost of that Collateral), and including such terms as Secured Party may require including a Lender’s Loss Payable Clause in favor of Secured Party. Debtor hereby assigns to Secured Party any proceeds of such policies and all unearned premiums thereon and authorizes and empowers Secured Party to collect such sums and to execute and endorse in Debtor’s name all proofs of loss, drafts, checks and any other documents necessary for Secured Party to obtain such payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6a",
+   "label": "6(a)",
+   "parent": "c6",
+   "at": {
+    "start": 3292,
+    "end": 3338,
+    "quote": "(a) maintain the Collateral in good condition;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6b",
+   "label": "6(b)",
+   "parent": "c6",
+   "at": {
+    "start": 3339,
+    "end": 3428,
+    "quote": "(b) pay promptly all taxes, judgments, or charges of any kind levied or assessed thereon;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6c",
+   "label": "6(c)",
+   "parent": "c6",
+   "at": {
+    "start": 3429,
+    "end": 3537,
+    "quote": "(c) keep current all rent or mortgage payments due, if any, on premises where the Collateral is located; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6d",
+   "label": "6(d)",
+   "parent": "c6",
+   "at": {
+    "start": 3538,
+    "end": 4168,
+    "quote": "(d) maintain hazard insurance on the Collateral, with an insurance company and in an amount approved by Secured Party (but in no event less than the replacement cost of that Collateral), and including such terms as Secured Party may require including a Lender’s Loss Payable Clause in favor of Secured Party. Debtor hereby assigns to Secured Party any proceeds of such policies and all unearned premiums thereon and authorizes and empowers Secured Party to collect such sums and to execute and endorse in Debtor’s name all proofs of loss, drafts, checks and any other documents necessary for Secured Party to obtain such payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "CHANGES TO DEBTOR’S LEGAL STRUCTURE, PLACE OF BUSINESS, JURISDICTION OF ORGANIZATION, OR NAME",
+   "at": {
+    "start": 4170,
+    "end": 4859,
+    "quote": "7. CHANGES TO DEBTOR’S LEGAL STRUCTURE, PLACE OF BUSINESS, JURISDICTION OF ORGANIZATION, OR NAME.\n\nDebtor must notify Secured Party by written or electronic communication not less than 30 days before taking any of the following actions: (a) changing or reorganizing the type of organization or form under which it does business; (b) moving, changing its place of business or adding a place of business; (c) changing its jurisdiction of organization; or (d) changing its name. Debtor will pay for the preparation and filing of all documents, Secured Party deems necessary to maintain, perfect and continue the perfection of Secured Party’s security interest in the event of any such change."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "parent": "c7",
+   "at": {
+    "start": 4407,
+    "end": 4498,
+    "quote": "(a) changing or reorganizing the type of organization or form under which it does business;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "parent": "c7",
+   "at": {
+    "start": 4499,
+    "end": 4572,
+    "quote": "(b) moving, changing its place of business or adding a place of business;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "parent": "c7",
+   "at": {
+    "start": 4573,
+    "end": 4622,
+    "quote": "(c) changing its jurisdiction of organization; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7d",
+   "label": "7(d)",
+   "parent": "c7",
+   "at": {
+    "start": 4623,
+    "end": 4859,
+    "quote": "(d) changing its name. Debtor will pay for the preparation and filing of all documents, Secured Party deems necessary to maintain, perfect and continue the perfection of Secured Party’s security interest in the event of any such change."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "PERFECTION OF SECURITY INTEREST",
+   "at": {
+    "start": 4861,
+    "end": 5787,
+    "quote": "8. PERFECTION OF SECURITY INTEREST.\n\nDebtor consents, without further notice, to Secured Party’s filing or recording of any documents necessary to perfect, continue, amend or terminate its security interest. Upon request of Secured Party, Debtor must sign or otherwise authenticate all documents that Secured Party deems necessary at any time to allow Secured Party to acquire, perfect, continue or amend its security interest in the Collateral. Debtor will pay the filing and recording costs of any documents relating to Secured Party’s security interest. Debtor ratifies all previous filings and recordings, including financing statements and notations on certificates of title. Debtor will cooperate with Secured Party in obtaining a Control Agreement satisfactory to Secured Party with respect to any Deposit Accounts or Investment Property, or in otherwise obtaining control or possession of that or any other Collateral."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "DEFAULT",
+   "at": {
+    "start": 5789,
+    "end": 7192,
+    "quote": "9. DEFAULT.\n\nDebtor is in default under this Agreement if: (a) Debtor fails to pay, perform or otherwise comply with any provision of this Agreement; (b) Debtor makes any materially false representation, warranty or certification in, or in connection with, this Agreement, the Note, or any other agreement related to the Note or this Agreement; (c) another secured party or judgment creditor exercises its rights against the Collateral; or (d) an event defined as a “default” under the Obligations occurs. In the event of default and if Secured Party requests, Debtor must assemble and make available all Collateral at a place and time designated by Secured Party. Upon default and at any time thereafter, Secured Party may declare all Obligations secured hereby immediately due and payable, and, in its sole discretion, may proceed to enforce payment of same and exercise any of the rights and remedies available to a secured party by law including those available to it under Article 9 of the UCC that is in effect in the jurisdiction where Debtor or the Collateral is located. Unless otherwise required under applicable law, Secured Party has no obligation to clean or otherwise prepare the Collateral for sale or other disposition and Debtor waives any right it may have to require Secured Party to enforce the security interest or payment or performance of the Obligations against any other person."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": {
+    "start": 5848,
+    "end": 5938,
+    "quote": "(a) Debtor fails to pay, perform or otherwise comply with any provision of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": {
+    "start": 5939,
+    "end": 6133,
+    "quote": "(b) Debtor makes any materially false representation, warranty or certification in, or in connection with, this Agreement, the Note, or any other agreement related to the Note or this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": {
+    "start": 6134,
+    "end": 6228,
+    "quote": "(c) another secured party or judgment creditor exercises its rights against the Collateral; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": {
+    "start": 6229,
+    "end": 7192,
+    "quote": "(d) an event defined as a “default” under the Obligations occurs. In the event of default and if Secured Party requests, Debtor must assemble and make available all Collateral at a place and time designated by Secured Party. Upon default and at any time thereafter, Secured Party may declare all Obligations secured hereby immediately due and payable, and, in its sole discretion, may proceed to enforce payment of same and exercise any of the rights and remedies available to a secured party by law including those available to it under Article 9 of the UCC that is in effect in the jurisdiction where Debtor or the Collateral is located. Unless otherwise required under applicable law, Secured Party has no obligation to clean or otherwise prepare the Collateral for sale or other disposition and Debtor waives any right it may have to require Secured Party to enforce the security interest or payment or performance of the Obligations against any other person."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "FEDERAL RIGHTS",
+   "at": {
+    "start": 7194,
+    "end": 7802,
+    "quote": "10. FEDERAL RIGHTS.\n\nWhen SBA is the holder of the Note, this Agreement will be construed and enforced under federal law, including SBA regulations. Secured Party or SBA may use state or local procedures for filing papers, recording documents, giving notice, enforcing security interests or liens, and for any other purposes. By using such procedures, SBA does not waive any federal immunity from state or local control, penalty, tax or liability. As to this Agreement, Debtor may not claim or assert any local or state law against SBA to deny any obligation, defeat any claim of SBA, or preempt federal law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "GOVERNING LAW",
+   "at": {
+    "start": 7804,
+    "end": 8140,
+    "quote": "11. GOVERNING LAW.\n\nUnless SBA is the holder of the Note, in which case federal law will govern, Debtor and Secured Party agree that this Agreement will be governed by the laws of the jurisdiction where the Debtor is located, including the UCC as in effect in such jurisdiction and without reference to its conflicts of laws principles."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Secured party rights",
+   "at": {
+    "start": 8142,
+    "end": 8837,
+    "quote": "12. Secured party rights.\n\nAll rights conferred in this Agreement on Secured Party are in addition to those granted to it by law, and all rights are cumulative and may be exercised simultaneously. Failure of Secured Party to enforce any rights or remedies will not constitute an estoppel or waiver of Secured Party’s ability to exercise such rights or remedies. Unless otherwise required under applicable law, Secured Party is not liable for any loss or damage to Collateral in its possession or under its control, nor will such loss or damage reduce or discharge the Obligations that are due, even if Secured Party’s actions or inactions caused or in any way contributed to such loss or damage."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "SEVERABILITY",
+   "at": {
+    "start": 8839,
+    "end": 8949,
+    "quote": "13. SEVERABILITY.\n\nIf any provision of this Agreement is unenforceable, all other provisions remain in effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "DEBTOR CERTIFICATIONS",
+   "at": {
+    "start": 8951,
+    "end": 9742,
+    "quote": "14. DEBTOR CERTIFICATIONS.\n\nDebtor certifies that: (a) its Name (or Names) as stated above is correct; (b) all Collateral is owned or titled in the Debtor’s name and not in the name of any other organization or individual; (c) Debtor has the legal authority t o grant the security interest in the Collateral; (d) Debtor’s ownership in or title to the Collateral is free of all adverse claims, liens, or security interests (unless expressly permitted by Secured Party); (e) none of the Obligations are or will be primarily for personal, family or household purposes; (f) none of the Collateral is or will be used, or has been or will be bought primarily for personal, family or household purposes; and (g) Debtor has read and understands the meaning and effect of all terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14a",
+   "label": "14(a)",
+   "parent": "c14",
+   "at": {
+    "start": 9002,
+    "end": 9053,
+    "quote": "(a) its Name (or Names) as stated above is correct;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14b",
+   "label": "14(b)",
+   "parent": "c14",
+   "at": {
+    "start": 9054,
+    "end": 9173,
+    "quote": "(b) all Collateral is owned or titled in the Debtor’s name and not in the name of any other organization or individual;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14c",
+   "label": "14(c)",
+   "parent": "c14",
+   "at": {
+    "start": 9174,
+    "end": 9259,
+    "quote": "(c) Debtor has the legal authority t o grant the security interest in the Collateral;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14d",
+   "label": "14(d)",
+   "parent": "c14",
+   "at": {
+    "start": 9260,
+    "end": 9419,
+    "quote": "(d) Debtor’s ownership in or title to the Collateral is free of all adverse claims, liens, or security interests (unless expressly permitted by Secured Party);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14e",
+   "label": "14(e)",
+   "parent": "c14",
+   "at": {
+    "start": 9420,
+    "end": 9516,
+    "quote": "(e) none of the Obligations are or will be primarily for personal, family or household purposes;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14f",
+   "label": "14(f)",
+   "parent": "c14",
+   "at": {
+    "start": 9517,
+    "end": 9651,
+    "quote": "(f) none of the Collateral is or will be used, or has been or will be bought primarily for personal, family or household purposes; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14g",
+   "label": "14(g)",
+   "parent": "c14",
+   "at": {
+    "start": 9652,
+    "end": 9742,
+    "quote": "(g) Debtor has read and understands the meaning and effect of all terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "DEBTOR NAME(S) AND SIGNATURE(S)",
+   "at": {
+    "start": 9744,
+    "end": 9939,
+    "quote": "15. DEBTOR NAME(S) AND SIGNATURE(S).\n\nBy signing or otherwise authenticating below, each individual and each organization becomes jointly and severally obligated as a Debtor under this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Debtor",
+   "kind": "other",
+   "role": "Debtor",
+   "at": {
+    "start": 84,
+    "end": 90,
+    "quote": "Debtor"
+   },
+   "note": "Template. May be individuals or an organization.",
+   "aliases": [
+    "DEBTOR"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 84,
+     "end": 90,
+     "quote": "Debtor"
+    },
+    {
+     "start": 591,
+     "end": 597,
+     "quote": "Debtor"
+    },
+    {
+     "start": 1285,
+     "end": 1291,
+     "quote": "Debtor"
+    },
+    {
+     "start": 1627,
+     "end": 1633,
+     "quote": "Debtor"
+    },
+    {
+     "start": 2336,
+     "end": 2342,
+     "quote": "Debtor"
+    },
+    {
+     "start": 2508,
+     "end": 2514,
+     "quote": "Debtor"
+    },
+    {
+     "start": 2630,
+     "end": 2636,
+     "quote": "Debtor"
+    },
+    {
+     "start": 2711,
+     "end": 2717,
+     "quote": "Debtor"
+    },
+    {
+     "start": 2998,
+     "end": 3004,
+     "quote": "Debtor"
+    },
+    {
+     "start": 3153,
+     "end": 3159,
+     "quote": "Debtor"
+    },
+    {
+     "start": 3279,
+     "end": 3285,
+     "quote": "Debtor"
+    },
+    {
+     "start": 3847,
+     "end": 3853,
+     "quote": "Debtor"
+    },
+    {
+     "start": 4043,
+     "end": 4049,
+     "quote": "Debtor"
+    },
+    {
+     "start": 4184,
+     "end": 4190,
+     "quote": "DEBTOR"
+    },
+    {
+     "start": 4269,
+     "end": 4275,
+     "quote": "Debtor"
+    },
+    {
+     "start": 4646,
+     "end": 4652,
+     "quote": "Debtor"
+    },
+    {
+     "start": 4898,
+     "end": 4904,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5100,
+     "end": 5106,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5307,
+     "end": 5313,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5418,
+     "end": 5424,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5542,
+     "end": 5548,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5802,
+     "end": 5808,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5852,
+     "end": 5858,
+     "quote": "Debtor"
+    },
+    {
+     "start": 5943,
+     "end": 5949,
+     "quote": "Debtor"
+    },
+    {
+     "start": 6350,
+     "end": 6356,
+     "quote": "Debtor"
+    },
+    {
+     "start": 6832,
+     "end": 6838,
+     "quote": "Debtor"
+    },
+    {
+     "start": 7028,
+     "end": 7034,
+     "quote": "Debtor"
+    },
+    {
+     "start": 7664,
+     "end": 7670,
+     "quote": "Debtor"
+    },
+    {
+     "start": 7901,
+     "end": 7907,
+     "quote": "Debtor"
+    },
+    {
+     "start": 8011,
+     "end": 8017,
+     "quote": "Debtor"
+    },
+    {
+     "start": 8955,
+     "end": 8961,
+     "quote": "DEBTOR"
+    },
+    {
+     "start": 8979,
+     "end": 8985,
+     "quote": "Debtor"
+    },
+    {
+     "start": 9099,
+     "end": 9105,
+     "quote": "Debtor"
+    },
+    {
+     "start": 9178,
+     "end": 9184,
+     "quote": "Debtor"
+    },
+    {
+     "start": 9264,
+     "end": 9270,
+     "quote": "Debtor"
+    },
+    {
+     "start": 9656,
+     "end": 9662,
+     "quote": "Debtor"
+    },
+    {
+     "start": 9748,
+     "end": 9754,
+     "quote": "DEBTOR"
+    },
+    {
+     "start": 9911,
+     "end": 9917,
+     "quote": "Debtor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Secured Party",
+   "kind": "company",
+   "role": "Secured Party",
+   "aliases": [
+    "Secured party"
+   ],
+   "at": {
+    "start": 196,
+    "end": 209,
+    "quote": "Secured Party"
+   },
+   "note": "Name left blank. Read as a lending business.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 196,
+     "end": 209,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 612,
+     "end": 625,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 977,
+     "end": 990,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 1156,
+     "end": 1169,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 2553,
+     "end": 2566,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 2873,
+     "end": 2886,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3026,
+     "end": 3039,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3177,
+     "end": 3190,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3642,
+     "end": 3655,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3753,
+     "end": 3766,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3832,
+     "end": 3845,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3872,
+     "end": 3885,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 3978,
+     "end": 3991,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 4130,
+     "end": 4143,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 4288,
+     "end": 4301,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 4711,
+     "end": 4724,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 4793,
+     "end": 4806,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 4942,
+     "end": 4955,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 5085,
+     "end": 5098,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 5162,
+     "end": 5175,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 5213,
+     "end": 5226,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 5383,
+     "end": 5396,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 5569,
+     "end": 5582,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 5632,
+     "end": 5645,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 6326,
+     "end": 6339,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 6439,
+     "end": 6452,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 6495,
+     "end": 6508,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 6917,
+     "end": 6930,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 7075,
+     "end": 7088,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 7343,
+     "end": 7356,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 7912,
+     "end": 7925,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 8146,
+     "end": 8159,
+     "quote": "Secured party"
+    },
+    {
+     "start": 8211,
+     "end": 8224,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 8350,
+     "end": 8363,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 8443,
+     "end": 8456,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 8552,
+     "end": 8565,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 8744,
+     "end": 8757,
+     "quote": "Secured Party"
+    },
+    {
+     "start": 9404,
+     "end": 9417,
+     "quote": "Secured Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Small Business Administration",
+   "kind": "public_body",
+   "role": "SBA",
+   "aliases": [
+    "SBA",
+    "U.S. Small Business Administration"
+   ],
+   "at": {
+    "start": 469,
+    "end": 498,
+    "quote": "Small Business Administration"
+   },
+   "not_in": [
+    "SBA Loan"
+   ],
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 0,
+     "end": 34,
+     "quote": "U.S. Small Business Administration"
+    },
+    {
+     "start": 454,
+     "end": 457,
+     "quote": "SBA"
+    },
+    {
+     "start": 469,
+     "end": 498,
+     "quote": "Small Business Administration"
+    },
+    {
+     "start": 7220,
+     "end": 7223,
+     "quote": "SBA"
+    },
+    {
+     "start": 7326,
+     "end": 7329,
+     "quote": "SBA"
+    },
+    {
+     "start": 7360,
+     "end": 7363,
+     "quote": "SBA"
+    },
+    {
+     "start": 7546,
+     "end": 7549,
+     "quote": "SBA"
+    },
+    {
+     "start": 7726,
+     "end": 7729,
+     "quote": "SBA"
+    },
+    {
+     "start": 7774,
+     "end": 7777,
+     "quote": "SBA"
+    },
+    {
+     "start": 7831,
+     "end": 7834,
+     "quote": "SBA"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 446,
+    "end": 449,
+    "quote": "UCC"
+   },
+   "meaning": {
+    "start": 354,
+    "end": 442,
+    "quote": "the Official Text of the Uniform Commercial Code, as it may be amended from time to time"
+   },
+   "uses": [
+    {
+     "start": 446,
+     "end": 449,
+     "quote": "UCC"
+    },
+    {
+     "start": 6784,
+     "end": 6787,
+     "quote": "UCC"
+    },
+    {
+     "start": 8044,
+     "end": 8047,
+     "quote": "UCC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 454,
+    "end": 457,
+    "quote": "SBA"
+   },
+   "meaning": {
+    "start": 465,
+    "end": 532,
+    "quote": "the Small Business Administration, an Agency of the U.S. Government"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 57,
+     "end": 60,
+     "quote": "SBA"
+    },
+    {
+     "start": 69,
+     "end": 72,
+     "quote": "SBA"
+    },
+    {
+     "start": 454,
+     "end": 457,
+     "quote": "SBA"
+    },
+    {
+     "start": 7220,
+     "end": 7223,
+     "quote": "SBA"
+    },
+    {
+     "start": 7326,
+     "end": 7329,
+     "quote": "SBA"
+    },
+    {
+     "start": 7360,
+     "end": 7363,
+     "quote": "SBA"
+    },
+    {
+     "start": 7546,
+     "end": 7549,
+     "quote": "SBA"
+    },
+    {
+     "start": 7726,
+     "end": 7729,
+     "quote": "SBA"
+    },
+    {
+     "start": 7774,
+     "end": 7777,
+     "quote": "SBA"
+    },
+    {
+     "start": 7831,
+     "end": 7834,
+     "quote": "SBA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 699,
+    "end": 709,
+    "quote": "Collateral"
+   },
+   "meaning": {
+    "start": 649,
+    "end": 692,
+    "quote": "the property described below in paragraph 4"
+   },
+   "uses": [
+    {
+     "start": 699,
+     "end": 709,
+     "quote": "Collateral"
+    },
+    {
+     "start": 1559,
+     "end": 1569,
+     "quote": "Collateral"
+    },
+    {
+     "start": 2166,
+     "end": 2176,
+     "quote": "Collateral"
+    },
+    {
+     "start": 2494,
+     "end": 2504,
+     "quote": "Collateral"
+    },
+    {
+     "start": 2534,
+     "end": 2544,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3112,
+     "end": 3122,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3216,
+     "end": 3226,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3309,
+     "end": 3319,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3511,
+     "end": 3521,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3575,
+     "end": 3585,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3712,
+     "end": 3722,
+     "quote": "Collateral"
+    },
+    {
+     "start": 5295,
+     "end": 5305,
+     "quote": "Collateral"
+    },
+    {
+     "start": 5776,
+     "end": 5786,
+     "quote": "Collateral"
+    },
+    {
+     "start": 6214,
+     "end": 6224,
+     "quote": "Collateral"
+    },
+    {
+     "start": 6394,
+     "end": 6404,
+     "quote": "Collateral"
+    },
+    {
+     "start": 6846,
+     "end": 6856,
+     "quote": "Collateral"
+    },
+    {
+     "start": 6983,
+     "end": 6993,
+     "quote": "Collateral"
+    },
+    {
+     "start": 8606,
+     "end": 8616,
+     "quote": "Collateral"
+    },
+    {
+     "start": 9062,
+     "end": 9072,
+     "quote": "Collateral"
+    },
+    {
+     "start": 9248,
+     "end": 9258,
+     "quote": "Collateral"
+    },
+    {
+     "start": 9302,
+     "end": 9312,
+     "quote": "Collateral"
+    },
+    {
+     "start": 9533,
+     "end": 9543,
+     "quote": "Collateral"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 884,
+    "end": 888,
+    "quote": "Note"
+   },
+   "meaning": {
+    "start": 820,
+    "end": 881,
+    "quote": "a Note dated , made by , made payable to , in the amount of $"
+   },
+   "uses": [
+    {
+     "start": 217,
+     "end": 221,
+     "quote": "Note"
+    },
+    {
+     "start": 822,
+     "end": 826,
+     "quote": "Note"
+    },
+    {
+     "start": 884,
+     "end": 888,
+     "quote": "Note"
+    },
+    {
+     "start": 1071,
+     "end": 1075,
+     "quote": "Note"
+    },
+    {
+     "start": 1331,
+     "end": 1335,
+     "quote": "Note"
+    },
+    {
+     "start": 1437,
+     "end": 1441,
+     "quote": "Note"
+    },
+    {
+     "start": 6066,
+     "end": 6070,
+     "quote": "Note"
+    },
+    {
+     "start": 6110,
+     "end": 6114,
+     "quote": "Note"
+    },
+    {
+     "start": 7245,
+     "end": 7249,
+     "quote": "Note"
+    },
+    {
+     "start": 7856,
+     "end": 7860,
+     "quote": "Note"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1512,
+    "end": 1523,
+    "quote": "Obligations"
+   },
+   "meaning": {
+    "start": 1433,
+    "end": 1482,
+    "quote": "The Note and all other obligations secured hereby"
+   },
+   "uses": [
+    {
+     "start": 1512,
+     "end": 1523,
+     "quote": "Obligations"
+    },
+    {
+     "start": 6275,
+     "end": 6286,
+     "quote": "Obligations"
+    },
+    {
+     "start": 6525,
+     "end": 6536,
+     "quote": "Obligations"
+    },
+    {
+     "start": 7155,
+     "end": 7166,
+     "quote": "Obligations"
+    },
+    {
+     "start": 8710,
+     "end": 8721,
+     "quote": "Obligations"
+    },
+    {
+     "start": 9436,
+     "end": 9447,
+     "quote": "Obligations"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 2545,
+    "end": 2616,
+    "quote": "without Secured Party’s written or electronically communicated approval"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2618,
+    "end": 2709,
+    "quote": "except that Debtor may sell inventory in the ordinary course of business on customary terms"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3255,
+    "end": 3277,
+    "quote": "upon reasonable notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4827,
+    "end": 4858,
+    "quote": "in the event of any such change"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5069,
+    "end": 5098,
+    "quote": "Upon request of Secured Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 5852,
+    "end": 5937,
+    "quote": "Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+   },
+   "note": "Event of default. Any one of 9(a) to (d) is enough.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 5943,
+    "end": 6132,
+    "quote": "Debtor makes any materially false representation, warranty or certification in, or in connection with, this Agreement, the Note, or any other agreement related to the Note or this Agreement"
+   },
+   "note": "Event of default. Any one of 9(a) to (d) is enough.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 6138,
+    "end": 6224,
+    "quote": "another secured party or judgment creditor exercises its rights against the Collateral"
+   },
+   "note": "Event of default. Any one of 9(a) to (d) is enough.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 6233,
+    "end": 6293,
+    "quote": "an event defined as a “default” under the Obligations occurs"
+   },
+   "note": "Event of default. Any one of 9(a) to (d) is enough.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6295,
+    "end": 6318,
+    "quote": "In the event of default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6323,
+    "end": 6348,
+    "quote": "if Secured Party requests"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6454,
+    "end": 6466,
+    "quote": "Upon default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 6869,
+    "end": 6915,
+    "quote": "Unless otherwise required under applicable law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 8504,
+    "end": 8550,
+    "quote": "Unless otherwise required under applicable law"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 211,
+    "end": 215,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 827,
+    "end": 832,
+    "quote": "dated"
+   },
+   "note": "Blank date of the Note",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 4355,
+    "end": 4362,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": {
+    "start": 2851,
+    "end": 2928,
+    "quote": "notified otherwise by Secured Party in writing or by electronic communication"
+   },
+   "at": {
+    "start": 2845,
+    "end": 2928,
+    "quote": "until notified otherwise by Secured Party in writing or by electronic communication"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 3010,
+    "end": 3018,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 3347,
+    "end": 3355,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 4370,
+    "end": 4405,
+    "quote": "taking any of the following actions"
+   },
+   "at": {
+    "start": 4341,
+    "end": 4405,
+    "quote": "not less than 30 days before taking any of the following actions"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": {
+    "start": 217,
+    "end": 228,
+    "quote": "Note Amount"
+   },
+   "note": "Blank cover field",
+   "found_by": "b"
+  },
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": {
+    "start": 880,
+    "end": 881,
+    "quote": "$"
+   },
+   "note": "Blank",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "role": "insurance cover",
+   "at": {
+    "start": 3687,
+    "end": 3722,
+    "quote": "replacement cost of that Collateral"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2343,
+    "end": 2351,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 2352,
+    "end": 2544,
+    "quote": "sell, lease, license or otherwise transfer (including by granting security interests, liens, or other encumbrances in) all or any part of the Collateral or Debtor’s interest in t he Collateral"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 2637,
+    "end": 2640,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2641,
+    "end": 2709,
+    "quote": "sell inventory in the ordinary course of business on customary terms"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 2718,
+    "end": 2721,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2722,
+    "end": 2843,
+    "quote": "collect and use amounts due on accounts and other rights to payment arising or created in the ordinary course of business"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3005,
+    "end": 3009,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3019,
+    "end": 3151,
+    "quote": "notify Secured Party by written or electronic communication of any change in location of the Collateral, specifying the new location"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 3167,
+    "end": 3203,
+    "quote": "grants to Secured Party the right to"
+   },
+   "action": {
+    "start": 3204,
+    "end": 3250,
+    "quote": "inspect the Collateral at all reasonable times"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3286,
+    "end": 3290,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3296,
+    "end": 3337,
+    "quote": "maintain the Collateral in good condition"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3286,
+    "end": 3290,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3343,
+    "end": 3427,
+    "quote": "pay promptly all taxes, judgments, or charges of any kind levied or assessed thereon"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3286,
+    "end": 3290,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3433,
+    "end": 3532,
+    "quote": "keep current all rent or mortgage payments due, if any, on premises where the Collateral is located"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3286,
+    "end": 3290,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3542,
+    "end": 3845,
+    "quote": "maintain hazard insurance on the Collateral, with an insurance company and in an amount approved by Secured Party (but in no event less than the replacement cost of that Collateral), and including such terms as Secured Party may require including a Lender’s Loss Payable Clause in favor of Secured Party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 3954,
+    "end": 3977,
+    "quote": "authorizes and empowers"
+   },
+   "action": {
+    "start": 3995,
+    "end": 4012,
+    "quote": "collect such sums"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 3954,
+    "end": 3977,
+    "quote": "authorizes and empowers"
+   },
+   "action": {
+    "start": 4020,
+    "end": 4167,
+    "quote": "execute and endorse in Debtor’s name all proofs of loss, drafts, checks and any other documents necessary for Secured Party to obtain such payments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4276,
+    "end": 4280,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4281,
+    "end": 4340,
+    "quote": "notify Secured Party by written or electronic communication"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4653,
+    "end": 4657,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4658,
+    "end": 4826,
+    "quote": "pay for the preparation and filing of all documents, Secured Party deems necessary to maintain, perfect and continue the perfection of Secured Party’s security interest"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4905,
+    "end": 4913,
+    "quote": "consents"
+   },
+   "action": {
+    "start": 4958,
+    "end": 5067,
+    "quote": "filing or recording of any documents necessary to perfect, continue, amend or terminate its security interest"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Consent to the other side's act, read as its right",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5107,
+    "end": 5111,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5112,
+    "end": 5305,
+    "quote": "sign or otherwise authenticate all documents that Secured Party deems necessary at any time to allow Secured Party to acquire, perfect, continue or amend its security interest in the Collateral"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5314,
+    "end": 5318,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5319,
+    "end": 5416,
+    "quote": "pay the filing and recording costs of any documents relating to Secured Party’s security interest"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5549,
+    "end": 5553,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5554,
+    "end": 5786,
+    "quote": "cooperate with Secured Party in obtaining a Control Agreement satisfactory to Secured Party with respect to any Deposit Accounts or Investment Property, or in otherwise obtaining control or possession of that or any other Collateral"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6357,
+    "end": 6361,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6362,
+    "end": 6452,
+    "quote": "assemble and make available all Collateral at a place and time designated by Secured Party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7",
+    "x11",
+    "x12",
+    "x13",
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 6509,
+    "end": 6512,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6513,
+    "end": 6579,
+    "quote": "declare all Obligations secured hereby immediately due and payable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8",
+    "x11",
+    "x12",
+    "x13",
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 6610,
+    "end": 6613,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6614,
+    "end": 6867,
+    "quote": "proceed to enforce payment of same and exercise any of the rights and remedies available to a secured party by law including those available to it under Article 9 of the UCC that is in effect in the jurisdiction where Debtor or the Collateral is located"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8",
+    "x11",
+    "x12",
+    "x13",
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": {
+    "start": 6931,
+    "end": 6951,
+    "quote": "has no obligation to"
+   },
+   "action": {
+    "start": 6952,
+    "end": 7023,
+    "quote": "clean or otherwise prepare the Collateral for sale or other disposition"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 7364,
+    "end": 7367,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7368,
+    "end": 7518,
+    "quote": "use state or local procedures for filing papers, recording documents, giving notice, enforcing security interests or liens, and for any other purposes"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7671,
+    "end": 7678,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7679,
+    "end": 7801,
+    "quote": "claim or assert any local or state law against SBA to deny any obligation, defeat any claim of SBA, or preempt federal law"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 8306,
+    "end": 8309,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8310,
+    "end": 8337,
+    "quote": "be exercised simultaneously"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on real: \"may be exercised simultaneously\" gives the Secured Party a right / says how rights operate; nobody has to act Should be: yes"
+  },
+  {
+   "id": "n25",
+   "type": "exemption",
+   "trigger": {
+    "start": 8566,
+    "end": 8583,
+    "quote": "is not liable for"
+   },
+   "action": {
+    "start": 8584,
+    "end": 8655,
+    "quote": "any loss or damage to Collateral in its possession or under its control"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8986,
+    "end": 8995,
+    "quote": "certifies"
+   },
+   "action": {
+    "start": 9424,
+    "end": 9515,
+    "quote": "none of the Obligations are or will be primarily for personal, family or household purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Certificate covering present and future. Labelled for its promise about the future.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8986,
+    "end": 8995,
+    "quote": "certifies"
+   },
+   "action": {
+    "start": 9521,
+    "end": 9646,
+    "quote": "none of the Collateral is or will be used, or has been or will be bought primarily for personal, family or household purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Certificate covering present and future. Labelled for its promise about the future.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 681,
+    "end": 692,
+    "quote": "paragraph 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4.a",
+    "c4.b",
+    "c4.c",
+    "c4.d",
+    "c4.e",
+    "c4.f",
+    "c4.g",
+    "c4.h",
+    "c4.i",
+    "c4.j",
+    "c4.k"
+   ],
+   "at": {
+    "start": 2193,
+    "end": 2215,
+    "quote": "categories a through k"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": {
+    "start": 5852,
+    "end": 5937,
+    "quote": "Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": {
+    "start": 5852,
+    "end": 5937,
+    "quote": "Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n20",
+   "at": {
+    "start": 5852,
+    "end": 5937,
+    "quote": "Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

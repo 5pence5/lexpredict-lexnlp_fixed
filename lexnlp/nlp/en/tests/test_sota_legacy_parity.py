@@ -7,6 +7,7 @@ from lexnlp.nlp.en.segments.chunks import chunk_document
 from lexnlp.nlp.en.segments.paragraphs import get_paragraph_list
 from lexnlp.nlp.en.segments.sentences import (
     SENTENCE_SEGMENTER_MODEL,
+    get_punkt_sentence_span,
     get_sentence_list,
 )
 from lexnlp.nlp.en.tests.segmentation_quality import (
@@ -24,7 +25,7 @@ CASES = load_fixture("legacy_parity.json")["cases"]
     ids=lambda case: case["id"],
 )
 def test_frozen_legacy_sentence_outputs(case):
-    assert get_sentence_list(case["text"]) == case["sentence_texts"]
+    assert [sentence for _, _, sentence in get_punkt_sentence_span(case["text"])] == case["sentence_texts"]
 
 
 @pytest.mark.parametrize(

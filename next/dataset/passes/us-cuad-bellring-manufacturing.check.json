@@ -1,0 +1,20 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 78,
+ "not_shown": [
+  "d4",
+  "n10",
+  "r36"
+ ],
+ "disputed": {
+  "a1": {
+   "why": "Later readers split on kind: the charge is wholly redacted; nothing shows a single sum or a calculation / Redacted price per schedule; no calculation shown",
+   "should": "both fair"
+  },
+  "a2": {
+   "why": "Later readers split on kind: whole pricing schedule is redacted; nothing shows single sum or calculation / Redacted price schedule; no formula shown",
+   "should": "both fair"
+  }
+ }
+}

@@ -1,0 +1,1079 @@
+{
+ "contract": "lease_commercial",
+ "title": "Lease of Unit 6, Saltmarsh Quay",
+ "date": "2025-03-25",
+ "clauses": [
+  {
+   "id": "c-Part-A",
+   "label": "Part A",
+   "heading": "The letting",
+   "parent": null,
+   "starts": "Part A -",
+   "ends": "interruption by the Landlord."
+  },
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "Interpretation",
+   "parent": "c-Part-A",
+   "starts": "1. Interpretation\n\"Building\"",
+   "ends": "date of this Lease."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "Grant",
+   "parent": "c-Part-A",
+   "starts": "2. Grant\nThe",
+   "ends": "interruption by the Landlord."
+  },
+  {
+   "id": "c-Part-B",
+   "label": "Part B",
+   "heading": "Money",
+   "parent": null,
+   "starts": "Part B -",
+   "ends": "to an independent surveyor."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "Rent and other payments",
+   "parent": "c-Part-B",
+   "starts": "3. Rent and",
+   "ends": "end of the Term."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 The Tenant",
+   "ends": "on the Rent Days."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 The Tenant",
+   "ends": "the Landlord's written demand."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.3 Where any",
+   "ends": "date it fell due."
+  },
+  {
+   "id": "c-3.4",
+   "label": "3.4",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.4 The Tenant",
+   "ends": "end of the Term."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "Rent review",
+   "parent": "c-Part-B",
+   "starts": "4. Rent review",
+   "ends": "to an independent surveyor."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 The Rent",
+   "ends": "Rent payable before it."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 If the",
+   "ends": "to an independent surveyor."
+  },
+  {
+   "id": "c-Part-C",
+   "label": "Part C",
+   "heading": "The Tenant's promises",
+   "parent": null,
+   "starts": "Part C -",
+   "ends": "or delay its agreement."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "Repair and decoration",
+   "parent": "c-Part-C",
+   "starts": "5. Repair and",
+   "ends": "being sent the bill."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 The Tenant",
+   "ends": "window within 48 hours."
+  },
+  {
+   "id": "c-5.1(a)",
+   "label": "5.1(a)",
+   "heading": "",
+   "parent": "c-5.1",
+   "starts": "(a) keep the",
+   "ends": "Premises in good repair;"
+  },
+  {
+   "id": "c-5.1(b)",
+   "label": "5.1(b)",
+   "heading": "",
+   "parent": "c-5.1",
+   "starts": "(b) redecorate the",
+   "ends": "of the Term; and"
+  },
+  {
+   "id": "c-5.1(c)",
+   "label": "5.1(c)",
+   "heading": "",
+   "parent": "c-5.1",
+   "starts": "(c) replace any",
+   "ends": "window within 48 hours."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 If the",
+   "ends": "being sent the bill."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "Use",
+   "parent": "c-Part-C",
+   "starts": "6. Use\n6.1",
+   "ends": "be removed without damage."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 The Premises",
+   "ends": "a bakery and café."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 The Tenant",
+   "ends": "pay the Landlord £200."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 The Tenant",
+   "ends": "be removed without damage."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "Dealings",
+   "parent": "c-Part-C",
+   "starts": "7. Dealings\nThe",
+   "ends": "or delay its agreement."
+  },
+  {
+   "id": "c-Part-D",
+   "label": "Part D",
+   "heading": "The Landlord's promises",
+   "parent": null,
+   "starts": "Part D -",
+   "ends": "stock and lost trade."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "Structure and insurance",
+   "parent": "c-Part-D",
+   "starts": "8. Structure and",
+   "ends": "stock and lost trade."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 The Landlord",
+   "ends": "the Building in repair."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 The Landlord",
+   "ends": "days of being asked."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 If the",
+   "ends": "applies despite paragraph 3.1."
+  },
+  {
+   "id": "c-8.4",
+   "label": "8.4",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.4 The Landlord's",
+   "ends": "injury to any person."
+  },
+  {
+   "id": "c-8.5",
+   "label": "8.5",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.5 If the",
+   "ends": "stock and lost trade."
+  },
+  {
+   "id": "c-Part-E",
+   "label": "Part E",
+   "heading": "Default and ending",
+   "parent": null,
+   "starts": "Part E -",
+   "ends": "applies to this Lease."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "Forfeiture",
+   "parent": "c-Part-E",
+   "starts": "9. Forfeiture\nThe",
+   "ends": "promise in this Lease."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "Break right",
+   "parent": "c-Part-E",
+   "starts": "10. Break right",
+   "ends": "notice has no effect."
+  },
+  {
+   "id": "c-11",
+   "label": "11",
+   "heading": "Handing back",
+   "parent": "c-Part-E",
+   "starts": "11. Handing back",
+   "ends": "it must pay £330."
+  },
+  {
+   "id": "c-11.1",
+   "label": "11.1",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.1 At the",
+   "ends": "required by paragraph 5."
+  },
+  {
+   "id": "c-11.2",
+   "label": "11.2",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.2 For every",
+   "ends": "it must pay £330."
+  },
+  {
+   "id": "c-12",
+   "label": "12",
+   "heading": "Surety",
+   "parent": "c-Part-E",
+   "starts": "12. Surety\n12.1",
+   "ends": "its financial year ends."
+  },
+  {
+   "id": "c-12.1",
+   "label": "12.1",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.1 If the",
+   "ends": "days of a demand."
+  },
+  {
+   "id": "c-12.2",
+   "label": "12.2",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.2 The Surety",
+   "ends": "its financial year ends."
+  },
+  {
+   "id": "c-13",
+   "label": "13",
+   "heading": "Notices and law",
+   "parent": "c-Part-E",
+   "starts": "13. Notices and",
+   "ends": "applies to this Lease."
+  },
+  {
+   "id": "c-13.1",
+   "label": "13.1",
+   "heading": "",
+   "parent": "c-13",
+   "starts": "13.1 Every notice",
+   "ends": "sent by recorded post."
+  },
+  {
+   "id": "c-13.2",
+   "label": "13.2",
+   "heading": "",
+   "parent": "c-13",
+   "starts": "13.2 The law",
+   "ends": "applies to this Lease."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Saltmarsh Estates Limited",
+   "aliases": ["Landlord"],
+   "forms": ["Saltmarsh Estates Limited", "Landlord"],
+   "count": 25,
+   "at": {"clause": null, "quote": "Saltmarsh Estates Limited (the \"Landlord\")"}
+  },
+  {
+   "id": "p2",
+   "name": "Fenwick & Rowe Bakers Limited",
+   "aliases": ["Tenant"],
+   "forms": ["Fenwick & Rowe Bakers Limited", "Tenant"],
+   "count": 28,
+   "at": {"clause": null, "quote": "Fenwick & Rowe Bakers Limited (the \"Tenant\")"}
+  },
+  {
+   "id": "p3",
+   "name": "Fenwick Rowe Investments Limited",
+   "aliases": ["Surety"],
+   "forms": ["Fenwick Rowe Investments Limited", "Surety"],
+   "count": 5,
+   "at": {"clause": null, "quote": "Fenwick Rowe Investments Limited (the \"Surety\")"}
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Lease",
+   "forms": ["Lease"],
+   "count": 8,
+   "at": {"clause": null, "quote": "This lease (this \"Lease\") is made on 25 March 2025"}
+  },
+  {
+   "id": "t2",
+   "term": "Landlord",
+   "forms": ["Landlord"],
+   "count": 23,
+   "at": {"clause": null, "quote": "Saltmarsh Estates Limited (the \"Landlord\")"}
+  },
+  {
+   "id": "t3",
+   "term": "Tenant",
+   "forms": ["Tenant"],
+   "count": 26,
+   "at": {"clause": null, "quote": "Fenwick & Rowe Bakers Limited (the \"Tenant\")"}
+  },
+  {
+   "id": "t4",
+   "term": "Surety",
+   "forms": ["Surety"],
+   "count": 3,
+   "at": {"clause": null, "quote": "Fenwick Rowe Investments Limited (the \"Surety\")"}
+  },
+  {
+   "id": "t5",
+   "term": "Building",
+   "forms": ["Building"],
+   "count": 4,
+   "at": {"clause": "1", "quote": "\"Building\" means the converted warehouse known as Saltmarsh Quay."}
+  },
+  {
+   "id": "t6",
+   "term": "Deposit",
+   "forms": ["Deposit"],
+   "count": 2,
+   "at": {"clause": "1", "quote": "\"Deposit\" means £15,000."}
+  },
+  {
+   "id": "t7",
+   "term": "Interest Rate",
+   "forms": ["Interest Rate"],
+   "count": 1,
+   "at": {"clause": "1", "quote": "\"Interest Rate\" means five per cent per annum."}
+  },
+  {
+   "id": "t8",
+   "term": "Premises",
+   "forms": ["Premises"],
+   "count": 10,
+   "at": {"clause": "1", "quote": "\"Premises\" means Unit 6 on the ground floor of the Building."}
+  },
+  {
+   "id": "t9",
+   "term": "Rent",
+   "forms": ["Rent"],
+   "count": 10,
+   "at": {"clause": "1", "quote": "\"Rent\" means £60,000 a year, as reviewed under paragraph 4."}
+  },
+  {
+   "id": "t10",
+   "term": "Rent Days",
+   "forms": ["Rent Days"],
+   "count": 1,
+   "at": {
+    "clause": "1",
+    "quote": "\"Rent Days\" means 25 March, 24 June, 29 September and 25 December in each year."
+   }
+  },
+  {
+   "id": "t11",
+   "term": "Term",
+   "forms": ["Term"],
+   "count": 4,
+   "at": {"clause": "1", "quote": "\"Term\" means ten years from the date of this Lease."}
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["4"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "paragraph 4"}
+  },
+  {
+   "id": "r2",
+   "targets": ["3.1"],
+   "relation": "notwithstanding",
+   "at": {"clause": "8.3", "quote": "This applies despite paragraph 3.1"}
+  },
+  {
+   "id": "r3",
+   "targets": ["8.1"],
+   "relation": "breach_of",
+   "at": {"clause": "8.4", "quote": "paragraph 8.1"}
+  },
+  {
+   "id": "r4",
+   "targets": ["8.1"],
+   "relation": "breach_of",
+   "at": {"clause": "8.5", "quote": "paragraph 8.1"}
+  },
+  {
+   "id": "r5",
+   "targets": ["5"],
+   "relation": "refers_to",
+   "at": {"clause": "11.1", "quote": "paragraph 5"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2-1",
+   "kind": "right",
+   "at": {
+    "clause": "2",
+    "quote": "So long as it pays the Rent, the Tenant is entitled to occupy the Premises without interruption by the Landlord."
+   },
+   "bearer": {"clause": "2", "quote": "Tenant", "in": "Tenant is"},
+   "action": {"clause": "2", "quote": "occupy the Premises without interruption by the Landlord"},
+   "conditions": [{"clause": "2", "quote": "So long as it pays the Rent"}]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "The Tenant is to pay the Rent to the Landlord by equal quarterly payments in advance on the Rent Days."
+   },
+   "bearer": {"clause": "3.1", "quote": "Tenant"},
+   "action": {"clause": "3.1", "quote": "pay the Rent to the Landlord"},
+   "counterparties": [{"clause": "3.1", "quote": "Landlord"}],
+   "timing": [{"clause": "3.1", "quote": "by equal quarterly payments in advance on the Rent Days"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "The Tenant is to pay a fair share of the cost of maintaining the Building within 21 days of the Landlord's written demand."
+   },
+   "bearer": {"clause": "3.2", "quote": "Tenant"},
+   "action": {"clause": "3.2", "quote": "pay a fair share of the cost of maintaining the Building"},
+   "timing": [{"clause": "3.2", "quote": "within 21 days of the Landlord's written demand"}]
+  },
+  {
+   "id": "n-3.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.3",
+    "quote": "Where any sum is more than 14 days late, the Tenant is to pay interest on it at the Interest Rate from the date it fell due."
+   },
+   "bearer": {"clause": "3.3", "quote": "Tenant"},
+   "action": {"clause": "3.3", "quote": "pay interest on it at the Interest Rate"},
+   "conditions": [{"clause": "3.3", "quote": "Where any sum is more than 14 days late"}],
+   "timing": [{"clause": "3.3", "quote": "from the date it fell due"}]
+  },
+  {
+   "id": "n-3.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "The Tenant must pay the Deposit to the Landlord on the date of this Lease."
+   },
+   "bearer": {"clause": "3.4", "quote": "Tenant", "in": "The Tenant"},
+   "action": {"clause": "3.4", "quote": "pay the Deposit to the Landlord"},
+   "counterparties": [{"clause": "3.4", "quote": "Landlord", "in": "Landlord on"}],
+   "timing": [{"clause": "3.4", "quote": "on the date of this Lease"}]
+  },
+  {
+   "id": "n-3.4-2",
+   "kind": "permission",
+   "at": {
+    "clause": "3.4",
+    "quote": "The Landlord may draw on it if the Tenant fails to pay any sum due under this Lease or fails to carry out a repair."
+   },
+   "bearer": {"clause": "3.4", "quote": "Landlord", "in": "Landlord may"},
+   "action": {"clause": "3.4", "quote": "draw on it"},
+   "conditions": [
+    {
+     "clause": "3.4",
+     "quote": "if the Tenant fails to pay any sum due under this Lease or fails to carry out a repair"
+    }
+   ]
+  },
+  {
+   "id": "n-3.4-3",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "If the Landlord does so, the Tenant must restore the Deposit to its full amount within 10 days."
+   },
+   "bearer": {"clause": "3.4", "quote": "Tenant", "in": "Tenant must restore"},
+   "action": {"clause": "3.4", "quote": "restore the Deposit to its full amount"},
+   "conditions": [{"clause": "3.4", "quote": "If the Landlord does so"}],
+   "timing": [{"clause": "3.4", "quote": "within 10 days"}]
+  },
+  {
+   "id": "n-3.4-4",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "The Landlord must repay whatever is left within 28 days after the end of the Term."
+   },
+   "bearer": {"clause": "3.4", "quote": "Landlord", "in": "Landlord must"},
+   "action": {"clause": "3.4", "quote": "repay whatever is left"},
+   "timing": [{"clause": "3.4", "quote": "within 28 days after the end of the Term"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "The new Rent is to be the open market rent of the Premises on that date, but never less than the Rent payable before it."
+   },
+   "action": {
+    "clause": "4.1",
+    "quote": "The new Rent is to be the open market rent of the Premises on that date"
+   },
+   "exceptions": [{"clause": "4.1", "quote": "but never less than the Rent payable before it"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.2",
+    "quote": "If the Landlord and the Tenant have not agreed the new Rent three months before that date, either of them may refer the matter to an independent surveyor."
+   },
+   "bearer": {"clause": "4.2", "quote": "either of them"},
+   "action": {"clause": "4.2", "quote": "refer the matter to an independent surveyor"},
+   "conditions": [
+    {
+     "clause": "4.2",
+     "quote": "If the Landlord and the Tenant have not agreed the new Rent three months before that date"
+    }
+   ]
+  },
+  {
+   "id": "n-5.1(a)-1",
+   "kind": "obligation",
+   "at": {"clause": "5.1(a)", "quote": "keep the inside of the Premises in good repair"},
+   "bearer": {"clause": "5.1", "quote": "Tenant"},
+   "action": {"clause": "5.1(a)", "quote": "keep the inside of the Premises in good repair"}
+  },
+  {
+   "id": "n-5.1(b)-1",
+   "kind": "obligation",
+   "at": {"clause": "5.1(b)", "quote": "redecorate the inside in every fifth year of the Term"},
+   "bearer": {"clause": "5.1", "quote": "Tenant"},
+   "action": {"clause": "5.1(b)", "quote": "redecorate the inside"},
+   "timing": [{"clause": "5.1(b)", "quote": "in every fifth year of the Term"}]
+  },
+  {
+   "id": "n-5.1(c)-1",
+   "kind": "obligation",
+   "at": {"clause": "5.1(c)", "quote": "replace any broken window within 48 hours"},
+   "bearer": {"clause": "5.1", "quote": "Tenant"},
+   "action": {"clause": "5.1(c)", "quote": "replace any broken window"},
+   "timing": [{"clause": "5.1(c)", "quote": "within 48 hours"}]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.2",
+    "quote": "If the Tenant has not started a repair within one month after receiving the Landlord's notice, the Landlord may enter and do the work"
+   },
+   "bearer": {"clause": "5.2", "quote": "Landlord", "in": "Landlord may"},
+   "action": {"clause": "5.2", "quote": "enter and do the work"},
+   "conditions": [
+    {
+     "clause": "5.2",
+     "quote": "If the Tenant has not started a repair within one month after receiving the Landlord's notice"
+    }
+   ]
+  },
+  {
+   "id": "n-5.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "the Tenant must repay the cost within 14 days of being sent the bill"
+   },
+   "bearer": {"clause": "5.2", "quote": "Tenant", "in": "Tenant must"},
+   "action": {"clause": "5.2", "quote": "repay the cost"},
+   "timing": [{"clause": "5.2", "quote": "within 14 days of being sent the bill"}]
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "6.1",
+    "quote": "The Premises must not be used for any purpose other than a bakery and café."
+   },
+   "action": {"clause": "6.1", "quote": "used for any purpose other than a bakery and café"}
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "prohibition",
+   "at": {"clause": "6.2", "quote": "The Tenant must not run machinery between 10 p.m. and 5 a.m."},
+   "bearer": {"clause": "6.2", "quote": "Tenant", "in": "The Tenant"},
+   "action": {"clause": "6.2", "quote": "run machinery between 10 p.m. and 5 a.m."}
+  },
+  {
+   "id": "n-6.2-2",
+   "kind": "obligation",
+   "at": {"clause": "6.2", "quote": "must keep the shared yard clear of waste"},
+   "bearer": {"clause": "6.2", "quote": "Tenant", "in": "The Tenant"},
+   "action": {"clause": "6.2", "quote": "keep the shared yard clear of waste"}
+  },
+  {
+   "id": "n-6.2-3",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.2",
+    "quote": "Each time machinery is run between those hours, the Tenant must pay the Landlord £200."
+   },
+   "bearer": {"clause": "6.2", "quote": "Tenant", "in": "the Tenant"},
+   "action": {"clause": "6.2", "quote": "pay the Landlord £200"},
+   "counterparties": [{"clause": "6.2", "quote": "Landlord"}],
+   "conditions": [{"clause": "6.2", "quote": "Each time machinery is run between those hours"}]
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "prohibition",
+   "at": {"clause": "6.3", "quote": "The Tenant must not alter the structure of the Premises."},
+   "bearer": {"clause": "6.3", "quote": "Tenant", "in": "Tenant must"},
+   "action": {"clause": "6.3", "quote": "alter the structure of the Premises"}
+  },
+  {
+   "id": "n-6.3-2",
+   "kind": "permission",
+   "at": {
+    "clause": "6.3",
+    "quote": "the Tenant may put up shelves, ovens and signs that can be removed without damage"
+   },
+   "bearer": {"clause": "6.3", "quote": "Tenant", "in": "Tenant may"},
+   "action": {
+    "clause": "6.3",
+    "quote": "put up shelves, ovens and signs that can be removed without damage"
+   }
+  },
+  {
+   "id": "n-7-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7",
+    "quote": "The Tenant must not assign, sublet or share the Premises unless the Landlord has agreed in writing."
+   },
+   "bearer": {"clause": "7", "quote": "Tenant"},
+   "action": {"clause": "7", "quote": "assign, sublet or share the Premises"},
+   "exceptions": [{"clause": "7", "quote": "unless the Landlord has agreed in writing"}]
+  },
+  {
+   "id": "n-7-2",
+   "kind": "prohibition",
+   "at": {"clause": "7", "quote": "The Landlord must not unreasonably refuse or delay its agreement."},
+   "bearer": {"clause": "7", "quote": "Landlord", "in": "Landlord must"},
+   "action": {"clause": "7", "quote": "unreasonably refuse or delay its agreement"}
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.1",
+    "quote": "The Landlord must keep the roof, foundations and outside walls of the Building in repair."
+   },
+   "bearer": {"clause": "8.1", "quote": "Landlord"},
+   "action": {
+    "clause": "8.1",
+    "quote": "keep the roof, foundations and outside walls of the Building in repair"
+   }
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.2",
+    "quote": "The Landlord must insure the Building against fire and flood for its full rebuilding cost"
+   },
+   "bearer": {"clause": "8.2", "quote": "Landlord"},
+   "action": {
+    "clause": "8.2",
+    "quote": "insure the Building against fire and flood for its full rebuilding cost"
+   }
+  },
+  {
+   "id": "n-8.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.2",
+    "quote": "must give the Tenant a copy of the policy within 7 days of being asked"
+   },
+   "bearer": {"clause": "8.2", "quote": "Landlord"},
+   "action": {"clause": "8.2", "quote": "give the Tenant a copy of the policy"},
+   "counterparties": [{"clause": "8.2", "quote": "Tenant"}],
+   "timing": [{"clause": "8.2", "quote": "within 7 days of being asked"}]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.3",
+    "quote": "If the Premises cannot be used because of fire or flood, no Rent is payable until they can be used again, unless the Tenant's own act has made the insurance void."
+   },
+   "action": {"clause": "8.3", "quote": "no Rent is payable"},
+   "conditions": [{"clause": "8.3", "quote": "If the Premises cannot be used because of fire or flood"}],
+   "exceptions": [{"clause": "8.3", "quote": "unless the Tenant's own act has made the insurance void"}],
+   "timing": [{"clause": "8.3", "quote": "until they can be used again"}]
+  },
+  {
+   "id": "n-8.4-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.4",
+    "quote": "The Landlord's liability for any failure to comply with paragraph 8.1 is limited to £100,000."
+   },
+   "bearer": {"clause": "8.4", "quote": "Landlord"},
+   "action": {"clause": "8.4", "quote": "is limited to £100,000"}
+  },
+  {
+   "id": "n-8.5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.5",
+    "quote": "If the Landlord breaks its promise in paragraph 8.1, it must compensate the Tenant for damaged stock and lost trade."
+   },
+   "bearer": {"clause": "8.5", "quote": "it", "in": "it must"},
+   "action": {"clause": "8.5", "quote": "compensate the Tenant for damaged stock and lost trade"},
+   "counterparties": [{"clause": "8.5", "quote": "Tenant"}],
+   "conditions": [{"clause": "8.5", "quote": "If the Landlord breaks its promise in paragraph 8.1"}]
+  },
+  {
+   "id": "n-9-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9",
+    "quote": "The Landlord may end this Lease by re-entering the Premises if (i) any Rent is unpaid 21 days after it fell due, whether or not it has been formally demanded, or (ii) the Tenant is in serious breach of any other promise in this Lease."
+   },
+   "bearer": {"clause": "9", "quote": "Landlord"},
+   "action": {"clause": "9", "quote": "end this Lease by re-entering the Premises"},
+   "conditions": [
+    {
+     "clause": "9",
+     "quote": "if (i) any Rent is unpaid 21 days after it fell due, whether or not it has been formally demanded, or (ii) the Tenant is in serious breach of any other promise in this Lease"
+    }
+   ]
+  },
+  {
+   "id": "n-10-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10",
+    "quote": "The Tenant may end this Lease on 25 March 2030 by giving the Landlord at least six months' written notice."
+   },
+   "bearer": {"clause": "10", "quote": "Tenant"},
+   "action": {"clause": "10", "quote": "end this Lease on 25 March 2030"},
+   "conditions": [{"clause": "10", "quote": "by giving the Landlord at least six months' written notice"}],
+   "timing": [
+    {"clause": "10", "quote": "25 March 2030"},
+    {"clause": "10", "quote": "at least six months' written notice"}
+   ]
+  },
+  {
+   "id": "n-10-2",
+   "kind": "obligation",
+   "at": {"clause": "10", "quote": "If any Rent is unpaid on that date, the notice has no effect."},
+   "action": {"clause": "10", "quote": "the notice has no effect"},
+   "conditions": [{"clause": "10", "quote": "If any Rent is unpaid on that date"}]
+  },
+  {
+   "id": "n-11.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.1",
+    "quote": "At the end of the Term the Tenant must leave the Premises empty, clean and in the state required by paragraph 5."
+   },
+   "bearer": {"clause": "11.1", "quote": "Tenant"},
+   "action": {
+    "clause": "11.1",
+    "quote": "leave the Premises empty, clean and in the state required by paragraph 5"
+   },
+   "timing": [{"clause": "11.1", "quote": "At the end of the Term"}]
+  },
+  {
+   "id": "n-11.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.2",
+    "quote": "For every day that the Tenant stays on after that, it must pay £330."
+   },
+   "bearer": {"clause": "11.2", "quote": "it"},
+   "action": {"clause": "11.2", "quote": "pay £330"},
+   "conditions": [{"clause": "11.2", "quote": "For every day that the Tenant stays on after that"}]
+  },
+  {
+   "id": "n-12.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "12.1",
+    "quote": "If the Tenant does not pay any Rent, the Surety must pay it to the Landlord within 14 days of a demand."
+   },
+   "bearer": {"clause": "12.1", "quote": "Surety"},
+   "action": {"clause": "12.1", "quote": "pay it to the Landlord"},
+   "counterparties": [{"clause": "12.1", "quote": "Landlord"}],
+   "conditions": [{"clause": "12.1", "quote": "If the Tenant does not pay any Rent"}],
+   "timing": [{"clause": "12.1", "quote": "within 14 days of a demand"}]
+  },
+  {
+   "id": "n-12.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "12.2",
+    "quote": "The Surety must send the Landlord its yearly accounts within six months after its financial year ends."
+   },
+   "bearer": {"clause": "12.2", "quote": "Surety"},
+   "action": {"clause": "12.2", "quote": "send the Landlord its yearly accounts"},
+   "counterparties": [{"clause": "12.2", "quote": "Landlord"}],
+   "timing": [{"clause": "12.2", "quote": "within six months after its financial year ends"}]
+  },
+  {
+   "id": "n-13.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "13.1",
+    "quote": "Every notice under this Lease must be in writing and sent by recorded post."
+   },
+   "action": {"clause": "13.1", "quote": "in writing and sent by recorded post"}
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1-1",
+   "relation": "during",
+   "value": 10.0,
+   "unit": "year",
+   "at": {"clause": "1", "quote": "ten years from the date of this Lease"},
+   "trigger": {"clause": "1", "quote": "the date of this Lease"}
+  },
+  {
+   "id": "d-3.2-1",
+   "relation": "within",
+   "value": 21.0,
+   "unit": "day",
+   "at": {"clause": "3.2", "quote": "within 21 days of the Landlord's written demand"},
+   "trigger": {"clause": "3.2", "quote": "the Landlord's written demand"}
+  },
+  {
+   "id": "d-3.3-1",
+   "relation": "after",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "3.3", "quote": "14 days late"}
+  },
+  {
+   "id": "d-3.4-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "3.4", "quote": "within 10 days"}
+  },
+  {
+   "id": "d-3.4-2",
+   "relation": "within",
+   "value": 28.0,
+   "unit": "day",
+   "at": {"clause": "3.4", "quote": "within 28 days after the end of the Term"},
+   "trigger": {"clause": "3.4", "quote": "the end of the Term"}
+  },
+  {
+   "id": "d-4.1-1",
+   "relation": "on",
+   "date": "2030-03-25",
+   "at": {"clause": "4.1", "quote": "25 March 2030"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "before",
+   "value": 3.0,
+   "unit": "month",
+   "at": {"clause": "4.2", "quote": "three months before that date"},
+   "trigger": {"clause": "4.2", "quote": "that date"}
+  },
+  {
+   "id": "d-5.1(c)-1",
+   "relation": "within",
+   "value": 48.0,
+   "unit": "hour",
+   "at": {"clause": "5.1(c)", "quote": "within 48 hours"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "month",
+   "at": {"clause": "5.2", "quote": "within one month after receiving the Landlord's notice"},
+   "trigger": {"clause": "5.2", "quote": "receiving the Landlord's notice"}
+  },
+  {
+   "id": "d-5.2-2",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "5.2", "quote": "within 14 days of being sent the bill"},
+   "trigger": {"clause": "5.2", "quote": "being sent the bill"}
+  },
+  {
+   "id": "d-8.2-1",
+   "relation": "within",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "8.2", "quote": "within 7 days of being asked"},
+   "trigger": {"clause": "8.2", "quote": "being asked"}
+  },
+  {
+   "id": "d-9-1",
+   "relation": "after",
+   "value": 21.0,
+   "unit": "day",
+   "at": {"clause": "9", "quote": "21 days after it fell due"},
+   "trigger": {"clause": "9", "quote": "it fell due"}
+  },
+  {
+   "id": "d-10-1",
+   "relation": "on",
+   "date": "2030-03-25",
+   "at": {"clause": "10", "quote": "25 March 2030"}
+  },
+  {
+   "id": "d-10-2",
+   "relation": "at_least_before",
+   "value": 6.0,
+   "unit": "month",
+   "at": {"clause": "10", "quote": "at least six months' written notice"}
+  },
+  {
+   "id": "d-12.1-1",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "12.1", "quote": "within 14 days of a demand"},
+   "trigger": {"clause": "12.1", "quote": "a demand"}
+  },
+  {
+   "id": "d-12.2-1",
+   "relation": "within",
+   "value": 6.0,
+   "unit": "month",
+   "at": {"clause": "12.2", "quote": "within six months after its financial year ends"},
+   "trigger": {"clause": "12.2", "quote": "its financial year ends"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-1-1",
+   "kind": "fixed",
+   "value": "15000",
+   "currency": "GBP",
+   "at": {"clause": "1", "quote": "£15,000"}
+  },
+  {
+   "id": "a-1-2",
+   "kind": "rate",
+   "value": "5",
+   "per": "year",
+   "at": {"clause": "1", "quote": "five per cent per annum"}
+  },
+  {
+   "id": "a-1-3",
+   "kind": "fixed",
+   "value": "60000",
+   "currency": "GBP",
+   "per": "year",
+   "at": {"clause": "1", "quote": "£60,000 a year"}
+  },
+  {
+   "id": "a-6.2-1",
+   "kind": "fixed",
+   "value": "200",
+   "currency": "GBP",
+   "at": {"clause": "6.2", "quote": "£200"}
+  },
+  {
+   "id": "a-8.4-1",
+   "kind": "cap",
+   "value": "100000",
+   "currency": "GBP",
+   "at": {"clause": "8.4", "quote": "£100,000"}
+  },
+  {
+   "id": "a-11.2-1",
+   "kind": "rate",
+   "value": "330",
+   "currency": "GBP",
+   "per": "day",
+   "at": {"clause": "11.2", "quote": "£330"}
+  }
+ ]
+}

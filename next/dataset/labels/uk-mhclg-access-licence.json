@@ -1,0 +1,2173 @@
+{
+ "format": "1.0",
+ "id": "uk-mhclg-access-licence",
+ "language": "en",
+ "title": "Template access agreement for a fire risk assessment",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "licence",
+ "split": "test",
+ "group": "mhclg-access",
+ "publisher": "Ministry of Housing, Communities and Local Government",
+ "page": "https://www.gov.uk/government/publications/template-access-agreement-for-buildings-covered-by-the-developer-remediation-contract",
+ "url": "https://assets.publishing.service.gov.uk/media/68dfd03a49e17d00a56ffdb8/Template_-_Access_Agreement_to_conduct_a_fire_risk_assessment_on_a_building_covered_by_the_Developer_Remediation_Contract.docx",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "4f56f15928d26d1cda18d92d6c0744585ee8d4708b02a2fcaaa2c08ab6102019",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c0",
+   "label": "LICENCE PARTICULARS",
+   "at": {
+    "start": 868,
+    "end": 1995,
+    "quote": "LICENCE PARTICULARS:\n\n“Developer”:\n\n[developer]\n\nDeveloper email address:\n\n[insert email]\n\n“Property”:\n\n[property address]\n\nFreeholder:\n\n[building owner]\n\nFreeholder email address:\n\n[insert email for receiving technical documents and updates]\n\nTitle number at HM Land Registry:\n\n[title number] (freehold)\n\nManaging Agent at Property:\n\n[managing agent]\n\nDRC\n\nThe Developer Remediation Contract which the Developer has signed with the Ministry of Housing, Communities, and Local government (MHCLG)\n\nWe, as Freeholder, write to you, as Developer, in relation to the Property.\n\nWe understand that an intrusive investigation is required to carry out a Fire Risk Appraisal of External Walls (“FRAEW”). We, as Freeholder, write to confirm our consent and provide Developer with a non-exclusive licence (as far as we are able to under the leases at the Property and subject to the rights of those with an interest in the Property or neighbouring premises) to carry out an intrusive survey and FRAEW (the \"Survey Works\") at the Property (only) in accordance with the DRC and on the terms of this letter. Namely that you (the Developer):"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 1997,
+    "end": 2246,
+    "quote": "1. acknowledge and agree that any review or comments or consent provided (and any future review or comments or consent that may be provided) shall not be deemed or construed as confirmation of the adequacy or fitness for purpose of the Survey Works;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 2248,
+    "end": 2555,
+    "quote": "2. acknowledge and agree that we give no representation or warranty (and none is to be implied) by providing our consent or by any step taken by or on behalf of us in connection with such consent as to the suitability of the Property or the site where it is located for the carrying out of the Survey Works;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 2557,
+    "end": 2805,
+    "quote": "3. acknowledge and agree that you do not rely on, and will have no remedies in respect of any representation or warranty (whether made innocently or negligently) that may have been made by us on our behalf as to any of the matters mentioned herein;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 2807,
+    "end": 2858,
+    "quote": "4. shall procure the Survey Works at your own cost;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 2860,
+    "end": 3924,
+    "quote": "5. shall before commencing the Survey Works:\n\na. Provide us with no less than ten (10) working days notice in writing of your intention to commence the Survey Works Such information shall be sent by email to us;\n\nb. Provide us with written information of the precise details of where and how you intend to carry out the Survey Works (including any material changes to the Survey Works) for review. Such information shall be sent by email to us as soon as reasonably practicable and in any event not less than ten (10) working days before you intend to commence the Survey Works. You shall take into account any reasonable comments made by us or on our behalf and revise the details of the Survey Works where reasonable and appropriate;\n\nc. Obtain, at your expense, all consents, supply copies of all of them to us, satisfy all conditions in such consents that must be satisfied prior to commencement of the Survey Works. We agree to provide you with such reasonable assistance as may be reasonably required in relation to obtaining and complying with any consents;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5.a",
+   "parent": "c5",
+   "at": {
+    "start": 2906,
+    "end": 3071,
+    "quote": "a. Provide us with no less than ten (10) working days notice in writing of your intention to commence the Survey Works Such information shall be sent by email to us;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5.b",
+   "parent": "c5",
+   "at": {
+    "start": 3073,
+    "end": 3595,
+    "quote": "b. Provide us with written information of the precise details of where and how you intend to carry out the Survey Works (including any material changes to the Survey Works) for review. Such information shall be sent by email to us as soon as reasonably practicable and in any event not less than ten (10) working days before you intend to commence the Survey Works. You shall take into account any reasonable comments made by us or on our behalf and revise the details of the Survey Works where reasonable and appropriate;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5c",
+   "label": "5.c",
+   "parent": "c5",
+   "at": {
+    "start": 3597,
+    "end": 3924,
+    "quote": "c. Obtain, at your expense, all consents, supply copies of all of them to us, satisfy all conditions in such consents that must be satisfied prior to commencement of the Survey Works. We agree to provide you with such reasonable assistance as may be reasonably required in relation to obtaining and complying with any consents;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 3926,
+    "end": 5467,
+    "quote": "6. shall ensure the Survey Works:\n\na. are carried out in accordance with applicable law, the written information provided to us and with the skill, care and diligence as is reasonably expected of a skilled, competent and properly qualified professional undertaking Survey Works of a similar nature on projects of similar size, scope and complexity and in compliance with all laws and regulations and the terms of any other relevant licences and consents;\n\nb. are carried out and completed in such a way that any nuisance, damage, disturbance, annoyance, inconvenience or interference with the quiet enjoyment of or rights of any occupiers of the Property or the occupiers of any adjoining or neighbouring premises is minimised and mitigated to the extent practically possible;\n\nc. are only carried out between the hours of 8am to 6pm Monday to Friday and 8am to 1pm on Saturdays (or such other times agreed with us) and in accordance with any reasonable requirements relating to use/access notified to you by us;\n\nd. are carried out in accordance with the details provided under paragraph 5(ii) above and any consents;\n\ne. are carried out and completed in accordance with all health and safety requirements and legislation and Health and Safety Executive guidance current at the time of carrying out the Survey Works. Where the Construction (Design and Management) Regulations 2015 apply, you shall be deemed to be the only \"client\" in respect of the Survey Works and shall carry out and complete all “client” duties under those regulations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6a",
+   "label": "6.a",
+   "parent": "c6",
+   "at": {
+    "start": 3961,
+    "end": 4380,
+    "quote": "a. are carried out in accordance with applicable law, the written information provided to us and with the skill, care and diligence as is reasonably expected of a skilled, competent and properly qualified professional undertaking Survey Works of a similar nature on projects of similar size, scope and complexity and in compliance with all laws and regulations and the terms of any other relevant licences and consents;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6b",
+   "label": "6.b",
+   "parent": "c6",
+   "at": {
+    "start": 4382,
+    "end": 4702,
+    "quote": "b. are carried out and completed in such a way that any nuisance, damage, disturbance, annoyance, inconvenience or interference with the quiet enjoyment of or rights of any occupiers of the Property or the occupiers of any adjoining or neighbouring premises is minimised and mitigated to the extent practically possible;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6c",
+   "label": "6.c",
+   "parent": "c6",
+   "at": {
+    "start": 4704,
+    "end": 4938,
+    "quote": "c. are only carried out between the hours of 8am to 6pm Monday to Friday and 8am to 1pm on Saturdays (or such other times agreed with us) and in accordance with any reasonable requirements relating to use/access notified to you by us;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6d",
+   "label": "6.d",
+   "parent": "c6",
+   "at": {
+    "start": 4940,
+    "end": 5044,
+    "quote": "d. are carried out in accordance with the details provided under paragraph 5(ii) above and any consents;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6e",
+   "label": "6.e",
+   "parent": "c6",
+   "at": {
+    "start": 5046,
+    "end": 5467,
+    "quote": "e. are carried out and completed in accordance with all health and safety requirements and legislation and Health and Safety Executive guidance current at the time of carrying out the Survey Works. Where the Construction (Design and Management) Regulations 2015 apply, you shall be deemed to be the only \"client\" in respect of the Survey Works and shall carry out and complete all “client” duties under those regulations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 5469,
+    "end": 6447,
+    "quote": "7. hold or require the entity undertaking the Survey Works to hold the following insurances, provided that such insurances shall be no less than the amounts specified below: [Note: Exact quantum of insurance coverage should be agreed with developers to reflect the coverage that developers and their supply chain hold, and that will give the building owner reasonable assurance.]\n\na. Contractors All Risk – [in line with the contract value];\n\nb. Public Liability - [£1 million per loss];\n\nc. Products Liability - [£1 million any one occurrence & in the aggregate];\n\nd. Professional Indemnity - [£1 million per loss] from the date of this licence until the expiry of any liability you may have under this licence provided that such insurance is available to you or the entity undertaking the Survey Works at reasonable commercial rates and on reasonable commercial terms;\n\ne. Employers’ liability - [£10 million per loss];\n\nf. Third Party Motor Liability - [£1 million per loss];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7.a",
+   "parent": "c7",
+   "at": {
+    "start": 5850,
+    "end": 5910,
+    "quote": "a. Contractors All Risk – [in line with the contract value];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7.b",
+   "parent": "c7",
+   "at": {
+    "start": 5912,
+    "end": 5956,
+    "quote": "b. Public Liability - [£1 million per loss];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7.c",
+   "parent": "c7",
+   "at": {
+    "start": 5958,
+    "end": 6033,
+    "quote": "c. Products Liability - [£1 million any one occurrence & in the aggregate];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7d",
+   "label": "7.d",
+   "parent": "c7",
+   "at": {
+    "start": 6035,
+    "end": 6339,
+    "quote": "d. Professional Indemnity - [£1 million per loss] from the date of this licence until the expiry of any liability you may have under this licence provided that such insurance is available to you or the entity undertaking the Survey Works at reasonable commercial rates and on reasonable commercial terms;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e",
+   "label": "7.e",
+   "parent": "c7",
+   "at": {
+    "start": 6341,
+    "end": 6390,
+    "quote": "e. Employers’ liability - [£10 million per loss];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7f",
+   "label": "7.f",
+   "parent": "c7",
+   "at": {
+    "start": 6392,
+    "end": 6447,
+    "quote": "f. Third Party Motor Liability - [£1 million per loss];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 6449,
+    "end": 6667,
+    "quote": "8. shall ensure we are provided with and kept regularly updated on progress in respect of the Survey Works, the programme for delivery of the Survey Works and provide all key information in respect of the Survey Works;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 6669,
+    "end": 6860,
+    "quote": "9. shall repair and make good (including decorative damage) to the Property and any part of it and to any other property arising out of or in connection with or incidental to the Survey Work;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 6862,
+    "end": 7313,
+    "quote": "10. shall provide us with a copy of any FRAEW, or any other report, produced within five (5) working days following production of the FRAEW, or other report, and shall use all reasonable endeavours to procure a letter of reliance in respect of the FRAEW and any reports produced by the entity undertaking the Survey Works which letter of reliance shall be addressed to and for the benefit of us from the entity that produced the FRAEW or other report;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 7315,
+    "end": 7567,
+    "quote": "11. shall procure a royalty-free, irrevocable, non-terminable, licence for us to use the FRAEW and any documents provided as part of the Survey Works in connection with the Property. The licence shall be assignable and permit the grant of sub-licences;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 7569,
+    "end": 8259,
+    "quote": "12. shall be liable and shall indemnify us for:\n\na. any loss caused by any defect, shrinkage or fault caused by the Survey Works;\n\nb. any damage or loss caused by you or anyone engaged in connection with the Survey Works to any part of the Property or any adjoining or neighbouring premise;\n\nc. any loss in respect of any personal injury or death arising out of the Survey Works except where this is due to any wilful act, neglect or disregard for safety by us or our representatives, who do not follow use, access or health and safety procedures at the Property (subject always to paragraph 6.e);\n\nThis licence shall end on completion of the Survey Works or, if earlier, will terminate on:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12a",
+   "label": "12.a",
+   "parent": "c12",
+   "at": {
+    "start": 7618,
+    "end": 7698,
+    "quote": "a. any loss caused by any defect, shrinkage or fault caused by the Survey Works;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12b",
+   "label": "12.b",
+   "parent": "c12",
+   "at": {
+    "start": 7700,
+    "end": 7859,
+    "quote": "b. any damage or loss caused by you or anyone engaged in connection with the Survey Works to any part of the Property or any adjoining or neighbouring premise;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12c",
+   "label": "12.c",
+   "parent": "c12",
+   "at": {
+    "start": 7861,
+    "end": 8259,
+    "quote": "c. any loss in respect of any personal injury or death arising out of the Survey Works except where this is due to any wilful act, neglect or disregard for safety by us or our representatives, who do not follow use, access or health and safety procedures at the Property (subject always to paragraph 6.e);\n\nThis licence shall end on completion of the Survey Works or, if earlier, will terminate on:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cta",
+   "label": "a",
+   "at": {
+    "start": 8261,
+    "end": 8380,
+    "quote": "a. the date 6 months from the date of this letter (or any later date we agree) if the Survey Works have not started; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ctb",
+   "label": "b",
+   "at": {
+    "start": 8382,
+    "end": 10663,
+    "quote": "b. the date of a notice from us that a serious breach of the terms of this letter or a serious risk to health and safety (whether such breach or risk is anticipated or has actually occurred) has not been remedied within a reasonable period after we have notified you of the breach or risk.\n\nYou and we each acknowledge and agree that this letter is not intended to create and shall not create between us a relationship of landlord and tenant, that we retain control, possession and management of the Property and that you have no right to exclude us from the Property.\n\nUnless expressly provided in this letter, no express term of it or any term implied under it is enforceable pursuant to the Contracts (Rights of Third Parties) Act 1999 by any person who is not a party to it.\n\nThis letter and any dispute, claim or obligation (whether contractual or non-contractual) arising out of or in connection with it, its subject matter or formation shall be governed by and construed in accordance with the law of England and Wales. Service of any formal legal proceedings under this licence shall not be valid if made by email.\n\nYou and we both irrevocably agree that the courts of England and Wales shall have exclusive jurisdiction to settle any dispute or claim (whether contractual or non-contractual) arising out of or in connection with this letter, its subject matter or formation.\n\nThis letter may be executed in one or more counterparts. Any single counterpart or set of counterparts executed, in either case, by us shall constitute a complete original of this letter for all purposes.\n\nAny obligation on a party not to do something includes an obligation not to allow that thing to be done to the extent that it would be within that party’s reasonable control to not allow that thing to be done.\n\nYou have confirmed that you, [Developer], will be liable for the obligations on you set out herein.\n\nIn consideration of the payment of the sum of £1 (one pound) by the Developer to the Freeholder (of which the Freeholder acknowledges receipt), the Freeholder grants access to the Property for the Survey Works on the terms set out in this letter and the Developer hereby agrees to all terms of this letter and confirms that it shall be liable for the obligations imposed herein."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Developer",
+   "kind": "company",
+   "role": "Developer",
+   "aliases": [
+    "Participant Developer"
+   ],
+   "at": {
+    "start": 891,
+    "end": 900,
+    "quote": "Developer"
+   },
+   "not_in": [
+    "Developer Remediation Contract",
+    "Developer Address"
+   ],
+   "note": "Name is blank. Also written as \"you\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 227,
+     "end": 248,
+     "quote": "Participant Developer"
+    },
+    {
+     "start": 276,
+     "end": 297,
+     "quote": "Participant Developer"
+    },
+    {
+     "start": 728,
+     "end": 737,
+     "quote": "Developer"
+    },
+    {
+     "start": 891,
+     "end": 900,
+     "quote": "Developer"
+    },
+    {
+     "start": 917,
+     "end": 926,
+     "quote": "Developer"
+    },
+    {
+     "start": 1271,
+     "end": 1280,
+     "quote": "Developer"
+    },
+    {
+     "start": 1401,
+     "end": 1410,
+     "quote": "Developer"
+    },
+    {
+     "start": 1624,
+     "end": 1633,
+     "quote": "Developer"
+    },
+    {
+     "start": 1984,
+     "end": 1993,
+     "quote": "Developer"
+    },
+    {
+     "start": 10214,
+     "end": 10223,
+     "quote": "Developer"
+    },
+    {
+     "start": 10353,
+     "end": 10362,
+     "quote": "Developer"
+    },
+    {
+     "start": 10539,
+     "end": 10548,
+     "quote": "Developer"
+    },
+    {
+     "start": 10701,
+     "end": 10710,
+     "quote": "Developer"
+    },
+    {
+     "start": 10779,
+     "end": 10788,
+     "quote": "Developer"
+    },
+    {
+     "start": 10896,
+     "end": 10905,
+     "quote": "Developer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Freeholder",
+   "kind": "company",
+   "role": "Freeholder",
+   "aliases": [
+    "freeholder",
+    "Building Owner",
+    "building owner"
+   ],
+   "at": {
+    "start": 992,
+    "end": 1002,
+    "quote": "Freeholder"
+   },
+   "note": "Name is blank and kind is not stated. Also written as \"we\" and \"us\".",
+   "not_in": [
+    "Building Owner Address"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 166,
+     "end": 176,
+     "quote": "freeholder"
+    },
+    {
+     "start": 762,
+     "end": 776,
+     "quote": "Building Owner"
+    },
+    {
+     "start": 992,
+     "end": 1002,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 1006,
+     "end": 1020,
+     "quote": "building owner"
+    },
+    {
+     "start": 1023,
+     "end": 1033,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 1372,
+     "end": 1382,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 1571,
+     "end": 1581,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 5811,
+     "end": 5825,
+     "quote": "building owner"
+    },
+    {
+     "start": 10370,
+     "end": 10380,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10395,
+     "end": 10405,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10433,
+     "end": 10443,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10684,
+     "end": 10694,
+     "quote": "Freeholder"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 891,
+    "end": 900,
+    "quote": "Developer"
+   },
+   "meaning": {
+    "start": 904,
+    "end": 915,
+    "quote": "[developer]"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 90,
+     "end": 99,
+     "quote": "Developer"
+    },
+    {
+     "start": 239,
+     "end": 248,
+     "quote": "Developer"
+    },
+    {
+     "start": 288,
+     "end": 297,
+     "quote": "Developer"
+    },
+    {
+     "start": 728,
+     "end": 737,
+     "quote": "Developer"
+    },
+    {
+     "start": 741,
+     "end": 750,
+     "quote": "Developer"
+    },
+    {
+     "start": 891,
+     "end": 900,
+     "quote": "Developer"
+    },
+    {
+     "start": 917,
+     "end": 926,
+     "quote": "Developer"
+    },
+    {
+     "start": 1230,
+     "end": 1239,
+     "quote": "Developer"
+    },
+    {
+     "start": 1271,
+     "end": 1280,
+     "quote": "Developer"
+    },
+    {
+     "start": 1401,
+     "end": 1410,
+     "quote": "Developer"
+    },
+    {
+     "start": 1624,
+     "end": 1633,
+     "quote": "Developer"
+    },
+    {
+     "start": 1984,
+     "end": 1993,
+     "quote": "Developer"
+    },
+    {
+     "start": 10214,
+     "end": 10223,
+     "quote": "Developer"
+    },
+    {
+     "start": 10353,
+     "end": 10362,
+     "quote": "Developer"
+    },
+    {
+     "start": 10539,
+     "end": 10548,
+     "quote": "Developer"
+    },
+    {
+     "start": 10701,
+     "end": 10710,
+     "quote": "Developer"
+    },
+    {
+     "start": 10779,
+     "end": 10788,
+     "quote": "Developer"
+    },
+    {
+     "start": 10896,
+     "end": 10905,
+     "quote": "Developer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 960,
+    "end": 968,
+    "quote": "Property"
+   },
+   "meaning": {
+    "start": 972,
+    "end": 990,
+    "quote": "[property address]"
+   },
+   "uses": [
+    {
+     "start": 960,
+     "end": 968,
+     "quote": "Property"
+    },
+    {
+     "start": 1192,
+     "end": 1200,
+     "quote": "Property"
+    },
+    {
+     "start": 1431,
+     "end": 1439,
+     "quote": "Property"
+    },
+    {
+     "start": 1713,
+     "end": 1721,
+     "quote": "Property"
+    },
+    {
+     "start": 1781,
+     "end": 1789,
+     "quote": "Property"
+    },
+    {
+     "start": 1887,
+     "end": 1895,
+     "quote": "Property"
+    },
+    {
+     "start": 2473,
+     "end": 2481,
+     "quote": "Property"
+    },
+    {
+     "start": 4572,
+     "end": 4580,
+     "quote": "Property"
+    },
+    {
+     "start": 6736,
+     "end": 6744,
+     "quote": "Property"
+    },
+    {
+     "start": 7488,
+     "end": 7496,
+     "quote": "Property"
+    },
+    {
+     "start": 7809,
+     "end": 7817,
+     "quote": "Property"
+    },
+    {
+     "start": 8123,
+     "end": 8131,
+     "quote": "Property"
+    },
+    {
+     "start": 8882,
+     "end": 8890,
+     "quote": "Property"
+    },
+    {
+     "start": 8941,
+     "end": 8949,
+     "quote": "Property"
+    },
+    {
+     "start": 10465,
+     "end": 10473,
+     "quote": "Property"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 992,
+    "end": 1002,
+    "quote": "Freeholder"
+   },
+   "meaning": {
+    "start": 1005,
+    "end": 1021,
+    "quote": "[building owner]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 992,
+     "end": 1002,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 1023,
+     "end": 1033,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 1372,
+     "end": 1382,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 1571,
+     "end": 1581,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10370,
+     "end": 10380,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10395,
+     "end": 10405,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10433,
+     "end": 10443,
+     "quote": "Freeholder"
+    },
+    {
+     "start": 10684,
+     "end": 10694,
+     "quote": "Freeholder"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1221,
+    "end": 1224,
+    "quote": "DRC"
+   },
+   "meaning": {
+    "start": 1226,
+    "end": 1363,
+    "quote": "The Developer Remediation Contract which the Developer has signed with the Ministry of Housing, Communities, and Local government (MHCLG)"
+   },
+   "uses": [
+    {
+     "start": 1221,
+     "end": 1224,
+     "quote": "DRC"
+    },
+    {
+     "start": 1926,
+     "end": 1929,
+     "quote": "DRC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1357,
+    "end": 1362,
+    "quote": "MHCLG"
+   },
+   "meaning": {
+    "start": 1297,
+    "end": 1355,
+    "quote": "the Ministry of Housing, Communities, and Local government"
+   },
+   "uses": [
+    {
+     "start": 431,
+     "end": 436,
+     "quote": "MHCLG"
+    },
+    {
+     "start": 1357,
+     "end": 1362,
+     "quote": "MHCLG"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1555,
+    "end": 1560,
+    "quote": "FRAEW"
+   },
+   "meaning": {
+    "start": 1513,
+    "end": 1552,
+    "quote": "a Fire Risk Appraisal of External Walls"
+   },
+   "uses": [
+    {
+     "start": 1555,
+     "end": 1560,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 1853,
+     "end": 1858,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 6902,
+     "end": 6907,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 6996,
+     "end": 7001,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 7110,
+     "end": 7115,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 7291,
+     "end": 7296,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 7404,
+     "end": 7409,
+     "quote": "FRAEW"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1865,
+    "end": 1877,
+    "quote": "Survey Works"
+   },
+   "meaning": {
+    "start": 1829,
+    "end": 1858,
+    "quote": "an intrusive survey and FRAEW"
+   },
+   "uses": [
+    {
+     "start": 1865,
+     "end": 1877,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 2233,
+     "end": 2245,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 2542,
+     "end": 2554,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 2828,
+     "end": 2840,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 2891,
+     "end": 2903,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3012,
+     "end": 3024,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3180,
+     "end": 3192,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3232,
+     "end": 3244,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3425,
+     "end": 3437,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3549,
+     "end": 3561,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3767,
+     "end": 3779,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 3946,
+     "end": 3958,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 4191,
+     "end": 4203,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 5230,
+     "end": 5242,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 5377,
+     "end": 5389,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 5515,
+     "end": 5527,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 6260,
+     "end": 6272,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 6543,
+     "end": 6555,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 6591,
+     "end": 6603,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 6654,
+     "end": 6666,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 7171,
+     "end": 7183,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 7452,
+     "end": 7464,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 7685,
+     "end": 7697,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 7777,
+     "end": 7789,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 7935,
+     "end": 7947,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 8212,
+     "end": 8224,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 8347,
+     "end": 8359,
+     "quote": "Survey Works"
+    },
+    {
+     "start": 10482,
+     "end": 10494,
+     "quote": "Survey Works"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1664,
+    "end": 1814,
+    "quote": "as far as we are able to under the leases at the Property and subject to the rights of those with an interest in the Property or neighbouring premises"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3562,
+    "end": 3594,
+    "quote": "where reasonable and appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5244,
+    "end": 5313,
+    "quote": "Where the Construction (Design and Management) Regulations 2015 apply"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6181,
+    "end": 6338,
+    "quote": "provided that such insurance is available to you or the entity undertaking the Survey Works at reasonable commercial rates and on reasonable commercial terms"
+   },
+   "note": "Applies to the professional indemnity cover only.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 7948,
+    "end": 8131,
+    "quote": "except where this is due to any wilful act, neglect or disregard for safety by us or our representatives, who do not follow use, access or health and safety procedures at the Property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 8419,
+    "end": 8670,
+    "quote": "a serious breach of the terms of this letter or a serious risk to health and safety (whether such breach or risk is anticipated or has actually occurred) has not been remedied within a reasonable period after we have notified you of the breach or risk"
+   },
+   "found_by": "settling"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 440,
+    "end": 452,
+    "quote": "October 2025"
+   },
+   "note": "Publication of the template. No day given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "notice",
+   "at": {
+    "start": 2938,
+    "end": 2959,
+    "quote": "ten (10) working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 3369,
+    "end": 3390,
+    "quote": "ten (10) working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 6946,
+    "end": 6967,
+    "quote": "five (5) working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 8273,
+    "end": 8281,
+    "quote": "6 months"
+   },
+   "note": "The licence ends then if the works have not started.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 10938,
+    "end": 10957,
+    "quote": "…………………………………………..."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": {
+    "start": 2876,
+    "end": 2903,
+    "quote": "commencing the Survey Works"
+   },
+   "at": {
+    "start": 2869,
+    "end": 2903,
+    "quote": "before commencing the Survey Works"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2999,
+    "end": 3024,
+    "quote": "commence the Survey Works"
+   },
+   "at": {
+    "start": 2925,
+    "end": 3024,
+    "quote": "no less than ten (10) working days notice in writing of your intention to commence the Survey Works"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 3304,
+    "end": 3337,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3398,
+    "end": 3437,
+    "quote": "you intend to commence the Survey Works"
+   },
+   "at": {
+    "start": 3355,
+    "end": 3437,
+    "quote": "not less than ten (10) working days before you intend to commence the Survey Works"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": {
+    "start": 4728,
+    "end": 4841,
+    "quote": "between the hours of 8am to 6pm Monday to Friday and 8am to 1pm on Saturdays (or such other times agreed with us)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "until",
+   "anchor": {
+    "start": 6121,
+    "end": 6180,
+    "quote": "the expiry of any liability you may have under this licence"
+   },
+   "at": {
+    "start": 6085,
+    "end": 6180,
+    "quote": "from the date of this licence until the expiry of any liability you may have under this licence"
+   },
+   "note": "Applies to the professional indemnity cover only.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 6978,
+    "end": 7018,
+    "quote": "production of the FRAEW, or other report"
+   },
+   "at": {
+    "start": 6939,
+    "end": 7018,
+    "quote": "within five (5) working days following production of the FRAEW, or other report"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "anchor": {
+    "start": 8628,
+    "end": 8670,
+    "quote": "we have notified you of the breach or risk"
+   },
+   "at": {
+    "start": 8595,
+    "end": 8670,
+    "quote": "within a reasonable period after we have notified you of the breach or risk"
+   },
+   "note": "Time to put things right, inside the condition.",
+   "found_by": "b"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "insurance cover minimum",
+   "at": {
+    "start": 5877,
+    "end": 5908,
+    "quote": "in line with the contract value"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "insurance cover minimum",
+   "at": {
+    "start": 5935,
+    "end": 5954,
+    "quote": "£1 million per loss"
+   },
+   "value": "1000000",
+   "currency": "GBP",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "insurance cover minimum",
+   "at": {
+    "start": 5983,
+    "end": 5993,
+    "quote": "£1 million"
+   },
+   "value": "1000000",
+   "currency": "GBP",
+   "note": "For any one occurrence and in the aggregate.",
+   "found_by": "a"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "insurance cover minimum",
+   "at": {
+    "start": 6064,
+    "end": 6083,
+    "quote": "£1 million per loss"
+   },
+   "value": "1000000",
+   "currency": "GBP",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "insurance cover minimum",
+   "at": {
+    "start": 6368,
+    "end": 6388,
+    "quote": "£10 million per loss"
+   },
+   "value": "10000000",
+   "currency": "GBP",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "insurance cover minimum",
+   "at": {
+    "start": 6426,
+    "end": 6445,
+    "quote": "£1 million per loss"
+   },
+   "value": "1000000",
+   "currency": "GBP",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 10331,
+    "end": 10345,
+    "quote": "£1 (one pound)"
+   },
+   "value": "1",
+   "currency": "GBP",
+   "note": "Already received.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 1616,
+    "end": 1662,
+    "quote": "provide Developer with a non-exclusive licence"
+   },
+   "action": {
+    "start": 1819,
+    "end": 1961,
+    "quote": "carry out an intrusive survey and FRAEW (the \"Survey Works\") at the Property (only) in accordance with the DRC and on the terms of this letter"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2810,
+    "end": 2815,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2816,
+    "end": 2857,
+    "quote": "procure the Survey Works at your own cost"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2863,
+    "end": 2868,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2909,
+    "end": 3024,
+    "quote": "Provide us with no less than ten (10) working days notice in writing of your intention to commence the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3042,
+    "end": 3047,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3048,
+    "end": 3070,
+    "quote": "be sent by email to us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2863,
+    "end": 2868,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3076,
+    "end": 3256,
+    "quote": "Provide us with written information of the precise details of where and how you intend to carry out the Survey Works (including any material changes to the Survey Works) for review"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3275,
+    "end": 3280,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3281,
+    "end": 3303,
+    "quote": "be sent by email to us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3443,
+    "end": 3448,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3449,
+    "end": 3518,
+    "quote": "take into account any reasonable comments made by us or on our behalf"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3443,
+    "end": 3448,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3523,
+    "end": 3561,
+    "quote": "revise the details of the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2863,
+    "end": 2868,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3600,
+    "end": 3637,
+    "quote": "Obtain, at your expense, all consents"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 2863,
+    "end": 2868,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3639,
+    "end": 3673,
+    "quote": "supply copies of all of them to us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 2863,
+    "end": 2868,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3675,
+    "end": 3779,
+    "quote": "satisfy all conditions in such consents that must be satisfied prior to commencement of the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3784,
+    "end": 3792,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 3793,
+    "end": 3923,
+    "quote": "provide you with such reasonable assistance as may be reasonably required in relation to obtaining and complying with any consents"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3929,
+    "end": 3941,
+    "quote": "shall ensure"
+   },
+   "action": {
+    "start": 3964,
+    "end": 4379,
+    "quote": "are carried out in accordance with applicable law, the written information provided to us and with the skill, care and diligence as is reasonably expected of a skilled, competent and properly qualified professional undertaking Survey Works of a similar nature on projects of similar size, scope and complexity and in compliance with all laws and regulations and the terms of any other relevant licences and consents"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3929,
+    "end": 3941,
+    "quote": "shall ensure"
+   },
+   "action": {
+    "start": 4385,
+    "end": 4701,
+    "quote": "are carried out and completed in such a way that any nuisance, damage, disturbance, annoyance, inconvenience or interference with the quiet enjoyment of or rights of any occupiers of the Property or the occupiers of any adjoining or neighbouring premises is minimised and mitigated to the extent practically possible"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 3929,
+    "end": 3941,
+    "quote": "shall ensure"
+   },
+   "action": {
+    "start": 4707,
+    "end": 4937,
+    "quote": "are only carried out between the hours of 8am to 6pm Monday to Friday and 8am to 1pm on Saturdays (or such other times agreed with us) and in accordance with any reasonable requirements relating to use/access notified to you by us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 3929,
+    "end": 3941,
+    "quote": "shall ensure"
+   },
+   "action": {
+    "start": 4943,
+    "end": 5043,
+    "quote": "are carried out in accordance with the details provided under paragraph 5(ii) above and any consents"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 3929,
+    "end": 3941,
+    "quote": "shall ensure"
+   },
+   "action": {
+    "start": 5049,
+    "end": 5242,
+    "quote": "are carried out and completed in accordance with all health and safety requirements and legislation and Health and Safety Executive guidance current at the time of carrying out the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 5394,
+    "end": 5399,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5400,
+    "end": 5466,
+    "quote": "carry out and complete all “client” duties under those regulations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": {
+    "start": 5472,
+    "end": 5560,
+    "quote": "hold or require the entity undertaking the Survey Works to hold the following insurances"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "note": "No trigger word is printed. x4 and l6 apply only to the professional indemnity cover in 7.d.",
+   "found_by": "a"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6452,
+    "end": 6457,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6458,
+    "end": 6603,
+    "quote": "ensure we are provided with and kept regularly updated on progress in respect of the Survey Works, the programme for delivery of the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6452,
+    "end": 6457,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6608,
+    "end": 6666,
+    "quote": "provide all key information in respect of the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 6672,
+    "end": 6677,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6678,
+    "end": 6859,
+    "quote": "repair and make good (including decorative damage) to the Property and any part of it and to any other property arising out of or in connection with or incidental to the Survey Work"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 6866,
+    "end": 6871,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6872,
+    "end": 6928,
+    "quote": "provide us with a copy of any FRAEW, or any other report"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7024,
+    "end": 7029,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7030,
+    "end": 7312,
+    "quote": "use all reasonable endeavours to procure a letter of reliance in respect of the FRAEW and any reports produced by the entity undertaking the Survey Works which letter of reliance shall be addressed to and for the benefit of us from the entity that produced the FRAEW or other report"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7319,
+    "end": 7324,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7325,
+    "end": 7496,
+    "quote": "procure a royalty-free, irrevocable, non-terminable, licence for us to use the FRAEW and any documents provided as part of the Survey Works in connection with the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7510,
+    "end": 7515,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7516,
+    "end": 7566,
+    "quote": "be assignable and permit the grant of sub-licences"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7593,
+    "end": 7598,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7599,
+    "end": 7947,
+    "quote": "indemnify us for:\n\na. any loss caused by any defect, shrinkage or fault caused by the Survey Works;\n\nb. any damage or loss caused by you or anyone engaged in connection with the Survey Works to any part of the Property or any adjoining or neighbouring premise;\n\nc. any loss in respect of any personal injury or death arising out of the Survey Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "One indemnity, with the lettered items listing the losses covered.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "action": {
+    "start": 8397,
+    "end": 8413,
+    "quote": "a notice from us"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "No trigger is printed. The licence \"will terminate\" on the date of this notice, so giving it is read as a right.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8904,
+    "end": 8920,
+    "quote": "have no right to"
+   },
+   "action": {
+    "start": 8921,
+    "end": 8949,
+    "quote": "exclude us from the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 9577,
+    "end": 9582,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9588,
+    "end": 9764,
+    "quote": "exclusive jurisdiction to settle any dispute or claim (whether contractual or non-contractual) arising out of or in connection with this letter, its subject matter or formation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 10444,
+    "end": 10450,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 10451,
+    "end": 10530,
+    "quote": "access to the Property for the Survey Works on the terms set out in this letter"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "note": "Repeats the licence in unit 30.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 5005,
+    "end": 5020,
+    "quote": "paragraph 5(ii)"
+   },
+   "note": "No paragraph is printed as 5(ii). Probably 5.b.",
+   "found_by": "ab",
+   "disputed": "\"paragraph 5(ii)\" can be read as the second item of paragraph 5, which is 5.b. Should be: c5b"
+  },
+  {
+   "id": "r2",
+   "relation": "subject_to",
+   "targets": [
+    "c6e"
+   ],
+   "at": {
+    "start": 8151,
+    "end": 8164,
+    "quote": "paragraph 6.e"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n32",
+   "at": {
+    "start": 8419,
+    "end": 8621,
+    "quote": "a serious breach of the terms of this letter or a serious risk to health and safety (whether such breach or risk is anticipated or has actually occurred) has not been remedied within a reasonable period"
+   },
+   "note": "Also covers a serious safety risk that is not a breach.",
+   "found_by": "settling"
+  }
+ ]
+}

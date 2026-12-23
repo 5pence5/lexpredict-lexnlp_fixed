@@ -1,0 +1,255 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|1. Words and"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2. Pursuant to"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "12|3. The Secretary"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "14|4. The Parties"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "15|5. In the event"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "16|6. This Notice"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "17|7. This Notice"
+  },
+  {
+   "id": "c7a",
+   "label": "7.a",
+   "parent": "c7",
+   "at": "18|a. be published"
+  },
+  {
+   "id": "c7b",
+   "label": "7.b",
+   "parent": "c7",
+   "at": "19|b. be included"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "20|8. This Notice"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Transport",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "SECRETARY OF STATE",
+    "SECRETARY OF STATE FOR TRANSPORT"
+   ],
+   "at": "2|Secretary of State for Transport",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Trenitalia c2c Limited",
+   "kind": "company",
+   "role": "Operator",
+   "aliases": [
+    "Operator",
+    "OPERATOR",
+    "TRENITALIA C2C LIMITED"
+   ],
+   "at": "3|Trenitalia c2c Limited",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "8#2|NATIONAL RAIL CONTRACT",
+   "meaning": "8#1|NATIONAL RAIL CONTRACT >> (THE “OPERATOR”)"
+  },
+  {
+   "id": "d2",
+   "term": "8#2|SECRETARY OF STATE",
+   "meaning": "8#1|THE SECRETARY OF STATE FOR TRANSPORT",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "8|OPERATOR",
+   "meaning": "8|TRENITALIA C2C LIMITED",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "11#3|Expiry Date",
+   "meaning": "11|01:59 on 23 July 2023",
+   "note": "Clause 3 later moves this date to 20 July 2025."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "19|unless the Operator proposes otherwise, and the Secretary of State agrees"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "agreement",
+   "at": "1|9 February 2023"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "agreement",
+   "at": "6|9 February 2023"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2021-07-19",
+   "role": "other",
+   "at": "8|19 JULY 2021",
+   "note": "Date of the contract being extended, not of this notice."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2023-04-23",
+   "role": "deadline",
+   "at": "10|23 April 2023"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2023-07-23",
+   "role": "expiry",
+   "at": "11|23 July 2023"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "renewal",
+   "at": "12|twenty-six >> Reporting Periods",
+   "note": "26 Reporting Periods. The Reporting Period is not one of the units and is not defined here, so value and unit are left out."
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2025-07-20",
+   "role": "expiry",
+   "at": "13|20 July 2025"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "signature",
+   "at": "23|9 February 2023"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t4"
+   ],
+   "at": "10|by no later than 23 April 2023"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "10|is permitted to",
+   "action": "10|extend the duration of >> beyond the Expiry Date",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Restates a right held under the National Rail Contract, which clause 3 then uses. The deadline sits in the middle of the action."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "18|be published alongside >> Publication Scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive. The Secretary of State's own publication scheme shows who must publish."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "19|be included in the register of Rail Contracts >> Railways Act 1993",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Passive. The Secretary of State keeps the register."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "10|clause 2.2",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "11|limb (a)",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "13|limb (c)",
+   "external": true
+  }
+ ],
+ "consequences": [],
+ "end": "21|Yours sincerely"
+}

@@ -1,0 +1,5990 @@
+{
+ "format": "1.0",
+ "id": "uk-consultancy-terms",
+ "language": "en",
+ "title": "Standard terms and conditions for consultancy",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "consultancy",
+ "split": "test",
+ "group": "hmg-consultancy",
+ "publisher": "Home Office",
+ "page": "https://www.gov.uk/government/publications/standard-terms-and-conditions-for-consultancy",
+ "url": "https://assets.publishing.service.gov.uk/media/5a796f49ed915d0422068643/standard-terms-consultancy.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "4f892eddb8e00533819ddfeeb55c2e487550d4b61eff0772b5312bdfc52a3ead",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 216,
+    "end": 1555,
+    "quote": "1. DEFINITIONS\n\n“Authority” means the Secretary of State for the Home Department and where the context permits, reference to the Authority in these Terms and Conditions shall include reference to an employee of the Authority.\n\n“Fees” means the price or rate for the Project given in the Purchase Order.\n\n“Key Personnel” means any person named on the Purchase Order as key personnel or any person who the Authority notifies the Consultant is to be regarded as a key personnel during the course of the Project.\n\n“Premises” means any land or building where the Project is to be carried out.\n\n“Project” means the consultancy services described in the Purchase Order and any associated documentation.\n\n“Order Number” means the unique number that appears on the Purchase Order.\n\n“Parties” means the Authority and the Consultant.\n\n“Purchase Order” means an order for consultancy services served by the Authority on the Consultant which includes a description of the Project, the Fees payable and any terms applying to the Project which are additional to these Terms and Conditions.\n\n“Consultant” means the person, firm or company whose name appears as the addressee in the Purchase Order.\n\n“Terms and Conditions” means these terms and conditions for the supply of consultancy services.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GENERAL",
+   "at": {
+    "start": 1557,
+    "end": 2367,
+    "quote": "2. GENERAL\n\n2.1 These Terms and Conditions together with the relevant Purchase Order and any other document, plan or specification referred to in the Purchase Order constitute the contract between the Parties for the Project (“the Contract”).\n\n2.2 In the event of any conflict between a clause in these Terms and Conditions and a term of the Purchase Order, the term of the Purchase Order shall prevail.\n\n2.3 The Contract constitutes the entire agreement between the Parties relating to the Project and replaces all previous negotiations, agreements, understandings and representations whether oral or in writing. However nothing in the Contract shall limit or exclude any liability for fraud.\n\n2.4 Nothing in this Contract shall have the effect of making the Consultant a servant or employee of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 1569,
+    "end": 1799,
+    "quote": "2.1 These Terms and Conditions together with the relevant Purchase Order and any other document, plan or specification referred to in the Purchase Order constitute the contract between the Parties for the Project (“the Contract”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 1801,
+    "end": 1960,
+    "quote": "2.2 In the event of any conflict between a clause in these Terms and Conditions and a term of the Purchase Order, the term of the Purchase Order shall prevail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 1962,
+    "end": 2250,
+    "quote": "2.3 The Contract constitutes the entire agreement between the Parties relating to the Project and replaces all previous negotiations, agreements, understandings and representations whether oral or in writing. However nothing in the Contract shall limit or exclude any liability for fraud."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 2252,
+    "end": 2367,
+    "quote": "2.4 Nothing in this Contract shall have the effect of making the Consultant a servant or employee of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "THE PROJECT",
+   "at": {
+    "start": 2369,
+    "end": 2900,
+    "quote": "3. THE PROJECT\n\n3.1 The Consultant shall carry out and complete the Project:\n\na). in accordance with the Purchase Order;\n\nb). with reasonable skill, care and diligence;\n\nc). to the reasonable satisfaction of the Authority\n\nd) (where applicable) using staff or agents with appropriate skills and qualifications.\n\n3.2 The Consultant shall not place or cause to be placed any orders with third parties or otherwise incur any liabilities to third parties in the name of the Authority without the prior written consent of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 2385,
+    "end": 2679,
+    "quote": "3.1 The Consultant shall carry out and complete the Project:\n\na). in accordance with the Purchase Order;\n\nb). with reasonable skill, care and diligence;\n\nc). to the reasonable satisfaction of the Authority\n\nd) (where applicable) using staff or agents with appropriate skills and qualifications."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1(a)",
+   "label": "3.1(a)",
+   "parent": "c3.1",
+   "at": {
+    "start": 2447,
+    "end": 2489,
+    "quote": "a). in accordance with the Purchase Order;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1(b)",
+   "label": "3.1(b)",
+   "parent": "c3.1",
+   "at": {
+    "start": 2491,
+    "end": 2537,
+    "quote": "b). with reasonable skill, care and diligence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1(c)",
+   "label": "3.1(c)",
+   "parent": "c3.1",
+   "at": {
+    "start": 2539,
+    "end": 2590,
+    "quote": "c). to the reasonable satisfaction of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1(d)",
+   "label": "3.1(d)",
+   "parent": "c3.1",
+   "at": {
+    "start": 2592,
+    "end": 2679,
+    "quote": "d) (where applicable) using staff or agents with appropriate skills and qualifications."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 2681,
+    "end": 2900,
+    "quote": "3.2 The Consultant shall not place or cause to be placed any orders with third parties or otherwise incur any liabilities to third parties in the name of the Authority without the prior written consent of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "TIME OF PERFORMANCE",
+   "at": {
+    "start": 2902,
+    "end": 3894,
+    "quote": "4. TIME OF PERFORMANCE\n\n4.1 The Consultant shall carry out the Project by the date or in accordance with the timescales set out in the Purchase Order or in accordance with any timescales reasonably notified to the Consultant by the Authority.\n\n4.2 The Consultant shall submit such detailed programmes of work and progress reports as the Authority may from time to time require.\n\n4.3 The Consultant shall notify the Authority immediately if it becomes aware of any event that it believes is likely to delay or impede the Project.\n\n4.4 In the event that the Consultant fails to meet a date or dates set out in the Purchase Order or comply with the timescales contained in the Purchase Order it shall, on the request of the Authority, and without prejudice to the Authority’s other rights and remedies, arrange to provide all such additional resources as are necessary to fulfil its obligations at no additional cost to the Authority.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 2926,
+    "end": 3144,
+    "quote": "4.1 The Consultant shall carry out the Project by the date or in accordance with the timescales set out in the Purchase Order or in accordance with any timescales reasonably notified to the Consultant by the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 3146,
+    "end": 3279,
+    "quote": "4.2 The Consultant shall submit such detailed programmes of work and progress reports as the Authority may from time to time require."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 3281,
+    "end": 3430,
+    "quote": "4.3 The Consultant shall notify the Authority immediately if it becomes aware of any event that it believes is likely to delay or impede the Project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 3432,
+    "end": 3894,
+    "quote": "4.4 In the event that the Consultant fails to meet a date or dates set out in the Purchase Order or comply with the timescales contained in the Purchase Order it shall, on the request of the Authority, and without prejudice to the Authority’s other rights and remedies, arrange to provide all such additional resources as are necessary to fulfil its obligations at no additional cost to the Authority.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "REJECTION OF PROJECT",
+   "at": {
+    "start": 3896,
+    "end": 4921,
+    "quote": "5. REJECTION OF PROJECT\n\n5.1 The Authority may at any time reject anything delivered or provided as part of the Project which, in the reasonable view of the Authority, does not comply with the Contract in any material way.\n\n5.2 If the Authority rejects all or part of the Project under Condition 5.1 above, it shall serve a notice on the Consultant stating the reasons for such rejection.\n\n5.3 Following receipt of a notice of rejection of the Services, the Consultant shall have 5 (five) working days (or such other period as the Parties may agree in writing) during which the Consultant shall correct the faults which caused the notice of rejection to be issued.\n\n5.4 Without prejudice to the Authority’s other rights under this Contract, if the Consultant fails to correct the faults which caused the notice of rejection to be issued to the reasonable satisfaction of the Authority within 5 (five) working days (or such longer period as the Parties have agreed), the Authority shall be entitled to terminate this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 3921,
+    "end": 4118,
+    "quote": "5.1 The Authority may at any time reject anything delivered or provided as part of the Project which, in the reasonable view of the Authority, does not comply with the Contract in any material way."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 4120,
+    "end": 4284,
+    "quote": "5.2 If the Authority rejects all or part of the Project under Condition 5.1 above, it shall serve a notice on the Consultant stating the reasons for such rejection."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 4286,
+    "end": 4560,
+    "quote": "5.3 Following receipt of a notice of rejection of the Services, the Consultant shall have 5 (five) working days (or such other period as the Parties may agree in writing) during which the Consultant shall correct the faults which caused the notice of rejection to be issued."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": {
+    "start": 4562,
+    "end": 4921,
+    "quote": "5.4 Without prejudice to the Authority’s other rights under this Contract, if the Consultant fails to correct the faults which caused the notice of rejection to be issued to the reasonable satisfaction of the Authority within 5 (five) working days (or such longer period as the Parties have agreed), the Authority shall be entitled to terminate this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "CONSULTANT’S PERSONNEL AND SECURITY",
+   "at": {
+    "start": 4923,
+    "end": 6853,
+    "quote": "6. CONSULTANT’S PERSONNEL AND SECURITY\n\n6.1. The Consultant shall make Key Personnel available for the purposes of the Project and shall not make any changes in the Key Personnel without the prior written approval of the Authority.\n\n6.2 If and when requested by the Authority, the Consultant shall provide the Authority with a list of the names and addresses of any persons being used in the Project or any part of it specifying in each case the capacities in which they are involved and giving such other particulars, evidence of identity and other supporting evidence as the Authority may reasonably require.\n\n6.3 The Consultant shall comply with any notice reasonably given by the Authority stating that a person named in the notice is not to be involved any further in the provision of the Project. The Consultant shall bear the cost of complying with such a notice.\n\n6.4 Where the Project is being carried out at Premises owned or occupied by the Authority:\n\na). the Consultant shall comply and shall ensure that its staff, sub- contractors and agents comply with any rules or regulations applied by the Authority in relation to security at its premises;\n\nb) if the Authority gives the Consultant notice that any person is not to be admitted to or is to be removed from its land or premises or is not to become involved in or is to be removed from involvement in the Project, the Consultant shall take all reasonable steps to comply with such notice and shall bear the cost of any such notice. The Consultant shall ensure that any person who is removed is replaced by someone of equivalent qualifications and experience.\n\n6.5 If the Consultant employs anyone for the purposes of providing the Project, the Consultant shall not unlawfully discriminate within the meaning and scope of the provisions of any act of Parliament relating to discrimination in employment.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 4963,
+    "end": 5154,
+    "quote": "6.1. The Consultant shall make Key Personnel available for the purposes of the Project and shall not make any changes in the Key Personnel without the prior written approval of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 5156,
+    "end": 5533,
+    "quote": "6.2 If and when requested by the Authority, the Consultant shall provide the Authority with a list of the names and addresses of any persons being used in the Project or any part of it specifying in each case the capacities in which they are involved and giving such other particulars, evidence of identity and other supporting evidence as the Authority may reasonably require."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 5535,
+    "end": 5793,
+    "quote": "6.3 The Consultant shall comply with any notice reasonably given by the Authority stating that a person named in the notice is not to be involved any further in the provision of the Project. The Consultant shall bear the cost of complying with such a notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": {
+    "start": 5795,
+    "end": 6548,
+    "quote": "6.4 Where the Project is being carried out at Premises owned or occupied by the Authority:\n\na). the Consultant shall comply and shall ensure that its staff, sub- contractors and agents comply with any rules or regulations applied by the Authority in relation to security at its premises;\n\nb) if the Authority gives the Consultant notice that any person is not to be admitted to or is to be removed from its land or premises or is not to become involved in or is to be removed from involvement in the Project, the Consultant shall take all reasonable steps to comply with such notice and shall bear the cost of any such notice. The Consultant shall ensure that any person who is removed is replaced by someone of equivalent qualifications and experience."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(a)",
+   "label": "6.4(a)",
+   "parent": "c6.4",
+   "at": {
+    "start": 5887,
+    "end": 6082,
+    "quote": "a). the Consultant shall comply and shall ensure that its staff, sub- contractors and agents comply with any rules or regulations applied by the Authority in relation to security at its premises;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(b)",
+   "label": "6.4(b)",
+   "parent": "c6.4",
+   "at": {
+    "start": 6084,
+    "end": 6548,
+    "quote": "b) if the Authority gives the Consultant notice that any person is not to be admitted to or is to be removed from its land or premises or is not to become involved in or is to be removed from involvement in the Project, the Consultant shall take all reasonable steps to comply with such notice and shall bear the cost of any such notice. The Consultant shall ensure that any person who is removed is replaced by someone of equivalent qualifications and experience."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "parent": "c6",
+   "at": {
+    "start": 6550,
+    "end": 6853,
+    "quote": "6.5 If the Consultant employs anyone for the purposes of providing the Project, the Consultant shall not unlawfully discriminate within the meaning and scope of the provisions of any act of Parliament relating to discrimination in employment.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "PAYMENT",
+   "at": {
+    "start": 6855,
+    "end": 8461,
+    "quote": "7. PAYMENT\n\n7.1 In consideration of the carrying out of the Project by the Consultant the Authority shall pay the Consultant the Fees.\n\n7.2 The Consultant shall submit an invoice for the Project to the Authority’s address for invoices given in the Purchase Order. The invoice shall contain the Order Number, a description of the part of the Project to which it refers and the applicable Fees.\n\n7.3 The Consultant shall be entitled to be reimbursed its reasonable expenses actually and reasonably incurred in connection with the Project subject to production of such receipts and documentation as the Authority reasonable requires. Expenses shall be reimbursable at the standard civil service rates which the Authority shall provide on request.\n\n7.4 The Authority shall pay the Consultant within 30 days of receipt and agreement of invoices, submitted monthly in arrears, for work completed to the satisfaction of the Authority.\n\n7.5 In addition to the Price, the Authority shall pay the Consultant a sum equivalent to any Value Added Tax chargeable in respect of the Project. Value Added Tax shall be shown as a separate item on the Consultant’s invoice.\n\n7.6 The Consultant shall be entirely responsible for the payment of all and any income tax, national insurance contributions and any similar liabilities on any Fees earned under this Contract.\n\n7.7 The Contractor shall implement any legislative requirement to account for goods and services in Euro instead of or as well as Sterling at no cost to the Authority. The Authority shall provide all reasonable assistance to facilitate any such requirement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 6867,
+    "end": 6989,
+    "quote": "7.1 In consideration of the carrying out of the Project by the Consultant the Authority shall pay the Consultant the Fees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 6991,
+    "end": 7247,
+    "quote": "7.2 The Consultant shall submit an invoice for the Project to the Authority’s address for invoices given in the Purchase Order. The invoice shall contain the Order Number, a description of the part of the Project to which it refers and the applicable Fees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": {
+    "start": 7249,
+    "end": 7598,
+    "quote": "7.3 The Consultant shall be entitled to be reimbursed its reasonable expenses actually and reasonably incurred in connection with the Project subject to production of such receipts and documentation as the Authority reasonable requires. Expenses shall be reimbursable at the standard civil service rates which the Authority shall provide on request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "parent": "c7",
+   "at": {
+    "start": 7600,
+    "end": 7782,
+    "quote": "7.4 The Authority shall pay the Consultant within 30 days of receipt and agreement of invoices, submitted monthly in arrears, for work completed to the satisfaction of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "parent": "c7",
+   "at": {
+    "start": 7784,
+    "end": 8009,
+    "quote": "7.5 In addition to the Price, the Authority shall pay the Consultant a sum equivalent to any Value Added Tax chargeable in respect of the Project. Value Added Tax shall be shown as a separate item on the Consultant’s invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "parent": "c7",
+   "at": {
+    "start": 8011,
+    "end": 8203,
+    "quote": "7.6 The Consultant shall be entirely responsible for the payment of all and any income tax, national insurance contributions and any similar liabilities on any Fees earned under this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "parent": "c7",
+   "at": {
+    "start": 8205,
+    "end": 8461,
+    "quote": "7.7 The Contractor shall implement any legislative requirement to account for goods and services in Euro instead of or as well as Sterling at no cost to the Authority. The Authority shall provide all reasonable assistance to facilitate any such requirement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "RECOVERY OF SUMS DUE",
+   "at": {
+    "start": 8463,
+    "end": 8741,
+    "quote": "8. RECOVERY OF SUMS DUE\n\n8.1 If any sum is recoverable from or payable by the Consultant under the Contract, that sum may be deducted from any sum then due or which at a later date becomes due to the Consultant under the Contract or under any other agreement with the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 8488,
+    "end": 8741,
+    "quote": "8.1 If any sum is recoverable from or payable by the Consultant under the Contract, that sum may be deducted from any sum then due or which at a later date becomes due to the Consultant under the Contract or under any other agreement with the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "AUDIT",
+   "at": {
+    "start": 8743,
+    "end": 9343,
+    "quote": "9. AUDIT\n\n9.1 The Consultant shall keep and maintain until two years after the Contract has been completed records to the satisfaction of the Authority of all costs and expenditures connected with the Project which are reimbursable by the Authority. This shall include records of the hours worked and costs incurred by the Consultant and the costs of any employees of the Consultant paid for by the Authority. The Consultant shall on request afford the Authority or any person reasonably specified by the Authority access to those records.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 8753,
+    "end": 9343,
+    "quote": "9.1 The Consultant shall keep and maintain until two years after the Contract has been completed records to the satisfaction of the Authority of all costs and expenditures connected with the Project which are reimbursable by the Authority. This shall include records of the hours worked and costs incurred by the Consultant and the costs of any employees of the Consultant paid for by the Authority. The Consultant shall on request afford the Authority or any person reasonably specified by the Authority access to those records.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "INTELLECTUAL PROPERTY",
+   "at": {
+    "start": 9345,
+    "end": 10183,
+    "quote": "10. INTELLECTUAL PROPERTY\n\n10.1 The intellectual property rights (including the copyright) in any reports, documentation or materials are hereby assigned to and shall vest in the Authority. This condition shall survive the termination of this Contract.\n\n10.2 Save where the Project uses documentation and materials supplied by the Authority, the Consultant warrants that none of the documentation and materials used or created as part of the Project shall infringe any patent, trade mark, registered design, copyright or other rights in industrial property of any third party.\n\n10.3 The Consultant shall indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and Authority basis) which the Authority may incur as a result of or in connection with any breach of clause 10.2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 9372,
+    "end": 9597,
+    "quote": "10.1 The intellectual property rights (including the copyright) in any reports, documentation or materials are hereby assigned to and shall vest in the Authority. This condition shall survive the termination of this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 9599,
+    "end": 9921,
+    "quote": "10.2 Save where the Project uses documentation and materials supplied by the Authority, the Consultant warrants that none of the documentation and materials used or created as part of the Project shall infringe any patent, trade mark, registered design, copyright or other rights in industrial property of any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": {
+    "start": 9923,
+    "end": 10183,
+    "quote": "10.3 The Consultant shall indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and Authority basis) which the Authority may incur as a result of or in connection with any breach of clause 10.2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "HEALTH AND SAFETY",
+   "at": {
+    "start": 10185,
+    "end": 10812,
+    "quote": "11. HEALTH AND SAFETY\n\n11.1 The Consultant shall notify the Authority of any health and safety hazards that may arise in connection with the performance of this Contract.\n\n11.2 Where the project is being carried out at Premises owned or occupied by the Authority, the Authority shall notify the Consultant of any health and safety hazards which may exist or arise at its premises and which may affect the Consultant. The Consultant shall draw these hazards to the attention of any of its employees, subcontractors or agents who may be affected by them and instruct such persons in connection with any necessary safety measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 10208,
+    "end": 10355,
+    "quote": "11.1 The Consultant shall notify the Authority of any health and safety hazards that may arise in connection with the performance of this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "parent": "c11",
+   "at": {
+    "start": 10357,
+    "end": 10812,
+    "quote": "11.2 Where the project is being carried out at Premises owned or occupied by the Authority, the Authority shall notify the Consultant of any health and safety hazards which may exist or arise at its premises and which may affect the Consultant. The Consultant shall draw these hazards to the attention of any of its employees, subcontractors or agents who may be affected by them and instruct such persons in connection with any necessary safety measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "CONFIDENTIALITY AND OFFICIAL SECRETS",
+   "at": {
+    "start": 10814,
+    "end": 11525,
+    "quote": "12. CONFIDENTIALITY AND OFFICIAL SECRETS\n\n12.1 The Consultant undertakes to comply and to procure that its employees comply with the provisions of the Official Secrets Acts 1911 to 1989.\n\n12.2 The Consultant undertakes to keep secret and not to disclose and to procure that its employees, sub-contractors and agents keep secret and do not disclose any information of a confidential nature which it has obtained by reason of this Contract. Nothing in this clause applies to information that is already in the public domain or the possession of the Consultant other than by reason of breach of this clause.\n\n12.3 The provisions of this Condition shall survive the termination of this Contract however that occurs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": {
+    "start": 10856,
+    "end": 11000,
+    "quote": "12.1 The Consultant undertakes to comply and to procure that its employees comply with the provisions of the Official Secrets Acts 1911 to 1989."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12",
+   "at": {
+    "start": 11002,
+    "end": 11418,
+    "quote": "12.2 The Consultant undertakes to keep secret and not to disclose and to procure that its employees, sub-contractors and agents keep secret and do not disclose any information of a confidential nature which it has obtained by reason of this Contract. Nothing in this clause applies to information that is already in the public domain or the possession of the Consultant other than by reason of breach of this clause."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.3",
+   "label": "12.3",
+   "parent": "c12",
+   "at": {
+    "start": 11420,
+    "end": 11525,
+    "quote": "12.3 The provisions of this Condition shall survive the termination of this Contract however that occurs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "CONFLICTS OF INTEREST",
+   "at": {
+    "start": 11527,
+    "end": 11997,
+    "quote": "13. CONFLICTS OF INTEREST\n\n13.1 The Consultant shall disclose to the Authority any actual or potential conflict of interest arising from the Project as soon as is reasonably practicable after becoming aware of the conflict.\n\n13.2 If the Parties are unable to resolve the conflict to the reasonable satisfaction of the Authority, the Authority shall be entitled to terminate the Contract with immediate effect.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": {
+    "start": 11554,
+    "end": 11750,
+    "quote": "13.1 The Consultant shall disclose to the Authority any actual or potential conflict of interest arising from the Project as soon as is reasonably practicable after becoming aware of the conflict."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "parent": "c13",
+   "at": {
+    "start": 11752,
+    "end": 11997,
+    "quote": "13.2 If the Parties are unable to resolve the conflict to the reasonable satisfaction of the Authority, the Authority shall be entitled to terminate the Contract with immediate effect.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "INDEMNITY AND INSURANCE",
+   "at": {
+    "start": 11999,
+    "end": 13458,
+    "quote": "14. INDEMNITY AND INSURANCE\n\n14.1 Without prejudice to any rights or remedies of the Authority the Consultant shall indemnify the Authority against all actions, demands, losses, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may suffer or incur as a result of or in connection with any damage to property or any injury (whether fatal or otherwise) to any person which may result directly or indirectly from any negligence or breach of this Contract by the Consultant.\n\n14.2 The Consultant (if an individual) warrants and represents that he is regarded by both the Inland Revenue and the Department of Works and Pensions as self-employed and accordingly shall indemnify the Authority against any tax, national insurance contributions or similar liability which may arise in relation to this Contract.\n\n14.3 The Consultant warrants that it has in place with a reputable insurance company a policy or policies of insurance relating to all matters that are the subject of indemnities and undertakings on the part of the Consultant contained in this Contract. In particular, unless the Authority agrees that such insurance is unnecessary the Consultant warrants that the work done in relation to the Project is covered by a policy of professional indemnity insurance. At the request of the Authority the Supplier shall produce the relevant policy of insurance together with evidence of payment of its latest premium."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": {
+    "start": 12028,
+    "end": 12514,
+    "quote": "14.1 Without prejudice to any rights or remedies of the Authority the Consultant shall indemnify the Authority against all actions, demands, losses, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may suffer or incur as a result of or in connection with any damage to property or any injury (whether fatal or otherwise) to any person which may result directly or indirectly from any negligence or breach of this Contract by the Consultant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "parent": "c14",
+   "at": {
+    "start": 12516,
+    "end": 12846,
+    "quote": "14.2 The Consultant (if an individual) warrants and represents that he is regarded by both the Inland Revenue and the Department of Works and Pensions as self-employed and accordingly shall indemnify the Authority against any tax, national insurance contributions or similar liability which may arise in relation to this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "parent": "c14",
+   "at": {
+    "start": 12848,
+    "end": 13458,
+    "quote": "14.3 The Consultant warrants that it has in place with a reputable insurance company a policy or policies of insurance relating to all matters that are the subject of indemnities and undertakings on the part of the Consultant contained in this Contract. In particular, unless the Authority agrees that such insurance is unnecessary the Consultant warrants that the work done in relation to the Project is covered by a policy of professional indemnity insurance. At the request of the Authority the Supplier shall produce the relevant policy of insurance together with evidence of payment of its latest premium."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "CHANGE CONTROL",
+   "at": {
+    "start": 13460,
+    "end": 14090,
+    "quote": "15. CHANGE CONTROL\n\n15.1 This Contract may not be varied or amended unless the variation or amendment is in writing and agreed by both the Authority and the Consultant.\n\n15.2 The price of any variation (if applicable) shall be the fair and reasonable price taking into account the market price available to the Authority for similar work or services.\n\n15.3 If any change is agreed to anything included on the Purchase Order the Authority reserves the right to issue a replacement Purchase Order. These terms and conditions shall apply to any replacement Purchase Order in the same way as they apply to the original Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "parent": "c15",
+   "at": {
+    "start": 13480,
+    "end": 13628,
+    "quote": "15.1 This Contract may not be varied or amended unless the variation or amendment is in writing and agreed by both the Authority and the Consultant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "parent": "c15",
+   "at": {
+    "start": 13630,
+    "end": 13810,
+    "quote": "15.2 The price of any variation (if applicable) shall be the fair and reasonable price taking into account the market price available to the Authority for similar work or services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.3",
+   "label": "15.3",
+   "parent": "c15",
+   "at": {
+    "start": 13812,
+    "end": 14090,
+    "quote": "15.3 If any change is agreed to anything included on the Purchase Order the Authority reserves the right to issue a replacement Purchase Order. These terms and conditions shall apply to any replacement Purchase Order in the same way as they apply to the original Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "ASSIGNMENT OR SUB-CONTRACTING",
+   "at": {
+    "start": 14092,
+    "end": 14670,
+    "quote": "16. ASSIGNMENT OR SUB-CONTRACTING\n\n16.1 The Consultant shall not assign or sub-contract any part of the Project without the written consent of the Authority.\n\n16.2 No sub-contracting of this Contract shall in any way relieve the Consultant of its obligations under the Contract.\n\n16.3 Where the Consultant enters a sub-contract for the purpose of performing this Contract it shall ensure that the sub-contract has a term requiring the Consultant to pay the sub-contractor within 30 days of receipt of a valid invoice.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "parent": "c16",
+   "at": {
+    "start": 14127,
+    "end": 14249,
+    "quote": "16.1 The Consultant shall not assign or sub-contract any part of the Project without the written consent of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.2",
+   "label": "16.2",
+   "parent": "c16",
+   "at": {
+    "start": 14251,
+    "end": 14370,
+    "quote": "16.2 No sub-contracting of this Contract shall in any way relieve the Consultant of its obligations under the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3",
+   "label": "16.3",
+   "parent": "c16",
+   "at": {
+    "start": 14372,
+    "end": 14670,
+    "quote": "16.3 Where the Consultant enters a sub-contract for the purpose of performing this Contract it shall ensure that the sub-contract has a term requiring the Consultant to pay the sub-contractor within 30 days of receipt of a valid invoice.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "RIGHTS OF THIRD PARTIES",
+   "at": {
+    "start": 14672,
+    "end": 14803,
+    "quote": "17. RIGHTS OF THIRD PARTIES\n\n17.1 This Contract shall not create any rights which are enforceable by anyone other than the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "parent": "c17",
+   "at": {
+    "start": 14701,
+    "end": 14803,
+    "quote": "17.1 This Contract shall not create any rights which are enforceable by anyone other than the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "TERMINATION",
+   "at": {
+    "start": 14805,
+    "end": 16914,
+    "quote": "18. TERMINATION\n\n18.1 The Consultant shall notify the Authority in writing immediately upon the occurrence of any of the following events:\n\na) (where the Consultant is an individual) if a petition is presented for the Consultant's bankruptcy or a criminal bankruptcy order is made against the Consultant, or the Consultant makes any composition or arrangement with or for the benefit of creditors, or makes any conveyance or assignment for the benefit of creditors, or if an administrator is appointed to manage his affairs;\n\nb) (where the Consultant is a firm; or a number of persons acting together in any capacity) if any event in (a) or (c) of this Condition occurs in respect of any partner in the firm or any of those persons or a petition is presented for the Consultant to be wound up as an unregistered company; or\n\nc) where the Consultant is a company, if the company passes a resolution for winding-up or the court makes an administration order or a winding-up order, or the company makes a composition or arrangement with its creditors, or an administrative receiver, receiver or manager is appointed by a creditor or by the court, or possession is taken of any of its property under the terms of a floating charge.\n\n18.2 The Authority shall be entitled to terminate this Contract by notice to the Consultant with immediate effect if:\n\na). any of the events described in Condition 18.1 occurs; or b). the Consultant has committed a material breach of this Contract which is not capable of remedy; or c). the Consultant has committed a material breach of this Contract which is capable of remedy but has failed to remedy such breach within thirty days of being required by the Authority in writing to do so; or d). (where the Consultant is an individual), if he shall die or be adjudged incapable of managing his affairs within the meaning of Part VII of the Mental Health Act 1983.\n\n18.3 The Authority shall be entitled to terminate this Contract at any time by giving to the Consultant not less than thirty days' notice to that effect.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.1",
+   "label": "18.1",
+   "parent": "c18",
+   "at": {
+    "start": 14822,
+    "end": 16032,
+    "quote": "18.1 The Consultant shall notify the Authority in writing immediately upon the occurrence of any of the following events:\n\na) (where the Consultant is an individual) if a petition is presented for the Consultant's bankruptcy or a criminal bankruptcy order is made against the Consultant, or the Consultant makes any composition or arrangement with or for the benefit of creditors, or makes any conveyance or assignment for the benefit of creditors, or if an administrator is appointed to manage his affairs;\n\nb) (where the Consultant is a firm; or a number of persons acting together in any capacity) if any event in (a) or (c) of this Condition occurs in respect of any partner in the firm or any of those persons or a petition is presented for the Consultant to be wound up as an unregistered company; or\n\nc) where the Consultant is a company, if the company passes a resolution for winding-up or the court makes an administration order or a winding-up order, or the company makes a composition or arrangement with its creditors, or an administrative receiver, receiver or manager is appointed by a creditor or by the court, or possession is taken of any of its property under the terms of a floating charge."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.1(a)",
+   "label": "18.1(a)",
+   "parent": "c18.1",
+   "at": {
+    "start": 14945,
+    "end": 15329,
+    "quote": "a) (where the Consultant is an individual) if a petition is presented for the Consultant's bankruptcy or a criminal bankruptcy order is made against the Consultant, or the Consultant makes any composition or arrangement with or for the benefit of creditors, or makes any conveyance or assignment for the benefit of creditors, or if an administrator is appointed to manage his affairs;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.1(b)",
+   "label": "18.1(b)",
+   "parent": "c18.1",
+   "at": {
+    "start": 15331,
+    "end": 15628,
+    "quote": "b) (where the Consultant is a firm; or a number of persons acting together in any capacity) if any event in (a) or (c) of this Condition occurs in respect of any partner in the firm or any of those persons or a petition is presented for the Consultant to be wound up as an unregistered company; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.1(c)",
+   "label": "18.1(c)",
+   "parent": "c18.1",
+   "at": {
+    "start": 15630,
+    "end": 16032,
+    "quote": "c) where the Consultant is a company, if the company passes a resolution for winding-up or the court makes an administration order or a winding-up order, or the company makes a composition or arrangement with its creditors, or an administrative receiver, receiver or manager is appointed by a creditor or by the court, or possession is taken of any of its property under the terms of a floating charge."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.2",
+   "label": "18.2",
+   "parent": "c18",
+   "at": {
+    "start": 16034,
+    "end": 16698,
+    "quote": "18.2 The Authority shall be entitled to terminate this Contract by notice to the Consultant with immediate effect if:\n\na). any of the events described in Condition 18.1 occurs; or b). the Consultant has committed a material breach of this Contract which is not capable of remedy; or c). the Consultant has committed a material breach of this Contract which is capable of remedy but has failed to remedy such breach within thirty days of being required by the Authority in writing to do so; or d). (where the Consultant is an individual), if he shall die or be adjudged incapable of managing his affairs within the meaning of Part VII of the Mental Health Act 1983."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.2(a)",
+   "label": "18.2(a)",
+   "parent": "c18.2",
+   "at": {
+    "start": 16153,
+    "end": 16213,
+    "quote": "a). any of the events described in Condition 18.1 occurs; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.2(b)",
+   "label": "18.2(b)",
+   "parent": "c18.2",
+   "at": {
+    "start": 16214,
+    "end": 16316,
+    "quote": "b). the Consultant has committed a material breach of this Contract which is not capable of remedy; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.2(c)",
+   "label": "18.2(c)",
+   "parent": "c18.2",
+   "at": {
+    "start": 16317,
+    "end": 16526,
+    "quote": "c). the Consultant has committed a material breach of this Contract which is capable of remedy but has failed to remedy such breach within thirty days of being required by the Authority in writing to do so; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.2(d)",
+   "label": "18.2(d)",
+   "parent": "c18.2",
+   "at": {
+    "start": 16527,
+    "end": 16698,
+    "quote": "d). (where the Consultant is an individual), if he shall die or be adjudged incapable of managing his affairs within the meaning of Part VII of the Mental Health Act 1983."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.3",
+   "label": "18.3",
+   "parent": "c18",
+   "at": {
+    "start": 16700,
+    "end": 16914,
+    "quote": "18.3 The Authority shall be entitled to terminate this Contract at any time by giving to the Consultant not less than thirty days' notice to that effect.\n\nTerms and Conditions for the Supply of Consultancy Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "NOTICES",
+   "at": {
+    "start": 16916,
+    "end": 17689,
+    "quote": "19. NOTICES\n\n19.1 Any notice or other communication given under or pursuant to this Contract must be given in writing and must be delivered in person or sent by post. Communications must be sent to the address for communications given in the Purchase Order (which may be altered at any time by the altering Party giving the other Party 15 days notice of a changed address). ). Communications to the Authority must be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices.\n\n19.2 A notice or communication shall be deemed to have been received 2 working days after posting in the case of first class delivery and 4 working days after posting in the case of second class delivery unless the receiving party proves otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19.1",
+   "label": "19.1",
+   "parent": "c19",
+   "at": {
+    "start": 16929,
+    "end": 17439,
+    "quote": "19.1 Any notice or other communication given under or pursuant to this Contract must be given in writing and must be delivered in person or sent by post. Communications must be sent to the address for communications given in the Purchase Order (which may be altered at any time by the altering Party giving the other Party 15 days notice of a changed address). ). Communications to the Authority must be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19.2",
+   "label": "19.2",
+   "parent": "c19",
+   "at": {
+    "start": 17441,
+    "end": 17689,
+    "quote": "19.2 A notice or communication shall be deemed to have been received 2 working days after posting in the case of first class delivery and 4 working days after posting in the case of second class delivery unless the receiving party proves otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "DISPUTES AND MEDIATION",
+   "at": {
+    "start": 17691,
+    "end": 18578,
+    "quote": "20. DISPUTES AND MEDIATION\n\n20.1 Before resorting to litigation, the Parties shall attempt in good faith to negotiate a settlement to any dispute between them arising out of or in connection with this Contract.\n\n20.2 If the Parties are unable to resolve the dispute, either party may, at any time, refer the dispute to mediation by a neutral advisor or mediator (“the Mediator”).\n\n20.3 If the Parties are unable to agree on a Mediator within 7 days of the request by one party to refer the dispute to mediation, they shall apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator.\n\n20.4 The Parties shall seek to agree directions for how the mediation is conducted and, failing agreement, they shall seek directions from the Mediator.\n\n20.5 If the Parties reach agreement on the resolution of their dispute the agreement shall be reduced to writing and shall be binding."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.1",
+   "label": "20.1",
+   "parent": "c20",
+   "at": {
+    "start": 17719,
+    "end": 17901,
+    "quote": "20.1 Before resorting to litigation, the Parties shall attempt in good faith to negotiate a settlement to any dispute between them arising out of or in connection with this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.2",
+   "label": "20.2",
+   "parent": "c20",
+   "at": {
+    "start": 17903,
+    "end": 18070,
+    "quote": "20.2 If the Parties are unable to resolve the dispute, either party may, at any time, refer the dispute to mediation by a neutral advisor or mediator (“the Mediator”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.3",
+   "label": "20.3",
+   "parent": "c20",
+   "at": {
+    "start": 18072,
+    "end": 18288,
+    "quote": "20.3 If the Parties are unable to agree on a Mediator within 7 days of the request by one party to refer the dispute to mediation, they shall apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.4",
+   "label": "20.4",
+   "parent": "c20",
+   "at": {
+    "start": 18290,
+    "end": 18442,
+    "quote": "20.4 The Parties shall seek to agree directions for how the mediation is conducted and, failing agreement, they shall seek directions from the Mediator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.5",
+   "label": "20.5",
+   "parent": "c20",
+   "at": {
+    "start": 18444,
+    "end": 18578,
+    "quote": "20.5 If the Parties reach agreement on the resolution of their dispute the agreement shall be reduced to writing and shall be binding."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "GOVERNING LAW",
+   "at": {
+    "start": 18580,
+    "end": 18834,
+    "quote": "21. GOVERNING LAW\n\n21.1 Unless the Purchase Order specifies otherwise, this Contract shall be governed by and construed in accordance with the law of England and Wales and shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1",
+   "label": "21.1",
+   "parent": "c21",
+   "at": {
+    "start": 18599,
+    "end": 18834,
+    "quote": "21.1 Unless the Purchase Order specifies otherwise, this Contract shall be governed by and construed in accordance with the law of England and Wales and shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for the Home Department",
+   "kind": "public_body",
+   "role": "Authority",
+   "aliases": [
+    "Authority"
+   ],
+   "at": {
+    "start": 254,
+    "end": 296,
+    "quote": "Secretary of State for the Home Department"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 233,
+     "end": 242,
+     "quote": "Authority"
+    },
+    {
+     "start": 254,
+     "end": 296,
+     "quote": "Secretary of State for the Home Department"
+    },
+    {
+     "start": 345,
+     "end": 354,
+     "quote": "Authority"
+    },
+    {
+     "start": 431,
+     "end": 440,
+     "quote": "Authority"
+    },
+    {
+     "start": 620,
+     "end": 629,
+     "quote": "Authority"
+    },
+    {
+     "start": 1009,
+     "end": 1018,
+     "quote": "Authority"
+    },
+    {
+     "start": 1111,
+     "end": 1120,
+     "quote": "Authority"
+    },
+    {
+     "start": 2357,
+     "end": 2366,
+     "quote": "Authority"
+    },
+    {
+     "start": 2581,
+     "end": 2590,
+     "quote": "Authority"
+    },
+    {
+     "start": 2839,
+     "end": 2848,
+     "quote": "Authority"
+    },
+    {
+     "start": 2890,
+     "end": 2899,
+     "quote": "Authority"
+    },
+    {
+     "start": 3134,
+     "end": 3143,
+     "quote": "Authority"
+    },
+    {
+     "start": 3239,
+     "end": 3248,
+     "quote": "Authority"
+    },
+    {
+     "start": 3317,
+     "end": 3326,
+     "quote": "Authority"
+    },
+    {
+     "start": 3623,
+     "end": 3632,
+     "quote": "Authority"
+    },
+    {
+     "start": 3663,
+     "end": 3672,
+     "quote": "Authority"
+    },
+    {
+     "start": 3823,
+     "end": 3832,
+     "quote": "Authority"
+    },
+    {
+     "start": 3929,
+     "end": 3938,
+     "quote": "Authority"
+    },
+    {
+     "start": 4053,
+     "end": 4062,
+     "quote": "Authority"
+    },
+    {
+     "start": 4131,
+     "end": 4140,
+     "quote": "Authority"
+    },
+    {
+     "start": 4591,
+     "end": 4600,
+     "quote": "Authority"
+    },
+    {
+     "start": 4771,
+     "end": 4780,
+     "quote": "Authority"
+    },
+    {
+     "start": 4866,
+     "end": 4875,
+     "quote": "Authority"
+    },
+    {
+     "start": 5144,
+     "end": 5153,
+     "quote": "Authority"
+    },
+    {
+     "start": 5189,
+     "end": 5198,
+     "quote": "Authority"
+    },
+    {
+     "start": 5233,
+     "end": 5242,
+     "quote": "Authority"
+    },
+    {
+     "start": 5500,
+     "end": 5509,
+     "quote": "Authority"
+    },
+    {
+     "start": 5607,
+     "end": 5616,
+     "quote": "Authority"
+    },
+    {
+     "start": 5875,
+     "end": 5884,
+     "quote": "Authority"
+    },
+    {
+     "start": 6032,
+     "end": 6041,
+     "quote": "Authority"
+    },
+    {
+     "start": 6094,
+     "end": 6103,
+     "quote": "Authority"
+    },
+    {
+     "start": 6945,
+     "end": 6954,
+     "quote": "Authority"
+    },
+    {
+     "start": 7057,
+     "end": 7066,
+     "quote": "Authority"
+    },
+    {
+     "start": 7455,
+     "end": 7464,
+     "quote": "Authority"
+    },
+    {
+     "start": 7563,
+     "end": 7572,
+     "quote": "Authority"
+    },
+    {
+     "start": 7608,
+     "end": 7617,
+     "quote": "Authority"
+    },
+    {
+     "start": 7772,
+     "end": 7781,
+     "quote": "Authority"
+    },
+    {
+     "start": 7818,
+     "end": 7827,
+     "quote": "Authority"
+    },
+    {
+     "start": 8362,
+     "end": 8371,
+     "quote": "Authority"
+    },
+    {
+     "start": 8377,
+     "end": 8386,
+     "quote": "Authority"
+    },
+    {
+     "start": 8731,
+     "end": 8740,
+     "quote": "Authority"
+    },
+    {
+     "start": 8885,
+     "end": 8894,
+     "quote": "Authority"
+    },
+    {
+     "start": 8982,
+     "end": 8991,
+     "quote": "Authority"
+    },
+    {
+     "start": 9142,
+     "end": 9151,
+     "quote": "Authority"
+    },
+    {
+     "start": 9196,
+     "end": 9205,
+     "quote": "Authority"
+    },
+    {
+     "start": 9248,
+     "end": 9257,
+     "quote": "Authority"
+    },
+    {
+     "start": 9524,
+     "end": 9533,
+     "quote": "Authority"
+    },
+    {
+     "start": 9676,
+     "end": 9685,
+     "quote": "Authority"
+    },
+    {
+     "start": 9963,
+     "end": 9972,
+     "quote": "Authority"
+    },
+    {
+     "start": 10073,
+     "end": 10082,
+     "quote": "Authority"
+    },
+    {
+     "start": 10100,
+     "end": 10109,
+     "quote": "Authority"
+    },
+    {
+     "start": 10245,
+     "end": 10254,
+     "quote": "Authority"
+    },
+    {
+     "start": 10438,
+     "end": 10447,
+     "quote": "Authority"
+    },
+    {
+     "start": 10453,
+     "end": 10462,
+     "quote": "Authority"
+    },
+    {
+     "start": 11596,
+     "end": 11605,
+     "quote": "Authority"
+    },
+    {
+     "start": 11845,
+     "end": 11854,
+     "quote": "Authority"
+    },
+    {
+     "start": 11860,
+     "end": 11869,
+     "quote": "Authority"
+    },
+    {
+     "start": 12084,
+     "end": 12093,
+     "quote": "Authority"
+    },
+    {
+     "start": 12129,
+     "end": 12138,
+     "quote": "Authority"
+    },
+    {
+     "start": 12262,
+     "end": 12271,
+     "quote": "Authority"
+    },
+    {
+     "start": 12720,
+     "end": 12729,
+     "quote": "Authority"
+    },
+    {
+     "start": 13128,
+     "end": 13137,
+     "quote": "Authority"
+    },
+    {
+     "start": 13332,
+     "end": 13341,
+     "quote": "Authority"
+    },
+    {
+     "start": 13599,
+     "end": 13608,
+     "quote": "Authority"
+    },
+    {
+     "start": 13771,
+     "end": 13780,
+     "quote": "Authority"
+    },
+    {
+     "start": 13888,
+     "end": 13897,
+     "quote": "Authority"
+    },
+    {
+     "start": 14239,
+     "end": 14248,
+     "quote": "Authority"
+    },
+    {
+     "start": 14859,
+     "end": 14868,
+     "quote": "Authority"
+    },
+    {
+     "start": 16043,
+     "end": 16052,
+     "quote": "Authority"
+    },
+    {
+     "start": 16493,
+     "end": 16502,
+     "quote": "Authority"
+    },
+    {
+     "start": 16709,
+     "end": 16718,
+     "quote": "Authority"
+    },
+    {
+     "start": 17315,
+     "end": 17324,
+     "quote": "Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Consultant",
+   "kind": "company",
+   "role": "Consultant",
+   "aliases": [
+    "CONSULTANT",
+    "Contractor",
+    "Supplier"
+   ],
+   "at": {
+    "start": 1293,
+    "end": 1303,
+    "quote": "Consultant"
+   },
+   "note": "Template: name comes from the Purchase Order, and may be a person or firm. 'Contractor' (7.7) and 'Supplier' (14.3) are slips for the Consultant.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 643,
+     "end": 653,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1027,
+     "end": 1037,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1128,
+     "end": 1138,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1293,
+     "end": 1303,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2317,
+     "end": 2327,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2393,
+     "end": 2403,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2689,
+     "end": 2699,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2934,
+     "end": 2944,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3116,
+     "end": 3126,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3154,
+     "end": 3164,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3289,
+     "end": 3299,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3458,
+     "end": 3468,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4234,
+     "end": 4244,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4354,
+     "end": 4364,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4474,
+     "end": 4484,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4644,
+     "end": 4654,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4926,
+     "end": 4936,
+     "quote": "CONSULTANT"
+    },
+    {
+     "start": 4972,
+     "end": 4982,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5204,
+     "end": 5214,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5543,
+     "end": 5553,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5730,
+     "end": 5740,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5895,
+     "end": 5905,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6114,
+     "end": 6124,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6308,
+     "end": 6318,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6426,
+     "end": 6436,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6561,
+     "end": 6571,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6634,
+     "end": 6644,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6930,
+     "end": 6940,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6969,
+     "end": 6979,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6999,
+     "end": 7009,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7257,
+     "end": 7267,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7632,
+     "end": 7642,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7842,
+     "end": 7852,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7988,
+     "end": 7998,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8019,
+     "end": 8029,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8213,
+     "end": 8223,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8541,
+     "end": 8551,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8663,
+     "end": 8673,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8761,
+     "end": 8771,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9066,
+     "end": 9076,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9115,
+     "end": 9125,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9157,
+     "end": 9167,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9691,
+     "end": 9701,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9932,
+     "end": 9942,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10217,
+     "end": 10227,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10480,
+     "end": 10490,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10590,
+     "end": 10600,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10606,
+     "end": 10616,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10865,
+     "end": 10875,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11011,
+     "end": 11021,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11361,
+     "end": 11371,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11563,
+     "end": 11573,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12098,
+     "end": 12108,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12503,
+     "end": 12513,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12525,
+     "end": 12535,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12857,
+     "end": 12867,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13063,
+     "end": 13073,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13184,
+     "end": 13194,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13346,
+     "end": 13354,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13617,
+     "end": 13627,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14136,
+     "end": 14146,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14321,
+     "end": 14331,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14387,
+     "end": 14397,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14527,
+     "end": 14537,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14831,
+     "end": 14841,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14959,
+     "end": 14969,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15023,
+     "end": 15033,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15098,
+     "end": 15108,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15117,
+     "end": 15127,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15345,
+     "end": 15355,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15572,
+     "end": 15582,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15643,
+     "end": 15653,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16115,
+     "end": 16125,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16222,
+     "end": 16232,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16325,
+     "end": 16335,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16542,
+     "end": 16552,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16793,
+     "end": 16803,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 233,
+    "end": 242,
+    "quote": "Authority"
+   },
+   "meaning": {
+    "start": 254,
+    "end": 296,
+    "quote": "Secretary of State for the Home Department"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 233,
+     "end": 242,
+     "quote": "Authority"
+    },
+    {
+     "start": 345,
+     "end": 354,
+     "quote": "Authority"
+    },
+    {
+     "start": 431,
+     "end": 440,
+     "quote": "Authority"
+    },
+    {
+     "start": 620,
+     "end": 629,
+     "quote": "Authority"
+    },
+    {
+     "start": 1009,
+     "end": 1018,
+     "quote": "Authority"
+    },
+    {
+     "start": 1111,
+     "end": 1120,
+     "quote": "Authority"
+    },
+    {
+     "start": 2357,
+     "end": 2366,
+     "quote": "Authority"
+    },
+    {
+     "start": 2581,
+     "end": 2590,
+     "quote": "Authority"
+    },
+    {
+     "start": 2839,
+     "end": 2848,
+     "quote": "Authority"
+    },
+    {
+     "start": 2890,
+     "end": 2899,
+     "quote": "Authority"
+    },
+    {
+     "start": 3134,
+     "end": 3143,
+     "quote": "Authority"
+    },
+    {
+     "start": 3239,
+     "end": 3248,
+     "quote": "Authority"
+    },
+    {
+     "start": 3317,
+     "end": 3326,
+     "quote": "Authority"
+    },
+    {
+     "start": 3623,
+     "end": 3632,
+     "quote": "Authority"
+    },
+    {
+     "start": 3663,
+     "end": 3672,
+     "quote": "Authority"
+    },
+    {
+     "start": 3823,
+     "end": 3832,
+     "quote": "Authority"
+    },
+    {
+     "start": 3929,
+     "end": 3938,
+     "quote": "Authority"
+    },
+    {
+     "start": 4053,
+     "end": 4062,
+     "quote": "Authority"
+    },
+    {
+     "start": 4131,
+     "end": 4140,
+     "quote": "Authority"
+    },
+    {
+     "start": 4591,
+     "end": 4600,
+     "quote": "Authority"
+    },
+    {
+     "start": 4771,
+     "end": 4780,
+     "quote": "Authority"
+    },
+    {
+     "start": 4866,
+     "end": 4875,
+     "quote": "Authority"
+    },
+    {
+     "start": 5144,
+     "end": 5153,
+     "quote": "Authority"
+    },
+    {
+     "start": 5189,
+     "end": 5198,
+     "quote": "Authority"
+    },
+    {
+     "start": 5233,
+     "end": 5242,
+     "quote": "Authority"
+    },
+    {
+     "start": 5500,
+     "end": 5509,
+     "quote": "Authority"
+    },
+    {
+     "start": 5607,
+     "end": 5616,
+     "quote": "Authority"
+    },
+    {
+     "start": 5875,
+     "end": 5884,
+     "quote": "Authority"
+    },
+    {
+     "start": 6032,
+     "end": 6041,
+     "quote": "Authority"
+    },
+    {
+     "start": 6094,
+     "end": 6103,
+     "quote": "Authority"
+    },
+    {
+     "start": 6945,
+     "end": 6954,
+     "quote": "Authority"
+    },
+    {
+     "start": 7057,
+     "end": 7066,
+     "quote": "Authority"
+    },
+    {
+     "start": 7455,
+     "end": 7464,
+     "quote": "Authority"
+    },
+    {
+     "start": 7563,
+     "end": 7572,
+     "quote": "Authority"
+    },
+    {
+     "start": 7608,
+     "end": 7617,
+     "quote": "Authority"
+    },
+    {
+     "start": 7772,
+     "end": 7781,
+     "quote": "Authority"
+    },
+    {
+     "start": 7818,
+     "end": 7827,
+     "quote": "Authority"
+    },
+    {
+     "start": 8362,
+     "end": 8371,
+     "quote": "Authority"
+    },
+    {
+     "start": 8377,
+     "end": 8386,
+     "quote": "Authority"
+    },
+    {
+     "start": 8731,
+     "end": 8740,
+     "quote": "Authority"
+    },
+    {
+     "start": 8885,
+     "end": 8894,
+     "quote": "Authority"
+    },
+    {
+     "start": 8982,
+     "end": 8991,
+     "quote": "Authority"
+    },
+    {
+     "start": 9142,
+     "end": 9151,
+     "quote": "Authority"
+    },
+    {
+     "start": 9196,
+     "end": 9205,
+     "quote": "Authority"
+    },
+    {
+     "start": 9248,
+     "end": 9257,
+     "quote": "Authority"
+    },
+    {
+     "start": 9524,
+     "end": 9533,
+     "quote": "Authority"
+    },
+    {
+     "start": 9676,
+     "end": 9685,
+     "quote": "Authority"
+    },
+    {
+     "start": 9963,
+     "end": 9972,
+     "quote": "Authority"
+    },
+    {
+     "start": 10073,
+     "end": 10082,
+     "quote": "Authority"
+    },
+    {
+     "start": 10100,
+     "end": 10109,
+     "quote": "Authority"
+    },
+    {
+     "start": 10245,
+     "end": 10254,
+     "quote": "Authority"
+    },
+    {
+     "start": 10438,
+     "end": 10447,
+     "quote": "Authority"
+    },
+    {
+     "start": 10453,
+     "end": 10462,
+     "quote": "Authority"
+    },
+    {
+     "start": 11596,
+     "end": 11605,
+     "quote": "Authority"
+    },
+    {
+     "start": 11845,
+     "end": 11854,
+     "quote": "Authority"
+    },
+    {
+     "start": 11860,
+     "end": 11869,
+     "quote": "Authority"
+    },
+    {
+     "start": 12084,
+     "end": 12093,
+     "quote": "Authority"
+    },
+    {
+     "start": 12129,
+     "end": 12138,
+     "quote": "Authority"
+    },
+    {
+     "start": 12262,
+     "end": 12271,
+     "quote": "Authority"
+    },
+    {
+     "start": 12720,
+     "end": 12729,
+     "quote": "Authority"
+    },
+    {
+     "start": 13128,
+     "end": 13137,
+     "quote": "Authority"
+    },
+    {
+     "start": 13332,
+     "end": 13341,
+     "quote": "Authority"
+    },
+    {
+     "start": 13599,
+     "end": 13608,
+     "quote": "Authority"
+    },
+    {
+     "start": 13771,
+     "end": 13780,
+     "quote": "Authority"
+    },
+    {
+     "start": 13888,
+     "end": 13897,
+     "quote": "Authority"
+    },
+    {
+     "start": 14239,
+     "end": 14248,
+     "quote": "Authority"
+    },
+    {
+     "start": 14859,
+     "end": 14868,
+     "quote": "Authority"
+    },
+    {
+     "start": 16043,
+     "end": 16052,
+     "quote": "Authority"
+    },
+    {
+     "start": 16493,
+     "end": 16502,
+     "quote": "Authority"
+    },
+    {
+     "start": 16709,
+     "end": 16718,
+     "quote": "Authority"
+    },
+    {
+     "start": 17315,
+     "end": 17324,
+     "quote": "Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 444,
+    "end": 448,
+    "quote": "Fees"
+   },
+   "meaning": {
+    "start": 456,
+    "end": 517,
+    "quote": "the price or rate for the Project given in the Purchase Order"
+   },
+   "uses": [
+    {
+     "start": 444,
+     "end": 448,
+     "quote": "Fees"
+    },
+    {
+     "start": 1188,
+     "end": 1192,
+     "quote": "Fees"
+    },
+    {
+     "start": 6984,
+     "end": 6988,
+     "quote": "Fees"
+    },
+    {
+     "start": 7242,
+     "end": 7246,
+     "quote": "Fees"
+    },
+    {
+     "start": 8171,
+     "end": 8175,
+     "quote": "Fees"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 521,
+    "end": 534,
+    "quote": "Key Personnel"
+   },
+   "meaning": {
+    "start": 542,
+    "end": 723,
+    "quote": "any person named on the Purchase Order as key personnel or any person who the Authority notifies the Consultant is to be regarded as a key personnel during the course of the Project"
+   },
+   "uses": [
+    {
+     "start": 521,
+     "end": 534,
+     "quote": "Key Personnel"
+    },
+    {
+     "start": 4994,
+     "end": 5007,
+     "quote": "Key Personnel"
+    },
+    {
+     "start": 5088,
+     "end": 5101,
+     "quote": "Key Personnel"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 727,
+    "end": 735,
+    "quote": "Premises"
+   },
+   "meaning": {
+    "start": 743,
+    "end": 802,
+    "quote": "any land or building where the Project is to be carried out"
+   },
+   "uses": [
+    {
+     "start": 727,
+     "end": 735,
+     "quote": "Premises"
+    },
+    {
+     "start": 5841,
+     "end": 5849,
+     "quote": "Premises"
+    },
+    {
+     "start": 10404,
+     "end": 10412,
+     "quote": "Premises"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 806,
+    "end": 813,
+    "quote": "Project"
+   },
+   "meaning": {
+    "start": 821,
+    "end": 910,
+    "quote": "the consultancy services described in the Purchase Order and any associated documentation"
+   },
+   "uses": [
+    {
+     "start": 482,
+     "end": 489,
+     "quote": "Project"
+    },
+    {
+     "start": 716,
+     "end": 723,
+     "quote": "Project"
+    },
+    {
+     "start": 774,
+     "end": 781,
+     "quote": "Project"
+    },
+    {
+     "start": 806,
+     "end": 813,
+     "quote": "Project"
+    },
+    {
+     "start": 1175,
+     "end": 1182,
+     "quote": "Project"
+    },
+    {
+     "start": 1231,
+     "end": 1238,
+     "quote": "Project"
+    },
+    {
+     "start": 1774,
+     "end": 1781,
+     "quote": "Project"
+    },
+    {
+     "start": 2048,
+     "end": 2055,
+     "quote": "Project"
+    },
+    {
+     "start": 2437,
+     "end": 2444,
+     "quote": "Project"
+    },
+    {
+     "start": 2965,
+     "end": 2972,
+     "quote": "Project"
+    },
+    {
+     "start": 3422,
+     "end": 3429,
+     "quote": "Project"
+    },
+    {
+     "start": 4008,
+     "end": 4015,
+     "quote": "Project"
+    },
+    {
+     "start": 4168,
+     "end": 4175,
+     "quote": "Project"
+    },
+    {
+     "start": 5042,
+     "end": 5049,
+     "quote": "Project"
+    },
+    {
+     "start": 5315,
+     "end": 5322,
+     "quote": "Project"
+    },
+    {
+     "start": 5717,
+     "end": 5724,
+     "quote": "Project"
+    },
+    {
+     "start": 5809,
+     "end": 5816,
+     "quote": "Project"
+    },
+    {
+     "start": 6295,
+     "end": 6302,
+     "quote": "Project"
+    },
+    {
+     "start": 6621,
+     "end": 6628,
+     "quote": "Project"
+    },
+    {
+     "start": 6915,
+     "end": 6922,
+     "quote": "Project"
+    },
+    {
+     "start": 7042,
+     "end": 7049,
+     "quote": "Project"
+    },
+    {
+     "start": 7196,
+     "end": 7203,
+     "quote": "Project"
+    },
+    {
+     "start": 7383,
+     "end": 7390,
+     "quote": "Project"
+    },
+    {
+     "start": 7922,
+     "end": 7929,
+     "quote": "Project"
+    },
+    {
+     "start": 8944,
+     "end": 8951,
+     "quote": "Project"
+    },
+    {
+     "start": 9619,
+     "end": 9626,
+     "quote": "Project"
+    },
+    {
+     "start": 9787,
+     "end": 9794,
+     "quote": "Project"
+    },
+    {
+     "start": 11668,
+     "end": 11675,
+     "quote": "Project"
+    },
+    {
+     "start": 13242,
+     "end": 13249,
+     "quote": "Project"
+    },
+    {
+     "start": 14196,
+     "end": 14203,
+     "quote": "Project"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 914,
+    "end": 926,
+    "quote": "Order Number"
+   },
+   "meaning": {
+    "start": 934,
+    "end": 986,
+    "quote": "the unique number that appears on the Purchase Order"
+   },
+   "uses": [
+    {
+     "start": 914,
+     "end": 926,
+     "quote": "Order Number"
+    },
+    {
+     "start": 7149,
+     "end": 7161,
+     "quote": "Order Number"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 990,
+    "end": 997,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 1005,
+    "end": 1037,
+    "quote": "the Authority and the Consultant"
+   },
+   "uses": [
+    {
+     "start": 990,
+     "end": 997,
+     "quote": "Parties"
+    },
+    {
+     "start": 1758,
+     "end": 1765,
+     "quote": "Parties"
+    },
+    {
+     "start": 2024,
+     "end": 2031,
+     "quote": "Parties"
+    },
+    {
+     "start": 4427,
+     "end": 4434,
+     "quote": "Parties"
+    },
+    {
+     "start": 4840,
+     "end": 4847,
+     "quote": "Parties"
+    },
+    {
+     "start": 11764,
+     "end": 11771,
+     "quote": "Parties"
+    },
+    {
+     "start": 14795,
+     "end": 14802,
+     "quote": "Parties"
+    },
+    {
+     "start": 17760,
+     "end": 17767,
+     "quote": "Parties"
+    },
+    {
+     "start": 17915,
+     "end": 17922,
+     "quote": "Parties"
+    },
+    {
+     "start": 18084,
+     "end": 18091,
+     "quote": "Parties"
+    },
+    {
+     "start": 18299,
+     "end": 18306,
+     "quote": "Parties"
+    },
+    {
+     "start": 18456,
+     "end": 18463,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1041,
+    "end": 1055,
+    "quote": "Purchase Order"
+   },
+   "meaning": {
+    "start": 1063,
+    "end": 1289,
+    "quote": "an order for consultancy services served by the Authority on the Consultant which includes a description of the Project, the Fees payable and any terms applying to the Project which are additional to these Terms and Conditions"
+   },
+   "uses": [
+    {
+     "start": 503,
+     "end": 517,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 566,
+     "end": 580,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 863,
+     "end": 877,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 972,
+     "end": 986,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1041,
+     "end": 1055,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1382,
+     "end": 1396,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1627,
+     "end": 1641,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1707,
+     "end": 1721,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1899,
+     "end": 1913,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1931,
+     "end": 1945,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 2474,
+     "end": 2488,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 3037,
+     "end": 3051,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 3514,
+     "end": 3528,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 3576,
+     "end": 3590,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 7103,
+     "end": 7117,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 13869,
+     "end": 13883,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 13940,
+     "end": 13954,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 14014,
+     "end": 14028,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 14075,
+     "end": 14089,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 17158,
+     "end": 17172,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 17388,
+     "end": 17402,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 18615,
+     "end": 18629,
+     "quote": "Purchase Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1293,
+    "end": 1303,
+    "quote": "Consultant"
+   },
+   "meaning": {
+    "start": 1311,
+    "end": 1396,
+    "quote": "the person, firm or company whose name appears as the addressee in the Purchase Order"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 643,
+     "end": 653,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1027,
+     "end": 1037,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1128,
+     "end": 1138,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1293,
+     "end": 1303,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2317,
+     "end": 2327,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2393,
+     "end": 2403,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2689,
+     "end": 2699,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2934,
+     "end": 2944,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3116,
+     "end": 3126,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3154,
+     "end": 3164,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3289,
+     "end": 3299,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3458,
+     "end": 3468,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4234,
+     "end": 4244,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4354,
+     "end": 4364,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4474,
+     "end": 4484,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4644,
+     "end": 4654,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4972,
+     "end": 4982,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5204,
+     "end": 5214,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5543,
+     "end": 5553,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5730,
+     "end": 5740,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5895,
+     "end": 5905,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6114,
+     "end": 6124,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6308,
+     "end": 6318,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6426,
+     "end": 6436,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6561,
+     "end": 6571,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6634,
+     "end": 6644,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6930,
+     "end": 6940,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6969,
+     "end": 6979,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6999,
+     "end": 7009,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7257,
+     "end": 7267,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7632,
+     "end": 7642,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7842,
+     "end": 7852,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7988,
+     "end": 7998,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8019,
+     "end": 8029,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8541,
+     "end": 8551,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8663,
+     "end": 8673,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8761,
+     "end": 8771,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9066,
+     "end": 9076,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9115,
+     "end": 9125,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9157,
+     "end": 9167,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9691,
+     "end": 9701,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9932,
+     "end": 9942,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10217,
+     "end": 10227,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10480,
+     "end": 10490,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10590,
+     "end": 10600,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10606,
+     "end": 10616,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10865,
+     "end": 10875,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11011,
+     "end": 11021,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11361,
+     "end": 11371,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11563,
+     "end": 11573,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12098,
+     "end": 12108,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12503,
+     "end": 12513,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12525,
+     "end": 12535,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12857,
+     "end": 12867,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13063,
+     "end": 13073,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13184,
+     "end": 13194,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13617,
+     "end": 13627,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14136,
+     "end": 14146,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14321,
+     "end": 14331,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14387,
+     "end": 14397,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14527,
+     "end": 14537,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14831,
+     "end": 14841,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14959,
+     "end": 14969,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15023,
+     "end": 15033,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15098,
+     "end": 15108,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15117,
+     "end": 15127,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15345,
+     "end": 15355,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15572,
+     "end": 15582,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15643,
+     "end": 15653,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16115,
+     "end": 16125,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16222,
+     "end": 16232,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16325,
+     "end": 16335,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16542,
+     "end": 16552,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16793,
+     "end": 16803,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1400,
+    "end": 1420,
+    "quote": "Terms and Conditions"
+   },
+   "meaning": {
+    "start": 1428,
+    "end": 1493,
+    "quote": "these terms and conditions for the supply of consultancy services"
+   },
+   "uses": [
+    {
+     "start": 94,
+     "end": 114,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 155,
+     "end": 175,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 364,
+     "end": 384,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1269,
+     "end": 1289,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1400,
+     "end": 1420,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1496,
+     "end": 1516,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1579,
+     "end": 1599,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1860,
+     "end": 1880,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 3835,
+     "end": 3855,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 6794,
+     "end": 6814,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 9284,
+     "end": 9304,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 11938,
+     "end": 11958,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 14611,
+     "end": 14631,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 16855,
+     "end": 16875,
+     "quote": "Terms and Conditions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1788,
+    "end": 1796,
+    "quote": "Contract"
+   },
+   "meaning": {
+    "start": 1733,
+    "end": 1781,
+    "quote": "the contract between the Parties for the Project"
+   },
+   "note": "The subject of the sentence says which documents make it up.",
+   "uses": [
+    {
+     "start": 1788,
+     "end": 1796,
+     "quote": "Contract"
+    },
+    {
+     "start": 1970,
+     "end": 1978,
+     "quote": "Contract"
+    },
+    {
+     "start": 2194,
+     "end": 2202,
+     "quote": "Contract"
+    },
+    {
+     "start": 2272,
+     "end": 2280,
+     "quote": "Contract"
+    },
+    {
+     "start": 4089,
+     "end": 4097,
+     "quote": "Contract"
+    },
+    {
+     "start": 4627,
+     "end": 4635,
+     "quote": "Contract"
+    },
+    {
+     "start": 4912,
+     "end": 4920,
+     "quote": "Contract"
+    },
+    {
+     "start": 8194,
+     "end": 8202,
+     "quote": "Contract"
+    },
+    {
+     "start": 8562,
+     "end": 8570,
+     "quote": "Contract"
+    },
+    {
+     "start": 8684,
+     "end": 8692,
+     "quote": "Contract"
+    },
+    {
+     "start": 8822,
+     "end": 8830,
+     "quote": "Contract"
+    },
+    {
+     "start": 9588,
+     "end": 9596,
+     "quote": "Contract"
+    },
+    {
+     "start": 10346,
+     "end": 10354,
+     "quote": "Contract"
+    },
+    {
+     "start": 11243,
+     "end": 11251,
+     "quote": "Contract"
+    },
+    {
+     "start": 11496,
+     "end": 11504,
+     "quote": "Contract"
+    },
+    {
+     "start": 11905,
+     "end": 11913,
+     "quote": "Contract"
+    },
+    {
+     "start": 12487,
+     "end": 12495,
+     "quote": "Contract"
+    },
+    {
+     "start": 12837,
+     "end": 12845,
+     "quote": "Contract"
+    },
+    {
+     "start": 13092,
+     "end": 13100,
+     "quote": "Contract"
+    },
+    {
+     "start": 13490,
+     "end": 13498,
+     "quote": "Contract"
+    },
+    {
+     "start": 14283,
+     "end": 14291,
+     "quote": "Contract"
+    },
+    {
+     "start": 14361,
+     "end": 14369,
+     "quote": "Contract"
+    },
+    {
+     "start": 14455,
+     "end": 14463,
+     "quote": "Contract"
+    },
+    {
+     "start": 14711,
+     "end": 14719,
+     "quote": "Contract"
+    },
+    {
+     "start": 16089,
+     "end": 16097,
+     "quote": "Contract"
+    },
+    {
+     "start": 16273,
+     "end": 16281,
+     "quote": "Contract"
+    },
+    {
+     "start": 16376,
+     "end": 16384,
+     "quote": "Contract"
+    },
+    {
+     "start": 16755,
+     "end": 16763,
+     "quote": "Contract"
+    },
+    {
+     "start": 17000,
+     "end": 17008,
+     "quote": "Contract"
+    },
+    {
+     "start": 17892,
+     "end": 17900,
+     "quote": "Contract"
+    },
+    {
+     "start": 18656,
+     "end": 18664,
+     "quote": "Contract"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 18059,
+    "end": 18067,
+    "quote": "Mediator"
+   },
+   "meaning": {
+    "start": 18023,
+    "end": 18052,
+    "quote": "a neutral advisor or mediator"
+   },
+   "uses": [
+    {
+     "start": 18059,
+     "end": 18067,
+     "quote": "Mediator"
+    },
+    {
+     "start": 18117,
+     "end": 18125,
+     "quote": "Mediator"
+    },
+    {
+     "start": 18279,
+     "end": 18287,
+     "quote": "Mediator"
+    },
+    {
+     "start": 18433,
+     "end": 18441,
+     "quote": "Mediator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 18259,
+    "end": 18263,
+    "quote": "CEDR"
+   },
+   "meaning": {
+    "start": 18223,
+    "end": 18256,
+    "quote": "the Centre for Dispute Resolution"
+   },
+   "uses": [
+    {
+     "start": 18259,
+     "end": 18263,
+     "quote": "CEDR"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 2849,
+    "end": 2899,
+    "quote": "without the prior written consent of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3339,
+    "end": 3429,
+    "quote": "if it becomes aware of any event that it believes is likely to delay or impede the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3436,
+    "end": 3590,
+    "quote": "In the event that the Consultant fails to meet a date or dates set out in the Purchase Order or comply with the timescales contained in the Purchase Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3601,
+    "end": 3632,
+    "quote": "on the request of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4124,
+    "end": 4201,
+    "quote": "If the Authority rejects all or part of the Project under Condition 5.1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 4637,
+    "end": 4860,
+    "quote": "if the Consultant fails to correct the faults which caused the notice of rejection to be issued to the reasonable satisfaction of the Authority within 5 (five) working days (or such longer period as the Parties have agreed)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 5102,
+    "end": 5153,
+    "quote": "without the prior written approval of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 5160,
+    "end": 5198,
+    "quote": "If and when requested by the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 5799,
+    "end": 5884,
+    "quote": "Where the Project is being carried out at Premises owned or occupied by the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 6087,
+    "end": 6302,
+    "quote": "if the Authority gives the Consultant notice that any person is not to be admitted to or is to be removed from its land or premises or is not to become involved in or is to be removed from involvement in the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 6554,
+    "end": 6628,
+    "quote": "If the Consultant employs anyone for the purposes of providing the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 7391,
+    "end": 7484,
+    "quote": "subject to production of such receipts and documentation as the Authority reasonable requires"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 7587,
+    "end": 7597,
+    "quote": "on request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 8492,
+    "end": 8570,
+    "quote": "If any sum is recoverable from or payable by the Consultant under the Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 9174,
+    "end": 9184,
+    "quote": "on request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 9604,
+    "end": 9685,
+    "quote": "Save where the Project uses documentation and materials supplied by the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 10362,
+    "end": 10447,
+    "quote": "Where the project is being carried out at Premises owned or occupied by the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": {
+    "start": 11253,
+    "end": 11417,
+    "quote": "Nothing in this clause applies to information that is already in the public domain or the possession of the Consultant other than by reason of breach of this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 11757,
+    "end": 11854,
+    "quote": "If the Parties are unable to resolve the conflict to the reasonable satisfaction of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 12537,
+    "end": 12553,
+    "quote": "if an individual"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 13310,
+    "end": 13341,
+    "quote": "At the request of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 13528,
+    "end": 13627,
+    "quote": "unless the variation or amendment is in writing and agreed by both the Authority and the Consultant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 13817,
+    "end": 13883,
+    "quote": "If any change is agreed to anything included on the Purchase Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": {
+    "start": 14204,
+    "end": 14248,
+    "quote": "without the written consent of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 14377,
+    "end": 14463,
+    "quote": "Where the Consultant enters a sub-contract for the purpose of performing this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 14948,
+    "end": 15328,
+    "quote": "(where the Consultant is an individual) if a petition is presented for the Consultant's bankruptcy or a criminal bankruptcy order is made against the Consultant, or the Consultant makes any composition or arrangement with or for the benefit of creditors, or makes any conveyance or assignment for the benefit of creditors, or if an administrator is appointed to manage his affairs"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 15334,
+    "end": 15624,
+    "quote": "(where the Consultant is a firm; or a number of persons acting together in any capacity) if any event in (a) or (c) of this Condition occurs in respect of any partner in the firm or any of those persons or a petition is presented for the Consultant to be wound up as an unregistered company"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 15633,
+    "end": 16031,
+    "quote": "where the Consultant is a company, if the company passes a resolution for winding-up or the court makes an administration order or a winding-up order, or the company makes a composition or arrangement with its creditors, or an administrative receiver, receiver or manager is appointed by a creditor or by the court, or possession is taken of any of its property under the terms of a floating charge"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 16157,
+    "end": 16209,
+    "quote": "any of the events described in Condition 18.1 occurs"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 16218,
+    "end": 16312,
+    "quote": "the Consultant has committed a material breach of this Contract which is not capable of remedy"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 16321,
+    "end": 16522,
+    "quote": "the Consultant has committed a material breach of this Contract which is capable of remedy but has failed to remedy such breach within thirty days of being required by the Authority in writing to do so"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": {
+    "start": 16531,
+    "end": 16697,
+    "quote": "(where the Consultant is an individual), if he shall die or be adjudged incapable of managing his affairs within the meaning of Part VII of the Mental Health Act 1983"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": {
+    "start": 17908,
+    "end": 17956,
+    "quote": "If the Parties are unable to resolve the dispute"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": {
+    "start": 18077,
+    "end": 18201,
+    "quote": "If the Parties are unable to agree on a Mediator within 7 days of the request by one party to refer the dispute to mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": {
+    "start": 18378,
+    "end": 18395,
+    "quote": "failing agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": {
+    "start": 18449,
+    "end": 18514,
+    "quote": "If the Parties reach agreement on the resolution of their dispute"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x38",
+   "kind": "exception",
+   "at": {
+    "start": 18604,
+    "end": 18649,
+    "quote": "Unless the Purchase Order specifies otherwise"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2004-05-07",
+   "role": "other",
+   "at": {
+    "start": 84,
+    "end": 92,
+    "quote": "07/05/04"
+   },
+   "note": "Read day first, as an English document.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 4376,
+    "end": 4397,
+    "quote": "5 (five) working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 4788,
+    "end": 4809,
+    "quote": "5 (five) working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7650,
+    "end": 7657,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 8802,
+    "end": 8811,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 14571,
+    "end": 14578,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 16456,
+    "end": 16467,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 16818,
+    "end": 16829,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 17252,
+    "end": 17259,
+    "quote": "15 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 17510,
+    "end": 17524,
+    "quote": "2 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "4",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 17579,
+    "end": 17593,
+    "quote": "4 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 18133,
+    "end": 18139,
+    "quote": "7 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "at": {
+    "start": 2973,
+    "end": 3143,
+    "quote": "by the date or in accordance with the timescales set out in the Purchase Order or in accordance with any timescales reasonably notified to the Consultant by the Authority"
+   },
+   "note": "The dates are in the Purchase Order.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 3327,
+    "end": 3338,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 4300,
+    "end": 4348,
+    "quote": "receipt of a notice of rejection of the Services"
+   },
+   "at": {
+    "start": 4290,
+    "end": 4456,
+    "quote": "Following receipt of a notice of rejection of the Services, the Consultant shall have 5 (five) working days (or such other period as the Parties may agree in writing)"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 4781,
+    "end": 4860,
+    "quote": "within 5 (five) working days (or such longer period as the Parties have agreed)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 7661,
+    "end": 7694,
+    "quote": "receipt and agreement of invoices"
+   },
+   "at": {
+    "start": 7643,
+    "end": 7694,
+    "quote": "within 30 days of receipt and agreement of invoices"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "until",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 8818,
+    "end": 8849,
+    "quote": "the Contract has been completed"
+   },
+   "at": {
+    "start": 8796,
+    "end": 8849,
+    "quote": "until two years after the Contract has been completed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "anchor": {
+    "start": 11719,
+    "end": 11749,
+    "quote": "becoming aware of the conflict"
+   },
+   "at": {
+    "start": 11676,
+    "end": 11749,
+    "quote": "as soon as is reasonably practicable after becoming aware of the conflict"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 11914,
+    "end": 11935,
+    "quote": "with immediate effect"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 14582,
+    "end": 14608,
+    "quote": "receipt of a valid invoice"
+   },
+   "at": {
+    "start": 14564,
+    "end": 14608,
+    "quote": "within 30 days of receipt of a valid invoice"
+   },
+   "note": "The limit is on the payment the term must require.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "anchor": {
+    "start": 14897,
+    "end": 14942,
+    "quote": "the occurrence of any of the following events"
+   },
+   "at": {
+    "start": 14880,
+    "end": 14942,
+    "quote": "immediately upon the occurrence of any of the following events"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": {
+    "start": 16126,
+    "end": 16147,
+    "quote": "with immediate effect"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 16471,
+    "end": 16522,
+    "quote": "being required by the Authority in writing to do so"
+   },
+   "at": {
+    "start": 16449,
+    "end": 16522,
+    "quote": "within thirty days of being required by the Authority in writing to do so"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 16804,
+    "end": 16837,
+    "quote": "not less than thirty days' notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 17252,
+    "end": 17266,
+    "quote": "15 days notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "anchor": {
+    "start": 17731,
+    "end": 17754,
+    "quote": "resorting to litigation"
+   },
+   "at": {
+    "start": 17724,
+    "end": 17754,
+    "quote": "Before resorting to litigation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 18143,
+    "end": 18201,
+    "quote": "the request by one party to refer the dispute to mediation"
+   },
+   "at": {
+    "start": 18126,
+    "end": 18201,
+    "quote": "within 7 days of the request by one party to refer the dispute to mediation"
+   },
+   "found_by": "b"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "expenses",
+   "at": {
+    "start": 7524,
+    "end": 7552,
+    "quote": "standard civil service rates"
+   },
+   "note": "No figure given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "tax",
+   "at": {
+    "start": 7853,
+    "end": 7929,
+    "quote": "a sum equivalent to any Value Added Tax chargeable in respect of the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 13691,
+    "end": 13809,
+    "quote": "fair and reasonable price taking into account the market price available to the Authority for similar work or services"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2404,
+    "end": 2409,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2410,
+    "end": 2444,
+    "quote": "carry out and complete the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items (a) to (d) say how, so one norm.",
+   "found_by": "a"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2700,
+    "end": 2709,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 2710,
+    "end": 2848,
+    "quote": "place or cause to be placed any orders with third parties or otherwise incur any liabilities to third parties in the name of the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2945,
+    "end": 2950,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2951,
+    "end": 2972,
+    "quote": "carry out the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3165,
+    "end": 3170,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3171,
+    "end": 3278,
+    "quote": "submit such detailed programmes of work and progress reports as the Authority may from time to time require"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3300,
+    "end": 3305,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3306,
+    "end": 3326,
+    "quote": "notify the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3594,
+    "end": 3599,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3702,
+    "end": 3832,
+    "quote": "arrange to provide all such additional resources as are necessary to fulfil its obligations at no additional cost to the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 3939,
+    "end": 3942,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3955,
+    "end": 4117,
+    "quote": "reject anything delivered or provided as part of the Project which, in the reasonable view of the Authority, does not comply with the Contract in any material way"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4206,
+    "end": 4211,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4212,
+    "end": 4283,
+    "quote": "serve a notice on the Consultant stating the reasons for such rejection"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4485,
+    "end": 4490,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4491,
+    "end": 4559,
+    "quote": "correct the faults which caused the notice of rejection to be issued"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Also reads as a chance to correct ('shall have 5 working days'); the second 'shall' makes it a duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 4876,
+    "end": 4896,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 4897,
+    "end": 4920,
+    "quote": "terminate this Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "The time limit sits inside the condition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4983,
+    "end": 4988,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4989,
+    "end": 5049,
+    "quote": "make Key Personnel available for the purposes of the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5054,
+    "end": 5063,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5064,
+    "end": 5101,
+    "quote": "make any changes in the Key Personnel"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5215,
+    "end": 5220,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5221,
+    "end": 5532,
+    "quote": "provide the Authority with a list of the names and addresses of any persons being used in the Project or any part of it specifying in each case the capacities in which they are involved and giving such other particulars, evidence of identity and other supporting evidence as the Authority may reasonably require"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5554,
+    "end": 5559,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5560,
+    "end": 5724,
+    "quote": "comply with any notice reasonably given by the Authority stating that a person named in the notice is not to be involved any further in the provision of the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5741,
+    "end": 5746,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5747,
+    "end": 5792,
+    "quote": "bear the cost of complying with such a notice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5906,
+    "end": 5911,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5912,
+    "end": 6081,
+    "quote": "comply and shall ensure that its staff, sub- contractors and agents comply with any rules or regulations applied by the Authority in relation to security at its premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "Own compliance and making staff comply taken as one norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6319,
+    "end": 6324,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6325,
+    "end": 6377,
+    "quote": "take all reasonable steps to comply with such notice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6382,
+    "end": 6387,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6388,
+    "end": 6420,
+    "quote": "bear the cost of any such notice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6437,
+    "end": 6442,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6443,
+    "end": 6547,
+    "quote": "ensure that any person who is removed is replaced by someone of equivalent qualifications and experience"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "Unnumbered paragraph after 6.4(b).",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6645,
+    "end": 6654,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6655,
+    "end": 6791,
+    "quote": "unlawfully discriminate within the meaning and scope of the provisions of any act of Parliament relating to discrimination in employment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "Close to restating the law, but promised to the Authority.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6955,
+    "end": 6960,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6961,
+    "end": 6988,
+    "quote": "pay the Consultant the Fees"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7010,
+    "end": 7015,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7016,
+    "end": 7117,
+    "quote": "submit an invoice for the Project to the Authority’s address for invoices given in the Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7131,
+    "end": 7136,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7137,
+    "end": 7246,
+    "quote": "contain the Order Number, a description of the part of the Project to which it refers and the applicable Fees"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 7268,
+    "end": 7288,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 7289,
+    "end": 7390,
+    "quote": "be reimbursed its reasonable expenses actually and reasonably incurred in connection with the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7573,
+    "end": 7578,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7579,
+    "end": 7586,
+    "quote": "provide"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "What is provided, the standard civil service rates, comes before the verb.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7618,
+    "end": 7623,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7624,
+    "end": 7781,
+    "quote": "pay the Consultant within 30 days of receipt and agreement of invoices, submitted monthly in arrears, for work completed to the satisfaction of the Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7828,
+    "end": 7833,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7834,
+    "end": 7929,
+    "quote": "pay the Consultant a sum equivalent to any Value Added Tax chargeable in respect of the Project"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 7947,
+    "end": 7952,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7953,
+    "end": 8008,
+    "quote": "be shown as a separate item on the Consultant’s invoice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8030,
+    "end": 8063,
+    "quote": "shall be entirely responsible for"
+   },
+   "action": {
+    "start": 8068,
+    "end": 8202,
+    "quote": "payment of all and any income tax, national insurance contributions and any similar liabilities on any Fees earned under this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 8224,
+    "end": 8229,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8230,
+    "end": 8371,
+    "quote": "implement any legislative requirement to account for goods and services in Euro instead of or as well as Sterling at no cost to the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 8387,
+    "end": 8392,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8393,
+    "end": 8461,
+    "quote": "provide all reasonable assistance to facilitate any such requirement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 8581,
+    "end": 8584,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8585,
+    "end": 8740,
+    "quote": "be deducted from any sum then due or which at a later date becomes due to the Consultant under the Contract or under any other agreement with the Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 8772,
+    "end": 8777,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8778,
+    "end": 8991,
+    "quote": "keep and maintain until two years after the Contract has been completed records to the satisfaction of the Authority of all costs and expenditures connected with the Project which are reimbursable by the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 8998,
+    "end": 9003,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9004,
+    "end": 9151,
+    "quote": "include records of the hours worked and costs incurred by the Consultant and the costs of any employees of the Consultant paid for by the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 9168,
+    "end": 9173,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9185,
+    "end": 9281,
+    "quote": "afford the Authority or any person reasonably specified by the Authority access to those records"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9702,
+    "end": 9715,
+    "quote": "warrants that"
+   },
+   "action": {
+    "start": 9716,
+    "end": 9920,
+    "quote": "none of the documentation and materials used or created as part of the Project shall infringe any patent, trade mark, registered design, copyright or other rights in industrial property of any third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "note": "A standard for the work, worded as a warranty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 9943,
+    "end": 9948,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9949,
+    "end": 10182,
+    "quote": "indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and Authority basis) which the Authority may incur as a result of or in connection with any breach of clause 10.2"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10228,
+    "end": 10233,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10234,
+    "end": 10354,
+    "quote": "notify the Authority of any health and safety hazards that may arise in connection with the performance of this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10463,
+    "end": 10468,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10469,
+    "end": 10600,
+    "quote": "notify the Consultant of any health and safety hazards which may exist or arise at its premises and which may affect the Consultant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 10617,
+    "end": 10622,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10623,
+    "end": 10736,
+    "quote": "draw these hazards to the attention of any of its employees, subcontractors or agents who may be affected by them"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 10617,
+    "end": 10622,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10741,
+    "end": 10811,
+    "quote": "instruct such persons in connection with any necessary safety measures"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 10876,
+    "end": 10889,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 10890,
+    "end": 10999,
+    "quote": "comply and to procure that its employees comply with the provisions of the Official Secrets Acts 1911 to 1989"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Own compliance and making staff comply taken as one norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 11022,
+    "end": 11035,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 11036,
+    "end": 11251,
+    "quote": "keep secret and not to disclose and to procure that its employees, sub-contractors and agents keep secret and do not disclose any information of a confidential nature which it has obtained by reason of this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "note": "Own compliance and making staff comply taken as one norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 11574,
+    "end": 11579,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11580,
+    "end": 11675,
+    "quote": "disclose to the Authority any actual or potential conflict of interest arising from the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": {
+    "start": 11870,
+    "end": 11890,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 11891,
+    "end": 11913,
+    "quote": "terminate the Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12109,
+    "end": 12114,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12115,
+    "end": 12513,
+    "quote": "indemnify the Authority against all actions, demands, losses, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may suffer or incur as a result of or in connection with any damage to property or any injury (whether fatal or otherwise) to any person which may result directly or indirectly from any negligence or breach of this Contract by the Consultant"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 12700,
+    "end": 12705,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12706,
+    "end": 12845,
+    "quote": "indemnify the Authority against any tax, national insurance contributions or similar liability which may arise in relation to this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 13355,
+    "end": 13360,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13361,
+    "end": 13457,
+    "quote": "produce the relevant policy of insurance together with evidence of payment of its latest premium"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13499,
+    "end": 13506,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 13507,
+    "end": 13527,
+    "quote": "be varied or amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": {
+    "start": 13898,
+    "end": 13919,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 13920,
+    "end": 13954,
+    "quote": "issue a replacement Purchase Order"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14147,
+    "end": 14156,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 14157,
+    "end": 14203,
+    "quote": "assign or sub-contract any part of the Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 14467,
+    "end": 14472,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14473,
+    "end": 14563,
+    "quote": "ensure that the sub-contract has a term requiring the Consultant to pay the sub-contractor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 14842,
+    "end": 14847,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14848,
+    "end": 14879,
+    "quote": "notify the Authority in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27",
+    "x28",
+    "x29"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": {
+    "start": 16053,
+    "end": 16073,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 16074,
+    "end": 16125,
+    "quote": "terminate this Contract by notice to the Consultant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x32",
+    "x30",
+    "x31",
+    "x33"
+   ],
+   "note": "The 'if' is printed once, before the list. The thirty days belong to item (c) only.",
+   "deadlines": [
+    "l16",
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": {
+    "start": 16719,
+    "end": 16739,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 16740,
+    "end": 16763,
+    "quote": "terminate this Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 17009,
+    "end": 17013,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17014,
+    "end": 17081,
+    "quote": "be given in writing and must be delivered in person or sent by post"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 17098,
+    "end": 17102,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17103,
+    "end": 17172,
+    "quote": "be sent to the address for communications given in the Purchase Order"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 17180,
+    "end": 17183,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17184,
+    "end": 17287,
+    "quote": "be altered at any time by the altering Party giving the other Party 15 days notice of a changed address"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 17325,
+    "end": 17329,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17330,
+    "end": 17438,
+    "quote": "be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 17768,
+    "end": 17773,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17774,
+    "end": 17900,
+    "quote": "attempt in good faith to negotiate a settlement to any dispute between them arising out of or in connection with this Contract"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 17971,
+    "end": 17974,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17989,
+    "end": 18052,
+    "quote": "refer the dispute to mediation by a neutral advisor or mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 18208,
+    "end": 18213,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18214,
+    "end": 18287,
+    "quote": "apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x35"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 18307,
+    "end": 18312,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18313,
+    "end": 18372,
+    "quote": "seek to agree directions for how the mediation is conducted"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 18402,
+    "end": 18407,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18408,
+    "end": 18441,
+    "quote": "seek directions from the Mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 18529,
+    "end": 18534,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18535,
+    "end": 18556,
+    "quote": "be reduced to writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x37"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 18752,
+    "end": 18757,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18776,
+    "end": 18833,
+    "quote": "exclusive jurisdiction of the courts of England and Wales"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x38"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": {
+    "start": 4182,
+    "end": 4195,
+    "quote": "Condition 5.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 9535,
+    "end": 9549,
+    "quote": "This condition"
+   },
+   "note": "Printed in 10.1; read as the top-level clause.",
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "breach_of",
+   "targets": [
+    "c10.2"
+   ],
+   "at": {
+    "start": 10171,
+    "end": 10182,
+    "quote": "clause 10.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 11264,
+    "end": 11275,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "breach_of",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 11406,
+    "end": 11417,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 11443,
+    "end": 11457,
+    "quote": "this Condition"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c18.1(a)",
+    "c18.1(c)"
+   ],
+   "at": {
+    "start": 15439,
+    "end": 15467,
+    "quote": "(a) or (c) of this Condition"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c18.1"
+   ],
+   "at": {
+    "start": 16188,
+    "end": 16202,
+    "quote": "Condition 18.1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n6",
+   "at": {
+    "start": 3436,
+    "end": 3590,
+    "quote": "In the event that the Consultant fails to meet a date or dates set out in the Purchase Order or comply with the timescales contained in the Purchase Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n7",
+   "at": {
+    "start": 4064,
+    "end": 4117,
+    "quote": "does not comply with the Contract in any material way"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n9",
+   "at": {
+    "start": 4503,
+    "end": 4559,
+    "quote": "faults which caused the notice of rejection to be issued"
+   },
+   "note": "The failure is the non-compliance in 5.1; what follows is a duty to correct, though 5.3 also reads as a chance to put things right.",
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n10",
+   "at": {
+    "start": 4637,
+    "end": 4860,
+    "quote": "if the Consultant fails to correct the faults which caused the notice of rejection to be issued to the reasonable satisfaction of the Authority within 5 (five) working days (or such longer period as the Parties have agreed)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "clause": "c10.2",
+   "norm": "n38",
+   "at": {
+    "start": 10157,
+    "end": 10182,
+    "quote": "any breach of clause 10.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n49",
+   "at": {
+    "start": 12454,
+    "end": 12513,
+    "quote": "any negligence or breach of this Contract by the Consultant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n57",
+   "at": {
+    "start": 16218,
+    "end": 16281,
+    "quote": "the Consultant has committed a material breach of this Contract"
+   },
+   "note": "Items (b) and (c) of 18.2 both lead to the same right, so one record.",
+   "found_by": "ab"
+  }
+ ]
+}

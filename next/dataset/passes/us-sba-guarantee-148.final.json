@@ -1,0 +1,843 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "GUARANTEE",
+   "at": "10|1. GUARANTEE"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "NOTE",
+   "at": "12|2. NOTE"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "DEFINITIONS",
+   "at": "14|3. DEFINITIONS"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "LENDER’S GENERAL POWERS",
+   "at": "19|4. LENDER’S GENERAL POWERS"
+  },
+  {
+   "id": "c4.A",
+   "label": "4.A",
+   "parent": "c4",
+   "at": "20|A. Modify"
+  },
+  {
+   "id": "c4.B",
+   "label": "4.B",
+   "parent": "c4",
+   "at": "21|B. Refrain"
+  },
+  {
+   "id": "c4.C",
+   "label": "4.C",
+   "parent": "c4",
+   "at": "22|C. Release"
+  },
+  {
+   "id": "c4.D",
+   "label": "4.D",
+   "parent": "c4",
+   "at": "23|D. Compromise"
+  },
+  {
+   "id": "c4.E",
+   "label": "4.E",
+   "parent": "c4",
+   "at": "24|E. Substitute"
+  },
+  {
+   "id": "c4.F",
+   "label": "4.F",
+   "parent": "c4",
+   "at": "25|F. Foreclose"
+  },
+  {
+   "id": "c4.G",
+   "label": "4.G",
+   "parent": "c4",
+   "at": "26|G. Bid"
+  },
+  {
+   "id": "c4.H",
+   "label": "4.H",
+   "parent": "c4",
+   "at": "27|H. Exercise"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "FEDERAL LAW",
+   "at": "28|5. FEDERAL LAW"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "RIGHTS, NOTICES, AND DEFENSES THAT GUARANTOR WAIVES",
+   "at": "30|6. RIGHTS, NOTICES, AND DEFENSES THAT GUARANTOR WAIVES"
+  },
+  {
+   "id": "c6.A",
+   "label": "6.A",
+   "parent": "c6",
+   "at": "31|A. Guarantor waives all rights to"
+  },
+  {
+   "id": "c6.A.1",
+   "label": "6.A.1",
+   "parent": "c6.A",
+   "at": "32|1)"
+  },
+  {
+   "id": "c6.A.2",
+   "label": "6.A.2",
+   "parent": "c6.A",
+   "at": "33|2)"
+  },
+  {
+   "id": "c6.A.3",
+   "label": "6.A.3",
+   "parent": "c6.A",
+   "at": "34|3)"
+  },
+  {
+   "id": "c6.A.4",
+   "label": "6.A.4",
+   "parent": "c6.A",
+   "at": "35|4)"
+  },
+  {
+   "id": "c6.B",
+   "label": "6.B",
+   "parent": "c6",
+   "at": "36|B. Guarantor waives any notice of"
+  },
+  {
+   "id": "c6.B.1",
+   "label": "6.B.1",
+   "parent": "c6.B",
+   "at": "37|1)"
+  },
+  {
+   "id": "c6.B.2",
+   "label": "6.B.2",
+   "parent": "c6.B",
+   "at": "38|2)"
+  },
+  {
+   "id": "c6.B.3",
+   "label": "6.B.3",
+   "parent": "c6.B",
+   "at": "39|3)"
+  },
+  {
+   "id": "c6.B.4",
+   "label": "6.B.4",
+   "parent": "c6.B",
+   "at": "40|4)"
+  },
+  {
+   "id": "c6.B.5",
+   "label": "6.B.5",
+   "parent": "c6.B",
+   "at": "41|5)"
+  },
+  {
+   "id": "c6.B.6",
+   "label": "6.B.6",
+   "parent": "c6.B",
+   "at": "42|6)"
+  },
+  {
+   "id": "c6.B.7",
+   "label": "6.B.7",
+   "parent": "c6.B",
+   "at": "43|7)"
+  },
+  {
+   "id": "c6.C",
+   "label": "6.C",
+   "parent": "c6",
+   "at": "44|C. Guarantor waives defenses"
+  },
+  {
+   "id": "c6.C.1",
+   "label": "6.C.1",
+   "parent": "c6.C",
+   "at": "45|1)"
+  },
+  {
+   "id": "c6.C.2",
+   "label": "6.C.2",
+   "parent": "c6.C",
+   "at": "46|2)"
+  },
+  {
+   "id": "c6.C.3",
+   "label": "6.C.3",
+   "parent": "c6.C",
+   "at": "47|3)"
+  },
+  {
+   "id": "c6.C.4",
+   "label": "6.C.4",
+   "parent": "c6.C",
+   "at": "48|4)"
+  },
+  {
+   "id": "c6.C.5",
+   "label": "6.C.5",
+   "parent": "c6.C",
+   "at": "49|5)"
+  },
+  {
+   "id": "c6.C.6",
+   "label": "6.C.6",
+   "parent": "c6.C",
+   "at": "50|6)"
+  },
+  {
+   "id": "c6.C.7",
+   "label": "6.C.7",
+   "parent": "c6.C",
+   "at": "51|7)"
+  },
+  {
+   "id": "c6.C.8",
+   "label": "6.C.8",
+   "parent": "c6.C",
+   "at": "52|8)"
+  },
+  {
+   "id": "c6.C.9",
+   "label": "6.C.9",
+   "parent": "c6.C",
+   "at": "53|9)"
+  },
+  {
+   "id": "c6.C.10",
+   "label": "6.C.10",
+   "parent": "c6.C",
+   "at": "54|10)"
+  },
+  {
+   "id": "c6.C.11",
+   "label": "6.C.11",
+   "parent": "c6.C",
+   "at": "55|11)"
+  },
+  {
+   "id": "c6.C.12",
+   "label": "6.C.12",
+   "parent": "c6.C",
+   "at": "56|12)"
+  },
+  {
+   "id": "c6.C.13",
+   "label": "6.C.13",
+   "parent": "c6.C",
+   "at": "57|13)"
+  },
+  {
+   "id": "c6.C.14",
+   "label": "6.C.14",
+   "parent": "c6.C",
+   "at": "58|14)"
+  },
+  {
+   "id": "c6.C.15",
+   "label": "6.C.15",
+   "parent": "c6.C",
+   "at": "59|15)"
+  },
+  {
+   "id": "c6.C.16",
+   "label": "6.C.16",
+   "parent": "c6.C",
+   "at": "60|16)"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "DUTIES AS TO COLLATERAL",
+   "at": "61|7. DUTIES AS TO COLLATERAL"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": "62|8. SUCCESSORS AND ASSIGNS"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "GENERAL PROVISIONS",
+   "at": "63|9. GENERAL PROVISIONS"
+  },
+  {
+   "id": "c9.A",
+   "label": "9.A",
+   "heading": "ENFORCEMENT EXPENSES",
+   "parent": "c9",
+   "at": "64|A. ENFORCEMENT EXPENSES"
+  },
+  {
+   "id": "c9.B",
+   "label": "9.B",
+   "heading": "SBA NOT A CO-GUARANTOR",
+   "parent": "c9",
+   "at": "65|B. SBA NOT A CO-GUARANTOR"
+  },
+  {
+   "id": "c9.C",
+   "label": "9.C",
+   "heading": "SUBROGATION RIGHTS",
+   "parent": "c9",
+   "at": "66|C. SUBROGATION RIGHTS"
+  },
+  {
+   "id": "c9.D",
+   "label": "9.D",
+   "heading": "JOINT AND SEVERAL LIABILITY",
+   "parent": "c9",
+   "at": "67|D. JOINT AND SEVERAL LIABILITY"
+  },
+  {
+   "id": "c9.E",
+   "label": "9.E",
+   "heading": "DOCUMENT SIGNING",
+   "parent": "c9",
+   "at": "68|E. DOCUMENT SIGNING"
+  },
+  {
+   "id": "c9.F",
+   "label": "9.F",
+   "heading": "FINANCIAL STATEMENTS",
+   "parent": "c9",
+   "at": "69|F. FINANCIAL STATEMENTS"
+  },
+  {
+   "id": "c9.G",
+   "label": "9.G",
+   "heading": "LENDER’S RIGHTS CUMULATIVE, NOT WAIVED",
+   "parent": "c9",
+   "at": "70|G. LENDER’S RIGHTS CUMULATIVE, NOT WAIVED"
+  },
+  {
+   "id": "c9.H",
+   "label": "9.H",
+   "heading": "ORAL STATEMENTS NOT BINDING",
+   "parent": "c9",
+   "at": "71|H. ORAL STATEMENTS NOT BINDING"
+  },
+  {
+   "id": "c9.I",
+   "label": "9.I",
+   "heading": "SEVERABILITY",
+   "parent": "c9",
+   "at": "72|I. SEVERABILITY"
+  },
+  {
+   "id": "c9.J",
+   "label": "9.J",
+   "heading": "CONSIDERATION",
+   "parent": "c9",
+   "at": "73|J. CONSIDERATION"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "STATE-SPECIFIC PROVISIONS",
+   "at": "74|10. STATE-SPECIFIC PROVISIONS"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "GUARANTOR ACKNOWLEDGMENT OF TERMS",
+   "at": "75|11. GUARANTOR ACKNOWLEDGMENT OF TERMS"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "GUARANTOR NAME(S) AND SIGNATURE(S)",
+   "at": "76|12. GUARANTOR NAME(S) AND SIGNATURE(S)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Guarantor",
+   "kind": "other",
+   "role": "Guarantor",
+   "at": "5|Guarantor",
+   "note": "Template. May be an individual or an entity.",
+   "aliases": [
+    "GUARANTOR"
+   ],
+   "not_in": [
+    "CO-GUARANTOR"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Lender",
+   "kind": "company",
+   "role": "Lender",
+   "at": "7|Lender",
+   "aliases": [
+    "LENDER"
+   ],
+   "note": "Name left blank. Read as a lending business.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Small Business Administration",
+   "kind": "public_body",
+   "role": "SBA",
+   "aliases": [
+    "SBA",
+    "U.S. Small Business Administration"
+   ],
+   "at": "18|Small Business Administration",
+   "not_in": [
+    "SBA Loan"
+   ],
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "13#1|Note",
+   "meaning": "13|the promissory note dated >> from Borrower to Lender"
+  },
+  {
+   "id": "d2",
+   "term": "15|Collateral",
+   "meaning": "15|any property taken as security for payment of the Note or any guarantee of the Note"
+  },
+  {
+   "id": "d3",
+   "term": "16|Loan",
+   "meaning": "16|the loan evidenced by the Note"
+  },
+  {
+   "id": "d4",
+   "term": "17|Loan Documents",
+   "meaning": "17|the documents related to the Loan >> pledges Collateral"
+  },
+  {
+   "id": "d5",
+   "term": "18|SBA",
+   "meaning": "18|the Small Business Administration, an Agency of the United States of America",
+   "party": "p3"
+  },
+  {
+   "id": "d6",
+   "term": "62#1|Guarantor",
+   "meaning": "62|heirs and successors",
+   "party": "p1",
+   "note": "\"Includes\" wording; nothing else defines the term"
+  },
+  {
+   "id": "d7",
+   "term": "62#1|Lender",
+   "meaning": "62|its successors and assigns",
+   "party": "p2",
+   "note": "\"Includes\" wording; nothing else defines the term"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "11|when Lender makes written demand upon Guarantor"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "20|except to increase the amounts due under the Note"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "58|If Lender modifies the Note >> without Guarantor’s consent"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "69|as Lender requires"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "8|Date"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": "13#1|_________________________________________",
+   "note": "Blank date of the promissory note"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": "11|demanding payment from Guarantor",
+   "at": "11|before demanding payment from Guarantor"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": "66|Note is paid in full",
+   "at": "66|until the Note is paid in full"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": "13|_________________________________________________________________________________________ Dollars",
+   "note": "Blank"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": "9|Note Amount",
+   "note": "Blank cover field"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "11|guarantees",
+   "action": "11|payment to Lender of all amounts owing under the Note",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "11|must",
+   "action": "11|pay all amounts due under the Note",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "11|is not required to",
+   "action": "11|seek payment from any other source",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "20|Modify the terms of the Note or any other Loan Document",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "21|Refrain from taking any action on the Note, the Collateral, or any guarantee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "22|Release any Borrower or any guarantor of the Note",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "23|Compromise or settle with the Borrower or any guarantor of the Note",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "24|Substitute or release any of the Collateral, whether >> in return",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "25|Foreclose upon >> without advertisement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "26|Bid or buy at any sale >> Lender chooses",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "27|Exercise any rights it has, including those in the Note and other Loan Documents",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "28|may",
+   "action": "28|use state or local procedures >> other purposes",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "29|may not",
+   "action": "29|claim or assert any local or state law >> preempt federal law",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": "58|will not be liable for",
+   "action": "58|the increased amounts and related interest and expenses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|preserve the Collateral pledged by Guarantor to secure this Guarantee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": "61|has no duty to",
+   "action": "61|preserve or dispose of any Collateral",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "64|promises to",
+   "action": "64|pay all expenses Lender incurs >> fees and costs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "68|must",
+   "action": "68|sign all documents necessary >> liens on Collateral",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "69|must",
+   "action": "69|give Lender financial statements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "70#1|may",
+   "action": "70|exercise any of its rights separately or together, as many times as it chooses",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "70#2|may",
+   "action": "70|delay or forgo enforcing any of its rights without losing or impairing any of them",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "71|may not",
+   "action": "71|use an oral statement >> defense to this Guarantee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "exemption",
+   "trigger": "65|has no",
+   "action": "65|right of contribution from SBA",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Denial of a right, read like \"not entitled to claim\""
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "66|has no",
+   "action": "66|subrogation rights as to the Note or the Collateral",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Denial of a right, read like \"not entitled to claim\""
+  }
+ ],
+ "references": [],
+ "consequences": [],
+ "notes": "SBA form with blank cover fields. Borrower is named but gets no duty or right. The waivers in clause 6 and the statement that Lender's actions do not release Guarantor are not norms."
+}

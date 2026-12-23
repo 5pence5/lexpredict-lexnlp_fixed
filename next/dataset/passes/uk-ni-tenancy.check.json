@@ -1,0 +1,29 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 194,
+ "not_shown": [
+  "d1",
+  "l16",
+  "n12",
+  "n17",
+  "n4",
+  "n49",
+  "n5",
+  "n69",
+  "n80",
+  "t20",
+  "t8",
+  "x20"
+ ],
+ "disputed": {
+  "n22": {
+   "why": "Later readers split on counterparties: mechanism is \"provided free of charge by the scheme administrator\" / Either tenant or landlord may use it against the other in a dispute.",
+   "should": "Tenancy Deposit Scheme Administrator"
+  },
+  "n88": {
+   "why": "Later readers split on conditions: court order needed only to evict; like \"To view documents you need a ticket\" LATER / \"In order to\" states purpose, and sits in the previous sentence. LATER",
+   "should": "\"In order to evict a tenant(s)\" [213]"
+  }
+ }
+}

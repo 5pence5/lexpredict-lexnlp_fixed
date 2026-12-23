@@ -1,0 +1,2576 @@
+{
+ "format": "1.0",
+ "id": "uk-dfe-information-sharing",
+ "language": "en",
+ "title": "Information sharing agreement template",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "information sharing",
+ "split": "dev",
+ "group": "dfe-sharing",
+ "publisher": "Department for Education",
+ "page": "https://www.gov.uk/government/publications/information-sharing-agreement-template",
+ "url": "https://assets.publishing.service.gov.uk/media/69a988838fd807b03bbe92d0/Information_sharing_agreement_template_for_childminder_agencies_and_local_authorities.docx",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "99ed3453ac14828c2688ad5a48a2ef6f647c54af487a5fd81635666bb3fedc88",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Information packs",
+   "heading": "Information packs",
+   "at": {
+    "start": 234,
+    "end": 1240,
+    "quote": "Information packs\n\n[Local authority’s name] agrees to provide a basic information pack to [childminder agency’ name] which will include key contacts, relevant processes, entitlements guidance (or links to it) and the information which needs to be shared with them (for example to carry out background checks) within [XX] days of starting work with [childminder agency’s name].\n\n[Childminder agency’s name] agrees to provide a basic information pack to [local authority’s name] which will include key contacts, relevant processes, guidance on their quality assurance processes and assessments and the information which needs to be shared with them in order to register childminders as soon as possible, within [XX] days of starting work with [local authority’s name]. Where a local authority uses a template for gathering this information, the size of the template will be proportionate to the amount of information being provided.\n\nFurther detail on the information to include is in the following sections."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "Safeguarding Information",
+   "heading": "Safeguarding Information",
+   "at": {
+    "start": 1242,
+    "end": 2042,
+    "quote": "Safeguarding Information\n\n[Local authority’s name] agrees to share safeguarding processes and key contacts within [XX] days of a childminder agency and local authority starting to work together. And [local authority’s name] will provide updates to [childminder agency’s name] as and when changes to the safeguarding processes and key contacts occur.\n\n[Childminder agency’s name] agrees to give their registered providers in the area details (where offered) of a) [local authority’s name]’s Designated Safeguarding Lead training and b) [local authority’s name]’s safeguarding email updates subscription contact in order to facilitate an understanding of local safeguarding focuses and needs or c) recommend that the provider signs up to updates from the Local Safeguarding Children Partnership (LSCP)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "Safeguarding Information a)",
+   "parent": "c2",
+   "at": {
+    "start": 1702,
+    "end": 1773,
+    "quote": "a) [local authority’s name]’s Designated Safeguarding Lead training and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "Safeguarding Information b)",
+   "parent": "c2",
+   "at": {
+    "start": 1774,
+    "end": 1934,
+    "quote": "b) [local authority’s name]’s safeguarding email updates subscription contact in order to facilitate an understanding of local safeguarding focuses and needs or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2c",
+   "label": "Safeguarding Information c)",
+   "parent": "c2",
+   "at": {
+    "start": 1935,
+    "end": 2042,
+    "quote": "c) recommend that the provider signs up to updates from the Local Safeguarding Children Partnership (LSCP)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "Data Protection",
+   "heading": "Data Protection",
+   "at": {
+    "start": 2044,
+    "end": 2330,
+    "quote": "Data Protection\n\nChildminder agencies and local authorities need to understand their responsibilities under UK data protection laws, including the UK General Data Protection Regulations (UK GDPR), the Data Protection Act 2018, and, where applicable, the Freedom of Information Act 2000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "Registration, suspensions, cancellations, entitlements and funding",
+   "heading": "Registration, suspensions, cancellations, entitlements and funding",
+   "at": {
+    "start": 2332,
+    "end": 4720,
+    "quote": "Registration, suspensions, cancellations, entitlements and funding\n\nFor the purposes of a childminder agency’s registration of a provider and carrying out background checks, [local authority’s name] agrees to the following (where appropriate):\n\n• to provide guidance for using their submission portal where one is used\n\n• to do its best to ensure that the associated administrative burden for providers and childminder agencies is proportionate (some childminder agencies might be able to share examples of specific forms that other local authorities have asked them to complete which they deem reasonably sized)\n\n• to provide rolling deadline dates for headcount submissions\n\nIn considering registration applications from prospective childminders and providers of childcare on domestic premises (CODPs), agencies must assure themselves of the applicant and any assistants’ suitability, including their capacity to deliver the requirements of the EYFS1.\n\nChildminder agencies must have arrangements in place to conduct background checks on the provider with the local authority or local authorities where the person has lived in the 5 years prior to making their application for registration, and with Ofsted2.\n\n[Local authority’s name] will endeavour to carry out background checks on prospective providers within [XX days or XX weeks – delete as appropriate] and to keep [childminder agency’s name] informed on progress or delays at specific points within this period [set out specific check-ins (for example every week or XX days)]\n\nWhere local authority checks are carried out outside the team agreeing this information sharing agreement, [local authority’s name] will obtain likely timescales from the 3rd party team, and help [childminder agency’s name] to complete checks when they take longer than that to complete. This may include the provision of escalation contacts to [childminder agency’s name] if the timeframes set out above are missed.\n\n[Local authority’s name] agrees to provide both adult and child social care contacts to [childminder agency’s name] where appropriate.\n\n[Childminder agency’s name] agrees to provide newly registered providers’ information3 [at the point of registration or starting to register with a childminder agency in the area or when the provider is ready to offer childcare places within XX days of registration – add timeframe as appropriate]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "Signing up to deliver the entitlements and other related tasks",
+   "heading": "Signing up to deliver the entitlements and other related tasks",
+   "at": {
+    "start": 4722,
+    "end": 5408,
+    "quote": "Signing up to deliver the entitlements and other related tasks\n\n[Local authority’s name] also agrees to provide [childminder agency’s name] a contact email address, a clear description of, or link to the process of signing up to deliver the entitlements and information about the entitlements (including any potential restrictions), including:\n\n• hourly funding rates\n\n• providers nominating their preferred bank account for payments (if available at the local authority)\n\n• providing itemised invoices showing payments, eligible hours and actual hours claimed by the child or provider (if required)\n\n• sharing remittance details promptly and clearly within [XX days – agreed timeframe]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "Cancellation or suspension of a registration",
+   "heading": "Cancellation or suspension of a registration",
+   "at": {
+    "start": 5410,
+    "end": 6444,
+    "quote": "Cancellation or suspension of a registration\n\n[Childminder agency’s name] must inform [local authority’s name] of any suspension or cancellation of any provider’s registration. The childminder agency and local authority may agree that the childminder agency will take this action within [XX hours – timeframe agreed with the local authority]. Our discussions with local authorities and childminder agencies and the suggestions we received about this have indicated that 24 to 48 hours is the most reasonable timeframe.\n\n[Childminder agency’s name] agrees to inform [local authority’s name] of any relevant changes to a provider’s details within [XX hours – timeframe agreed with the local authority]. Our discussions with local authorities and childminder agencies and the suggestions we received about this have indicated that 24 to 48 hours is the most reasonable timeframe.\n\n[Local authority’s name] agrees to update its system with this information within [XX] days of receipt of the notification from [childminder agency’s name]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "Resignation of a registration",
+   "heading": "Resignation of a registration",
+   "at": {
+    "start": 6446,
+    "end": 6813,
+    "quote": "Resignation of a registration\n\n1.\n\n2.\n\n3.\n\n4.\n\n5.\n\n6.\n\n7.\n\n8.\n\n9.\n\n10.\n\n11.\n\n12.\n\n13.\n\n14.\n\n15.\n\n16.\n\n17.\n\n[Childminder agency’s name] must inform [local authority’s name] when a provider in the area resigns their registration and ceases to operate. They may agree that the childminder agency will do this within [XX days – timeframe agreed with the local authority]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "Concerns over a childminder authority’s provider in the area",
+   "heading": "Concerns over a childminder authority’s provider in the area",
+   "at": {
+    "start": 6815,
+    "end": 7948,
+    "quote": "Concerns over a childminder authority’s provider in the area\n\n[Local authority’s name] agrees to raise any safeguarding concerns with the relevant childminder agency within [XX hours – timeframe agreed with the childminder agency] of becoming aware of them. Our discussions with local authorities and childminder agencies and the suggestions we received about this have indicated that 24 hours is the most reasonable timeframe for doing this.\n\n[Local authority’s name] agrees to raise any less urgent concerns with the relevant childminder agency within [XX days – timeframe agreed with the childminder agency] of becoming aware of them.\n\n[Local authority’s name] agrees to provide a designated contact for safeguarding concerns or issues or monitored central mailbox to [childminder agency’s name] and to provide any updates to these contact details within [XX] working days of a change occurring.\n\n[Childminder agency’s name] agrees to inform [local authority’s name] of any safeguarding concerns or incidents involving any of their providers within [XX hours – timeframe agreed with the local authority] of becoming aware of them."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "Visits, monitoring and quality assurance process",
+   "heading": "Visits, monitoring and quality assurance process",
+   "at": {
+    "start": 7950,
+    "end": 9193,
+    "quote": "Visits, monitoring and quality assurance process\n\n[Local authority’s name] agrees to inform [childminder agency’s name] of any planned visits to a childminder agency registered provider and to give [childminder agency’s name] at least [XX] days’ notice.\n\nIf [local authority’s name] prefers, the provider who is about to be visited will inform the childminder agency of a proposed visit. [Local authority’s name] agrees to remind the provider to inform their childminder agency when notification of a planned visit is given.\n\n[Local authority’s name] agrees to clarify the purpose and timing of any visits.\n\n[Childminder agency’s name] agrees to share their quality assurance visit outcomes with [local authority’s name] within [XX] days of making the assessment.\n\n[Childminder agency’s name] agrees to share their quality assurance frameworks or an explanation of their assessment categories with [local authority’s name] with the aim of making the process as transparent, clear and understandable as possible to those not directly involved in it.\n\n[Local authority’s name] agrees to discuss the purpose of any EYFS compliance visits with [childminder agency’s name] to ensure it is not a duplication of what [childminder agency’s name] does."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "Communication and SEND provision",
+   "heading": "Communication and SEND provision",
+   "at": {
+    "start": 9195,
+    "end": 9844,
+    "quote": "Communication and SEND provision\n\n[Local authority’s name] agrees to provide a designated contact on SEND issues or monitored central mailbox to [childminder agency’s name] and to provide any updates to these contact details within [XX] working days of a change to the designated contact occurring.\n\n[Local authority’s name] and [childminder agency’s name] agree to meet every [agreed timeframe] to discuss updates, emerging priorities and to resolve issues.\n\n[Childminder agency’s name] agrees to highlight any providers specialising in SEND to [local authority’s name] and to provide updates within [XX] days of the information becoming available."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "Signatures",
+   "heading": "Signatures",
+   "at": {
+    "start": 9846,
+    "end": 10168,
+    "quote": "Signatures\n\nThis agreement is not legally binding and does not create any legal obligations or liabilities for either party. It makes reference to some existing legal obligations, but these are not exhaustive. By signing this agreement, you agree to aim to maintain the terms set out within it to the best of your ability."
+   },
+   "note": "Kept as a clause because operative text follows the title. There is no signature block.",
+   "found_by": "a"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "local authority",
+   "kind": "public_body",
+   "role": "local authority",
+   "aliases": [
+    "[local authority’s name]",
+    "[Local authority’s name]"
+   ],
+   "at": {
+    "start": 175,
+    "end": 199,
+    "quote": "[local authority’s name]"
+   },
+   "note": "Template with a blank name. The bare label is sometimes used for local authorities in general.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 175,
+     "end": 199,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 253,
+     "end": 277,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 686,
+     "end": 710,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 975,
+     "end": 999,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 1009,
+     "end": 1024,
+     "quote": "local authority"
+    },
+    {
+     "start": 1268,
+     "end": 1292,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 1394,
+     "end": 1409,
+     "quote": "local authority"
+    },
+    {
+     "start": 1441,
+     "end": 1465,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 1705,
+     "end": 1729,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 1777,
+     "end": 1801,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 2506,
+     "end": 2530,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 3394,
+     "end": 3409,
+     "quote": "local authority"
+    },
+    {
+     "start": 3544,
+     "end": 3568,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 3874,
+     "end": 3889,
+     "quote": "local authority"
+    },
+    {
+     "start": 3975,
+     "end": 3999,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 4286,
+     "end": 4310,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 4786,
+     "end": 4810,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 5177,
+     "end": 5192,
+     "quote": "local authority"
+    },
+    {
+     "start": 5496,
+     "end": 5520,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 5614,
+     "end": 5629,
+     "quote": "local authority"
+    },
+    {
+     "start": 5735,
+     "end": 5750,
+     "quote": "local authority"
+    },
+    {
+     "start": 5975,
+     "end": 5999,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 6093,
+     "end": 6108,
+     "quote": "local authority"
+    },
+    {
+     "start": 6288,
+     "end": 6312,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 6593,
+     "end": 6617,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 6796,
+     "end": 6811,
+     "quote": "local authority"
+    },
+    {
+     "start": 6877,
+     "end": 6901,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 7259,
+     "end": 7283,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 7454,
+     "end": 7478,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 7760,
+     "end": 7784,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 7905,
+     "end": 7920,
+     "quote": "local authority"
+    },
+    {
+     "start": 8000,
+     "end": 8024,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 8208,
+     "end": 8232,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 8338,
+     "end": 8362,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 8476,
+     "end": 8500,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 8646,
+     "end": 8670,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 8848,
+     "end": 8872,
+     "quote": "[local authority’s name]"
+    },
+    {
+     "start": 9000,
+     "end": 9024,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 9229,
+     "end": 9253,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 9495,
+     "end": 9519,
+     "quote": "[Local authority’s name]"
+    },
+    {
+     "start": 9741,
+     "end": 9765,
+     "quote": "[local authority’s name]"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "childminder agency",
+   "kind": "company",
+   "role": "childminder agency",
+   "aliases": [
+    "[childminder agency’s name]",
+    "[Childminder agency’s name]",
+    "[childminder agency’ name]"
+   ],
+   "at": {
+    "start": 204,
+    "end": 231,
+    "quote": "[childminder agency’s name]"
+   },
+   "note": "Template with a blank name. The bare label is sometimes used for agencies in general.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 204,
+     "end": 231,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 324,
+     "end": 350,
+     "quote": "[childminder agency’ name]"
+    },
+    {
+     "start": 582,
+     "end": 609,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 612,
+     "end": 639,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 1371,
+     "end": 1389,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 1490,
+     "end": 1517,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 1593,
+     "end": 1620,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 2422,
+     "end": 2440,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 3705,
+     "end": 3732,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 4064,
+     "end": 4091,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 4213,
+     "end": 4240,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 4374,
+     "end": 4401,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 4422,
+     "end": 4449,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 4570,
+     "end": 4588,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 4834,
+     "end": 4861,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 5456,
+     "end": 5483,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 5591,
+     "end": 5609,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 5649,
+     "end": 5667,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 5930,
+     "end": 5957,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 6416,
+     "end": 6443,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 6553,
+     "end": 6580,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 6720,
+     "end": 6738,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 6962,
+     "end": 6980,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 7026,
+     "end": 7044,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 7343,
+     "end": 7361,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 7406,
+     "end": 7424,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 7586,
+     "end": 7613,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 7715,
+     "end": 7742,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 8042,
+     "end": 8069,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 8097,
+     "end": 8115,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 8148,
+     "end": 8175,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 8298,
+     "end": 8316,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 8409,
+     "end": 8427,
+     "quote": "childminder agency"
+    },
+    {
+     "start": 8558,
+     "end": 8585,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 8715,
+     "end": 8742,
+     "quote": "[Childminder agency’s name]"
+    },
+    {
+     "start": 9090,
+     "end": 9117,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 9160,
+     "end": 9187,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 9340,
+     "end": 9367,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 9524,
+     "end": 9551,
+     "quote": "[childminder agency’s name]"
+    },
+    {
+     "start": 9655,
+     "end": 9682,
+     "quote": "[Childminder agency’s name]"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 2036,
+    "end": 2040,
+    "quote": "LSCP"
+   },
+   "meaning": {
+    "start": 1991,
+    "end": 2034,
+    "quote": "the Local Safeguarding Children Partnership"
+   },
+   "uses": [
+    {
+     "start": 2036,
+     "end": 2040,
+     "quote": "LSCP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 2231,
+    "end": 2238,
+    "quote": "UK GDPR"
+   },
+   "meaning": {
+    "start": 2187,
+    "end": 2229,
+    "quote": "the UK General Data Protection Regulations"
+   },
+   "uses": [
+    {
+     "start": 2231,
+     "end": 2238,
+     "quote": "UK GDPR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 3129,
+    "end": 3134,
+    "quote": "CODPs"
+   },
+   "meaning": {
+    "start": 3084,
+    "end": 3127,
+    "quote": "providers of childcare on domestic premises"
+   },
+   "uses": [
+    {
+     "start": 3129,
+     "end": 3134,
+     "quote": "CODPs"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1001,
+    "end": 1071,
+    "quote": "Where a local authority uses a template for gathering this information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 1518,
+    "end": 1590,
+    "quote": "as and when changes to the safeguarding processes and key contacts occur"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 1684,
+    "end": 1697,
+    "quote": "where offered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2556,
+    "end": 2573,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2633,
+    "end": 2650,
+    "quote": "where one is used"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 3009,
+    "end": 3135,
+    "quote": "In considering registration applications from prospective childminders and providers of childcare on domestic premises (CODPs)"
+   },
+   "note": "Works as 'when considering'.",
+   "found_by": "a"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 3868,
+    "end": 3973,
+    "quote": "Where local authority checks are carried out outside the team agreeing this information sharing agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 4111,
+    "end": 4154,
+    "quote": "when they take longer than that to complete"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 4402,
+    "end": 4419,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 6618,
+    "end": 6694,
+    "quote": "when a provider in the area resigns their registration and ceases to operate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8205,
+    "end": 8240,
+    "quote": "If [local authority’s name] prefers"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 8428,
+    "end": 8473,
+    "quote": "when notification of a planned visit is given"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 550,
+    "end": 559,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 943,
+    "end": 952,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 1356,
+    "end": 1365,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3465,
+    "end": 3472,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3648,
+    "end": 3655,
+    "quote": "XX days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "unit": "week",
+   "role": "deadline",
+   "at": {
+    "start": 3659,
+    "end": 3667,
+    "quote": "XX weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t28",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "period",
+   "at": {
+    "start": 3849,
+    "end": 3853,
+    "quote": "week"
+   },
+   "note": "'every week' given as an example interval.",
+   "found_by": "b"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 3857,
+    "end": 3864,
+    "quote": "XX days"
+   },
+   "note": "Example of how often to check in.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4664,
+    "end": 4671,
+    "quote": "XX days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5381,
+    "end": 5388,
+    "quote": "XX days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 5698,
+    "end": 5706,
+    "quote": "XX hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 5880,
+    "end": 5882,
+    "quote": "24"
+   },
+   "note": "Lower end of '24 to 48 hours'. Drafting advice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 5886,
+    "end": 5894,
+    "quote": "48 hours"
+   },
+   "note": "Upper end of '24 to 48 hours'. Drafting advice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 6056,
+    "end": 6064,
+    "quote": "XX hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 6238,
+    "end": 6240,
+    "quote": "24"
+   },
+   "note": "Lower end of '24 to 48 hours'. Drafting advice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 6244,
+    "end": 6252,
+    "quote": "48 hours"
+   },
+   "note": "Upper end of '24 to 48 hours'. Drafting advice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6370,
+    "end": 6379,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6760,
+    "end": 6767,
+    "quote": "XX days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 6989,
+    "end": 6997,
+    "quote": "XX hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 7200,
+    "end": 7208,
+    "quote": "24 hours"
+   },
+   "note": "Drafting advice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7370,
+    "end": 7377,
+    "quote": "XX days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 7673,
+    "end": 7690,
+    "quote": "[XX] working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 7868,
+    "end": 7876,
+    "quote": "XX hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 8185,
+    "end": 8194,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8678,
+    "end": 8687,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 9427,
+    "end": 9444,
+    "quote": "[XX] working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t26",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 9572,
+    "end": 9590,
+    "quote": "[agreed timeframe]"
+   },
+   "note": "Blank with no unit printed.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9796,
+    "end": 9805,
+    "quote": "[XX] days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 563,
+    "end": 609,
+    "quote": "starting work with [childminder agency’s name]"
+   },
+   "at": {
+    "start": 543,
+    "end": 609,
+    "quote": "within [XX] days of starting work with [childminder agency’s name]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 956,
+    "end": 999,
+    "quote": "starting work with [local authority’s name]"
+   },
+   "at": {
+    "start": 936,
+    "end": 999,
+    "quote": "within [XX] days of starting work with [local authority’s name]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 1369,
+    "end": 1435,
+    "quote": "a childminder agency and local authority starting to work together"
+   },
+   "at": {
+    "start": 1349,
+    "end": 1435,
+    "quote": "within [XX] days of a childminder agency and local authority starting to work together"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6",
+    "t5"
+   ],
+   "at": {
+    "start": 3640,
+    "end": 3692,
+    "quote": "within [XX days or XX weeks – delete as appropriate]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t28",
+    "t7"
+   ],
+   "at": {
+    "start": 3764,
+    "end": 3866,
+    "quote": "at specific points within this period [set out specific check-ins (for example every week or XX days)]"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": {
+    "start": 4526,
+    "end": 4600,
+    "quote": "registration or starting to register with a childminder agency in the area"
+   },
+   "at": {
+    "start": 4510,
+    "end": 4600,
+    "quote": "at the point of registration or starting to register with a childminder agency in the area"
+   },
+   "note": "First of two alternatives to choose between.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 4604,
+    "end": 4687,
+    "quote": "when the provider is ready to offer childcare places within XX days of registration"
+   },
+   "note": "Second of two alternatives to choose between. The clock runs from registration.",
+   "anchor": {
+    "start": 4675,
+    "end": 4687,
+    "quote": "registration"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": {
+    "start": 5352,
+    "end": 5360,
+    "quote": "promptly"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 5373,
+    "end": 5408,
+    "quote": "within [XX days – agreed timeframe]"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 5690,
+    "end": 5751,
+    "quote": "within [XX hours – timeframe agreed with the local authority]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "at": {
+    "start": 6048,
+    "end": 6109,
+    "quote": "within [XX hours – timeframe agreed with the local authority]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 6383,
+    "end": 6443,
+    "quote": "receipt of the notification from [childminder agency’s name]"
+   },
+   "at": {
+    "start": 6363,
+    "end": 6443,
+    "quote": "within [XX] days of receipt of the notification from [childminder agency’s name]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "at": {
+    "start": 6752,
+    "end": 6812,
+    "quote": "within [XX days – timeframe agreed with the local authority]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "anchor": {
+    "start": 7049,
+    "end": 7071,
+    "quote": "becoming aware of them"
+   },
+   "at": {
+    "start": 6981,
+    "end": 7071,
+    "quote": "within [XX hours – timeframe agreed with the childminder agency] of becoming aware of them"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "anchor": {
+    "start": 7429,
+    "end": 7451,
+    "quote": "becoming aware of them"
+   },
+   "at": {
+    "start": 7362,
+    "end": 7451,
+    "quote": "within [XX days – timeframe agreed with the childminder agency] of becoming aware of them"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t21"
+   ],
+   "anchor": {
+    "start": 7694,
+    "end": 7712,
+    "quote": "a change occurring"
+   },
+   "at": {
+    "start": 7666,
+    "end": 7712,
+    "quote": "within [XX] working days of a change occurring"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t22"
+   ],
+   "anchor": {
+    "start": 7925,
+    "end": 7947,
+    "quote": "becoming aware of them"
+   },
+   "at": {
+    "start": 7860,
+    "end": 7947,
+    "quote": "within [XX hours – timeframe agreed with the local authority] of becoming aware of them"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "at_least_before",
+   "times": [
+    "t23"
+   ],
+   "at": {
+    "start": 8176,
+    "end": 8202,
+    "quote": "at least [XX] days’ notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "times": [
+    "t24"
+   ],
+   "anchor": {
+    "start": 8691,
+    "end": 8712,
+    "quote": "making the assessment"
+   },
+   "at": {
+    "start": 8671,
+    "end": 8712,
+    "quote": "within [XX] days of making the assessment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t25"
+   ],
+   "anchor": {
+    "start": 9448,
+    "end": 9492,
+    "quote": "a change to the designated contact occurring"
+   },
+   "at": {
+    "start": 9420,
+    "end": 9492,
+    "quote": "within [XX] working days of a change to the designated contact occurring"
+   },
+   "found_by": "ab"
+  },
+  {
+   "relation": "during",
+   "times": [
+    "t26"
+   ],
+   "at": {
+    "start": 9566,
+    "end": 9590,
+    "quote": "every [agreed timeframe]"
+   },
+   "note": "how often the parties meet; the length is left blank",
+   "id": "lnew1",
+   "found_by": "b"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t27"
+   ],
+   "anchor": {
+    "start": 9813,
+    "end": 9843,
+    "quote": "information becoming available"
+   },
+   "at": {
+    "start": 9789,
+    "end": 9843,
+    "quote": "within [XX] days of the information becoming available"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 278,
+    "end": 287,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 288,
+    "end": 542,
+    "quote": "provide a basic information pack to [childminder agency’ name] which will include key contacts, relevant processes, entitlements guidance (or links to it) and the information which needs to be shared with them (for example to carry out background checks)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 640,
+    "end": 649,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 650,
+    "end": 934,
+    "quote": "provide a basic information pack to [local authority’s name] which will include key contacts, relevant processes, guidance on their quality assurance processes and assessments and the information which needs to be shared with them in order to register childminders as soon as possible"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1098,
+    "end": 1102,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1103,
+    "end": 1163,
+    "quote": "be proportionate to the amount of information being provided"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "A standard for the template the local authority chooses to use.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1293,
+    "end": 1302,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1303,
+    "end": 1348,
+    "quote": "share safeguarding processes and key contacts"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1466,
+    "end": 1470,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1471,
+    "end": 1517,
+    "quote": "provide updates to [childminder agency’s name]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1621,
+    "end": 1630,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1631,
+    "end": 1931,
+    "quote": "give their registered providers in the area details (where offered) of a) [local authority’s name]’s Designated Safeguarding Lead training and b) [local authority’s name]’s safeguarding email updates subscription contact in order to facilitate an understanding of local safeguarding focuses and needs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Items a) and b) are both things to give, so one norm. Item c) is an alternative to them.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 1621,
+    "end": 1630,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1938,
+    "end": 2041,
+    "quote": "recommend that the provider signs up to updates from the Local Safeguarding Children Partnership (LSCP)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "An alternative to items a) and b).",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2104,
+    "end": 2111,
+    "quote": "need to"
+   },
+   "action": {
+    "start": 2112,
+    "end": 2329,
+    "quote": "understand their responsibilities under UK data protection laws, including the UK General Data Protection Regulations (UK GDPR), the Data Protection Act 2018, and, where applicable, the Freedom of Information Act 2000"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Written of agencies and authorities in general. 'Need to' read as a duty; it could be read as background.",
+   "found_by": "a"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2531,
+    "end": 2540,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2582,
+    "end": 2632,
+    "quote": "provide guidance for using their submission portal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2531,
+    "end": 2540,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2657,
+    "end": 2776,
+    "quote": "do its best to ensure that the associated administrative burden for providers and childminder agencies is proportionate"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 2531,
+    "end": 2540,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2951,
+    "end": 3007,
+    "quote": "provide rolling deadline dates for headcount submissions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3146,
+    "end": 3150,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3151,
+    "end": 3284,
+    "quote": "assure themselves of the applicant and any assistants’ suitability, including their capacity to deliver the requirements of the EYFS1"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "May restate a legal requirement. The final 1 is a footnote mark.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3308,
+    "end": 3312,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3313,
+    "end": 3541,
+    "quote": "have arrangements in place to conduct background checks on the provider with the local authority or local authorities where the person has lived in the 5 years prior to making their application for registration, and with Ofsted2"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "May restate a legal requirement. The final 2 is a footnote mark.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3569,
+    "end": 3573,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3574,
+    "end": 3639,
+    "quote": "endeavour to carry out background checks on prospective providers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3569,
+    "end": 3573,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3700,
+    "end": 3763,
+    "quote": "keep [childminder agency’s name] informed on progress or delays"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "'And to keep' hangs on 'will endeavour to', so this may be a duty to try.",
+   "found_by": "a"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4000,
+    "end": 4004,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4005,
+    "end": 4053,
+    "quote": "obtain likely timescales from the 3rd party team"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4000,
+    "end": 4004,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4059,
+    "end": 4110,
+    "quote": "help [childminder agency’s name] to complete checks"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4311,
+    "end": 4320,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4321,
+    "end": 4401,
+    "quote": "provide both adult and child social care contacts to [childminder agency’s name]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4450,
+    "end": 4459,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4460,
+    "end": 4508,
+    "quote": "provide newly registered providers’ information3"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ],
+   "note": "The final 3 is a footnote mark.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 4816,
+    "end": 4825,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4826,
+    "end": 5053,
+    "quote": "provide [childminder agency’s name] a contact email address, a clear description of, or link to the process of signing up to deliver the entitlements and information about the entitlements (including any potential restrictions)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The first three bullets list what the information covers. The fourth has its own time limit and is a separate norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 4816,
+    "end": 4825,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5325,
+    "end": 5351,
+    "quote": "sharing remittance details"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l20",
+    "l21"
+   ],
+   "note": "A bullet in the list of information, but an act with its own time limit.",
+   "found_by": "b"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5484,
+    "end": 5488,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5489,
+    "end": 5585,
+    "quote": "inform [local authority’s name] of any suspension or cancellation of any provider’s registration"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The next sentence lets the parties agree the time limit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5958,
+    "end": 5967,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5968,
+    "end": 6047,
+    "quote": "inform [local authority’s name] of any relevant changes to a provider’s details"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 6313,
+    "end": 6322,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6323,
+    "end": 6362,
+    "quote": "update its system with this information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 6581,
+    "end": 6585,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6586,
+    "end": 6617,
+    "quote": "inform [local authority’s name]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "The next sentence lets the parties agree the time limit.",
+   "found_by": "a"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6902,
+    "end": 6911,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6912,
+    "end": 6980,
+    "quote": "raise any safeguarding concerns with the relevant childminder agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7284,
+    "end": 7293,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7294,
+    "end": 7361,
+    "quote": "raise any less urgent concerns with the relevant childminder agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7479,
+    "end": 7488,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7489,
+    "end": 7613,
+    "quote": "provide a designated contact for safeguarding concerns or issues or monitored central mailbox to [childminder agency’s name]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7479,
+    "end": 7488,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7621,
+    "end": 7665,
+    "quote": "provide any updates to these contact details"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 7743,
+    "end": 7752,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7753,
+    "end": 7859,
+    "quote": "inform [local authority’s name] of any safeguarding concerns or incidents involving any of their providers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8025,
+    "end": 8034,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8035,
+    "end": 8202,
+    "quote": "inform [childminder agency’s name] of any planned visits to a childminder agency registered provider and to give [childminder agency’s name] at least [XX] days’ notice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "note": "Informing of a visit and giving notice of it are one act.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 8282,
+    "end": 8286,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8287,
+    "end": 8336,
+    "quote": "inform the childminder agency of a proposed visit"
+   },
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "The bearer is the provider about to be visited, who is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8363,
+    "end": 8372,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8373,
+    "end": 8427,
+    "quote": "remind the provider to inform their childminder agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 8501,
+    "end": 8510,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8511,
+    "end": 8555,
+    "quote": "clarify the purpose and timing of any visits"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 8586,
+    "end": 8595,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8596,
+    "end": 8670,
+    "quote": "share their quality assurance visit outcomes with [local authority’s name]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 8743,
+    "end": 8752,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8753,
+    "end": 8997,
+    "quote": "share their quality assurance frameworks or an explanation of their assessment categories with [local authority’s name] with the aim of making the process as transparent, clear and understandable as possible to those not directly involved in it"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9025,
+    "end": 9034,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9035,
+    "end": 9192,
+    "quote": "discuss the purpose of any EYFS compliance visits with [childminder agency’s name] to ensure it is not a duplication of what [childminder agency’s name] does"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 9254,
+    "end": 9263,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9264,
+    "end": 9367,
+    "quote": "provide a designated contact on SEND issues or monitored central mailbox to [childminder agency’s name]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 9254,
+    "end": 9263,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9375,
+    "end": 9419,
+    "quote": "provide any updates to these contact details"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 9552,
+    "end": 9560,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 9561,
+    "end": 9652,
+    "quote": "meet every [agreed timeframe] to discuss updates, emerging priorities and to resolve issues"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "How often to meet is not a deadline of any listed kind.",
+   "deadlines": [
+    "lnew1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9683,
+    "end": 9692,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9693,
+    "end": 9765,
+    "quote": "highlight any providers specialising in SEND to [local authority’s name]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 9683,
+    "end": 9692,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9773,
+    "end": 9788,
+    "quote": "provide updates"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 10087,
+    "end": 10095,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 10096,
+    "end": 10167,
+    "quote": "aim to maintain the terms set out within it to the best of your ability"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'You' is each party that signs.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "at": {
+    "start": 1221,
+    "end": 1239,
+    "quote": "following sections"
+   },
+   "note": "Points at all the titled parts that follow.",
+   "found_by": "a"
+  }
+ ],
+ "consequences": []
+}

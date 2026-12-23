@@ -1,0 +1,59 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 247,
+ "not_shown": [
+  "d10",
+  "l11",
+  "l19",
+  "l26",
+  "l8",
+  "n101",
+  "n105",
+  "n38",
+  "n40",
+  "n42",
+  "n5",
+  "n50",
+  "n53",
+  "n94",
+  "n97",
+  "r3",
+  "r9",
+  "x26"
+ ],
+ "disputed": {
+  "d7": {
+   "why": "\"commencing on\" is not what \"Commencement Date\" means; it is a blank date placeholder.",
+   "should": "no definition, or the start date of the Lease Term"
+  },
+  "d8": {
+   "why": "\"expiring on\" is not what \"Expiration Date\" means; it is a blank date placeholder.",
+   "should": "no definition, or the end date of the Lease Term"
+  },
+  "l27": {
+   "why": "Later readers split on relation: \"thereafter\" puts the yearly delivery after the Commencement Date / \"and annually thereafter\": recurs after the Commencement Date / Yearly frequency fits within each year; \"thereafter\" literally fits after; no ruling on relation",
+   "should": "after"
+  },
+  "n21": {
+   "why": "Later readers split on counterparties: ban owed to the Lessor; NPS appears only as giver of approval / duty itself names NPS, whose written approval lifts the ban",
+   "should": "United States of America"
+  },
+  "n49": {
+   "why": "Later readers split on counterparties: trustee holds proceeds the Lessee would otherwise hold under [79] / trustee's permission; no plain party it is held against",
+   "should": "Lessee"
+  },
+  "n71": {
+   "why": "Later readers split on conditions: \"wear and tear excepted\" qualifies the return; reimbursement hangs on Lessor's election / \"ordinary wear and tear excepted\" and \"at the election of the Lessor\" both govern",
+   "should": "\"at the election of the Lessor\" [107]"
+  },
+  "n89": {
+   "why": "Later readers split on counterparties: ban owed to the Lessor; NPS only gives approval / sentence names NPS: \"without prior, written approval of NPS\"",
+   "should": "United States of America"
+  },
+  "q8": {
+   "why": "Later readers split on duty: both ids name the same clause, Exhibit A 19(d), the warranty in [130] / warranty is in 19(d); 19 doesn't clash with body numbering, so no path LATER",
+   "should": "both fair"
+  }
+ }
+}

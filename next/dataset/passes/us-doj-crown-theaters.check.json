@@ -1,0 +1,18 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 70,
+ "not_shown": [
+  "d1",
+  "d3",
+  "n5",
+  "n7",
+  "t9"
+ ],
+ "disputed": {
+  "t15": {
+   "why": "'February 5, 2001' sits in Crown's signature block after the signer's 'Date:' and title, so it reads as the signature date.",
+   "should": "signature"
+  }
+ }
+}

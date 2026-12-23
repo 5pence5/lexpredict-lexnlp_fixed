@@ -1,0 +1,456 @@
+{
+  "optional_year": {
+    "FSMA": "Financial Services and Markets Act 2000",
+    "PACE": "Police and Criminal Evidence Act 1984",
+    "RIPA": "Regulation of Investigatory Powers Act 2000",
+    "POCA": "Proceeds of Crime Act 2002",
+    "TUPE": "Transfer of Undertakings (Protection of Employment) Regulations 2006",
+    "TUPE Regulations": "Transfer of Undertakings (Protection of Employment) Regulations 2006",
+    "UCTA": "Unfair Contract Terms Act 1977",
+    "TULRCA": "Trade Union and Labour Relations (Consolidation) Act 1992",
+    "TULR(C)A": "Trade Union and Labour Relations (Consolidation) Act 1992",
+    "ICTA": "Income and Corporation Taxes Act 1988",
+    "TCGA": "Taxation of Chargeable Gains Act 1992",
+    "ITEPA": "Income Tax (Earnings and Pensions) Act 2003",
+    "ITTOIA": "Income Tax (Trading and Other Income) Act 2005",
+    "TOLATA": "Trusts of Land and Appointment of Trustees Act 1996",
+    "TLATA": "Trusts of Land and Appointment of Trustees Act 1996",
+    "HGCRA": "Housing Grants, Construction and Regeneration Act 1996",
+    "FOISA": "Freedom of Information (Scotland) Act 2002",
+    "LASPO": "Legal Aid, Sentencing and Punishment of Offenders Act 2012",
+    "PECR": "Privacy and Electronic Communications (EC Directive) Regulations 2003",
+    "CDPA": "Copyright, Designs and Patents Act 1988",
+    "CRaTPA": "Contracts (Rights of Third Parties) Act 1999",
+    "COMAH Regulations": "Control of Major Accident Hazards Regulations 2015",
+    "COSHH Regulations": "Control of Substances Hazardous to Health Regulations 2002",
+    "RIDDOR": "Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 2013",
+    "Civil Procedure Rules": "Civil Procedure Rules 1998",
+    "CPR": "Civil Procedure Rules 1998",
+    "Family Procedure Rules": "Family Procedure Rules 2010",
+    "FPR": "Family Procedure Rules 2010",
+    "Rules of the Court of Session 1994": "Act of Sederunt (Rules of the Court of Session 1994) 1994",
+    "Rules of the Court of Session": "Act of Sederunt (Rules of the Court of Session 1994) 1994",
+    "Criminal Procedure Rules": "Criminal Procedure Rules 2025",
+    "CrimPR": "Criminal Procedure Rules 2025",
+    "FOI(S)A": "Freedom of Information (Scotland) Act 2002",
+    "FoISA": "Freedom of Information (Scotland) Act 2002",
+    "FoI(S)A": "Freedom of Information (Scotland) Act 2002"
+  },
+  "required_year": {
+    "CA": [
+      "Companies Act",
+      "Competition Act",
+      "Children Act"
+    ],
+    "IA": [
+      "Insolvency Act",
+      "Immigration Act",
+      "Interpretation Act"
+    ],
+    "ERA": [
+      "Employment Rights Act"
+    ],
+    "EqA": [
+      "Equality Act"
+    ],
+    "LPA": [
+      "Law of Property Act"
+    ],
+    "SOGA": [
+      "Sale of Goods Act"
+    ],
+    "SGA": [
+      "Sale of Goods Act"
+    ],
+    "SCA": [
+      "Senior Courts Act"
+    ],
+    "HRA": [
+      "Human Rights Act",
+      "Housing and Regeneration Act"
+    ],
+    "DPA": [
+      "Data Protection Act"
+    ],
+    "CRA": [
+      "Consumer Rights Act",
+      "Contracts (Rights of Third Parties) Act"
+    ],
+    "CTA": [
+      "Corporation Tax Act"
+    ],
+    "ITA": [
+      "Income Tax Act"
+    ],
+    "IHTA": [
+      "Inheritance Tax Act"
+    ],
+    "TMA": [
+      "Taxes Management Act"
+    ],
+    "VATA": [
+      "Value Added Tax Act"
+    ],
+    "CAA": [
+      "Capital Allowances Act"
+    ],
+    "FA": [
+      "Finance Act"
+    ],
+    "LTA": [
+      "Landlord and Tenant Act"
+    ],
+    "LRA": [
+      "Land Registration Act"
+    ],
+    "TCPA": [
+      "Town and Country Planning Act"
+    ],
+    "HA": [
+      "Housing Act",
+      "Highways Act"
+    ],
+    "MCA": [
+      "Mental Capacity Act",
+      "Matrimonial Causes Act",
+      "Magistrates' Courts Act"
+    ],
+    "MHA": [
+      "Mental Health Act"
+    ],
+    "CJA": [
+      "Criminal Justice Act"
+    ],
+    "TA": [
+      "Trustee Act",
+      "Theft Act"
+    ],
+    "WTR": [
+      "Working Time Regulations"
+    ],
+    "PCR": [
+      "Public Contracts Regulations"
+    ],
+    "LGA": [
+      "Local Government Act"
+    ],
+    "OLA": [
+      "Occupiers' Liability Act"
+    ],
+    "EA": [
+      "Education Act",
+      "Electricity Act",
+      "Enterprise Act",
+      "Equality Act",
+      "Environment Act",
+      "Extradition Act"
+    ],
+    "BA": [
+      "Bribery Act"
+    ],
+    "LA": [
+      "Limitation Act"
+    ],
+    "MA": [
+      "Misrepresentation Act"
+    ],
+    "FOIA": [
+      "Freedom of Information Act",
+      "Freedom of Information (Scotland) Act"
+    ],
+    "IR": [
+      "Insolvency Rules",
+      "Insolvency (England and Wales) Rules"
+    ]
+  },
+  "fixed": {
+    "UK GDPR": [
+      "eur/2016/679",
+      "UK General Data Protection Regulation"
+    ],
+    "UK General Data Protection Regulation": [
+      "eur/2016/679",
+      "UK General Data Protection Regulation"
+    ],
+    "UK MAR": [
+      "eur/2014/596",
+      "UK Market Abuse Regulation"
+    ],
+    "UK Market Abuse Regulation": [
+      "eur/2014/596",
+      "UK Market Abuse Regulation"
+    ],
+    "UK EMIR": [
+      "eur/2012/648",
+      "UK European Market Infrastructure Regulation"
+    ],
+    "UK MiFIR": [
+      "eur/2014/600",
+      "UK Markets in Financial Instruments Regulation"
+    ],
+    "UK CRR": [
+      "eur/2013/575",
+      "UK Capital Requirements Regulation"
+    ],
+    "UK PRIIPs Regulation": [
+      "eur/2014/1286",
+      "UK PRIIPs Regulation"
+    ],
+    "UK SFTR": [
+      "eur/2015/2365",
+      "UK Securities Financing Transactions Regulation"
+    ],
+    "UK Benchmarks Regulation": [
+      "eur/2016/1011",
+      "UK Benchmarks Regulation"
+    ],
+    "UK Prospectus Regulation": [
+      "eur/2017/1129",
+      "UK Prospectus Regulation"
+    ],
+    "Statute of Frauds": [
+      "aep/Cha2/29/3",
+      "Statute of Frauds (1677)"
+    ],
+    "Bill of Rights 1689": [
+      "aep/WillandMarSess2/1/2",
+      "Bill of Rights [1688]"
+    ],
+    "Bill of Rights 1688": [
+      "aep/WillandMarSess2/1/2",
+      "Bill of Rights [1688]"
+    ],
+    "Bill of Rights": [
+      "aep/WillandMarSess2/1/2",
+      "Bill of Rights [1688]"
+    ],
+    "Act of Settlement 1701": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
+    ],
+    "Act of Settlement 1700": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
+    ],
+    "Statute of Frauds 1677": [
+      "aep/Cha2/29/3",
+      "Statute of Frauds (1677)"
+    ],
+    "Supreme Court Act 1981": [
+      "ukpga/1981/54",
+      "Senior Courts Act 1981"
+    ],
+    "Health and Safety at Work Act 1974": [
+      "ukpga/1974/37",
+      "Health and Safety at Work etc. Act 1974"
+    ],
+    "Act of Settlement": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
+    ],
+    "Rules of the Court of Judicature (Northern Ireland) 1980": [
+      "nisr/1980/346",
+      "Rules of the Court of Judicature (Northern Ireland) 1980"
+    ],
+    "RCS": [
+      "uksi/1994/1443",
+      "Act of Sederunt (Rules of the Court of Session 1994) 1994"
+    ],
+    "OCR": [
+      "uksi/1993/1956",
+      "Act of Sederunt (Sheriff Court Ordinary Cause Rules) 1993"
+    ],
+    "Ordinary Cause Rules 1993": [
+      "uksi/1993/1956",
+      "Act of Sederunt (Sheriff Court Ordinary Cause Rules) 1993"
+    ],
+    "Ordinary Cause Rules": [
+      "uksi/1993/1956",
+      "Act of Sederunt (Sheriff Court Ordinary Cause Rules) 1993"
+    ],
+    "RSC": [
+      "uksi/1965/1776",
+      "Rules of the Supreme Court 1965"
+    ],
+    "Rules of the Supreme Court 1965": [
+      "uksi/1965/1776",
+      "Rules of the Supreme Court 1965"
+    ],
+    "CCR": [
+      "uksi/1981/1687",
+      "County Court Rules 1981"
+    ],
+    "Supreme Court Rules 2009": [
+      "uksi/2009/1603",
+      "Supreme Court Rules 2009"
+    ],
+    "Supreme Court Rules 2024": [
+      "uksi/2024/949",
+      "Supreme Court Rules 2024"
+    ],
+    "Rules of the Supreme Court": [
+      "uksi/1965/1776",
+      "Rules of the Supreme Court 1965"
+    ],
+    "UK General Data Protection Regulations": [
+      "eur/2016/679",
+      "UK General Data Protection Regulation"
+    ]
+  },
+  "principal": {
+    "Working Time Regulations": [
+      1998
+    ],
+    "Companies Act": [
+      2006,
+      1985,
+      1948
+    ],
+    "Insolvency Act": [
+      1986
+    ],
+    "Employment Rights Act": [
+      1996
+    ],
+    "Law of Property Act": [
+      1925
+    ],
+    "Equality Act": [
+      2010
+    ],
+    "Competition Act": [
+      1998
+    ],
+    "Limitation Act": [
+      1980
+    ],
+    "Patents Act": [
+      1977
+    ],
+    "Interpretation Act": [
+      1978
+    ],
+    "Arbitration Act": [
+      1996
+    ],
+    "Trade Marks Act": [
+      1994
+    ],
+    "Sale of Goods Act": [
+      1979
+    ],
+    "Copyright, Designs and Patents Act": [
+      1988
+    ],
+    "Town and Country Planning Act": [
+      1990
+    ],
+    "Highways Act": [
+      1980
+    ],
+    "Housing Act": [
+      2004,
+      1996,
+      1988,
+      1985
+    ],
+    "Local Government Act": [
+      2003,
+      2000,
+      1999,
+      1988,
+      1972
+    ],
+    "Landlord and Tenant Act": [
+      1987,
+      1985,
+      1954,
+      1927
+    ],
+    "Landlord and Tenant (Covenants) Act": [
+      1995
+    ],
+    "Data Protection Act": [
+      2018,
+      1998,
+      1984
+    ],
+    "Value Added Tax Act": [
+      1994
+    ],
+    "VAT Act": [
+      1994
+    ],
+    "Trustee Act": [
+      2000,
+      1925
+    ],
+    "Land Registration Act": [
+      2002,
+      1925
+    ],
+    "Consumer Credit Act": [
+      1974
+    ],
+    "Income Tax Act": [
+      2007
+    ],
+    "Corporation Tax Act": [
+      2010,
+      2009
+    ],
+    "Environment Act": [
+      2021,
+      1995
+    ],
+    "Charities Act": [
+      2011,
+      2006,
+      1993
+    ],
+    "Mental Health Act": [
+      1983
+    ],
+    "Children Act": [
+      2004,
+      1989
+    ],
+    "Pensions Act": [
+      2008,
+      2004,
+      1995
+    ],
+    "Theft Act": [
+      1968
+    ],
+    "Fraud Act": [
+      2006
+    ],
+    "Enterprise Act": [
+      2002
+    ],
+    "Water Industry Act": [
+      1991
+    ],
+    "Electricity Act": [
+      1989
+    ],
+    "Gas Act": [
+      1986
+    ],
+    "Human Rights Act": [
+      1998
+    ],
+    "Health and Safety at Work Act": [
+      1974
+    ],
+    "Capital Allowances Act": [
+      2001
+    ],
+    "Immigration Act": [
+      2016,
+      2014,
+      1971
+    ]
+  }
+}

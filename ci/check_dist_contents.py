@@ -57,6 +57,8 @@ RUNTIME_RESOURCE_SUFFIXES = (
     # be part of the parity check too. The pickle suffixes above stay for the
     # legacy artifacts that have not been re-exported yet.
     ".skops",
+    # Bundled linear text models (lexnlp.ml.linear_text_model).
+    ".npz",
     ".skops.zip",
     ".txt",
     ".xml",

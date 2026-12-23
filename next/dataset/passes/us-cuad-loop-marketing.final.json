@@ -1,0 +1,2377 @@
+{
+ "end": "91|IN WITNESS",
+ "clauses": [
+  {
+   "id": "cArt1",
+   "label": "Article 1",
+   "heading": "DEFINITIONS",
+   "at": "9|ARTICLE 1 DEFINITIONS"
+  },
+  {
+   "id": "cArt2",
+   "label": "Article 2",
+   "heading": "PRODUCT SALES",
+   "at": "23|ARTICLE 2 PRODUCT SALES"
+  },
+  {
+   "id": "cArt3",
+   "label": "Article 3",
+   "heading": "LIMITATION OF LIABILITY",
+   "at": "44|ARTICLE 3 LIMITATION OF LIABILITY"
+  },
+  {
+   "id": "cArt4",
+   "label": "Article 4",
+   "heading": "CONFIDENTIAL INFORMATION",
+   "at": "49|ARTICLE 4 CONFIDENTIAL INFORMATION"
+  },
+  {
+   "id": "cArt5",
+   "label": "Article 5",
+   "heading": "TERM AND TERMINATION",
+   "at": "62|ARTICLE 5 TERM AND TERMINATION"
+  },
+  {
+   "id": "cArt6",
+   "label": "Article 6",
+   "heading": "REPRESENTATIONS AND WARRANTIES",
+   "at": "66|ARTICLE 6 REPRESENTATIONS AND WARRANTIES"
+  },
+  {
+   "id": "cArt7",
+   "label": "Article 7",
+   "heading": "GENERAL PROVISIONS",
+   "at": "72|ARTICLE 7 GENERAL PROVISIONS"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "cArt1",
+   "at": "9|1.1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "cArt1",
+   "at": "9|1.2"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "cArt1",
+   "at": "9|1.3"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "cArt1",
+   "at": "11|1.4"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "cArt1",
+   "at": "11|1.5"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "cArt1",
+   "at": "11|1.6"
+  },
+  {
+   "id": "c1.7",
+   "label": "1.7",
+   "parent": "cArt1",
+   "at": "12|1.7"
+  },
+  {
+   "id": "c1.8",
+   "label": "1.8",
+   "parent": "cArt1",
+   "at": "13|1.8"
+  },
+  {
+   "id": "c1.9",
+   "label": "1.9",
+   "parent": "cArt1",
+   "at": "14|1.9"
+  },
+  {
+   "id": "c1.10",
+   "label": "1.10",
+   "parent": "cArt1",
+   "at": "14|1.10"
+  },
+  {
+   "id": "c1.11",
+   "label": "1.11",
+   "parent": "cArt1",
+   "at": "15|1.11"
+  },
+  {
+   "id": "c1.12",
+   "label": "1.12",
+   "parent": "cArt1",
+   "at": "15|1.12"
+  },
+  {
+   "id": "c1.13",
+   "label": "1.13",
+   "parent": "cArt1",
+   "at": "15|1.13"
+  },
+  {
+   "id": "c1.14",
+   "label": "1.14",
+   "parent": "cArt1",
+   "at": "16|1.14"
+  },
+  {
+   "id": "c1.15",
+   "label": "1.15",
+   "parent": "cArt1",
+   "at": "17|1.15"
+  },
+  {
+   "id": "c1.16",
+   "label": "1.16",
+   "parent": "cArt1",
+   "at": "18|1.16"
+  },
+  {
+   "id": "c1.17",
+   "label": "1.17",
+   "parent": "cArt1",
+   "at": "18|1.17"
+  },
+  {
+   "id": "c1.18",
+   "label": "1.18",
+   "parent": "cArt1",
+   "at": "18|1.18"
+  },
+  {
+   "id": "c1.19",
+   "label": "1.19",
+   "parent": "cArt1",
+   "at": "19|1.19"
+  },
+  {
+   "id": "c1.20",
+   "label": "1.20",
+   "parent": "cArt1",
+   "at": "20|1.20"
+  },
+  {
+   "id": "c1.21",
+   "label": "1.21",
+   "parent": "cArt1",
+   "at": "20|1.21"
+  },
+  {
+   "id": "c1.22",
+   "label": "1.22",
+   "parent": "cArt1",
+   "at": "20|1.22"
+  },
+  {
+   "id": "c1.23",
+   "label": "1.23",
+   "parent": "cArt1",
+   "at": "21|1.23"
+  },
+  {
+   "id": "c1.24",
+   "label": "1.24",
+   "parent": "cArt1",
+   "at": "21|1.24"
+  },
+  {
+   "id": "c1.25",
+   "label": "1.25",
+   "parent": "cArt1",
+   "at": "21|1.25"
+  },
+  {
+   "id": "c1.26",
+   "label": "1.26",
+   "parent": "cArt1",
+   "at": "22|1.26"
+  },
+  {
+   "id": "c1.27",
+   "label": "1.27",
+   "parent": "cArt1",
+   "at": "22|1.27"
+  },
+  {
+   "id": "c1.28",
+   "label": "1.28",
+   "parent": "cArt1",
+   "at": "23|1.28"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "Loop Sales Contracts",
+   "parent": "cArt2",
+   "at": "23|2.1 Loop Sales Contracts"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Proposed Contracts and Proposed Contract Notice",
+   "parent": "cArt2",
+   "at": "26|2.2 Proposed Contracts and Proposed Contract Notice"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "Acceptance of Proposed Contracts",
+   "parent": "cArt2",
+   "at": "30|2.3 Acceptance of Proposed Contracts"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "heading": "Assignment of Transferred Contracts",
+   "parent": "cArt2",
+   "at": "36|2.4 Assignment of Transferred Contracts"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "heading": "Customer Interface",
+   "parent": "cArt2",
+   "at": "38|2.5 Customer Interface"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "heading": "Product Branding",
+   "parent": "cArt2",
+   "at": "40|2.6 Product Branding"
+  },
+  {
+   "id": "c2.7",
+   "label": "2.7",
+   "heading": "Exclusivity",
+   "parent": "cArt2",
+   "at": "42|2.7 Exclusivity"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "LIMITATION OF LIABILITY",
+   "parent": "cArt3",
+   "at": "44|3.1 LIMITATION OF LIABILITY"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "heading": "Confidential Information",
+   "parent": "cArt4",
+   "at": "49|4.1 Confidential Information"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "heading": "Obligation",
+   "parent": "cArt4",
+   "at": "51|4.2 Obligation"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "heading": "Exclusions",
+   "parent": "cArt4",
+   "at": "54|4.3 Exclusions"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "heading": "Compelled Disclosure",
+   "parent": "cArt4",
+   "at": "57|4.4 Compelled Disclosure"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "heading": "Confidentiality of Agreement",
+   "parent": "cArt4",
+   "at": "59|4.5 Confidentiality of Agreement"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "heading": "Term",
+   "parent": "cArt5",
+   "at": "62|5.1 Term"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "heading": "Termination for Breach",
+   "parent": "cArt5",
+   "at": "63|5.2 Termination for Breach"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "heading": "Other Termination",
+   "parent": "cArt5",
+   "at": "64|5.3 Other Termination"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "heading": "Effect of Termination; Survival",
+   "parent": "cArt5",
+   "at": "65|5.4 Effect of Termination; Survival"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "heading": "Mutual Representations and Warranties",
+   "parent": "cArt6",
+   "at": "66|6.1 Mutual Representations and Warranties"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "heading": "NO OTHER REPRESENTATIONS",
+   "parent": "cArt6",
+   "at": "71|6.2 NO OTHER REPRESENTATIONS"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "heading": "Independent Contractors",
+   "parent": "cArt7",
+   "at": "72|7.1 Independent Contractors"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "heading": "Amendment",
+   "parent": "cArt7",
+   "at": "73|7.2 Amendment"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "heading": "Notices",
+   "parent": "cArt7",
+   "at": "74|7.3 Notices"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "heading": "Choice of Law",
+   "parent": "cArt7",
+   "at": "83|7.4 Choice of Law"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "heading": "Disputes",
+   "parent": "cArt7",
+   "at": "84|7.5 Disputes"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "heading": "Waiver",
+   "parent": "cArt7",
+   "at": "85|7.6 Waiver"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "heading": "Severability",
+   "parent": "cArt7",
+   "at": "86|7.7 Severability"
+  },
+  {
+   "id": "c7.8",
+   "label": "7.8",
+   "heading": "Assignment",
+   "parent": "cArt7",
+   "at": "87|7.8 Assignment"
+  },
+  {
+   "id": "c7.9",
+   "label": "7.9",
+   "heading": "Entire Agreement",
+   "parent": "cArt7",
+   "at": "88|7.9 Entire Agreement"
+  },
+  {
+   "id": "c7.10",
+   "label": "7.10",
+   "heading": "Counterparts",
+   "parent": "cArt7",
+   "at": "89|7.10 Counterparts"
+  },
+  {
+   "id": "c2.2(b)",
+   "label": "2.2(b)",
+   "parent": "c2.2",
+   "at": "26|(b) pursuant",
+   "note": "Item (a) is lost in the redaction."
+  },
+  {
+   "id": "c2.2(i)",
+   "label": "2.2(i)",
+   "parent": "c2.2",
+   "at": "29|(i) meets"
+  },
+  {
+   "id": "c2.2(ii)",
+   "label": "2.2(ii)",
+   "parent": "c2.2",
+   "at": "29|(ii) contains"
+  },
+  {
+   "id": "c4.1(i)",
+   "label": "4.1(i)",
+   "parent": "c4.1",
+   "at": "49|(i) prior"
+  },
+  {
+   "id": "c4.1(ii)",
+   "label": "4.1(ii)",
+   "parent": "c4.1",
+   "at": "49|(ii) pursuant"
+  },
+  {
+   "id": "c4.3(a)",
+   "label": "4.3(a)",
+   "parent": "c4.3",
+   "at": "54|(a) was"
+  },
+  {
+   "id": "c4.3(b)",
+   "label": "4.3(b)",
+   "parent": "c4.3",
+   "at": "55|(b) was"
+  },
+  {
+   "id": "c4.3(c)",
+   "label": "4.3(c)",
+   "parent": "c4.3",
+   "at": "55|(c) is"
+  },
+  {
+   "id": "c4.3(d)",
+   "label": "4.3(d)",
+   "parent": "c4.3",
+   "at": "56|(d) was"
+  },
+  {
+   "id": "c4.3(e)",
+   "label": "4.3(e)",
+   "parent": "c4.3",
+   "at": "56|(e) becomes"
+  },
+  {
+   "id": "c4.5(i)",
+   "label": "4.5(i)",
+   "parent": "c4.5",
+   "at": "60|(i) as"
+  },
+  {
+   "id": "c4.5(ii)",
+   "label": "4.5(ii)",
+   "parent": "c4.5",
+   "at": "60|(ii) as"
+  },
+  {
+   "id": "c4.5(iii)",
+   "label": "4.5(iii)",
+   "parent": "c4.5",
+   "at": "60|(iii) to"
+  },
+  {
+   "id": "c4.5(iv)",
+   "label": "4.5(iv)",
+   "parent": "c4.5",
+   "at": "60|(iv) in"
+  },
+  {
+   "id": "c4.5(v)",
+   "label": "4.5(v)",
+   "parent": "c4.5",
+   "at": "61|(v) in"
+  },
+  {
+   "id": "c4.5(vi)",
+   "label": "4.5(vi)",
+   "parent": "c4.5",
+   "at": "61|(vi) in"
+  },
+  {
+   "id": "c4.5(vii)",
+   "label": "4.5(vii)",
+   "parent": "c4.5",
+   "at": "61|(vii) in"
+  },
+  {
+   "id": "c6.1(a)",
+   "label": "6.1(a)",
+   "heading": "Organization",
+   "parent": "c6.1",
+   "at": "67|(a) Organization"
+  },
+  {
+   "id": "c6.1(b)",
+   "label": "6.1(b)",
+   "heading": "Authority; Enforceability",
+   "parent": "c6.1",
+   "at": "68|(b) Authority"
+  },
+  {
+   "id": "c6.1(c)",
+   "label": "6.1(c)",
+   "heading": "No Conflicts; Consents",
+   "parent": "c6.1",
+   "at": "70|(c) No Conflicts"
+  },
+  {
+   "id": "c6.1(c)(i)",
+   "label": "6.1(c)(i)",
+   "parent": "c6.1(c)",
+   "at": "70|(i) violate"
+  },
+  {
+   "id": "c6.1(c)(ii)",
+   "label": "6.1(c)(ii)",
+   "parent": "c6.1(c)",
+   "at": "70|(ii) violate"
+  },
+  {
+   "id": "cXA",
+   "label": "Exhibit A",
+   "heading": "PROPOSED CONTRACT NOTICE",
+   "at": "93|EXHIBIT A"
+  },
+  {
+   "id": "cXB",
+   "label": "Exhibit B",
+   "heading": "CONTRACT ELIGIBILITY FRAMEWORK",
+   "at": "95|EXHIBIT B"
+  },
+  {
+   "id": "cXC",
+   "label": "Exhibit C",
+   "heading": "FORM OF ASSIGNMENT AND ASSUMPTION AGREEMENT",
+   "at": "97|EXHIBIT C"
+  },
+  {
+   "id": "cXC1",
+   "label": "1",
+   "heading": "Assignment and Assumption",
+   "parent": "cXC",
+   "at": "101|1. Assignment"
+  },
+  {
+   "id": "cXC2",
+   "label": "2",
+   "heading": "Assignor Representations and Warranties",
+   "parent": "cXC",
+   "at": "104|2. Assignor"
+  },
+  {
+   "id": "cXC3",
+   "label": "3",
+   "heading": "SPV",
+   "parent": "cXC",
+   "at": "110|3. SPV"
+  },
+  {
+   "id": "cXC4",
+   "label": "4",
+   "heading": "Counterparts",
+   "parent": "cXC",
+   "at": "110|4."
+  },
+  {
+   "id": "cXC5",
+   "label": "5",
+   "heading": "Governing Law",
+   "parent": "cXC",
+   "at": "111|5. Governing"
+  },
+  {
+   "id": "cXC6",
+   "label": "6",
+   "heading": "Further Assurances",
+   "parent": "cXC",
+   "at": "113|6. Further"
+  },
+  {
+   "id": "cXC7",
+   "label": "7",
+   "heading": "Amendments",
+   "parent": "cXC",
+   "at": "114|7. Amendments"
+  },
+  {
+   "id": "cXC8",
+   "label": "8",
+   "heading": "Successors and Assigns",
+   "parent": "cXC",
+   "at": "115|8. Successors"
+  },
+  {
+   "id": "cXC9",
+   "label": "9",
+   "heading": "Severability",
+   "parent": "cXC",
+   "at": "116|9. Severability"
+  },
+  {
+   "id": "cXC10",
+   "label": "10",
+   "heading": "No Third Party Beneficiaries",
+   "parent": "cXC",
+   "at": "117|10. No Third"
+  },
+  {
+   "id": "cXC1.a",
+   "label": "1.a",
+   "parent": "cXC1",
+   "at": "101|a."
+  },
+  {
+   "id": "cXC1.b",
+   "label": "1.b",
+   "parent": "cXC1",
+   "at": "103|b. The"
+  },
+  {
+   "id": "cXC2.a",
+   "label": "2.a",
+   "parent": "cXC2",
+   "at": "104|a."
+  },
+  {
+   "id": "cXC2.b",
+   "label": "2.b",
+   "parent": "cXC2",
+   "at": "107|b. Exhibit"
+  },
+  {
+   "id": "cXC2.c",
+   "label": "2.c",
+   "parent": "cXC2",
+   "at": "107|c."
+  },
+  {
+   "id": "cXC2.d",
+   "label": "2.d",
+   "parent": "cXC2",
+   "at": "108|d. No"
+  },
+  {
+   "id": "cXC2.e",
+   "label": "2.e",
+   "parent": "cXC2",
+   "at": "108|e."
+  },
+  {
+   "id": "cXCA",
+   "label": "Exhibit C.Exhibit A",
+   "heading": "LOOP SALES CONTRACT",
+   "parent": "cXC",
+   "at": "121|EXHIBIT A TO ASSIGNMENT"
+  }
+ ],
+ "parties": [
+  {
+   "id": "lp",
+   "name": "Loop Industries, Inc.",
+   "kind": "company",
+   "role": "Loop",
+   "aliases": [
+    "Loop",
+    "Assignor"
+   ],
+   "not_in": [
+    "Loop Innovations, LLC",
+    "Loop Innovations",
+    "Loop Sales Contracts",
+    "Loop Sales Contract",
+    "Loop Parties",
+    "Loop Party",
+    "LOOP PARTIES",
+    "LOOP PARTY"
+   ],
+   "at": "1|Loop Industries, Inc.",
+   "note": "Called the Assignor in Exhibit C.",
+   "standing": "contracting"
+  },
+  {
+   "id": "jv",
+   "name": "Indorama Loop Technologies, LLC",
+   "kind": "company",
+   "role": "Joint Venture Company",
+   "aliases": [
+    "Joint Venture Company",
+    "JOINT VENTURE COMPANY",
+    "Assignee"
+   ],
+   "at": "1|Indorama Loop Technologies, LLC",
+   "note": "Called the Assignee in Exhibit C.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d_1",
+   "term": "1#2|Agreement",
+   "meaning": "1|This Marketing Agreement"
+  },
+  {
+   "id": "d_2",
+   "term": "1|Effective Date",
+   "meaning": "1|September __, 2018"
+  },
+  {
+   "id": "d_3",
+   "term": "1#2|Loop",
+   "meaning": "1|Loop Industries, Inc.",
+   "party": "lp"
+  },
+  {
+   "id": "d_4",
+   "term": "1#1|Joint Venture Company",
+   "meaning": "1|Indorama Loop Technologies, LLC",
+   "party": "jv"
+  },
+  {
+   "id": "d_5",
+   "term": "1|Party",
+   "meaning": "1|each of Loop and Joint Venture Company"
+  },
+  {
+   "id": "d_6",
+   "term": "1|Parties",
+   "meaning": "1|each of Loop and Joint Venture Company"
+  },
+  {
+   "id": "d_7",
+   "term": "2|Loop Parties",
+   "meaning": "2|Loop and its Subsidiaries"
+  },
+  {
+   "id": "d_8",
+   "term": "2|DMT",
+   "meaning": "2|dimethylterepthalate"
+  },
+  {
+   "id": "d_9",
+   "term": "2|MEG",
+   "meaning": "2|monoethylene glycol"
+  },
+  {
+   "id": "d_10",
+   "term": "2|PET",
+   "meaning": "2|polyethylene terephthalate"
+  },
+  {
+   "id": "d_11",
+   "term": "3#2|Loop Innovations",
+   "meaning": "3|Loop Innovations, LLC"
+  },
+  {
+   "id": "d_12",
+   "term": "3#1|IVH",
+   "meaning": "3|Indorama Ventures Holdings LP"
+  },
+  {
+   "id": "d_13",
+   "term": "3#1|CUPET",
+   "meaning": "3|chemical upcycling polyester resin"
+  },
+  {
+   "id": "d_14",
+   "term": "3#1|[***] Facility",
+   "meaning": "3|the facility of [***] >> the United States of America"
+  },
+  {
+   "id": "d_15",
+   "term": "3|CUPET Project",
+   "meaning": "3|to develop, construct >> throughout the world"
+  },
+  {
+   "id": "d_16",
+   "term": "9|Acceptance Notice",
+   "meaning": "9|has the meaning set forth in Section 2.3"
+  },
+  {
+   "id": "d_17",
+   "term": "9|Affiliate",
+   "meaning": "9|any corporation or other entity >> such Party"
+  },
+  {
+   "id": "d_18",
+   "term": "10#1|control",
+   "meaning": "10|the direct or indirect ownership >> such entity exists"
+  },
+  {
+   "id": "d_19",
+   "term": "11|Alternate Producer",
+   "meaning": "11|has the meaning set forth in Section 2.3",
+   "note": "Section 2.3 uses the term but gives it no meaning."
+  },
+  {
+   "id": "d_20",
+   "term": "11#1|Assignment",
+   "meaning": "11#1|has the meaning set forth in Section 2.4"
+  },
+  {
+   "id": "d_21",
+   "term": "11|Assignment Date",
+   "meaning": "11#2|has the meaning set forth in Section 2.4"
+  },
+  {
+   "id": "d_22",
+   "term": "12|Authorized Customer",
+   "meaning": "12|a Loop Party customer >> covered by the Transferred Contract"
+  },
+  {
+   "id": "d_23",
+   "term": "13|Business Day",
+   "meaning": "13|any day, other than >> banking business"
+  },
+  {
+   "id": "d_24",
+   "term": "14|Considered Contract",
+   "meaning": "14|has the meaning set forth in Section 2.2"
+  },
+  {
+   "id": "d_25",
+   "term": "14|Contract Eligibility Framework",
+   "meaning": "14|those criteria set forth Exhibit B"
+  },
+  {
+   "id": "d_26",
+   "term": "15|Eligible Contract",
+   "meaning": "15|has the meaning set forth in Section 2.2"
+  },
+  {
+   "id": "d_27",
+   "term": "15#1|Joint Venture Company",
+   "meaning": "15|has the meaning set forth in the Recitals",
+   "party": "jv"
+  },
+  {
+   "id": "d_28",
+   "term": "15|Joint Venture Party",
+   "meaning": "15|each of Joint Venture Company and each SPV"
+  },
+  {
+   "id": "d_29",
+   "term": "16#1|License Agreement",
+   "meaning": "16|that certain License Agreement >> Licensed Facilities therein"
+  },
+  {
+   "id": "d_30",
+   "term": "17|Licensed Facilities",
+   "meaning": "17|has the meaning set forth in the License Agreement"
+  },
+  {
+   "id": "d_31",
+   "term": "18|Licensed Products",
+   "meaning": "18#1|has the meaning set forth in the License Agreement"
+  },
+  {
+   "id": "d_32",
+   "term": "18|Licensed Subject Matter",
+   "meaning": "18#2|has the meaning set forth in the License Agreement"
+  },
+  {
+   "id": "d_33",
+   "term": "18|LLC Agreement",
+   "meaning": "18|the Limited Liability Company Agreement >> from time to time"
+  },
+  {
+   "id": "d_34",
+   "term": "19|Loop Sales Contract",
+   "meaning": "19|a contract between >> Licensed Subject Matter"
+  },
+  {
+   "id": "d_35",
+   "term": "20|Marketing and Sale Restriction",
+   "meaning": "20|has the meaning set forth in Section 2.7"
+  },
+  {
+   "id": "d_36",
+   "term": "20|Products",
+   "meaning": "20|recycled or upcycled PET resins"
+  },
+  {
+   "id": "d_37",
+   "term": "20|Proposed Contract",
+   "meaning": "20|has the meaning set forth in Section 2.2"
+  },
+  {
+   "id": "d_38",
+   "term": "21|Proposed Contract Notice",
+   "meaning": "21|has the meaning set forth in Section 2.2"
+  },
+  {
+   "id": "d_39",
+   "term": "21|Rejection Notice",
+   "meaning": "21#1|has the meaning set forth in Section 2.3"
+  },
+  {
+   "id": "d_40",
+   "term": "21|Review Period",
+   "meaning": "21#2|has the meaning set forth in Section 2.3"
+  },
+  {
+   "id": "d_41",
+   "term": "22|SPV",
+   "meaning": "22|each Subsidiary of Joint Venture Company which operates a Licensed Facility"
+  },
+  {
+   "id": "d_42",
+   "term": "22#2|Subsidiary",
+   "meaning": "22|any Affiliate of the Party >> controlled by the Party"
+  },
+  {
+   "id": "d_66",
+   "term": "22|control",
+   "meaning": "22|the meaning provided in Section 2",
+   "note": "Section 2 is a misprint. The meaning is in 1.3."
+  },
+  {
+   "id": "d_43",
+   "term": "23#1|Transferred Contract",
+   "meaning": "23|any Proposed Contract >> pursuant to Section 2.3"
+  },
+  {
+   "id": "d_44",
+   "term": "26#2|Proposed Contract Notice",
+   "meaning": "26|each such notice"
+  },
+  {
+   "id": "d_45",
+   "term": "27#2|Proposed Contract",
+   "meaning": "27|the executed Loop Sales Contract"
+  },
+  {
+   "id": "d_46",
+   "term": "29|Eligible Contract",
+   "meaning": "29|Each such Proposed Contract that (i) >> by the Parties"
+  },
+  {
+   "id": "d_47",
+   "term": "30#1|Considered Contract",
+   "meaning": "30|Each such Proposed Contract that does not qualify as an Eligible Contract"
+  },
+  {
+   "id": "d_48",
+   "term": "31|Review Period",
+   "meaning": "31|ten (10) days following >> the Proposed Contract Notice"
+  },
+  {
+   "id": "d_49",
+   "term": "32|Acceptance Notice",
+   "meaning": "32|written acceptance"
+  },
+  {
+   "id": "d_50",
+   "term": "32|Rejection Notice",
+   "meaning": "32|rejection of each Considered Contract"
+  },
+  {
+   "id": "d_51",
+   "term": "36|Assignment Date",
+   "meaning": "36|the date a Proposed Contract becomes a Transferred Contract"
+  },
+  {
+   "id": "d_52",
+   "term": "36#2|Assignment",
+   "meaning": "36|an assignment and assumption agreement >> attached to this Agreement"
+  },
+  {
+   "id": "d_53",
+   "term": "42#1|Marketing and Sale Restriction",
+   "meaning": "42|Joint Venture Company shall not, and shall >> pursuant to a Transferred Contract",
+   "note": "The volume named by the redacted label later in this unit is also defined, but its term is missing."
+  },
+  {
+   "id": "d_54",
+   "term": "49#2|Confidential Information",
+   "meaning": "49|any information disclosed >> confidential nature"
+  },
+  {
+   "id": "d_55",
+   "term": "97#3|Assignment",
+   "meaning": "97|This Assignment and Assumption Agreement"
+  },
+  {
+   "id": "d_56",
+   "term": "97|Assignment and Assumption Date",
+   "meaning": "97|__, 2018"
+  },
+  {
+   "id": "d_57",
+   "term": "97#1|Assignor",
+   "meaning": "97|Loop Industries, Inc.",
+   "party": "lp"
+  },
+  {
+   "id": "d_58",
+   "term": "97#1|Assignee",
+   "meaning": "97|Indorama Loop Technologies, LLC",
+   "party": "jv"
+  },
+  {
+   "id": "d_59",
+   "term": "97|Party",
+   "meaning": "97|each of Assignor and Assignee"
+  },
+  {
+   "id": "d_60",
+   "term": "97|Parties",
+   "meaning": "97|each of Assignor and Assignee"
+  },
+  {
+   "id": "d_61",
+   "term": "98#2|Marketing Agreement",
+   "meaning": "98|a Marketing Agreement"
+  },
+  {
+   "id": "d_62",
+   "term": "99#1|Buyer",
+   "meaning": "99|[name of other party to sales contract]"
+  },
+  {
+   "id": "d_63",
+   "term": "100|Transferred Contract",
+   "meaning": "100|the Loop Sales Contract"
+  },
+  {
+   "id": "d_64",
+   "term": "102|Assigned Rights",
+   "meaning": "102|all of the Assignor's right >> powers, and privileges"
+  },
+  {
+   "id": "d_65",
+   "term": "103|Assumed Obligations",
+   "meaning": "103|all obligations of the Assignor >> term of this Assignment"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x_1",
+   "kind": "condition",
+   "at": "31|In the event that the Proposed Contract Notice is a Considered Contract"
+  },
+  {
+   "id": "x_2",
+   "kind": "condition",
+   "at": "39|At Joint Venture Company's request from time to time"
+  },
+  {
+   "id": "x_3",
+   "kind": "condition",
+   "at": "42|if at any time during the term of this Agreement >> the subsequent three months"
+  },
+  {
+   "id": "x_4",
+   "kind": "exception",
+   "at": "42|except to Authorized Customers pursuant to a Transferred Contract"
+  },
+  {
+   "id": "x_5",
+   "kind": "exception",
+   "at": "47|WITH RESPECT TO A BREACH OF SECTION 4, CONFIDENTIAL INFORMATION"
+  },
+  {
+   "id": "x_6",
+   "kind": "exception",
+   "at": "47|FOR CLAIMS TO THE EXTENT >> WILLFUL MISCONDUCT"
+  },
+  {
+   "id": "x_7",
+   "kind": "exception",
+   "at": "51|except as contemplated in this Agreement or as otherwise authorized in writing"
+  },
+  {
+   "id": "x_8",
+   "kind": "exception",
+   "at": "52|except as may be necessary >> set forth in this Article 4"
+  },
+  {
+   "id": "x_9",
+   "kind": "condition",
+   "at": "57|if compelled to do so by law, a court or other authority"
+  },
+  {
+   "id": "x_10",
+   "kind": "exception",
+   "at": "59|without the prior written consent of the other Party"
+  },
+  {
+   "id": "x_11",
+   "kind": "condition",
+   "at": "60|as required by any court or other governmental body",
+   "note": "any of these"
+  },
+  {
+   "id": "x_12",
+   "kind": "condition",
+   "at": "60|as otherwise required by law",
+   "note": "any of these"
+  },
+  {
+   "id": "x_13",
+   "kind": "condition",
+   "at": "60|to legal counsel of the Parties",
+   "note": "any of these"
+  },
+  {
+   "id": "x_14",
+   "kind": "condition",
+   "at": "60|in public documents >> of the Parties",
+   "note": "any of these"
+  },
+  {
+   "id": "x_15",
+   "kind": "condition",
+   "at": "61|in confidence, to accountants >> advisors",
+   "note": "any of these"
+  },
+  {
+   "id": "x_16",
+   "kind": "condition",
+   "at": "61|in confidence, in connection with the enforcement >> under this Agreement",
+   "note": "any of these"
+  },
+  {
+   "id": "x_17",
+   "kind": "condition",
+   "at": "61|in confidence, in connection with a merger >> or the like",
+   "note": "any of these"
+  },
+  {
+   "id": "x_18",
+   "kind": "condition",
+   "at": "63|If a Party commits a material breach of this Agreement"
+  },
+  {
+   "id": "x_19",
+   "kind": "condition",
+   "at": "63|if the breaching party does not cure the breach"
+  },
+  {
+   "id": "x_20",
+   "kind": "condition",
+   "at": "64|upon the dissolution of Joint Venture Company",
+   "note": "any of these"
+  },
+  {
+   "id": "x_21",
+   "kind": "condition",
+   "at": "64|upon termination of the License Agreement in accordance with its terms",
+   "note": "any of these"
+  },
+  {
+   "id": "x_22",
+   "kind": "exception",
+   "at": "87|without the prior written consent of the other"
+  },
+  {
+   "id": "x_23",
+   "kind": "exception",
+   "at": "87|except to a person into which >> under this Agreement"
+  },
+  {
+   "id": "x_24",
+   "kind": "exception",
+   "at": "88|except by an instrument >> each Party"
+  },
+  {
+   "id": "x_25",
+   "kind": "exception",
+   "at": "115|except as provided in Section 3 above"
+  },
+  {
+   "id": "x_26",
+   "kind": "exception",
+   "at": "115|without the prior written consent of the other Party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t_1",
+   "kind": "date",
+   "role": "effective",
+   "at": "1|September __, 2018",
+   "note": "Day left blank. Also the date the agreement is made."
+  },
+  {
+   "id": "t_2",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "31|ten (10) days"
+  },
+  {
+   "id": "t_3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "42|three months"
+  },
+  {
+   "id": "t_4",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "43|ninety (90) days"
+  },
+  {
+   "id": "t_5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "50|thirty (30) days"
+  },
+  {
+   "id": "t_6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "63|thirty (30) days"
+  },
+  {
+   "id": "t_7",
+   "kind": "date",
+   "role": "agreement",
+   "at": "97|__, 2018",
+   "note": "Month and day left blank."
+  },
+  {
+   "id": "t_8",
+   "kind": "date",
+   "role": "other",
+   "at": "98|August __, 2018",
+   "note": "Day left blank. Date of the Marketing Agreement, though its own text says September."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l_1",
+   "relation": "within",
+   "at": "26|prompt"
+  },
+  {
+   "id": "l_2",
+   "relation": "on",
+   "anchor": "27|each Proposed Contract Notice",
+   "at": "27|Along with each Proposed Contract Notice"
+  },
+  {
+   "id": "l_3",
+   "relation": "within",
+   "times": [
+    "t_2"
+   ],
+   "anchor": "31|Joint Venture Company's receipt of the Proposed Contract Notice",
+   "at": "31|within ten (10) days following >> the Proposed Contract Notice"
+  },
+  {
+   "id": "l_4",
+   "relation": "within",
+   "times": [
+    "t_2"
+   ],
+   "at": "32|within the Review Period",
+   "note": "The Review Period is the ten days set in unit 31."
+  },
+  {
+   "id": "l_5",
+   "relation": "within",
+   "anchor": "36|the date a Proposed Contract becomes a Transferred Contract",
+   "at": "36|Promptly after the date a Proposed Contract becomes a Transferred Contract"
+  },
+  {
+   "id": "l_9",
+   "relation": "within",
+   "times": [
+    "t_4"
+   ],
+   "anchor": "43|Joint Venture Company receives such written notice",
+   "at": "43|within ninety (90) days after >> such written notice",
+   "note": "Times the date the restriction comes back, which happens by itself. No norm to link."
+  },
+  {
+   "id": "l_10",
+   "relation": "within",
+   "times": [
+    "t_5"
+   ],
+   "anchor": "50|its oral disclosure",
+   "at": "50|within thirty (30) days after its oral disclosure",
+   "note": "Part of the test for oral information. No norm to link."
+  },
+  {
+   "id": "l_7",
+   "relation": "within",
+   "at": "57|prompt"
+  },
+  {
+   "id": "l_8",
+   "relation": "within",
+   "times": [
+    "t_6"
+   ],
+   "anchor": "63|the non- breaching party gives >> specific breach",
+   "at": "63|within thirty (30) days after >> specific breach",
+   "note": "Time limit for the cure."
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a_1",
+   "kind": "percent",
+   "value": "50",
+   "base": "10|outstanding shares or other voting rights of the subject entity",
+   "role": "minimum threshold",
+   "at": "10|fifty percent (50%)"
+  },
+  {
+   "id": "a_2",
+   "kind": "percent",
+   "base": "42|then existing actual production capacity of a Licensed Facility",
+   "role": "threshold",
+   "at": "42#1|[***]",
+   "note": "Redacted. Read as a share of capacity."
+  },
+  {
+   "id": "a_3",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "45|THE AMOUNT OF ACTUAL, DIRECT >> BREACH OF SUCH TRANSFERRED CONTRACT"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n_1",
+   "type": "right",
+   "trigger": "24#1|shall have",
+   "action": "24|the sole and exclusive right to enter >> Licensed Subject Matter",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ]
+  },
+  {
+   "id": "n_2",
+   "type": "right",
+   "trigger": "24#1|shall have",
+   "action": "24|the exclusive right to set >> reasonable discretion",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ]
+  },
+  {
+   "id": "n_3",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|give Joint Venture Company prompt >> to Joint Venture Company",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ],
+   "deadlines": [
+    "l_1"
+   ],
+   "note": "Part of the description, item (a), is redacted."
+  },
+  {
+   "id": "n_4",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|deliver to Joint Venture Company >> Loop Sales Contract",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ],
+   "deadlines": [
+    "l_2"
+   ]
+  },
+  {
+   "id": "n_5",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|contain information >> Contract Eligibility Framework",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ],
+   "note": "The notice is the subject; Loop gives it."
+  },
+  {
+   "id": "n_6",
+   "type": "right",
+   "trigger": "31|will have the right to",
+   "action": "31|review and determine whether to accept or reject the Considered Contract",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "conditions": [
+    "x_1"
+   ],
+   "deadlines": [
+    "l_3"
+   ]
+  },
+  {
+   "id": "n_7",
+   "type": "obligation",
+   "trigger": "32#1|shall",
+   "action": "32|provide Loop with a written acceptance or rejection of each Considered Contract",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "deadlines": [
+    "l_4"
+   ]
+  },
+  {
+   "id": "n_8",
+   "type": "right",
+   "trigger": "34|shall be entitled to",
+   "action": "34|present any rejected >> to Joint Venture Company",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ]
+  },
+  {
+   "id": "n_9",
+   "type": "obligation",
+   "trigger": "36#1|shall",
+   "action": "36|execute and deliver >> Exhibit C attached to this Agreement",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "deadlines": [
+    "l_5"
+   ]
+  },
+  {
+   "id": "n_10",
+   "type": "obligation",
+   "trigger": "36#2|shall",
+   "action": "36|assign to Joint Venture Company >> in the Transferred Contract",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ]
+  },
+  {
+   "id": "n_11",
+   "type": "obligation",
+   "trigger": "36#3|shall",
+   "action": "36|assume all such rights and obligations",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_12",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|cause any applicable SPV >> such Transferred Contract",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_13",
+   "type": "obligation",
+   "trigger": "38#1|shall",
+   "action": "38|fulfill all sales >> Transferred Contracts",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_14",
+   "type": "obligation",
+   "trigger": "38#2|shall",
+   "action": "38|invoice Authorized Customers >> Transferred Contracts",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_15",
+   "type": "obligation",
+   "trigger": "38#3|shall",
+   "action": "38|use commercially reasonable efforts >> such invoices",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_16",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|provide reasonable assistance >> Joint Venture Company's expense",
+   "bearers": [
+    "lp"
+   ],
+   "counterparties": [
+    "jv"
+   ],
+   "conditions": [
+    "x_2"
+   ]
+  },
+  {
+   "id": "n_17",
+   "type": "obligation",
+   "trigger": "40#1|shall",
+   "action": "40|mark and brand >> License Agreement",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "note": "Joint Venture Company must also cause each SPV to do it."
+  },
+  {
+   "id": "n_18",
+   "type": "prohibition",
+   "trigger": "42#1|shall not",
+   "action": "42|market or sell any Loop-branded Products >> any person or entity",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "conditions": [
+    "x_4"
+   ],
+   "note": "Joint Venture Company must also cause SPVs and Affiliates not to. The ban lifts when volume is low: see the two rights that follow."
+  },
+  {
+   "id": "n_19",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|market and solicit orders >> potential customers",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "conditions": [
+    "x_3"
+   ],
+   "amounts": [
+    "a_2"
+   ]
+  },
+  {
+   "id": "n_20",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|enter into supply contracts >> Marketing and Sale Restriction",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "conditions": [
+    "x_3"
+   ],
+   "amounts": [
+    "a_2"
+   ]
+  },
+  {
+   "id": "n_21",
+   "type": "exemption",
+   "trigger": "44|WILL",
+   "action": "44|BE LIABLE TO THE OTHER >> RELATED TO THIS AGREEMENT",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_5",
+    "x_6"
+   ],
+   "note": "'IN NO EVENT' stands away from 'WILL'."
+  },
+  {
+   "id": "n_22",
+   "type": "exemption",
+   "trigger": "45|SHALL BE LIMITED TO",
+   "action": "45|THE AMOUNT OF ACTUAL >> BREACH OF SUCH TRANSFERRED CONTRACT",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "conditions": [
+    "x_5",
+    "x_6"
+   ],
+   "amounts": [
+    "a_3"
+   ]
+  },
+  {
+   "id": "n_23",
+   "type": "exemption",
+   "trigger": "46|SHALL NOT HAVE ANY LIABILITY",
+   "action": "46|TO ANY LOOP PARTY >> IN SECTION 2.3",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "conditions": [
+    "x_5",
+    "x_6"
+   ]
+  },
+  {
+   "id": "n_24",
+   "type": "obligation",
+   "trigger": "51#1|shall",
+   "action": "51|treat as confidential >> the other Party",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_25",
+   "type": "prohibition",
+   "trigger": "51|shall not",
+   "action": "51|use such Confidential Information",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_7"
+   ]
+  },
+  {
+   "id": "n_26",
+   "type": "obligation",
+   "trigger": "52#1|shall",
+   "action": "52|implement reasonable procedures >> Party's Confidential Information",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_27",
+   "type": "prohibition",
+   "trigger": "52|shall not",
+   "action": "52|intentionally disclose such Confidential Information to any third party",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_8"
+   ]
+  },
+  {
+   "id": "n_28",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "53|use at least the same procedures >> less than reasonable care",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_29",
+   "type": "right",
+   "trigger": "57#1|may",
+   "action": "57|disclose the Confidential Information of disclosing Party",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_9"
+   ]
+  },
+  {
+   "id": "n_30",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|give the disclosing Party prompt >> oppose such disclosure",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_9"
+   ],
+   "deadlines": [
+    "l_7"
+   ]
+  },
+  {
+   "id": "n_31",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|be treated as the other's Confidential Information",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_32",
+   "type": "prohibition",
+   "trigger": "59|can",
+   "action": "59|be made",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_10"
+   ],
+   "note": "'no public reference to the terms ... can be made': the negation and the object come before the trigger."
+  },
+  {
+   "id": "n_33",
+   "type": "right",
+   "trigger": "59|may",
+   "action": "59|disclose the terms and conditions of this Agreement",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_11",
+    "x_12",
+    "x_13",
+    "x_14",
+    "x_15",
+    "x_16",
+    "x_17"
+   ],
+   "note": "One act allowed in seven listed cases."
+  },
+  {
+   "id": "n_34",
+   "type": "right",
+   "trigger": "63|shall be entitled to",
+   "action": "63|terminate this Agreement",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_18",
+    "x_19"
+   ],
+   "deadlines": [
+    "l_8"
+   ]
+  },
+  {
+   "id": "n_35",
+   "type": "right",
+   "trigger": "64|shall be entitled to",
+   "action": "64|terminate this Agreement by written notice to the other Party and IVH",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_20",
+    "x_21"
+   ]
+  },
+  {
+   "id": "n_36",
+   "type": "obligation",
+   "trigger": "74#1|shall",
+   "action": "74|be in writing and shall be delivered >> postage prepaid",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_37",
+   "type": "right",
+   "trigger": "82|may",
+   "action": "82|change its address set forth above by written notice to the other",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_38",
+   "type": "obligation",
+   "trigger": "84#1|shall",
+   "action": "84|be finally settled in accordance with Section 13.11 of the LLC Agreement",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ]
+  },
+  {
+   "id": "n_39",
+   "type": "prohibition",
+   "trigger": "87|neither Party may",
+   "action": "87|assign this Agreement",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_22",
+    "x_23"
+   ]
+  },
+  {
+   "id": "n_40",
+   "type": "prohibition",
+   "trigger": "88|shall not",
+   "action": "88|be extended, supplemented or amended",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_24"
+   ]
+  },
+  {
+   "id": "n_41",
+   "type": "obligation",
+   "trigger": "104|agrees to",
+   "action": "104|perform the Assumed Obligations in accordance with their terms",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_42",
+   "type": "right",
+   "trigger": "110#1|may",
+   "action": "110|assign the Assigned Rights",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ],
+   "note": "The SPV is named once, at the end of the sentence, for both rights."
+  },
+  {
+   "id": "n_43",
+   "type": "right",
+   "trigger": "110#2|may",
+   "action": "110|delegate the Assumed Obligations to an SPV in accordance with the terms of the Marketing Agreement",
+   "bearers": [
+    "jv"
+   ],
+   "counterparties": [
+    "lp"
+   ]
+  },
+  {
+   "id": "n_45",
+   "type": "obligation",
+   "trigger": "113|shall",
+   "action": "113|execute and deliver such other documents >> effect this Assignment",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "note": "Signing papers and doing further acts is one duty."
+  },
+  {
+   "id": "n_46",
+   "type": "prohibition",
+   "trigger": "115|neither Party may",
+   "action": "115|assign this Assignment",
+   "bearers": [
+    "lp",
+    "jv"
+   ],
+   "counterparties": [
+    "jv",
+    "lp"
+   ],
+   "conditions": [
+    "x_25",
+    "x_26"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r_1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "9|Section 2.3"
+  },
+  {
+   "id": "r_2",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "11|Section 2.3"
+  },
+  {
+   "id": "r_3",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "11#1|Section 2.4"
+  },
+  {
+   "id": "r_4",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "11#2|Section 2.4"
+  },
+  {
+   "id": "r_5",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "14|Section 2.2"
+  },
+  {
+   "id": "r_6",
+   "relation": "refers_to",
+   "targets": [
+    "cXB"
+   ],
+   "at": "14|Exhibit B"
+  },
+  {
+   "id": "r_7",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "15|Section 2.2"
+  },
+  {
+   "id": "r_8",
+   "relation": "refers_to",
+   "at": "15|the Recitals",
+   "note": "The recitals are not clauses, so no target."
+  },
+  {
+   "id": "r_9",
+   "relation": "refers_to",
+   "targets": [
+    "c2.7"
+   ],
+   "at": "20|Section 2.7"
+  },
+  {
+   "id": "r_10",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "20|Section 2.2"
+  },
+  {
+   "id": "r_11",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "21|Section 2.2"
+  },
+  {
+   "id": "r_12",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "21#1|Section 2.3"
+  },
+  {
+   "id": "r_13",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "21#2|Section 2.3"
+  },
+  {
+   "id": "r_14",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "23|Section 2.3"
+  },
+  {
+   "id": "r_15",
+   "relation": "refers_to",
+   "targets": [
+    "cXA"
+   ],
+   "at": "26|Exhibit A"
+  },
+  {
+   "id": "r_16",
+   "relation": "refers_to",
+   "targets": [
+    "cXC"
+   ],
+   "at": "36|Exhibit C"
+  },
+  {
+   "id": "r_17",
+   "relation": "refers_to",
+   "targets": [
+    "c2.7"
+   ],
+   "at": "43|this Section 2.7"
+  },
+  {
+   "id": "r_18",
+   "relation": "refers_to",
+   "targets": [
+    "c2.7"
+   ],
+   "at": "44|this Section 2.7"
+  },
+  {
+   "id": "r_19",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "46|SECTION 2.3"
+  },
+  {
+   "id": "r_20",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "47|THIS SECTION 3.1"
+  },
+  {
+   "id": "r_21",
+   "relation": "refers_to",
+   "targets": [
+    "cArt4"
+   ],
+   "at": "52|this Article 4"
+  },
+  {
+   "id": "r_22",
+   "relation": "refers_to",
+   "targets": [
+    "cArt5"
+   ],
+   "at": "62|this Article 5"
+  },
+  {
+   "id": "r_23",
+   "relation": "refers_to",
+   "targets": [
+    "cArt1"
+   ],
+   "at": "66|Article 1"
+  },
+  {
+   "id": "r_24",
+   "relation": "refers_to",
+   "targets": [
+    "cArt3"
+   ],
+   "at": "66|Article 3"
+  },
+  {
+   "id": "r_25",
+   "relation": "refers_to",
+   "targets": [
+    "cArt4"
+   ],
+   "at": "66|Article 4"
+  },
+  {
+   "id": "r_26",
+   "relation": "refers_to",
+   "targets": [
+    "cArt6"
+   ],
+   "at": "66#1|Article 6"
+  },
+  {
+   "id": "r_27",
+   "relation": "refers_to",
+   "targets": [
+    "cArt7"
+   ],
+   "at": "66|Article 7"
+  },
+  {
+   "id": "r_28",
+   "relation": "refers_to",
+   "targets": [
+    "c5.4"
+   ],
+   "at": "66|this Section 5.4"
+  },
+  {
+   "id": "r_29",
+   "relation": "refers_to",
+   "targets": [
+    "cXCA"
+   ],
+   "at": "99|Exhibit A"
+  },
+  {
+   "id": "r_30",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "100|Section 2.4 of the Marketing Agreement"
+  },
+  {
+   "id": "r_31",
+   "relation": "refers_to",
+   "targets": [
+    "cXCA"
+   ],
+   "at": "107|Exhibit A"
+  },
+  {
+   "id": "r_32",
+   "relation": "refers_to",
+   "targets": [
+    "cXC3"
+   ],
+   "at": "115|Section 3",
+   "note": "Section 3 of Exhibit C."
+  },
+  {
+   "id": "r_33",
+   "relation": "refers_to",
+   "targets": [
+    "cArt2"
+   ],
+   "at": "22|Section 2",
+   "note": "Plainly a misprint: control is defined in Section 1.3."
+  },
+  {
+   "id": "r_34",
+   "relation": "subject_to",
+   "targets": [
+    "c2.7"
+   ],
+   "at": "24|Section 2.7"
+  },
+  {
+   "id": "r_35",
+   "relation": "breach_of",
+   "targets": [
+    "cArt4"
+   ],
+   "at": "47|SECTION 4"
+  },
+  {
+   "id": "r_36",
+   "relation": "refers_to",
+   "external": true,
+   "at": "84|Section 13.11 of the LLC Agreement"
+  },
+  {
+   "id": "r_37",
+   "relation": "refers_to",
+   "targets": [
+    "cXA",
+    "cXB",
+    "cXC"
+   ],
+   "at": "88|its Exhibits"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q_1",
+   "scope": "duty",
+   "duty": "n_7",
+   "norm": "n_8",
+   "at": "33|If Joint Venture Company does not provide >> within the Review Period",
+   "note": "The contract is deemed rejected, which opens Loop's right to offer it elsewhere."
+  },
+  {
+   "id": "q_2",
+   "scope": "agreement",
+   "norm": "n_34",
+   "at": "63|If a Party commits a material breach of this Agreement"
+  }
+ ]
+}

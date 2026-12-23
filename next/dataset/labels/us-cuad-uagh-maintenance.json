@@ -1,0 +1,3517 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-uagh-maintenance",
+ "language": "en",
+ "title": "UAGHINC 04 14 2004-EX-10.18-MAINTENANCE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "maintenance",
+ "split": "dev",
+ "group": "cuad-uaghinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "591ece85b4de44b9b72faa3538c01d1162a13952e246ae68ebf6840945c883a4",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "s1",
+   "label": "Section 1",
+   "heading": "TERM OF AGREEMENT",
+   "at": {
+    "start": 1167,
+    "end": 1813,
+    "quote": "SECTION 1 TERM OF AGREEMENT   1.1. Initial Term. This Agreement commences on the date first above written, and will remain in effect for the period of five (5) years, except as otherwise provided herein.   1.2. Extension of Term. This Agreement will extend automatically for monthly periods unless either party to this Agreement notifies the other party in writing at least thirty (30) days before the expiration of the then current term.   1.3 Termination of Term. Notwithstanding the foregoing, either party may terminate this Agreement at any time without liability by providing one hundred eighty (180) days written notice to the other party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "Initial Term",
+   "parent": "s1",
+   "at": {
+    "start": 1197,
+    "end": 1370,
+    "quote": "1.1. Initial Term. This Agreement commences on the date first above written, and will remain in effect for the period of five (5) years, except as otherwise provided herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "heading": "Extension of Term",
+   "parent": "s1",
+   "at": {
+    "start": 1373,
+    "end": 1605,
+    "quote": "1.2. Extension of Term. This Agreement will extend automatically for monthly periods unless either party to this Agreement notifies the other party in writing at least thirty (30) days before the expiration of the then current term."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "heading": "Termination of Term",
+   "parent": "s1",
+   "at": {
+    "start": 1608,
+    "end": 1813,
+    "quote": "1.3 Termination of Term. Notwithstanding the foregoing, either party may terminate this Agreement at any time without liability by providing one hundred eighty (180) days written notice to the other party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2",
+   "label": "Section 2",
+   "heading": "DESCRIPTION OF SERVICES AND FEES",
+   "at": {
+    "start": 1816,
+    "end": 4661,
+    "quote": "SECTION 2  DESCRIPTION OF SERVICES AND FEES   2.1. Services.   (a) The Provider or its affiliate will provide the Company, with respect to the Fiber Ring Assets, all maintenance services (including but not limited to jetwashing and related ancillary services) required under the Provider's license agreements with the municipalities in which the Fiber Ring Assets are located (each a \"City Rights Agreement\"), and monitoring, emergency response and emergency splicing (collectively, the \"Services\"). If a\n\n\n\n\n\n  service call is required to restore the Fiber Ring Assets to good operating condition, the Company will notify the Provider promptly after it becomes aware of the service affecting problem.   (b) The Services shall not include any of the following:   (i) remedial or preventive maintenance service performed outside that expressly defined in this Section 2.1;   (ii) repair of damage or loss resulting from accident, neglect, misuse or abuse or causes other than ordinary use by the Company for the purpose for which any of the Fiber Ring Assets was designed (collectively, \"Repairs\"); provided that Services do include Repairs if the damage or loss is caused by the Provider;   (iii) making specification or field engineering changes;   (iv) unless authorized in writing by the Provider, services resulting from, or which are impractical for the Provider to render because of, any adjustment, repair, maintenance, modification or alteration of the Fiber Ring Assets by any person other than the Provider; and   (v) service calls required to restore any of the Fiber Ring Assets to good operating condition, if the Company fails to notify the Provider of a need for service within one (1) day of the Company's knowledge of such need, and such delay has made the provision of the Services more costly.   2.2. Availability of the Services and Repairs. The Provider will be available to provide the Services 24 hours per day, seven (7) days per week. Periodically during the term of this Agreement, the Provider will provide to the Company contact information and reasonable protocols to be followed in order to schedule performance of the Services.   2.3. Fees. In each of the first twelve months of this Agreement, the Company shall pay to the Provider $40,000 per month in exchange for the Services (the \"Service Fee\"). Upon each anniversary of the commencement of this Agreement, the Service Fee shall be increased by a percentage that reflects the actual increases in the Provider's cost of providing the Services, if any. All materials and labor required to provide any Repairs or any other services or other work not specified in Section 2.1(a) hereof requested by the Company shall be billed to the Company, in addition to the Service Fee as adjusted, at a rate equal to the Provider's actual cost plus 10% service/overhead fee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "Services",
+   "parent": "s2",
+   "at": {
+    "start": 1862,
+    "end": 3628,
+    "quote": "2.1. Services.   (a) The Provider or its affiliate will provide the Company, with respect to the Fiber Ring Assets, all maintenance services (including but not limited to jetwashing and related ancillary services) required under the Provider's license agreements with the municipalities in which the Fiber Ring Assets are located (each a \"City Rights Agreement\"), and monitoring, emergency response and emergency splicing (collectively, the \"Services\"). If a\n\n\n\n\n\n  service call is required to restore the Fiber Ring Assets to good operating condition, the Company will notify the Provider promptly after it becomes aware of the service affecting problem.   (b) The Services shall not include any of the following:   (i) remedial or preventive maintenance service performed outside that expressly defined in this Section 2.1;   (ii) repair of damage or loss resulting from accident, neglect, misuse or abuse or causes other than ordinary use by the Company for the purpose for which any of the Fiber Ring Assets was designed (collectively, \"Repairs\"); provided that Services do include Repairs if the damage or loss is caused by the Provider;   (iii) making specification or field engineering changes;   (iv) unless authorized in writing by the Provider, services resulting from, or which are impractical for the Provider to render because of, any adjustment, repair, maintenance, modification or alteration of the Fiber Ring Assets by any person other than the Provider; and   (v) service calls required to restore any of the Fiber Ring Assets to good operating condition, if the Company fails to notify the Provider of a need for service within one (1) day of the Company's knowledge of such need, and such delay has made the provision of the Services more costly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1a",
+   "label": "2.1(a)",
+   "parent": "c2.1",
+   "at": {
+    "start": 1879,
+    "end": 2517,
+    "quote": "(a) The Provider or its affiliate will provide the Company, with respect to the Fiber Ring Assets, all maintenance services (including but not limited to jetwashing and related ancillary services) required under the Provider's license agreements with the municipalities in which the Fiber Ring Assets are located (each a \"City Rights Agreement\"), and monitoring, emergency response and emergency splicing (collectively, the \"Services\"). If a\n\n\n\n\n\n  service call is required to restore the Fiber Ring Assets to good operating condition, the Company will notify the Provider promptly after it becomes aware of the service affecting problem."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1b",
+   "label": "2.1(b)",
+   "parent": "c2.1",
+   "at": {
+    "start": 2520,
+    "end": 3628,
+    "quote": "(b) The Services shall not include any of the following:   (i) remedial or preventive maintenance service performed outside that expressly defined in this Section 2.1;   (ii) repair of damage or loss resulting from accident, neglect, misuse or abuse or causes other than ordinary use by the Company for the purpose for which any of the Fiber Ring Assets was designed (collectively, \"Repairs\"); provided that Services do include Repairs if the damage or loss is caused by the Provider;   (iii) making specification or field engineering changes;   (iv) unless authorized in writing by the Provider, services resulting from, or which are impractical for the Provider to render because of, any adjustment, repair, maintenance, modification or alteration of the Fiber Ring Assets by any person other than the Provider; and   (v) service calls required to restore any of the Fiber Ring Assets to good operating condition, if the Company fails to notify the Provider of a need for service within one (1) day of the Company's knowledge of such need, and such delay has made the provision of the Services more costly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1b1",
+   "label": "2.1(b)(i)",
+   "parent": "c2.1b",
+   "at": {
+    "start": 2579,
+    "end": 2687,
+    "quote": "(i) remedial or preventive maintenance service performed outside that expressly defined in this Section 2.1;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1b2",
+   "label": "2.1(b)(ii)",
+   "parent": "c2.1b",
+   "at": {
+    "start": 2690,
+    "end": 3004,
+    "quote": "(ii) repair of damage or loss resulting from accident, neglect, misuse or abuse or causes other than ordinary use by the Company for the purpose for which any of the Fiber Ring Assets was designed (collectively, \"Repairs\"); provided that Services do include Repairs if the damage or loss is caused by the Provider;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1b3",
+   "label": "2.1(b)(iii)",
+   "parent": "c2.1b",
+   "at": {
+    "start": 3007,
+    "end": 3063,
+    "quote": "(iii) making specification or field engineering changes;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1b4",
+   "label": "2.1(b)(iv)",
+   "parent": "c2.1b",
+   "at": {
+    "start": 3066,
+    "end": 3337,
+    "quote": "(iv) unless authorized in writing by the Provider, services resulting from, or which are impractical for the Provider to render because of, any adjustment, repair, maintenance, modification or alteration of the Fiber Ring Assets by any person other than the Provider; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1b5",
+   "label": "2.1(b)(v)",
+   "parent": "c2.1b",
+   "at": {
+    "start": 3340,
+    "end": 3628,
+    "quote": "(v) service calls required to restore any of the Fiber Ring Assets to good operating condition, if the Company fails to notify the Provider of a need for service within one (1) day of the Company's knowledge of such need, and such delay has made the provision of the Services more costly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Availability of the Services and Repairs",
+   "parent": "s2",
+   "at": {
+    "start": 3631,
+    "end": 3974,
+    "quote": "2.2. Availability of the Services and Repairs. The Provider will be available to provide the Services 24 hours per day, seven (7) days per week. Periodically during the term of this Agreement, the Provider will provide to the Company contact information and reasonable protocols to be followed in order to schedule performance of the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "Fees",
+   "parent": "s2",
+   "at": {
+    "start": 3977,
+    "end": 4661,
+    "quote": "2.3. Fees. In each of the first twelve months of this Agreement, the Company shall pay to the Provider $40,000 per month in exchange for the Services (the \"Service Fee\"). Upon each anniversary of the commencement of this Agreement, the Service Fee shall be increased by a percentage that reflects the actual increases in the Provider's cost of providing the Services, if any. All materials and labor required to provide any Repairs or any other services or other work not specified in Section 2.1(a) hereof requested by the Company shall be billed to the Company, in addition to the Service Fee as adjusted, at a rate equal to the Provider's actual cost plus 10% service/overhead fee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3",
+   "label": "Section 3",
+   "heading": "COVENANTS OF THE COMPANY",
+   "at": {
+    "start": 4664,
+    "end": 6819,
+    "quote": "SECTION 3  COVENANTS OF THE COMPANY   As a condition to receiving the Services under this Agreement, the Company hereby agrees and covenants as follows:\n\n\n\n\n\n  3.1. Access to the Fiber Ring Assets. The Company will provide full and free access to the equipment in which to perform service on a 24/7 basis.   3.2. Operation of the Fiber Ring Assets. The Company shall take any and all actions, and refrain from taking any action, within the control of the Company, to ensure that the Provider remains in compliance with, and does not breach or violate the terms of, a City Rights Agreement or any other agreement related to the Fiber Ring Assets to which the Provider is a party. This obligation shall include operating the Fiber Ring Assets in such a manner, and performing certain of the obligations of the operator of the Fiber Ring Assets, so as to remain in compliance with such agreements. The Company acknowledges that it has received and reviewed each of the City Rights Agreements set forth on Schedule 3.2 hereto. The obligations under this Section 3.2 shall survive termination of this Agreement for the life of any applicable City Rights Agreement or similar license. In any sale of a fiber ring, any transferee must agree to assume these obligations from Buyer.   3.3. Transfer of the Fiber Ring Assets. The Company shall not sell, transfer or otherwise attempt to convey or dispose of any part of the Fiber Ring Assets, other than sales and leases of capacity or of individual fiber strands in the ordinary and usual course of business unless the Provider consents to such transaction, which consent will not be withheld if, (a) the proposed transferee consents in writing to the assumption of all obligations of the Company under this Agreement, including those obligations to be undertaken under other agreements pursuant to Section 3.3, and (b) all governmental approvals (under City Rights Agreements or otherwise) have been obtained, with the Provider having the right (if it elects) to coordinate such efforts if it is the counterparty under such agreements requiring approval (with the Company to pay the reasonable costs of doing so)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "Access to the Fiber Ring Assets",
+   "parent": "s3",
+   "at": {
+    "start": 4824,
+    "end": 4969,
+    "quote": "3.1. Access to the Fiber Ring Assets. The Company will provide full and free access to the equipment in which to perform service on a 24/7 basis."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "Operation of the Fiber Ring Assets",
+   "parent": "s3",
+   "at": {
+    "start": 4972,
+    "end": 5937,
+    "quote": "3.2. Operation of the Fiber Ring Assets. The Company shall take any and all actions, and refrain from taking any action, within the control of the Company, to ensure that the Provider remains in compliance with, and does not breach or violate the terms of, a City Rights Agreement or any other agreement related to the Fiber Ring Assets to which the Provider is a party. This obligation shall include operating the Fiber Ring Assets in such a manner, and performing certain of the obligations of the operator of the Fiber Ring Assets, so as to remain in compliance with such agreements. The Company acknowledges that it has received and reviewed each of the City Rights Agreements set forth on Schedule 3.2 hereto. The obligations under this Section 3.2 shall survive termination of this Agreement for the life of any applicable City Rights Agreement or similar license. In any sale of a fiber ring, any transferee must agree to assume these obligations from Buyer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "Transfer of the Fiber Ring Assets",
+   "parent": "s3",
+   "at": {
+    "start": 5940,
+    "end": 6819,
+    "quote": "3.3. Transfer of the Fiber Ring Assets. The Company shall not sell, transfer or otherwise attempt to convey or dispose of any part of the Fiber Ring Assets, other than sales and leases of capacity or of individual fiber strands in the ordinary and usual course of business unless the Provider consents to such transaction, which consent will not be withheld if, (a) the proposed transferee consents in writing to the assumption of all obligations of the Company under this Agreement, including those obligations to be undertaken under other agreements pursuant to Section 3.3, and (b) all governmental approvals (under City Rights Agreements or otherwise) have been obtained, with the Provider having the right (if it elects) to coordinate such efforts if it is the counterparty under such agreements requiring approval (with the Company to pay the reasonable costs of doing so)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3a",
+   "label": "3.3(a)",
+   "parent": "c3.3",
+   "at": {
+    "start": 6302,
+    "end": 6520,
+    "quote": "(a) the proposed transferee consents in writing to the assumption of all obligations of the Company under this Agreement, including those obligations to be undertaken under other agreements pursuant to Section 3.3, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3b",
+   "label": "3.3(b)",
+   "parent": "c3.3",
+   "at": {
+    "start": 6521,
+    "end": 6819,
+    "quote": "(b) all governmental approvals (under City Rights Agreements or otherwise) have been obtained, with the Provider having the right (if it elects) to coordinate such efforts if it is the counterparty under such agreements requiring approval (with the Company to pay the reasonable costs of doing so)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s4",
+   "label": "Section 4",
+   "heading": "COVENANTS OF THE PROVIDER",
+   "at": {
+    "start": 6822,
+    "end": 8386,
+    "quote": "SECTION 4  COVENANTS OF THE PROVIDER   As a condition to receiving the Service Fee and any other fees payable to the Provider under this Agreement, the Company hereby agrees and covenants as follows:   4.1. Commercially Reasonable Efforts. The Provider shall undertake commercially reasonable efforts to provide the Services and Repairs. The Provider shall provide the Services and Repairs in a professional and workmanlike manner.   4.2. Access to Information. The Provider shall make available any and all information held by it that is necessary and reasonable for the Company to fulfill its obligations under Section 3.3 of this Agreement.   4.3 Maintenance of Insurance. The Provider will obtain and maintain appropriate liability insurance in an amount of not less than $1,000,000 combined single limit for accidents or occurrences which cause bodily injury, death or property damage related to the performance of the Services. The insurance policy willname the Company as an additional insured. The Provider will provide the Company with a certificate of insurance issued to evidence such coverage. Such certificate will provide that there shall be no cancellation, non-renewal, or modification of such coverage without thirty days' prior written notice to the Company.\n\n\n\n\n\n  4.4 Operation of the Fiber Ring Assets. The Provider shall take any and all actions, and refrain from taking any action, within the control of the Provider, to ensure that the Company remains in compliance with, and does not breach or violate the terms of a City Rights Agreement."
+   },
+   "note": "The opening words say 'the Company hereby agrees', plainly a slip for the Provider.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "heading": "Commercially Reasonable Efforts",
+   "parent": "s4",
+   "at": {
+    "start": 7024,
+    "end": 7253,
+    "quote": "4.1. Commercially Reasonable Efforts. The Provider shall undertake commercially reasonable efforts to provide the Services and Repairs. The Provider shall provide the Services and Repairs in a professional and workmanlike manner."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "heading": "Access to Information",
+   "parent": "s4",
+   "at": {
+    "start": 7256,
+    "end": 7465,
+    "quote": "4.2. Access to Information. The Provider shall make available any and all information held by it that is necessary and reasonable for the Company to fulfill its obligations under Section 3.3 of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "heading": "Maintenance of Insurance",
+   "parent": "s4",
+   "at": {
+    "start": 7468,
+    "end": 8098,
+    "quote": "4.3 Maintenance of Insurance. The Provider will obtain and maintain appropriate liability insurance in an amount of not less than $1,000,000 combined single limit for accidents or occurrences which cause bodily injury, death or property damage related to the performance of the Services. The insurance policy willname the Company as an additional insured. The Provider will provide the Company with a certificate of insurance issued to evidence such coverage. Such certificate will provide that there shall be no cancellation, non-renewal, or modification of such coverage without thirty days' prior written notice to the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "heading": "Operation of the Fiber Ring Assets",
+   "parent": "s4",
+   "at": {
+    "start": 8106,
+    "end": 8386,
+    "quote": "4.4 Operation of the Fiber Ring Assets. The Provider shall take any and all actions, and refrain from taking any action, within the control of the Provider, to ensure that the Company remains in compliance with, and does not breach or violate the terms of a City Rights Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5",
+   "label": "Section 5",
+   "heading": "MISCELLANEOUS",
+   "at": {
+    "start": 8389,
+    "end": 15960,
+    "quote": "SECTION 5  MISCELLANEOUS   5.1.  Excused Non-Performance. The Provider shall not be liable nor deemed to be in default for any delay or failure in performance under this Agreement resulting, directly or indirectly, from causes beyond the reasonable control of the Provider, provided that the Provider shall refund to the Company a pro rata portion of the Service Fee for any period in excess of two (2) weeks during which the Provider fails to or is unable for any reason to provide the Services or Repairs called for under this Agreement. Service provided under this Agreement does not assure uninterrupted operation of equipment.   5.2. Limited Warranty. The Provider shall provide maintenance under this Agreement for the fixed rate without regard to the number of legitimate service requests by the Company.   5.3 Limitation of Liability. EXCEPT AS STATED ABOVE, THE PROVIDER'S OBLIGATIONS UNDER THIS AGREEMENT ARE IN LIEU OF ALL OTHER WARRANTIES, EXPRESSED OR IMPLIED. ALL IMPLIED WARRANTIES ARE LIMITED TO THE DURATION OF THIS AGREEMENT. A PARTY'S TOTAL LIABILITY TO THE OTHER PARTY IN CONNECTION WITH THIS AGREEMENT, FOR ANY AND ALL CAUSES OF ACTIONS AND CLAIMS, INCLUDING, WITHOUT LIMITATION, BREACH OF CONTRACT, BREACH OF WARRANTY, NEGLIGENCE, STRICT LIABILITY, MISREPRESENTATION AND OTHER TORTS, SHALL BE:   (a) FOR BODILY INJURY OR DEATH TO ANY PERSON PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (b) FOR LOSS OR DAMAGE TO REAL PROPERTY OR TANGIBLE PERSONAL PROPERTY PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (c) FOR ANY DAMAGES ARISING OUT OF THE WILLFUL OR INTENTIONAL MISCONDUCT OF A PARTY, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (d) FOR ALL OTHER DAMAGES OTHER THAN THOSE SET FORTH ABOVE AND NOT EXCLUDED UNDER THIS AGREEMENT, EACH PARTY'S LIABILITY TO THE OTHER PARTY DURING ANY TWELVE (12) MONTH PERIOD SHALL BE LIMITED TO THE LESSOR OF (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM.   The foregoing limitations do not apply to the Company's obligation to pay the Service Fees.\n\n\n\n\n\n  THE PROVIDER SHALL NOT BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF REVENUES OR LOSS OF PROFIT, ARISING OUT OF THE PROVISION OF THE SERVICES OR REPAIRS, NOTWITHSTANDING ADVANCE NOTICE FROM THE COMPANY THAT THE POSSIBILITY OF SUCH DAMAGE OR LOSS EXISTS.   5.3. Notices. Any notice, request, demand or other communication required or permitted hereunder shall be deemed to have been given if delivered by facsimile transmission, upon receipt, if by hand delivery, upon receipt, if sent by nationally recognized overnight courier service, one day after deposit with such, or if sent by registered or certified mail, upon the sooner of the date on which receipt is acknowledged or the expiration of three days after deposit in United States post office facilities properly addressed with postage prepaid. All notices to a party will be sent to the addresses set forth below or to such other address or person as such party may designate by notice to each other party hereunder:   TO THE PROVIDER:\n\n\n\nCityNet Telecommunications, Inc. 8405 Colesville Road 6th Floor Silver Spring, Maryland 20910 Attention: General Counsel Facsimile: XXXXXXXXXXXX       TO THE COMPANY:\n\n\n\nUniversal Access Global Holdings Inc. 233 S. Wacker Drive, Suite 600 Chicago, IL 60606 Attention: General Counsel Facsimile: XXXXXXXXXXXX   If notice is sent by facsimile transmission, in order to be effective, such notice must also be sent by one of the other means of delivery identified above. Any notice given hereunder may be given on behalf of any party by his counsel or other authorized representatives.   5.4. Amendments. Any term, covenant, agreement or condition of this Agreement may be amended only in a writing signed by the Company and the Provider.   5.5. Assignment; Successors or Assigns. This Agreement and the rights and obligations hereunder may be assigned by the Provider upon written notice to the Company. All rights and obligations under this Agreement shall be binding upon any and all successors or assigns.   5.6. Survival. All covenants, representations and warranties made herein by the Company shall survive and not be waived by the execution and delivery of this Agreement.\n\n\n\n\n\n  5.7. Counterparts. This Agreement may be executed in any number of counterparts, each of which when so executed and delivered shall be an original, but all of which shall constitute one and the same instrument. It shall not be necessary in making proof of this Agreement to produce or account for more than one such counterpart.   5.8. Headings. The headings of the sections and subsections hereof are provided for convenience only and shall not in any way affect the meaning or construction of any provision of this Agreement.   5.9. Governing Law; Submission To Jurisdiction; Venue.   (a) THIS AGREEMENT AND THE RIGHTS AND OBLIGATIONS OF THE PARTIES HEREUNDER SHALL BE CONSTRUED ACCORDING TO AND GOVERNED BY THE SUBSTANTIVE LAWS OF THE STATE OF DELAWARE, EXCLUDING ITS CONFLICTS OF LAWS PRINCIPLES TO THE EXTENT SUCH PRINCIPLES WOULD LEAD TO THE APPLICATION OF A SUBSTANTIVE LAW OTHER THAN THE LAW OF THE STATE OF DELAWARE.   (b) ANY LEGAL ACTION OR PROCEEDING WITH RESPECT TO THIS AGREEMENT MAY BE BROUGHT IN THE COURTS OF THE STATE OF DELAWARE OR IN ANY UNITED STATES DISTRICT COURT SITTING WITHIN THE STATE OF DELAWARE, AND BY EXECUTION AND DELIVERY OF THIS AGREEMENT, EACH OF THE COMPANY AND THE PROVIDER CONSENTS, FOR ITSELF AND IN RESPECT OF ITS PROPERTY, TO THE NON-EXCLUSIVE JURISDICTION OF THOSE COURTS. EACH OF THE COMPANY AND THE PROVIDER IRREVOCABLY WAIVES ANY OBJECTION, INCLUDING ANY OBJECTION TO THE LAYING OF VENUE OR BASED ON THE GROUNDS OF FORUM NON CONVENIENS, THAT IT MAY NOW OR HEREAFTER HAVE TO THE BRINGING OF ANY ACTION OR PROCEEDING IN SUCH JURISDICTION IN RESPECT OF THIS AGREEMENT. EACH OF THE COMPANY AND THE PROVIDER WAIVES PERSONAL SERVICE OF ANY SUMMONS, COMPLAINT OR OTHER PROCESS, THAT MAY BE MADE BY ANY OTHER MEANS PERMITTED BY THE LAW OF SUCH STATE.   (c) EACH PARTY TO THIS AGREEMENT HEREBY EXPRESSLY WAIVES ANY RIGHT TO TRIAL BY JURY OF ANY CLAIM, DEMAND, ACTION OR CAUSE OF ACTION ARISING UNDER THIS AGREEMENT OR IN ANY WAY CONNECTED WITH OR RELATED OR INCIDENTAL TO THE DEALINGS OF THE PARTIES HERETO OR ANY OF THEM WITH RESPECT TO THIS AGREEMENT, OR THE TRANSACTIONS RELATED THERETO, IN EACH CASE WHETHER NOW EXISTING OR HEREAFTER ARISING, AND WHETHER FOUNDED IN CONTRACT OR TORT OR OTHERWISE; AND EACH PARTY HEREBY AGREES AND CONSENTS THAT ANY SUCH CLAIM, DEMAND, ACTION OR CAUSE OF ACTION SHALL BE DECIDED BY COURT TRIAL WITHOUT A JURY, AND THAT ANY PARTY TO THIS AGREEMENT MAY FILE AN ORIGINAL COUNTERPART OR A COPY OF THIS SECTION WITH ANY COURT AS WRITTEN EVIDENCE OF THE CONSENT OF THE SIGNATORIES HERETO TO THE WAIVER OF THEIR RIGHT TO TRIAL BY JURY.\n\n\n\n\n\n  5.10. Severability. If any provision of this Agreement is determined to be illegal, invalid or unenforceable, such provision shall be fully severable and the remaining provisions shall remain in full force and effect and shall be construed without giving effect to the illegal, invalid or unenforceable provisions.   5.11. Entirety. This Agreement represents the entire agreement of the parties hereto, and supersedes all prior agreements and understandings, oral or written, if any, relating to the transactions contemplated herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "heading": "Excused Non-Performance",
+   "parent": "s5",
+   "at": {
+    "start": 8416,
+    "end": 9020,
+    "quote": "5.1.  Excused Non-Performance. The Provider shall not be liable nor deemed to be in default for any delay or failure in performance under this Agreement resulting, directly or indirectly, from causes beyond the reasonable control of the Provider, provided that the Provider shall refund to the Company a pro rata portion of the Service Fee for any period in excess of two (2) weeks during which the Provider fails to or is unable for any reason to provide the Services or Repairs called for under this Agreement. Service provided under this Agreement does not assure uninterrupted operation of equipment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "heading": "Limited Warranty",
+   "parent": "s5",
+   "at": {
+    "start": 9023,
+    "end": 9200,
+    "quote": "5.2. Limited Warranty. The Provider shall provide maintenance under this Agreement for the fixed rate without regard to the number of legitimate service requests by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "heading": "Limitation of Liability",
+   "parent": "s5",
+   "at": {
+    "start": 9203,
+    "end": 10891,
+    "quote": "5.3 Limitation of Liability. EXCEPT AS STATED ABOVE, THE PROVIDER'S OBLIGATIONS UNDER THIS AGREEMENT ARE IN LIEU OF ALL OTHER WARRANTIES, EXPRESSED OR IMPLIED. ALL IMPLIED WARRANTIES ARE LIMITED TO THE DURATION OF THIS AGREEMENT. A PARTY'S TOTAL LIABILITY TO THE OTHER PARTY IN CONNECTION WITH THIS AGREEMENT, FOR ANY AND ALL CAUSES OF ACTIONS AND CLAIMS, INCLUDING, WITHOUT LIMITATION, BREACH OF CONTRACT, BREACH OF WARRANTY, NEGLIGENCE, STRICT LIABILITY, MISREPRESENTATION AND OTHER TORTS, SHALL BE:   (a) FOR BODILY INJURY OR DEATH TO ANY PERSON PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (b) FOR LOSS OR DAMAGE TO REAL PROPERTY OR TANGIBLE PERSONAL PROPERTY PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (c) FOR ANY DAMAGES ARISING OUT OF THE WILLFUL OR INTENTIONAL MISCONDUCT OF A PARTY, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (d) FOR ALL OTHER DAMAGES OTHER THAN THOSE SET FORTH ABOVE AND NOT EXCLUDED UNDER THIS AGREEMENT, EACH PARTY'S LIABILITY TO THE OTHER PARTY DURING ANY TWELVE (12) MONTH PERIOD SHALL BE LIMITED TO THE LESSOR OF (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM.   The foregoing limitations do not apply to the Company's obligation to pay the Service Fees.\n\n\n\n\n\n  THE PROVIDER SHALL NOT BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF REVENUES OR LOSS OF PROFIT, ARISING OUT OF THE PROVISION OF THE SERVICES OR REPAIRS, NOTWITHSTANDING ADVANCE NOTICE FROM THE COMPANY THAT THE POSSIBILITY OF SUCH DAMAGE OR LOSS EXISTS."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3a",
+   "label": "5.3(a)",
+   "parent": "c5.3",
+   "at": {
+    "start": 9707,
+    "end": 9832,
+    "quote": "(a) FOR BODILY INJURY OR DEATH TO ANY PERSON PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3b",
+   "label": "5.3(b)",
+   "parent": "c5.3",
+   "at": {
+    "start": 9835,
+    "end": 9985,
+    "quote": "(b) FOR LOSS OR DAMAGE TO REAL PROPERTY OR TANGIBLE PERSONAL PROPERTY PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3c",
+   "label": "5.3(c)",
+   "parent": "c5.3",
+   "at": {
+    "start": 9988,
+    "end": 10109,
+    "quote": "(c) FOR ANY DAMAGES ARISING OUT OF THE WILLFUL OR INTENTIONAL MISCONDUCT OF A PARTY, THE AMOUNT OF DIRECT DAMAGES PROVEN;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3d",
+   "label": "5.3(d)",
+   "parent": "c5.3",
+   "at": {
+    "start": 10112,
+    "end": 10891,
+    "quote": "(d) FOR ALL OTHER DAMAGES OTHER THAN THOSE SET FORTH ABOVE AND NOT EXCLUDED UNDER THIS AGREEMENT, EACH PARTY'S LIABILITY TO THE OTHER PARTY DURING ANY TWELVE (12) MONTH PERIOD SHALL BE LIMITED TO THE LESSOR OF (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM.   The foregoing limitations do not apply to the Company's obligation to pay the Service Fees.\n\n\n\n\n\n  THE PROVIDER SHALL NOT BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF REVENUES OR LOSS OF PROFIT, ARISING OUT OF THE PROVISION OF THE SERVICES OR REPAIRS, NOTWITHSTANDING ADVANCE NOTICE FROM THE COMPANY THAT THE POSSIBILITY OF SUCH DAMAGE OR LOSS EXISTS."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3d1",
+   "label": "5.3(d)(i)",
+   "parent": "c5.3d",
+   "at": {
+    "start": 10322,
+    "end": 10364,
+    "quote": "(i) DIRECT DAMAGES PROVEN BY THE PARTY, OR"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3d2",
+   "label": "5.3(d)(ii)",
+   "parent": "c5.3d",
+   "at": {
+    "start": 10365,
+    "end": 10891,
+    "quote": "(ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM.   The foregoing limitations do not apply to the Company's obligation to pay the Service Fees.\n\n\n\n\n\n  THE PROVIDER SHALL NOT BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF REVENUES OR LOSS OF PROFIT, ARISING OUT OF THE PROVISION OF THE SERVICES OR REPAIRS, NOTWITHSTANDING ADVANCE NOTICE FROM THE COMPANY THAT THE POSSIBILITY OF SUCH DAMAGE OR LOSS EXISTS."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3alt",
+   "label": "5.3 (alternative)",
+   "heading": "Notices",
+   "parent": "s5",
+   "at": {
+    "start": 10894,
+    "end": 12216,
+    "quote": "5.3. Notices. Any notice, request, demand or other communication required or permitted hereunder shall be deemed to have been given if delivered by facsimile transmission, upon receipt, if by hand delivery, upon receipt, if sent by nationally recognized overnight courier service, one day after deposit with such, or if sent by registered or certified mail, upon the sooner of the date on which receipt is acknowledged or the expiration of three days after deposit in United States post office facilities properly addressed with postage prepaid. All notices to a party will be sent to the addresses set forth below or to such other address or person as such party may designate by notice to each other party hereunder:   TO THE PROVIDER:\n\n\n\nCityNet Telecommunications, Inc. 8405 Colesville Road 6th Floor Silver Spring, Maryland 20910 Attention: General Counsel Facsimile: XXXXXXXXXXXX       TO THE COMPANY:\n\n\n\nUniversal Access Global Holdings Inc. 233 S. Wacker Drive, Suite 600 Chicago, IL 60606 Attention: General Counsel Facsimile: XXXXXXXXXXXX   If notice is sent by facsimile transmission, in order to be effective, such notice must also be sent by one of the other means of delivery identified above. Any notice given hereunder may be given on behalf of any party by his counsel or other authorized representatives."
+   },
+   "note": "The number 5.3 is printed twice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "heading": "Amendments",
+   "parent": "s5",
+   "at": {
+    "start": 12219,
+    "end": 12369,
+    "quote": "5.4. Amendments. Any term, covenant, agreement or condition of this Agreement may be amended only in a writing signed by the Company and the Provider."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "heading": "Assignment; Successors or Assigns",
+   "parent": "s5",
+   "at": {
+    "start": 12372,
+    "end": 12640,
+    "quote": "5.5. Assignment; Successors or Assigns. This Agreement and the rights and obligations hereunder may be assigned by the Provider upon written notice to the Company. All rights and obligations under this Agreement shall be binding upon any and all successors or assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "heading": "Survival",
+   "parent": "s5",
+   "at": {
+    "start": 12643,
+    "end": 12811,
+    "quote": "5.6. Survival. All covenants, representations and warranties made herein by the Company shall survive and not be waived by the execution and delivery of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "heading": "Counterparts",
+   "parent": "s5",
+   "at": {
+    "start": 12819,
+    "end": 13147,
+    "quote": "5.7. Counterparts. This Agreement may be executed in any number of counterparts, each of which when so executed and delivered shall be an original, but all of which shall constitute one and the same instrument. It shall not be necessary in making proof of this Agreement to produce or account for more than one such counterpart."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "heading": "Headings",
+   "parent": "s5",
+   "at": {
+    "start": 13150,
+    "end": 13346,
+    "quote": "5.8. Headings. The headings of the sections and subsections hereof are provided for convenience only and shall not in any way affect the meaning or construction of any provision of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.9",
+   "label": "5.9",
+   "heading": "Governing Law; Submission To Jurisdiction; Venue",
+   "parent": "s5",
+   "at": {
+    "start": 13349,
+    "end": 15419,
+    "quote": "5.9. Governing Law; Submission To Jurisdiction; Venue.   (a) THIS AGREEMENT AND THE RIGHTS AND OBLIGATIONS OF THE PARTIES HEREUNDER SHALL BE CONSTRUED ACCORDING TO AND GOVERNED BY THE SUBSTANTIVE LAWS OF THE STATE OF DELAWARE, EXCLUDING ITS CONFLICTS OF LAWS PRINCIPLES TO THE EXTENT SUCH PRINCIPLES WOULD LEAD TO THE APPLICATION OF A SUBSTANTIVE LAW OTHER THAN THE LAW OF THE STATE OF DELAWARE.   (b) ANY LEGAL ACTION OR PROCEEDING WITH RESPECT TO THIS AGREEMENT MAY BE BROUGHT IN THE COURTS OF THE STATE OF DELAWARE OR IN ANY UNITED STATES DISTRICT COURT SITTING WITHIN THE STATE OF DELAWARE, AND BY EXECUTION AND DELIVERY OF THIS AGREEMENT, EACH OF THE COMPANY AND THE PROVIDER CONSENTS, FOR ITSELF AND IN RESPECT OF ITS PROPERTY, TO THE NON-EXCLUSIVE JURISDICTION OF THOSE COURTS. EACH OF THE COMPANY AND THE PROVIDER IRREVOCABLY WAIVES ANY OBJECTION, INCLUDING ANY OBJECTION TO THE LAYING OF VENUE OR BASED ON THE GROUNDS OF FORUM NON CONVENIENS, THAT IT MAY NOW OR HEREAFTER HAVE TO THE BRINGING OF ANY ACTION OR PROCEEDING IN SUCH JURISDICTION IN RESPECT OF THIS AGREEMENT. EACH OF THE COMPANY AND THE PROVIDER WAIVES PERSONAL SERVICE OF ANY SUMMONS, COMPLAINT OR OTHER PROCESS, THAT MAY BE MADE BY ANY OTHER MEANS PERMITTED BY THE LAW OF SUCH STATE.   (c) EACH PARTY TO THIS AGREEMENT HEREBY EXPRESSLY WAIVES ANY RIGHT TO TRIAL BY JURY OF ANY CLAIM, DEMAND, ACTION OR CAUSE OF ACTION ARISING UNDER THIS AGREEMENT OR IN ANY WAY CONNECTED WITH OR RELATED OR INCIDENTAL TO THE DEALINGS OF THE PARTIES HERETO OR ANY OF THEM WITH RESPECT TO THIS AGREEMENT, OR THE TRANSACTIONS RELATED THERETO, IN EACH CASE WHETHER NOW EXISTING OR HEREAFTER ARISING, AND WHETHER FOUNDED IN CONTRACT OR TORT OR OTHERWISE; AND EACH PARTY HEREBY AGREES AND CONSENTS THAT ANY SUCH CLAIM, DEMAND, ACTION OR CAUSE OF ACTION SHALL BE DECIDED BY COURT TRIAL WITHOUT A JURY, AND THAT ANY PARTY TO THIS AGREEMENT MAY FILE AN ORIGINAL COUNTERPART OR A COPY OF THIS SECTION WITH ANY COURT AS WRITTEN EVIDENCE OF THE CONSENT OF THE SIGNATORIES HERETO TO THE WAIVER OF THEIR RIGHT TO TRIAL BY JURY."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.9a",
+   "label": "5.9(a)",
+   "parent": "c5.9",
+   "at": {
+    "start": 13406,
+    "end": 13744,
+    "quote": "(a) THIS AGREEMENT AND THE RIGHTS AND OBLIGATIONS OF THE PARTIES HEREUNDER SHALL BE CONSTRUED ACCORDING TO AND GOVERNED BY THE SUBSTANTIVE LAWS OF THE STATE OF DELAWARE, EXCLUDING ITS CONFLICTS OF LAWS PRINCIPLES TO THE EXTENT SUCH PRINCIPLES WOULD LEAD TO THE APPLICATION OF A SUBSTANTIVE LAW OTHER THAN THE LAW OF THE STATE OF DELAWARE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.9b",
+   "label": "5.9(b)",
+   "parent": "c5.9",
+   "at": {
+    "start": 13747,
+    "end": 14606,
+    "quote": "(b) ANY LEGAL ACTION OR PROCEEDING WITH RESPECT TO THIS AGREEMENT MAY BE BROUGHT IN THE COURTS OF THE STATE OF DELAWARE OR IN ANY UNITED STATES DISTRICT COURT SITTING WITHIN THE STATE OF DELAWARE, AND BY EXECUTION AND DELIVERY OF THIS AGREEMENT, EACH OF THE COMPANY AND THE PROVIDER CONSENTS, FOR ITSELF AND IN RESPECT OF ITS PROPERTY, TO THE NON-EXCLUSIVE JURISDICTION OF THOSE COURTS. EACH OF THE COMPANY AND THE PROVIDER IRREVOCABLY WAIVES ANY OBJECTION, INCLUDING ANY OBJECTION TO THE LAYING OF VENUE OR BASED ON THE GROUNDS OF FORUM NON CONVENIENS, THAT IT MAY NOW OR HEREAFTER HAVE TO THE BRINGING OF ANY ACTION OR PROCEEDING IN SUCH JURISDICTION IN RESPECT OF THIS AGREEMENT. EACH OF THE COMPANY AND THE PROVIDER WAIVES PERSONAL SERVICE OF ANY SUMMONS, COMPLAINT OR OTHER PROCESS, THAT MAY BE MADE BY ANY OTHER MEANS PERMITTED BY THE LAW OF SUCH STATE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.9c",
+   "label": "5.9(c)",
+   "parent": "c5.9",
+   "at": {
+    "start": 14609,
+    "end": 15419,
+    "quote": "(c) EACH PARTY TO THIS AGREEMENT HEREBY EXPRESSLY WAIVES ANY RIGHT TO TRIAL BY JURY OF ANY CLAIM, DEMAND, ACTION OR CAUSE OF ACTION ARISING UNDER THIS AGREEMENT OR IN ANY WAY CONNECTED WITH OR RELATED OR INCIDENTAL TO THE DEALINGS OF THE PARTIES HERETO OR ANY OF THEM WITH RESPECT TO THIS AGREEMENT, OR THE TRANSACTIONS RELATED THERETO, IN EACH CASE WHETHER NOW EXISTING OR HEREAFTER ARISING, AND WHETHER FOUNDED IN CONTRACT OR TORT OR OTHERWISE; AND EACH PARTY HEREBY AGREES AND CONSENTS THAT ANY SUCH CLAIM, DEMAND, ACTION OR CAUSE OF ACTION SHALL BE DECIDED BY COURT TRIAL WITHOUT A JURY, AND THAT ANY PARTY TO THIS AGREEMENT MAY FILE AN ORIGINAL COUNTERPART OR A COPY OF THIS SECTION WITH ANY COURT AS WRITTEN EVIDENCE OF THE CONSENT OF THE SIGNATORIES HERETO TO THE WAIVER OF THEIR RIGHT TO TRIAL BY JURY."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.10",
+   "label": "5.10",
+   "heading": "Severability",
+   "parent": "s5",
+   "at": {
+    "start": 15427,
+    "end": 15741,
+    "quote": "5.10. Severability. If any provision of this Agreement is determined to be illegal, invalid or unenforceable, such provision shall be fully severable and the remaining provisions shall remain in full force and effect and shall be construed without giving effect to the illegal, invalid or unenforceable provisions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.11",
+   "label": "5.11",
+   "heading": "Entirety",
+   "parent": "s5",
+   "at": {
+    "start": 15744,
+    "end": 15960,
+    "quote": "5.11. Entirety. This Agreement represents the entire agreement of the parties hereto, and supersedes all prior agreements and understandings, oral or written, if any, relating to the transactions contemplated herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "sch",
+   "label": "Schedule 3.2",
+   "heading": "City Rights Agreements",
+   "at": {
+    "start": 16253,
+    "end": 16823,
+    "quote": "SCHEDULE 3.2   City Rights Agreements   (1) Access and License Agreement dated December 8, 2000, between the Consolidated City of Indianapolis, Marion County, Indiana and the Department of Capital Asset Management (jointly as \"Licensor\") and CityNet Telecommunications, Inc. as \"Licensee,\" as amended by the Amendment to the Access and License Agreement dated as of June 25, 2003, by and between Licensor, Licensee and Universal Access, Inc.   (2) License Agreement dated November 8, 2000, between the City of Albuquerque, New Mexico and CityNet Telecommunications, Inc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "sch1",
+   "label": "Schedule 3.2(1)",
+   "parent": "sch",
+   "at": {
+    "start": 16293,
+    "end": 16694,
+    "quote": "(1) Access and License Agreement dated December 8, 2000, between the Consolidated City of Indianapolis, Marion County, Indiana and the Department of Capital Asset Management (jointly as \"Licensor\") and CityNet Telecommunications, Inc. as \"Licensee,\" as amended by the Amendment to the Access and License Agreement dated as of June 25, 2003, by and between Licensor, Licensee and Universal Access, Inc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "sch2",
+   "label": "Schedule 3.2(2)",
+   "parent": "sch",
+   "at": {
+    "start": 16697,
+    "end": 16823,
+    "quote": "(2) License Agreement dated November 8, 2000, between the City of Albuquerque, New Mexico and CityNet Telecommunications, Inc."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Universal Access, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "COMPANY",
+    "UNIVERSAL ACCESS, INC.",
+    "Buyer"
+   ],
+   "at": {
+    "start": 117,
+    "end": 139,
+    "quote": "Universal Access, Inc."
+   },
+   "note": "'Buyer' in 3.2 is a slip for the Company. The notice address names Universal Access Global Holdings Inc., a different name.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 117,
+     "end": 139,
+     "quote": "Universal Access, Inc."
+    },
+    {
+     "start": 224,
+     "end": 231,
+     "quote": "Company"
+    },
+    {
+     "start": 553,
+     "end": 560,
+     "quote": "Company"
+    },
+    {
+     "start": 675,
+     "end": 682,
+     "quote": "Company"
+    },
+    {
+     "start": 813,
+     "end": 820,
+     "quote": "Company"
+    },
+    {
+     "start": 902,
+     "end": 909,
+     "quote": "Company"
+    },
+    {
+     "start": 1930,
+     "end": 1937,
+     "quote": "Company"
+    },
+    {
+     "start": 2419,
+     "end": 2426,
+     "quote": "Company"
+    },
+    {
+     "start": 2811,
+     "end": 2818,
+     "quote": "Company"
+    },
+    {
+     "start": 3443,
+     "end": 3450,
+     "quote": "Company"
+    },
+    {
+     "start": 3528,
+     "end": 3535,
+     "quote": "Company"
+    },
+    {
+     "start": 3857,
+     "end": 3864,
+     "quote": "Company"
+    },
+    {
+     "start": 4046,
+     "end": 4053,
+     "quote": "Company"
+    },
+    {
+     "start": 4501,
+     "end": 4508,
+     "quote": "Company"
+    },
+    {
+     "start": 4532,
+     "end": 4539,
+     "quote": "Company"
+    },
+    {
+     "start": 4692,
+     "end": 4699,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 4769,
+     "end": 4776,
+     "quote": "Company"
+    },
+    {
+     "start": 4866,
+     "end": 4873,
+     "quote": "Company"
+    },
+    {
+     "start": 5017,
+     "end": 5024,
+     "quote": "Company"
+    },
+    {
+     "start": 5119,
+     "end": 5126,
+     "quote": "Company"
+    },
+    {
+     "start": 5563,
+     "end": 5570,
+     "quote": "Company"
+    },
+    {
+     "start": 5931,
+     "end": 5936,
+     "quote": "Buyer"
+    },
+    {
+     "start": 5984,
+     "end": 5991,
+     "quote": "Company"
+    },
+    {
+     "start": 6394,
+     "end": 6401,
+     "quote": "Company"
+    },
+    {
+     "start": 6770,
+     "end": 6777,
+     "quote": "Company"
+    },
+    {
+     "start": 6974,
+     "end": 6981,
+     "quote": "Company"
+    },
+    {
+     "start": 7394,
+     "end": 7401,
+     "quote": "Company"
+    },
+    {
+     "start": 7790,
+     "end": 7797,
+     "quote": "Company"
+    },
+    {
+     "start": 7854,
+     "end": 7861,
+     "quote": "Company"
+    },
+    {
+     "start": 8090,
+     "end": 8097,
+     "quote": "Company"
+    },
+    {
+     "start": 8282,
+     "end": 8289,
+     "quote": "Company"
+    },
+    {
+     "start": 8710,
+     "end": 8717,
+     "quote": "Company"
+    },
+    {
+     "start": 9192,
+     "end": 9199,
+     "quote": "Company"
+    },
+    {
+     "start": 10393,
+     "end": 10400,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 10539,
+     "end": 10546,
+     "quote": "Company"
+    },
+    {
+     "start": 10832,
+     "end": 10839,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 11793,
+     "end": 11800,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 12344,
+     "end": 12351,
+     "quote": "Company"
+    },
+    {
+     "start": 12527,
+     "end": 12534,
+     "quote": "Company"
+    },
+    {
+     "start": 12723,
+     "end": 12730,
+     "quote": "Company"
+    },
+    {
+     "start": 14005,
+     "end": 14012,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 14146,
+     "end": 14153,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 14442,
+     "end": 14449,
+     "quote": "COMPANY"
+    },
+    {
+     "start": 16145,
+     "end": 16167,
+     "quote": "UNIVERSAL ACCESS, INC."
+    },
+    {
+     "start": 16672,
+     "end": 16694,
+     "quote": "Universal Access, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "CityNet Telecommunications, Inc.",
+   "kind": "company",
+   "role": "Provider",
+   "aliases": [
+    "Provider",
+    "PROVIDER",
+    "CITYNET TELECOMMUNICATIONS, INC.",
+    "Licensee"
+   ],
+   "at": {
+    "start": 239,
+    "end": 271,
+    "quote": "CityNet Telecommunications, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 239,
+     "end": 271,
+     "quote": "CityNet Telecommunications, Inc."
+    },
+    {
+     "start": 356,
+     "end": 364,
+     "quote": "Provider"
+    },
+    {
+     "start": 536,
+     "end": 544,
+     "quote": "Provider"
+    },
+    {
+     "start": 658,
+     "end": 666,
+     "quote": "Provider"
+    },
+    {
+     "start": 761,
+     "end": 769,
+     "quote": "Provider"
+    },
+    {
+     "start": 885,
+     "end": 893,
+     "quote": "Provider"
+    },
+    {
+     "start": 1887,
+     "end": 1895,
+     "quote": "Provider"
+    },
+    {
+     "start": 2095,
+     "end": 2103,
+     "quote": "Provider"
+    },
+    {
+     "start": 2443,
+     "end": 2451,
+     "quote": "Provider"
+    },
+    {
+     "start": 2995,
+     "end": 3003,
+     "quote": "Provider"
+    },
+    {
+     "start": 3107,
+     "end": 3115,
+     "quote": "Provider"
+    },
+    {
+     "start": 3175,
+     "end": 3183,
+     "quote": "Provider"
+    },
+    {
+     "start": 3324,
+     "end": 3332,
+     "quote": "Provider"
+    },
+    {
+     "start": 3471,
+     "end": 3479,
+     "quote": "Provider"
+    },
+    {
+     "start": 3682,
+     "end": 3690,
+     "quote": "Provider"
+    },
+    {
+     "start": 3828,
+     "end": 3836,
+     "quote": "Provider"
+    },
+    {
+     "start": 4071,
+     "end": 4079,
+     "quote": "Provider"
+    },
+    {
+     "start": 4302,
+     "end": 4310,
+     "quote": "Provider"
+    },
+    {
+     "start": 4608,
+     "end": 4616,
+     "quote": "Provider"
+    },
+    {
+     "start": 5147,
+     "end": 5155,
+     "quote": "Provider"
+    },
+    {
+     "start": 5322,
+     "end": 5330,
+     "quote": "Provider"
+    },
+    {
+     "start": 6224,
+     "end": 6232,
+     "quote": "Provider"
+    },
+    {
+     "start": 6625,
+     "end": 6633,
+     "quote": "Provider"
+    },
+    {
+     "start": 6850,
+     "end": 6858,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 6939,
+     "end": 6947,
+     "quote": "Provider"
+    },
+    {
+     "start": 7066,
+     "end": 7074,
+     "quote": "Provider"
+    },
+    {
+     "start": 7164,
+     "end": 7172,
+     "quote": "Provider"
+    },
+    {
+     "start": 7288,
+     "end": 7296,
+     "quote": "Provider"
+    },
+    {
+     "start": 7502,
+     "end": 7510,
+     "quote": "Provider"
+    },
+    {
+     "start": 7828,
+     "end": 7836,
+     "quote": "Provider"
+    },
+    {
+     "start": 8150,
+     "end": 8158,
+     "quote": "Provider"
+    },
+    {
+     "start": 8253,
+     "end": 8261,
+     "quote": "Provider"
+    },
+    {
+     "start": 8451,
+     "end": 8459,
+     "quote": "Provider"
+    },
+    {
+     "start": 8653,
+     "end": 8661,
+     "quote": "Provider"
+    },
+    {
+     "start": 8681,
+     "end": 8689,
+     "quote": "Provider"
+    },
+    {
+     "start": 8815,
+     "end": 8823,
+     "quote": "Provider"
+    },
+    {
+     "start": 9050,
+     "end": 9058,
+     "quote": "Provider"
+    },
+    {
+     "start": 9260,
+     "end": 9268,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 10408,
+     "end": 10416,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 10596,
+     "end": 10604,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 11622,
+     "end": 11630,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 11635,
+     "end": 11667,
+     "quote": "CityNet Telecommunications, Inc."
+    },
+    {
+     "start": 12360,
+     "end": 12368,
+     "quote": "Provider"
+    },
+    {
+     "start": 12491,
+     "end": 12499,
+     "quote": "Provider"
+    },
+    {
+     "start": 14021,
+     "end": 14029,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 14162,
+     "end": 14170,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 14458,
+     "end": 14466,
+     "quote": "PROVIDER"
+    },
+    {
+     "start": 16191,
+     "end": 16223,
+     "quote": "CITYNET TELECOMMUNICATIONS, INC."
+    },
+    {
+     "start": 16495,
+     "end": 16527,
+     "quote": "CityNet Telecommunications, Inc."
+    },
+    {
+     "start": 16532,
+     "end": 16540,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16659,
+     "end": 16667,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16791,
+     "end": 16823,
+     "quote": "CityNet Telecommunications, Inc."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 69,
+    "end": 78,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 40,
+    "end": 61,
+    "quote": "MAINTENANCE AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 69,
+     "end": 78,
+     "quote": "Agreement"
+    },
+    {
+     "start": 936,
+     "end": 945,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1221,
+     "end": 1230,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1402,
+     "end": 1411,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1486,
+     "end": 1495,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1696,
+     "end": 1705,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3813,
+     "end": 3822,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4031,
+     "end": 4040,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4198,
+     "end": 4207,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4754,
+     "end": 4763,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5760,
+     "end": 5769,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6413,
+     "end": 6422,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6959,
+     "end": 6968,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7455,
+     "end": 7464,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8559,
+     "end": 8568,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8918,
+     "end": 8927,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8957,
+     "end": 8966,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9096,
+     "end": 9105,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12287,
+     "end": 12296,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12417,
+     "end": 12426,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12574,
+     "end": 12583,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12801,
+     "end": 12810,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12843,
+     "end": 12852,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13080,
+     "end": 13089,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13336,
+     "end": 13345,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15472,
+     "end": 15481,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15765,
+     "end": 15774,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16036,
+     "end": 16045,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16316,
+     "end": 16325,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16597,
+     "end": 16606,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16709,
+     "end": 16718,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 224,
+    "end": 231,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 117,
+    "end": 139,
+    "quote": "Universal Access, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 224,
+     "end": 231,
+     "quote": "Company"
+    },
+    {
+     "start": 553,
+     "end": 560,
+     "quote": "Company"
+    },
+    {
+     "start": 675,
+     "end": 682,
+     "quote": "Company"
+    },
+    {
+     "start": 813,
+     "end": 820,
+     "quote": "Company"
+    },
+    {
+     "start": 902,
+     "end": 909,
+     "quote": "Company"
+    },
+    {
+     "start": 1930,
+     "end": 1937,
+     "quote": "Company"
+    },
+    {
+     "start": 2419,
+     "end": 2426,
+     "quote": "Company"
+    },
+    {
+     "start": 2811,
+     "end": 2818,
+     "quote": "Company"
+    },
+    {
+     "start": 3443,
+     "end": 3450,
+     "quote": "Company"
+    },
+    {
+     "start": 3528,
+     "end": 3535,
+     "quote": "Company"
+    },
+    {
+     "start": 3857,
+     "end": 3864,
+     "quote": "Company"
+    },
+    {
+     "start": 4046,
+     "end": 4053,
+     "quote": "Company"
+    },
+    {
+     "start": 4501,
+     "end": 4508,
+     "quote": "Company"
+    },
+    {
+     "start": 4532,
+     "end": 4539,
+     "quote": "Company"
+    },
+    {
+     "start": 4769,
+     "end": 4776,
+     "quote": "Company"
+    },
+    {
+     "start": 4866,
+     "end": 4873,
+     "quote": "Company"
+    },
+    {
+     "start": 5017,
+     "end": 5024,
+     "quote": "Company"
+    },
+    {
+     "start": 5119,
+     "end": 5126,
+     "quote": "Company"
+    },
+    {
+     "start": 5563,
+     "end": 5570,
+     "quote": "Company"
+    },
+    {
+     "start": 5984,
+     "end": 5991,
+     "quote": "Company"
+    },
+    {
+     "start": 6394,
+     "end": 6401,
+     "quote": "Company"
+    },
+    {
+     "start": 6770,
+     "end": 6777,
+     "quote": "Company"
+    },
+    {
+     "start": 6974,
+     "end": 6981,
+     "quote": "Company"
+    },
+    {
+     "start": 7394,
+     "end": 7401,
+     "quote": "Company"
+    },
+    {
+     "start": 7790,
+     "end": 7797,
+     "quote": "Company"
+    },
+    {
+     "start": 7854,
+     "end": 7861,
+     "quote": "Company"
+    },
+    {
+     "start": 8090,
+     "end": 8097,
+     "quote": "Company"
+    },
+    {
+     "start": 8282,
+     "end": 8289,
+     "quote": "Company"
+    },
+    {
+     "start": 8710,
+     "end": 8717,
+     "quote": "Company"
+    },
+    {
+     "start": 9192,
+     "end": 9199,
+     "quote": "Company"
+    },
+    {
+     "start": 10539,
+     "end": 10546,
+     "quote": "Company"
+    },
+    {
+     "start": 12344,
+     "end": 12351,
+     "quote": "Company"
+    },
+    {
+     "start": 12527,
+     "end": 12534,
+     "quote": "Company"
+    },
+    {
+     "start": 12723,
+     "end": 12730,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 356,
+    "end": 364,
+    "quote": "Provider"
+   },
+   "meaning": {
+    "start": 239,
+    "end": 271,
+    "quote": "CityNet Telecommunications, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 356,
+     "end": 364,
+     "quote": "Provider"
+    },
+    {
+     "start": 536,
+     "end": 544,
+     "quote": "Provider"
+    },
+    {
+     "start": 658,
+     "end": 666,
+     "quote": "Provider"
+    },
+    {
+     "start": 761,
+     "end": 769,
+     "quote": "Provider"
+    },
+    {
+     "start": 885,
+     "end": 893,
+     "quote": "Provider"
+    },
+    {
+     "start": 1887,
+     "end": 1895,
+     "quote": "Provider"
+    },
+    {
+     "start": 2095,
+     "end": 2103,
+     "quote": "Provider"
+    },
+    {
+     "start": 2443,
+     "end": 2451,
+     "quote": "Provider"
+    },
+    {
+     "start": 2995,
+     "end": 3003,
+     "quote": "Provider"
+    },
+    {
+     "start": 3107,
+     "end": 3115,
+     "quote": "Provider"
+    },
+    {
+     "start": 3175,
+     "end": 3183,
+     "quote": "Provider"
+    },
+    {
+     "start": 3324,
+     "end": 3332,
+     "quote": "Provider"
+    },
+    {
+     "start": 3471,
+     "end": 3479,
+     "quote": "Provider"
+    },
+    {
+     "start": 3682,
+     "end": 3690,
+     "quote": "Provider"
+    },
+    {
+     "start": 3828,
+     "end": 3836,
+     "quote": "Provider"
+    },
+    {
+     "start": 4071,
+     "end": 4079,
+     "quote": "Provider"
+    },
+    {
+     "start": 4302,
+     "end": 4310,
+     "quote": "Provider"
+    },
+    {
+     "start": 4608,
+     "end": 4616,
+     "quote": "Provider"
+    },
+    {
+     "start": 5147,
+     "end": 5155,
+     "quote": "Provider"
+    },
+    {
+     "start": 5322,
+     "end": 5330,
+     "quote": "Provider"
+    },
+    {
+     "start": 6224,
+     "end": 6232,
+     "quote": "Provider"
+    },
+    {
+     "start": 6625,
+     "end": 6633,
+     "quote": "Provider"
+    },
+    {
+     "start": 6939,
+     "end": 6947,
+     "quote": "Provider"
+    },
+    {
+     "start": 7066,
+     "end": 7074,
+     "quote": "Provider"
+    },
+    {
+     "start": 7164,
+     "end": 7172,
+     "quote": "Provider"
+    },
+    {
+     "start": 7288,
+     "end": 7296,
+     "quote": "Provider"
+    },
+    {
+     "start": 7502,
+     "end": 7510,
+     "quote": "Provider"
+    },
+    {
+     "start": 7828,
+     "end": 7836,
+     "quote": "Provider"
+    },
+    {
+     "start": 8150,
+     "end": 8158,
+     "quote": "Provider"
+    },
+    {
+     "start": 8253,
+     "end": 8261,
+     "quote": "Provider"
+    },
+    {
+     "start": 8451,
+     "end": 8459,
+     "quote": "Provider"
+    },
+    {
+     "start": 8653,
+     "end": 8661,
+     "quote": "Provider"
+    },
+    {
+     "start": 8681,
+     "end": 8689,
+     "quote": "Provider"
+    },
+    {
+     "start": 8815,
+     "end": 8823,
+     "quote": "Provider"
+    },
+    {
+     "start": 9050,
+     "end": 9058,
+     "quote": "Provider"
+    },
+    {
+     "start": 12360,
+     "end": 12368,
+     "quote": "Provider"
+    },
+    {
+     "start": 12491,
+     "end": 12499,
+     "quote": "Provider"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 618,
+    "end": 636,
+    "quote": "Purchase Agreement"
+   },
+   "meaning": {
+    "start": 574,
+    "end": 611,
+    "quote": "that certain Stock Purchase Agreement"
+   },
+   "uses": [
+    {
+     "start": 468,
+     "end": 486,
+     "quote": "Purchase Agreement"
+    },
+    {
+     "start": 593,
+     "end": 611,
+     "quote": "Purchase Agreement"
+    },
+    {
+     "start": 618,
+     "end": 636,
+     "quote": "Purchase Agreement"
+    },
+    {
+     "start": 737,
+     "end": 755,
+     "quote": "Purchase Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2201,
+    "end": 2222,
+    "quote": "City Rights Agreement"
+   },
+   "meaning": {
+    "start": 2091,
+    "end": 2191,
+    "quote": "the Provider's license agreements with the municipalities in which the Fiber Ring Assets are located"
+   },
+   "uses": [
+    {
+     "start": 2201,
+     "end": 2222,
+     "quote": "City Rights Agreement"
+    },
+    {
+     "start": 5231,
+     "end": 5252,
+     "quote": "City Rights Agreement"
+    },
+    {
+     "start": 5801,
+     "end": 5822,
+     "quote": "City Rights Agreement"
+    },
+    {
+     "start": 8364,
+     "end": 8385,
+     "quote": "City Rights Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2304,
+    "end": 2312,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 1978,
+    "end": 2283,
+    "quote": "all maintenance services (including but not limited to jetwashing and related ancillary services) required under the Provider's license agreements with the municipalities in which the Fiber Ring Assets are located (each a \"City Rights Agreement\"), and monitoring, emergency response and emergency splicing"
+   },
+   "uses": [
+    {
+     "start": 1867,
+     "end": 1875,
+     "quote": "Services"
+    },
+    {
+     "start": 2304,
+     "end": 2312,
+     "quote": "Services"
+    },
+    {
+     "start": 2528,
+     "end": 2536,
+     "quote": "Services"
+    },
+    {
+     "start": 2928,
+     "end": 2936,
+     "quote": "Services"
+    },
+    {
+     "start": 3607,
+     "end": 3615,
+     "quote": "Services"
+    },
+    {
+     "start": 3656,
+     "end": 3664,
+     "quote": "Services"
+    },
+    {
+     "start": 3724,
+     "end": 3732,
+     "quote": "Services"
+    },
+    {
+     "start": 3965,
+     "end": 3973,
+     "quote": "Services"
+    },
+    {
+     "start": 4118,
+     "end": 4126,
+     "quote": "Services"
+    },
+    {
+     "start": 4335,
+     "end": 4343,
+     "quote": "Services"
+    },
+    {
+     "start": 4734,
+     "end": 4742,
+     "quote": "Services"
+    },
+    {
+     "start": 7138,
+     "end": 7146,
+     "quote": "Services"
+    },
+    {
+     "start": 7191,
+     "end": 7199,
+     "quote": "Services"
+    },
+    {
+     "start": 7746,
+     "end": 7754,
+     "quote": "Services"
+    },
+    {
+     "start": 8876,
+     "end": 8884,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2903,
+    "end": 2910,
+    "quote": "Repairs"
+   },
+   "meaning": {
+    "start": 2695,
+    "end": 2886,
+    "quote": "repair of damage or loss resulting from accident, neglect, misuse or abuse or causes other than ordinary use by the Company for the purpose for which any of the Fiber Ring Assets was designed"
+   },
+   "uses": [
+    {
+     "start": 2903,
+     "end": 2910,
+     "quote": "Repairs"
+    },
+    {
+     "start": 2948,
+     "end": 2955,
+     "quote": "Repairs"
+    },
+    {
+     "start": 3669,
+     "end": 3676,
+     "quote": "Repairs"
+    },
+    {
+     "start": 4401,
+     "end": 4408,
+     "quote": "Repairs"
+    },
+    {
+     "start": 7151,
+     "end": 7158,
+     "quote": "Repairs"
+    },
+    {
+     "start": 7204,
+     "end": 7211,
+     "quote": "Repairs"
+    },
+    {
+     "start": 8888,
+     "end": 8895,
+     "quote": "Repairs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4133,
+    "end": 4144,
+    "quote": "Service Fee"
+   },
+   "meaning": {
+    "start": 4080,
+    "end": 4097,
+    "quote": "$40,000 per month"
+   },
+   "uses": [
+    {
+     "start": 4133,
+     "end": 4144,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 4213,
+     "end": 4224,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 4560,
+     "end": 4571,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 6893,
+     "end": 6904,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 8744,
+     "end": 8755,
+     "quote": "Service Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 16480,
+    "end": 16488,
+    "quote": "Licensor"
+   },
+   "meaning": {
+    "start": 16358,
+    "end": 16466,
+    "quote": "the Consolidated City of Indianapolis, Marion County, Indiana and the Department of Capital Asset Management"
+   },
+   "uses": [
+    {
+     "start": 16480,
+     "end": 16488,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16649,
+     "end": 16657,
+     "quote": "Licensor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 16532,
+    "end": 16540,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 16495,
+    "end": 16527,
+    "quote": "CityNet Telecommunications, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 16532,
+     "end": 16540,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16659,
+     "end": 16667,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2316,
+    "end": 2413,
+    "quote": "If a\n\n\n\n\n\n  service call is required to restore the Fiber Ring Assets to good operating condition"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5843,
+    "end": 5870,
+    "quote": "In any sale of a fiber ring"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 6097,
+    "end": 6212,
+    "quote": "other than sales and leases of capacity or of individual fiber strands in the ordinary and usual course of business"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 6213,
+    "end": 6261,
+    "quote": "unless the Provider consents to such transaction"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6298,
+    "end": 6614,
+    "quote": "if, (a) the proposed transferee consents in writing to the assumption of all obligations of the Company under this Agreement, including those obligations to be undertaken under other agreements pursuant to Section 3.3, and (b) all governmental approvals (under City Rights Agreements or otherwise) have been obtained"
+   },
+   "note": "Both (a) and (b) must be met.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 6652,
+    "end": 6664,
+    "quote": "if it elects"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6693,
+    "end": 6759,
+    "quote": "if it is the counterparty under such agreements requiring approval"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 8756,
+    "end": 8927,
+    "quote": "for any period in excess of two (2) weeks during which the Provider fails to or is unable for any reason to provide the Services or Repairs called for under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 10519,
+    "end": 10583,
+    "quote": "do not apply to the Company's obligation to pay the Service Fees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11945,
+    "end": 11988,
+    "quote": "If notice is sent by facsimile transmission"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 12500,
+    "end": 12534,
+    "quote": "upon written notice to the Company"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2003-07-23",
+   "role": "agreement",
+   "at": {
+    "start": 94,
+    "end": 107,
+    "quote": "July 23, 2003"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2003-04-07",
+   "role": "other",
+   "at": {
+    "start": 695,
+    "end": 708,
+    "quote": "April 7, 2003"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 1318,
+    "end": 1332,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 1541,
+    "end": 1557,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 1749,
+    "end": 1778,
+    "quote": "one hundred eighty (180) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3509,
+    "end": 3520,
+    "quote": "one (1) day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 4009,
+    "end": 4022,
+    "quote": "twelve months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 8049,
+    "end": 8060,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "2",
+   "unit": "week",
+   "role": "period",
+   "at": {
+    "start": 8784,
+    "end": 8797,
+    "quote": "two (2) weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 10263,
+    "end": 10280,
+    "quote": "TWELVE (12) MONTH"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 10446,
+    "end": 10463,
+    "quote": "TWELVE (12) MONTH"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 11175,
+    "end": 11182,
+    "quote": "one day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 11334,
+    "end": 11344,
+    "quote": "three days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2000-12-08",
+   "role": "other",
+   "at": {
+    "start": 16332,
+    "end": 16348,
+    "quote": "December 8, 2000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2003-06-25",
+   "role": "other",
+   "at": {
+    "start": 16619,
+    "end": 16632,
+    "quote": "June 25, 2003"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2000-11-08",
+   "role": "other",
+   "at": {
+    "start": 16725,
+    "end": 16741,
+    "quote": "November 8, 2000"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 1565,
+    "end": 1604,
+    "quote": "the expiration of the then current term"
+   },
+   "at": {
+    "start": 1532,
+    "end": 1604,
+    "quote": "at least thirty (30) days before the expiration of the then current term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 1749,
+    "end": 1793,
+    "quote": "one hundred eighty (180) days written notice"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "anchor": {
+    "start": 2467,
+    "end": 2516,
+    "quote": "it becomes aware of the service affecting problem"
+   },
+   "at": {
+    "start": 2452,
+    "end": 2516,
+    "quote": "promptly after it becomes aware of the service affecting problem"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 3524,
+    "end": 3560,
+    "quote": "the Company's knowledge of such need"
+   },
+   "at": {
+    "start": 3502,
+    "end": 3560,
+    "quote": "within one (1) day of the Company's knowledge of such need"
+   },
+   "note": "Printed as part of an exclusion from the Services; linked to the duty to notify in 2.1(a).",
+   "found_by": "a"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": {
+    "start": 3789,
+    "end": 3822,
+    "quote": "during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "at": {
+    "start": 3988,
+    "end": 4040,
+    "quote": "In each of the first twelve months of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 8041,
+    "end": 8097,
+    "quote": "without thirty days' prior written notice to the Company"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 8771,
+    "end": 8797,
+    "quote": "in excess of two (2) weeks"
+   },
+   "found_by": "settling"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "40000",
+   "role": "fee",
+   "at": {
+    "start": 4080,
+    "end": 4097,
+    "quote": "$40,000 per month"
+   },
+   "currency": "USD",
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "increase",
+   "at": {
+    "start": 4247,
+    "end": 4343,
+    "quote": "a percentage that reflects the actual increases in the Provider's cost of providing the Services"
+   },
+   "base": {
+    "start": 4209,
+    "end": 4224,
+    "quote": "the Service Fee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 4604,
+    "end": 4660,
+    "quote": "the Provider's actual cost plus 10% service/overhead fee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "10",
+   "role": "fee",
+   "at": {
+    "start": 4636,
+    "end": 4639,
+    "quote": "10%"
+   },
+   "base": {
+    "start": 4604,
+    "end": 4630,
+    "quote": "the Provider's actual cost"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "floor",
+   "value": "1000000",
+   "role": "insurance",
+   "at": {
+    "start": 7598,
+    "end": 7608,
+    "quote": "$1,000,000"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "service credit",
+   "at": {
+    "start": 8718,
+    "end": 8755,
+    "quote": "a pro rata portion of the Service Fee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 9796,
+    "end": 9831,
+    "quote": "THE AMOUNT OF DIRECT DAMAGES PROVEN"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 9949,
+    "end": 9984,
+    "quote": "THE AMOUNT OF DIRECT DAMAGES PROVEN"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 10073,
+    "end": 10108,
+    "quote": "THE AMOUNT OF DIRECT DAMAGES PROVEN"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 10308,
+    "end": 10489,
+    "quote": "THE LESSOR OF (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM"
+   },
+   "note": "'LESSOR' is a slip for 'lesser'.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": {
+    "start": 1496,
+    "end": 1531,
+    "quote": "notifies the other party in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Notice that stops the automatic extension.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 1677,
+    "end": 1680,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1681,
+    "end": 1735,
+    "quote": "terminate this Agreement at any time without liability"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1913,
+    "end": 1917,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1918,
+    "end": 2283,
+    "quote": "provide the Company, with respect to the Fiber Ring Assets, all maintenance services (including but not limited to jetwashing and related ancillary services) required under the Provider's license agreements with the municipalities in which the Fiber Ring Assets are located (each a \"City Rights Agreement\"), and monitoring, emergency response and emergency splicing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Performed by the Provider or its affiliate.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2427,
+    "end": 2431,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2432,
+    "end": 2451,
+    "quote": "notify the Provider"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3691,
+    "end": 3695,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3696,
+    "end": 3774,
+    "quote": "be available to provide the Services 24 hours per day, seven (7) days per week"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3837,
+    "end": 3841,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3842,
+    "end": 3973,
+    "quote": "provide to the Company contact information and reasonable protocols to be followed in order to schedule performance of the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4054,
+    "end": 4059,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4060,
+    "end": 4126,
+    "quote": "pay to the Provider $40,000 per month in exchange for the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4509,
+    "end": 4514,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4515,
+    "end": 4660,
+    "quote": "be billed to the Company, in addition to the Service Fee as adjusted, at a rate equal to the Provider's actual cost plus 10% service/overhead fee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "note": "\"Shall be billed to the Company\" is read as the Company's duty to pay.",
+   "found_by": "a"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4874,
+    "end": 4878,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4879,
+    "end": 4968,
+    "quote": "provide full and free access to the equipment in which to perform service on a 24/7 basis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 5025,
+    "end": 5030,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5031,
+    "end": 5341,
+    "quote": "take any and all actions, and refrain from taking any action, within the control of the Company, to ensure that the Provider remains in compliance with, and does not breach or violate the terms of, a City Rights Agreement or any other agreement related to the Fiber Ring Assets to which the Provider is a party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The next sentence (\"shall include operating ...\") only says what this duty includes.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5887,
+    "end": 5891,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5892,
+    "end": 5936,
+    "quote": "agree to assume these obligations from Buyer"
+   },
+   "conditions": [
+    "x2"
+   ],
+   "note": "The duty is on a transferee, who is not a party.",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5992,
+    "end": 6001,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6002,
+    "end": 6095,
+    "quote": "sell, transfer or otherwise attempt to convey or dispose of any part of the Fiber Ring Assets"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6277,
+    "end": 6285,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6286,
+    "end": 6297,
+    "quote": "be withheld"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 6634,
+    "end": 6650,
+    "quote": "having the right"
+   },
+   "action": {
+    "start": 6669,
+    "end": 6692,
+    "quote": "coordinate such efforts"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13",
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": {
+    "start": 6781,
+    "end": 6817,
+    "quote": "pay the reasonable costs of doing so"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The trigger is only the word 'to' in 'with the Company to pay'.",
+   "conditions": [
+    "x13",
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7075,
+    "end": 7080,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7081,
+    "end": 7158,
+    "quote": "undertake commercially reasonable efforts to provide the Services and Repairs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 7173,
+    "end": 7178,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7179,
+    "end": 7252,
+    "quote": "provide the Services and Repairs in a professional and workmanlike manner"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 7297,
+    "end": 7302,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7303,
+    "end": 7464,
+    "quote": "make available any and all information held by it that is necessary and reasonable for the Company to fulfill its obligations under Section 3.3 of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 7511,
+    "end": 7515,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7516,
+    "end": 7754,
+    "quote": "obtain and maintain appropriate liability insurance in an amount of not less than $1,000,000 combined single limit for accidents or occurrences which cause bodily injury, death or property damage related to the performance of the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7777,
+    "end": 7785,
+    "quote": "willname"
+   },
+   "action": {
+    "start": 7777,
+    "end": 7822,
+    "quote": "willname the Company as an additional insured"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'willname' is printed as one word.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7837,
+    "end": 7841,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7842,
+    "end": 7926,
+    "quote": "provide the Company with a certificate of insurance issued to evidence such coverage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7945,
+    "end": 7949,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7950,
+    "end": 8040,
+    "quote": "provide that there shall be no cancellation, non-renewal, or modification of such coverage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "What the Provider's certificate must say.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 8159,
+    "end": 8164,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8165,
+    "end": 8385,
+    "quote": "take any and all actions, and refrain from taking any action, within the control of the Provider, to ensure that the Company remains in compliance with, and does not breach or violate the terms of a City Rights Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "exemption",
+   "trigger": {
+    "start": 8460,
+    "end": 8469,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8470,
+    "end": 8661,
+    "quote": "be liable nor deemed to be in default for any delay or failure in performance under this Agreement resulting, directly or indirectly, from causes beyond the reasonable control of the Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 8690,
+    "end": 8695,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8696,
+    "end": 8755,
+    "quote": "refund to the Company a pro rata portion of the Service Fee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 9059,
+    "end": 9064,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9065,
+    "end": 9199,
+    "quote": "provide maintenance under this Agreement for the fixed rate without regard to the number of legitimate service requests by the Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "exemption",
+   "trigger": {
+    "start": 9695,
+    "end": 9703,
+    "quote": "SHALL BE"
+   },
+   "action": {
+    "start": 9711,
+    "end": 10489,
+    "quote": "FOR BODILY INJURY OR DEATH TO ANY PERSON PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (b) FOR LOSS OR DAMAGE TO REAL PROPERTY OR TANGIBLE PERSONAL PROPERTY PROXIMATELY CAUSED BY A PARTY'S NEGLIGENCE, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (c) FOR ANY DAMAGES ARISING OUT OF THE WILLFUL OR INTENTIONAL MISCONDUCT OF A PARTY, THE AMOUNT OF DIRECT DAMAGES PROVEN;   (d) FOR ALL OTHER DAMAGES OTHER THAN THOSE SET FORTH ABOVE AND NOT EXCLUDED UNDER THIS AGREEMENT, EACH PARTY'S LIABILITY TO THE OTHER PARTY DURING ANY TWELVE (12) MONTH PERIOD SHALL BE LIMITED TO THE LESSOR OF (i) DIRECT DAMAGES PROVEN BY THE PARTY, OR (ii) THE AMOUNT PAID BY THE COMPANY TO THE PROVIDER UNDER THIS AGREEMENT FOR THE TWELVE (12) MONTH PERIOD PRIOR TO THE CLAIM"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a7",
+    "a8",
+    "a9",
+    "a10"
+   ],
+   "note": "One limit with four heads, (a) to (d).",
+   "found_by": "settling"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": {
+    "start": 10605,
+    "end": 10614,
+    "quote": "SHALL NOT"
+   },
+   "action": {
+    "start": 10615,
+    "end": 10890,
+    "quote": "BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF REVENUES OR LOSS OF PROFIT, ARISING OUT OF THE PROVISION OF THE SERVICES OR REPAIRS, NOTWITHSTANDING ADVANCE NOTICE FROM THE COMPANY THAT THE POSSIBILITY OF SUCH DAMAGE OR LOSS EXISTS"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 11463,
+    "end": 11467,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11468,
+    "end": 11611,
+    "quote": "be sent to the addresses set forth below or to such other address or person as such party may designate by notice to each other party hereunder"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 11558,
+    "end": 11561,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11562,
+    "end": 11611,
+    "quote": "designate by notice to each other party hereunder"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "A party may name another address or person for notices.",
+   "found_by": "b"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 12028,
+    "end": 12032,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12033,
+    "end": 12100,
+    "quote": "also be sent by one of the other means of delivery identified above"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 12129,
+    "end": 12132,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12133,
+    "end": 12215,
+    "quote": "be given on behalf of any party by his counsel or other authorized representatives"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 12468,
+    "end": 12471,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12472,
+    "end": 12499,
+    "quote": "be assigned by the Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 15153,
+    "end": 15158,
+    "quote": "SHALL"
+   },
+   "action": {
+    "start": 15159,
+    "end": 15199,
+    "quote": "BE DECIDED BY COURT TRIAL WITHOUT A JURY"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 15238,
+    "end": 15241,
+    "quote": "MAY"
+   },
+   "action": {
+    "start": 15242,
+    "end": 15418,
+    "quote": "FILE AN ORIGINAL COUNTERPART OR A COPY OF THIS SECTION WITH ANY COURT AS WRITTEN EVIDENCE OF THE CONSENT OF THE SIGNATORIES HERETO TO THE WAIVER OF THEIR RIGHT TO TRIAL BY JURY"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1"
+   ],
+   "at": {
+    "start": 2675,
+    "end": 2686,
+    "quote": "Section 2.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1a"
+   ],
+   "at": {
+    "start": 4462,
+    "end": 4476,
+    "quote": "Section 2.1(a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "sch"
+   ],
+   "at": {
+    "start": 5666,
+    "end": 5678,
+    "quote": "Schedule 3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": {
+    "start": 5714,
+    "end": 5725,
+    "quote": "Section 3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": {
+    "start": 6504,
+    "end": 6515,
+    "quote": "Section 3.3"
+   },
+   "note": "Plainly a misprint for Section 3.2.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": {
+    "start": 7435,
+    "end": 7446,
+    "quote": "Section 3.3"
+   },
+   "note": "Possibly meant 3.2; linked as printed.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5.9c"
+   ],
+   "at": {
+    "start": 15284,
+    "end": 15296,
+    "quote": "THIS SECTION"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n25",
+   "at": {
+    "start": 8811,
+    "end": 8927,
+    "quote": "the Provider fails to or is unable for any reason to provide the Services or Repairs called for under this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

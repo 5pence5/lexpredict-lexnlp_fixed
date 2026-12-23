@@ -9,8 +9,10 @@ __email__ = "support@contraxsuite.com"
 import collections.abc
 from decimal import Decimal
 
+import pytest
+
 from lexnlp.extract.all_locales import money
-from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_ES, LANG_PT
+from lexnlp.extract.all_locales.languages import LANG_DE, LANG_EN, LANG_ES, LANG_PT, UnsupportedLocaleError
 from lexnlp.extract.all_locales.money import ROUTINE_BY_LOCALE, get_money_annotations
 from lexnlp.extract.de.money import get_money_annotations as get_money_annotations_de
 from lexnlp.extract.en.money import get_money_annotations as get_money_annotations_en
@@ -59,13 +61,10 @@ def test_german_locale_routes_to_german():
         assert all(a.locale == "de" for a in found)
 
 
-def test_unknown_locale_falls_back_to_default_english():
-    assert ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code] is get_money_annotations_en
+def test_unknown_locale_raises():
     for locale in ("fr-FR", "it-IT"):
-        found = list(get_money_annotations(locale, EN_TEXT))
-        expected = list(get_money_annotations_en(EN_TEXT))
-        assert len(found) == 1
-        assert [(a.text, a.coords) for a in found] == [(a.text, a.coords) for a in expected]
+        with pytest.raises(UnsupportedLocaleError, match=locale[:2]):
+            list(get_money_annotations(locale, EN_TEXT))
 
 
 def test_float_digits_default_and_forwarding():

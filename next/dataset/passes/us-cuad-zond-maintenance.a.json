@@ -1,0 +1,988 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Amendment",
+   "at": "9|1. Amendment"
+  },
+  {
+   "id": "c1a",
+   "label": "1(a)",
+   "parent": "c1",
+   "at": "10|(a) Section 6.1"
+  },
+  {
+   "id": "c1b",
+   "label": "1(b)",
+   "parent": "c1",
+   "at": "11|(b) A new Section"
+  },
+  {
+   "id": "c74",
+   "label": "7.4",
+   "heading": "Disconnection of LIFO Partners",
+   "parent": "c1b",
+   "at": "12|7.4 Disconnection"
+  },
+  {
+   "id": "c74i",
+   "label": "7.4(i)",
+   "parent": "c74",
+   "at": "13|(i) the Transmission"
+  },
+  {
+   "id": "c74ii",
+   "label": "7.4(ii)",
+   "parent": "c74",
+   "at": "13|(ii) the Transmission"
+  },
+  {
+   "id": "c74iii",
+   "label": "7.4(iii)",
+   "parent": "c74",
+   "at": "13|(iii) the Transmission"
+  },
+  {
+   "id": "c1c",
+   "label": "1(c)",
+   "parent": "c1",
+   "at": "20|(c) Existing"
+  },
+  {
+   "id": "c1d",
+   "label": "1(d)",
+   "parent": "c1",
+   "at": "22|(d) All references"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Continuing Validity",
+   "at": "23|2. Continuing"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Miscellaneous",
+   "at": "24|3. Miscellaneous"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Sagebrush",
+   "kind": "other",
+   "role": "Partnership",
+   "aliases": [
+    "Partnership"
+   ],
+   "not_in": [
+    "Sagebrush Management and Maintenance Agreement",
+    "SAGEBRUSH MANAGEMENT AND MAINTENANCE AGREEMENT",
+    "Sagebrush partners",
+    "Sagebrush General Co-Ownership Partnership Agreement"
+   ],
+   "at": "3#1|Sagebrush",
+   "note": "A California general partnership."
+  },
+  {
+   "id": "p2",
+   "name": "ToyoWest Management Inc.",
+   "kind": "company",
+   "role": "Manager",
+   "aliases": [
+    "Manager",
+    "TOYOWEST MANAGEMENT INC.",
+    "ToyoWest Management Company"
+   ],
+   "at": "3|ToyoWest Management Inc."
+  },
+  {
+   "id": "p3",
+   "name": "ALPHA JOSHUA, INC.",
+   "kind": "company",
+   "aliases": [
+    "Alpha Joshua"
+   ],
+   "not_in": [
+    "Alpha Joshua (Prime)"
+   ],
+   "at": "30|ALPHA JOSHUA, INC."
+  },
+  {
+   "id": "p4",
+   "name": "BETA WILLOW, INC.",
+   "kind": "company",
+   "aliases": [
+    "Beta Willow"
+   ],
+   "not_in": [
+    "Beta Willow (Prime)"
+   ],
+   "at": "32|BETA WILLOW, INC."
+  },
+  {
+   "id": "p5",
+   "name": "ALPHA JOSHUA (PRIME), INC.",
+   "kind": "company",
+   "aliases": [
+    "Alpha Joshua (Prime)"
+   ],
+   "at": "34|ALPHA JOSHUA (PRIME), INC."
+  },
+  {
+   "id": "p6",
+   "name": "BETA WILLOW (PRIME), INC.",
+   "kind": "company",
+   "aliases": [
+    "Beta Willow (Prime)"
+   ],
+   "at": "36|BETA WILLOW (PRIME), INC."
+  },
+  {
+   "id": "p7",
+   "name": "BETA JOSHUA, INC.",
+   "kind": "company",
+   "aliases": [
+    "Beta Joshua"
+   ],
+   "at": "38|BETA JOSHUA, INC."
+  },
+  {
+   "id": "p8",
+   "name": "ALPHA WILLOW, INC.",
+   "kind": "company",
+   "aliases": [
+    "Alpha Willow"
+   ],
+   "at": "40|ALPHA WILLOW, INC."
+  },
+  {
+   "id": "p9",
+   "name": "ALPHA MARIAH, INC.",
+   "kind": "company",
+   "aliases": [
+    "Alpha Mariah"
+   ],
+   "not_in": [
+    "Alpha Mariah (Prime)"
+   ],
+   "at": "42|ALPHA MARIAH, INC."
+  },
+  {
+   "id": "p10",
+   "name": "Alpha Mariah (Prime), Inc.",
+   "kind": "company",
+   "aliases": [
+    "Alpha Mariah (Prime)",
+    "ALPHA MARIAH (PRIME), INC."
+   ],
+   "at": "5|Alpha Mariah (Prime), Inc."
+  },
+  {
+   "id": "p11",
+   "name": "BETA MARIAH, INC.",
+   "kind": "company",
+   "aliases": [
+    "Beta Mariah"
+   ],
+   "not_in": [
+    "Beta Mariah (Prime)"
+   ],
+   "at": "46|BETA MARIAH, INC."
+  },
+  {
+   "id": "p12",
+   "name": "Beta Mariah (Prime), Inc.",
+   "kind": "company",
+   "aliases": [
+    "Beta Mariah (Prime)",
+    "Beta Mariah (Prime) Inc.",
+    "BETA MARIAH (PRIME), INC."
+   ],
+   "at": "5|Beta Mariah (Prime) Inc."
+  },
+  {
+   "id": "p13",
+   "name": "GAMMA MARIAH, INC.",
+   "kind": "company",
+   "aliases": [
+    "Gamma Mariah"
+   ],
+   "at": "50|GAMMA MARIAH, INC."
+  },
+  {
+   "id": "p14",
+   "name": "DELTA MARIAH, INC.",
+   "kind": "company",
+   "at": "52|DELTA MARIAH, INC."
+  },
+  {
+   "id": "p15",
+   "name": "SAGEBRUSH PARTNER ELEVEN, INC.",
+   "kind": "company",
+   "aliases": [
+    "SP11"
+   ],
+   "at": "54|SAGEBRUSH PARTNER ELEVEN, INC.",
+   "note": "SP11 is taken to be this company; the Amendment does not define it."
+  },
+  {
+   "id": "p16",
+   "name": "SAGEBRUSH PARTNER TWELVE, INC.",
+   "kind": "company",
+   "aliases": [
+    "SP12"
+   ],
+   "at": "56|SAGEBRUSH PARTNER TWELVE, INC.",
+   "note": "SP12 is taken to be this company; the Amendment does not define it."
+  },
+  {
+   "id": "p17",
+   "name": "SAGEBRUSH PARTNER THIRTEEN, INC.",
+   "kind": "company",
+   "aliases": [
+    "SP13"
+   ],
+   "at": "58|SAGEBRUSH PARTNER THIRTEEN, INC.",
+   "note": "SP13 is taken to be this company; the Amendment does not define it."
+  },
+  {
+   "id": "p18",
+   "name": "SAGEBRUSH PARTNER FOURTEEN, INC.",
+   "kind": "company",
+   "aliases": [
+    "SP14"
+   ],
+   "at": "60|SAGEBRUSH PARTNER FOURTEEN, INC.",
+   "note": "SP14 is taken to be this company; the Amendment does not define it."
+  },
+  {
+   "id": "p19",
+   "name": "SAGEBRUSH PARTNER FIFTEEN, INC.",
+   "kind": "company",
+   "at": "62|SAGEBRUSH PARTNER FIFTEEN, INC.",
+   "note": "Signature left blank."
+  },
+  {
+   "id": "p20",
+   "name": "SAGEBRUSH PARTNER SIXTEEN, INC.",
+   "kind": "company",
+   "at": "64|SAGEBRUSH PARTNER SIXTEEN, INC.",
+   "note": "Signature left blank."
+  },
+  {
+   "id": "p21",
+   "name": "SAGEBRUSH PARTNER SEVENTEEN, INC.",
+   "kind": "company",
+   "at": "66|SAGEBRUSH PARTNER SEVENTEEN, INC.",
+   "note": "Signature left blank."
+  },
+  {
+   "id": "p22",
+   "name": "SAGEBRUSH PARTNER EIGHTEEN, INC.",
+   "kind": "company",
+   "at": "68|SAGEBRUSH PARTNER EIGHTEEN, INC.",
+   "note": "Signature left blank."
+  },
+  {
+   "id": "p23",
+   "name": "SAGEBRUSH PARTNER NINETEEN, INC.",
+   "kind": "company",
+   "at": "70|SAGEBRUSH PARTNER NINETEEN, INC.",
+   "note": "Signature left blank."
+  },
+  {
+   "id": "p24",
+   "name": "SAGEBRUSH PARTNER TWENTY, INC.",
+   "kind": "company",
+   "at": "72|SAGEBRUSH PARTNER TWENTY, INC.",
+   "note": "Signature left blank."
+  },
+  {
+   "id": "p25",
+   "name": "SAGEBRUSH PARTNER TWENTY-ONE, INC.",
+   "kind": "company",
+   "aliases": [
+    "SP21"
+   ],
+   "at": "74|SAGEBRUSH PARTNER TWENTY-ONE, INC.",
+   "note": "SP21 is taken to be this company; the Amendment does not define it."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Amendment",
+   "meaning": "3|FIRST AMENDMENT TO SAGEBRUSH MANAGEMENT AND MAINTENANCE AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "3#1|Partnership",
+   "meaning": "3#1|Sagebrush",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|Partners",
+   "meaning": "3|the undersigned partners of the Partnership, being all of the Sagebrush partners"
+  },
+  {
+   "id": "d4",
+   "term": "3|Manager",
+   "meaning": "3|ToyoWest Management Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "5#2|Agreement",
+   "meaning": "5|that certain Sagebrush Management and Maintenance Agreement, dated as of September 1, 1989"
+  },
+  {
+   "id": "d6",
+   "term": "12#2|LIFO Partners",
+   "meaning": "12|Alpha Willow, SP11, SP12, SP13, SP14 and SP21 (together with their Partner Affiliates"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "13|(i) the Transmission Line is incapable >> designed capacity, availability and voltage",
+   "note": "Any one of (i), (ii) and (iii) is enough. The opening 'If at any time' is shared."
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "13|(ii) the Transmission Line >> such excess line losses",
+   "note": "Any one of (i), (ii) and (iii) is enough."
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "13|(iii) the Transmission Line >> such excess line losses",
+   "note": "Any one of (i), (ii) and (iii) is enough."
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "13|other than force majeure affecting the Transmission Line"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "17|If the LIFO Partners shall inform >> their respective Projects"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "18|If the LIFO Partners fail to so inform the Manager"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "19|without the prior unanimous consent of the Partners (excluding the LIFO Partners)"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1990-12-01",
+   "role": "agreement",
+   "at": "3|December 1, 1990"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1989-09-01",
+   "role": "other",
+   "at": "5|September 1, 1989",
+   "note": "Date of the agreement being amended."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2003-09-30",
+   "role": "expiry",
+   "at": "10|September 30, 2003",
+   "note": "Old date being deleted."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2006-07-20",
+   "role": "expiry",
+   "at": "10|July 20, 2006"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "28|Dec 28, 1990"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "31|Dec 28, 1990"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "33|Dec 28, 1990"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "35|Dec 28, 1990"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "37|Dec 28, 1990"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "39|Dec 28, 1990"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "41|Dec 28, 1990"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "43|Dec 28, 1990"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "45|Dec 28, 1990"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "47|Dec 28, 1990"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "49|Dec 28, 1990"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "51|Dec 28, 1990"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "53|Dec 28, 1990"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "55|Dec 28, 1990"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "57|Dec 28, 1990"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "59|Dec 28, 1990"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "61|Dec 28, 1990"
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "role": "signature",
+   "at": "63|Date"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "role": "signature",
+   "at": "65|Date"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "role": "signature",
+   "at": "67|Date"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "role": "signature",
+   "at": "69|Date"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "role": "signature",
+   "at": "71|Date"
+  },
+  {
+   "id": "t27",
+   "kind": "date",
+   "role": "signature",
+   "at": "73|Date"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "value": "1990-12-28",
+   "role": "signature",
+   "at": "75|Dec 28, 1990"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": "16|the Manager shall determine >> event giving rise to the curtailment",
+   "at": "16|until the Manager shall determine >> event giving rise to the curtailment"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "1.14",
+   "role": "line loss threshold",
+   "at": "13|1.14%"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "12|shall",
+   "action": "12|disconnect the Projects of Alpha Willow, SP11, >> LIFO Partners",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Restated with its circumstances as a duty to curtail in the next sentence."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|curtail the Projects of the LIFO Partners",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|be in an amount sufficient >> Projects of all of the LIFO Partners",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "16#1|shall",
+   "action": "16|continue",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "17#2|shall",
+   "action": "17|effect any curtailment under these provisions according to such priority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p25"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "18#1|shall",
+   "action": "18|determine which of the Projects of the LIFO Partners to curtail",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p25"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "18#2|shall",
+   "action": "18|cooperate with the LIFO Partners to attempt to eliminate the cause of any curtailment under this provision",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p25"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "18#3|shall",
+   "action": "18|be paid by the LIFO Partners",
+   "bearers": [
+    "p8",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p25"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "19#1|shall",
+   "action": "19|be made",
+   "bearers": [],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "'No change to the Transmission Line shall be made': the text does not say who is barred."
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "19|shall not",
+   "action": "19|be unreasonably withheld",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24"
+   ],
+   "counterparties": [
+    "p2",
+    "p8",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p25"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "23|agree to",
+   "action": "23|be bound by all of the terms of the Agreement and this Amendment",
+   "bearers": [
+    "p10",
+    "p12"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p11",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10|Section 6.1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c74"
+   ],
+   "at": "11|Section 7.4"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "14|Section 4"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "20|Section 7.4",
+   "note": "The old Section 7.4 of the agreement being amended."
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "20|Section 7.5"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "23|Section 1"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": "24|Article 10"
+  }
+ ],
+ "end": "26|IN WITNESS",
+ "notes": "The LIFO Partners are Alpha Willow, SP11-SP14 and SP21 with their affiliates; duties of that group are linked to the six named companies.",
+ "consequences": []
+}

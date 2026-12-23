@@ -1,0 +1,1241 @@
+{
+ "clauses": [
+  {
+   "id": "cArticle I",
+   "label": "Article I",
+   "at": "3|Article I"
+  },
+  {
+   "id": "cArticle II",
+   "label": "Article II",
+   "at": "22|Article II"
+  },
+  {
+   "id": "cArticle III",
+   "label": "Article III",
+   "at": "45|Article III"
+  },
+  {
+   "id": "cArticle IV",
+   "label": "Article IV",
+   "at": "62|Article IV"
+  },
+  {
+   "id": "cArticle V",
+   "label": "Article V",
+   "at": "66|Article V"
+  },
+  {
+   "id": "cArticle VI",
+   "label": "Article VI",
+   "at": "68|Article VI"
+  },
+  {
+   "id": "cArticle VII",
+   "label": "Article VII",
+   "at": "70|Article VII"
+  },
+  {
+   "id": "cI.1",
+   "label": "I.1",
+   "at": "5|1.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.2",
+   "label": "I.2",
+   "at": "6|2.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.3",
+   "label": "I.3",
+   "at": "11|3.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.4",
+   "label": "I.4",
+   "at": "12|4.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.5",
+   "label": "I.5",
+   "at": "16|5.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.6",
+   "label": "I.6",
+   "at": "17|6.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.7",
+   "label": "I.7",
+   "at": "19|7.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.8",
+   "label": "I.8",
+   "at": "20|8.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.9",
+   "label": "I.9",
+   "at": "21|9.",
+   "parent": "cArticle I"
+  },
+  {
+   "id": "cI.2(a)",
+   "label": "I.2(a)",
+   "at": "6|(a)",
+   "parent": "cI.2"
+  },
+  {
+   "id": "cI.2(b)",
+   "label": "I.2(b)",
+   "at": "7|(b)",
+   "parent": "cI.2"
+  },
+  {
+   "id": "cI.2(b)(i)",
+   "label": "I.2(b)(i)",
+   "at": "8|i.",
+   "parent": "cI.2(b)"
+  },
+  {
+   "id": "cI.2(b)(ii)",
+   "label": "I.2(b)(ii)",
+   "at": "9|ii.",
+   "parent": "cI.2(b)"
+  },
+  {
+   "id": "cI.4(a)",
+   "label": "I.4(a)",
+   "at": "13|(a)",
+   "parent": "cI.4"
+  },
+  {
+   "id": "cI.4(b)",
+   "label": "I.4(b)",
+   "at": "14|(b)",
+   "parent": "cI.4"
+  },
+  {
+   "id": "cI.4(c)",
+   "label": "I.4(c)",
+   "at": "15#1|(c)",
+   "parent": "cI.4"
+  },
+  {
+   "id": "cI.6(1)",
+   "label": "I.6(1)",
+   "at": "17|(1)",
+   "parent": "cI.6"
+  },
+  {
+   "id": "cI.6(1)(a)",
+   "label": "I.6(1)(a)",
+   "at": "17|(a)",
+   "parent": "cI.6(1)"
+  },
+  {
+   "id": "cI.6(1)(b)",
+   "label": "I.6(1)(b)",
+   "at": "17|(b)",
+   "parent": "cI.6(1)"
+  },
+  {
+   "id": "cI.6(2)",
+   "label": "I.6(2)",
+   "at": "18|(2)",
+   "parent": "cI.6"
+  },
+  {
+   "id": "cI.6(3)",
+   "label": "I.6(3)",
+   "at": "18|(3)",
+   "parent": "cI.6"
+  },
+  {
+   "id": "cI.6(3)(a)",
+   "label": "I.6(3)(a)",
+   "at": "18|(a)",
+   "parent": "cI.6(3)"
+  },
+  {
+   "id": "cI.6(3)(b)",
+   "label": "I.6(3)(b)",
+   "at": "18|(b)",
+   "parent": "cI.6(3)"
+  },
+  {
+   "id": "cI.8(1)",
+   "label": "I.8(1)",
+   "at": "20|(1)",
+   "parent": "cI.8"
+  },
+  {
+   "id": "cI.8(2)",
+   "label": "I.8(2)",
+   "at": "20|(2)",
+   "parent": "cI.8"
+  },
+  {
+   "id": "cII.1",
+   "label": "II.1",
+   "at": "23|1.",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.2",
+   "label": "II.2",
+   "at": "24|2.",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.2(a)",
+   "label": "II.2(a)",
+   "at": "25|(a)",
+   "parent": "cII.2"
+  },
+  {
+   "id": "cII.2(a)(1)",
+   "label": "II.2(a)(1)",
+   "at": "26|(1)",
+   "parent": "cII.2(a)"
+  },
+  {
+   "id": "cII.2(a)(2)",
+   "label": "II.2(a)(2)",
+   "at": "27|(2)",
+   "parent": "cII.2(a)"
+  },
+  {
+   "id": "cII.2(a)(3)",
+   "label": "II.2(a)(3)",
+   "at": "28|(3)",
+   "parent": "cII.2(a)"
+  },
+  {
+   "id": "cII.2(a)(4)",
+   "label": "II.2(a)(4)",
+   "at": "29|(4)",
+   "parent": "cII.2(a)"
+  },
+  {
+   "id": "cII.2(b)",
+   "label": "II.2(b)",
+   "at": "31|(b)",
+   "parent": "cII.2"
+  },
+  {
+   "id": "cII.2(c)",
+   "label": "II.2(c)",
+   "at": "32|(c)",
+   "parent": "cII.2"
+  },
+  {
+   "id": "cII.3",
+   "label": "II.3",
+   "at": "34|3.",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.3(a)",
+   "label": "II.3(a)",
+   "at": "35|(a)",
+   "parent": "cII.3"
+  },
+  {
+   "id": "cII.3(b)",
+   "label": "II.3(b)",
+   "at": "36|(b)",
+   "parent": "cII.3"
+  },
+  {
+   "id": "cII.3(c)",
+   "label": "II.3(c)",
+   "at": "37|(c)",
+   "parent": "cII.3"
+  },
+  {
+   "id": "cII.3(d)",
+   "label": "II.3(d)",
+   "at": "42|(d)",
+   "parent": "cII.3"
+  },
+  {
+   "id": "cII.3(e)",
+   "label": "II.3(e)",
+   "at": "43|(e)",
+   "parent": "cII.3"
+  },
+  {
+   "id": "cII.3(f)",
+   "label": "II.3(f)",
+   "at": "44|(f)",
+   "parent": "cII.3"
+  },
+  {
+   "id": "cII.3(c)(1)",
+   "label": "II.3(c)(1)",
+   "at": "39|(1)",
+   "parent": "cII.3(c)"
+  },
+  {
+   "id": "cII.3(c)(2)",
+   "label": "II.3(c)(2)",
+   "at": "40|(2)",
+   "parent": "cII.3(c)"
+  },
+  {
+   "id": "cII.3(c)(3)",
+   "label": "II.3(c)(3)",
+   "at": "41|(3)",
+   "parent": "cII.3(c)"
+  },
+  {
+   "id": "cII.3(f)(1)",
+   "label": "II.3(f)(1)",
+   "at": "44|(1)",
+   "parent": "cII.3(f)"
+  },
+  {
+   "id": "cII.3(f)(b)",
+   "label": "II.3(f)(b)",
+   "at": "44|(b)",
+   "parent": "cII.3(f)"
+  },
+  {
+   "id": "cIII.1",
+   "label": "III.1",
+   "at": "46|1.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.2",
+   "label": "III.2",
+   "at": "47|2.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.3",
+   "label": "III.3",
+   "at": "52|3.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.4",
+   "label": "III.4",
+   "at": "53|4.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.5",
+   "label": "III.5",
+   "at": "57|5.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.6",
+   "label": "III.6",
+   "at": "58|6.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.7",
+   "label": "III.7",
+   "at": "59|7.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.8",
+   "label": "III.8",
+   "at": "60|8.",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.2(a)",
+   "label": "III.2(a)",
+   "at": "48|(a)",
+   "parent": "cIII.2"
+  },
+  {
+   "id": "cIII.2(b)",
+   "label": "III.2(b)",
+   "at": "49|(b)",
+   "parent": "cIII.2"
+  },
+  {
+   "id": "cIII.2(c)",
+   "label": "III.2(c)",
+   "at": "50|(c)",
+   "parent": "cIII.2"
+  },
+  {
+   "id": "cIII.2(d)",
+   "label": "III.2(d)",
+   "at": "51|(d)",
+   "parent": "cIII.2"
+  },
+  {
+   "id": "cIII.4(a)",
+   "label": "III.4(a)",
+   "at": "53|(a)",
+   "parent": "cIII.4"
+  },
+  {
+   "id": "cIII.4(b)",
+   "label": "III.4(b)",
+   "at": "54|(b)",
+   "parent": "cIII.4"
+  },
+  {
+   "id": "cIII.4(b)(1)",
+   "label": "III.4(b)(1)",
+   "at": "55|(1)",
+   "parent": "cIII.4(b)"
+  },
+  {
+   "id": "cIII.4(b)(2)",
+   "label": "III.4(b)(2)",
+   "at": "55|(2)",
+   "parent": "cIII.4(b)"
+  },
+  {
+   "id": "cIII.6(a)",
+   "label": "III.6(a)",
+   "at": "58|(a)",
+   "parent": "cIII.6"
+  },
+  {
+   "id": "cIII.6(b)",
+   "label": "III.6(b)",
+   "at": "58|(b)",
+   "parent": "cIII.6"
+  },
+  {
+   "id": "cIV.1",
+   "label": "IV.1",
+   "at": "63|1.",
+   "parent": "cArticle IV"
+  },
+  {
+   "id": "cIV.1(a)",
+   "label": "IV.1(a)",
+   "at": "63|(a)",
+   "parent": "cIV.1"
+  },
+  {
+   "id": "cIV.1(b)",
+   "label": "IV.1(b)",
+   "at": "63|(b)",
+   "parent": "cIV.1"
+  },
+  {
+   "id": "cIV.2",
+   "label": "IV.2",
+   "at": "65|2.",
+   "parent": "cArticle IV"
+  },
+  {
+   "id": "cAttachment",
+   "label": "Attachment",
+   "at": "73|United States Nuclear Regulatory Commission",
+   "heading": "attachment"
+  },
+  {
+   "id": "cAttachment Item 1",
+   "label": "Attachment Item 1",
+   "at": "76|Item 1",
+   "parent": "cAttachment"
+  },
+  {
+   "id": "cAttachment Item 2",
+   "label": "Attachment Item 2",
+   "at": "78|Item 2",
+   "parent": "cAttachment"
+  },
+  {
+   "id": "cAttachment Item 3",
+   "label": "Attachment Item 3",
+   "at": "79|Item 3",
+   "parent": "cAttachment"
+  },
+  {
+   "id": "cAttachment Item 4",
+   "label": "Attachment Item 4",
+   "at": "80|Item 4",
+   "parent": "cAttachment"
+  }
+ ],
+ "parties": [
+  {
+   "id": "com",
+   "name": "United States Nuclear Regulatory Commission",
+   "kind": "public_body",
+   "at": "2|United States Nuclear Regulatory Commission",
+   "role": "Commission",
+   "aliases": [
+    "Commission",
+    "Nuclear Regulatory Commission",
+    "NRC"
+   ]
+  },
+  {
+   "id": "lic",
+   "name": "licensee",
+   "kind": "other",
+   "at": "2|licensee",
+   "role": "licensee",
+   "note": "A nonprofit educational institution whose name is left blank"
+  },
+  {
+   "id": "usa",
+   "name": "United States",
+   "kind": "public_body",
+   "at": "23|United States",
+   "not_in": [
+    "within the United States",
+    "outside the United States",
+    "United States when used in a geographical sense",
+    "possessions of the United States",
+    "Attorney General of the United States"
+   ]
+  },
+  {
+   "id": "ind",
+   "name": "persons indemnified",
+   "kind": "class",
+   "at": "16|Person indemnified",
+   "role": "Person indemnified",
+   "aliases": [
+    "person indemnified",
+    "Person indemnified"
+   ]
+  },
+  {
+   "id": "cla",
+   "name": "claimant",
+   "kind": "class",
+   "at": "25|claimant"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|licensee",
+   "meaning": "2|________",
+   "party": "lic"
+  },
+  {
+   "id": "d2",
+   "term": "2#2|Commission",
+   "meaning": "2|United States Nuclear Regulatory Commission",
+   "party": "com"
+  },
+  {
+   "id": "d3",
+   "term": "2#2|Act",
+   "meaning": "2|the Atomic Energy Act of 1954, as amended"
+  },
+  {
+   "id": "d4",
+   "term": "5|Nuclear reactor",
+   "meaning": "5|the meanings given them >> issued by the Commission"
+  },
+  {
+   "id": "d5",
+   "term": "5|byproduct material",
+   "meaning": "5|the meanings given them >> issued by the Commission"
+  },
+  {
+   "id": "d6",
+   "term": "5|person",
+   "meaning": "5|the meanings given them >> issued by the Commission"
+  },
+  {
+   "id": "d7",
+   "term": "5|source material",
+   "meaning": "5|the meanings given them >> issued by the Commission"
+  },
+  {
+   "id": "d8",
+   "term": "5|special nuclear material",
+   "meaning": "5|the meanings given them >> issued by the Commission"
+  },
+  {
+   "id": "d9",
+   "term": "5|precautionary evacuation",
+   "meaning": "5|the meanings given them >> issued by the Commission"
+  },
+  {
+   "id": "d10",
+   "term": "6|Nuclear incident",
+   "meaning": "6|any occurrence including >> properties of the radioactive material"
+  },
+  {
+   "id": "d11",
+   "term": "9|common occurrence",
+   "meaning": "7|Any occurrence including >> is in the course of transportation"
+  },
+  {
+   "id": "d12",
+   "term": "11|Extraordinary nuclear occurrence",
+   "meaning": "11|an event which the Commission >> as amended"
+  },
+  {
+   "id": "d13",
+   "term": "12|In the course of transportation",
+   "meaning": "12|in the course of transportation within >> to the location or from the location"
+  },
+  {
+   "id": "d14",
+   "term": "16|Person indemnified",
+   "meaning": "16|the licensee and any other person who may be liable for public liability"
+  },
+  {
+   "id": "d15",
+   "term": "17|Public liability",
+   "meaning": "17|legal liability arising >> and the radioactive material."
+  },
+  {
+   "id": "d16",
+   "term": "19#1|location",
+   "meaning": "19|the location described in Item 3 of the Attachment hereto"
+  },
+  {
+   "id": "d17",
+   "term": "20|radioactive material",
+   "meaning": "20|source, special nuclear, and byproduct material >> said reactor(s)"
+  },
+  {
+   "id": "d18",
+   "term": "21#1|United States",
+   "meaning": "21|Puerto Rico and all territories and possessions of the United States",
+   "note": "Says what the geographical sense includes"
+  },
+  {
+   "id": "d19",
+   "term": "30|conduct of the claimant",
+   "meaning": "30|conduct of persons through whom the claimant derives his cause of action"
+  },
+  {
+   "id": "d20",
+   "term": "56|applicable agreements",
+   "meaning": "56|each agreement entered into >> as a common occurrence"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "35|Shall not preclude a defense >> mitigate damages"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "36|Shall not apply to injury or damage >> caused by the claimant"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "37|Shall not apply to injury to a claimant >> occupational disease law"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "42|Shall not apply to any claim for punitive or exemplary damages"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "43|Shall be effective only with respect to those obligations set forth in this agreement"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "44|Shall not apply to, or prejudice >> terms of this agreement"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "32|if suit is instituted within 3 years >> cause thereof"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "47|provided, that the obligation >> The radioactive material"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "59|If the licensee is immune >> state agency"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "63|When the Commission determines that >> provisions of this agreement"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "64|If the settlement or defense >> by the Commission"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "65|without the approval of the Commission"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "67|to the extent that such amendments are required >> orders of the Commission"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "32|3 years"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": "80|______________ day of ____________________, 19____"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": "86|____________ day of ________________, 19____"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "32|within 3 years from the date >> cause thereof",
+   "anchor": "32|the date on which the claimant first knew, or reasonably could have known",
+   "times": [
+    "t1"
+   ]
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "at": "23|$250,000",
+   "value": "250000",
+   "currency": "USD",
+   "role": "liability cap"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "at": "42|not to exceed the maximum amount otherwise recoverable under such law",
+   "role": "damages cap"
+  },
+  {
+   "id": "a3",
+   "kind": "floor",
+   "at": "53|$250,000",
+   "value": "250000",
+   "currency": "USD",
+   "role": "threshold"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": "54|whichever of the following is lower",
+   "role": "threshold"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "at": "55|The sum of the amounts of financial protection established under all applicable agreements",
+   "role": "threshold"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "at": "55|$200,000,000",
+   "value": "200000000",
+   "currency": "USD",
+   "role": "threshold"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "at": "55|the sum of $200,000,000 and the amount available as secondary financial protection",
+   "role": "threshold"
+  },
+  {
+   "id": "a8",
+   "kind": "cap",
+   "at": "58|$500,000,000",
+   "value": "500000000",
+   "currency": "USD",
+   "role": "liability cap"
+  },
+  {
+   "id": "a9",
+   "kind": "cap",
+   "at": "58|$560,000,000 less the sum >> applicable agreements",
+   "value": "560000000",
+   "currency": "USD",
+   "role": "liability cap",
+   "note": "Reduced by the financial protection amounts"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "at": "69|such fees as are established by the Commission pursuant to regulations or orders of the Commission",
+   "role": "fee"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "at": "47|those sums which such person >> had belonged to another",
+   "role": "indemnity"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "exemption",
+   "trigger": "23|shall not",
+   "action": "23|in the aggregate exceed $250,000 with respect to any nuclear incident",
+   "bearers": [
+    "lic"
+   ],
+   "counterparties": [
+    "usa",
+    "com"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "24|agree to",
+   "action": "25|Any issue or defense as to the conduct of the claimant >> fault of persons indemnified",
+   "bearers": [
+    "com",
+    "lic"
+   ],
+   "counterparties": [
+    "cla"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "24|agree to",
+   "action": "31|Any issue or defense as to charitable or governmental immunity",
+   "bearers": [
+    "com",
+    "lic"
+   ],
+   "counterparties": [
+    "cla"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "24|agree to",
+   "action": "32|Any issue or defense based on any statute of limitations",
+   "bearers": [
+    "com",
+    "lic"
+   ],
+   "counterparties": [
+    "cla"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "33|shall be judicially enforceable",
+   "action": "33|in accordance with their terms by the claimant against the person indemnified",
+   "bearers": [
+    "cla"
+   ],
+   "counterparties": [
+    "ind"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "46|undertakes and agrees to",
+   "action": "46|indemnify and hold harmless >> from public liability",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "47|agrees to",
+   "action": "47|pay to such person those sums >> had belonged to another",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "ind"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a11"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": "53|shall apply only",
+   "action": "53|with respect to such public liability >> exceed $250,000",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "exemption",
+   "trigger": "54|shall apply only",
+   "action": "54|with respect to such public liability >> whichever of the following is lower",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a6",
+    "a7"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "exemption",
+   "trigger": "57|shall apply only",
+   "action": "57|with respect to nuclear incidents occurring during the term of this agreement",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "trigger": "58|shall not",
+   "action": "58|with respect to any nuclear incident >> all applicable agreements",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ],
+   "amounts": [
+    "a8",
+    "a9"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|make payments under the agreement >> not such a state agency",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "63#1|shall have the right to",
+   "action": "63|collaborate with the licensee >> approved by the Commission",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "63#2|shall have the right",
+   "action": "63|to require the prior approval >> under this agreement",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "63#2|shall have the right",
+   "action": "63|to appear through the Attorney General >> defend any such action",
+   "bearers": [
+    "com"
+   ],
+   "counterparties": [
+    "lic",
+    "ind"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|furnish all reasonable assistance >> asserting a defense",
+   "bearers": [
+    "lic"
+   ],
+   "counterparties": [
+    "com"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "65|may be",
+   "action": "65|assigned or transferred",
+   "bearers": [
+    "lic"
+   ],
+   "counterparties": [
+    "com"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "Trigger is printed without 'not'; the 'Neither' carries it"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "67|agree that they will",
+   "action": "67|enter into appropriate amendments of this agreement",
+   "bearers": [
+    "com",
+    "lic"
+   ],
+   "counterparties": [
+    "com",
+    "lic"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "69|agrees to",
+   "action": "69|pay to the Commission such fees >> orders of the Commission",
+   "bearers": [
+    "lic"
+   ],
+   "counterparties": [
+    "com"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "19|Item 3 of the Attachment",
+   "targets": [
+    "cAttachment Item 3"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "20|Attachment",
+   "targets": [
+    "cAttachment"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "34|paragraph 2 of this article",
+   "targets": [
+    "cII.2"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "42|this exclusion",
+   "targets": [
+    "cII.3(d)"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "47|this paragraph 2",
+   "targets": [
+    "cIII.2"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "53|paragraph 2 of this Article",
+   "targets": [
+    "cIII.2"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "54|paragraph 2 of this Article",
+   "targets": [
+    "cIII.2"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "56|this Article",
+   "targets": [
+    "cArticle III"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "71|Item 4 of the Attachment",
+   "targets": [
+    "cAttachment Item 4"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "71|Item 2 of the Attachment",
+   "targets": [
+    "cAttachment Item 2"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "71|subparagraph 4(b), Article I",
+   "targets": [
+    "cI.4(b)"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "80|this Attachment",
+   "targets": [
+    "cAttachment"
+   ]
+  }
+ ],
+ "consequences": [],
+ "end": "81|For the United States",
+ "notes": "Carve-outs in II.3 are linked to the waiver norms as conditions rather than labelled as norms."
+}

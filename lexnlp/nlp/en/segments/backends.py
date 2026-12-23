@@ -83,11 +83,11 @@ class SaTSentenceSegmenter:
 
 
 def legacy_sentence_segmenter(text: str) -> Iterator[SentenceSpan]:
-    """Expose LexNLP's existing legal-tuned Punkt model through the new seam."""
+    """Expose the sentence splitter of LexNLP 2.3 and earlier, to reproduce earlier hierarchies."""
 
-    from lexnlp.nlp.en.segments.sentences import get_sentence_span
+    from lexnlp.nlp.en.segments.sentences import get_punkt_sentence_span
 
-    yield from get_sentence_span(text)
+    yield from get_punkt_sentence_span(text)
 
 
 __all__ = [

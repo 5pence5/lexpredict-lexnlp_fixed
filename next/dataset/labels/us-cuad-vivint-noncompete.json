@@ -1,0 +1,691 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-vivint-noncompete",
+ "language": "en",
+ "title": "VIVINT SOLAR, INC. - NON-COMPETITION AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "non-competition",
+ "split": "dev",
+ "group": "cuad-vivintsolarinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "fc312da6f40b38046396f30b7ed00ca644ed82d35b5dbe40bb48615e9e837270",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "at": {
+    "start": 1397,
+    "end": 1675,
+    "quote": "1. Definitions. Any capitalized term used but not defined in this Amendment will have the meaning set forth for that term in the Non-Competition Agreement or the Master Framework Agreement, dated September 30, 2016, by and between the Parties (the \"Master Framework Agreement\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Non-Competition",
+   "at": {
+    "start": 1677,
+    "end": 2037,
+    "quote": "2. Non-Competition. Section 2 of the Non-Competition Agreement shall be deleted in its entirety and the other provisions of the Non-Competition Agreement that relate to such Section 2, including, without limitation, Sections 5 and 6, shall be amended hereby to delete the applicable references, and provisions solely applicable to, Section 2, mutatis mutandis."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Non-Solicitation",
+   "at": {
+    "start": 2040,
+    "end": 2441,
+    "quote": "3. Non-Solicitation. Section 4 of the Non-Competition Agreement is hereby deleted in its entirety and replaced with the following:\n\n\"Term. This Agreement will become effective on the Effective Date, and will continue until the expiration of the \"Sales Term\" as that term is defined in the Sales Dealer Agreement dated as of August 16, 2017 between Vivint and Vivint Solar Developer, LLC (the \"Term\").\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3t",
+   "label": "Term",
+   "heading": "Term",
+   "parent": "c3",
+   "at": {
+    "start": 2173,
+    "end": 2441,
+    "quote": "Term. This Agreement will become effective on the Effective Date, and will continue until the expiration of the \"Sales Term\" as that term is defined in the Sales Dealer Agreement dated as of August 16, 2017 between Vivint and Vivint Solar Developer, LLC (the \"Term\").\""
+   },
+   "note": "New text for Section 4 of the other agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Continuation",
+   "at": {
+    "start": 2444,
+    "end": 2757,
+    "quote": "4. Continuation. This Amendment will apply and be effective only with respect to the provisions of the Non- Competition Agreement specifically referred to herein. Except as otherwise set forth in this Amendment, the Non-Competition Agreement will continue in full force and effect in accordance with its terms.\n\n1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Master Framework Agreement",
+   "at": {
+    "start": 2765,
+    "end": 3021,
+    "quote": "5. Master Framework Agreement. This Amendment is governed by the Master Framework Agreement, including, without limitation, the provisions of Sections 4 (Confidentiality) and 6 (Miscellaneous) of the Master Framework Agreement.\n\n[SIGNATURE PAGES FOLLOW]\n\n2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "VIVINT SOLAR, INC.",
+   "kind": "company",
+   "role": "Vivint Solar",
+   "aliases": [
+    "Vivint Solar",
+    "VIVINT SOLAR"
+   ],
+   "at": {
+    "start": 177,
+    "end": 195,
+    "quote": "VIVINT SOLAR, INC."
+   },
+   "not_in": [
+    "Vivint Solar Developer"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 177,
+     "end": 195,
+     "quote": "VIVINT SOLAR, INC."
+    },
+    {
+     "start": 274,
+     "end": 286,
+     "quote": "Vivint Solar"
+    },
+    {
+     "start": 398,
+     "end": 410,
+     "quote": "Vivint Solar"
+    },
+    {
+     "start": 536,
+     "end": 548,
+     "quote": "Vivint Solar"
+    },
+    {
+     "start": 3161,
+     "end": 3173,
+     "quote": "VIVINT SOLAR"
+    },
+    {
+     "start": 3179,
+     "end": 3197,
+     "quote": "VIVINT SOLAR, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "VIVINT, INC.",
+   "kind": "company",
+   "role": "Vivint",
+   "aliases": [
+    "Vivint",
+    "VIVINT"
+   ],
+   "at": {
+    "start": 294,
+    "end": 306,
+    "quote": "VIVINT, INC."
+   },
+   "not_in": [
+    "Vivint Solar Developer"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 294,
+     "end": 306,
+     "quote": "VIVINT, INC."
+    },
+    {
+     "start": 380,
+     "end": 386,
+     "quote": "Vivint"
+    },
+    {
+     "start": 415,
+     "end": 421,
+     "quote": "Vivint"
+    },
+    {
+     "start": 553,
+     "end": 559,
+     "quote": "Vivint"
+    },
+    {
+     "start": 2388,
+     "end": 2394,
+     "quote": "Vivint"
+    },
+    {
+     "start": 3370,
+     "end": 3376,
+     "quote": "VIVINT"
+    },
+    {
+     "start": 3382,
+     "end": 3394,
+     "quote": "VIVINT, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 111,
+    "end": 120,
+    "quote": "Amendment"
+   },
+   "meaning": {
+    "start": 62,
+    "end": 103,
+    "quote": "NON-COMPETITION AGREEMENT AMENDMENT NO. 1"
+   },
+   "uses": [
+    {
+     "start": 111,
+     "end": 120,
+     "quote": "Amendment"
+    },
+    {
+     "start": 1463,
+     "end": 1472,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2466,
+     "end": 2475,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2645,
+     "end": 2654,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2801,
+     "end": 2810,
+     "quote": "Amendment"
+    },
+    {
+     "start": 3106,
+     "end": 3115,
+     "quote": "Amendment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 274,
+    "end": 286,
+    "quote": "Vivint Solar"
+   },
+   "meaning": {
+    "start": 177,
+    "end": 195,
+    "quote": "VIVINT SOLAR, INC."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 274,
+     "end": 286,
+     "quote": "Vivint Solar"
+    },
+    {
+     "start": 398,
+     "end": 410,
+     "quote": "Vivint Solar"
+    },
+    {
+     "start": 536,
+     "end": 548,
+     "quote": "Vivint Solar"
+    },
+    {
+     "start": 2399,
+     "end": 2411,
+     "quote": "Vivint Solar"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 380,
+    "end": 386,
+    "quote": "Vivint"
+   },
+   "meaning": {
+    "start": 294,
+    "end": 306,
+    "quote": "VIVINT, INC."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 380,
+     "end": 386,
+     "quote": "Vivint"
+    },
+    {
+     "start": 415,
+     "end": 421,
+     "quote": "Vivint"
+    },
+    {
+     "start": 553,
+     "end": 559,
+     "quote": "Vivint"
+    },
+    {
+     "start": 2388,
+     "end": 2394,
+     "quote": "Vivint"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 472,
+    "end": 477,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 398,
+    "end": 421,
+    "quote": "Vivint Solar and Vivint"
+   },
+   "uses": [
+    {
+     "start": 472,
+     "end": 477,
+     "quote": "Party"
+    },
+    {
+     "start": 912,
+     "end": 917,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 505,
+    "end": 512,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 398,
+    "end": 421,
+    "quote": "Vivint Solar and Vivint"
+   },
+   "uses": [
+    {
+     "start": 505,
+     "end": 512,
+     "quote": "Parties"
+    },
+    {
+     "start": 709,
+     "end": 716,
+     "quote": "Parties"
+    },
+    {
+     "start": 807,
+     "end": 814,
+     "quote": "Parties"
+    },
+    {
+     "start": 933,
+     "end": 940,
+     "quote": "Parties"
+    },
+    {
+     "start": 1031,
+     "end": 1038,
+     "quote": "Parties"
+    },
+    {
+     "start": 1370,
+     "end": 1377,
+     "quote": "Parties"
+    },
+    {
+     "start": 1632,
+     "end": 1639,
+     "quote": "Parties"
+    },
+    {
+     "start": 3053,
+     "end": 3060,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 835,
+    "end": 860,
+    "quote": "Non-Competition Agreement"
+   },
+   "meaning": {
+    "start": 734,
+    "end": 814,
+    "quote": "a Non-Competition Agreement dated September 30, 2014, by and between the Parties"
+   },
+   "uses": [
+    {
+     "start": 736,
+     "end": 761,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 835,
+     "end": 860,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 990,
+     "end": 1015,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 1116,
+     "end": 1141,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 1526,
+     "end": 1551,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 1714,
+     "end": 1739,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 1805,
+     "end": 1830,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 2078,
+     "end": 2103,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 2660,
+     "end": 2685,
+     "quote": "Non-Competition Agreement"
+    },
+    {
+     "start": 3080,
+     "end": 3105,
+     "quote": "Non-Competition Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1646,
+    "end": 1672,
+    "quote": "Master Framework Agreement"
+   },
+   "meaning": {
+    "start": 1555,
+    "end": 1639,
+    "quote": "the Master Framework Agreement, dated September 30, 2016, by and between the Parties"
+   },
+   "uses": [
+    {
+     "start": 1559,
+     "end": 1585,
+     "quote": "Master Framework Agreement"
+    },
+    {
+     "start": 1646,
+     "end": 1672,
+     "quote": "Master Framework Agreement"
+    },
+    {
+     "start": 2768,
+     "end": 2794,
+     "quote": "Master Framework Agreement"
+    },
+    {
+     "start": 2830,
+     "end": 2856,
+     "quote": "Master Framework Agreement"
+    },
+    {
+     "start": 2965,
+     "end": 2991,
+     "quote": "Master Framework Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 2286,
+    "end": 2296,
+    "quote": "Sales Term"
+   },
+   "meaning": {
+    "start": 2298,
+    "end": 2426,
+    "quote": "as that term is defined in the Sales Dealer Agreement dated as of August 16, 2017 between Vivint and Vivint Solar Developer, LLC"
+   },
+   "uses": [
+    {
+     "start": 2286,
+     "end": 2296,
+     "quote": "Sales Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2433,
+    "end": 2437,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 2194,
+    "end": 2426,
+    "quote": "will become effective on the Effective Date, and will continue until the expiration of the \"Sales Term\" as that term is defined in the Sales Dealer Agreement dated as of August 16, 2017 between Vivint and Vivint Solar Developer, LLC"
+   },
+   "uses": [
+    {
+     "start": 2173,
+     "end": 2177,
+     "quote": "Term"
+    },
+    {
+     "start": 2433,
+     "end": 2437,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2017-08-16",
+   "role": "agreement",
+   "at": {
+    "start": 145,
+    "end": 160,
+    "quote": "August 16, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2014-09-30",
+   "role": "other",
+   "at": {
+    "start": 768,
+    "end": 786,
+    "quote": "September 30, 2014"
+   },
+   "note": "Date of the agreement being amended",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-09-30",
+   "role": "other",
+   "at": {
+    "start": 1593,
+    "end": 1611,
+    "quote": "September 30, 2016"
+   },
+   "note": "Date of another agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2017-08-16",
+   "role": "other",
+   "at": {
+    "start": 2364,
+    "end": 2379,
+    "quote": "August 16, 2017"
+   },
+   "note": "Date of another agreement",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1697,
+    "end": 1706,
+    "quote": "Section 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1851,
+    "end": 1860,
+    "quote": "Section 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1893,
+    "end": 1909,
+    "quote": "Sections 5 and 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2009,
+    "end": 2018,
+    "quote": "Section 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2061,
+    "end": 2070,
+    "quote": "Section 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2907,
+    "end": 2957,
+    "quote": "Sections 4 (Confidentiality) and 6 (Miscellaneous)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

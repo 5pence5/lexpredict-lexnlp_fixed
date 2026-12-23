@@ -1,0 +1,3670 @@
+{
+ "format": "1.0",
+ "id": "uk-people-survey-data-sharing",
+ "language": "en",
+ "title": "Civil Service People Survey: joint data controller memorandum",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "data sharing",
+ "split": "dev",
+ "group": "people-survey-data-sharing",
+ "publisher": "Cabinet Office",
+ "page": "https://www.gov.uk/government/publications/people-survey-privacy-information-notice",
+ "url": "https://www.gov.uk/government/publications/people-survey-privacy-information-notice/joint-data-controller-memorandum-of-understanding-mou-under-article-26-uk-gdpr-cabinet-office-and-civil-service-participating-organisations",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "2413ef62a8653023a72e590c83cd5235c35457a9c42f474e19c040556c85134b",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "MOU Purpose",
+   "at": {
+    "start": 741,
+    "end": 1274,
+    "quote": "1. MOU Purpose\n\nThe purpose of this MOU is to explain the role that the Cabinet Office and the role that organisations participating in the Civil Service People Survey (CSPS) each play in deciding what personal data is collected from staff working in the Civil Service, as part of the CSPS programme. Organisations which participate are considered joint-controllers of their own organisation’s data, with the Cabinet Office, as both parties influence which data are collected, when data are collected and who data are collected from."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Overview",
+   "at": {
+    "start": 1276,
+    "end": 5546,
+    "quote": "2. Overview\n\nThe Civil Service People Survey is an annual staff survey that offers all civil servants the opportunity to share their views and experiences on a range of workplace topics. The survey is delivered by the experience management software company Qualtrics. The contract with Qualtrics to deliver the survey (and associated results reporting) is held by the Cabinet Office on behalf of all participating organisations. Qualtrics is a data processor under the terms of this contract.\n\n2A. User Research\n\nCabinet Office and Qualtrics will conduct user research with a range of stakeholders across the Civil Service to help ensure the survey platform and reporting products adhere to the principles set out in the Government Service Standard and meet users’ needs. They will design and conduct the user research, and analyse the findings.\n\nIn some cases, organisations will help recruit volunteers from their organisation to participate in the user research, and in these instances will be considered joint controllers of the user research with the Cabinet Office because they are playing a role in collecting personal data (the contact information of the research participants).\n\n2B. Questionnaire\n\nThe majority of questions in the CSPS are agreed between Cabinet Office and Qualtrics, as is the timing of the main survey (which runs in September/October/November), the delivery mechanism and reporting products. However, organisations participating in the survey can also decide to add some ‘local questions’ on additional topics for staff in their organisation to answer, and ask to show their local grades rather than their Civil Service equivalents.\n\nWhere organisations do ask local questions and/or provide local grades, they are considered joint controllers of their survey with the Cabinet Office as they are taking a role in deciding what survey data (which constitutes personal data) is collected.\n\n2C. Survey Data\n\nWhile we do not ask survey respondents to personally identify themselves, it may be possible in a small number of cases for individuals to be identifiable from a combination of their responses to demographic questions. Personal data may also be submitted in free text boxes. For this reason, the Cabinet Office treats People Survey data as personal data.\n\nAll individual-level responses to the People Survey will be seen by the Cabinet Office’s central Analysis and Insight Division and their survey supplier. Cabinet Office may also share an organisation’s individual survey responses with a qualified analyst from that organisation for further analysis, and may disclose each organisation’s data in compliance with a Freedom of Information request or in response to a court order or other legal obligation where it would not breach respondents’ data protection rights to do so.\n\nWhere organisations nominate a qualified analyst to sign a Data Sharing Agreement with Cabinet Office to access their own organisation’s individual level data, and that data has been shared, then they will be considered joint-controllers of this data.\n\n2D. Dashboards\n\nCabinet Office and Qualtrics will design a series of digital dashboards to report the results from the CSPS for each organisation. Each organisation will be responsible for deciding who within their organisation can access the dashboards, and for deciding how they will access the dashboards (either by providing the names and email addresses of permitted staff members, or a generic email for use by multiple employees). Organisations will be responsible for ensuring their dashboard access list is up-to-date, and for removing users if they move on from their role or ask to be removed. Cabinet Office and Qualtrics will also be able to update user permissions on request.\n\nAll organisations who provide the names and email addresses of staff members to access the digital dashboards will be considered joint-controllers of this data.\n\n2E. Pulse Surveys\n\nCabinet Office and Qualtrics may offer organisations the opportunity to participate in smaller pulse surveys on an ad hoc basis. If an organisation decides to participate in any pulse survey and influences the question content or dashboard user access, then they will be considered joint-controllers of their organisation’s data."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2A",
+   "label": "2A",
+   "heading": "User Research",
+   "parent": "c2",
+   "at": {
+    "start": 1770,
+    "end": 2462,
+    "quote": "2A. User Research\n\nCabinet Office and Qualtrics will conduct user research with a range of stakeholders across the Civil Service to help ensure the survey platform and reporting products adhere to the principles set out in the Government Service Standard and meet users’ needs. They will design and conduct the user research, and analyse the findings.\n\nIn some cases, organisations will help recruit volunteers from their organisation to participate in the user research, and in these instances will be considered joint controllers of the user research with the Cabinet Office because they are playing a role in collecting personal data (the contact information of the research participants)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2B",
+   "label": "2B",
+   "heading": "Questionnaire",
+   "parent": "c2",
+   "at": {
+    "start": 2464,
+    "end": 3191,
+    "quote": "2B. Questionnaire\n\nThe majority of questions in the CSPS are agreed between Cabinet Office and Qualtrics, as is the timing of the main survey (which runs in September/October/November), the delivery mechanism and reporting products. However, organisations participating in the survey can also decide to add some ‘local questions’ on additional topics for staff in their organisation to answer, and ask to show their local grades rather than their Civil Service equivalents.\n\nWhere organisations do ask local questions and/or provide local grades, they are considered joint controllers of their survey with the Cabinet Office as they are taking a role in deciding what survey data (which constitutes personal data) is collected."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2C",
+   "label": "2C",
+   "heading": "Survey Data",
+   "parent": "c2",
+   "at": {
+    "start": 3193,
+    "end": 4342,
+    "quote": "2C. Survey Data\n\nWhile we do not ask survey respondents to personally identify themselves, it may be possible in a small number of cases for individuals to be identifiable from a combination of their responses to demographic questions. Personal data may also be submitted in free text boxes. For this reason, the Cabinet Office treats People Survey data as personal data.\n\nAll individual-level responses to the People Survey will be seen by the Cabinet Office’s central Analysis and Insight Division and their survey supplier. Cabinet Office may also share an organisation’s individual survey responses with a qualified analyst from that organisation for further analysis, and may disclose each organisation’s data in compliance with a Freedom of Information request or in response to a court order or other legal obligation where it would not breach respondents’ data protection rights to do so.\n\nWhere organisations nominate a qualified analyst to sign a Data Sharing Agreement with Cabinet Office to access their own organisation’s individual level data, and that data has been shared, then they will be considered joint-controllers of this data."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2D",
+   "label": "2D",
+   "heading": "Dashboards",
+   "parent": "c2",
+   "at": {
+    "start": 4344,
+    "end": 5196,
+    "quote": "2D. Dashboards\n\nCabinet Office and Qualtrics will design a series of digital dashboards to report the results from the CSPS for each organisation. Each organisation will be responsible for deciding who within their organisation can access the dashboards, and for deciding how they will access the dashboards (either by providing the names and email addresses of permitted staff members, or a generic email for use by multiple employees). Organisations will be responsible for ensuring their dashboard access list is up-to-date, and for removing users if they move on from their role or ask to be removed. Cabinet Office and Qualtrics will also be able to update user permissions on request.\n\nAll organisations who provide the names and email addresses of staff members to access the digital dashboards will be considered joint-controllers of this data."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2E",
+   "label": "2E",
+   "heading": "Pulse Surveys",
+   "parent": "c2",
+   "at": {
+    "start": 5198,
+    "end": 5546,
+    "quote": "2E. Pulse Surveys\n\nCabinet Office and Qualtrics may offer organisations the opportunity to participate in smaller pulse surveys on an ad hoc basis. If an organisation decides to participate in any pulse survey and influences the question content or dashboard user access, then they will be considered joint-controllers of their organisation’s data."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Data Protection",
+   "at": {
+    "start": 5548,
+    "end": 10325,
+    "quote": "3. Data Protection\n\nCabinet Office and organisations who participate in the CSPS or pulse surveys under the same contract will comply with all relevant provisions of the United Kingdom General Data Protection Regulation (UK GDPR) and Data Protection Act 2018, and will actively work to ensure that both parties comply with the Regulation.\n\n3A. Cabinet Office and Participating Organisation responsibilities as joint data controllers\n\nUnder Article 26 (Joint Data Controllers) Cabinet Office and participating organisations will act as joint data controllers in the circumstances set out in sections 2A to 2E above, and in respect of any personal data pursuant to this MOU.\n\nThey will only process such personal data to the extent necessary to meet the purposes of the survey. These are:\n\n- To help leaders at all levels of the Civil Service identify where there are problems in their organisations, who they affect, and to help them to take action to improve staff experiences;\n\n- To provide comparable data so that senior leaders can be held accountable for people management in a consistent way;\n\n- Common data across the Civil Service creates a common currency and language to share experiences.\n\nData stored on Cabinet Office IT infrastructure may be transferred and stored securely outside the UK. Data stored on Qualtrics platforms may be transferred and stored securely in Frankfurt, Germany. Where either of these are the case, or where a participating organisation stores or processes personal data pursuant to this MOU outside of the UK, it will be subject to equivalent legal protection through the use of Model Contract Clauses.\n\nCabinet Office and participating organisations will ensure that they have appropriate technical and organisational procedures in place to protect any personal data they are processing. This includes any unauthorised or unlawful processing, and against any accidental disclosure, loss, destruction or damage.\n\nCabinet Office will promptly inform affected organisations, and vice versa, of any unauthorised or unlawful processing, accidental disclosure, loss, destruction or damage to any such personal data. Both parties will also take reasonable steps to ensure the suitability of their staff having access to such personal data.\n\n3B. Specific Cabinet Office Responsibilities\n\nCabinet Office has the following specific responsibilities:\n\n- Carrying out any required Data Protection Impact Assessment for the CSPS project and pulse surveys.\n\n- Defining and managing the contractual relationship with Qualtrics.\n\n- Following Cabinet Office Data Security Guidance to ensure that the necessary measures are taken to protect personal data.\n\n- Ensuring Cabinet Office staff are appropriately trained in how to use and look after personal data, and follow approved processes for data handling.\n\n- Ensuring Cabinet Office staff have appropriate security clearance to handle personal information collected during the CSPS.\n\n- Providing a data sharing agreement to enable sharing of individual-level data with organisations that participate in the survey.\n\n- Secure transfer of individual-level data to participating organisations who have signed the data sharing agreement.\n\n- Coordinating responses to Data Subject Requests where data is required from multiple organisations or systems.\n\n- Reporting any data breaches within Cabinet Office to their Data Protection Officer and any reportable breaches to the ICO and affected data subjects as required.\n\n- Maintaining any Article 30 processing records for data held on CO systems.\n\n3C. Specific Participating Organisation Responsibilities\n\nParticipating organisations will have the following responsibilities:\n\n- Defining local questions and local grades asked in the main CSPS and in some cases ad hoc pulse surveys.\n\n- Identifying members of staff to participate in CSPS user research.\n\n- Looking after any individual-level survey data for the organisation, if obtained from the Cabinet Office, in accordance with the Data Sharing Agreement.\n\n- Deciding who within their organisation can access their organisation’s CSPS and pulse survey dashboards, deciding how access will be granted (though unique or generic logins), and keeping their dashboard access list up-to-date.\n\n- Informing Cabinet Office of any Data Subject Requests for data collected in the main CSPS within two weeks of receipt of the request.\n\n- Responding to Data Subject requests where data relates only to their own staff, including requests to change access to the dashboards.\n\n- Reporting any data breaches within their organisation to their Data Protection Officer and any reportable breaches to the ICO and affected data subjects.\n\n- Maintaining any Article 30 processing records for data held on organisation systems."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3A",
+   "label": "3A",
+   "heading": "Cabinet Office and Participating Organisation responsibilities as joint data controllers",
+   "parent": "c3",
+   "at": {
+    "start": 5888,
+    "end": 7819,
+    "quote": "3A. Cabinet Office and Participating Organisation responsibilities as joint data controllers\n\nUnder Article 26 (Joint Data Controllers) Cabinet Office and participating organisations will act as joint data controllers in the circumstances set out in sections 2A to 2E above, and in respect of any personal data pursuant to this MOU.\n\nThey will only process such personal data to the extent necessary to meet the purposes of the survey. These are:\n\n- To help leaders at all levels of the Civil Service identify where there are problems in their organisations, who they affect, and to help them to take action to improve staff experiences;\n\n- To provide comparable data so that senior leaders can be held accountable for people management in a consistent way;\n\n- Common data across the Civil Service creates a common currency and language to share experiences.\n\nData stored on Cabinet Office IT infrastructure may be transferred and stored securely outside the UK. Data stored on Qualtrics platforms may be transferred and stored securely in Frankfurt, Germany. Where either of these are the case, or where a participating organisation stores or processes personal data pursuant to this MOU outside of the UK, it will be subject to equivalent legal protection through the use of Model Contract Clauses.\n\nCabinet Office and participating organisations will ensure that they have appropriate technical and organisational procedures in place to protect any personal data they are processing. This includes any unauthorised or unlawful processing, and against any accidental disclosure, loss, destruction or damage.\n\nCabinet Office will promptly inform affected organisations, and vice versa, of any unauthorised or unlawful processing, accidental disclosure, loss, destruction or damage to any such personal data. Both parties will also take reasonable steps to ensure the suitability of their staff having access to such personal data."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3B",
+   "label": "3B",
+   "heading": "Specific Cabinet Office Responsibilities",
+   "parent": "c3",
+   "at": {
+    "start": 7821,
+    "end": 9111,
+    "quote": "3B. Specific Cabinet Office Responsibilities\n\nCabinet Office has the following specific responsibilities:\n\n- Carrying out any required Data Protection Impact Assessment for the CSPS project and pulse surveys.\n\n- Defining and managing the contractual relationship with Qualtrics.\n\n- Following Cabinet Office Data Security Guidance to ensure that the necessary measures are taken to protect personal data.\n\n- Ensuring Cabinet Office staff are appropriately trained in how to use and look after personal data, and follow approved processes for data handling.\n\n- Ensuring Cabinet Office staff have appropriate security clearance to handle personal information collected during the CSPS.\n\n- Providing a data sharing agreement to enable sharing of individual-level data with organisations that participate in the survey.\n\n- Secure transfer of individual-level data to participating organisations who have signed the data sharing agreement.\n\n- Coordinating responses to Data Subject Requests where data is required from multiple organisations or systems.\n\n- Reporting any data breaches within Cabinet Office to their Data Protection Officer and any reportable breaches to the ICO and affected data subjects as required.\n\n- Maintaining any Article 30 processing records for data held on CO systems."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3C",
+   "label": "3C",
+   "heading": "Specific Participating Organisation Responsibilities",
+   "parent": "c3",
+   "at": {
+    "start": 9113,
+    "end": 10325,
+    "quote": "3C. Specific Participating Organisation Responsibilities\n\nParticipating organisations will have the following responsibilities:\n\n- Defining local questions and local grades asked in the main CSPS and in some cases ad hoc pulse surveys.\n\n- Identifying members of staff to participate in CSPS user research.\n\n- Looking after any individual-level survey data for the organisation, if obtained from the Cabinet Office, in accordance with the Data Sharing Agreement.\n\n- Deciding who within their organisation can access their organisation’s CSPS and pulse survey dashboards, deciding how access will be granted (though unique or generic logins), and keeping their dashboard access list up-to-date.\n\n- Informing Cabinet Office of any Data Subject Requests for data collected in the main CSPS within two weeks of receipt of the request.\n\n- Responding to Data Subject requests where data relates only to their own staff, including requests to change access to the dashboards.\n\n- Reporting any data breaches within their organisation to their Data Protection Officer and any reportable breaches to the ICO and affected data subjects.\n\n- Maintaining any Article 30 processing records for data held on organisation systems."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Individual rights",
+   "at": {
+    "start": 10327,
+    "end": 11326,
+    "quote": "4. Individual rights\n\nUK GDPR specifies new rights for individuals over the processing of their data. These rights, and the process an individual should follow when making a request, are listed in the CSPS privacy notices for user research participants, survey respondents, and dashboard users.\n\nData Subject requests (such as for rectification or erasure) and general enquiries may be directed to Cabinet Office (XXXXXXXXXXXXXXXXXXXXXXXXX), or organisations participating in the survey.\n\nIn response to any subject access request, Cabinet Office or the relevant participating organisation will undertake a proportionate and reasonable search and respond within one month of the original request. Depending on the details of the request, the Cabinet Office will coordinate the collation of data from relevant parties and ensure that the requestor receives a response. The relevant participating organisation will support this process by responding in a timely manner and providing the relevant data."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Data breach",
+   "at": {
+    "start": 11328,
+    "end": 12442,
+    "quote": "5. Data breach\n\nCabinet Office is responsible for reporting any breach within Cabinet Office to their Data Protection Officer (DPO), and reporting any breaches within Qualtrics (and their implementation partner SplitPin) to their DPO. Where such breaches are reportable, Cabinet Office will report them to the ICO and affected data subjects. Cabinet Office will also inform any organisations participating in the survey affected by the breach (i.e. if it relates to survey responses or email addresses from staff in their organisation). Any breach under relevant data protection legislation will be reported to the Information Commissioner within 72 hours, in consultation with the Cabinet Office DPO.\n\nQualtrics and their implementation partner SplitPin are responsible for reporting any data breaches within their systems to their DPO as well as to the Cabinet Office.\n\nOrganisations are responsible for reporting any data breaches within their systems to their Data Protection Officer as well as to the Cabinet Office. They should also report any reportable breaches to the ICO and data subjects as appropriate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Data retention",
+   "at": {
+    "start": 12444,
+    "end": 15330,
+    "quote": "6. Data retention\n\n6A. Survey data\n\nIndividual-level survey data will be held by the Cabinet Office for statistical purposes for 10 years after the date the survey is completed (there is regularly the requirement to do time series analysis), at which point retention will be reviewed. If the data are no longer in use at this point, they will be deleted; if they are still in use, they will be retained, but their retention will (from then on) be reviewed on an annual basis.\n\nThis data will also be held by the Cabinet Office’s survey supplier for up to 5 years after the date the survey is completed, or when asked by the Cabinet Office to delete it.\n\nAny organisation receiving the individual-level survey data for their organisation, from Cabinet Office, will be the controller of those data and therefore responsible for determining how long they will be retained by their organisation.\n\nAggregated survey data does not count as personal data and will therefore be kept indefinitely, or until no longer considered useful.\n\n6B. User research data\n\nContact information for individuals who participate in CSPS user research will be retained by the Cabinet Office until March 2026, or until Cabinet Office are notified in writing by the individual that they no longer wish to participate (whichever comes first). Cabinet Office will retain the anonymised opinion data indefinitely, until it is no longer needed to inform the delivery of the CSPS.\n\nAny organisation who has identified members of staff to participate in CSPS user research will be the controller of those data and therefore responsible for determining how long the contact details will be retained by their organisation.\n\n6C. User logins\n\nContact information for organisation survey and engagement managers will be held and used by the Cabinet Office while that individual performs this role. When the Cabinet Office is notified in writing that that individual no longer performs this role, then their contact information will be deleted.\n\nEmail addresses for organisation survey and engagement managers to receive access to the survey building platform and dashboards will be stored and used by Qualtrics (and their implementation partner SplitPin) while they are under contract with Cabinet Office. Individuals will be removed from the list when Cabinet Office are informed in writing that they have moved on from their role or should no longer have access.\n\nEmail addresses for staff in organisations to receive access to survey results dashboards will be stored and used by Qualtrics (and their implementation partner SplitPin) while they are under contract with Cabinet Office. Organisation survey and engagement managers will manage this list and individuals will be removed from the list whenever the survey or engagement manager, or Cabinet Office, are informed in writing that they should no longer have access."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6A",
+   "label": "6A",
+   "heading": "Survey data",
+   "parent": "c6",
+   "at": {
+    "start": 12463,
+    "end": 13470,
+    "quote": "6A. Survey data\n\nIndividual-level survey data will be held by the Cabinet Office for statistical purposes for 10 years after the date the survey is completed (there is regularly the requirement to do time series analysis), at which point retention will be reviewed. If the data are no longer in use at this point, they will be deleted; if they are still in use, they will be retained, but their retention will (from then on) be reviewed on an annual basis.\n\nThis data will also be held by the Cabinet Office’s survey supplier for up to 5 years after the date the survey is completed, or when asked by the Cabinet Office to delete it.\n\nAny organisation receiving the individual-level survey data for their organisation, from Cabinet Office, will be the controller of those data and therefore responsible for determining how long they will be retained by their organisation.\n\nAggregated survey data does not count as personal data and will therefore be kept indefinitely, or until no longer considered useful."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6B",
+   "label": "6B",
+   "heading": "User research data",
+   "parent": "c6",
+   "at": {
+    "start": 13472,
+    "end": 14130,
+    "quote": "6B. User research data\n\nContact information for individuals who participate in CSPS user research will be retained by the Cabinet Office until March 2026, or until Cabinet Office are notified in writing by the individual that they no longer wish to participate (whichever comes first). Cabinet Office will retain the anonymised opinion data indefinitely, until it is no longer needed to inform the delivery of the CSPS.\n\nAny organisation who has identified members of staff to participate in CSPS user research will be the controller of those data and therefore responsible for determining how long the contact details will be retained by their organisation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6C",
+   "label": "6C",
+   "heading": "User logins",
+   "parent": "c6",
+   "at": {
+    "start": 14132,
+    "end": 15330,
+    "quote": "6C. User logins\n\nContact information for organisation survey and engagement managers will be held and used by the Cabinet Office while that individual performs this role. When the Cabinet Office is notified in writing that that individual no longer performs this role, then their contact information will be deleted.\n\nEmail addresses for organisation survey and engagement managers to receive access to the survey building platform and dashboards will be stored and used by Qualtrics (and their implementation partner SplitPin) while they are under contract with Cabinet Office. Individuals will be removed from the list when Cabinet Office are informed in writing that they have moved on from their role or should no longer have access.\n\nEmail addresses for staff in organisations to receive access to survey results dashboards will be stored and used by Qualtrics (and their implementation partner SplitPin) while they are under contract with Cabinet Office. Organisation survey and engagement managers will manage this list and individuals will be removed from the list whenever the survey or engagement manager, or Cabinet Office, are informed in writing that they should no longer have access."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Publishing this MOU",
+   "at": {
+    "start": 15332,
+    "end": 15424,
+    "quote": "7. Publishing this MOU\n\nThe Cabinet Office will take responsibility for publishing this MOU."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Contact information",
+   "at": {
+    "start": 15426,
+    "end": 15533,
+    "quote": "8. Contact information\n\nIf you have any questions about this MOU, please contact: XXXXXXXXXXXXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Annex A",
+   "heading": "List of signatory organisations",
+   "at": {
+    "start": 15535,
+    "end": 18857,
+    "quote": "Annex A - List of signatory organisations\n\n- Acas\n\n- Accountant in Bankruptcy\n\n- Active Travel England\n\n- Attorney General’s Office\n\n- Animal and Plant Health Agency\n\n- Building Digital UK\n\n- Cabinet Office\n\n- Charity Commission\n\n- Crown Commercial Service\n\n- Centre for Environment, Fisheries and Aquaculture Science\n\n- Companies House\n\n- Criminal Injuries Compensation Authority\n\n- Competition and Markets Authority\n\n- Crown Office and Procurator Fiscal Service\n\n- Crown Prosecution Service\n\n- Department for Business and Trade\n\n- Department for Culture, Media & Sport\n\n- Department for Energy Security and Net Zero\n\n- Department for Environment, Food and Rural Affairs\n\n- Defence Equipment & Support\n\n- Defence Science and Technology Laboratory\n\n- Department for Education\n\n- Department for Science, Innovation and Technology\n\n- Department for Transport\n\n- Department of Health and Social Care\n\n- Disclosure Scotland\n\n- Driver and Vehicle Licensing Agency\n\n- Driver and Vehicle Standards Agency\n\n- Department for Work and Pensions\n\n- Education Scotland\n\n- Environmental Standards Scotland\n\n- Estyn\n\n- Foreign, Commonwealth and Development Office\n\n- FCDO Services\n\n- Food Standards Agency\n\n- Food Standards Scotland\n\n- Forestry and Land Scotland\n\n- Government Actuary’s Department\n\n- Government Internal Audit Agency\n\n- Government Legal Department\n\n- Government Property Agency\n\n- HMCPSI\n\n- HM Courts and Tribunals Service\n\n- His Majesty’s Inspectorate of Constabulary and Fire & Rescue Services\n\n- HM Land Registry\n\n- His Majesty’s Prison and Probation Service HQ\n\n- HM Prison Service\n\n- HM Revenue & Customs\n\n- HM Treasury\n\n- Health and Safety Executive\n\n- Home Office\n\n- The Insolvency Service\n\n- Intellectual Property Office\n\n- Legal Aid Agency\n\n- Maritime and Coastguard Agency\n\n- Met Office\n\n- Medicines and Healthcare products Regulatory Agency\n\n- Ministry of Defence\n\n- Ministry of Justice HQ\n\n- Ministry of Housing, Communities & Local Government\n\n- Ministry of Justice Arm’s Length and Other Bodies\n\n- National Crime Agency\n\n- National Records of Scotland\n\n- National Savings & Investment\n\n- Office of Gas and Electricity Markets\n\n- Office of Qualifications and Examinations Regulation\n\n- Office for Standards in Education, Children’s Services and Skills\n\n- Office for National Statistics\n\n- Office of the Public Guardian\n\n- Office of Rail and Road\n\n- Office of the Scottish Charity Regulator\n\n- Ofwat\n\n- The Planning Inspectorate\n\n- Probation Service\n\n- Registers of Scotland\n\n- Rural Payments Agency\n\n- Revenue Scotland\n\n- Student Awards Agency Scotland\n\n- Scottish Courts and Tribunals Service\n\n- Scottish Forestry\n\n- Scottish Government\n\n- Scottish Housing Regulator\n\n- Scottish Public Pensions Agency\n\n- Scottish Prison Service\n\n- Scotland, Wales & Northern Ireland Offices (Scotland Office and the Office of the Advocate General; Wales Office; Northern Ireland Office)\n\n- Serious Fraud Office\n\n- Social Security Scotland\n\n- Submarine Delivery Agency\n\n- The National Archives\n\n- Transport Scotland\n\n- UK Debt Management Office\n\n- UK Export Finance\n\n- UK Health Security Agency\n\n- UK Hydrographic Office\n\n- UK Statistics Authority\n\n- UK Space Agency\n\n- Valuation Office Agency\n\n- Vehicle Certification Agency\n\n- Veterinary Medicines Directorate\n\n- Welsh Government\n\n- Welsh Revenue Authority\n\n- Wilton Park"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cabinet Office",
+   "kind": "public_body",
+   "aliases": [
+    "CO"
+   ],
+   "at": {
+    "start": 25,
+    "end": 39,
+    "quote": "Cabinet Office"
+   },
+   "note": "Also printed among the signatory organisations in Annex A. 'We' in 2C",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 25,
+     "end": 39,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 595,
+     "end": 609,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 700,
+     "end": 714,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 813,
+     "end": 827,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 1150,
+     "end": 1164,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 1644,
+     "end": 1658,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 1789,
+     "end": 1803,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 2332,
+     "end": 2346,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 2540,
+     "end": 2554,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 3074,
+     "end": 3088,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 3506,
+     "end": 3520,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 3638,
+     "end": 3652,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 3720,
+     "end": 3734,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 4178,
+     "end": 4192,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 4360,
+     "end": 4374,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 4949,
+     "end": 4963,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 5217,
+     "end": 5231,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 5568,
+     "end": 5582,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 5892,
+     "end": 5906,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 6024,
+     "end": 6038,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 6763,
+     "end": 6777,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 7190,
+     "end": 7204,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 7499,
+     "end": 7513,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 7834,
+     "end": 7848,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 7867,
+     "end": 7881,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 8113,
+     "end": 8127,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 8237,
+     "end": 8251,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 8389,
+     "end": 8403,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 8907,
+     "end": 8921,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 9100,
+     "end": 9102,
+     "quote": "CO"
+    },
+    {
+     "start": 9512,
+     "end": 9526,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 9819,
+     "end": 9833,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 10725,
+     "end": 10739,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 10859,
+     "end": 10873,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 11069,
+     "end": 11083,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 11344,
+     "end": 11358,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 11406,
+     "end": 11420,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 11599,
+     "end": 11613,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 11670,
+     "end": 11684,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 12010,
+     "end": 12024,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 12183,
+     "end": 12197,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 12334,
+     "end": 12348,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 12529,
+     "end": 12543,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 12956,
+     "end": 12970,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 13068,
+     "end": 13082,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 13187,
+     "end": 13201,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 13594,
+     "end": 13608,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 13636,
+     "end": 13650,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 13758,
+     "end": 13772,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 14246,
+     "end": 14260,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 14312,
+     "end": 14326,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 14695,
+     "end": 14709,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 14758,
+     "end": 14772,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 15077,
+     "end": 15091,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 15251,
+     "end": 15265,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 15360,
+     "end": 15374,
+     "quote": "Cabinet Office"
+    },
+    {
+     "start": 15727,
+     "end": 15741,
+     "quote": "Cabinet Office"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Participating organisations",
+   "kind": "class",
+   "aliases": [
+    "organisations participating in the Civil Service People Survey (CSPS)",
+    "organisations participating in the Civil Service People Survey",
+    "organisations participating in the survey",
+    "organisations that participate in the survey",
+    "organisations who participate in the CSPS or pulse surveys",
+    "Organisations which participate",
+    "participating organisations",
+    "participating organisation",
+    "Participating Organisation",
+    "signatory organisations",
+    "organisations",
+    "Organisations",
+    "organisation"
+   ],
+   "at": {
+    "start": 44,
+    "end": 113,
+    "quote": "organisations participating in the Civil Service People Survey (CSPS)"
+   },
+   "note": "The organisations listed in Annex A act together as a class. Their survey and engagement managers are treated as part of them",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 44,
+     "end": 113,
+     "quote": "organisations participating in the Civil Service People Survey (CSPS)"
+    },
+    {
+     "start": 408,
+     "end": 434,
+     "quote": "participating organisation"
+    },
+    {
+     "start": 453,
+     "end": 476,
+     "quote": "signatory organisations"
+    },
+    {
+     "start": 538,
+     "end": 565,
+     "quote": "participating organisations"
+    },
+    {
+     "start": 846,
+     "end": 915,
+     "quote": "organisations participating in the Civil Service People Survey (CSPS)"
+    },
+    {
+     "start": 1042,
+     "end": 1073,
+     "quote": "Organisations which participate"
+    },
+    {
+     "start": 1120,
+     "end": 1132,
+     "quote": "organisation"
+    },
+    {
+     "start": 1676,
+     "end": 1703,
+     "quote": "participating organisations"
+    },
+    {
+     "start": 2138,
+     "end": 2151,
+     "quote": "organisations"
+    },
+    {
+     "start": 2192,
+     "end": 2204,
+     "quote": "organisation"
+    },
+    {
+     "start": 2706,
+     "end": 2747,
+     "quote": "organisations participating in the survey"
+    },
+    {
+     "start": 2834,
+     "end": 2846,
+     "quote": "organisation"
+    },
+    {
+     "start": 2945,
+     "end": 2958,
+     "quote": "organisations"
+    },
+    {
+     "start": 3753,
+     "end": 3765,
+     "quote": "organisation"
+    },
+    {
+     "start": 3831,
+     "end": 3843,
+     "quote": "organisation"
+    },
+    {
+     "start": 3888,
+     "end": 3900,
+     "quote": "organisation"
+    },
+    {
+     "start": 4097,
+     "end": 4110,
+     "quote": "organisations"
+    },
+    {
+     "start": 4213,
+     "end": 4225,
+     "quote": "organisation"
+    },
+    {
+     "start": 4477,
+     "end": 4489,
+     "quote": "organisation"
+    },
+    {
+     "start": 4496,
+     "end": 4508,
+     "quote": "organisation"
+    },
+    {
+     "start": 4559,
+     "end": 4571,
+     "quote": "organisation"
+    },
+    {
+     "start": 4782,
+     "end": 4795,
+     "quote": "Organisations"
+    },
+    {
+     "start": 5040,
+     "end": 5053,
+     "quote": "organisations"
+    },
+    {
+     "start": 5256,
+     "end": 5269,
+     "quote": "organisations"
+    },
+    {
+     "start": 5352,
+     "end": 5364,
+     "quote": "organisation"
+    },
+    {
+     "start": 5526,
+     "end": 5538,
+     "quote": "organisation"
+    },
+    {
+     "start": 5587,
+     "end": 5645,
+     "quote": "organisations who participate in the CSPS or pulse surveys"
+    },
+    {
+     "start": 5911,
+     "end": 5937,
+     "quote": "Participating Organisation"
+    },
+    {
+     "start": 6043,
+     "end": 6070,
+     "quote": "participating organisations"
+    },
+    {
+     "start": 6432,
+     "end": 6445,
+     "quote": "organisations"
+    },
+    {
+     "start": 6995,
+     "end": 7021,
+     "quote": "participating organisation"
+    },
+    {
+     "start": 7209,
+     "end": 7236,
+     "quote": "participating organisations"
+    },
+    {
+     "start": 7544,
+     "end": 7557,
+     "quote": "organisations"
+    },
+    {
+     "start": 8590,
+     "end": 8634,
+     "quote": "organisations that participate in the survey"
+    },
+    {
+     "start": 8683,
+     "end": 8710,
+     "quote": "participating organisations"
+    },
+    {
+     "start": 8843,
+     "end": 8856,
+     "quote": "organisations"
+    },
+    {
+     "start": 9126,
+     "end": 9152,
+     "quote": "Participating Organisation"
+    },
+    {
+     "start": 9171,
+     "end": 9198,
+     "quote": "Participating organisations"
+    },
+    {
+     "start": 9477,
+     "end": 9489,
+     "quote": "organisation"
+    },
+    {
+     "start": 9604,
+     "end": 9616,
+     "quote": "organisation"
+    },
+    {
+     "start": 9634,
+     "end": 9646,
+     "quote": "organisation"
+    },
+    {
+     "start": 10125,
+     "end": 10137,
+     "quote": "organisation"
+    },
+    {
+     "start": 10304,
+     "end": 10316,
+     "quote": "organisation"
+    },
+    {
+     "start": 10772,
+     "end": 10813,
+     "quote": "organisations participating in the survey"
+    },
+    {
+     "start": 10890,
+     "end": 10916,
+     "quote": "participating organisation"
+    },
+    {
+     "start": 11208,
+     "end": 11234,
+     "quote": "participating organisation"
+    },
+    {
+     "start": 11706,
+     "end": 11747,
+     "quote": "organisations participating in the survey"
+    },
+    {
+     "start": 11850,
+     "end": 11862,
+     "quote": "organisation"
+    },
+    {
+     "start": 12200,
+     "end": 12213,
+     "quote": "Organisations"
+    },
+    {
+     "start": 13102,
+     "end": 13114,
+     "quote": "organisation"
+    },
+    {
+     "start": 13168,
+     "end": 13180,
+     "quote": "organisation"
+    },
+    {
+     "start": 13322,
+     "end": 13334,
+     "quote": "organisation"
+    },
+    {
+     "start": 13897,
+     "end": 13909,
+     "quote": "organisation"
+    },
+    {
+     "start": 14117,
+     "end": 14129,
+     "quote": "organisation"
+    },
+    {
+     "start": 14173,
+     "end": 14185,
+     "quote": "organisation"
+    },
+    {
+     "start": 14470,
+     "end": 14482,
+     "quote": "organisation"
+    },
+    {
+     "start": 14900,
+     "end": 14913,
+     "quote": "organisations"
+    },
+    {
+     "start": 15553,
+     "end": 15576,
+     "quote": "signatory organisations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Qualtrics",
+   "kind": "company",
+   "aliases": [
+    "survey supplier"
+   ],
+   "at": {
+    "start": 1533,
+    "end": 1542,
+    "quote": "Qualtrics"
+   },
+   "note": "Processor given duties by name; does not sign",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1533,
+     "end": 1542,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 1562,
+     "end": 1571,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 1705,
+     "end": 1714,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 1808,
+     "end": 1817,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 2559,
+     "end": 2568,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 3703,
+     "end": 3718,
+     "quote": "survey supplier"
+    },
+    {
+     "start": 4379,
+     "end": 4388,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 4968,
+     "end": 4977,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 5236,
+     "end": 5245,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 6866,
+     "end": 6875,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 8089,
+     "end": 8098,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 11495,
+     "end": 11504,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 12031,
+     "end": 12040,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 12973,
+     "end": 12988,
+     "quote": "survey supplier"
+    },
+    {
+     "start": 14606,
+     "end": 14615,
+     "quote": "Qualtrics"
+    },
+    {
+     "start": 14988,
+     "end": 14997,
+     "quote": "Qualtrics"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "SplitPin",
+   "kind": "company",
+   "at": {
+    "start": 11539,
+    "end": 11547,
+    "quote": "SplitPin"
+   },
+   "note": "Qualtrics' implementation partner, given duties by name; does not sign",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 11539,
+     "end": 11547,
+     "quote": "SplitPin"
+    },
+    {
+     "start": 12074,
+     "end": 12082,
+     "quote": "SplitPin"
+    },
+    {
+     "start": 14650,
+     "end": 14658,
+     "quote": "SplitPin"
+    },
+    {
+     "start": 15032,
+     "end": 15040,
+     "quote": "SplitPin"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 108,
+    "end": 112,
+    "quote": "CSPS"
+   },
+   "meaning": {
+    "start": 75,
+    "end": 106,
+    "quote": "the Civil Service People Survey"
+   },
+   "uses": [
+    {
+     "start": 108,
+     "end": 112,
+     "quote": "CSPS"
+    },
+    {
+     "start": 2516,
+     "end": 2520,
+     "quote": "CSPS"
+    },
+    {
+     "start": 4463,
+     "end": 4467,
+     "quote": "CSPS"
+    },
+    {
+     "start": 5624,
+     "end": 5628,
+     "quote": "CSPS"
+    },
+    {
+     "start": 7998,
+     "end": 8002,
+     "quote": "CSPS"
+    },
+    {
+     "start": 8498,
+     "end": 8502,
+     "quote": "CSPS"
+    },
+    {
+     "start": 9304,
+     "end": 9308,
+     "quote": "CSPS"
+    },
+    {
+     "start": 9399,
+     "end": 9403,
+     "quote": "CSPS"
+    },
+    {
+     "start": 9649,
+     "end": 9653,
+     "quote": "CSPS"
+    },
+    {
+     "start": 9894,
+     "end": 9898,
+     "quote": "CSPS"
+    },
+    {
+     "start": 10528,
+     "end": 10532,
+     "quote": "CSPS"
+    },
+    {
+     "start": 13551,
+     "end": 13555,
+     "quote": "CSPS"
+    },
+    {
+     "start": 13886,
+     "end": 13890,
+     "quote": "CSPS"
+    },
+    {
+     "start": 13964,
+     "end": 13968,
+     "quote": "CSPS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 159,
+    "end": 166,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 25,
+    "end": 113,
+    "quote": "Cabinet Office and organisations participating in the Civil Service People Survey (CSPS)"
+   },
+   "uses": [
+    {
+     "start": 159,
+     "end": 166,
+     "quote": "Parties"
+    },
+    {
+     "start": 244,
+     "end": 251,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 910,
+    "end": 914,
+    "quote": "CSPS"
+   },
+   "meaning": {
+    "start": 881,
+    "end": 908,
+    "quote": "Civil Service People Survey"
+   },
+   "id": "dnew2",
+   "uses": [
+    {
+     "start": 910,
+     "end": 914,
+     "quote": "CSPS"
+    },
+    {
+     "start": 1026,
+     "end": 1030,
+     "quote": "CSPS"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 5769,
+    "end": 5776,
+    "quote": "UK GDPR"
+   },
+   "meaning": {
+    "start": 5714,
+    "end": 5767,
+    "quote": "the United Kingdom General Data Protection Regulation"
+   },
+   "uses": [
+    {
+     "start": 5769,
+     "end": 5776,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 10349,
+     "end": 10356,
+     "quote": "UK GDPR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 11455,
+    "end": 11458,
+    "quote": "DPO"
+   },
+   "meaning": {
+    "start": 11430,
+    "end": 11453,
+    "quote": "Data Protection Officer"
+   },
+   "uses": [
+    {
+     "start": 11455,
+     "end": 11458,
+     "quote": "DPO"
+    },
+    {
+     "start": 11558,
+     "end": 11561,
+     "quote": "DPO"
+    },
+    {
+     "start": 12025,
+     "end": 12028,
+     "quote": "DPO"
+    },
+    {
+     "start": 12161,
+     "end": 12164,
+     "quote": "DPO"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4018,
+    "end": 4088,
+    "quote": "where it would not breach respondents’ data protection rights to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4895,
+    "end": 4947,
+    "quote": "if they move on from their role or ask to be removed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5023,
+    "end": 5033,
+    "quote": "on request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6948,
+    "end": 6982,
+    "quote": "Where either of these are the case"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6987,
+    "end": 7094,
+    "quote": "where a participating organisation stores or processes personal data pursuant to this MOU outside of the UK"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 8806,
+    "end": 8867,
+    "quote": "where data is required from multiple organisations or systems"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 9491,
+    "end": 9526,
+    "quote": "if obtained from the Cabinet Office"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9982,
+    "end": 10024,
+    "quote": "where data relates only to their own staff"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 10816,
+    "end": 10857,
+    "quote": "In response to any subject access request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 11024,
+    "end": 11063,
+    "quote": "Depending on the details of the request"
+   },
+   "found_by": "b",
+   "disputed": "'Depending on the details of the request' does not clearly switch the duties on or off."
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 11563,
+    "end": 11597,
+    "quote": "Where such breaches are reportable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12729,
+    "end": 12775,
+    "quote": "If the data are no longer in use at this point"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 12799,
+    "end": 12823,
+    "quote": "if they are still in use"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 14303,
+    "end": 14399,
+    "quote": "When the Cabinet Office is notified in writing that that individual no longer performs this role"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 14753,
+    "end": 14868,
+    "quote": "when Cabinet Office are informed in writing that they have moved on from their role or should no longer have access"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 15205,
+    "end": 15329,
+    "quote": "whenever the survey or engagement manager, or Cabinet Office, are informed in writing that they should no longer have access"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t0",
+   "at": {
+    "start": 503,
+    "end": 507,
+    "quote": "Date"
+   },
+   "kind": "date",
+   "role": "signature",
+   "note": "No date given: 'Signed on different dates by participating organisations'",
+   "found_by": "b"
+  },
+  {
+   "id": "t1",
+   "at": {
+    "start": 722,
+    "end": 739,
+    "quote": "17 September 2025"
+   },
+   "kind": "date",
+   "value": "2025-09-17",
+   "role": "signature",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "at": {
+    "start": 2621,
+    "end": 2630,
+    "quote": "September"
+   },
+   "kind": "date",
+   "role": "other",
+   "note": "Month of the main survey, no year",
+   "found_by": "settling"
+  },
+  {
+   "id": "t9",
+   "at": {
+    "start": 2631,
+    "end": 2638,
+    "quote": "October"
+   },
+   "kind": "date",
+   "role": "other",
+   "note": "Month of the main survey, no year",
+   "found_by": "settling"
+  },
+  {
+   "id": "t10",
+   "at": {
+    "start": 2639,
+    "end": 2647,
+    "quote": "November"
+   },
+   "kind": "date",
+   "role": "other",
+   "note": "Month of the main survey, no year",
+   "found_by": "settling"
+  },
+  {
+   "id": "t2",
+   "at": {
+    "start": 9906,
+    "end": 9915,
+    "quote": "two weeks"
+   },
+   "kind": "duration",
+   "value": "2",
+   "unit": "week",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "at": {
+    "start": 10989,
+    "end": 10998,
+    "quote": "one month"
+   },
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "at": {
+    "start": 11975,
+    "end": 11983,
+    "quote": "72 hours"
+   },
+   "kind": "duration",
+   "value": "72",
+   "unit": "hour",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "at": {
+    "start": 12573,
+    "end": 12581,
+    "quote": "10 years"
+   },
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "at": {
+    "start": 12999,
+    "end": 13006,
+    "quote": "5 years"
+   },
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "at": {
+    "start": 13615,
+    "end": 13625,
+    "quote": "March 2026"
+   },
+   "kind": "date",
+   "role": "deadline",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 7519,
+    "end": 7527,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 9899,
+    "end": 9941,
+    "quote": "within two weeks of receipt of the request"
+   },
+   "anchor": {
+    "start": 9919,
+    "end": 9941,
+    "quote": "receipt of the request"
+   },
+   "times": [
+    "t2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 10982,
+    "end": 11022,
+    "quote": "within one month of the original request"
+   },
+   "anchor": {
+    "start": 11002,
+    "end": 11022,
+    "quote": "the original request"
+   },
+   "times": [
+    "t3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 11275,
+    "end": 11293,
+    "quote": "in a timely manner"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 11968,
+    "end": 11983,
+    "quote": "within 72 hours"
+   },
+   "times": [
+    "t4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": {
+    "start": 12569,
+    "end": 12620,
+    "quote": "for 10 years after the date the survey is completed"
+   },
+   "anchor": {
+    "start": 12588,
+    "end": 12620,
+    "quote": "the date the survey is completed"
+   },
+   "times": [
+    "t5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "at": {
+    "start": 12686,
+    "end": 12700,
+    "quote": "at which point"
+   },
+   "anchor": {
+    "start": 12689,
+    "end": 12700,
+    "quote": "which point"
+   },
+   "times": [
+    "t5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": {
+    "start": 12874,
+    "end": 12886,
+    "quote": "from then on"
+   },
+   "anchor": {
+    "start": 12879,
+    "end": 12883,
+    "quote": "then"
+   },
+   "found_by": "a"
+  },
+  {
+   "relation": "during",
+   "at": {
+    "start": 12900,
+    "end": 12918,
+    "quote": "on an annual basis"
+   },
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "l9",
+   "relation": "until",
+   "at": {
+    "start": 12989,
+    "end": 13045,
+    "quote": "for up to 5 years after the date the survey is completed"
+   },
+   "anchor": {
+    "start": 13013,
+    "end": 13045,
+    "quote": "the date the survey is completed"
+   },
+   "times": [
+    "t6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "until",
+   "at": {
+    "start": 13050,
+    "end": 13095,
+    "quote": "when asked by the Cabinet Office to delete it"
+   },
+   "anchor": {
+    "start": 13055,
+    "end": 13095,
+    "quote": "asked by the Cabinet Office to delete it"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l11",
+   "relation": "until",
+   "at": {
+    "start": 13436,
+    "end": 13469,
+    "quote": "until no longer considered useful"
+   },
+   "anchor": {
+    "start": 13442,
+    "end": 13469,
+    "quote": "no longer considered useful"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "until",
+   "at": {
+    "start": 13609,
+    "end": 13625,
+    "quote": "until March 2026"
+   },
+   "times": [
+    "t7"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "l13",
+   "relation": "until",
+   "at": {
+    "start": 13630,
+    "end": 13732,
+    "quote": "until Cabinet Office are notified in writing by the individual that they no longer wish to participate"
+   },
+   "anchor": {
+    "start": 13636,
+    "end": 13732,
+    "quote": "Cabinet Office are notified in writing by the individual that they no longer wish to participate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "until",
+   "at": {
+    "start": 13827,
+    "end": 13890,
+    "quote": "until it is no longer needed to inform the delivery of the CSPS"
+   },
+   "anchor": {
+    "start": 13833,
+    "end": 13890,
+    "quote": "it is no longer needed to inform the delivery of the CSPS"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "at": {
+    "start": 14261,
+    "end": 14301,
+    "quote": "while that individual performs this role"
+   },
+   "anchor": {
+    "start": 14267,
+    "end": 14301,
+    "quote": "that individual performs this role"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "during",
+   "at": {
+    "start": 14660,
+    "end": 14709,
+    "quote": "while they are under contract with Cabinet Office"
+   },
+   "anchor": {
+    "start": 14666,
+    "end": 14709,
+    "quote": "they are under contract with Cabinet Office"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "at": {
+    "start": 15042,
+    "end": 15091,
+    "quote": "while they are under contract with Cabinet Office"
+   },
+   "anchor": {
+    "start": 15048,
+    "end": 15091,
+    "quote": "they are under contract with Cabinet Office"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 305,
+    "end": 310,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 311,
+    "end": 377,
+    "quote": "be properly accounted for in accordance with the terms of this MOU"
+   },
+   "note": "Passive: the text does not say who must account",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1818,
+    "end": 1822,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1823,
+    "end": 2046,
+    "quote": "conduct user research with a range of stakeholders across the Civil Service to help ensure the survey platform and reporting products adhere to the principles set out in the Government Service Standard and meet users’ needs"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2053,
+    "end": 2057,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2058,
+    "end": 2094,
+    "quote": "design and conduct the user research"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2053,
+    "end": 2057,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2100,
+    "end": 2120,
+    "quote": "analyse the findings"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n200",
+   "type": "obligation",
+   "trigger": {
+    "start": 2152,
+    "end": 2156,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2157,
+    "end": 2240,
+    "quote": "help recruit volunteers from their organisation to participate in the user research"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'In some cases' only.",
+   "found_by": "b"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 2748,
+    "end": 2751,
+    "quote": "can"
+   },
+   "action": {
+    "start": 2767,
+    "end": 2856,
+    "quote": "add some ‘local questions’ on additional topics for staff in their organisation to answer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 2748,
+    "end": 2751,
+    "quote": "can"
+   },
+   "action": {
+    "start": 2862,
+    "end": 2936,
+    "quote": "ask to show their local grades rather than their Civil Service equivalents"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 3735,
+    "end": 3738,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3744,
+    "end": 3864,
+    "quote": "share an organisation’s individual survey responses with a qualified analyst from that organisation for further analysis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 3870,
+    "end": 3873,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3874,
+    "end": 4017,
+    "quote": "disclose each organisation’s data in compliance with a Freedom of Information request or in response to a court order or other legal obligation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4389,
+    "end": 4393,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4394,
+    "end": 4489,
+    "quote": "design a series of digital dashboards to report the results from the CSPS for each organisation"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4509,
+    "end": 4532,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 4533,
+    "end": 4597,
+    "quote": "deciding who within their organisation can access the dashboards"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4509,
+    "end": 4532,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 4607,
+    "end": 4780,
+    "quote": "deciding how they will access the dashboards (either by providing the names and email addresses of permitted staff members, or a generic email for use by multiple employees)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4796,
+    "end": 4819,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 4820,
+    "end": 4870,
+    "quote": "ensuring their dashboard access list is up-to-date"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4796,
+    "end": 4819,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 4880,
+    "end": 4894,
+    "quote": "removing users"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4978,
+    "end": 4998,
+    "quote": "will also be able to"
+   },
+   "action": {
+    "start": 4999,
+    "end": 5022,
+    "quote": "update user permissions"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 5246,
+    "end": 5249,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5250,
+    "end": 5344,
+    "quote": "offer organisations the opportunity to participate in smaller pulse surveys on an ad hoc basis"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5670,
+    "end": 5674,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5675,
+    "end": 5806,
+    "quote": "comply with all relevant provisions of the United Kingdom General Data Protection Regulation (UK GDPR) and Data Protection Act 2018"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5812,
+    "end": 5816,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5817,
+    "end": 5885,
+    "quote": "actively work to ensure that both parties comply with the Regulation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6071,
+    "end": 6075,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6076,
+    "end": 6219,
+    "quote": "act as joint data controllers in the circumstances set out in sections 2A to 2E above, and in respect of any personal data pursuant to this MOU"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6227,
+    "end": 6236,
+    "quote": "will only"
+   },
+   "action": {
+    "start": 6237,
+    "end": 6322,
+    "quote": "process such personal data to the extent necessary to meet the purposes of the survey"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'They' is Cabinet Office and participating organisations",
+   "found_by": "ab",
+   "disputed": "Later readers split on type: \"will\" promise with a limit; \"limited to\" is ruled obligation, no \"not\" / \"will only process\" restricts, like \"may only\": prohibition. LATER Should be: obligation"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 6796,
+    "end": 6799,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6800,
+    "end": 6849,
+    "quote": "be transferred and stored securely outside the UK"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive: data on Cabinet Office infrastructure, so read as Cabinet Office's right",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 6886,
+    "end": 6889,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6890,
+    "end": 6946,
+    "quote": "be transferred and stored securely in Frankfurt, Germany"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive: data on Qualtrics platforms, so read as Qualtrics' right",
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: Cabinet Office's supplier arrangement, permitted as against participating organisations / Qualtrics holds the data; other side is the joint controllers, both. Should be: Participating organisations"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7099,
+    "end": 7103,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7104,
+    "end": 7187,
+    "quote": "be subject to equivalent legal protection through the use of Model Contract Clauses"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "note": "Either of these conditions. Passive: read as a duty of the controllers",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7237,
+    "end": 7241,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7242,
+    "end": 7373,
+    "quote": "ensure that they have appropriate technical and organisational procedures in place to protect any personal data they are processing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7514,
+    "end": 7518,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7528,
+    "end": 7695,
+    "quote": "inform affected organisations, and vice versa, of any unauthorised or unlawful processing, accidental disclosure, loss, destruction or damage to any such personal data"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "'Vice versa' makes the duty mutual",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7710,
+    "end": 7714,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7720,
+    "end": 7818,
+    "quote": "take reasonable steps to ensure the suitability of their staff having access to such personal data"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 7930,
+    "end": 8028,
+    "quote": "Carrying out any required Data Protection Impact Assessment for the CSPS project and pulse surveys"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8033,
+    "end": 8098,
+    "quote": "Defining and managing the contractual relationship with Qualtrics"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8103,
+    "end": 8223,
+    "quote": "Following Cabinet Office Data Security Guidance to ensure that the necessary measures are taken to protect personal data"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8228,
+    "end": 8375,
+    "quote": "Ensuring Cabinet Office staff are appropriately trained in how to use and look after personal data, and follow approved processes for data handling"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8380,
+    "end": 8502,
+    "quote": "Ensuring Cabinet Office staff have appropriate security clearance to handle personal information collected during the CSPS"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8507,
+    "end": 8634,
+    "quote": "Providing a data sharing agreement to enable sharing of individual-level data with organisations that participate in the survey"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8639,
+    "end": 8753,
+    "quote": "Secure transfer of individual-level data to participating organisations who have signed the data sharing agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8758,
+    "end": 8805,
+    "quote": "Coordinating responses to Data Subject Requests"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8872,
+    "end": 8954,
+    "quote": "Reporting any data breaches within Cabinet Office to their Data Protection Officer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 8959,
+    "end": 9032,
+    "quote": "any reportable breaches to the ICO and affected data subjects as required"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 7882,
+    "end": 7925,
+    "quote": "has the following specific responsibilities"
+   },
+   "action": {
+    "start": 9037,
+    "end": 9110,
+    "quote": "Maintaining any Article 30 processing records for data held on CO systems"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9244,
+    "end": 9347,
+    "quote": "Defining local questions and local grades asked in the main CSPS and in some cases ad hoc pulse surveys"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9352,
+    "end": 9417,
+    "quote": "Identifying members of staff to participate in CSPS user research"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9422,
+    "end": 9573,
+    "quote": "Looking after any individual-level survey data for the organisation, if obtained from the Cabinet Office, in accordance with the Data Sharing Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9578,
+    "end": 9681,
+    "quote": "Deciding who within their organisation can access their organisation’s CSPS and pulse survey dashboards"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9683,
+    "end": 9752,
+    "quote": "deciding how access will be granted (though unique or generic logins)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9758,
+    "end": 9804,
+    "quote": "keeping their dashboard access list up-to-date"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9809,
+    "end": 9898,
+    "quote": "Informing Cabinet Office of any Data Subject Requests for data collected in the main CSPS"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 9946,
+    "end": 10079,
+    "quote": "Responding to Data Subject requests where data relates only to their own staff, including requests to change access to the dashboards"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 10084,
+    "end": 10170,
+    "quote": "Reporting any data breaches within their organisation to their Data Protection Officer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 10175,
+    "end": 10236,
+    "quote": "any reportable breaches to the ICO and affected data subjects"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 9199,
+    "end": 9239,
+    "quote": "will have the following responsibilities"
+   },
+   "action": {
+    "start": 10241,
+    "end": 10324,
+    "quote": "Maintaining any Article 30 processing records for data held on organisation systems"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": {
+    "start": 10706,
+    "end": 10709,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10710,
+    "end": 10813,
+    "quote": "be directed to Cabinet Office (XXXXXXXXXXXXXXXXXXXXXXXXX), or organisations participating in the survey"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The right is held by data subjects, who are not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 10917,
+    "end": 10921,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10922,
+    "end": 10969,
+    "quote": "undertake a proportionate and reasonable search"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Owed to the requester, who is not a party. Cabinet Office or the relevant organisation",
+   "found_by": "ab",
+   "disputed": "Later readers split on deadlines: \"search and respond within one month\" puts both verbs under one limit / \"within one month\" modifies \"respond\", a separate act from the search. Should be: \"within one month of the original request\" [71]"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 10917,
+    "end": 10921,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10974,
+    "end": 10981,
+    "quote": "respond"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Owed to the requester, who is not a party. Cabinet Office or the relevant organisation",
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 11084,
+    "end": 11088,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11089,
+    "end": 11143,
+    "quote": "coordinate the collation of data from relevant parties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 11084,
+    "end": 11088,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11148,
+    "end": 11193,
+    "quote": "ensure that the requestor receives a response"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "note": "Owed to the requester, who is not a party",
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: requestor is a stranger; the memorandum's other side is the participating organisations LATER / Requestor is a stranger; the other side of the MOU is the organisations. / requestor is a stranger, yet the promise is also made to participating organisations Should be: Participating organisations"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 11235,
+    "end": 11239,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11240,
+    "end": 11325,
+    "quote": "support this process by responding in a timely manner and providing the relevant data"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 11359,
+    "end": 11377,
+    "quote": "is responsible for"
+   },
+   "action": {
+    "start": 11378,
+    "end": 11459,
+    "quote": "reporting any breach within Cabinet Office to their Data Protection Officer (DPO)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 11359,
+    "end": 11377,
+    "quote": "is responsible for"
+   },
+   "action": {
+    "start": 11465,
+    "end": 11561,
+    "quote": "reporting any breaches within Qualtrics (and their implementation partner SplitPin) to their DPO"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 11614,
+    "end": 11618,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11619,
+    "end": 11668,
+    "quote": "report them to the ICO and affected data subjects"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "Made to the ICO and data subjects, who are not parties; owed under the MOU to the other controllers",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 11685,
+    "end": 11689,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11695,
+    "end": 11770,
+    "quote": "inform any organisations participating in the survey affected by the breach"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 11919,
+    "end": 11923,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11924,
+    "end": 12028,
+    "quote": "be reported to the Information Commissioner within 72 hours, in consultation with the Cabinet Office DPO"
+   },
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Passive: may be Cabinet Office or the organisation that had the breach",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 12083,
+    "end": 12102,
+    "quote": "are responsible for"
+   },
+   "action": {
+    "start": 12103,
+    "end": 12197,
+    "quote": "reporting any data breaches within their systems to their DPO as well as to the Cabinet Office"
+   },
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 12214,
+    "end": 12233,
+    "quote": "are responsible for"
+   },
+   "action": {
+    "start": 12234,
+    "end": 12348,
+    "quote": "reporting any data breaches within their systems to their Data Protection Officer as well as to the Cabinet Office"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 12355,
+    "end": 12361,
+    "quote": "should"
+   },
+   "action": {
+    "start": 12367,
+    "end": 12441,
+    "quote": "report any reportable breaches to the ICO and data subjects as appropriate"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "note": "Made to the ICO and data subjects, who are not parties; owed under the MOU to the other controllers",
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 12509,
+    "end": 12513,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12514,
+    "end": 12568,
+    "quote": "be held by the Cabinet Office for statistical purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 12711,
+    "end": 12715,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12716,
+    "end": 12727,
+    "quote": "be reviewed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "Passive: Cabinet Office holds the data",
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 12782,
+    "end": 12786,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12787,
+    "end": 12797,
+    "quote": "be deleted"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Passive: Cabinet Office holds the data",
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 12830,
+    "end": 12834,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12835,
+    "end": 12846,
+    "quote": "be retained"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "Passive: Cabinet Office holds the data",
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 12868,
+    "end": 12872,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12888,
+    "end": 12918,
+    "quote": "be reviewed on an annual basis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8",
+    "lnew1"
+   ],
+   "note": "Passive: Cabinet Office holds the data",
+   "found_by": "a"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 12931,
+    "end": 12935,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12941,
+    "end": 12988,
+    "quote": "be held by the Cabinet Office’s survey supplier"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 13254,
+    "end": 13269,
+    "quote": "responsible for"
+   },
+   "action": {
+    "start": 13270,
+    "end": 13334,
+    "quote": "determining how long they will be retained by their organisation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 13396,
+    "end": 13400,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13411,
+    "end": 13431,
+    "quote": "be kept indefinitely"
+   },
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Passive: the holder is not named, and both the Cabinet Office and Qualtrics hold survey data",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: section 6A has Cabinet Office holding the survey data; compare [82] and [88] / No actor named; organisations also receive data, so not plain. Should be: Cabinet Office"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 13570,
+    "end": 13574,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13575,
+    "end": 13608,
+    "quote": "be retained by the Cabinet Office"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "note": "Whichever deadline comes first",
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 13773,
+    "end": 13777,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13778,
+    "end": 13825,
+    "quote": "retain the anonymised opinion data indefinitely"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 14034,
+    "end": 14049,
+    "quote": "responsible for"
+   },
+   "action": {
+    "start": 14050,
+    "end": 14129,
+    "quote": "determining how long the contact details will be retained by their organisation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 14217,
+    "end": 14221,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14222,
+    "end": 14260,
+    "quote": "be held and used by the Cabinet Office"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 14432,
+    "end": 14436,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14437,
+    "end": 14447,
+    "quote": "be deleted"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Passive: Cabinet Office holds the information",
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 14579,
+    "end": 14583,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14584,
+    "end": 14659,
+    "quote": "be stored and used by Qualtrics (and their implementation partner SplitPin)"
+   },
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 14723,
+    "end": 14727,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14728,
+    "end": 14752,
+    "quote": "be removed from the list"
+   },
+   "conditions": [
+    "x14"
+   ],
+   "note": "Passive: Cabinet Office is told and Qualtrics holds the list, so the actor is unclear",
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: list covers organisations' managers; organisations are the plain other side LATER / Operator removes on Cabinet Office notice; other side is the organisations. / individuals are strangers and the passive does not show whose duty or to whom Should be: Participating organisations"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 14961,
+    "end": 14965,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14966,
+    "end": 15041,
+    "quote": "be stored and used by Qualtrics (and their implementation partner SplitPin)"
+   },
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 15137,
+    "end": 15141,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15142,
+    "end": 15158,
+    "quote": "manage this list"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as a duty of organisation survey and engagement managers, who belong to the participating organisations",
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": {
+    "start": 15175,
+    "end": 15179,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15180,
+    "end": 15204,
+    "quote": "be removed from the list"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "Passive: the managers run the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": {
+    "start": 15375,
+    "end": 15379,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15380,
+    "end": 15423,
+    "quote": "take responsibility for publishing this MOU"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 493,
+    "end": 500,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2A",
+    "c2B",
+    "c2C",
+    "c2D",
+    "c2E"
+   ],
+   "at": {
+    "start": 6138,
+    "end": 6155,
+    "quote": "sections 2A to 2E"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n16",
+   "norm": "n58",
+   "at": {
+    "start": 11865,
+    "end": 11918,
+    "quote": "Any breach under relevant data protection legislation"
+   },
+   "note": "'Breach' may mean a data breach rather than a failure of the duty to comply",
+   "found_by": "settling",
+   "disputed": "Reporting 'Any breach under relevant data protection legislation' concerns data breaches generally, not clearly failure of the compliance duty n16."
+  }
+ ]
+}

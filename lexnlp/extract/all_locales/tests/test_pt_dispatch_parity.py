@@ -19,7 +19,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from lexnlp.extract.all_locales import amounts, citations, durations, money, percents
-from lexnlp.extract.all_locales.languages import LANG_EN, LANG_PT
+from lexnlp.extract.all_locales.languages import LANG_EN, LANG_PT, UnsupportedLocaleError
 
 DISPATCHERS = {
     "money": (money, "get_money_annotations"),
@@ -54,17 +54,10 @@ def test_pt_locales_route_to_the_pt_routine(name: str, locale: str) -> None:
 
 
 @pytest.mark.parametrize("name", sorted(DISPATCHERS))
-def test_unregistered_locale_still_falls_back_to_english(name: str) -> None:
-    """Adding pt must not break the fallback path.
-
-    Branching the calling convention on the locale *string* rather than on the
-    routine actually selected is what broke ``fr``/``it``/``nl`` for dates.
-    """
+def test_unregistered_locale_raises(name: str) -> None:
     module, func_name = DISPATCHERS[name]
-    mock_en = MagicMock(return_value=iter([]))
-    with patch.dict(module.ROUTINE_BY_LOCALE, {LANG_EN.code: mock_en}):
+    with pytest.raises(UnsupportedLocaleError):
         list(getattr(module, func_name)("fr", "texte"))
-    mock_en.assert_called_once()
 
 
 @pytest.mark.parametrize("name", sorted(DISPATCHERS))

@@ -1,0 +1,2754 @@
+{
+ "format": "1.0",
+ "id": "uk-paper-board-pay-1977",
+ "language": "en",
+ "title": "Paper and board industry guaranteed pay agreements (Schedules to SI 1977/1158)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "collective agreement",
+ "split": "test",
+ "group": "paper-board-pay-1977",
+ "publisher": "The National Archives, legislation.gov.uk (Crown copyright)",
+ "page": "https://www.legislation.gov.uk/uksi/1977/1158/schedules/made",
+ "url": "https://www.legislation.gov.uk/uksi/1977/1158/schedules/made",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "acbf034e2ad4946cdfa68b0514ec9ce26ce97194ab268ad51dcc028de345165c",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "s1",
+   "label": "Schedule 1",
+   "heading": "THE COLLECTIVE AGREEMENTS",
+   "at": {
+    "start": 0,
+    "end": 499,
+    "quote": "SCHEDULE 1\n\nTHE COLLECTIVE AGREEMENTS\n\n1. The National Agreements for Process and General Workers in the Papermaking and Boardmaking Industry in the United Kingdom.\n\n2. The National Agreements covering Skilled Craftsmen on maintenance in the Papermaking and Boardmaking Industry in the United Kingdom (other than four-shift workers).\n\n3. The National Agreements covering Skilled Craftsmen on maintenance (who are four-shift workers) in the Papermaking and Boardmaking Industry in the United Kingdom."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.1",
+   "label": "Schedule 1.1",
+   "parent": "s1",
+   "at": {
+    "start": 39,
+    "end": 164,
+    "quote": "1. The National Agreements for Process and General Workers in the Papermaking and Boardmaking Industry in the United Kingdom."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.2",
+   "label": "Schedule 1.2",
+   "parent": "s1",
+   "at": {
+    "start": 166,
+    "end": 333,
+    "quote": "2. The National Agreements covering Skilled Craftsmen on maintenance in the Papermaking and Boardmaking Industry in the United Kingdom (other than four-shift workers)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.3",
+   "label": "Schedule 1.3",
+   "parent": "s1",
+   "at": {
+    "start": 335,
+    "end": 499,
+    "quote": "3. The National Agreements covering Skilled Craftsmen on maintenance (who are four-shift workers) in the Papermaking and Boardmaking Industry in the United Kingdom."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2",
+   "label": "Schedule 2",
+   "heading": "PARTIES TO THE COLLECTIVE AGREEMENTS",
+   "at": {
+    "start": 501,
+    "end": 1315,
+    "quote": "SCHEDULE 2\n\nPARTIES TO THE COLLECTIVE AGREEMENTS\n\nA. The Agreements relating to Process and General Workers\n\nRepresenting employers\n\n1. the British Paper and Board Industry Federation.\n\nRepresenting employees\n\n2. the Society of Graphical and Allied Trades, the Transport and General Workers' Union, the General and Municipal Workers' Union.\n\nB. The Agreements relating to Skilled Craftsmen\n\nRepresenting employers\n\n1. the British Paper and Board Industry Federation.\n\nRepresenting employees\n\n2. the Amalgamated Union of Engineering Workers (Engineering Section), the Electrical, Electronic, Telecommunications and Plumbing Union, the Transport and General Workers' Union (Power and Engineering Group), the Association of Patternmakers and Allied Craftsmen, the Union of Construction, Allied Trades and Technicians."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2A",
+   "label": "Schedule 2.A",
+   "heading": "The Agreements relating to Process and General Workers",
+   "parent": "s2",
+   "at": {
+    "start": 551,
+    "end": 841,
+    "quote": "A. The Agreements relating to Process and General Workers\n\nRepresenting employers\n\n1. the British Paper and Board Industry Federation.\n\nRepresenting employees\n\n2. the Society of Graphical and Allied Trades, the Transport and General Workers' Union, the General and Municipal Workers' Union."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2Ae",
+   "label": "Representing employers",
+   "heading": "Representing employers",
+   "parent": "s2A",
+   "at": {
+    "start": 610,
+    "end": 685,
+    "quote": "Representing employers\n\n1. the British Paper and Board Industry Federation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2A1",
+   "label": "Schedule 2.A.1",
+   "parent": "s2Ae",
+   "at": {
+    "start": 634,
+    "end": 685,
+    "quote": "1. the British Paper and Board Industry Federation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2Aw",
+   "label": "Representing employees",
+   "heading": "Representing employees",
+   "parent": "s2A",
+   "at": {
+    "start": 687,
+    "end": 841,
+    "quote": "Representing employees\n\n2. the Society of Graphical and Allied Trades, the Transport and General Workers' Union, the General and Municipal Workers' Union."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2A2",
+   "label": "Schedule 2.A.2",
+   "parent": "s2Aw",
+   "at": {
+    "start": 711,
+    "end": 841,
+    "quote": "2. the Society of Graphical and Allied Trades, the Transport and General Workers' Union, the General and Municipal Workers' Union."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2B",
+   "label": "Schedule 2.B",
+   "heading": "The Agreements relating to Skilled Craftsmen",
+   "parent": "s2",
+   "at": {
+    "start": 843,
+    "end": 1315,
+    "quote": "B. The Agreements relating to Skilled Craftsmen\n\nRepresenting employers\n\n1. the British Paper and Board Industry Federation.\n\nRepresenting employees\n\n2. the Amalgamated Union of Engineering Workers (Engineering Section), the Electrical, Electronic, Telecommunications and Plumbing Union, the Transport and General Workers' Union (Power and Engineering Group), the Association of Patternmakers and Allied Craftsmen, the Union of Construction, Allied Trades and Technicians."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2Be",
+   "label": "Representing employers",
+   "heading": "Representing employers",
+   "parent": "s2B",
+   "at": {
+    "start": 892,
+    "end": 967,
+    "quote": "Representing employers\n\n1. the British Paper and Board Industry Federation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2B1",
+   "label": "Schedule 2.B.1",
+   "parent": "s2Be",
+   "at": {
+    "start": 916,
+    "end": 967,
+    "quote": "1. the British Paper and Board Industry Federation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2Bw",
+   "label": "Representing employees",
+   "heading": "Representing employees",
+   "parent": "s2B",
+   "at": {
+    "start": 969,
+    "end": 1315,
+    "quote": "Representing employees\n\n2. the Amalgamated Union of Engineering Workers (Engineering Section), the Electrical, Electronic, Telecommunications and Plumbing Union, the Transport and General Workers' Union (Power and Engineering Group), the Association of Patternmakers and Allied Craftsmen, the Union of Construction, Allied Trades and Technicians."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2B2",
+   "label": "Schedule 2.B.2",
+   "parent": "s2Bw",
+   "at": {
+    "start": 993,
+    "end": 1315,
+    "quote": "2. the Amalgamated Union of Engineering Workers (Engineering Section), the Electrical, Electronic, Telecommunications and Plumbing Union, the Transport and General Workers' Union (Power and Engineering Group), the Association of Patternmakers and Allied Craftsmen, the Union of Construction, Allied Trades and Technicians."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3",
+   "label": "Schedule 3",
+   "heading": "MATERIAL PROVISIONS OF THE EXEMPTED AGREEMENTS",
+   "at": {
+    "start": 1317,
+    "end": 11620,
+    "quote": "SCHEDULE 3\n\nMATERIAL PROVISIONS OF THE EXEMPTED AGREEMENTS\n\nA. THE NATIONAL AGREEMENTS FOR PROCESS AND GENERAL WORKERS\n\nPROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING\n\nPurpose\n\n1. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings.\n\nScope\n\n2. This Agreement applies to all employees covered by the National Agreement who have been continuously employed by the Mill for not less than four weeks.\n\nNotice of Lay-off\n\n3. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill.\n\nBenefits\n\n4.—(a) Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n(b) To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota.\n\n(c) In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n(d) Payments made under this Agreement will be subject to the normal deductions.\n\nConditions\n\n5. The benefits provided under Clauses 3 and 4 above are subject to the following conditions:—\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company, the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 3 and 4 required through short-time working shall be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:—\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 11th December 1975 and the 5 per cent. addition payable under the National Agreement dated 14th December 1976 are additional to the maximum total sum mentioned above.\n\nIn relation to part time workers any make up under this Agreement shall be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40, e.g. if contracted to work 30 hours the limit will be 30 times the rate per three month period.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement.\n\nGeneral\n\n6. Any employee who considers he has not received a payment to which he is entitled under this Agreement should in the first instance raise the matter under the normal mill grievance procedure. However, if it is not satisfactorily resolved he may seek a mill conference under normal procedure.\n\nAn employee continues to have the right to present a complaint direct to an industrial tribunal.\n\nB. THE NATIONAL AGREEMENTS COVERING SKILLED CRAFTSMEN WHO ARE FOUR-SHIFT WORKERS AND THOSE OTHER THAN FOUR-SHIFT WORKERS(1)\n\nPROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING\n\nPurpose\n\n33. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings.\n\nScope\n\n34. These provisions apply to all permanent full-time workers covered by National Agreement who have been continuously employed by a mill for not less than four weeks.\n\nNotice of Lay-off\n\n35. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill.\n\nBenefits\n\n36. Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n37. To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question, in accordance with his shift rota.\n\n38. In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n39. Payments made under this Agreement will be subject to the normal deductions.\n\nConditions\n\n40. The benefits provided under Clauses 35 and 36 above are subject to the following conditions:\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay-off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 35 and 36 required through short-time working shall be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 16th January 1976 and the 5 per cent. addition payable under this Agreement are additional to the maximum total sum mentioned above.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement.\n\nGeneral\n\n41. Any employee who considers he has not received a payment to which he is entitled under this Agreement should raise the matter under the normal provisions for avoiding disputes. The employee may, however, in any case present a complaint to an industrial tribunal that his employer has failed to pay the whole or any part of any guaranteed remuneration to which the employee is entitled under this Agreement.\n\n(1) The material provisions of these agreements are identical."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3A",
+   "label": "Schedule 3.A",
+   "heading": "THE NATIONAL AGREEMENTS FOR PROCESS AND GENERAL WORKERS",
+   "parent": "s3",
+   "at": {
+    "start": 1377,
+    "end": 6582,
+    "quote": "A. THE NATIONAL AGREEMENTS FOR PROCESS AND GENERAL WORKERS\n\nPROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING\n\nPurpose\n\n1. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings.\n\nScope\n\n2. This Agreement applies to all employees covered by the National Agreement who have been continuously employed by the Mill for not less than four weeks.\n\nNotice of Lay-off\n\n3. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill.\n\nBenefits\n\n4.—(a) Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n(b) To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota.\n\n(c) In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n(d) Payments made under this Agreement will be subject to the normal deductions.\n\nConditions\n\n5. The benefits provided under Clauses 3 and 4 above are subject to the following conditions:—\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company, the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 3 and 4 required through short-time working shall be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:—\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 11th December 1975 and the 5 per cent. addition payable under the National Agreement dated 14th December 1976 are additional to the maximum total sum mentioned above.\n\nIn relation to part time workers any make up under this Agreement shall be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40, e.g. if contracted to work 30 hours the limit will be 30 times the rate per three month period.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement.\n\nGeneral\n\n6. Any employee who considers he has not received a payment to which he is entitled under this Agreement should in the first instance raise the matter under the normal mill grievance procedure. However, if it is not satisfactorily resolved he may seek a mill conference under normal procedure.\n\nAn employee continues to have the right to present a complaint direct to an industrial tribunal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Ap",
+   "label": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "heading": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "parent": "s3A",
+   "at": {
+    "start": 1437,
+    "end": 6582,
+    "quote": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING\n\nPurpose\n\n1. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings.\n\nScope\n\n2. This Agreement applies to all employees covered by the National Agreement who have been continuously employed by the Mill for not less than four weeks.\n\nNotice of Lay-off\n\n3. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill.\n\nBenefits\n\n4.—(a) Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n(b) To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota.\n\n(c) In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n(d) Payments made under this Agreement will be subject to the normal deductions.\n\nConditions\n\n5. The benefits provided under Clauses 3 and 4 above are subject to the following conditions:—\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company, the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 3 and 4 required through short-time working shall be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:—\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 11th December 1975 and the 5 per cent. addition payable under the National Agreement dated 14th December 1976 are additional to the maximum total sum mentioned above.\n\nIn relation to part time workers any make up under this Agreement shall be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40, e.g. if contracted to work 30 hours the limit will be 30 times the rate per three month period.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement.\n\nGeneral\n\n6. Any employee who considers he has not received a payment to which he is entitled under this Agreement should in the first instance raise the matter under the normal mill grievance procedure. However, if it is not satisfactorily resolved he may seek a mill conference under normal procedure.\n\nAn employee continues to have the right to present a complaint direct to an industrial tribunal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3At0",
+   "label": "Purpose",
+   "heading": "Purpose",
+   "parent": "s3Ap",
+   "at": {
+    "start": 1488,
+    "end": 1792,
+    "quote": "Purpose\n\n1. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "s3At0",
+   "at": {
+    "start": 1497,
+    "end": 1792,
+    "quote": "1. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3At1",
+   "label": "Scope",
+   "heading": "Scope",
+   "parent": "s3Ap",
+   "at": {
+    "start": 1794,
+    "end": 1955,
+    "quote": "Scope\n\n2. This Agreement applies to all employees covered by the National Agreement who have been continuously employed by the Mill for not less than four weeks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "s3At1",
+   "at": {
+    "start": 1801,
+    "end": 1955,
+    "quote": "2. This Agreement applies to all employees covered by the National Agreement who have been continuously employed by the Mill for not less than four weeks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3At2",
+   "label": "Notice of Lay-off",
+   "heading": "Notice of Lay-off",
+   "parent": "s3Ap",
+   "at": {
+    "start": 1957,
+    "end": 2424,
+    "quote": "Notice of Lay-off\n\n3. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "s3At2",
+   "at": {
+    "start": 1976,
+    "end": 2424,
+    "quote": "3. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3At3",
+   "label": "Benefits",
+   "heading": "Benefits",
+   "parent": "s3Ap",
+   "at": {
+    "start": 2426,
+    "end": 3237,
+    "quote": "Benefits\n\n4.—(a) Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n(b) To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota.\n\n(c) In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n(d) Payments made under this Agreement will be subject to the normal deductions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "s3At3",
+   "at": {
+    "start": 2436,
+    "end": 3237,
+    "quote": "4.—(a) Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n(b) To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota.\n\n(c) In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n(d) Payments made under this Agreement will be subject to the normal deductions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 2439,
+    "end": 2594,
+    "quote": "(a) Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 2596,
+    "end": 2940,
+    "quote": "(b) To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4c",
+   "label": "4(c)",
+   "parent": "c4",
+   "at": {
+    "start": 2942,
+    "end": 3155,
+    "quote": "(c) In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4d",
+   "label": "4(d)",
+   "parent": "c4",
+   "at": {
+    "start": 3157,
+    "end": 3237,
+    "quote": "(d) Payments made under this Agreement will be subject to the normal deductions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3At4",
+   "label": "Conditions",
+   "heading": "Conditions",
+   "parent": "s3Ap",
+   "at": {
+    "start": 3239,
+    "end": 6180,
+    "quote": "Conditions\n\n5. The benefits provided under Clauses 3 and 4 above are subject to the following conditions:—\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company, the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 3 and 4 required through short-time working shall be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:—\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 11th December 1975 and the 5 per cent. addition payable under the National Agreement dated 14th December 1976 are additional to the maximum total sum mentioned above.\n\nIn relation to part time workers any make up under this Agreement shall be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40, e.g. if contracted to work 30 hours the limit will be 30 times the rate per three month period.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "s3At4",
+   "at": {
+    "start": 3251,
+    "end": 6180,
+    "quote": "5. The benefits provided under Clauses 3 and 4 above are subject to the following conditions:—\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company, the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 3 and 4 required through short-time working shall be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:—\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 11th December 1975 and the 5 per cent. addition payable under the National Agreement dated 14th December 1976 are additional to the maximum total sum mentioned above.\n\nIn relation to part time workers any make up under this Agreement shall be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40, e.g. if contracted to work 30 hours the limit will be 30 times the rate per three month period.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 3347,
+    "end": 3679,
+    "quote": "(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 3681,
+    "end": 4063,
+    "quote": "(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company, the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5c",
+   "label": "5(c)",
+   "parent": "c5",
+   "at": {
+    "start": 4065,
+    "end": 4811,
+    "quote": "(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5d",
+   "label": "5(d)",
+   "parent": "c5",
+   "at": {
+    "start": 4813,
+    "end": 5040,
+    "quote": "(d) In those situations where it becomes necessary to lay off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5e",
+   "label": "5(e)",
+   "parent": "c5",
+   "at": {
+    "start": 5042,
+    "end": 5882,
+    "quote": "(e) Any make-up under Clauses 3 and 4 required through short-time working shall be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:—\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 11th December 1975 and the 5 per cent. addition payable under the National Agreement dated 14th December 1976 are additional to the maximum total sum mentioned above.\n\nIn relation to part time workers any make up under this Agreement shall be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40, e.g. if contracted to work 30 hours the limit will be 30 times the rate per three month period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5f",
+   "label": "5(f)",
+   "parent": "c5",
+   "at": {
+    "start": 5884,
+    "end": 5990,
+    "quote": "(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5g",
+   "label": "5(g)",
+   "parent": "c5",
+   "at": {
+    "start": 5992,
+    "end": 6180,
+    "quote": "(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3At5",
+   "label": "General",
+   "heading": "General",
+   "parent": "s3Ap",
+   "at": {
+    "start": 6182,
+    "end": 6582,
+    "quote": "General\n\n6. Any employee who considers he has not received a payment to which he is entitled under this Agreement should in the first instance raise the matter under the normal mill grievance procedure. However, if it is not satisfactorily resolved he may seek a mill conference under normal procedure.\n\nAn employee continues to have the right to present a complaint direct to an industrial tribunal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "s3At5",
+   "at": {
+    "start": 6191,
+    "end": 6582,
+    "quote": "6. Any employee who considers he has not received a payment to which he is entitled under this Agreement should in the first instance raise the matter under the normal mill grievance procedure. However, if it is not satisfactorily resolved he may seek a mill conference under normal procedure.\n\nAn employee continues to have the right to present a complaint direct to an industrial tribunal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3B",
+   "label": "Schedule 3.B",
+   "heading": "THE NATIONAL AGREEMENTS COVERING SKILLED CRAFTSMEN WHO ARE FOUR-SHIFT WORKERS AND THOSE OTHER THAN FOUR-SHIFT WORKERS",
+   "parent": "s3",
+   "at": {
+    "start": 6584,
+    "end": 11620,
+    "quote": "B. THE NATIONAL AGREEMENTS COVERING SKILLED CRAFTSMEN WHO ARE FOUR-SHIFT WORKERS AND THOSE OTHER THAN FOUR-SHIFT WORKERS(1)\n\nPROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING\n\nPurpose\n\n33. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings.\n\nScope\n\n34. These provisions apply to all permanent full-time workers covered by National Agreement who have been continuously employed by a mill for not less than four weeks.\n\nNotice of Lay-off\n\n35. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill.\n\nBenefits\n\n36. Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n37. To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question, in accordance with his shift rota.\n\n38. In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n39. Payments made under this Agreement will be subject to the normal deductions.\n\nConditions\n\n40. The benefits provided under Clauses 35 and 36 above are subject to the following conditions:\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay-off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 35 and 36 required through short-time working shall be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 16th January 1976 and the 5 per cent. addition payable under this Agreement are additional to the maximum total sum mentioned above.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement.\n\nGeneral\n\n41. Any employee who considers he has not received a payment to which he is entitled under this Agreement should raise the matter under the normal provisions for avoiding disputes. The employee may, however, in any case present a complaint to an industrial tribunal that his employer has failed to pay the whole or any part of any guaranteed remuneration to which the employee is entitled under this Agreement.\n\n(1) The material provisions of these agreements are identical."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bp",
+   "label": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "heading": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "parent": "s3B",
+   "at": {
+    "start": 6709,
+    "end": 11620,
+    "quote": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING\n\nPurpose\n\n33. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings.\n\nScope\n\n34. These provisions apply to all permanent full-time workers covered by National Agreement who have been continuously employed by a mill for not less than four weeks.\n\nNotice of Lay-off\n\n35. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill.\n\nBenefits\n\n36. Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n37. To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question, in accordance with his shift rota.\n\n38. In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n39. Payments made under this Agreement will be subject to the normal deductions.\n\nConditions\n\n40. The benefits provided under Clauses 35 and 36 above are subject to the following conditions:\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay-off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 35 and 36 required through short-time working shall be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 16th January 1976 and the 5 per cent. addition payable under this Agreement are additional to the maximum total sum mentioned above.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement.\n\nGeneral\n\n41. Any employee who considers he has not received a payment to which he is entitled under this Agreement should raise the matter under the normal provisions for avoiding disputes. The employee may, however, in any case present a complaint to an industrial tribunal that his employer has failed to pay the whole or any part of any guaranteed remuneration to which the employee is entitled under this Agreement.\n\n(1) The material provisions of these agreements are identical."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bt0",
+   "label": "Purpose",
+   "heading": "Purpose",
+   "parent": "s3Bp",
+   "at": {
+    "start": 6760,
+    "end": 7065,
+    "quote": "Purpose\n\n33. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c33",
+   "label": "33",
+   "parent": "s3Bt0",
+   "at": {
+    "start": 6769,
+    "end": 7065,
+    "quote": "33. It is a policy of the Industry to maintain to the best of its ability stable employment for all its employees and in circumstances where it is not possible to avoid short-time working due to shortage of orders, to provide a measure of protection against a sudden substantial drop in earnings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bt1",
+   "label": "Scope",
+   "heading": "Scope",
+   "parent": "s3Bp",
+   "at": {
+    "start": 7067,
+    "end": 7241,
+    "quote": "Scope\n\n34. These provisions apply to all permanent full-time workers covered by National Agreement who have been continuously employed by a mill for not less than four weeks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c34",
+   "label": "34",
+   "parent": "s3Bt1",
+   "at": {
+    "start": 7074,
+    "end": 7241,
+    "quote": "34. These provisions apply to all permanent full-time workers covered by National Agreement who have been continuously employed by a mill for not less than four weeks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bt2",
+   "label": "Notice of Lay-off",
+   "heading": "Notice of Lay-off",
+   "parent": "s3Bp",
+   "at": {
+    "start": 7243,
+    "end": 7711,
+    "quote": "Notice of Lay-off\n\n35. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c35",
+   "label": "35",
+   "parent": "s3Bt2",
+   "at": {
+    "start": 7262,
+    "end": 7711,
+    "quote": "35. If circumstances arise where it is not possible to avoid short-time working, employees will be given at least one week's warning where they are likely to be “stood off” for more than one shift in any pay week. Warning under this Clause shall be by notice on the Mill Notice Board. It shall specify the time for which it is to remain in force. It may be given in respect of the whole Mill or in respect of a department or departments of the Mill."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bt3",
+   "label": "Benefits",
+   "heading": "Benefits",
+   "parent": "s3Bp",
+   "at": {
+    "start": 7713,
+    "end": 8522,
+    "quote": "Benefits\n\n36. Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off.\n\n37. To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question, in accordance with his shift rota.\n\n38. In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based.\n\n39. Payments made under this Agreement will be subject to the normal deductions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c36",
+   "label": "36",
+   "parent": "s3Bt3",
+   "at": {
+    "start": 7723,
+    "end": 7878,
+    "quote": "36. Subject to the conditions set out in this Agreement employees shall be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c37",
+   "label": "37",
+   "parent": "s3Bt3",
+   "at": {
+    "start": 7880,
+    "end": 8225,
+    "quote": "37. To arrive at the payment due for any shift or day (or part shift or part day) of lay-off the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question, in accordance with his shift rota."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c38",
+   "label": "38",
+   "parent": "s3Bt3",
+   "at": {
+    "start": 8227,
+    "end": 8440,
+    "quote": "38. In the case of the employees on an upstanding wage an hourly rate will, for the purpose of this Agreement, be calculated by dividing the weekly upstanding wage by the number of paid hours on which it is based."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c39",
+   "label": "39",
+   "parent": "s3Bt3",
+   "at": {
+    "start": 8442,
+    "end": 8522,
+    "quote": "39. Payments made under this Agreement will be subject to the normal deductions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bt4",
+   "label": "Conditions",
+   "heading": "Conditions",
+   "parent": "s3Bp",
+   "at": {
+    "start": 8524,
+    "end": 11135,
+    "quote": "Conditions\n\n40. The benefits provided under Clauses 35 and 36 above are subject to the following conditions:\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay-off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 35 and 36 required through short-time working shall be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 16th January 1976 and the 5 per cent. addition payable under this Agreement are additional to the maximum total sum mentioned above.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40",
+   "label": "40",
+   "parent": "s3Bt4",
+   "at": {
+    "start": 8536,
+    "end": 11135,
+    "quote": "40. The benefits provided under Clauses 35 and 36 above are subject to the following conditions:\n\n(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment.\n\n(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production.\n\n(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate.\n\n(d) In those situations where it becomes necessary to lay-off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off.\n\n(e) Any make-up under Clauses 35 and 36 required through short-time working shall be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 16th January 1976 and the 5 per cent. addition payable under this Agreement are additional to the maximum total sum mentioned above.\n\n(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement.\n\n(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40a",
+   "label": "40(a)",
+   "parent": "c40",
+   "at": {
+    "start": 8634,
+    "end": 8966,
+    "quote": "(a) That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available. Such alternative work may be required to be performed in any department or in connection with any process within the establishment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40b",
+   "label": "40(b)",
+   "parent": "c40",
+   "at": {
+    "start": 8968,
+    "end": 9349,
+    "quote": "(b) In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company the guarantee shall be automatically suspended in respect of workpeople affected. This will include workpeople laid off although they may not be participating in the industrial action causing the dislocation of production."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40c",
+   "label": "40(c)",
+   "parent": "c40",
+   "at": {
+    "start": 9351,
+    "end": 10093,
+    "quote": "(c) In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company, every effort would be made to maintain continuity of production and the guarantee. In this regard the Unions will use every endeavour to ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing. If, however, continuing production was impractical then the guarantee would operate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40d",
+   "label": "40(d)",
+   "parent": "c40",
+   "at": {
+    "start": 10095,
+    "end": 10322,
+    "quote": "(d) In those situations where it becomes necessary to lay-off only certain sections of a mill, the benefits under this Agreement will apply on condition that normal working continues in those sections unaffected by the lay-off."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40e",
+   "label": "40(e)",
+   "parent": "c40",
+   "at": {
+    "start": 10324,
+    "end": 10837,
+    "quote": "(e) Any make-up under Clauses 35 and 36 required through short-time working shall be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period as follows:\n\n1st February — 30th April\n\n1st May — 31st July\n\n1st August — 31st October\n\n1st November — 31st January\n\nThe £6 supplement payable under the National Agreement dated 16th January 1976 and the 5 per cent. addition payable under this Agreement are additional to the maximum total sum mentioned above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40f",
+   "label": "40(f)",
+   "parent": "c40",
+   "at": {
+    "start": 10839,
+    "end": 10945,
+    "quote": "(f) Holidays, rest days and days of absence through sickness do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c40g",
+   "label": "40(g)",
+   "parent": "c40",
+   "at": {
+    "start": 10947,
+    "end": 11135,
+    "quote": "(g) Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave, the shifts or days in question do not rank for benefit under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3Bt5",
+   "label": "General",
+   "heading": "General",
+   "parent": "s3Bp",
+   "at": {
+    "start": 11137,
+    "end": 11620,
+    "quote": "General\n\n41. Any employee who considers he has not received a payment to which he is entitled under this Agreement should raise the matter under the normal provisions for avoiding disputes. The employee may, however, in any case present a complaint to an industrial tribunal that his employer has failed to pay the whole or any part of any guaranteed remuneration to which the employee is entitled under this Agreement.\n\n(1) The material provisions of these agreements are identical."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c41",
+   "label": "41",
+   "parent": "s3Bt5",
+   "at": {
+    "start": 11146,
+    "end": 11620,
+    "quote": "41. Any employee who considers he has not received a payment to which he is entitled under this Agreement should raise the matter under the normal provisions for avoiding disputes. The employee may, however, in any case present a complaint to an industrial tribunal that his employer has failed to pay the whole or any part of any guaranteed remuneration to which the employee is entitled under this Agreement.\n\n(1) The material provisions of these agreements are identical."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pBF",
+   "name": "British Paper and Board Industry Federation",
+   "kind": "company",
+   "at": {
+    "start": 641,
+    "end": 684,
+    "quote": "British Paper and Board Industry Federation"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 641,
+     "end": 684,
+     "quote": "British Paper and Board Industry Federation"
+    },
+    {
+     "start": 923,
+     "end": 966,
+     "quote": "British Paper and Board Industry Federation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pSG",
+   "name": "Society of Graphical and Allied Trades",
+   "kind": "company",
+   "at": {
+    "start": 718,
+    "end": 756,
+    "quote": "Society of Graphical and Allied Trades"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 718,
+     "end": 756,
+     "quote": "Society of Graphical and Allied Trades"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pTG",
+   "name": "Transport and General Workers' Union",
+   "kind": "company",
+   "at": {
+    "start": 762,
+    "end": 798,
+    "quote": "Transport and General Workers' Union"
+   },
+   "not_in": [
+    "Transport and General Workers' Union (Power and Engineering Group)"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 762,
+     "end": 798,
+     "quote": "Transport and General Workers' Union"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pGM",
+   "name": "General and Municipal Workers' Union",
+   "kind": "company",
+   "at": {
+    "start": 804,
+    "end": 840,
+    "quote": "General and Municipal Workers' Union"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 804,
+     "end": 840,
+     "quote": "General and Municipal Workers' Union"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pAE",
+   "name": "Amalgamated Union of Engineering Workers (Engineering Section)",
+   "kind": "company",
+   "at": {
+    "start": 1000,
+    "end": 1062,
+    "quote": "Amalgamated Union of Engineering Workers (Engineering Section)"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1000,
+     "end": 1062,
+     "quote": "Amalgamated Union of Engineering Workers (Engineering Section)"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pEE",
+   "name": "Electrical, Electronic, Telecommunications and Plumbing Union",
+   "kind": "company",
+   "at": {
+    "start": 1068,
+    "end": 1129,
+    "quote": "Electrical, Electronic, Telecommunications and Plumbing Union"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1068,
+     "end": 1129,
+     "quote": "Electrical, Electronic, Telecommunications and Plumbing Union"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pTP",
+   "name": "Transport and General Workers' Union (Power and Engineering Group)",
+   "kind": "company",
+   "at": {
+    "start": 1135,
+    "end": 1201,
+    "quote": "Transport and General Workers' Union (Power and Engineering Group)"
+   },
+   "note": "A section of the Transport and General Workers' Union, kept apart because it is itself listed as the party to the craftsmen's agreements.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1135,
+     "end": 1201,
+     "quote": "Transport and General Workers' Union (Power and Engineering Group)"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "pAP",
+   "name": "Association of Patternmakers and Allied Craftsmen",
+   "kind": "company",
+   "at": {
+    "start": 1207,
+    "end": 1256,
+    "quote": "Association of Patternmakers and Allied Craftsmen"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1207,
+     "end": 1256,
+     "quote": "Association of Patternmakers and Allied Craftsmen"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pUC",
+   "name": "Union of Construction, Allied Trades and Technicians",
+   "kind": "company",
+   "at": {
+    "start": 1262,
+    "end": 1314,
+    "quote": "Union of Construction, Allied Trades and Technicians"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1262,
+     "end": 1314,
+     "quote": "Union of Construction, Allied Trades and Technicians"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pEM",
+   "name": "employees",
+   "kind": "class",
+   "aliases": [
+    "employee",
+    "workpeople"
+   ],
+   "not_in": [
+    "Representing employees"
+   ],
+   "at": {
+    "start": 1600,
+    "end": 1609,
+    "quote": "employees"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1600,
+     "end": 1609,
+     "quote": "employees"
+    },
+    {
+     "start": 1834,
+     "end": 1843,
+     "quote": "employees"
+    },
+    {
+     "start": 2056,
+     "end": 2065,
+     "quote": "employees"
+    },
+    {
+     "start": 2495,
+     "end": 2504,
+     "quote": "employees"
+    },
+    {
+     "start": 2766,
+     "end": 2774,
+     "quote": "employee"
+    },
+    {
+     "start": 2965,
+     "end": 2974,
+     "quote": "employees"
+    },
+    {
+     "start": 3360,
+     "end": 3369,
+     "quote": "employees"
+    },
+    {
+     "start": 3902,
+     "end": 3912,
+     "quote": "workpeople"
+    },
+    {
+     "start": 3941,
+     "end": 3951,
+     "quote": "workpeople"
+    },
+    {
+     "start": 5205,
+     "end": 5213,
+     "quote": "employee"
+    },
+    {
+     "start": 6005,
+     "end": 6013,
+     "quote": "employee"
+    },
+    {
+     "start": 6198,
+     "end": 6206,
+     "quote": "employee"
+    },
+    {
+     "start": 6489,
+     "end": 6497,
+     "quote": "employee"
+    },
+    {
+     "start": 6873,
+     "end": 6882,
+     "quote": "employees"
+    },
+    {
+     "start": 7343,
+     "end": 7352,
+     "quote": "employees"
+    },
+    {
+     "start": 7779,
+     "end": 7788,
+     "quote": "employees"
+    },
+    {
+     "start": 8050,
+     "end": 8058,
+     "quote": "employee"
+    },
+    {
+     "start": 8250,
+     "end": 8259,
+     "quote": "employees"
+    },
+    {
+     "start": 8647,
+     "end": 8656,
+     "quote": "employees"
+    },
+    {
+     "start": 9188,
+     "end": 9198,
+     "quote": "workpeople"
+    },
+    {
+     "start": 9227,
+     "end": 9237,
+     "quote": "workpeople"
+    },
+    {
+     "start": 10467,
+     "end": 10475,
+     "quote": "employee"
+    },
+    {
+     "start": 10960,
+     "end": 10968,
+     "quote": "employee"
+    },
+    {
+     "start": 11154,
+     "end": 11162,
+     "quote": "employee"
+    },
+    {
+     "start": 11331,
+     "end": 11339,
+     "quote": "employee"
+    },
+    {
+     "start": 11514,
+     "end": 11522,
+     "quote": "employee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pMI",
+   "name": "Mill",
+   "kind": "class",
+   "aliases": [
+    "Management",
+    "Company",
+    "employer"
+   ],
+   "not_in": [
+    "Mill Notice Board"
+   ],
+   "at": {
+    "start": 1921,
+    "end": 1925,
+    "quote": "Mill"
+   },
+   "note": "The employing mill, also called the Company and Management. Lower-case 'mill' and 'company' are left out because they are used generally.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1921,
+     "end": 1925,
+     "quote": "Mill"
+    },
+    {
+     "start": 2362,
+     "end": 2366,
+     "quote": "Mill"
+    },
+    {
+     "start": 2419,
+     "end": 2423,
+     "quote": "Mill"
+    },
+    {
+     "start": 3496,
+     "end": 3506,
+     "quote": "Management"
+    },
+    {
+     "start": 4390,
+     "end": 4397,
+     "quote": "Company"
+    },
+    {
+     "start": 4587,
+     "end": 4597,
+     "quote": "Management"
+    },
+    {
+     "start": 7649,
+     "end": 7653,
+     "quote": "Mill"
+    },
+    {
+     "start": 7706,
+     "end": 7710,
+     "quote": "Mill"
+    },
+    {
+     "start": 8783,
+     "end": 8793,
+     "quote": "Management"
+    },
+    {
+     "start": 9676,
+     "end": 9683,
+     "quote": "Company"
+    },
+    {
+     "start": 9873,
+     "end": 9883,
+     "quote": "Management"
+    },
+    {
+     "start": 11421,
+     "end": 11429,
+     "quote": "employer"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [],
+ "conditions": [
+  {
+   "id": "xA1",
+   "kind": "condition",
+   "at": {
+    "start": 1979,
+    "end": 2054,
+    "quote": "If circumstances arise where it is not possible to avoid short-time working"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xA2",
+   "kind": "condition",
+   "at": {
+    "start": 2108,
+    "end": 2187,
+    "quote": "where they are likely to be “stood off” for more than one shift in any pay week"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xA8",
+   "kind": "condition",
+   "at": {
+    "start": 2443,
+    "end": 2494,
+    "quote": "Subject to the conditions set out in this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "xA3",
+   "kind": "condition",
+   "at": {
+    "start": 3351,
+    "end": 3546,
+    "quote": "That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xA9",
+   "kind": "exception",
+   "at": {
+    "start": 3685,
+    "end": 3839,
+    "quote": "In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company"
+   },
+   "note": "The guarantee is suspended when this happens.",
+   "found_by": "b"
+  },
+  {
+   "id": "xA5",
+   "kind": "condition",
+   "at": {
+    "start": 4069,
+    "end": 4397,
+    "quote": "In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xA10",
+   "kind": "condition",
+   "at": {
+    "start": 4817,
+    "end": 4906,
+    "quote": "In those situations where it becomes necessary to lay off only certain sections of a mill"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "xA4",
+   "kind": "condition",
+   "at": {
+    "start": 4953,
+    "end": 5039,
+    "quote": "on condition that normal working continues in those sections unaffected by the lay-off"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xA6",
+   "kind": "condition",
+   "at": {
+    "start": 5996,
+    "end": 6102,
+    "quote": "Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xA11",
+   "kind": "condition",
+   "at": {
+    "start": 6207,
+    "end": 6295,
+    "quote": "who considers he has not received a payment to which he is entitled under this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "xA7",
+   "kind": "condition",
+   "at": {
+    "start": 6394,
+    "end": 6430,
+    "quote": "if it is not satisfactorily resolved"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB1",
+   "kind": "condition",
+   "at": {
+    "start": 7266,
+    "end": 7341,
+    "quote": "If circumstances arise where it is not possible to avoid short-time working"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB2",
+   "kind": "condition",
+   "at": {
+    "start": 7395,
+    "end": 7474,
+    "quote": "where they are likely to be “stood off” for more than one shift in any pay week"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB8",
+   "kind": "condition",
+   "at": {
+    "start": 7727,
+    "end": 7778,
+    "quote": "Subject to the conditions set out in this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "xB3",
+   "kind": "condition",
+   "at": {
+    "start": 8638,
+    "end": 8833,
+    "quote": "That the employees are capable of, available for, and willing to perform satisfactorily, either their usual work or alternative work required by Management where their usual work is not available"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB9",
+   "kind": "exception",
+   "at": {
+    "start": 8972,
+    "end": 9126,
+    "quote": "In the event of a dislocation of production or distribution as a result of industrial action, official or unofficial, in the company or associated company"
+   },
+   "note": "The guarantee is suspended when this happens.",
+   "found_by": "b"
+  },
+  {
+   "id": "xB5",
+   "kind": "condition",
+   "at": {
+    "start": 9355,
+    "end": 9683,
+    "quote": "In the event of dislocation of production or distribution occasioned through industrial action by workers outside the company or associated company and affecting supplies of raw material, fuel or power, despatch/deliveries of goods from or to the establishment, or caused through circumstances outside the control of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB10",
+   "kind": "condition",
+   "at": {
+    "start": 10099,
+    "end": 10188,
+    "quote": "In those situations where it becomes necessary to lay-off only certain sections of a mill"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "xB4",
+   "kind": "condition",
+   "at": {
+    "start": 10235,
+    "end": 10321,
+    "quote": "on condition that normal working continues in those sections unaffected by the lay-off"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB6",
+   "kind": "condition",
+   "at": {
+    "start": 10951,
+    "end": 11057,
+    "quote": "Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "xB11",
+   "kind": "condition",
+   "at": {
+    "start": 11163,
+    "end": 11251,
+    "quote": "who considers he has not received a payment to which he is entitled under this Agreement"
+   },
+   "found_by": "b"
+  }
+ ],
+ "times": [
+  {
+   "id": "tA1",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "period",
+   "at": {
+    "start": 1944,
+    "end": 1954,
+    "quote": "four weeks"
+   },
+   "note": "A minimum: not less than.",
+   "found_by": "ab"
+  },
+  {
+   "id": "tA2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 2089,
+    "end": 2097,
+    "quote": "one week"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tA3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 5246,
+    "end": 5257,
+    "quote": "three month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd0a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5279,
+    "end": 5291,
+    "quote": "1st February"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd0b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5294,
+    "end": 5304,
+    "quote": "30th April"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd1a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5306,
+    "end": 5313,
+    "quote": "1st May"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd1b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5316,
+    "end": 5325,
+    "quote": "31st July"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd2a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5327,
+    "end": 5337,
+    "quote": "1st August"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd2b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5340,
+    "end": 5352,
+    "quote": "31st October"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd3a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5354,
+    "end": 5366,
+    "quote": "1st November"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tAd3b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 5369,
+    "end": 5381,
+    "quote": "31st January"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tA9",
+   "kind": "date",
+   "value": "1975-12-11",
+   "role": "other",
+   "at": {
+    "start": 5444,
+    "end": 5462,
+    "quote": "11th December 1975"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tA10",
+   "kind": "date",
+   "value": "1976-12-14",
+   "role": "other",
+   "at": {
+    "start": 5535,
+    "end": 5553,
+    "quote": "14th December 1976"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tA11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 5814,
+    "end": 5822,
+    "quote": "30 hours"
+   },
+   "note": "Contracted working hours in an example.",
+   "found_by": "ab"
+  },
+  {
+   "id": "tA12",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 5863,
+    "end": 5874,
+    "quote": "three month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tB1",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "period",
+   "at": {
+    "start": 7230,
+    "end": 7240,
+    "quote": "four weeks"
+   },
+   "note": "A minimum: not less than.",
+   "found_by": "ab"
+  },
+  {
+   "id": "tB2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 7376,
+    "end": 7384,
+    "quote": "one week"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tB3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 10508,
+    "end": 10519,
+    "quote": "three month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd0a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10540,
+    "end": 10552,
+    "quote": "1st February"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd0b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10555,
+    "end": 10565,
+    "quote": "30th April"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd1a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10567,
+    "end": 10574,
+    "quote": "1st May"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd1b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10577,
+    "end": 10586,
+    "quote": "31st July"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd2a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10588,
+    "end": 10598,
+    "quote": "1st August"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd2b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10601,
+    "end": 10613,
+    "quote": "31st October"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd3a",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10615,
+    "end": 10627,
+    "quote": "1st November"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tBd3b",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 10630,
+    "end": 10642,
+    "quote": "31st January"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "tB9",
+   "kind": "date",
+   "value": "1976-01-16",
+   "role": "other",
+   "at": {
+    "start": 10705,
+    "end": 10722,
+    "quote": "16th January 1976"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "lA1",
+   "relation": "at_least_before",
+   "times": [
+    "tA2"
+   ],
+   "at": {
+    "start": 2080,
+    "end": 2107,
+    "quote": "at least one week's warning"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "lB1",
+   "relation": "at_least_before",
+   "times": [
+    "tB2"
+   ],
+   "at": {
+    "start": 7367,
+    "end": 7394,
+    "quote": "at least one week's warning"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "aA1",
+   "kind": "percent",
+   "value": "100",
+   "per": "shift or day",
+   "role": "lay-off pay",
+   "base": {
+    "start": 2545,
+    "end": 2560,
+    "quote": "mill basic rate"
+   },
+   "at": {
+    "start": 2522,
+    "end": 2534,
+    "quote": "100 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aA2",
+   "kind": "formula",
+   "role": "lay-off pay",
+   "at": {
+    "start": 2689,
+    "end": 2939,
+    "quote": "the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question in accordance with his shift rota"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aA3",
+   "kind": "formula",
+   "role": "hourly rate",
+   "at": {
+    "start": 3070,
+    "end": 3154,
+    "quote": "dividing the weekly upstanding wage by the number of paid hours on which it is based"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aA4",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": {
+    "start": 5160,
+    "end": 5233,
+    "quote": "maximum total sum of 40 times the individual employee's hourly basic rate"
+   },
+   "note": "A multiple of a rate, so no single number.",
+   "found_by": "ab"
+  },
+  {
+   "id": "aA5",
+   "kind": "fixed",
+   "value": "6",
+   "currency": "GBP",
+   "role": "supplement",
+   "at": {
+    "start": 5387,
+    "end": 5389,
+    "quote": "£6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aA6",
+   "kind": "percent",
+   "value": "5",
+   "role": "addition",
+   "at": {
+    "start": 5471,
+    "end": 5481,
+    "quote": "5 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aA7",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": {
+    "start": 5700,
+    "end": 5785,
+    "quote": "maximum total sum calculated pro rata contractual hours of the part time worker to 40"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aA8",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": {
+    "start": 5841,
+    "end": 5881,
+    "quote": "30 times the rate per three month period"
+   },
+   "note": "A worked example of the pro rata cap.",
+   "found_by": "a"
+  },
+  {
+   "id": "aB1",
+   "kind": "percent",
+   "value": "100",
+   "per": "shift or day",
+   "role": "lay-off pay",
+   "base": {
+    "start": 7829,
+    "end": 7844,
+    "quote": "mill basic rate"
+   },
+   "at": {
+    "start": 7806,
+    "end": 7818,
+    "quote": "100 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aB2",
+   "kind": "formula",
+   "role": "lay-off pay",
+   "at": {
+    "start": 7973,
+    "end": 8224,
+    "quote": "the above percentage is applied to the plain-time hourly rate of wage of the employee concerned and multiplied by the number of contractual hours he would normally have worked on the shift (or part shift) in question, in accordance with his shift rota"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aB3",
+   "kind": "formula",
+   "role": "hourly rate",
+   "at": {
+    "start": 8355,
+    "end": 8439,
+    "quote": "dividing the weekly upstanding wage by the number of paid hours on which it is based"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aB4",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": {
+    "start": 10422,
+    "end": 10495,
+    "quote": "maximum total sum of 40 times the individual employee's hourly basic rate"
+   },
+   "note": "A multiple of a rate, so no single number.",
+   "found_by": "ab"
+  },
+  {
+   "id": "aB5",
+   "kind": "fixed",
+   "value": "6",
+   "currency": "GBP",
+   "role": "supplement",
+   "at": {
+    "start": 10648,
+    "end": 10650,
+    "quote": "£6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aB6",
+   "kind": "percent",
+   "value": "5",
+   "role": "addition",
+   "at": {
+    "start": 10731,
+    "end": 10741,
+    "quote": "5 per cent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "nA1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2066,
+    "end": 2070,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2071,
+    "end": 2107,
+    "quote": "be given at least one week's warning"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA1",
+    "xA2",
+    "xA3",
+    "xA10",
+    "xA4"
+   ],
+   "deadlines": [
+    "lA1"
+   ],
+   "note": "The conditions clause says it governs this clause as well as the pay clause.",
+   "found_by": "ab"
+  },
+  {
+   "id": "nA2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2215,
+    "end": 2220,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2221,
+    "end": 2258,
+    "quote": "be by notice on the Mill Notice Board"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2263,
+    "end": 2268,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2269,
+    "end": 2320,
+    "quote": "specify the time for which it is to remain in force"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA4",
+   "type": "right",
+   "trigger": {
+    "start": 2325,
+    "end": 2328,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2329,
+    "end": 2423,
+    "quote": "be given in respect of the whole Mill or in respect of a department or departments of the Mill"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2505,
+    "end": 2510,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2511,
+    "end": 2593,
+    "quote": "be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA8",
+    "xA3",
+    "xA9",
+    "xA10",
+    "xA4"
+   ],
+   "amounts": [
+    "aA1",
+    "aA2",
+    "aA3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA6",
+   "type": "right",
+   "trigger": {
+    "start": 3570,
+    "end": 3573,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3574,
+    "end": 3678,
+    "quote": "be required to be performed in any department or in connection with any process within the establishment"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4412,
+    "end": 4417,
+    "quote": "would"
+   },
+   "action": {
+    "start": 4418,
+    "end": 4480,
+    "quote": "be made to maintain continuity of production and the guarantee"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA5"
+   ],
+   "note": "The words are 'every effort would be made'; the Mill is taken as the one making it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "nA8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4508,
+    "end": 4535,
+    "quote": "will use every endeavour to"
+   },
+   "action": {
+    "start": 4536,
+    "end": 4725,
+    "quote": "ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure the maximum production possible in the circumstances prevailing"
+   },
+   "bearers": [
+    "pSG",
+    "pTG",
+    "pGM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xA5"
+   ],
+   "note": "\"The Unions\" read as those listed in Schedule 2, part A.",
+   "found_by": "ab"
+  },
+  {
+   "id": "nA9",
+   "type": "exemption",
+   "trigger": {
+    "start": 5116,
+    "end": 5121,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5122,
+    "end": 5264,
+    "quote": "be limited for full time workers to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "amounts": [
+    "aA4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA12",
+   "type": "exemption",
+   "trigger": {
+    "start": 5678,
+    "end": 5683,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5684,
+    "end": 5785,
+    "quote": "be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "amounts": [
+    "aA7",
+    "aA8"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "nA10",
+   "type": "exemption",
+   "trigger": {
+    "start": 5945,
+    "end": 5951,
+    "quote": "do not"
+   },
+   "action": {
+    "start": 5952,
+    "end": 5989,
+    "quote": "rank for benefit under this Agreement"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA11",
+   "type": "exemption",
+   "trigger": {
+    "start": 6135,
+    "end": 6141,
+    "quote": "do not"
+   },
+   "action": {
+    "start": 6142,
+    "end": 6179,
+    "quote": "rank for benefit under this Agreement"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6296,
+    "end": 6302,
+    "quote": "should"
+   },
+   "action": {
+    "start": 6303,
+    "end": 6383,
+    "quote": "in the first instance raise the matter under the normal mill grievance procedure"
+   },
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xA11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA14",
+   "type": "right",
+   "trigger": {
+    "start": 6434,
+    "end": 6437,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6438,
+    "end": 6483,
+    "quote": "seek a mill conference under normal procedure"
+   },
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xA11",
+    "xA7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nA15",
+   "type": "right",
+   "trigger": {
+    "start": 6498,
+    "end": 6528,
+    "quote": "continues to have the right to"
+   },
+   "action": {
+    "start": 6529,
+    "end": 6581,
+    "quote": "present a complaint direct to an industrial tribunal"
+   },
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB1",
+   "type": "obligation",
+   "trigger": {
+    "start": 7353,
+    "end": 7357,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7358,
+    "end": 7394,
+    "quote": "be given at least one week's warning"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB1",
+    "xB2",
+    "xB3",
+    "xB10",
+    "xB4"
+   ],
+   "deadlines": [
+    "lB1"
+   ],
+   "note": "The conditions clause says it governs this clause as well as the pay clause.",
+   "found_by": "ab"
+  },
+  {
+   "id": "nB2",
+   "type": "obligation",
+   "trigger": {
+    "start": 7502,
+    "end": 7507,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7508,
+    "end": 7545,
+    "quote": "be by notice on the Mill Notice Board"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB3",
+   "type": "obligation",
+   "trigger": {
+    "start": 7550,
+    "end": 7555,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7556,
+    "end": 7607,
+    "quote": "specify the time for which it is to remain in force"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB4",
+   "type": "right",
+   "trigger": {
+    "start": 7612,
+    "end": 7615,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7616,
+    "end": 7710,
+    "quote": "be given in respect of the whole Mill or in respect of a department or departments of the Mill"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB5",
+   "type": "obligation",
+   "trigger": {
+    "start": 7789,
+    "end": 7794,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7795,
+    "end": 7877,
+    "quote": "be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB8",
+    "xB3",
+    "xB9",
+    "xB10",
+    "xB4"
+   ],
+   "amounts": [
+    "aB1",
+    "aB2",
+    "aB3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB6",
+   "type": "right",
+   "trigger": {
+    "start": 8857,
+    "end": 8860,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8861,
+    "end": 8965,
+    "quote": "be required to be performed in any department or in connection with any process within the establishment"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB7",
+   "type": "obligation",
+   "trigger": {
+    "start": 9698,
+    "end": 9703,
+    "quote": "would"
+   },
+   "action": {
+    "start": 9704,
+    "end": 9766,
+    "quote": "be made to maintain continuity of production and the guarantee"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB5"
+   ],
+   "note": "The words are 'every effort would be made'; the Mill is taken as the one making it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "nB8",
+   "type": "obligation",
+   "trigger": {
+    "start": 9794,
+    "end": 9821,
+    "quote": "will use every endeavour to"
+   },
+   "action": {
+    "start": 9822,
+    "end": 10007,
+    "quote": "ensure that their members will co-operate with the Management in any re-arrangement of working hours, etc. in order to secure maximum production possible in the circumstances prevailing"
+   },
+   "bearers": [
+    "pAE",
+    "pEE",
+    "pTP",
+    "pAP",
+    "pUC"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xB5"
+   ],
+   "note": "\"The Unions\" read as those listed in Schedule 2, part B.",
+   "found_by": "ab"
+  },
+  {
+   "id": "nB9",
+   "type": "exemption",
+   "trigger": {
+    "start": 10400,
+    "end": 10405,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10406,
+    "end": 10526,
+    "quote": "be limited to a maximum total sum of 40 times the individual employee's hourly basic rate within each three month period"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "amounts": [
+    "aB4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB10",
+   "type": "exemption",
+   "trigger": {
+    "start": 10900,
+    "end": 10906,
+    "quote": "do not"
+   },
+   "action": {
+    "start": 10907,
+    "end": 10944,
+    "quote": "rank for benefit under this Agreement"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB11",
+   "type": "exemption",
+   "trigger": {
+    "start": 11090,
+    "end": 11096,
+    "quote": "do not"
+   },
+   "action": {
+    "start": 11097,
+    "end": 11134,
+    "quote": "rank for benefit under this Agreement"
+   },
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB12",
+   "type": "obligation",
+   "trigger": {
+    "start": 11252,
+    "end": 11258,
+    "quote": "should"
+   },
+   "action": {
+    "start": 11259,
+    "end": 11325,
+    "quote": "raise the matter under the normal provisions for avoiding disputes"
+   },
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xB11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "nB13",
+   "type": "right",
+   "trigger": {
+    "start": 11340,
+    "end": 11343,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11366,
+    "end": 11555,
+    "quote": "present a complaint to an industrial tribunal that his employer has failed to pay the whole or any part of any guaranteed remuneration to which the employee is entitled under this Agreement"
+   },
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 2203,
+    "end": 2214,
+    "quote": "this Clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ],
+   "at": {
+    "start": 3282,
+    "end": 3297,
+    "quote": "Clauses 3 and 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ],
+   "at": {
+    "start": 5064,
+    "end": 5079,
+    "quote": "Clauses 3 and 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c35"
+   ],
+   "at": {
+    "start": 7490,
+    "end": 7501,
+    "quote": "this Clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c35",
+    "c36"
+   ],
+   "at": {
+    "start": 8568,
+    "end": 8585,
+    "quote": "Clauses 35 and 36"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c35",
+    "c36"
+   ],
+   "at": {
+    "start": 10346,
+    "end": 10363,
+    "quote": "Clauses 35 and 36"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "nA5",
+   "norm": "nA13",
+   "at": {
+    "start": 6224,
+    "end": 6295,
+    "quote": "has not received a payment to which he is entitled under this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "nA5",
+   "norm": "nA14",
+   "at": {
+    "start": 6224,
+    "end": 6295,
+    "quote": "has not received a payment to which he is entitled under this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "nA5",
+   "norm": "nA15",
+   "at": {
+    "start": 6224,
+    "end": 6295,
+    "quote": "has not received a payment to which he is entitled under this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "nB5",
+   "norm": "nB12",
+   "at": {
+    "start": 11180,
+    "end": 11251,
+    "quote": "has not received a payment to which he is entitled under this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "nB5",
+   "norm": "nB13",
+   "at": {
+    "start": 11417,
+    "end": 11500,
+    "quote": "his employer has failed to pay the whole or any part of any guaranteed remuneration"
+   },
+   "found_by": "a"
+  }
+ ]
+}

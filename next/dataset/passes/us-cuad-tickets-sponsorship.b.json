@@ -1,0 +1,1065 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "7|1. Form",
+   "heading": "Form of Sponsorship"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. Impressions",
+   "heading": "Impressions"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "10|3. Sponsor",
+   "heading": "Sponsor Fees"
+  },
+  {
+   "id": "c3(i)",
+   "label": "3(i)",
+   "at": "10|(i) $",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(ii)",
+   "label": "3(ii)",
+   "at": "10|(ii) $",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(iii)",
+   "label": "3(iii)",
+   "at": "11|(iii)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(iv)",
+   "label": "3(iv)",
+   "at": "11|(iv)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(v)",
+   "label": "3(v)",
+   "at": "11|(v)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(vi)",
+   "label": "3(vi)",
+   "at": "12|(vi)",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "13|4. Term",
+   "heading": "Term and Termination"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "16|5. Measurement",
+   "heading": "Measurement"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "21|6. Representations",
+   "heading": "Representations and Warranties"
+  },
+  {
+   "id": "c6(i)",
+   "label": "6(i)",
+   "at": "22|(i) infringe",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(ii)",
+   "label": "6(ii)",
+   "at": "23|(ii) violate",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(iii)",
+   "label": "6(iii)",
+   "at": "24|(iii) be",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(iv)",
+   "label": "6(iv)",
+   "at": "24|(iv) be",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(v)",
+   "label": "6(v)",
+   "at": "24|(v) contain",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(a)",
+   "label": "6(a)",
+   "at": "25|(a) any",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(b)",
+   "label": "6(b)",
+   "at": "25|(b) any",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(c)",
+   "label": "6(c)",
+   "at": "25|(c) any",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "26|7. No",
+   "heading": "No Consequential Damages"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "27|8. Miscellaneous",
+   "heading": "Miscellaneous"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Tickets.com, Inc.",
+   "kind": "company",
+   "aliases": [
+    "Tickets"
+   ],
+   "at": "6|Tickets.com, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "MP3.com, Inc.",
+   "kind": "company",
+   "aliases": [
+    "MP3.com",
+    "MP3. com"
+   ],
+   "at": "6|MP3.com, Inc."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6#2|Agreement",
+   "meaning": "6|This Sponsorship Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "6|Effective Date",
+   "meaning": "6|February 17, 1999"
+  },
+  {
+   "id": "d3",
+   "term": "6#2|Tickets",
+   "meaning": "6|Tickets.com, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "6#2|MP3.com",
+   "meaning": "6|MP3.com, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "6|Website",
+   "meaning": "6|the website located at www.mp3.com"
+  },
+  {
+   "id": "d6",
+   "term": "8#1|Portal",
+   "meaning": "8|a web graphic >> 20Kb in size"
+  },
+  {
+   "id": "d7",
+   "term": "9|Impression",
+   "meaning": "9|the display of the Tickets Portal >> above referenced pages"
+  },
+  {
+   "id": "d8",
+   "term": "16|Count",
+   "meaning": "16|MP3.com's measurement of Impressions"
+  },
+  {
+   "id": "d9",
+   "term": "17|Audit",
+   "meaning": "17|an audit of MP3.com's records"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "12|to the extent allowed by law"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "16|Upon request"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "17|If Tickets reasonably disputes the Count pursuant to this Agreement"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "18|If, for any applicable period >> five percent (5%)"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "26|Except for claims arising under section 6"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "29|In any action to enforce this Agreement"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "30|without MP3.com's written consent"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "30|except that >> assets of Tickets"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "30|if another entity acquires substantially all the assets of Tickets"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1999-02-17",
+   "role": "effective",
+   "at": "6|February 17, 1999"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "at": "10|one month"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "deadline",
+   "at": "11|two months"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "11|three months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "4",
+   "unit": "month",
+   "role": "deadline",
+   "at": "11|four months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "5",
+   "unit": "month",
+   "role": "deadline",
+   "at": "12|five months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "13|one (1) year"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "13|thirty (30) days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "13|sixty (60) days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "14|thirty (30) day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "14|thirty (30) days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "deadline",
+   "at": "14|first anniversary"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": "14|another year"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": "35#1|Date"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": "35#2|Date"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": "7|term of this Agreement",
+   "at": "7|During the term of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": "9|term of this Agreement",
+   "at": "9|for the term of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "10#1|Effective Date",
+   "at": "10|on the Effective Date"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "10#2|Effective Date",
+   "at": "10|on or before one month subsequent to the Effective Date"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "11#1|Effective Date",
+   "at": "11|on or before two months subsequent to the Effective Date"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "11#2|Effective Date",
+   "at": "11|on or before three months subsequent to the Effective Date"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "11#3|Effective Date",
+   "at": "11|on or before four months subsequent to the Effective Date"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "12|Effective Date",
+   "at": "12|on or before five months subsequent to the Effective Date"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": "13|upon thirty (30) days' notice"
+  },
+  {
+   "id": "l10",
+   "relation": "before",
+   "times": [
+    "t9"
+   ],
+   "anchor": "13#3|Effective Date",
+   "at": "13|prior to the expiration of sixty (60) days subsequent to the Effective Date"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "times": [
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "anchor": "14|first anniversary of this Agreement",
+   "at": "14|for a thirty (30) day period, beginning thirty (30) days prior to the first anniversary of this Agreement"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "30|promptly"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "fee",
+   "at": "10#1|$[***]",
+   "currency": "USD"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "fee",
+   "at": "10#2|$[***]",
+   "currency": "USD"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "fee",
+   "at": "11#1|$[***]",
+   "currency": "USD"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "fee",
+   "at": "11#2|$[***]",
+   "currency": "USD"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "fee",
+   "at": "11#3|$[***]",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "fee",
+   "at": "12|$[***]",
+   "currency": "USD"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "value": "1.5",
+   "role": "interest",
+   "at": "12|one and one-half percent (1.5%) per month",
+   "per": "month"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "role": "increase",
+   "at": "14|[***] percent",
+   "base": "14|existing Sponsor Fees"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": "18|five percent (5%)",
+   "base": "18|Count"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "refund",
+   "at": "18|the difference between the amount originally paid and the amount which should have been paid"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "7#1|shall",
+   "action": "7|be MP3.com's exclusive partner/source for sports, entertainment, and travel tickets",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "7#2|shall",
+   "action": "7|include a Tickets Portal >> on the Website",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "8#1|shall",
+   "action": "8|be supplied by Tickets",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "8#2|shall",
+   "action": "8|conform with reasonable technical and content specifications supplied by MP3.com",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "9|agrees to",
+   "action": "9|deliver a guaranteed minimum of 3,000,000 Impressions per month",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "10|agrees to",
+   "action": "10|pay MP3.com",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l8"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "note": "Six instalments, (i) to (vi), taken as one payment duty."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "12|will be",
+   "action": "12|assessed a service fee of one and one-half percent (1.5%) per month",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "note": "Late payer is not named; Tickets is the payer of the fees."
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "13|may",
+   "action": "13|terminate this Agreement for any reason",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "14|shall have the right to",
+   "action": "14|renew the Agreement >> existing Sponsor Fees",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a8"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "15#1|shall",
+   "action": "15|remain due and payable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Accrued payments stay owed after termination."
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "16#1|shall have",
+   "action": "16|access to pertinent statistics >> period of this contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "16|agrees to",
+   "action": "16|accept MP3.com's measurement of Impressions >> MP3.com may use",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "16|shall have the right to",
+   "action": "16|audit MP3.com's records in this regard",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "17|shall have the right to",
+   "action": "17|select the independent auditor >> MP3.com's records",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "18|will be",
+   "action": "18|conducted in such a way >> MP3.com's operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive; Tickets chooses the auditor who conducts the Audit."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "18#1|shall",
+   "action": "18|pay the cost of the Audit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "18#2|shall",
+   "action": "18|refund Tickets the difference >> Tickets' account",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a10",
+    "a9"
+   ],
+   "note": "Refund or credit, one remedy."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "21|is solely responsible for",
+   "action": "21|any legal liability >> through the sites",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "22|will not",
+   "action": "22|infringe upon >> publicity or privacy",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "22|will not",
+   "action": "23|violate any law >> false advertising",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "22|will not",
+   "action": "24|be pornographic or obscene",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "22|will not",
+   "action": "24|be defamatory or trade libelous",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "22|will not",
+   "action": "24|contain viruses other harmful programming routines",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "24|agrees to",
+   "action": "24|defend, indemnify and hold harmless >> representation by either party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "25|may",
+   "action": "25|participate in the defense of itself at its option and expense",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": "26|will",
+   "action": "26|either party be liable for any special, indirect, incidental or consequential damages",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "28|must",
+   "action": "28|be brought exclusively in >> San Diego County, California",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "29|will be entitled to",
+   "action": "29|costs and attorneys' fees",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "Belongs to whichever party prevails."
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": "30|may not",
+   "action": "30|be assigned by Tickets",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be promptly granted or denied",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "30|shall",
+   "action": "30|not unreasonably withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "30#2|may",
+   "action": "30|assign this Agreement without MP3.com's consent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "at": "15|Sections 6, 7, and 8"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "26|section 6"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n6",
+   "norm": "n7",
+   "at": "12|Any late payments"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c6",
+   "norm": "n24",
+   "at": "25|any breach of the foregoing representations or warranties"
+  }
+ ],
+ "end": "33#1|/s/"
+}

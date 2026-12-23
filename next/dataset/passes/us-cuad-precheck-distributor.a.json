@@ -1,0 +1,703 @@
+{
+ "clauses": [
+  {
+   "id": "cP",
+   "label": "DESCRIPTION OF PRINCIPAL",
+   "heading": "DESCRIPTION OF PRINCIPAL",
+   "at": "3|DESCRIPTION OF PRINCIPAL"
+  },
+  {
+   "id": "cD",
+   "label": "DESCRIPTION OF DISTRIBUTOR",
+   "heading": "DESCRIPTION OF DISTRIBUTOR",
+   "at": "4|DESCRIPTION OF DISTRIBUTOR"
+  },
+  {
+   "id": "cC",
+   "label": "CONDITIONS",
+   "heading": "CONDITIONS",
+   "at": "5|CONDITIONS: 1."
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cC",
+   "at": "5|1. The Principal appoints"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cC",
+   "at": "6|2. The Principal grants"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cC",
+   "at": "8|3. The Distributor"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cC",
+   "at": "9|4. The Principal"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cC",
+   "at": "10|5. The parties"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cC",
+   "at": "12|6. Unless"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cC",
+   "at": "13|7. The Distributor"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cC",
+   "at": "14|8. The Principal"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cC",
+   "at": "15|9. Principal"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cC",
+   "at": "16|10. This Agreement"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cC",
+   "at": "16|11. In the event"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cC",
+   "at": "18|12. In the event"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cC",
+   "at": "18|13. The Distributor"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cC",
+   "at": "19|14. It is agreed"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cC",
+   "at": "20|15. This Agreement"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cC",
+   "at": "21|16. Official"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cC",
+   "at": "21|17. This Agreement"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cC",
+   "at": "22|18. Each of"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "heading": "LIST OF PRODUCTS",
+   "at": "26|EXHIBIT A LIST"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Co-Diagnostics, Inc.",
+   "kind": "company",
+   "role": "Principal",
+   "aliases": [
+    "Principal",
+    "PRINCIPAL"
+   ],
+   "at": "1|Co-Diagnostics, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "PreCheck Health Services, Inc.",
+   "kind": "company",
+   "role": "Distributor",
+   "aliases": [
+    "Distributor",
+    "DISTRIBUTOR",
+    "PRECHECK HEALTH SERVICES, INC."
+   ],
+   "at": "1|PreCheck Health Services, Inc."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|Principal",
+   "meaning": "1|Co-Diagnostics, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "2#1|Distributor",
+   "meaning": "1|PreCheck Health Services, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "5|Products",
+   "meaning": "5|Principal's qPCR infectious disease kits >> Co-Dx Box™ instrument"
+  },
+  {
+   "id": "d4",
+   "term": "6|Territory",
+   "meaning": "6|countries of Romania"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "11|in the event the Distributor rejects a new product addition to the product list"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "12|Unless accepted by the Principal"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "16|In the event of termination"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "18|In the event of termination"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "20|without the prior written consent of the Principal"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2020-03-19",
+   "role": "agreement",
+   "at": "1|19t h day of March, 2020",
+   "note": "Stray space printed in 19th."
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2021-03-18",
+   "role": "expiry",
+   "at": "16|March 18. 2021"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "16|(30) days"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": "7|3/20/2020",
+   "note": "Filing date in a page footer."
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": "17|3/20/2020",
+   "note": "Filing date in a page footer."
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": "25|3/20/2020",
+   "note": "Filing date in a page footer."
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": "27|3/20/2020",
+   "note": "Filing date in a page footer."
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": "28|3/20/2020",
+   "note": "Filing date in a page footer."
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": "29|3/20/2020",
+   "note": "Filing date in a page footer."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": "12|term of this Agreement",
+   "at": "12|during the term of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "anchor": "16|written notice",
+   "at": "16|upon (30) days written notice"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "16|shipment",
+   "at": "16|upon shipment"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "role": "discount",
+   "at": "15|¨%",
+   "note": "The figure is missing from the text."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "4#2|will",
+   "action": "4|provide professional distribution services for the products of the Principal",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Sits inside a representation, but promises future conduct."
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "6|grants Distributor non- exclusive rights to",
+   "action": "6|sell these products within the countries of Romania",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Clause 1 appoints the Distributor to sell the same Products; treated as this one right."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "6|may",
+   "action": "6|be amended by mutual written agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "8|shall",
+   "action": "8|use its commercially reasonable efforts to promote, market and sell the Products within the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "8|shall",
+   "action": "8|devote such time and attention as may be reasonably necessary",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "8|shall",
+   "action": "8|abide by the Principal's policies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "9|shall maintain the right to",
+   "action": "9|contact and market its products to potential customers in the Territory",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "9|agrees to",
+   "action": "9|pass on all sales leads and orders to the Distributor",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "10#1|may",
+   "action": "10|be amended from time to time",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "10#2|may",
+   "action": "10|remove Products from the catalog",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "10#2|may",
+   "action": "10|change prices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "11#1|shall",
+   "action": "11|be by mutual agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "11|shall then retain the right to",
+   "action": "11|market and distribute the new product that is rejected by the Distributor",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "12|shall",
+   "action": "12|handle no products that are competitive with the Products within the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The negative is the 'no' after the verb."
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|obtain at its own expense, all necessary licenses and permits >> as contemplated herein",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "13#2|shall",
+   "action": "13|conduct business in strict conformity with all local, state and federal laws, rules and regulations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Worded as a warranty, but promises future conduct."
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "14|may",
+   "action": "14|employ or engage representatives or sub-distributors in furtherance of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "14|shall be solely responsible for",
+   "action": "14|the payment of wages or commissions to those representatives and sub-distributors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "15|will",
+   "action": "15|grant Distributor a discount based on the Products and Prices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "action": "16|terminated by either party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "No separate trigger word: 'unless sooner terminated by either party'."
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "16|shall be entitled to",
+   "action": "16|receive all orders accepted by the Principal prior to the date of termination",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "16|may",
+   "action": "16|sell the ordered Products in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "16|to be",
+   "action": "16|Payment to be made",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Payer not named; read as the Distributor paying for the orders it receives."
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "18|neither party, their heirs nor successors shall",
+   "action": "18|issue any challenge whatsoever to contest the termination",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "18|are subject to",
+   "action": "18|acceptance by Principal in its sole discretion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "20|shall not",
+   "action": "20|be assigned by the Distributor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "21#1|shall",
+   "action": "21|be in written form or by email, acknowledged by the recipient",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "6|Exhibit A"
+  }
+ ],
+ "consequences": [],
+ "end": "23|Intending to be legally bound",
+ "notes": "Exhibit A comes after the signatures and has no product text."
+}

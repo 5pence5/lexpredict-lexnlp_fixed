@@ -1,0 +1,2486 @@
+{
+  "notes": "Warranties of fact (13.1, 16.1, first part of 17.2) are not labelled as norms. 18.1 lets a new purchase order become \"the Purchase Order\"; this is not labelled as a second definition. Clause 21.2 ends with a stray \"; or\".",
+  "clauses": [
+    {
+      "id": "c1",
+      "label": "1",
+      "heading": "DEFINITIONS AND INTERPRETATION",
+      "at": "2|1. DEFINITIONS"
+    },
+    {
+      "id": "c1.1",
+      "label": "1.1",
+      "parent": "c1",
+      "at": "3|1.1"
+    },
+    {
+      "id": "c1.2",
+      "label": "1.2",
+      "parent": "c1",
+      "at": "21|1.2"
+    },
+    {
+      "id": "c1.3",
+      "label": "1.3",
+      "parent": "c1",
+      "at": "22|1.3"
+    },
+    {
+      "id": "c1.4",
+      "label": "1.4",
+      "parent": "c1",
+      "at": "23|1.4"
+    },
+    {
+      "id": "c1.5",
+      "label": "1.5",
+      "parent": "c1",
+      "at": "24|1.5"
+    },
+    {
+      "id": "c2",
+      "label": "2",
+      "heading": "GENERAL",
+      "at": "25|2. GENERAL"
+    },
+    {
+      "id": "c2.1",
+      "label": "2.1",
+      "parent": "c2",
+      "at": "26|2.1"
+    },
+    {
+      "id": "c2.2",
+      "label": "2.2",
+      "parent": "c2",
+      "at": "27|2.2"
+    },
+    {
+      "id": "c2.3",
+      "label": "2.3",
+      "parent": "c2",
+      "at": "28|2.3"
+    },
+    {
+      "id": "c3",
+      "label": "3",
+      "heading": "THE GOODS",
+      "at": "29|3. THE GOODS"
+    },
+    {
+      "id": "c3.1",
+      "label": "3.1",
+      "parent": "c3",
+      "at": "30|3.1 The Supplier"
+    },
+    {
+      "id": "c3.2",
+      "label": "3.2",
+      "parent": "c3",
+      "at": "31|3.2 The Goods"
+    },
+    {
+      "id": "c3.2a",
+      "label": "3.2(a)",
+      "parent": "c3.2",
+      "at": "32|a) be to"
+    },
+    {
+      "id": "c3.2b",
+      "label": "3.2(b)",
+      "parent": "c3.2",
+      "at": "33|b) be fit"
+    },
+    {
+      "id": "c3.2c",
+      "label": "3.2(c)",
+      "parent": "c3.2",
+      "at": "34|c) be of"
+    },
+    {
+      "id": "c3.2d",
+      "label": "3.2(d)",
+      "parent": "c3.2",
+      "at": "35|d) comply"
+    },
+    {
+      "id": "c4",
+      "label": "4",
+      "heading": "DELIVERY",
+      "at": "36|4. DELIVERY"
+    },
+    {
+      "id": "c4.1",
+      "label": "4.1",
+      "parent": "c4",
+      "at": "37|4.1 The Supplier"
+    },
+    {
+      "id": "c4.2",
+      "label": "4.2",
+      "parent": "c4",
+      "at": "38|4.2 Where"
+    },
+    {
+      "id": "c4.2a",
+      "label": "4.2(a)",
+      "parent": "c4.2",
+      "at": "39|a) the Supplier"
+    },
+    {
+      "id": "c4.2b",
+      "label": "4.2(b)",
+      "parent": "c4.2",
+      "at": "40|b) the Supplier"
+    },
+    {
+      "id": "c4.3",
+      "label": "4.3",
+      "parent": "c4",
+      "at": "41|4.3 Except"
+    },
+    {
+      "id": "c4.4",
+      "label": "4.4",
+      "parent": "c4",
+      "at": "42|4.4 The Supplier"
+    },
+    {
+      "id": "c5",
+      "label": "5",
+      "heading": "PROPERTY AND RISK",
+      "at": "43|5. PROPERTY"
+    },
+    {
+      "id": "c5.1",
+      "label": "5.1",
+      "parent": "c5",
+      "at": "44|5.1 Without"
+    },
+    {
+      "id": "c6",
+      "label": "6",
+      "heading": "DAMAGE TO GOODS IN TRANSIT",
+      "at": "45|6. DAMAGE"
+    },
+    {
+      "id": "c6.1",
+      "label": "6.1",
+      "parent": "c6",
+      "at": "46|6.1 Any"
+    },
+    {
+      "id": "c6.2",
+      "label": "6.2",
+      "parent": "c6",
+      "at": "48|6.2 Where"
+    },
+    {
+      "id": "c6.2a",
+      "label": "6.2(a)",
+      "parent": "c6.2",
+      "at": "49|a) in"
+    },
+    {
+      "id": "c6.2b",
+      "label": "6.2(b)",
+      "parent": "c6.2",
+      "at": "50|b) in"
+    },
+    {
+      "id": "c7",
+      "label": "7",
+      "heading": "INSPECTION, REJECTION AND GUARANTEE",
+      "at": "51|7. INSPECTION"
+    },
+    {
+      "id": "c7.1",
+      "label": "7.1",
+      "parent": "c7",
+      "at": "52|7.1 The"
+    },
+    {
+      "id": "c7.2",
+      "label": "7.2",
+      "parent": "c7",
+      "at": "53|7.2 The"
+    },
+    {
+      "id": "c7.3",
+      "label": "7.3",
+      "parent": "c7",
+      "at": "54|7.3 The"
+    },
+    {
+      "id": "c7.4",
+      "label": "7.4",
+      "parent": "c7",
+      "at": "55|7.4 If"
+    },
+    {
+      "id": "c7.4a",
+      "label": "7.4(a)",
+      "parent": "c7.4",
+      "at": "56|a) have"
+    },
+    {
+      "id": "c7.4b",
+      "label": "7.4(b)",
+      "parent": "c7.4",
+      "at": "57|b). obtain"
+    },
+    {
+      "id": "c7.5",
+      "label": "7.5",
+      "parent": "c7",
+      "at": "58|7.5 Subject"
+    },
+    {
+      "id": "c7.6",
+      "label": "7.6",
+      "parent": "c7",
+      "at": "59|7.6 If"
+    },
+    {
+      "id": "c7.7",
+      "label": "7.7",
+      "parent": "c7",
+      "at": "60|7.7 Any"
+    },
+    {
+      "id": "c8",
+      "label": "8",
+      "heading": "LABELLING AND PACKAGING",
+      "at": "61|8. LABELLING"
+    },
+    {
+      "id": "c8.1",
+      "label": "8.1",
+      "parent": "c8",
+      "at": "62|8.1 The"
+    },
+    {
+      "id": "c8.2",
+      "label": "8.2",
+      "parent": "c8",
+      "at": "63|8.2 All"
+    },
+    {
+      "id": "c9",
+      "label": "9",
+      "heading": "INSTALLATION",
+      "at": "65|9. INSTALLATION"
+    },
+    {
+      "id": "c9.1",
+      "label": "9.1",
+      "parent": "c9",
+      "at": "66|9.1 Where"
+    },
+    {
+      "id": "c9.1a",
+      "label": "9.1(a)",
+      "parent": "c9.1",
+      "at": "67|a) the"
+    },
+    {
+      "id": "c9.1b",
+      "label": "9.1(b)",
+      "parent": "c9.1",
+      "at": "68|b) the"
+    },
+    {
+      "id": "c9.1c",
+      "label": "9.1(c)",
+      "parent": "c9.1",
+      "at": "69|c) the"
+    },
+    {
+      "id": "c9.1d",
+      "label": "9.1(d)",
+      "parent": "c9.1",
+      "at": "70|d) the"
+    },
+    {
+      "id": "c9.2",
+      "label": "9.2",
+      "parent": "c9",
+      "at": "71|9.2 The"
+    },
+    {
+      "id": "c9.2a",
+      "label": "9.2(a)",
+      "parent": "c9.2",
+      "at": "72|a) the"
+    },
+    {
+      "id": "c9.2b",
+      "label": "9.2(b)",
+      "parent": "c9.2",
+      "at": "73|b) the"
+    },
+    {
+      "id": "c9.2c",
+      "label": "9.2(c)",
+      "parent": "c9.2",
+      "at": "74|c) the"
+    },
+    {
+      "id": "c10",
+      "label": "10",
+      "heading": "PAYMENT",
+      "at": "75|10. PAYMENT"
+    },
+    {
+      "id": "c10.1",
+      "label": "10.1",
+      "parent": "c10",
+      "at": "76|10.1"
+    },
+    {
+      "id": "c10.2",
+      "label": "10.2",
+      "parent": "c10",
+      "at": "77|10.2"
+    },
+    {
+      "id": "c10.3",
+      "label": "10.3",
+      "parent": "c10",
+      "at": "78|10.3"
+    },
+    {
+      "id": "c10.4",
+      "label": "10.4",
+      "parent": "c10",
+      "at": "79|10.4"
+    },
+    {
+      "id": "c10.5",
+      "label": "10.5",
+      "parent": "c10",
+      "at": "80|10.5"
+    },
+    {
+      "id": "c11",
+      "label": "11",
+      "heading": "RECOVERY OF SUMS DUE",
+      "at": "81|11. RECOVERY"
+    },
+    {
+      "id": "c11.1",
+      "label": "11.1",
+      "parent": "c11",
+      "at": "82|11.1 If"
+    },
+    {
+      "id": "c12",
+      "label": "12",
+      "heading": "INTELLECTUAL PROPERTY",
+      "at": "83|12. INTELLECTUAL"
+    },
+    {
+      "id": "c12.1",
+      "label": "12.1",
+      "parent": "c12",
+      "at": "84|12.1 Save"
+    },
+    {
+      "id": "c12.2",
+      "label": "12.2",
+      "parent": "c12",
+      "at": "85|12.2 The"
+    },
+    {
+      "id": "c13",
+      "label": "13",
+      "heading": "HEALTH AND SAFETY",
+      "at": "86|13. HEALTH"
+    },
+    {
+      "id": "c13.1",
+      "label": "13.1",
+      "parent": "c13",
+      "at": "87|13.1 The"
+    },
+    {
+      "id": "c13.1a",
+      "label": "13.1(a)",
+      "parent": "c13.1",
+      "at": "88|a) it"
+    },
+    {
+      "id": "c13.1b",
+      "label": "13.1(b)",
+      "parent": "c13.1",
+      "at": "89|b) that"
+    },
+    {
+      "id": "c13.2",
+      "label": "13.2",
+      "parent": "c13",
+      "at": "90|13.2 The"
+    },
+    {
+      "id": "c13.3",
+      "label": "13.3",
+      "parent": "c13",
+      "at": "91|13.3 The"
+    },
+    {
+      "id": "c13.4",
+      "label": "13.4",
+      "parent": "c13",
+      "at": "92|13.4 The"
+    },
+    {
+      "id": "c14",
+      "label": "14",
+      "heading": "CONFIDENTIALITY AND OFFICIAL SECRETS",
+      "at": "93|14. CONFIDENTIALITY"
+    },
+    {
+      "id": "c14.1",
+      "label": "14.1",
+      "parent": "c14",
+      "at": "94|14.1 The"
+    },
+    {
+      "id": "c14.2",
+      "label": "14.2",
+      "parent": "c14",
+      "at": "95|14.2 The"
+    },
+    {
+      "id": "c15",
+      "label": "15",
+      "heading": "SECURITY MATTERS",
+      "at": "97|15. SECURITY"
+    },
+    {
+      "id": "c15.1",
+      "label": "15.1",
+      "parent": "c15",
+      "at": "98|15.1 The"
+    },
+    {
+      "id": "c15.2",
+      "label": "15.2",
+      "parent": "c15",
+      "at": "99|15.2 The"
+    },
+    {
+      "id": "c16",
+      "label": "16",
+      "heading": "ENVIRONMENTAL MATTERS",
+      "at": "101|16. ENVIRONMENTAL"
+    },
+    {
+      "id": "c16.1",
+      "label": "16.1",
+      "parent": "c16",
+      "at": "102|16.1 The"
+    },
+    {
+      "id": "c16.1a",
+      "label": "16.1(a)",
+      "parent": "c16.1",
+      "at": "103|a) the"
+    },
+    {
+      "id": "c16.1b",
+      "label": "16.1(b)",
+      "parent": "c16.1",
+      "at": "104|b) that"
+    },
+    {
+      "id": "c16.1c",
+      "label": "16.1(c)",
+      "parent": "c16.1",
+      "at": "105|c) in"
+    },
+    {
+      "id": "c17",
+      "label": "17",
+      "heading": "INDEMNITY AND INSURANCE",
+      "at": "106|17. INDEMNITY"
+    },
+    {
+      "id": "c17.1",
+      "label": "17.1",
+      "parent": "c17",
+      "at": "107|17.1 Without"
+    },
+    {
+      "id": "c17.2",
+      "label": "17.2",
+      "parent": "c17",
+      "at": "108|17.2 The"
+    },
+    {
+      "id": "c18",
+      "label": "18",
+      "heading": "CHANGE CONTROL",
+      "at": "109|18. CHANGE"
+    },
+    {
+      "id": "c18.1",
+      "label": "18.1",
+      "parent": "c18",
+      "at": "110|18.1 There"
+    },
+    {
+      "id": "c18.2",
+      "label": "18.2",
+      "parent": "c18",
+      "at": "111|18.2 This"
+    },
+    {
+      "id": "c19",
+      "label": "19",
+      "heading": "ASSIGNMENT OR SUB-CONTRACTING",
+      "at": "112|19. ASSIGNMENT"
+    },
+    {
+      "id": "c19.1",
+      "label": "19.1",
+      "parent": "c19",
+      "at": "113|19.1 The"
+    },
+    {
+      "id": "c19.2",
+      "label": "19.2",
+      "parent": "c19",
+      "at": "114|19.2 Sub"
+    },
+    {
+      "id": "c19.3",
+      "label": "19.3",
+      "parent": "c19",
+      "at": "115|19.3 Where"
+    },
+    {
+      "id": "c20",
+      "label": "20",
+      "heading": "RIGHTS OF THIRD PARTIES",
+      "at": "116|20. RIGHTS"
+    },
+    {
+      "id": "c20.1",
+      "label": "20.1",
+      "parent": "c20",
+      "at": "117|20.1 This"
+    },
+    {
+      "id": "c21",
+      "label": "21",
+      "heading": "TERMINATION",
+      "at": "118|21. TERMINATION"
+    },
+    {
+      "id": "c21.1",
+      "label": "21.1",
+      "parent": "c21",
+      "at": "119|21.1 Without"
+    },
+    {
+      "id": "c21.2",
+      "label": "21.2",
+      "parent": "c21",
+      "at": "120|21.2 The"
+    },
+    {
+      "id": "c22",
+      "label": "22",
+      "heading": "NOTICES",
+      "at": "121|22. NOTICES"
+    },
+    {
+      "id": "c22.1",
+      "label": "22.1",
+      "parent": "c22",
+      "at": "122|22.1 Any"
+    },
+    {
+      "id": "c22.2",
+      "label": "22.2",
+      "parent": "c22",
+      "at": "124|22.2 A"
+    },
+    {
+      "id": "c23",
+      "label": "23",
+      "heading": "Freedom of Information",
+      "at": "125|23. Freedom"
+    },
+    {
+      "id": "c23.1",
+      "label": "23.1",
+      "parent": "c23",
+      "at": "126|23.1 The"
+    },
+    {
+      "id": "c23.2",
+      "label": "23.2",
+      "parent": "c23",
+      "at": "127|23.2 The"
+    },
+    {
+      "id": "c24",
+      "label": "24",
+      "heading": "DISPUTES AND MEDIATION",
+      "at": "128|24 DISPUTES"
+    },
+    {
+      "id": "c24.1",
+      "label": "24.1",
+      "parent": "c24",
+      "at": "129|24.1"
+    },
+    {
+      "id": "c24.2",
+      "label": "24.2",
+      "parent": "c24",
+      "at": "130|24.2"
+    },
+    {
+      "id": "c24.3",
+      "label": "24.3",
+      "parent": "c24",
+      "at": "131|24.3"
+    },
+    {
+      "id": "c24.4",
+      "label": "24.4",
+      "parent": "c24",
+      "at": "132|24.4"
+    },
+    {
+      "id": "c24.5",
+      "label": "24.5",
+      "parent": "c24",
+      "at": "133|24.5"
+    },
+    {
+      "id": "c25",
+      "label": "25",
+      "heading": "GOVERNING LAW",
+      "at": "134|25 GOVERNING"
+    },
+    {
+      "id": "c25.1",
+      "label": "25.1",
+      "parent": "c25",
+      "at": "135|25.1 Unless"
+    }
+  ],
+  "parties": [
+    {
+      "id": "p1",
+      "name": "Secretary of State for the Home Department",
+      "kind": "public_body",
+      "role": "Authority",
+      "aliases": [
+        "Authority"
+      ],
+      "at": "4|Secretary of State for the Home Department",
+      "standing": "contracting"
+    },
+    {
+      "id": "p2",
+      "name": "Supplier",
+      "kind": "company",
+      "role": "Supplier",
+      "at": "19|Supplier",
+      "note": "Unnamed in the template; may be a person, firm or company.",
+      "standing": "contracting"
+    }
+  ],
+  "definitions": [
+    {
+      "id": "d1",
+      "term": "4#1|Authority",
+      "meaning": "4|the Secretary of State for the Home Department",
+      "party": "p1"
+    },
+    {
+      "id": "d2",
+      "term": "5#1|Condition",
+      "meaning": "5|any one or more of these Terms and Conditions"
+    },
+    {
+      "id": "d3",
+      "term": "6#1|Goods",
+      "meaning": "6|the goods described in the Purchase Order"
+    },
+    {
+      "id": "d4",
+      "term": "7|Order Number",
+      "meaning": "7|the unique number that appears on the Purchase Order"
+    },
+    {
+      "id": "d5",
+      "term": "8|Parties",
+      "meaning": "8|the Authority and the Supplier"
+    },
+    {
+      "id": "d6",
+      "term": "9|Price",
+      "meaning": "9|the price for the Goods given in the Purchase Order"
+    },
+    {
+      "id": "d7",
+      "term": "10|Purchase Order",
+      "meaning": "10|an order for the purchase of goods >> additional to these Terms and Conditions"
+    },
+    {
+      "id": "d8",
+      "term": "19|Supplier",
+      "meaning": "19|the person, firm or company >> addressee in the Purchase Order",
+      "party": "p2",
+      "note": "No name is given, so the meaning is the description."
+    },
+    {
+      "id": "d9",
+      "term": "20|Terms and Conditions",
+      "meaning": "20|these terms and conditions for the supply of goods"
+    },
+    {
+      "id": "d10",
+      "term": "26|Contract",
+      "meaning": "26|These Terms and Conditions together with >> applying to the Goods"
+    },
+    {
+      "id": "d11",
+      "term": "58|guarantee period",
+      "meaning": "58|12 months from the Authority >> whichever is the shorter)",
+      "note": "Given a meaning in passing and used as a term in 7.6."
+    },
+    {
+      "id": "d12",
+      "term": "126#1|FOI Act",
+      "meaning": "126|the Freedom Of Information Act 2000"
+    },
+    {
+      "id": "d13",
+      "term": "130|Mediator",
+      "meaning": "130|a neutral advisor or mediator"
+    },
+    {
+      "id": "d14",
+      "term": "131|CEDR",
+      "meaning": "131|the Centre for Dispute Resolution"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "x1",
+      "kind": "condition",
+      "at": "38|Where the Supplier requires access >> deliver the Goods"
+    },
+    {
+      "id": "x2",
+      "kind": "exception",
+      "at": "39|unless the Authority agrees otherwise"
+    },
+    {
+      "id": "x3",
+      "kind": "exception",
+      "at": "41|Except where otherwise agreed by the Authority"
+    },
+    {
+      "id": "x4",
+      "kind": "exception",
+      "at": "42|Unless the Purchase Order provides otherwise"
+    },
+    {
+      "id": "x5",
+      "kind": "condition",
+      "at": "47|Where applicable"
+    },
+    {
+      "id": "x6",
+      "kind": "condition",
+      "at": "48|Where some or all of the Goods >> dispatch by the Supplier)"
+    },
+    {
+      "id": "x7",
+      "kind": "condition",
+      "at": "48|provided always that >> receiving the Goods"
+    },
+    {
+      "id": "x8",
+      "kind": "condition",
+      "at": "50|in the case of non-delivery >> have not been received",
+      "note": "Also introduced by \"provided always that\" in 6.2."
+    },
+    {
+      "id": "x9",
+      "kind": "condition",
+      "at": "54|provided always that >> receiving the Goods"
+    },
+    {
+      "id": "x10",
+      "kind": "condition",
+      "at": "55|If the Authority rejects any of the Goods pursuant to this clause"
+    },
+    {
+      "id": "x11",
+      "kind": "condition",
+      "at": "59|If, within the guarantee period >> normal use of the Goods"
+    },
+    {
+      "id": "x12",
+      "kind": "condition",
+      "at": "62|if the packages contains any material which is hazardous, noxious or dangerous"
+    },
+    {
+      "id": "x13",
+      "kind": "exception",
+      "at": "63|unless the Supplier indicates >> unless it is returned"
+    },
+    {
+      "id": "x14",
+      "kind": "condition",
+      "at": "64|if the Supplier informs >> has been despatched"
+    },
+    {
+      "id": "x15",
+      "kind": "condition",
+      "at": "66|Where the Purchase Order requires >> premises"
+    },
+    {
+      "id": "x16",
+      "kind": "exception",
+      "at": "67|without the prior consent of the Authority"
+    },
+    {
+      "id": "x17",
+      "kind": "exception",
+      "at": "78|Save where the Goods >> accordance with the Contract"
+    },
+    {
+      "id": "x18",
+      "kind": "condition",
+      "at": "79|where applicable"
+    },
+    {
+      "id": "x19",
+      "kind": "condition",
+      "at": "82|If any sum is recoverable from or payable by the Supplier under the Contract"
+    },
+    {
+      "id": "x35",
+      "kind": "exception",
+      "at": "84|Save where the Goods are made up >> supplied by the Authority"
+    },
+    {
+      "id": "x20",
+      "kind": "exception",
+      "at": "96|Nothing in this Condition applies >> breach of this Condition"
+    },
+    {
+      "id": "x21",
+      "kind": "condition",
+      "at": "99|if the Authority does so"
+    },
+    {
+      "id": "x22",
+      "kind": "condition",
+      "at": "108|At the request of the Authority"
+    },
+    {
+      "id": "x23",
+      "kind": "exception",
+      "at": "110|unless the Authority has issued >> for the Purchase Order"
+    },
+    {
+      "id": "x24",
+      "kind": "exception",
+      "at": "111|unless the variation >> and the Supplier"
+    },
+    {
+      "id": "x25",
+      "kind": "exception",
+      "at": "113|without the prior written consent of the Authority"
+    },
+    {
+      "id": "x26",
+      "kind": "condition",
+      "at": "115|Where the Supplier enters >> performing this Contract"
+    },
+    {
+      "id": "x27",
+      "kind": "condition",
+      "at": "119|if the Supplier shall have a receiver >> manage its affairs"
+    },
+    {
+      "id": "x28",
+      "kind": "condition",
+      "at": "120|if the Supplier has committed >> in writing to do so"
+    },
+    {
+      "id": "x29",
+      "kind": "condition",
+      "at": "127|whenever a request is made >> supply of the Goods"
+    },
+    {
+      "id": "x30",
+      "kind": "condition",
+      "at": "130|If the Parties are unable to resolve the dispute"
+    },
+    {
+      "id": "x31",
+      "kind": "condition",
+      "at": "131|If the Parties are unable >> dispute to mediation"
+    },
+    {
+      "id": "x32",
+      "kind": "condition",
+      "at": "132|failing agreement"
+    },
+    {
+      "id": "x33",
+      "kind": "condition",
+      "at": "133|If the Parties reach agreement on the resolution of their dispute"
+    },
+    {
+      "id": "x34",
+      "kind": "exception",
+      "at": "135|Unless the Purchase Order specifies otherwise"
+    }
+  ],
+  "times": [
+    {
+      "id": "t1",
+      "kind": "duration",
+      "value": "30",
+      "unit": "day",
+      "role": "deadline",
+      "at": "49|30 days"
+    },
+    {
+      "id": "t2",
+      "kind": "duration",
+      "value": "10",
+      "unit": "day",
+      "role": "deadline",
+      "at": "50|10 days"
+    },
+    {
+      "id": "t3",
+      "kind": "duration",
+      "value": "12",
+      "unit": "month",
+      "role": "period",
+      "at": "58|12 months"
+    },
+    {
+      "id": "t4",
+      "kind": "duration",
+      "value": "18",
+      "unit": "month",
+      "role": "period",
+      "at": "58|18 months"
+    },
+    {
+      "id": "t5",
+      "kind": "duration",
+      "value": "30",
+      "unit": "day",
+      "role": "deadline",
+      "at": "59|30 days"
+    },
+    {
+      "id": "t6",
+      "kind": "duration",
+      "value": "10",
+      "unit": "day",
+      "role": "deadline",
+      "at": "64|10 days"
+    },
+    {
+      "id": "t7",
+      "kind": "duration",
+      "value": "30",
+      "unit": "day",
+      "role": "deadline",
+      "at": "78|30 days"
+    },
+    {
+      "id": "t8",
+      "kind": "duration",
+      "value": "30",
+      "unit": "day",
+      "role": "deadline",
+      "at": "115|30 days"
+    },
+    {
+      "id": "t9",
+      "kind": "duration",
+      "value": "30",
+      "unit": "day",
+      "role": "deadline",
+      "at": "120|thirty days"
+    },
+    {
+      "id": "t10",
+      "kind": "duration",
+      "value": "15",
+      "unit": "day",
+      "role": "notice",
+      "at": "122|15 days"
+    },
+    {
+      "id": "t11",
+      "kind": "duration",
+      "value": "2",
+      "unit": "business_day",
+      "role": "other",
+      "at": "124|2 working days"
+    },
+    {
+      "id": "t12",
+      "kind": "duration",
+      "value": "4",
+      "unit": "business_day",
+      "role": "other",
+      "at": "124|4 working days"
+    },
+    {
+      "id": "t13",
+      "kind": "duration",
+      "value": "7",
+      "unit": "day",
+      "role": "deadline",
+      "at": "131|7 days"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "l1",
+      "relation": "before",
+      "at": "39|in advance"
+    },
+    {
+      "id": "l2",
+      "relation": "by",
+      "at": "42|on or (where the Authority agrees) before the date or dates given in the Purchase Order",
+      "note": "The date is in the Purchase Order. \"Where the Authority agrees\" only allows earlier delivery, so it is not a condition on the duty."
+    },
+    {
+      "id": "l17",
+      "relation": "within",
+      "at": "42|with immediate effect"
+    },
+    {
+      "id": "l3",
+      "relation": "within",
+      "times": [
+        "t1"
+      ],
+      "anchor": "49|receiving the Goods",
+      "at": "49|within 30 days of receiving the Goods"
+    },
+    {
+      "id": "l4",
+      "relation": "within",
+      "times": [
+        "t2"
+      ],
+      "anchor": "50|notified delivery date",
+      "at": "50|within 10 days of the notified delivery date"
+    },
+    {
+      "id": "l5",
+      "relation": "within",
+      "anchor": "54|receiving the Goods",
+      "at": "54|within a reasonable time of receiving the Goods"
+    },
+    {
+      "id": "l6",
+      "relation": "within",
+      "times": [
+        "t5"
+      ],
+      "anchor": "59#1|guarantee period",
+      "at": "59|within the guarantee period or within 30 days thereafter"
+    },
+    {
+      "id": "l7",
+      "relation": "within",
+      "at": "59|as quickly as possible"
+    },
+    {
+      "id": "l8",
+      "relation": "within",
+      "times": [
+        "t6"
+      ],
+      "anchor": "64|receiving notification >> has been despatched",
+      "at": "64|within 10 days of receiving >> has been despatched"
+    },
+    {
+      "id": "l9",
+      "relation": "on",
+      "anchor": "70|installation work is complete",
+      "at": "70|when the installation work is complete"
+    },
+    {
+      "id": "l10",
+      "relation": "during",
+      "anchor": "71|any installation works",
+      "at": "71|during any installation works"
+    },
+    {
+      "id": "l11",
+      "relation": "within",
+      "times": [
+        "t7"
+      ],
+      "anchor": "78|receiving it",
+      "at": "78|within 30 days of receiving it"
+    },
+    {
+      "id": "l12",
+      "relation": "within",
+      "times": [
+        "t8"
+      ],
+      "anchor": "115|receipt of a valid invoice",
+      "at": "115|within 30 days of receipt of a valid invoice"
+    },
+    {
+      "id": "l19",
+      "relation": "within",
+      "at": "119|forthwith"
+    },
+    {
+      "id": "l13",
+      "relation": "within",
+      "times": [
+        "t9"
+      ],
+      "anchor": "120|being required by the Authority in writing to do so",
+      "at": "120|within thirty days of being required by the Authority in writing to do so"
+    },
+    {
+      "id": "l18",
+      "relation": "within",
+      "at": "120|with immediate effect"
+    },
+    {
+      "id": "l14",
+      "relation": "at_least_before",
+      "times": [
+        "t10"
+      ],
+      "anchor": "122|changed address",
+      "at": "122|15 days notice of a changed address"
+    },
+    {
+      "id": "l15",
+      "relation": "before",
+      "anchor": "129|resorting to litigation",
+      "at": "129|Before resorting to litigation"
+    },
+    {
+      "id": "l16",
+      "relation": "within",
+      "times": [
+        "t13"
+      ],
+      "anchor": "131|request by one party >> dispute to mediation",
+      "at": "131|within 7 days of the request >> dispute to mediation"
+    }
+  ],
+  "amounts": [
+    {
+      "id": "a1",
+      "kind": "fixed",
+      "role": "price",
+      "at": "9|price for the Goods given in the Purchase Order",
+      "note": "The figure is in the Purchase Order."
+    },
+    {
+      "id": "a3",
+      "kind": "formula",
+      "role": "refund",
+      "at": "57|any payment it has made to the Supplier"
+    },
+    {
+      "id": "a2",
+      "kind": "formula",
+      "role": "tax",
+      "at": "79|a sum equivalent to any Value Added Tax chargeable on the Goods supplied"
+    }
+  ],
+  "norms": [
+    {
+      "id": "n1",
+      "type": "obligation",
+      "trigger": "30|shall",
+      "action": "30|supply the Goods >> the Purchase Order",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "obligation",
+      "trigger": "31|shall",
+      "action": "32|be to the reasonable satisfaction of the Authority",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "obligation",
+      "trigger": "31|shall",
+      "action": "33|be fit and sufficient >> by the Authority",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "obligation",
+      "trigger": "31|shall",
+      "action": "34|be of the same quality and description as any sample provided",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "obligation",
+      "trigger": "31|shall",
+      "action": "35|comply with any requirements or specifications given on the Purchase Order",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "obligation",
+      "trigger": "37|shall",
+      "action": "37|deliver the Goods to the address for delivery given in the Purchase Order",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n7",
+      "type": "obligation",
+      "trigger": "39|shall",
+      "action": "39|agree delivery times with the Authority",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x1",
+        "x2"
+      ],
+      "deadlines": [
+        "l1"
+      ]
+    },
+    {
+      "id": "n8",
+      "type": "obligation",
+      "trigger": "40|shall",
+      "action": "40|comply with any rules >> access to its premises",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x1"
+      ]
+    },
+    {
+      "id": "n9",
+      "type": "obligation",
+      "trigger": "41#1|shall",
+      "action": "41|include unloading the Goods >> reasonably direct",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x3"
+      ]
+    },
+    {
+      "id": "n10",
+      "type": "obligation",
+      "trigger": "42#1|shall",
+      "action": "42#1|deliver the Goods",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "deadlines": [
+        "l2"
+      ]
+    },
+    {
+      "id": "n11",
+      "type": "right",
+      "trigger": "42|shall entitle",
+      "action": "42|give the Supplier notice terminating the Contract",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x4"
+      ],
+      "deadlines": [
+        "l17"
+      ]
+    },
+    {
+      "id": "n12",
+      "type": "obligation",
+      "trigger": "46|shall",
+      "action": "46|be accompanied by a delivery note >> from the Purchase Order",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n13",
+      "type": "obligation",
+      "trigger": "47|shall",
+      "action": "47|specify the means of transport >> returned to the Supplier",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x5"
+      ]
+    },
+    {
+      "id": "n14",
+      "type": "obligation",
+      "trigger": "48|shall",
+      "action": "48|either repair or replace the Goods in question (at the choice of the Authority)",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x6",
+        "x7",
+        "x8"
+      ],
+      "deadlines": [
+        "l3",
+        "l4"
+      ],
+      "note": "The deadlines limit the Authority's report of damage or non-arrival, on which the duty depends."
+    },
+    {
+      "id": "n15",
+      "type": "obligation",
+      "trigger": "52#1|shall",
+      "action": "52|permit the Authority to inspect the Goods",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n16",
+      "type": "obligation",
+      "trigger": "52#2|shall",
+      "action": "52|provide all reasonable assistance to the Authority in undertaking an inspection",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n17",
+      "type": "right",
+      "trigger": "54|may",
+      "action": "54|reject any of the Goods which fail to meet the requirements of this Contract",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x9"
+      ],
+      "deadlines": [
+        "l5"
+      ]
+    },
+    {
+      "id": "n18",
+      "type": "right",
+      "trigger": "55|shall be entitled to",
+      "action": "56|have the Goods concerned >> comply with this Contract",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x10"
+      ]
+    },
+    {
+      "id": "n19",
+      "type": "right",
+      "trigger": "55|shall be entitled to",
+      "action": "57|obtain a refund of any payment it has made to the Supplier",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x10"
+      ],
+      "amounts": [
+        "a3"
+      ]
+    },
+    {
+      "id": "n20",
+      "type": "obligation",
+      "trigger": "59#1|shall",
+      "action": "59|remedy such defect >> without cost to the Authority",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x11"
+      ],
+      "deadlines": [
+        "l6",
+        "l7"
+      ]
+    },
+    {
+      "id": "n21",
+      "type": "obligation",
+      "trigger": "60|shall",
+      "action": "60|be returned at the Supplier’s expense",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "note": "The Supplier bears the cost; who sends the Goods back is not said."
+    },
+    {
+      "id": "n22",
+      "type": "obligation",
+      "trigger": "62#1|shall",
+      "action": "62|be appropriately packaged and clearly labelled",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n23",
+      "type": "obligation",
+      "trigger": "62#2|shall",
+      "action": "62|comply with any reasonable requirements >> statutory requirements",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n24",
+      "type": "obligation",
+      "trigger": "62#3|shall",
+      "action": "62|be clearly indicated",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x12"
+      ]
+    },
+    {
+      "id": "n25",
+      "type": "obligation",
+      "trigger": "63#2|shall",
+      "action": "63|be destroyed",
+      "conditions": [
+        "x13"
+      ],
+      "note": "The contract does not say who destroys the packaging; probably the Authority."
+    },
+    {
+      "id": "n26",
+      "type": "obligation",
+      "trigger": "64|shall only",
+      "action": "64|accept liability for packaging >> dispatch by the Authority",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x14"
+      ],
+      "deadlines": [
+        "l8"
+      ],
+      "note": "Worded as a duty, but in effect a limit on the Authority's liability; could be read as an exemption."
+    },
+    {
+      "id": "n27",
+      "type": "prohibition",
+      "trigger": "67#1|shall",
+      "action": "67|make no delivery of plant, materials or equipment",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15",
+        "x16"
+      ]
+    },
+    {
+      "id": "n28",
+      "type": "prohibition",
+      "trigger": "67|shall not",
+      "action": "67|commence any installation work",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15",
+        "x16"
+      ]
+    },
+    {
+      "id": "n29",
+      "type": "obligation",
+      "trigger": "68|shall",
+      "action": "68|carry out the installation work diligently and with reasonable skill and care",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15"
+      ]
+    },
+    {
+      "id": "n30",
+      "type": "obligation",
+      "trigger": "69#1|shall",
+      "action": "69|comply with the Authority’s requirements >> use of its premises",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15"
+      ]
+    },
+    {
+      "id": "n31",
+      "type": "obligation",
+      "trigger": "69#2|shall",
+      "action": "69|co-ordinate its work >> work for the Authority",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15"
+      ]
+    },
+    {
+      "id": "n32",
+      "type": "obligation",
+      "trigger": "70#1|shall",
+      "action": "70|keep the Authority’s premises clean and tidy at all times",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15"
+      ]
+    },
+    {
+      "id": "n33",
+      "type": "obligation",
+      "trigger": "70#2|shall",
+      "action": "70|remove all plant and unused materials",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x15"
+      ],
+      "deadlines": [
+        "l9"
+      ]
+    },
+    {
+      "id": "n34",
+      "type": "right",
+      "trigger": "71|shall have the power",
+      "action": "71|give notice to the Supplier requiring >> any Goods which are not in accordance with the Contract",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "deadlines": [
+        "l10"
+      ],
+      "note": "One act (giving notice); the items say what it may require."
+    },
+    {
+      "id": "n35",
+      "type": "obligation",
+      "trigger": "76|shall",
+      "action": "76|pay the Supplier the Price",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "amounts": [
+        "a1"
+      ]
+    },
+    {
+      "id": "n36",
+      "type": "obligation",
+      "trigger": "77#1|shall",
+      "action": "77|submit an invoice >> given in the Purchase Order",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n37",
+      "type": "obligation",
+      "trigger": "77#2|shall",
+      "action": "77|contain the Order Number >> and the Price",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n38",
+      "type": "obligation",
+      "trigger": "78|shall",
+      "action": "78|pay the Supplier’s invoice",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x17"
+      ],
+      "deadlines": [
+        "l11"
+      ],
+      "amounts": [
+        "a1"
+      ]
+    },
+    {
+      "id": "n39",
+      "type": "obligation",
+      "trigger": "79|shall",
+      "action": "79|pay the Supplier a sum equivalent >> on the Goods supplied",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x18"
+      ],
+      "amounts": [
+        "a2"
+      ]
+    },
+    {
+      "id": "n40",
+      "type": "obligation",
+      "trigger": "80#1|shall",
+      "action": "80|implement any legislative requirement >> at no cost to the Authority",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n41",
+      "type": "obligation",
+      "trigger": "80#2|shall",
+      "action": "80|provide all reasonable assistance to facilitate any such requirement",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ]
+    },
+    {
+      "id": "n42",
+      "type": "right",
+      "trigger": "82|may",
+      "action": "82|be deducted from any sum then due >> other agreement with the Authority",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x19"
+      ]
+    },
+    {
+      "id": "n79",
+      "type": "obligation",
+      "trigger": "84|warrants that",
+      "action": "84|none of the Goods shall infringe >> of any third party",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x35"
+      ],
+      "note": "A promise about the future, so a duty though worded as a warranty."
+    },
+    {
+      "id": "n43",
+      "type": "obligation",
+      "trigger": "85|shall",
+      "action": "85|indemnify the Authority >> breach of Condition 12.1",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n44",
+      "type": "obligation",
+      "trigger": "90|shall",
+      "action": "90|indemnify the Authority >> breach of Condition 13.1",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n45",
+      "type": "obligation",
+      "trigger": "91|shall",
+      "action": "91|notify the Authority >> performance of this Contract",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n46",
+      "type": "obligation",
+      "trigger": "92#1|shall",
+      "action": "92|notify the Supplier >> may affect the Supplier",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ]
+    },
+    {
+      "id": "n47",
+      "type": "obligation",
+      "trigger": "92#2|shall",
+      "action": "92|draw these hazards >> affected by them",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n48",
+      "type": "obligation",
+      "trigger": "92#2|shall",
+      "action": "92|instruct such persons in connection with any necessary safety measures",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n49",
+      "type": "obligation",
+      "trigger": "94|undertakes to",
+      "action": "94|comply and to procure >> 1911 to 1989",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n51",
+      "type": "obligation",
+      "trigger": "95|undertakes to",
+      "action": "95|keep secret and not to disclose >> reason of this Contract",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x20"
+      ],
+      "note": "Keeping secret and making staff do so is one duty."
+    },
+    {
+      "id": "n53",
+      "type": "obligation",
+      "trigger": "98#1|shall",
+      "action": "98|conduct an annual self-assessment of its compliance with the Authority’s security policy",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n54",
+      "type": "obligation",
+      "trigger": "98#2|shall",
+      "action": "98|be provided to the Supplier",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "note": "Details of the security policy; in brackets in the text."
+    },
+    {
+      "id": "n55",
+      "type": "obligation",
+      "trigger": "98#3|shall",
+      "action": "98|report such findings >> requested by the Authority’s representative",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n56",
+      "type": "right",
+      "trigger": "99|may",
+      "action": "99|make available a particular >> referred to in Condition 15.1",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ]
+    },
+    {
+      "id": "n57",
+      "type": "obligation",
+      "trigger": "99|shall",
+      "action": "99|use that self- >> assessment tool",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x21"
+      ]
+    },
+    {
+      "id": "n58",
+      "type": "obligation",
+      "trigger": "107|shall",
+      "action": "107|indemnify the Authority >> breach of this Contract by the Supplier",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n59",
+      "type": "obligation",
+      "trigger": "108|shall",
+      "action": "108|produce the relevant policy of insurance together with evidence of payment of its latest premium",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x22"
+      ]
+    },
+    {
+      "id": "n60",
+      "type": "prohibition",
+      "trigger": "110#1|shall",
+      "action": "110|be no change to the amount of or description of the Goods or the Price",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x23"
+      ],
+      "note": "\"There shall be no change ... unless\": read as a bar on both parties, like \"may not be varied unless\"."
+    },
+    {
+      "id": "n61",
+      "type": "prohibition",
+      "trigger": "111|may not",
+      "action": "111|be varied or amended",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x24"
+      ]
+    },
+    {
+      "id": "n62",
+      "type": "prohibition",
+      "trigger": "113|shall not",
+      "action": "113|assign nor sub-contract any part of this Contract",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x25"
+      ]
+    },
+    {
+      "id": "n63",
+      "type": "obligation",
+      "trigger": "115|shall",
+      "action": "115|ensure that the sub-contract has a term requiring the Supplier to pay that supplier or contractor",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x26"
+      ],
+      "deadlines": [
+        "l12"
+      ],
+      "note": "The 30 days run on the payment the sub-contract must provide for."
+    },
+    {
+      "id": "n64",
+      "type": "right",
+      "trigger": "119|shall have the right",
+      "action": "119|terminate this Contract by written notice >> liquidator or administrator",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x27"
+      ],
+      "deadlines": [
+        "l19"
+      ]
+    },
+    {
+      "id": "n65",
+      "type": "right",
+      "trigger": "120|shall be entitled to",
+      "action": "120|terminate this Contract by notice to the Supplier",
+      "bearers": [
+        "p1"
+      ],
+      "counterparties": [
+        "p2"
+      ],
+      "conditions": [
+        "x28"
+      ],
+      "deadlines": [
+        "l18",
+        "l13"
+      ]
+    },
+    {
+      "id": "n66",
+      "type": "obligation",
+      "trigger": "122#1|must",
+      "action": "122|be given in writing and must be delivered in person or sent by post",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "n67",
+      "type": "obligation",
+      "trigger": "122#3|must",
+      "action": "122|be sent to the address for communications given in the Purchase Order",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "n68",
+      "type": "right",
+      "trigger": "122|may",
+      "action": "122|be altered at any time by the altering Party",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "deadlines": [
+        "l14"
+      ]
+    },
+    {
+      "id": "n69",
+      "type": "obligation",
+      "trigger": "123|must",
+      "action": "123|be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ]
+    },
+    {
+      "id": "n70",
+      "type": "obligation",
+      "trigger": "126|shall",
+      "action": "126|comply with the Freedom >> relation to the Contract",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "n71",
+      "type": "obligation",
+      "trigger": "127|agrees to",
+      "action": "127|assist and cooperate >> under the FOI Act",
+      "bearers": [
+        "p2"
+      ],
+      "counterparties": [
+        "p1"
+      ],
+      "conditions": [
+        "x29"
+      ]
+    },
+    {
+      "id": "n72",
+      "type": "obligation",
+      "trigger": "129|shall",
+      "action": "129|attempt in good faith >> connection with this Contract",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "deadlines": [
+        "l15"
+      ]
+    },
+    {
+      "id": "n73",
+      "type": "right",
+      "trigger": "130|may",
+      "action": "130|refer the dispute to mediation by a neutral advisor or mediator",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x30"
+      ]
+    },
+    {
+      "id": "n74",
+      "type": "obligation",
+      "trigger": "131|shall",
+      "action": "131|apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x31"
+      ],
+      "deadlines": [
+        "l16"
+      ]
+    },
+    {
+      "id": "n75",
+      "type": "obligation",
+      "trigger": "132#1|shall",
+      "action": "132|seek to agree directions for how the mediation is conducted",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "n76",
+      "type": "obligation",
+      "trigger": "132#2|shall",
+      "action": "132|seek directions from the Mediator",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x32"
+      ]
+    },
+    {
+      "id": "n77",
+      "type": "obligation",
+      "trigger": "133#1|shall",
+      "action": "133|be reduced to writing",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x33"
+      ]
+    },
+    {
+      "id": "n78",
+      "type": "obligation",
+      "trigger": "135#2|shall",
+      "action": "135|exclusive jurisdiction of the courts of England and Wales",
+      "bearers": [
+        "p1",
+        "p2"
+      ],
+      "counterparties": [
+        "p1",
+        "p2"
+      ],
+      "conditions": [
+        "x34"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "relation": "refers_to",
+      "targets": [
+        "c7"
+      ],
+      "at": "55|this clause",
+      "note": "The rejection happens under 7.3, so read as the whole of clause 7."
+    },
+    {
+      "id": "r2",
+      "relation": "breach_of",
+      "targets": [
+        "c12.1"
+      ],
+      "at": "85|Condition 12.1"
+    },
+    {
+      "id": "r3",
+      "relation": "breach_of",
+      "targets": [
+        "c13.1"
+      ],
+      "at": "90|Condition 13.1"
+    },
+    {
+      "id": "r4",
+      "relation": "refers_to",
+      "targets": [
+        "c14.2"
+      ],
+      "at": "96#1|this Condition",
+      "note": "The contract calls its second-level paragraphs \"Condition 12.1\", so read as 14.2, not 14."
+    },
+    {
+      "id": "r5",
+      "relation": "breach_of",
+      "targets": [
+        "c14.2"
+      ],
+      "at": "96#2|this Condition",
+      "note": "As r4."
+    },
+    {
+      "id": "r6",
+      "relation": "refers_to",
+      "targets": [
+        "c15.1"
+      ],
+      "at": "99|Condition 15.1"
+    }
+  ],
+  "consequences": [
+    {
+      "id": "q1",
+      "scope": "duty",
+      "duty": "n10",
+      "norm": "n11",
+      "at": "42|any failure to deliver the Goods >> given in the Purchase Order"
+    },
+    {
+      "id": "q2",
+      "scope": "duty",
+      "duty": "n6",
+      "norm": "n14",
+      "at": "48|failed to arrive at the Authority after dispatch by the Supplier"
+    },
+    {
+      "id": "q3",
+      "scope": "agreement",
+      "norm": "n17",
+      "at": "54|fail to meet the requirements of this Contract"
+    },
+    {
+      "id": "q4",
+      "scope": "agreement",
+      "norm": "n18",
+      "at": "54|fail to meet the requirements of this Contract"
+    },
+    {
+      "id": "q5",
+      "scope": "agreement",
+      "norm": "n19",
+      "at": "54|fail to meet the requirements of this Contract"
+    },
+    {
+      "id": "q6",
+      "scope": "clause",
+      "clause": "c3.2",
+      "norm": "n20",
+      "at": "59|any defect which arose >> normal use of the Goods",
+      "note": "A defect is a failure to meet the standards in 3.2; the text does not name the clause."
+    },
+    {
+      "id": "q7",
+      "scope": "agreement",
+      "norm": "n34",
+      "at": "74|not in accordance with the Contract"
+    },
+    {
+      "id": "q8",
+      "scope": "duty",
+      "norm": "n43",
+      "at": "85|any breach of Condition 12.1",
+      "duty": "n79"
+    },
+    {
+      "id": "q9",
+      "scope": "clause",
+      "clause": "c13.1",
+      "norm": "n44",
+      "at": "90|any breach of Condition 13.1"
+    },
+    {
+      "id": "q10",
+      "scope": "agreement",
+      "norm": "n58",
+      "at": "107|breach of this Contract by the Supplier"
+    },
+    {
+      "id": "q11",
+      "scope": "agreement",
+      "norm": "n65",
+      "at": "120|the Supplier has committed a material breach of this Contract"
+    }
+  ]
+}

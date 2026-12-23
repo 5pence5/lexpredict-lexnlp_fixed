@@ -9,12 +9,12 @@ __email__ = "support@contraxsuite.com"
 from collections.abc import Generator
 
 from lexnlp.extract.all_locales.languages import (
-    DEFAULT_LANGUAGE,
     LANG_DE,
     LANG_EN,
     LANG_ES,
     LANG_PT,
     Locale,
+    select_routine,
 )
 from lexnlp.extract.common.annotations.definition_annotation import DefinitionAnnotation
 from lexnlp.extract.de.definitions import get_definition_annotations as get_definition_annotations_de
@@ -31,5 +31,5 @@ ROUTINE_BY_LOCALE = {
 
 
 def get_definition_annotations(locale: str, text: str, **kwargs) -> Generator[DefinitionAnnotation]:
-    routine = ROUTINE_BY_LOCALE.get(Locale(locale).language, ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code])
+    routine = select_routine(ROUTINE_BY_LOCALE, Locale(locale))
     yield from routine(text, **kwargs)

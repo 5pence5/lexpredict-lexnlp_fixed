@@ -1,0 +1,1375 @@
+{
+ "clauses": [
+  {
+   "id": "s1",
+   "label": "Schedule 1",
+   "heading": "THE COLLECTIVE AGREEMENTS",
+   "at": "1|SCHEDULE 1"
+  },
+  {
+   "id": "s1.1",
+   "label": "Schedule 1.1",
+   "parent": "s1",
+   "at": "3|1. The"
+  },
+  {
+   "id": "s1.2",
+   "label": "Schedule 1.2",
+   "parent": "s1",
+   "at": "4|2. The"
+  },
+  {
+   "id": "s1.3",
+   "label": "Schedule 1.3",
+   "parent": "s1",
+   "at": "5|3. The"
+  },
+  {
+   "id": "s2",
+   "label": "Schedule 2",
+   "heading": "PARTIES TO THE COLLECTIVE AGREEMENTS",
+   "at": "6|SCHEDULE 2"
+  },
+  {
+   "id": "s2A",
+   "label": "Schedule 2.A",
+   "heading": "The Agreements relating to Process and General Workers",
+   "parent": "s2",
+   "at": "8|A. The"
+  },
+  {
+   "id": "s2Ae",
+   "label": "Representing employers",
+   "heading": "Representing employers",
+   "parent": "s2A",
+   "at": "9|Representing employers"
+  },
+  {
+   "id": "s2A1",
+   "label": "Schedule 2.A.1",
+   "parent": "s2Ae",
+   "at": "10|1. the"
+  },
+  {
+   "id": "s2Aw",
+   "label": "Representing employees",
+   "heading": "Representing employees",
+   "parent": "s2A",
+   "at": "11|Representing employees"
+  },
+  {
+   "id": "s2A2",
+   "label": "Schedule 2.A.2",
+   "parent": "s2Aw",
+   "at": "12|2. the"
+  },
+  {
+   "id": "s2B",
+   "label": "Schedule 2.B",
+   "heading": "The Agreements relating to Skilled Craftsmen",
+   "parent": "s2",
+   "at": "13|B. The"
+  },
+  {
+   "id": "s2Be",
+   "label": "Representing employers",
+   "heading": "Representing employers",
+   "parent": "s2B",
+   "at": "14|Representing employers"
+  },
+  {
+   "id": "s2B1",
+   "label": "Schedule 2.B.1",
+   "parent": "s2Be",
+   "at": "15|1. the"
+  },
+  {
+   "id": "s2Bw",
+   "label": "Representing employees",
+   "heading": "Representing employees",
+   "parent": "s2B",
+   "at": "16|Representing employees"
+  },
+  {
+   "id": "s2B2",
+   "label": "Schedule 2.B.2",
+   "parent": "s2Bw",
+   "at": "17|2. the"
+  },
+  {
+   "id": "s3",
+   "label": "Schedule 3",
+   "heading": "MATERIAL PROVISIONS OF THE EXEMPTED AGREEMENTS",
+   "at": "18|SCHEDULE 3"
+  },
+  {
+   "id": "s3A",
+   "label": "Schedule 3.A",
+   "heading": "THE NATIONAL AGREEMENTS FOR PROCESS AND GENERAL WORKERS",
+   "parent": "s3",
+   "at": "20|A. THE"
+  },
+  {
+   "id": "s3Ap",
+   "label": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "heading": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "parent": "s3A",
+   "at": "21|PROTECTION AGAINST"
+  },
+  {
+   "id": "s3At0",
+   "label": "Purpose",
+   "heading": "Purpose",
+   "parent": "s3Ap",
+   "at": "22|Purpose"
+  },
+  {
+   "id": "s3At1",
+   "label": "Scope",
+   "heading": "Scope",
+   "parent": "s3Ap",
+   "at": "24|Scope"
+  },
+  {
+   "id": "s3At2",
+   "label": "Notice of Lay-off",
+   "heading": "Notice of Lay-off",
+   "parent": "s3Ap",
+   "at": "26|Notice of Lay-off"
+  },
+  {
+   "id": "s3At3",
+   "label": "Benefits",
+   "heading": "Benefits",
+   "parent": "s3Ap",
+   "at": "29|Benefits"
+  },
+  {
+   "id": "s3At4",
+   "label": "Conditions",
+   "heading": "Conditions",
+   "parent": "s3Ap",
+   "at": "34|Conditions"
+  },
+  {
+   "id": "s3At5",
+   "label": "General",
+   "heading": "General",
+   "parent": "s3Ap",
+   "at": "51|General"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "s3At0",
+   "at": "23|1. It"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "s3At1",
+   "at": "25|2. This"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "s3At2",
+   "at": "27|3. If"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "s3At3",
+   "at": "30|4.—(a)"
+  },
+  {
+   "id": "c4a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": "30|(a) Subject"
+  },
+  {
+   "id": "c4b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": "31|(b) To"
+  },
+  {
+   "id": "c4c",
+   "label": "4(c)",
+   "parent": "c4",
+   "at": "32|(c) In"
+  },
+  {
+   "id": "c4d",
+   "label": "4(d)",
+   "parent": "c4",
+   "at": "33|(d) Payments"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "s3At4",
+   "at": "35|5. The"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": "36|(a) That"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": "37|(b) In"
+  },
+  {
+   "id": "c5c",
+   "label": "5(c)",
+   "parent": "c5",
+   "at": "38|(c) In"
+  },
+  {
+   "id": "c5d",
+   "label": "5(d)",
+   "parent": "c5",
+   "at": "41|(d) In"
+  },
+  {
+   "id": "c5e",
+   "label": "5(e)",
+   "parent": "c5",
+   "at": "42|(e) Any"
+  },
+  {
+   "id": "c5f",
+   "label": "5(f)",
+   "parent": "c5",
+   "at": "49|(f) Holidays"
+  },
+  {
+   "id": "c5g",
+   "label": "5(g)",
+   "parent": "c5",
+   "at": "50|(g) Where"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "s3At5",
+   "at": "52|6. Any"
+  },
+  {
+   "id": "s3B",
+   "label": "Schedule 3.B",
+   "heading": "THE NATIONAL AGREEMENTS COVERING SKILLED CRAFTSMEN WHO ARE FOUR-SHIFT WORKERS AND THOSE OTHER THAN FOUR-SHIFT WORKERS",
+   "parent": "s3",
+   "at": "54|B. THE"
+  },
+  {
+   "id": "s3Bp",
+   "label": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "heading": "PROTECTION AGAINST LAY-OFF AND SHORT-TIME WORKING",
+   "parent": "s3B",
+   "at": "55|PROTECTION AGAINST"
+  },
+  {
+   "id": "s3Bt0",
+   "label": "Purpose",
+   "heading": "Purpose",
+   "parent": "s3Bp",
+   "at": "56|Purpose"
+  },
+  {
+   "id": "s3Bt1",
+   "label": "Scope",
+   "heading": "Scope",
+   "parent": "s3Bp",
+   "at": "58|Scope"
+  },
+  {
+   "id": "s3Bt2",
+   "label": "Notice of Lay-off",
+   "heading": "Notice of Lay-off",
+   "parent": "s3Bp",
+   "at": "60|Notice of Lay-off"
+  },
+  {
+   "id": "s3Bt3",
+   "label": "Benefits",
+   "heading": "Benefits",
+   "parent": "s3Bp",
+   "at": "63|Benefits"
+  },
+  {
+   "id": "s3Bt4",
+   "label": "Conditions",
+   "heading": "Conditions",
+   "parent": "s3Bp",
+   "at": "68|Conditions"
+  },
+  {
+   "id": "s3Bt5",
+   "label": "General",
+   "heading": "General",
+   "parent": "s3Bp",
+   "at": "84|General"
+  },
+  {
+   "id": "c33",
+   "label": "33",
+   "parent": "s3Bt0",
+   "at": "57|33. It"
+  },
+  {
+   "id": "c34",
+   "label": "34",
+   "parent": "s3Bt1",
+   "at": "59|34. These"
+  },
+  {
+   "id": "c35",
+   "label": "35",
+   "parent": "s3Bt2",
+   "at": "61|35. If"
+  },
+  {
+   "id": "c36",
+   "label": "36",
+   "parent": "s3Bt3",
+   "at": "64|36. Subject"
+  },
+  {
+   "id": "c37",
+   "label": "37",
+   "parent": "s3Bt3",
+   "at": "65|37. To"
+  },
+  {
+   "id": "c38",
+   "label": "38",
+   "parent": "s3Bt3",
+   "at": "66|38. In"
+  },
+  {
+   "id": "c39",
+   "label": "39",
+   "parent": "s3Bt3",
+   "at": "67|39. Payments"
+  },
+  {
+   "id": "c40",
+   "label": "40",
+   "parent": "s3Bt4",
+   "at": "69|40. The"
+  },
+  {
+   "id": "c41",
+   "label": "41",
+   "parent": "s3Bt5",
+   "at": "85|41. Any"
+  },
+  {
+   "id": "c40a",
+   "label": "40(a)",
+   "parent": "c40",
+   "at": "70|(a) That"
+  },
+  {
+   "id": "c40b",
+   "label": "40(b)",
+   "parent": "c40",
+   "at": "71|(b) In"
+  },
+  {
+   "id": "c40c",
+   "label": "40(c)",
+   "parent": "c40",
+   "at": "72|(c) In"
+  },
+  {
+   "id": "c40d",
+   "label": "40(d)",
+   "parent": "c40",
+   "at": "75|(d) In"
+  },
+  {
+   "id": "c40e",
+   "label": "40(e)",
+   "parent": "c40",
+   "at": "76|(e) Any"
+  },
+  {
+   "id": "c40f",
+   "label": "40(f)",
+   "parent": "c40",
+   "at": "82|(f) Holidays"
+  },
+  {
+   "id": "c40g",
+   "label": "40(g)",
+   "parent": "c40",
+   "at": "83|(g) Where"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pBF",
+   "name": "British Paper and Board Industry Federation",
+   "kind": "company",
+   "at": "10|British Paper and Board Industry Federation"
+  },
+  {
+   "id": "pSG",
+   "name": "Society of Graphical and Allied Trades",
+   "kind": "company",
+   "at": "12|Society of Graphical and Allied Trades"
+  },
+  {
+   "id": "pTG",
+   "name": "Transport and General Workers' Union",
+   "kind": "company",
+   "at": "12|Transport and General Workers' Union"
+  },
+  {
+   "id": "pGM",
+   "name": "General and Municipal Workers' Union",
+   "kind": "company",
+   "at": "12|General and Municipal Workers' Union"
+  },
+  {
+   "id": "pAE",
+   "name": "Amalgamated Union of Engineering Workers (Engineering Section)",
+   "kind": "company",
+   "at": "17|Amalgamated Union of Engineering Workers (Engineering Section)"
+  },
+  {
+   "id": "pEE",
+   "name": "Electrical, Electronic, Telecommunications and Plumbing Union",
+   "kind": "company",
+   "at": "17|Electrical, Electronic, Telecommunications and Plumbing Union"
+  },
+  {
+   "id": "pTP",
+   "name": "Transport and General Workers' Union (Power and Engineering Group)",
+   "kind": "company",
+   "at": "17|Transport and General Workers' Union (Power and Engineering Group)"
+  },
+  {
+   "id": "pAP",
+   "name": "Association of Patternmakers and Allied Craftsmen",
+   "kind": "company",
+   "at": "17|Association of Patternmakers and Allied Craftsmen"
+  },
+  {
+   "id": "pUC",
+   "name": "Union of Construction, Allied Trades and Technicians",
+   "kind": "company",
+   "at": "17|Union of Construction, Allied Trades and Technicians"
+  },
+  {
+   "id": "pUN",
+   "name": "Unions",
+   "kind": "class",
+   "at": "39|Unions",
+   "note": "The unions listed in Schedule 2, given a duty together."
+  },
+  {
+   "id": "pMI",
+   "name": "Mill",
+   "kind": "class",
+   "aliases": [
+    "Management",
+    "Company",
+    "employer"
+   ],
+   "not_in": [
+    "Mill Notice Board"
+   ],
+   "at": "25|Mill",
+   "note": "The employing mill, also called the Company and Management. Lower-case 'mill' and 'company' are left out because they are used generally."
+  },
+  {
+   "id": "pEM",
+   "name": "employees",
+   "kind": "class",
+   "aliases": [
+    "employee",
+    "workpeople"
+   ],
+   "not_in": [
+    "Representing employees"
+   ],
+   "at": "23|employees"
+  }
+ ],
+ "definitions": [],
+ "conditions": [
+  {
+   "id": "xA1",
+   "kind": "condition",
+   "at": "27|If circumstances arise where it is not possible to avoid short-time working"
+  },
+  {
+   "id": "xA2",
+   "kind": "condition",
+   "at": "27|where they are likely to be “stood off” for more than one shift in any pay week"
+  },
+  {
+   "id": "xA3",
+   "kind": "condition",
+   "at": "36|That the employees are capable of >> usual work is not available"
+  },
+  {
+   "id": "xA4",
+   "kind": "condition",
+   "at": "41|on condition that normal working continues in those sections unaffected by the lay-off"
+  },
+  {
+   "id": "xA5",
+   "kind": "condition",
+   "at": "38|In the event of dislocation of production or distribution occasioned >> outside the control of the Company"
+  },
+  {
+   "id": "xA6",
+   "kind": "condition",
+   "at": "50|Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave"
+  },
+  {
+   "id": "xA7",
+   "kind": "condition",
+   "at": "52|if it is not satisfactorily resolved"
+  },
+  {
+   "id": "xB1",
+   "kind": "condition",
+   "at": "61|If circumstances arise where it is not possible to avoid short-time working"
+  },
+  {
+   "id": "xB2",
+   "kind": "condition",
+   "at": "61|where they are likely to be “stood off” for more than one shift in any pay week"
+  },
+  {
+   "id": "xB3",
+   "kind": "condition",
+   "at": "70|That the employees are capable of >> usual work is not available"
+  },
+  {
+   "id": "xB4",
+   "kind": "condition",
+   "at": "75|on condition that normal working continues in those sections unaffected by the lay-off"
+  },
+  {
+   "id": "xB5",
+   "kind": "condition",
+   "at": "72|In the event of dislocation of production or distribution occasioned >> outside the control of the Company"
+  },
+  {
+   "id": "xB6",
+   "kind": "condition",
+   "at": "83|Where an employee has been suspended without pay for disciplinary reasons or has been absent without leave"
+  }
+ ],
+ "times": [
+  {
+   "id": "tA1",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "period",
+   "at": "25|four weeks",
+   "note": "A minimum: not less than."
+  },
+  {
+   "id": "tA2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "notice",
+   "at": "27|one week"
+  },
+  {
+   "id": "tA3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "42|three month"
+  },
+  {
+   "id": "tAd0a",
+   "kind": "date",
+   "role": "period",
+   "at": "43|1st February"
+  },
+  {
+   "id": "tAd0b",
+   "kind": "date",
+   "role": "period",
+   "at": "43|30th April"
+  },
+  {
+   "id": "tAd1a",
+   "kind": "date",
+   "role": "period",
+   "at": "44|1st May"
+  },
+  {
+   "id": "tAd1b",
+   "kind": "date",
+   "role": "period",
+   "at": "44|31st July"
+  },
+  {
+   "id": "tAd2a",
+   "kind": "date",
+   "role": "period",
+   "at": "45|1st August"
+  },
+  {
+   "id": "tAd2b",
+   "kind": "date",
+   "role": "period",
+   "at": "45|31st October"
+  },
+  {
+   "id": "tAd3a",
+   "kind": "date",
+   "role": "period",
+   "at": "46|1st November"
+  },
+  {
+   "id": "tAd3b",
+   "kind": "date",
+   "role": "period",
+   "at": "46|31st January"
+  },
+  {
+   "id": "tA9",
+   "kind": "date",
+   "value": "1975-12-11",
+   "role": "other",
+   "at": "47|11th December 1975"
+  },
+  {
+   "id": "tA10",
+   "kind": "date",
+   "value": "1976-12-14",
+   "role": "other",
+   "at": "47|14th December 1976"
+  },
+  {
+   "id": "tA11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "hour",
+   "role": "other",
+   "at": "48|30 hours",
+   "note": "Contracted working hours in an example."
+  },
+  {
+   "id": "tA12",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "48|three month"
+  },
+  {
+   "id": "tB1",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "period",
+   "at": "59|four weeks",
+   "note": "A minimum: not less than."
+  },
+  {
+   "id": "tB2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "notice",
+   "at": "61|one week"
+  },
+  {
+   "id": "tB3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "76|three month"
+  },
+  {
+   "id": "tBd0a",
+   "kind": "date",
+   "role": "period",
+   "at": "77|1st February"
+  },
+  {
+   "id": "tBd0b",
+   "kind": "date",
+   "role": "period",
+   "at": "77|30th April"
+  },
+  {
+   "id": "tBd1a",
+   "kind": "date",
+   "role": "period",
+   "at": "78|1st May"
+  },
+  {
+   "id": "tBd1b",
+   "kind": "date",
+   "role": "period",
+   "at": "78|31st July"
+  },
+  {
+   "id": "tBd2a",
+   "kind": "date",
+   "role": "period",
+   "at": "79|1st August"
+  },
+  {
+   "id": "tBd2b",
+   "kind": "date",
+   "role": "period",
+   "at": "79|31st October"
+  },
+  {
+   "id": "tBd3a",
+   "kind": "date",
+   "role": "period",
+   "at": "80|1st November"
+  },
+  {
+   "id": "tBd3b",
+   "kind": "date",
+   "role": "period",
+   "at": "80|31st January"
+  },
+  {
+   "id": "tB9",
+   "kind": "date",
+   "value": "1976-01-16",
+   "role": "other",
+   "at": "81|16th January 1976"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "lA1",
+   "relation": "at_least_before",
+   "times": [
+    "tA2"
+   ],
+   "at": "27|at least one week's warning"
+  },
+  {
+   "id": "lB1",
+   "relation": "at_least_before",
+   "times": [
+    "tB2"
+   ],
+   "at": "61|at least one week's warning"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "aA1",
+   "kind": "percent",
+   "value": "100",
+   "per": "shift or day",
+   "role": "lay-off pay",
+   "base": "30|mill basic rate",
+   "at": "30|100 per cent"
+  },
+  {
+   "id": "aA2",
+   "kind": "formula",
+   "role": "lay-off pay",
+   "at": "31|the above percentage is applied >> on the shift (or part shift) in question"
+  },
+  {
+   "id": "aA3",
+   "kind": "formula",
+   "role": "hourly rate",
+   "at": "32|dividing the weekly upstanding wage by the number of paid hours on which it is based"
+  },
+  {
+   "id": "aA4",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": "42|maximum total sum of 40 times the individual employee's hourly basic rate",
+   "note": "A multiple of a rate, so no single number."
+  },
+  {
+   "id": "aA5",
+   "kind": "fixed",
+   "value": "6",
+   "currency": "GBP",
+   "role": "supplement",
+   "at": "47|£6"
+  },
+  {
+   "id": "aA6",
+   "kind": "percent",
+   "value": "5",
+   "role": "addition",
+   "at": "47|5 per cent"
+  },
+  {
+   "id": "aA7",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": "48|maximum total sum calculated pro rata contractual hours of the part time worker to 40"
+  },
+  {
+   "id": "aA8",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": "48|30 times the rate per three month period",
+   "note": "A worked example of the pro rata cap."
+  },
+  {
+   "id": "aB1",
+   "kind": "percent",
+   "value": "100",
+   "per": "shift or day",
+   "role": "lay-off pay",
+   "base": "64|mill basic rate",
+   "at": "64|100 per cent"
+  },
+  {
+   "id": "aB2",
+   "kind": "formula",
+   "role": "lay-off pay",
+   "at": "65|the above percentage is applied >> on the shift (or part shift) in question"
+  },
+  {
+   "id": "aB3",
+   "kind": "formula",
+   "role": "hourly rate",
+   "at": "66|dividing the weekly upstanding wage by the number of paid hours on which it is based"
+  },
+  {
+   "id": "aB4",
+   "kind": "cap",
+   "role": "make-up cap",
+   "at": "76|maximum total sum of 40 times the individual employee's hourly basic rate",
+   "note": "A multiple of a rate, so no single number."
+  },
+  {
+   "id": "aB5",
+   "kind": "fixed",
+   "value": "6",
+   "currency": "GBP",
+   "role": "supplement",
+   "at": "81|£6"
+  },
+  {
+   "id": "aB6",
+   "kind": "percent",
+   "value": "5",
+   "role": "addition",
+   "at": "81|5 per cent"
+  }
+ ],
+ "norms": [
+  {
+   "id": "nA1",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|be given at least one week's warning",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA1",
+    "xA2"
+   ],
+   "deadlines": [
+    "lA1"
+   ]
+  },
+  {
+   "id": "nA2",
+   "type": "obligation",
+   "trigger": "28#1|shall",
+   "action": "28|be by notice on the Mill Notice Board",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nA3",
+   "type": "obligation",
+   "trigger": "28#2|shall",
+   "action": "28|specify the time for which it is to remain in force",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nA4",
+   "type": "right",
+   "trigger": "28|may",
+   "action": "28|be given in respect of the whole Mill or in respect of a department or departments of the Mill",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nA5",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA3",
+    "xA4"
+   ],
+   "amounts": [
+    "aA1",
+    "aA2",
+    "aA3"
+   ]
+  },
+  {
+   "id": "nA6",
+   "type": "right",
+   "trigger": "36|may",
+   "action": "36|be required to be performed in any department or in connection with any process within the establishment",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nA7",
+   "type": "obligation",
+   "trigger": "38|would",
+   "action": "38|be made to maintain continuity of production and the guarantee",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA5"
+   ],
+   "note": "The words are 'every effort would be made'; the Mill is taken as the one making it."
+  },
+  {
+   "id": "nA8",
+   "type": "obligation",
+   "trigger": "39|will use every endeavour to",
+   "action": "39|ensure that their members will co-operate with the Management >> in the circumstances prevailing",
+   "bearers": [
+    "pUN"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xA5"
+   ]
+  },
+  {
+   "id": "nA9",
+   "type": "exemption",
+   "trigger": "42|shall",
+   "action": "42|be limited for full time workers to a maximum >> three month period",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "amounts": [
+    "aA4"
+   ]
+  },
+  {
+   "id": "nA10",
+   "type": "exemption",
+   "trigger": "49|do not",
+   "action": "49|rank for benefit under this Agreement",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nA11",
+   "type": "exemption",
+   "trigger": "50|do not",
+   "action": "50|rank for benefit under this Agreement",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xA6"
+   ]
+  },
+  {
+   "id": "nA12",
+   "type": "exemption",
+   "trigger": "48|shall",
+   "action": "48|be limited to a maximum total sum calculated pro rata contractual hours of the part time worker to 40",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "amounts": [
+    "aA7",
+    "aA8"
+   ]
+  },
+  {
+   "id": "nA13",
+   "type": "obligation",
+   "trigger": "52|should",
+   "action": "52|in the first instance raise the matter under the normal mill grievance procedure",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ]
+  },
+  {
+   "id": "nA14",
+   "type": "right",
+   "trigger": "52|may",
+   "action": "52|seek a mill conference under normal procedure",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xA7"
+   ]
+  },
+  {
+   "id": "nA15",
+   "type": "right",
+   "trigger": "53|continues to have the right to",
+   "action": "53|present a complaint direct to an industrial tribunal",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ]
+  },
+  {
+   "id": "nB1",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|be given at least one week's warning",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB1",
+    "xB2"
+   ],
+   "deadlines": [
+    "lB1"
+   ]
+  },
+  {
+   "id": "nB2",
+   "type": "obligation",
+   "trigger": "62#1|shall",
+   "action": "62|be by notice on the Mill Notice Board",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nB3",
+   "type": "obligation",
+   "trigger": "62#2|shall",
+   "action": "62|specify the time for which it is to remain in force",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nB4",
+   "type": "right",
+   "trigger": "62|may",
+   "action": "62|be given in respect of the whole Mill or in respect of a department or departments of the Mill",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nB5",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|be paid at 100 per cent. of their mill basic rate for each shift or day of lay-off",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB3",
+    "xB4"
+   ],
+   "amounts": [
+    "aB1",
+    "aB2",
+    "aB3"
+   ]
+  },
+  {
+   "id": "nB6",
+   "type": "right",
+   "trigger": "70|may",
+   "action": "70|be required to be performed in any department or in connection with any process within the establishment",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nB7",
+   "type": "obligation",
+   "trigger": "72|would",
+   "action": "72|be made to maintain continuity of production and the guarantee",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB5"
+   ],
+   "note": "The words are 'every effort would be made'; the Mill is taken as the one making it."
+  },
+  {
+   "id": "nB8",
+   "type": "obligation",
+   "trigger": "73|will use every endeavour to",
+   "action": "73|ensure that their members will co-operate with the Management >> in the circumstances prevailing",
+   "bearers": [
+    "pUN"
+   ],
+   "counterparties": [
+    "pMI"
+   ],
+   "conditions": [
+    "xB5"
+   ]
+  },
+  {
+   "id": "nB9",
+   "type": "exemption",
+   "trigger": "76|shall",
+   "action": "76|be limited to a maximum total sum of >> three month period",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "amounts": [
+    "aB4"
+   ]
+  },
+  {
+   "id": "nB10",
+   "type": "exemption",
+   "trigger": "82|do not",
+   "action": "82|rank for benefit under this Agreement",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ]
+  },
+  {
+   "id": "nB11",
+   "type": "exemption",
+   "trigger": "83|do not",
+   "action": "83|rank for benefit under this Agreement",
+   "bearers": [
+    "pMI"
+   ],
+   "counterparties": [
+    "pEM"
+   ],
+   "conditions": [
+    "xB6"
+   ]
+  },
+  {
+   "id": "nB12",
+   "type": "obligation",
+   "trigger": "85|should",
+   "action": "85|raise the matter under the normal provisions for avoiding disputes",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ]
+  },
+  {
+   "id": "nB13",
+   "type": "right",
+   "trigger": "85|may",
+   "action": "85|present a complaint to an industrial tribunal >> entitled under this Agreement",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pMI"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "28|this Clause"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ],
+   "at": "35|Clauses 3 and 4"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ],
+   "at": "42|Clauses 3 and 4"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c35"
+   ],
+   "at": "62|this Clause"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c35",
+    "c36"
+   ],
+   "at": "69|Clauses 35 and 36"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c35",
+    "c36"
+   ],
+   "at": "76|Clauses 35 and 36"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "nA5",
+   "norm": "nA13",
+   "at": "52|has not received a payment to which he is entitled under this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "nA5",
+   "norm": "nA14",
+   "at": "52|has not received a payment to which he is entitled under this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "nA5",
+   "norm": "nA15",
+   "at": "52|has not received a payment to which he is entitled under this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "nB5",
+   "norm": "nB12",
+   "at": "85|has not received a payment to which he is entitled under this Agreement"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "nB5",
+   "norm": "nB13",
+   "at": "85|his employer has failed to pay the whole or any part of any guaranteed remuneration"
+  }
+ ],
+ "notes": "Only the schedules to an exemption order are here: they list the agreements and parties, and set out the pay guarantee clauses twice. The employing mill has no single label."
+}

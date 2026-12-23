@@ -1,0 +1,1315 @@
+{
+ "contract": "loan_facility",
+ "title": "Term Loan Facility Agreement",
+ "date": "2025-07-10",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "INTERPRETATION",
+   "parent": null,
+   "starts": "1. INTERPRETATION\n\"Business",
+   "ends": "means 30 June 2032."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "THE FACILITY",
+   "parent": null,
+   "starts": "2. THE FACILITY",
+   "ends": "the Loan is used."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.1 Subject to",
+   "ends": "of a written request."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.2 The Borrower",
+   "ends": "farm at Calder Moor."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.3 Neither the",
+   "ends": "the Loan is used."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "CONDITIONS",
+   "parent": null,
+   "starts": "3. CONDITIONS\n3.1",
+   "ends": "it has received them."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 The Lender",
+   "ends": "and a legal opinion."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 The Agent",
+   "ends": "it has received them."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "INTEREST",
+   "parent": null,
+   "starts": "4. INTEREST\n4.1",
+   "ends": "that interest as well."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 Interest accrues",
+   "ends": "and the Reference Rate."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 The Borrower",
+   "ends": "each Interest Payment Date."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.3 If the",
+   "ends": "that interest as well."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "REPAYMENT",
+   "parent": null,
+   "starts": "5. REPAYMENT\n5.1",
+   "ends": "not be borrowed again."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 The Borrower",
+   "ends": "on the Repayment Date."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 The Borrower",
+   "ends": "the amount repaid early."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.3 Amounts repaid",
+   "ends": "not be borrowed again."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "INFORMATION",
+   "parent": null,
+   "starts": "6. INFORMATION\n6.1",
+   "ends": "within two Business Days."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 The Borrower",
+   "ends": "wind farm is complete."
+  },
+  {
+   "id": "c-6.1(a)",
+   "label": "6.1(a)",
+   "heading": "",
+   "parent": "c-6.1",
+   "starts": "(a) its audited",
+   "ends": "of each financial year;"
+  },
+  {
+   "id": "c-6.1(b)",
+   "label": "6.1(b)",
+   "heading": "",
+   "parent": "c-6.1",
+   "starts": "(b) a Compliance",
+   "ends": "of each quarter; and"
+  },
+  {
+   "id": "c-6.1(c)",
+   "label": "6.1(c)",
+   "heading": "",
+   "parent": "c-6.1",
+   "starts": "(c) a report",
+   "ends": "wind farm is complete."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 If a",
+   "ends": "administration charge of £750."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 The Borrower",
+   "ends": "becoming aware of it."
+  },
+  {
+   "id": "c-6.4",
+   "label": "6.4",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.4 The Agent",
+   "ends": "within two Business Days."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "FINANCIAL COVENANT",
+   "parent": null,
+   "starts": "7. FINANCIAL COVENANT",
+   "ends": "not pay any dividend."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.1 The Borrower",
+   "ends": "in each financial year."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.2 If the",
+   "ends": "of the Compliance Certificate."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.3 While the",
+   "ends": "not pay any dividend."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "GENERAL UNDERTAKINGS",
+   "parent": null,
+   "starts": "8. GENERAL UNDERTAKINGS",
+   "ends": "shares in the Borrower."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 The Borrower",
+   "ends": "except to the Lender."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 Notwithstanding Clause",
+   "ends": "than £100,000 in total."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 The wind",
+   "ends": "the cost on demand."
+  },
+  {
+   "id": "c-8.4",
+   "label": "8.4",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.4 The Parent",
+   "ends": "shares in the Borrower."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "DEFAULT",
+   "parent": null,
+   "starts": "9. DEFAULT\n9.1",
+   "ends": "the Lender's written consent."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.1 Each of",
+   "ends": "the Parent becomes insolvent."
+  },
+  {
+   "id": "c-9.1(a)",
+   "label": "9.1(a)",
+   "heading": "",
+   "parent": "c-9.1",
+   "starts": "(a) the Borrower",
+   "ends": "within the Grace Period;"
+  },
+  {
+   "id": "c-9.1(b)",
+   "label": "9.1(b)",
+   "heading": "",
+   "parent": "c-9.1",
+   "starts": "(b) any requirement",
+   "ends": "8 is not met;"
+  },
+  {
+   "id": "c-9.1(c)",
+   "label": "9.1(c)",
+   "heading": "",
+   "parent": "c-9.1",
+   "starts": "(c) the Borrower",
+   "ends": "from the Agent; and"
+  },
+  {
+   "id": "c-9.1(d)",
+   "label": "9.1(d)",
+   "heading": "",
+   "parent": "c-9.1",
+   "starts": "(d) the Borrower",
+   "ends": "the Parent becomes insolvent."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.2 While an",
+   "ends": "Loan with accrued interest."
+  },
+  {
+   "id": "c-9.2(a)",
+   "label": "9.2(a)",
+   "heading": "",
+   "parent": "c-9.2",
+   "starts": "(a) cancel the",
+   "ends": "cancel the Facility; and"
+  },
+  {
+   "id": "c-9.2(b)",
+   "label": "9.2(b)",
+   "heading": "",
+   "parent": "c-9.2",
+   "starts": "(b) demand immediate",
+   "ends": "Loan with accrued interest."
+  },
+  {
+   "id": "c-9.3",
+   "label": "9.3",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.3 The Agent",
+   "ends": "the Lender's written consent."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "GUARANTEE",
+   "parent": null,
+   "starts": "10. GUARANTEE\n10.1",
+   "ends": "cost of enforcing it."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.1 If the",
+   "ends": "of the Agent's demand."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.2 The Parent's",
+   "ends": "cost of enforcing it."
+  },
+  {
+   "id": "c-11",
+   "label": "11",
+   "heading": "THE AGENT, COSTS AND TAX",
+   "parent": null,
+   "starts": "11. THE AGENT,",
+   "ends": "days of an invoice."
+  },
+  {
+   "id": "c-11.1",
+   "label": "11.1",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.1 The Borrower",
+   "ends": "anniversary of this Agreement."
+  },
+  {
+   "id": "c-11.2",
+   "label": "11.2",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.2 The Agent",
+   "ends": "grossly negligent or dishonest."
+  },
+  {
+   "id": "c-11.3",
+   "label": "11.3",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.3 If the",
+   "ends": "receives the full amount."
+  },
+  {
+   "id": "c-11.4",
+   "label": "11.4",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.4 The reasonable",
+   "ends": "days of an invoice."
+  },
+  {
+   "id": "c-12",
+   "label": "12",
+   "heading": "TRANSFERS, NOTICES AND LAW",
+   "parent": null,
+   "starts": "12. TRANSFERS, NOTICES",
+   "ends": "law governs this Agreement."
+  },
+  {
+   "id": "c-12.1",
+   "label": "12.1",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.1 The Lender",
+   "ends": "any right or duty."
+  },
+  {
+   "id": "c-12.2",
+   "label": "12.2",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.2 A notice",
+   "ends": "received in readable form."
+  },
+  {
+   "id": "c-12.3",
+   "label": "12.3",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.3 English law",
+   "ends": "law governs this Agreement."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Calderwick Wind Farms Limited",
+   "aliases": ["Borrower"],
+   "forms": ["Calderwick Wind Farms Limited", "Borrower"],
+   "count": 29,
+   "at": {"clause": null, "quote": "Calderwick Wind Farms Limited as borrower (the \"Borrower\")"}
+  },
+  {
+   "id": "p2",
+   "name": "Calderwick Energy Group plc",
+   "aliases": ["Parent"],
+   "forms": ["Calderwick Energy Group plc", "Parent"],
+   "count": 10,
+   "at": {"clause": null, "quote": "Calderwick Energy Group plc as guarantor (the \"Parent\")"}
+  },
+  {
+   "id": "p3",
+   "name": "Northmoor Bank plc",
+   "aliases": ["Lender"],
+   "forms": ["Northmoor Bank plc", "Lender"],
+   "count": 12,
+   "at": {"clause": null, "quote": "Northmoor Bank plc as lender (the \"Lender\")"}
+  },
+  {
+   "id": "p4",
+   "name": "Northmoor Agency Services Limited",
+   "aliases": ["Agent"],
+   "forms": ["Northmoor Agency Services Limited", "Agent"],
+   "count": 18,
+   "at": {
+    "clause": null,
+    "quote": "Northmoor Agency Services Limited as agent of the Lender (the \"Agent\")"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Agreement",
+   "forms": ["Agreement"],
+   "count": 7,
+   "at": {"clause": null, "quote": "This facility agreement (this \"Agreement\") is dated 10 July 2025"}
+  },
+  {
+   "id": "t2",
+   "term": "Borrower",
+   "forms": ["Borrower"],
+   "count": 27,
+   "at": {"clause": null, "quote": "Calderwick Wind Farms Limited as borrower (the \"Borrower\")"}
+  },
+  {
+   "id": "t3",
+   "term": "Parent",
+   "forms": ["Parent"],
+   "count": 8,
+   "at": {"clause": null, "quote": "Calderwick Energy Group plc as guarantor (the \"Parent\")"}
+  },
+  {
+   "id": "t4",
+   "term": "Lender",
+   "forms": ["Lender"],
+   "count": 10,
+   "at": {"clause": null, "quote": "Northmoor Bank plc as lender (the \"Lender\")"}
+  },
+  {
+   "id": "t5",
+   "term": "Agent",
+   "forms": ["Agent"],
+   "count": 16,
+   "at": {
+    "clause": null,
+    "quote": "Northmoor Agency Services Limited as agent of the Lender (the \"Agent\")"
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Business Day",
+   "forms": ["Business Day", "Business Days"],
+   "count": 8,
+   "at": {
+    "clause": "1",
+    "quote": "\"Business Day\" means a day on which banks are open for general business in London."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Compliance Certificate",
+   "forms": ["Compliance Certificate"],
+   "count": 3,
+   "at": {
+    "clause": "1",
+    "quote": "\"Compliance Certificate\" means a certificate in the form agreed with the Agent showing whether Clause 7 is met."
+   }
+  },
+  {
+   "id": "t8",
+   "term": "Default Margin",
+   "forms": ["Default Margin"],
+   "count": 1,
+   "at": {"clause": "1", "quote": "\"Default Margin\" means two per cent. per annum."}
+  },
+  {
+   "id": "t9",
+   "term": "Event of Default",
+   "forms": ["Event of Default"],
+   "count": 4,
+   "at": {"clause": "1", "quote": "\"Event of Default\" means an event listed in Clause 9.1."}
+  },
+  {
+   "id": "t10",
+   "term": "Facility",
+   "forms": ["Facility"],
+   "count": 3,
+   "at": {
+    "clause": "1",
+    "quote": "\"Facility\" means the term loan facility of £12,000,000 made available under Clause 2."
+   }
+  },
+  {
+   "id": "t11",
+   "term": "Grace Period",
+   "forms": ["Grace Period"],
+   "count": 1,
+   "at": {"clause": "1", "quote": "\"Grace Period\" means three Business Days after the due date."}
+  },
+  {
+   "id": "t12",
+   "term": "Interest Payment Date",
+   "forms": ["Interest Payment Date"],
+   "count": 1,
+   "at": {
+    "clause": "1",
+    "quote": "\"Interest Payment Date\" means the last day of March, June, September and December in each year."
+   }
+  },
+  {
+   "id": "t13",
+   "term": "Loan",
+   "forms": ["Loan"],
+   "count": 7,
+   "at": {
+    "clause": "1",
+    "quote": "\"Loan\" means the amount borrowed under the Facility and not yet repaid."
+   }
+  },
+  {
+   "id": "t14",
+   "term": "Margin",
+   "forms": ["Margin"],
+   "count": 1,
+   "at": {"clause": "1", "quote": "\"Margin\" means 3.25 per cent. per annum."}
+  },
+  {
+   "id": "t15",
+   "term": "Reference Rate",
+   "forms": ["Reference Rate"],
+   "count": 1,
+   "at": {
+    "clause": "1",
+    "quote": "\"Reference Rate\" means the compounded overnight rate published by the Bank of England."
+   }
+  },
+  {
+   "id": "t16",
+   "term": "Repayment Date",
+   "forms": ["Repayment Date"],
+   "count": 1,
+   "at": {"clause": "1", "quote": "\"Repayment Date\" means 30 June 2032."}
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["7"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "Clause 7"}
+  },
+  {
+   "id": "r2",
+   "targets": ["9.1"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "Clause 9.1"}
+  },
+  {
+   "id": "r3",
+   "targets": ["2"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "Clause 2"}
+  },
+  {
+   "id": "r4",
+   "targets": ["3"],
+   "relation": "subject_to",
+   "at": {"clause": "2.1", "quote": "Subject to Clause 3"}
+  },
+  {
+   "id": "r5",
+   "targets": ["4.1"],
+   "relation": "refers_to",
+   "at": {"clause": "4.3", "quote": "Clause 4.1"}
+  },
+  {
+   "id": "r6",
+   "targets": ["4.2"],
+   "relation": "refers_to",
+   "at": {"clause": "4.3", "quote": "Clause 4.2"}
+  },
+  {
+   "id": "r7",
+   "targets": ["7.1"],
+   "relation": "breach_of",
+   "at": {"clause": "7.2", "quote": "Clause 7.1"}
+  },
+  {
+   "id": "r8",
+   "targets": ["7.1"],
+   "relation": "breach_of",
+   "at": {"clause": "7.3", "quote": "Clause 7.1"}
+  },
+  {
+   "id": "r9",
+   "targets": ["8.1"],
+   "relation": "notwithstanding",
+   "at": {"clause": "8.2", "quote": "Notwithstanding Clause 8.1"}
+  },
+  {
+   "id": "r10",
+   "targets": ["7"],
+   "relation": "breach_of",
+   "at": {"clause": "9.1(b)", "quote": "Clause 7"}
+  },
+  {
+   "id": "r11",
+   "targets": ["8"],
+   "relation": "breach_of",
+   "at": {"clause": "9.1(b)", "quote": "Clause 8"}
+  },
+  {
+   "id": "r12",
+   "targets": ["10.1"],
+   "relation": "refers_to",
+   "at": {"clause": "10.2", "quote": "Clause 10.1"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "Subject to Clause 3, the Lender shall lend the Borrower up to the full amount of the Facility within five Business Days of a written request."
+   },
+   "bearer": {"clause": "2.1", "quote": "Lender"},
+   "action": {"clause": "2.1", "quote": "lend the Borrower up to the full amount of the Facility"},
+   "counterparties": [{"clause": "2.1", "quote": "Borrower"}],
+   "timing": [{"clause": "2.1", "quote": "within five Business Days of a written request"}]
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.2",
+    "quote": "The Borrower shall use the Loan only to build the wind farm at Calder Moor."
+   },
+   "bearer": {"clause": "2.2", "quote": "Borrower"},
+   "action": {"clause": "2.2", "quote": "use the Loan only to build the wind farm at Calder Moor"}
+  },
+  {
+   "id": "n-2.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "2.3",
+    "quote": "Neither the Lender nor the Agent is obliged to check how the Loan is used."
+   },
+   "bearer": {"clause": "2.3", "quote": "Lender nor the Agent"},
+   "action": {"clause": "2.3", "quote": "check how the Loan is used"}
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "3.1",
+    "quote": "The Lender is not required to make the Loan until the Agent has received the planning consent, the land lease and a legal opinion."
+   },
+   "bearer": {"clause": "3.1", "quote": "Lender"},
+   "action": {"clause": "3.1", "quote": "make the Loan"},
+   "conditions": [
+    {
+     "clause": "3.1",
+     "quote": "until the Agent has received the planning consent, the land lease and a legal opinion"
+    }
+   ]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "The Agent shall tell the Borrower and the Lender promptly when it has received them."
+   },
+   "bearer": {"clause": "3.2", "quote": "Agent"},
+   "action": {"clause": "3.2", "quote": "tell the Borrower and the Lender"},
+   "counterparties": [{"clause": "3.2", "quote": "Borrower"}, {"clause": "3.2", "quote": "Lender"}],
+   "conditions": [{"clause": "3.2", "quote": "when it has received them"}],
+   "timing": [{"clause": "3.2", "quote": "promptly"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "Interest accrues on the Loan at the total of the Margin and the Reference Rate."
+   },
+   "action": {
+    "clause": "4.1",
+    "quote": "Interest accrues on the Loan at the total of the Margin and the Reference Rate"
+   }
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "The Borrower shall pay accrued interest on each Interest Payment Date."
+   },
+   "bearer": {"clause": "4.2", "quote": "Borrower"},
+   "action": {"clause": "4.2", "quote": "pay accrued interest"},
+   "timing": [{"clause": "4.2", "quote": "on each Interest Payment Date"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.3",
+    "quote": "If the Borrower does not pay an amount on its due date, interest accrues on that amount at the Default Margin above the rate in Clause 4.1 until it is paid."
+   },
+   "action": {
+    "clause": "4.3",
+    "quote": "interest accrues on that amount at the Default Margin above the rate in Clause 4.1"
+   },
+   "conditions": [{"clause": "4.3", "quote": "If the Borrower does not pay an amount on its due date"}],
+   "timing": [{"clause": "4.3", "quote": "until it is paid"}]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "The Borrower shall repay the Loan in equal half-yearly instalments of £1,000,000, starting on 31 December 2026."
+   },
+   "bearer": {"clause": "5.1", "quote": "Borrower"},
+   "action": {"clause": "5.1", "quote": "repay the Loan in equal half-yearly instalments of £1,000,000"},
+   "timing": [{"clause": "5.1", "quote": "starting on 31 December 2026"}]
+  },
+  {
+   "id": "n-5.1-2",
+   "kind": "obligation",
+   "at": {"clause": "5.1", "quote": "Any balance shall be repaid on the Repayment Date."},
+   "action": {"clause": "5.1", "quote": "repaid"},
+   "timing": [{"clause": "5.1", "quote": "on the Repayment Date"}]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.2",
+    "quote": "The Borrower may repay the whole or part of the Loan early on giving the Agent not less than ten Business Days' notice."
+   },
+   "bearer": {"clause": "5.2", "quote": "Borrower"},
+   "action": {"clause": "5.2", "quote": "repay the whole or part of the Loan early"},
+   "conditions": [{"clause": "5.2", "quote": "on giving the Agent not less than ten Business Days' notice"}],
+   "timing": [{"clause": "5.2", "quote": "not less than ten Business Days' notice"}]
+  },
+  {
+   "id": "n-5.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "If it does so before 10 July 2027, it shall pay a fee of one per cent. of the amount repaid early."
+   },
+   "bearer": {"clause": "5.2", "quote": "it", "in": "it shall"},
+   "action": {"clause": "5.2", "quote": "pay a fee of one per cent. of the amount repaid early"},
+   "conditions": [{"clause": "5.2", "quote": "If it does so before 10 July 2027"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "prohibition",
+   "at": {"clause": "5.3", "quote": "Amounts repaid may not be borrowed again."},
+   "action": {"clause": "5.3", "quote": "borrowed again"}
+  },
+  {
+   "id": "n-6.1(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1(a)",
+    "quote": "its audited accounts within 120 days after the end of each financial year"
+   },
+   "bearer": {"clause": "6.1", "quote": "Borrower"},
+   "action": {"clause": "6.1(a)", "quote": "its audited accounts"},
+   "counterparties": [{"clause": "6.1", "quote": "Agent"}],
+   "timing": [{"clause": "6.1(a)", "quote": "within 120 days after the end of each financial year"}]
+  },
+  {
+   "id": "n-6.1(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1(b)",
+    "quote": "a Compliance Certificate within 30 days after the end of each quarter"
+   },
+   "bearer": {"clause": "6.1", "quote": "Borrower"},
+   "action": {"clause": "6.1(b)", "quote": "a Compliance Certificate"},
+   "counterparties": [{"clause": "6.1", "quote": "Agent"}],
+   "timing": [{"clause": "6.1(b)", "quote": "within 30 days after the end of each quarter"}]
+  },
+  {
+   "id": "n-6.1(c)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1(c)",
+    "quote": "a report on the building work each month until the wind farm is complete"
+   },
+   "bearer": {"clause": "6.1", "quote": "Borrower"},
+   "action": {"clause": "6.1(c)", "quote": "a report on the building work"},
+   "counterparties": [{"clause": "6.1", "quote": "Agent"}],
+   "timing": [
+    {"clause": "6.1(c)", "quote": "each month"},
+    {"clause": "6.1(c)", "quote": "until the wind farm is complete"}
+   ]
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.2",
+    "quote": "If a Compliance Certificate is late, the Borrower shall pay the Agent an administration charge of £750."
+   },
+   "bearer": {"clause": "6.2", "quote": "Borrower"},
+   "action": {"clause": "6.2", "quote": "pay the Agent an administration charge of £750"},
+   "counterparties": [{"clause": "6.2", "quote": "Agent"}],
+   "conditions": [{"clause": "6.2", "quote": "If a Compliance Certificate is late"}]
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.3",
+    "quote": "The Borrower and the Parent shall each notify the Agent of any Event of Default within one Business Day of becoming aware of it."
+   },
+   "bearer": {"clause": "6.3", "quote": "Borrower and the Parent"},
+   "action": {"clause": "6.3", "quote": "notify the Agent of any Event of Default"},
+   "counterparties": [{"clause": "6.3", "quote": "Agent"}],
+   "timing": [{"clause": "6.3", "quote": "within one Business Day of becoming aware of it"}]
+  },
+  {
+   "id": "n-6.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.4",
+    "quote": "The Agent shall pass each document it receives under this Clause to the Lender within two Business Days."
+   },
+   "bearer": {"clause": "6.4", "quote": "Agent"},
+   "action": {"clause": "6.4", "quote": "pass each document it receives under this Clause to the Lender"},
+   "counterparties": [{"clause": "6.4", "quote": "Lender"}],
+   "timing": [{"clause": "6.4", "quote": "within two Business Days"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "The Borrower shall ensure that its operating cash flow is at least 120 per cent. of its debt payments in each financial year."
+   },
+   "bearer": {"clause": "7.1", "quote": "Borrower"},
+   "action": {
+    "clause": "7.1",
+    "quote": "ensure that its operating cash flow is at least 120 per cent. of its debt payments in each financial year"
+   }
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "7.2",
+    "quote": "If the Borrower does not comply with Clause 7.1, the Parent may put new share capital into the Borrower to make good the shortfall within twenty Business Days of the Compliance Certificate."
+   },
+   "bearer": {"clause": "7.2", "quote": "Parent"},
+   "action": {
+    "clause": "7.2",
+    "quote": "put new share capital into the Borrower to make good the shortfall"
+   },
+   "conditions": [{"clause": "7.2", "quote": "If the Borrower does not comply with Clause 7.1"}],
+   "timing": [{"clause": "7.2", "quote": "within twenty Business Days of the Compliance Certificate"}]
+  },
+  {
+   "id": "n-7.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7.3",
+    "quote": "While the Borrower is in breach of Clause 7.1, it shall not pay any dividend."
+   },
+   "bearer": {"clause": "7.3", "quote": "it"},
+   "action": {"clause": "7.3", "quote": "pay any dividend"},
+   "conditions": [{"clause": "7.3", "quote": "While the Borrower is in breach of Clause 7.1"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "8.1",
+    "quote": "The Borrower shall not give security over any of its assets except to the Lender."
+   },
+   "bearer": {"clause": "8.1", "quote": "Borrower"},
+   "action": {"clause": "8.1", "quote": "give security over any of its assets"},
+   "exceptions": [{"clause": "8.1", "quote": "except to the Lender"}]
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "8.2",
+    "quote": "the Borrower may give security over equipment costing less than £100,000 in total"
+   },
+   "bearer": {"clause": "8.2", "quote": "Borrower"},
+   "action": {"clause": "8.2", "quote": "give security over equipment costing less than £100,000 in total"},
+   "conditions": [{"clause": "8.2", "quote": "costing less than £100,000 in total"}]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.3",
+    "quote": "The wind farm shall be kept insured for its full replacement value."
+   },
+   "action": {"clause": "8.3", "quote": "kept insured for its full replacement value"}
+  },
+  {
+   "id": "n-8.3-2",
+   "kind": "permission",
+   "at": {"clause": "8.3", "quote": "If it is not, the Agent may arrange the insurance"},
+   "bearer": {"clause": "8.3", "quote": "Agent"},
+   "action": {"clause": "8.3", "quote": "arrange the insurance"},
+   "conditions": [{"clause": "8.3", "quote": "If it is not"}]
+  },
+  {
+   "id": "n-8.3-3",
+   "kind": "obligation",
+   "at": {"clause": "8.3", "quote": "the Borrower shall repay the cost on demand"},
+   "bearer": {"clause": "8.3", "quote": "Borrower"},
+   "action": {"clause": "8.3", "quote": "repay the cost"},
+   "timing": [{"clause": "8.3", "quote": "on demand"}]
+  },
+  {
+   "id": "n-8.4-1",
+   "kind": "prohibition",
+   "at": {"clause": "8.4", "quote": "The Parent shall not sell any of its shares in the Borrower."},
+   "bearer": {"clause": "8.4", "quote": "Parent"},
+   "action": {"clause": "8.4", "quote": "sell any of its shares in the Borrower"}
+  },
+  {
+   "id": "n-9.2(a)-1",
+   "kind": "permission",
+   "at": {"clause": "9.2(a)", "quote": "cancel the Facility"},
+   "bearer": {"clause": "9.2", "quote": "Agent"},
+   "action": {"clause": "9.2(a)", "quote": "cancel the Facility"},
+   "conditions": [{"clause": "9.2", "quote": "While an Event of Default is continuing"}]
+  },
+  {
+   "id": "n-9.2(b)-1",
+   "kind": "permission",
+   "at": {"clause": "9.2(b)", "quote": "demand immediate repayment of the Loan with accrued interest"},
+   "bearer": {"clause": "9.2", "quote": "Agent"},
+   "action": {"clause": "9.2(b)", "quote": "demand immediate repayment of the Loan with accrued interest"},
+   "conditions": [{"clause": "9.2", "quote": "While an Event of Default is continuing"}]
+  },
+  {
+   "id": "n-9.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "9.3",
+    "quote": "The Agent shall not waive an Event of Default without the Lender's written consent."
+   },
+   "bearer": {"clause": "9.3", "quote": "Agent"},
+   "action": {"clause": "9.3", "quote": "waive an Event of Default"},
+   "exceptions": [{"clause": "9.3", "quote": "without the Lender's written consent"}]
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.1",
+    "quote": "If the Borrower does not pay an amount when it is due, the Parent shall pay that amount within five Business Days of the Agent's demand."
+   },
+   "bearer": {"clause": "10.1", "quote": "Parent"},
+   "action": {"clause": "10.1", "quote": "pay that amount"},
+   "conditions": [{"clause": "10.1", "quote": "If the Borrower does not pay an amount when it is due"}],
+   "timing": [{"clause": "10.1", "quote": "within five Business Days of the Agent's demand"}]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "10.2",
+    "quote": "The Parent's liability under Clause 10.1 shall not exceed £13,500,000, plus the cost of enforcing it."
+   },
+   "bearer": {"clause": "10.2", "quote": "Parent"},
+   "action": {"clause": "10.2", "quote": "not exceed £13,500,000"},
+   "exceptions": [{"clause": "10.2", "quote": "plus the cost of enforcing it"}]
+  },
+  {
+   "id": "n-11.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.1",
+    "quote": "The Borrower shall pay the Agent a fee of £20,000 a year on each anniversary of this Agreement."
+   },
+   "bearer": {"clause": "11.1", "quote": "Borrower"},
+   "action": {"clause": "11.1", "quote": "pay the Agent a fee of £20,000 a year"},
+   "counterparties": [{"clause": "11.1", "quote": "Agent"}],
+   "timing": [{"clause": "11.1", "quote": "on each anniversary of this Agreement"}]
+  },
+  {
+   "id": "n-11.2-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "11.2",
+    "quote": "The Agent is not liable for anything it does or fails to do under this Agreement unless it is grossly negligent or dishonest."
+   },
+   "bearer": {"clause": "11.2", "quote": "Agent"},
+   "action": {"clause": "11.2", "quote": "liable for anything it does or fails to do under this Agreement"},
+   "exceptions": [{"clause": "11.2", "quote": "unless it is grossly negligent or dishonest"}]
+  },
+  {
+   "id": "n-11.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.3",
+    "quote": "If the law requires tax to be taken from a payment, the Borrower shall increase that payment so that the Lender receives the full amount."
+   },
+   "bearer": {"clause": "11.3", "quote": "Borrower"},
+   "action": {
+    "clause": "11.3",
+    "quote": "increase that payment so that the Lender receives the full amount"
+   },
+   "counterparties": [{"clause": "11.3", "quote": "Lender"}],
+   "conditions": [{"clause": "11.3", "quote": "If the law requires tax to be taken from a payment"}]
+  },
+  {
+   "id": "n-11.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.4",
+    "quote": "The reasonable costs of preparing this Agreement shall be paid by the Borrower within 14 days of an invoice."
+   },
+   "bearer": {"clause": "11.4", "quote": "Borrower"},
+   "action": {"clause": "11.4", "quote": "paid by the Borrower"},
+   "timing": [{"clause": "11.4", "quote": "within 14 days of an invoice"}]
+  },
+  {
+   "id": "n-12.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "12.1",
+    "quote": "The Lender may transfer its rights to another bank after consulting the Borrower for ten days."
+   },
+   "bearer": {"clause": "12.1", "quote": "Lender"},
+   "action": {"clause": "12.1", "quote": "transfer its rights to another bank"},
+   "conditions": [{"clause": "12.1", "quote": "after consulting the Borrower for ten days"}],
+   "timing": [{"clause": "12.1", "quote": "for ten days"}]
+  },
+  {
+   "id": "n-12.1-2",
+   "kind": "prohibition",
+   "at": {
+    "clause": "12.1",
+    "quote": "Neither the Borrower nor the Parent may transfer any right or duty."
+   },
+   "bearer": {"clause": "12.1", "quote": "Borrower nor the Parent"},
+   "action": {"clause": "12.1", "quote": "transfer any right or duty"}
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "business_day",
+   "at": {"clause": "1", "quote": "three Business Days after the due date"},
+   "trigger": {"clause": "1", "quote": "the due date"}
+  },
+  {
+   "id": "d-1-2",
+   "relation": "on",
+   "date": "2032-06-30",
+   "at": {"clause": "1", "quote": "30 June 2032"}
+  },
+  {
+   "id": "d-2.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "2.1", "quote": "within five Business Days of a written request"},
+   "trigger": {"clause": "2.1", "quote": "a written request"}
+  },
+  {
+   "id": "d-5.1-1",
+   "relation": "on",
+   "date": "2026-12-31",
+   "at": {"clause": "5.1", "quote": "starting on 31 December 2026"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "at_least_before",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "5.2", "quote": "not less than ten Business Days' notice"}
+  },
+  {
+   "id": "d-5.2-2",
+   "relation": "before",
+   "date": "2027-07-10",
+   "at": {"clause": "5.2", "quote": "before 10 July 2027"}
+  },
+  {
+   "id": "d-6.1(a)-1",
+   "relation": "within",
+   "value": 120.0,
+   "unit": "day",
+   "at": {"clause": "6.1(a)", "quote": "within 120 days after the end of each financial year"},
+   "trigger": {"clause": "6.1(a)", "quote": "the end of each financial year"}
+  },
+  {
+   "id": "d-6.1(b)-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "6.1(b)", "quote": "within 30 days after the end of each quarter"},
+   "trigger": {"clause": "6.1(b)", "quote": "the end of each quarter"}
+  },
+  {
+   "id": "d-6.3-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "business_day",
+   "at": {"clause": "6.3", "quote": "within one Business Day of becoming aware of it"},
+   "trigger": {"clause": "6.3", "quote": "becoming aware of it"}
+  },
+  {
+   "id": "d-6.4-1",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "business_day",
+   "at": {"clause": "6.4", "quote": "within two Business Days"}
+  },
+  {
+   "id": "d-7.2-1",
+   "relation": "within",
+   "value": 20.0,
+   "unit": "business_day",
+   "at": {"clause": "7.2", "quote": "within twenty Business Days of the Compliance Certificate"},
+   "trigger": {"clause": "7.2", "quote": "the Compliance Certificate"}
+  },
+  {
+   "id": "d-9.1(c)-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "business_day",
+   "at": {"clause": "9.1(c)", "quote": "within 15 Business Days of notice from the Agent"},
+   "trigger": {"clause": "9.1(c)", "quote": "notice from the Agent"}
+  },
+  {
+   "id": "d-10.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "10.1", "quote": "within five Business Days of the Agent's demand"},
+   "trigger": {"clause": "10.1", "quote": "the Agent's demand"}
+  },
+  {
+   "id": "d-11.4-1",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "11.4", "quote": "within 14 days of an invoice"},
+   "trigger": {"clause": "11.4", "quote": "an invoice"}
+  },
+  {
+   "id": "d-12.1-1",
+   "relation": "during",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "12.1", "quote": "for ten days"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-1-1",
+   "kind": "rate",
+   "value": "2",
+   "per": "year",
+   "at": {"clause": "1", "quote": "two per cent. per annum"}
+  },
+  {
+   "id": "a-1-2",
+   "kind": "fixed",
+   "value": "12000000",
+   "currency": "GBP",
+   "at": {"clause": "1", "quote": "£12,000,000"}
+  },
+  {
+   "id": "a-1-3",
+   "kind": "rate",
+   "value": "3.25",
+   "per": "year",
+   "at": {"clause": "1", "quote": "3.25 per cent. per annum"}
+  },
+  {
+   "id": "a-5.1-1",
+   "kind": "fixed",
+   "value": "1000000",
+   "currency": "GBP",
+   "at": {"clause": "5.1", "quote": "£1,000,000"}
+  },
+  {
+   "id": "a-5.2-1",
+   "kind": "percent",
+   "value": "1",
+   "at": {"clause": "5.2", "quote": "one per cent. of the amount repaid early"},
+   "base": {"clause": "5.2", "quote": "the amount repaid early"}
+  },
+  {
+   "id": "a-6.2-1",
+   "kind": "fixed",
+   "value": "750",
+   "currency": "GBP",
+   "at": {"clause": "6.2", "quote": "£750"}
+  },
+  {
+   "id": "a-7.1-1",
+   "kind": "floor",
+   "value": "120",
+   "at": {"clause": "7.1", "quote": "at least 120 per cent. of its debt payments"},
+   "base": {"clause": "7.1", "quote": "its debt payments"}
+  },
+  {
+   "id": "a-8.2-1",
+   "kind": "cap",
+   "value": "100000",
+   "currency": "GBP",
+   "at": {"clause": "8.2", "quote": "less than £100,000"}
+  },
+  {
+   "id": "a-10.2-1",
+   "kind": "cap",
+   "value": "13500000",
+   "currency": "GBP",
+   "at": {"clause": "10.2", "quote": "£13,500,000"}
+  },
+  {
+   "id": "a-11.1-1",
+   "kind": "fixed",
+   "value": "20000",
+   "currency": "GBP",
+   "per": "year",
+   "at": {"clause": "11.1", "quote": "£20,000 a year"}
+  }
+ ]
+}

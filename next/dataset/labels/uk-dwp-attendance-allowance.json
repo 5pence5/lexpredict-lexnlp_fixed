@@ -1,0 +1,6378 @@
+{
+ "format": "1.0",
+ "id": "uk-dwp-attendance-allowance",
+ "language": "en",
+ "title": "Attendance Allowance in Scotland: agency agreement",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "agency",
+ "split": "test",
+ "group": "dwp-agency",
+ "publisher": "Department for Work and Pensions",
+ "page": "https://www.gov.uk/government/publications/attendance-allowance-in-scotland-agency-agreement",
+ "url": "https://www.gov.uk/government/publications/attendance-allowance-in-scotland-agency-agreement/attendance-allowance-in-scotland-agency-agreement",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "7d59158ca8038c471b3aef73de428af13a7eb3b521b340df399b5ac7c0538e5b",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "The Agreement",
+   "at": {
+    "start": 257,
+    "end": 908,
+    "quote": "1. The Agreement\n\n1.1 This Agency Agreement (hereafter referred to as ‘this Agreement’) is entered into between the Secretary of State for Work and Pensions of Caxton House, Tothill Street, London SW1H 9NA and the Scottish Ministers of St Andrew’s House, Regent Road, Edinburgh EH1 3DG.\n\n1.2 References to the Scottish Government (SG), the Scottish Ministers or Social Security Scotland will, as appropriate, be read as also including reference to each of the other entities.\n\n1.3 References to Secretary of State for Work and Pensions shall be read as including reference to the Department for Work and Pensions (DWP), as appropriate, and vice versa."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": {
+    "start": 275,
+    "end": 543,
+    "quote": "1.1 This Agency Agreement (hereafter referred to as ‘this Agreement’) is entered into between the Secretary of State for Work and Pensions of Caxton House, Tothill Street, London SW1H 9NA and the Scottish Ministers of St Andrew’s House, Regent Road, Edinburgh EH1 3DG."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": {
+    "start": 545,
+    "end": 732,
+    "quote": "1.2 References to the Scottish Government (SG), the Scottish Ministers or Social Security Scotland will, as appropriate, be read as also including reference to each of the other entities."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": {
+    "start": 734,
+    "end": 908,
+    "quote": "1.3 References to Secretary of State for Work and Pensions shall be read as including reference to the Department for Work and Pensions (DWP), as appropriate, and vice versa."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Purpose",
+   "at": {
+    "start": 910,
+    "end": 1450,
+    "quote": "2. Purpose\n\n2.1 Pursuant to section 93 of the Scotland Act 1998, the Secretary of State for Work and Pensions may perform on behalf of the Scottish Ministers functions specified under the Scotland Act 1998 (Agency Arrangements) (Specification) Order 2018 – Statutory Instrument (S.I.)2018/626 The Scottish Ministers have asked and the Secretary of State for Work and Pensions agrees to perform those functions, in accordance with this Agreement, insofar as they relate to the delivery of Attendance Allowance to people resident in Scotland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": {
+    "start": 922,
+    "end": 1450,
+    "quote": "2.1 Pursuant to section 93 of the Scotland Act 1998, the Secretary of State for Work and Pensions may perform on behalf of the Scottish Ministers functions specified under the Scotland Act 1998 (Agency Arrangements) (Specification) Order 2018 – Statutory Instrument (S.I.)2018/626 The Scottish Ministers have asked and the Secretary of State for Work and Pensions agrees to perform those functions, in accordance with this Agreement, insofar as they relate to the delivery of Attendance Allowance to people resident in Scotland."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Duration",
+   "at": {
+    "start": 1452,
+    "end": 3348,
+    "quote": "3. Duration\n\n3.1 The Initial Agreement setting out the agency arrangements (‘the Initial Agreement’) commenced on 1 April 2020 immediately upon transfer of executive competence for Attendance Allowance to the Scottish Ministers in accordance with the Scotland Act 2016 (Transitional) Regulations 2017 – S.I. 2017/444. The Initial Agreement had a term of three (3) years, ending on 31 March 2023.\n\n3.2 This Agreement shall be effective from 1 April 2023 (“the Commencement Date”) and unless terminated earlier in accordance with its terms, will remain effective up to and including 31 March 2026 (“the Term”).\n\n3.3 This Agreement may be varied by mutual written agreement of both parties at any time during the Term. Both parties will review this Agreement twelve (12) months after the Commencement date and set out any changes in a revised Agreement.\n\n3.4 No less than twelve (12) months before the end of the Term, DWP and the Scottish Ministers will have agreed a case transfer plan for the orderly transfer of all existing claims for Attendance Allowance for claimants resident in Scotland from DWP to the Scottish Ministers or, in practice, Social Security Scotland which will deliver the services for the Scottish Ministers. This case transfer plan must provide for all case transfers to have been completed at least three months prior to the end of the Term. No less than twelve (12) months before the end of the Term, DWP and the Scottish Ministers will have also agreed a business transition plan providing for the orderly transition of any other functions exercised under this Agreement from DWP to the Scottish Ministers and an orderly exit, at the end of the Term, from the agency arrangements set out in this Agreement.\n\n3.5 If either party wishes to terminate this Agreement before the end of the Term, a period of twelve (12) months’ written notice will be given to the other party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": {
+    "start": 1465,
+    "end": 1847,
+    "quote": "3.1 The Initial Agreement setting out the agency arrangements (‘the Initial Agreement’) commenced on 1 April 2020 immediately upon transfer of executive competence for Attendance Allowance to the Scottish Ministers in accordance with the Scotland Act 2016 (Transitional) Regulations 2017 – S.I. 2017/444. The Initial Agreement had a term of three (3) years, ending on 31 March 2023."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": {
+    "start": 1849,
+    "end": 2060,
+    "quote": "3.2 This Agreement shall be effective from 1 April 2023 (“the Commencement Date”) and unless terminated earlier in accordance with its terms, will remain effective up to and including 31 March 2026 (“the Term”)."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": {
+    "start": 2062,
+    "end": 2302,
+    "quote": "3.3 This Agreement may be varied by mutual written agreement of both parties at any time during the Term. Both parties will review this Agreement twelve (12) months after the Commencement date and set out any changes in a revised Agreement."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": {
+    "start": 2304,
+    "end": 3183,
+    "quote": "3.4 No less than twelve (12) months before the end of the Term, DWP and the Scottish Ministers will have agreed a case transfer plan for the orderly transfer of all existing claims for Attendance Allowance for claimants resident in Scotland from DWP to the Scottish Ministers or, in practice, Social Security Scotland which will deliver the services for the Scottish Ministers. This case transfer plan must provide for all case transfers to have been completed at least three months prior to the end of the Term. No less than twelve (12) months before the end of the Term, DWP and the Scottish Ministers will have also agreed a business transition plan providing for the orderly transition of any other functions exercised under this Agreement from DWP to the Scottish Ministers and an orderly exit, at the end of the Term, from the agency arrangements set out in this Agreement."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": {
+    "start": 3185,
+    "end": 3348,
+    "quote": "3.5 If either party wishes to terminate this Agreement before the end of the Term, a period of twelve (12) months’ written notice will be given to the other party."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Derivation",
+   "at": {
+    "start": 3350,
+    "end": 5443,
+    "quote": "4. Derivation\n\n4.1 This Agreement forms an annex to the ‘Memorandum of Understanding between the Scottish Ministers (SM) and Secretary of State for Work and Pensions (SSWP) on joint working arrangements covering the implementation of devolved provisions in the Scotland Act 2016 relating to Social Security and Employment Support Services in Scotland’, and will be read in conjunction with the following documents and any subsequent arrangements which are agreed and support this Agreement, insofar as they are not replaced or terminated in the future:\n\nDocument Date\n\nConcordat between The Department for Work and Pensions and Scottish Government March 2020\n\nMemorandum of Understanding and Supplementary Agreements on Devolution between the United Kingdom Government, the Scottish Ministers, the Welsh Ministers, and the Northern Ireland Executive Committee (MoU on Devolution) October 2013\n\nMemorandum of Understanding (MoU) between Scottish Ministers (SM) and Secretary of State for Work and Pensions (SSWP) on joint working arrangements covering the implementation of devolved provisions in the Scotland Act 2016 relating to Social Security and Employment Support Services in Scotland (SM/SSWP Single MoU) January 2023\n\nThe Agreement between the Scottish Government and the United Kingdom Government on the Scottish Government’s ﬁscal framework February 2016\n\nScottish Devolution: A Framework for Audit and Accountability March 2019\n\nScottish Devolution: Financial Arrangements for Formal Agreements and Financial Summary to support the Attendance Allowance Agency Agreement September 2022\n\nDWP and Scottish Government Joint Communications Framework August 2021\n\nThe agreement cited below was an annex to the ‘SM/SSWP Single MoU’ as referenced above and should be consulted for details of the earlier arrangement agreed.\n\nDocument Date\n\nInitial Agency Agreement (including variations of that Agreement agreed from time to time) between the Secretary of State for Work and Pensions and the Scottish Ministers in respect of Attendance Allowance for People Resident in Scotland February 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": {
+    "start": 3365,
+    "end": 5443,
+    "quote": "4.1 This Agreement forms an annex to the ‘Memorandum of Understanding between the Scottish Ministers (SM) and Secretary of State for Work and Pensions (SSWP) on joint working arrangements covering the implementation of devolved provisions in the Scotland Act 2016 relating to Social Security and Employment Support Services in Scotland’, and will be read in conjunction with the following documents and any subsequent arrangements which are agreed and support this Agreement, insofar as they are not replaced or terminated in the future:\n\nDocument Date\n\nConcordat between The Department for Work and Pensions and Scottish Government March 2020\n\nMemorandum of Understanding and Supplementary Agreements on Devolution between the United Kingdom Government, the Scottish Ministers, the Welsh Ministers, and the Northern Ireland Executive Committee (MoU on Devolution) October 2013\n\nMemorandum of Understanding (MoU) between Scottish Ministers (SM) and Secretary of State for Work and Pensions (SSWP) on joint working arrangements covering the implementation of devolved provisions in the Scotland Act 2016 relating to Social Security and Employment Support Services in Scotland (SM/SSWP Single MoU) January 2023\n\nThe Agreement between the Scottish Government and the United Kingdom Government on the Scottish Government’s ﬁscal framework February 2016\n\nScottish Devolution: A Framework for Audit and Accountability March 2019\n\nScottish Devolution: Financial Arrangements for Formal Agreements and Financial Summary to support the Attendance Allowance Agency Agreement September 2022\n\nDWP and Scottish Government Joint Communications Framework August 2021\n\nThe agreement cited below was an annex to the ‘SM/SSWP Single MoU’ as referenced above and should be consulted for details of the earlier arrangement agreed.\n\nDocument Date\n\nInitial Agency Agreement (including variations of that Agreement agreed from time to time) between the Secretary of State for Work and Pensions and the Scottish Ministers in respect of Attendance Allowance for People Resident in Scotland February 2022"
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Delivery of Attendance Allowance",
+   "at": {
+    "start": 5445,
+    "end": 9496,
+    "quote": "5. Delivery of Attendance Allowance\n\n5.1 DWP will, on behalf of and as agreed with the Scottish Ministers, continue to process new claims to Attendance Allowance for an interim period, whilst the Scottish Government prepare to take new applications to Pension Age Disability Payment, proposed to commence in Autumn 2024, for people resident in Scotland. The processing of new applications will be consistent with the delivery of Attendance Allowance and its related functions under the same procedures that cover the delivery of Attendance Allowance to people resident in England and Wales.\n\n5.2 DWP will, on behalf of and as agreed with the Scottish Ministers, continue to deliver an operational service for people resident in Scotland with existing Attendance Allowance cases, consistent with the delivery of Attendance Allowance and its related functions under the same procedures that cover the delivery of Attendance Allowance to people resident in England and Wales.\n\n5.3 For the avoidance of doubt, this means that the Scottish Ministers will not be requesting changes to the DWP business as usual arrangements.\n\n5.4 The delivery of Attendance Allowance includes delivery of all associated functions such as administration of the award, notifying other parts of DWP that an award of benefit has been made, handling queries on individual claims and general enquiries, debt recovery action and investigating information that would indicate fraud and/or error has occurred. This list is not exhaustive.\n\n5.5 Information on DWP Attendance Allowance can be found in the DWP Decision Makers Guide. This is an approved guide to help Attendance Allowance Case Managers make decisions. It is a plain English representation of social security law and case law. It can be found on GOV.UK at:\n\n- Decision Makers Guide\n\n- Decision Makers Guide Ch 61 Attendance Allowance\n\n- Decision Makers Guide Vol 2 International Subjects\n\n5.6 Any recent updates and/or amendments can be found in the DWP Decision Makers Guide.\n\n5.7 During the Term, the cases of all Attendance Allowance claimants resident in Scotland will transfer to Social Security Scotland from DWP. Social Security Scotland will create new client awards based on the existing DWP award components and rates. The transfer of these cases is proposed to begin in 2025 based on selection criteria and transfer processes which will be jointly agreed between DWP and the Scottish Government.\n\n5.8 For the Term of this Agreement, the Scottish Government will maintain parity with DWP’s rates of Attendance Allowance as part of the normal up-rating cycle.\n\n5.9 For the Term of this Agreement, the Scottish Government will maintain parity with DWP in terms of the eligibility criteria to all Attendance Allowance claims.\n\n5.10 There will be no difference in the application of debt policy to Attendance Allowance as delivered in Scotland by DWP, during the Term of this Agreement. This will include, but will not be limited to, recovery methods and rates, hardship considerations, priority order, write-off, and waivers.\n\n5.11 For surveillance matters, under section 8(1) of the Regulation of Investigatory Powers (Scotland) Act 2000 (“the 2000 Act”), individuals holding such offices, ranks and positions as are prescribed, may grant authorisations under sections 6 and 7 of that Act for the use of directed surveillance and covert human intelligence sources respectively. Article 2(2) of, and Schedule 1 to, the Regulation of Investigatory Powers (Prescription of Offices, etc. and Specification of Public Authorities) (Scotland) Order 2010 (‘the 2010 Order’), as amended in 2018 and 2020, prescribes the person(s) authorised to grant authorisations. The Scottish Administration, of which Social Security Scotland is a part, is prescribed as a relevant public authority for the purposes of section 8 of the 2000 Act.\n\n5.12 An operational process has been developed and agreed between both parties that reflects the 2010 Order (as amended) that is in force for benefits administered under Agency Agreements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": {
+    "start": 5482,
+    "end": 6035,
+    "quote": "5.1 DWP will, on behalf of and as agreed with the Scottish Ministers, continue to process new claims to Attendance Allowance for an interim period, whilst the Scottish Government prepare to take new applications to Pension Age Disability Payment, proposed to commence in Autumn 2024, for people resident in Scotland. The processing of new applications will be consistent with the delivery of Attendance Allowance and its related functions under the same procedures that cover the delivery of Attendance Allowance to people resident in England and Wales."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": {
+    "start": 6037,
+    "end": 6417,
+    "quote": "5.2 DWP will, on behalf of and as agreed with the Scottish Ministers, continue to deliver an operational service for people resident in Scotland with existing Attendance Allowance cases, consistent with the delivery of Attendance Allowance and its related functions under the same procedures that cover the delivery of Attendance Allowance to people resident in England and Wales."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": {
+    "start": 6419,
+    "end": 6563,
+    "quote": "5.3 For the avoidance of doubt, this means that the Scottish Ministers will not be requesting changes to the DWP business as usual arrangements."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": {
+    "start": 6565,
+    "end": 6951,
+    "quote": "5.4 The delivery of Attendance Allowance includes delivery of all associated functions such as administration of the award, notifying other parts of DWP that an award of benefit has been made, handling queries on individual claims and general enquiries, debt recovery action and investigating information that would indicate fraud and/or error has occurred. This list is not exhaustive."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "at": {
+    "start": 6953,
+    "end": 7363,
+    "quote": "5.5 Information on DWP Attendance Allowance can be found in the DWP Decision Makers Guide. This is an approved guide to help Attendance Allowance Case Managers make decisions. It is a plain English representation of social security law and case law. It can be found on GOV.UK at:\n\n- Decision Makers Guide\n\n- Decision Makers Guide Ch 61 Attendance Allowance\n\n- Decision Makers Guide Vol 2 International Subjects"
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "at": {
+    "start": 7365,
+    "end": 7452,
+    "quote": "5.6 Any recent updates and/or amendments can be found in the DWP Decision Makers Guide."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "at": {
+    "start": 7454,
+    "end": 7882,
+    "quote": "5.7 During the Term, the cases of all Attendance Allowance claimants resident in Scotland will transfer to Social Security Scotland from DWP. Social Security Scotland will create new client awards based on the existing DWP award components and rates. The transfer of these cases is proposed to begin in 2025 based on selection criteria and transfer processes which will be jointly agreed between DWP and the Scottish Government."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "at": {
+    "start": 7884,
+    "end": 8044,
+    "quote": "5.8 For the Term of this Agreement, the Scottish Government will maintain parity with DWP’s rates of Attendance Allowance as part of the normal up-rating cycle."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.9",
+   "label": "5.9",
+   "at": {
+    "start": 8046,
+    "end": 8208,
+    "quote": "5.9 For the Term of this Agreement, the Scottish Government will maintain parity with DWP in terms of the eligibility criteria to all Attendance Allowance claims."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.10",
+   "label": "5.10",
+   "at": {
+    "start": 8210,
+    "end": 8508,
+    "quote": "5.10 There will be no difference in the application of debt policy to Attendance Allowance as delivered in Scotland by DWP, during the Term of this Agreement. This will include, but will not be limited to, recovery methods and rates, hardship considerations, priority order, write-off, and waivers."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.11",
+   "label": "5.11",
+   "at": {
+    "start": 8510,
+    "end": 9306,
+    "quote": "5.11 For surveillance matters, under section 8(1) of the Regulation of Investigatory Powers (Scotland) Act 2000 (“the 2000 Act”), individuals holding such offices, ranks and positions as are prescribed, may grant authorisations under sections 6 and 7 of that Act for the use of directed surveillance and covert human intelligence sources respectively. Article 2(2) of, and Schedule 1 to, the Regulation of Investigatory Powers (Prescription of Offices, etc. and Specification of Public Authorities) (Scotland) Order 2010 (‘the 2010 Order’), as amended in 2018 and 2020, prescribes the person(s) authorised to grant authorisations. The Scottish Administration, of which Social Security Scotland is a part, is prescribed as a relevant public authority for the purposes of section 8 of the 2000 Act."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.12",
+   "label": "5.12",
+   "at": {
+    "start": 9308,
+    "end": 9496,
+    "quote": "5.12 An operational process has been developed and agreed between both parties that reflects the 2010 Order (as amended) that is in force for benefits administered under Agency Agreements."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Revisions and changes to Attendance Allowance",
+   "at": {
+    "start": 9498,
+    "end": 10187,
+    "quote": "6. Revisions and changes to Attendance Allowance\n\n6.1 DWP agrees to inform the Scottish Ministers, as soon as practically possible, of any changes to Attendance Allowance, including legislation, or supporting legislation that may impact on or require changes to the functions carried out on behalf of the Scottish Ministers. Both parties would need to agree whether a revision to this Agreement is required.\n\n6.2 Both parties shall act transparently and will work in a practical way to resolve any issues that may arise, in the spirit of co-operation, trust, respect and confidentiality. This Agreement will be reviewed, as required, through the Joint Ministerial Working Group on Welfare."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": {
+    "start": 9548,
+    "end": 9905,
+    "quote": "6.1 DWP agrees to inform the Scottish Ministers, as soon as practically possible, of any changes to Attendance Allowance, including legislation, or supporting legislation that may impact on or require changes to the functions carried out on behalf of the Scottish Ministers. Both parties would need to agree whether a revision to this Agreement is required."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": {
+    "start": 9907,
+    "end": 10187,
+    "quote": "6.2 Both parties shall act transparently and will work in a practical way to resolve any issues that may arise, in the spirit of co-operation, trust, respect and confidentiality. This Agreement will be reviewed, as required, through the Joint Ministerial Working Group on Welfare."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Disputes",
+   "at": {
+    "start": 10189,
+    "end": 10307,
+    "quote": "7. Disputes\n\n7.1 The process for dispute resolution is outlined in Section 6 (Escalation) of the ‘SM/SSWP Single MoU’."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": {
+    "start": 10202,
+    "end": 10307,
+    "quote": "7.1 The process for dispute resolution is outlined in Section 6 (Escalation) of the ‘SM/SSWP Single MoU’."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Litigation",
+   "at": {
+    "start": 10309,
+    "end": 16882,
+    "quote": "8. Litigation\n\n8.1 The Scottish Ministers will notify DWP and Office of the Advocate General (OAG), by email, within three (3) working days of the receipt of any pre-action correspondence, initial writ, petition or claim in the Sheriff Court or any petition for judicial review in the Court of Session in relation to Attendance Allowance or any other devolved benefit which is being administered by DWP, or any legal challenge in relation to data protection, which is raised by a person resident in Scotland and/or relates to a decision or action of DWP made before the Commencement Date or made during the Term of this Agreement. DWP will conduct any such litigation on the basis of business as usual arrangements.\n\n8.2 DWP agree to inform the Scottish Ministers, as soon as practically possible, on the progress of any judicial review or challenge in relation to data protection, or any decision in such litigation proceedings, which has an impact on the delivery of Attendance Allowance or any other devolved benefit to people resident in Scotland which is being administered by DWP. DWP will conduct any such litigation on the basis of business as usual arrangements.\n\n8.3 DWP and the Scottish Ministers agree in relation to any challenges brought in a tribunal by a claimant resident in Scotland, or where the claim relates to decisions or actions of DWP in relation to Attendance Allowance that:\n\n- DWP will conduct any such litigation at the First tier and Upper Tribunal in accordance with their business as usual arrangements,\n\n- DWP will liaise, where necessary, with OAG to conduct any litigation conducted in the Upper Tribunal, and\n\n- where appropriate OAG will instruct Standing Junior Counsel from the Advocate General’s panel or Senior Counsel authorised by the Advocate General to appear on behalf of DWP and conduct litigation in accordance with DWP policy\n\n8.4 The decisions or actions of DWP mentioned at paragraph 8.3 are ones which are made by DWP before the Commencement Date or during the Term of this Agreement.\n\n8.5 Where a judicial review claim or a challenge brought in the Upper Tribunal relating to a matter covered by paragraphs 8.1, 8.2 or 8.3 above raises a devolution issue as defined in Schedule 6 of the Scotland Act 1998, DWP will, as soon as practically possible, notify the Scottish Ministers and OAG of the devolution issue. DWP and/or OAG will normally retain conduct of the litigation in accordance with the arrangements under paragraphs 8.1, 8.2 and 8.3 above. The Advocate General has a statutory role in relation to devolution issues as does the Lord Advocate. Accordingly, OAG will discuss litigation strategy in such cases with DWP and the Scottish Government Legal Directorate on a case by case basis. OAG and DWP may agree that the Scottish Government Legal Directorate leads on the conduct of the litigation in cases where a Scottish court or tribunal has directed that they should do so, or where the Advocate General (in consultation with DWP) and the Scottish Ministers, consider that is appropriate. Nothing in this agreement affects either the Advocate General’s or the Lord Advocate’s statutory role in relation to devolution issues.\n\n8.6 The Scottish Ministers agree to notify DWP, by email, within three (3) working days of any challenge which is brought in a tribunal by a claimant resident in Scotland which relates to decisions or actions of DWP in relation to Attendance Allowance which were made before the Commencement Date or during the Term of this Agreement.\n\n8.7 The Scottish Ministers agree that, within three (3) working days of initial receipt of any correspondence, initial writ, petition or claim referred to in paragraph 8.1 above, they will issue an acknowledgement to the pursuer or claimant noting that their correspondence, initial writ, petition or claim has been forwarded to DWP and OAG. DWP will respond to any such pre-action correspondence, initial writ, petition or claim in accordance with business as usual arrangements.\n\n8.8 Where, as a result of a decision of a Tribunal or higher courts, or because DWP itself becomes aware of an administrative error which occurred prior to the Commencement Date or occurs during the Term of this Agreement, a Legal Entitlement and Administrative Practices (LEAP) exercise is necessary, or DWP suspects a LEAP exercise may be necessary then, where the LEAP exercise relates to Attendance Allowance and impacts claimants resident in Scotland, DWP agrees to inform the Scottish Ministers as soon as is reasonably practicable of the need, or potential need, to conduct a LEAP exercise, the reason the exercise is required, or potentially required, the scale and scope of the exercise (if known), and how it will conduct any such LEAP exercise (if known). DWP will plan, organise and administer any such LEAP exercise in accordance with business as usual arrangements.\n\n8.9 DWP and the Scottish Ministers agree that should there be any ongoing litigation or LEAP exercise conducted in accordance with the paragraphs above at the time the case was due to transfer, during the Term of this Agreement, that case will transfer from DWP to Social Security Scotland in accordance with the agreed case transfer process. In exceptional circumstances, if the nature of the litigation means that it is necessary or appropriate not to transfer a case at the time the case was due to transfer then such case transfer may be delayed by agreement between DWP and Scottish Ministers.\n\n8.10 When a case is transferred in circumstances described in paragraph 8.9, DWP and Scottish Ministers will co-operate until the conclusion of that litigation or LEAP exercise and Scottish Ministers will provide any documents or information as DWP may reasonably request to assist with the litigation or LEAP exercise. DWP will inform Scottish Ministers as soon as reasonably practicable of the outcome of the litigation or LEAP exercise and provide any documents or information used to support that outcome that may reasonably be required by Scottish Ministers to make any required consequential changes to a claimant’s entitlement (subject to any applicable Scottish regulations governing such benefit) and Scottish Ministers and DWP will cooperate as necessary to implement any such changes.\n\n8.11 DWP and the Scottish Ministers agree that any litigation which has not concluded at the end of the Term of this Agreement will continue to be administered by DWP, conducted in accordance with the above paragraphs, beyond the end of the Term until the conclusion of that litigation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": {
+    "start": 10324,
+    "end": 11024,
+    "quote": "8.1 The Scottish Ministers will notify DWP and Office of the Advocate General (OAG), by email, within three (3) working days of the receipt of any pre-action correspondence, initial writ, petition or claim in the Sheriff Court or any petition for judicial review in the Court of Session in relation to Attendance Allowance or any other devolved benefit which is being administered by DWP, or any legal challenge in relation to data protection, which is raised by a person resident in Scotland and/or relates to a decision or action of DWP made before the Commencement Date or made during the Term of this Agreement. DWP will conduct any such litigation on the basis of business as usual arrangements."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": {
+    "start": 11026,
+    "end": 11480,
+    "quote": "8.2 DWP agree to inform the Scottish Ministers, as soon as practically possible, on the progress of any judicial review or challenge in relation to data protection, or any decision in such litigation proceedings, which has an impact on the delivery of Attendance Allowance or any other devolved benefit to people resident in Scotland which is being administered by DWP. DWP will conduct any such litigation on the basis of business as usual arrangements."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "at": {
+    "start": 11482,
+    "end": 12183,
+    "quote": "8.3 DWP and the Scottish Ministers agree in relation to any challenges brought in a tribunal by a claimant resident in Scotland, or where the claim relates to decisions or actions of DWP in relation to Attendance Allowance that:\n\n- DWP will conduct any such litigation at the First tier and Upper Tribunal in accordance with their business as usual arrangements,\n\n- DWP will liaise, where necessary, with OAG to conduct any litigation conducted in the Upper Tribunal, and\n\n- where appropriate OAG will instruct Standing Junior Counsel from the Advocate General’s panel or Senior Counsel authorised by the Advocate General to appear on behalf of DWP and conduct litigation in accordance with DWP policy"
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "at": {
+    "start": 12185,
+    "end": 12345,
+    "quote": "8.4 The decisions or actions of DWP mentioned at paragraph 8.3 are ones which are made by DWP before the Commencement Date or during the Term of this Agreement."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.5",
+   "label": "8.5",
+   "at": {
+    "start": 12347,
+    "end": 13498,
+    "quote": "8.5 Where a judicial review claim or a challenge brought in the Upper Tribunal relating to a matter covered by paragraphs 8.1, 8.2 or 8.3 above raises a devolution issue as defined in Schedule 6 of the Scotland Act 1998, DWP will, as soon as practically possible, notify the Scottish Ministers and OAG of the devolution issue. DWP and/or OAG will normally retain conduct of the litigation in accordance with the arrangements under paragraphs 8.1, 8.2 and 8.3 above. The Advocate General has a statutory role in relation to devolution issues as does the Lord Advocate. Accordingly, OAG will discuss litigation strategy in such cases with DWP and the Scottish Government Legal Directorate on a case by case basis. OAG and DWP may agree that the Scottish Government Legal Directorate leads on the conduct of the litigation in cases where a Scottish court or tribunal has directed that they should do so, or where the Advocate General (in consultation with DWP) and the Scottish Ministers, consider that is appropriate. Nothing in this agreement affects either the Advocate General’s or the Lord Advocate’s statutory role in relation to devolution issues."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.6",
+   "label": "8.6",
+   "at": {
+    "start": 13500,
+    "end": 13834,
+    "quote": "8.6 The Scottish Ministers agree to notify DWP, by email, within three (3) working days of any challenge which is brought in a tribunal by a claimant resident in Scotland which relates to decisions or actions of DWP in relation to Attendance Allowance which were made before the Commencement Date or during the Term of this Agreement."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.7",
+   "label": "8.7",
+   "at": {
+    "start": 13836,
+    "end": 14316,
+    "quote": "8.7 The Scottish Ministers agree that, within three (3) working days of initial receipt of any correspondence, initial writ, petition or claim referred to in paragraph 8.1 above, they will issue an acknowledgement to the pursuer or claimant noting that their correspondence, initial writ, petition or claim has been forwarded to DWP and OAG. DWP will respond to any such pre-action correspondence, initial writ, petition or claim in accordance with business as usual arrangements."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.8",
+   "label": "8.8",
+   "at": {
+    "start": 14318,
+    "end": 15197,
+    "quote": "8.8 Where, as a result of a decision of a Tribunal or higher courts, or because DWP itself becomes aware of an administrative error which occurred prior to the Commencement Date or occurs during the Term of this Agreement, a Legal Entitlement and Administrative Practices (LEAP) exercise is necessary, or DWP suspects a LEAP exercise may be necessary then, where the LEAP exercise relates to Attendance Allowance and impacts claimants resident in Scotland, DWP agrees to inform the Scottish Ministers as soon as is reasonably practicable of the need, or potential need, to conduct a LEAP exercise, the reason the exercise is required, or potentially required, the scale and scope of the exercise (if known), and how it will conduct any such LEAP exercise (if known). DWP will plan, organise and administer any such LEAP exercise in accordance with business as usual arrangements."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.9",
+   "label": "8.9",
+   "at": {
+    "start": 15199,
+    "end": 15797,
+    "quote": "8.9 DWP and the Scottish Ministers agree that should there be any ongoing litigation or LEAP exercise conducted in accordance with the paragraphs above at the time the case was due to transfer, during the Term of this Agreement, that case will transfer from DWP to Social Security Scotland in accordance with the agreed case transfer process. In exceptional circumstances, if the nature of the litigation means that it is necessary or appropriate not to transfer a case at the time the case was due to transfer then such case transfer may be delayed by agreement between DWP and Scottish Ministers."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.10",
+   "label": "8.10",
+   "at": {
+    "start": 15799,
+    "end": 16594,
+    "quote": "8.10 When a case is transferred in circumstances described in paragraph 8.9, DWP and Scottish Ministers will co-operate until the conclusion of that litigation or LEAP exercise and Scottish Ministers will provide any documents or information as DWP may reasonably request to assist with the litigation or LEAP exercise. DWP will inform Scottish Ministers as soon as reasonably practicable of the outcome of the litigation or LEAP exercise and provide any documents or information used to support that outcome that may reasonably be required by Scottish Ministers to make any required consequential changes to a claimant’s entitlement (subject to any applicable Scottish regulations governing such benefit) and Scottish Ministers and DWP will cooperate as necessary to implement any such changes."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.11",
+   "label": "8.11",
+   "at": {
+    "start": 16596,
+    "end": 16882,
+    "quote": "8.11 DWP and the Scottish Ministers agree that any litigation which has not concluded at the end of the Term of this Agreement will continue to be administered by DWP, conducted in accordance with the above paragraphs, beyond the end of the Term until the conclusion of that litigation."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Business Continuity",
+   "at": {
+    "start": 16884,
+    "end": 17237,
+    "quote": "9. Business Continuity\n\n9.1 If the DWP business continuity plans are invoked which affect delivery of Attendance Allowance to people resident in Scotland, DWP will advise the Scottish Government Single Point of Contact (SPoC) of the issue, impact and resulting action as soon as reasonably practicable.\n\nScottish Government SPoCs\n\n[REDACTED]\n\n[REDACTED]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": {
+    "start": 16908,
+    "end": 17237,
+    "quote": "9.1 If the DWP business continuity plans are invoked which affect delivery of Attendance Allowance to people resident in Scotland, DWP will advise the Scottish Government Single Point of Contact (SPoC) of the issue, impact and resulting action as soon as reasonably practicable.\n\nScottish Government SPoCs\n\n[REDACTED]\n\n[REDACTED]"
+   },
+   "parent": "c9",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Management Information",
+   "at": {
+    "start": 17239,
+    "end": 17952,
+    "quote": "10. Management Information\n\n10.1 DWP and the Scottish Ministers have agreed Management Information (MI) will be supplied to Social Security Scotland to enable them to discharge accountabilities on the following principles relating to the delivery of Attendance Allowance:\n\n- DWP will not create new MI reports that detail performance specifically for claimants resident in Scotland\n\n- MI will only be supplied showing performance, at a Great Britain level, of delivering the functions discharged on behalf of the Scottish Ministers. DWP will not supply data specific to Scotland unless it is currently available and easy to access\n\n- MI required to inform future delivery is outside of the scope of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": {
+    "start": 17267,
+    "end": 17952,
+    "quote": "10.1 DWP and the Scottish Ministers have agreed Management Information (MI) will be supplied to Social Security Scotland to enable them to discharge accountabilities on the following principles relating to the delivery of Attendance Allowance:\n\n- DWP will not create new MI reports that detail performance specifically for claimants resident in Scotland\n\n- MI will only be supplied showing performance, at a Great Britain level, of delivering the functions discharged on behalf of the Scottish Ministers. DWP will not supply data specific to Scotland unless it is currently available and easy to access\n\n- MI required to inform future delivery is outside of the scope of this Agreement"
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Financial Arrangements",
+   "at": {
+    "start": 17954,
+    "end": 18248,
+    "quote": "11. Financial Arrangements\n\n11.1 DWP will recharge the Scottish Ministers agreed Delegated Expenditure Limit costs associated with the delivery of Attendance Allowance to people resident in Scotland, as detailed in the financial documents referenced in Section 4 (Derivation) of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": {
+    "start": 17982,
+    "end": 18248,
+    "quote": "11.1 DWP will recharge the Scottish Ministers agreed Delegated Expenditure Limit costs associated with the delivery of Attendance Allowance to people resident in Scotland, as detailed in the financial documents referenced in Section 4 (Derivation) of this Agreement."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Audit",
+   "at": {
+    "start": 18250,
+    "end": 19432,
+    "quote": "12. Audit\n\n12.1 DWP and the Scottish Ministers will abide by the principles of audit and accountability as set out in the jointly agreed document ‘Scottish Devolution: A Framework for Audit and Accountability’ as referenced in Section 4 (Derivation) of this Agreement.\n\n12.2 DWP and the Scottish Ministers remain subject to their overall existing accountabilities to the UK and Scottish Parliaments, and their associated audit bodies.\n\n12.3 DWP and the Scottish Ministers will abide by the principles in the ‘Agreement between the Scottish Government and the United Kingdom Government on the Scottish Government’s fiscal framework’ as referenced in Section 4 (Derivation) of this Agreement: Paragraph 39 of which states that ‘All costs incurred by the UK Government where the Scottish Government is expected to meet the costs will be subject to audit’.\n\n12.4 In 2020/21 a new audit approach was adopted and agreed by DWP, Social Security Scotland, National Audit Office and Audit Scotland; the Special Purpose Audit Framework will be used going forward as set out in the Financial Arrangement for Formal Agreements document as referenced in Section 4 (Derivation) of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": {
+    "start": 18261,
+    "end": 18518,
+    "quote": "12.1 DWP and the Scottish Ministers will abide by the principles of audit and accountability as set out in the jointly agreed document ‘Scottish Devolution: A Framework for Audit and Accountability’ as referenced in Section 4 (Derivation) of this Agreement."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": {
+    "start": 18520,
+    "end": 18684,
+    "quote": "12.2 DWP and the Scottish Ministers remain subject to their overall existing accountabilities to the UK and Scottish Parliaments, and their associated audit bodies."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.3",
+   "label": "12.3",
+   "at": {
+    "start": 18686,
+    "end": 19102,
+    "quote": "12.3 DWP and the Scottish Ministers will abide by the principles in the ‘Agreement between the Scottish Government and the United Kingdom Government on the Scottish Government’s fiscal framework’ as referenced in Section 4 (Derivation) of this Agreement: Paragraph 39 of which states that ‘All costs incurred by the UK Government where the Scottish Government is expected to meet the costs will be subject to audit’."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.4",
+   "label": "12.4",
+   "at": {
+    "start": 19104,
+    "end": 19432,
+    "quote": "12.4 In 2020/21 a new audit approach was adopted and agreed by DWP, Social Security Scotland, National Audit Office and Audit Scotland; the Special Purpose Audit Framework will be used going forward as set out in the Financial Arrangement for Formal Agreements document as referenced in Section 4 (Derivation) of this agreement."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Operational Engagement",
+   "at": {
+    "start": 19434,
+    "end": 19894,
+    "quote": "13. Operational Engagement\n\n13.1 Both parties will work in a practical way to promote a positive shared claimant experience. A link between Service Delivery colleagues in Social Security Scotland and DWP will be established to provide an opportunity for ongoing communication and shared understanding between officials on the operational delivery of Attendance Allowance. Both parties will act in the spirit of co-operation, trust, respect and confidentiality."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": {
+    "start": 19462,
+    "end": 19894,
+    "quote": "13.1 Both parties will work in a practical way to promote a positive shared claimant experience. A link between Service Delivery colleagues in Social Security Scotland and DWP will be established to provide an opportunity for ongoing communication and shared understanding between officials on the operational delivery of Attendance Allowance. Both parties will act in the spirit of co-operation, trust, respect and confidentiality."
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Communications",
+   "at": {
+    "start": 19896,
+    "end": 21201,
+    "quote": "14. Communications\n\n14.1 DWP, Social Security Scotland and the Scottish Ministers have agreed a communications approach ensuring a seamless claimant experience. Communications in relation to Attendance Allowance will be as in the agreed document ‘DWP and Scottish Government Joint Communications Framework’ as referenced in Section 4 (Derivation) of this Agreement. DWP, Social Security Scotland and the Scottish Ministers have agreed the following principles:\n\n- Social Security Scotland and the Scottish Ministers will notify DWP if they are to issue any communication related to this Agreement, and of any related issues, at the earliest possible opportunity prior to publication/issue\n\n- DWP will notify Social Security Scotland and the Scottish Ministers if they are to issue any communication related to this Agreement, and of any related issues, at the earliest possible opportunity prior to publication/issue\n\n- DWP will not make any changes to Attendance Allowance communications to distinguish between people resident in Scotland or England and Wales, other than for the purposes of Data Subject rights as noted in section 16 of this Agreement. For the avoidance of doubt DWP will be operating on the basis of business as usual arrangements with regard to communications for Attendance Allowance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "at": {
+    "start": 19916,
+    "end": 21201,
+    "quote": "14.1 DWP, Social Security Scotland and the Scottish Ministers have agreed a communications approach ensuring a seamless claimant experience. Communications in relation to Attendance Allowance will be as in the agreed document ‘DWP and Scottish Government Joint Communications Framework’ as referenced in Section 4 (Derivation) of this Agreement. DWP, Social Security Scotland and the Scottish Ministers have agreed the following principles:\n\n- Social Security Scotland and the Scottish Ministers will notify DWP if they are to issue any communication related to this Agreement, and of any related issues, at the earliest possible opportunity prior to publication/issue\n\n- DWP will notify Social Security Scotland and the Scottish Ministers if they are to issue any communication related to this Agreement, and of any related issues, at the earliest possible opportunity prior to publication/issue\n\n- DWP will not make any changes to Attendance Allowance communications to distinguish between people resident in Scotland or England and Wales, other than for the purposes of Data Subject rights as noted in section 16 of this Agreement. For the avoidance of doubt DWP will be operating on the basis of business as usual arrangements with regard to communications for Attendance Allowance"
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Freedom of Information Requests, Parliamentary Questions, Ministerial Correspondence and ‘Treat Official’ correspondence",
+   "at": {
+    "start": 21203,
+    "end": 21885,
+    "quote": "15. Freedom of Information Requests, Parliamentary Questions, Ministerial Correspondence and ‘Treat Official’ correspondence\n\n15.1 Each party is to follow existing processes and obligations for requests to that party and having regard to the ‘MoU on Devolution’ as well as the ‘Concordat between DWP and the Scottish Government’ both as referenced in Section 4 (Derivation) of this Agreement.\n\n15.2 Each party will assist and cooperate with each other where appropriate to enable each to meet its obligations.\n\n15.3 This Agreement does not supersede any legal obligations under the Freedom of Information Act 2000 (FoIA) and the Freedom of Information (Scotland) Act 2002 (FoI(S)A)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "at": {
+    "start": 21329,
+    "end": 21595,
+    "quote": "15.1 Each party is to follow existing processes and obligations for requests to that party and having regard to the ‘MoU on Devolution’ as well as the ‘Concordat between DWP and the Scottish Government’ both as referenced in Section 4 (Derivation) of this Agreement."
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "at": {
+    "start": 21597,
+    "end": 21712,
+    "quote": "15.2 Each party will assist and cooperate with each other where appropriate to enable each to meet its obligations."
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.3",
+   "label": "15.3",
+   "at": {
+    "start": 21714,
+    "end": 21885,
+    "quote": "15.3 This Agreement does not supersede any legal obligations under the Freedom of Information Act 2000 (FoIA) and the Freedom of Information (Scotland) Act 2002 (FoI(S)A)."
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Data Subjects Right’s",
+   "at": {
+    "start": 21887,
+    "end": 23696,
+    "quote": "16. Data Subjects Right’s\n\n16.1 For the purposes of this Agreement, the term ‘Data Subject’ will have the same meaning as in section 3(5) Data Protection Act 2018 (DPA) and as referred to in the definition of Personal Data under Article 4(1) General Data Protection Regulation (UK GDPR).\n\n16.2 The terms ‘Personal Data’, ‘Controller’, ‘Processing’ and ‘Process’ will have the same meaning as in Article 4 of the UK GDPR.\n\n16.3 All current Data Protection Legislation and guidance will apply, including but not limited to:\n\n(a) the UK GDPR,\n\n(b) the DPA 2018,\n\n(c) regulations made under the DPA 2018,\n\n(d) regulations made under section 2(2) of the European Communities Act 1972 which relate to the EU GDPR or the Law Enforcement Directive,\n\n(e) the Privacy and Electronic Communications (EC Directive) Regulations 2003, and\n\n(f) the guidance and codes of practice issued by the Information Commissioner.\n\n16.4 Requests regarding rights of a Data Subject under Chapter 3 of the UK GDPR will be dealt with by DWP as a Controller in accordance with DWP policies.\n\n16.5 When the Scottish Ministers receive a request pertaining to rights of a Data Subject under the UK GDPR, concerning Attendance Allowance, the Scottish Ministers will acknowledge the request and will forward the said request to DWP within three (3) working days of initial receipt. The acknowledgement will inform the Data Subject that their request has been forwarded to DWP. DWP will then respond on behalf of both DWP and the Scottish Government, in accordance with its business as usual arrangements.\n\n16.6 All other functions exercisable to comply with the current Data Protection Legislation, in relation to Personal Data being processed by DWP for Attendance Allowance, will be exercised by DWP in accordance with its existing practices."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "at": {
+    "start": 21914,
+    "end": 22174,
+    "quote": "16.1 For the purposes of this Agreement, the term ‘Data Subject’ will have the same meaning as in section 3(5) Data Protection Act 2018 (DPA) and as referred to in the definition of Personal Data under Article 4(1) General Data Protection Regulation (UK GDPR)."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.2",
+   "label": "16.2",
+   "at": {
+    "start": 22176,
+    "end": 22307,
+    "quote": "16.2 The terms ‘Personal Data’, ‘Controller’, ‘Processing’ and ‘Process’ will have the same meaning as in Article 4 of the UK GDPR."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3",
+   "label": "16.3",
+   "at": {
+    "start": 22309,
+    "end": 22791,
+    "quote": "16.3 All current Data Protection Legislation and guidance will apply, including but not limited to:\n\n(a) the UK GDPR,\n\n(b) the DPA 2018,\n\n(c) regulations made under the DPA 2018,\n\n(d) regulations made under section 2(2) of the European Communities Act 1972 which relate to the EU GDPR or the Law Enforcement Directive,\n\n(e) the Privacy and Electronic Communications (EC Directive) Regulations 2003, and\n\n(f) the guidance and codes of practice issued by the Information Commissioner."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3a",
+   "label": "16.3(a)",
+   "at": {
+    "start": 22410,
+    "end": 22426,
+    "quote": "(a) the UK GDPR,"
+   },
+   "parent": "c16.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3b",
+   "label": "16.3(b)",
+   "at": {
+    "start": 22428,
+    "end": 22445,
+    "quote": "(b) the DPA 2018,"
+   },
+   "parent": "c16.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3c",
+   "label": "16.3(c)",
+   "at": {
+    "start": 22447,
+    "end": 22487,
+    "quote": "(c) regulations made under the DPA 2018,"
+   },
+   "parent": "c16.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3d",
+   "label": "16.3(d)",
+   "at": {
+    "start": 22489,
+    "end": 22627,
+    "quote": "(d) regulations made under section 2(2) of the European Communities Act 1972 which relate to the EU GDPR or the Law Enforcement Directive,"
+   },
+   "parent": "c16.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3e",
+   "label": "16.3(e)",
+   "at": {
+    "start": 22629,
+    "end": 22711,
+    "quote": "(e) the Privacy and Electronic Communications (EC Directive) Regulations 2003, and"
+   },
+   "parent": "c16.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3f",
+   "label": "16.3(f)",
+   "at": {
+    "start": 22713,
+    "end": 22791,
+    "quote": "(f) the guidance and codes of practice issued by the Information Commissioner."
+   },
+   "parent": "c16.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.4",
+   "label": "16.4",
+   "at": {
+    "start": 22793,
+    "end": 22947,
+    "quote": "16.4 Requests regarding rights of a Data Subject under Chapter 3 of the UK GDPR will be dealt with by DWP as a Controller in accordance with DWP policies."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.5",
+   "label": "16.5",
+   "at": {
+    "start": 22949,
+    "end": 23456,
+    "quote": "16.5 When the Scottish Ministers receive a request pertaining to rights of a Data Subject under the UK GDPR, concerning Attendance Allowance, the Scottish Ministers will acknowledge the request and will forward the said request to DWP within three (3) working days of initial receipt. The acknowledgement will inform the Data Subject that their request has been forwarded to DWP. DWP will then respond on behalf of both DWP and the Scottish Government, in accordance with its business as usual arrangements."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.6",
+   "label": "16.6",
+   "at": {
+    "start": 23458,
+    "end": 23696,
+    "quote": "16.6 All other functions exercisable to comply with the current Data Protection Legislation, in relation to Personal Data being processed by DWP for Attendance Allowance, will be exercised by DWP in accordance with its existing practices."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Data Controller Arrangements",
+   "at": {
+    "start": 23698,
+    "end": 25023,
+    "quote": "17. Data Controller Arrangements\n\n17.1 DWP and the Scottish Ministers will be Joint Controllers within the meaning of Article 26 of the UK GDPR.\n\n17.2 It is agreed between the Parties that DWP will administer Attendance Allowance on the basis of business as usual arrangements as set out under Section 5 of this Agreement.\n\n17.3 The Processing of all Personal Data subject to this Agreement, which is necessary for administering Attendance Allowance by DWP, will be under DWP’s existing data policies. DWP’s Personal Information Charter contains more information about how DWP handles/processes Personal Data.\n\n17.4 For the avoidance of doubt, Scottish Ministers’ responsibilities under Article 26(3) of the UK GDPR, will be fulfilled by referring the matter to DWP, which will respond to the Data Subject in accordance with its existing practices.\n\n17.5 DWP in their capacity as a Joint Data Controller, as per this Agreement, will take all reasonable steps to ensure that all Personal Data is up to date and accurate. This will be done in accordance with DWP’s business as usual arrangements as detailed in Section 5 of this Agreement.\n\n17.6 Each party will be responsible for ensuring that their organisation and the data processing they are responsible for is fully compliant with all current data protection legislation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "at": {
+    "start": 23732,
+    "end": 23842,
+    "quote": "17.1 DWP and the Scottish Ministers will be Joint Controllers within the meaning of Article 26 of the UK GDPR."
+   },
+   "parent": "c17",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.2",
+   "label": "17.2",
+   "at": {
+    "start": 23844,
+    "end": 24020,
+    "quote": "17.2 It is agreed between the Parties that DWP will administer Attendance Allowance on the basis of business as usual arrangements as set out under Section 5 of this Agreement."
+   },
+   "parent": "c17",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.3",
+   "label": "17.3",
+   "at": {
+    "start": 24022,
+    "end": 24307,
+    "quote": "17.3 The Processing of all Personal Data subject to this Agreement, which is necessary for administering Attendance Allowance by DWP, will be under DWP’s existing data policies. DWP’s Personal Information Charter contains more information about how DWP handles/processes Personal Data."
+   },
+   "parent": "c17",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.4",
+   "label": "17.4",
+   "at": {
+    "start": 24309,
+    "end": 24546,
+    "quote": "17.4 For the avoidance of doubt, Scottish Ministers’ responsibilities under Article 26(3) of the UK GDPR, will be fulfilled by referring the matter to DWP, which will respond to the Data Subject in accordance with its existing practices."
+   },
+   "parent": "c17",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.5",
+   "label": "17.5",
+   "at": {
+    "start": 24548,
+    "end": 24835,
+    "quote": "17.5 DWP in their capacity as a Joint Data Controller, as per this Agreement, will take all reasonable steps to ensure that all Personal Data is up to date and accurate. This will be done in accordance with DWP’s business as usual arrangements as detailed in Section 5 of this Agreement."
+   },
+   "parent": "c17",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.6",
+   "label": "17.6",
+   "at": {
+    "start": 24837,
+    "end": 25023,
+    "quote": "17.6 Each party will be responsible for ensuring that their organisation and the data processing they are responsible for is fully compliant with all current data protection legislation."
+   },
+   "parent": "c17",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Work and Pensions",
+   "kind": "public_body",
+   "role": "DWP",
+   "aliases": [
+    "DWP",
+    "Department for Work and Pensions"
+   ],
+   "at": {
+    "start": 373,
+    "end": 413,
+    "quote": "Secretary of State for Work and Pensions"
+   },
+   "note": "\"SSWP\" is left out as an alias: it is only used inside the title of the MoU.",
+   "not_in": [
+    "DWP and Scottish Government Joint Communications Framework"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 120,
+     "end": 123,
+     "quote": "DWP"
+    },
+    {
+     "start": 373,
+     "end": 413,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 752,
+     "end": 792,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 837,
+     "end": 869,
+     "quote": "Department for Work and Pensions"
+    },
+    {
+     "start": 871,
+     "end": 874,
+     "quote": "DWP"
+    },
+    {
+     "start": 979,
+     "end": 1019,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 1245,
+     "end": 1285,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 2368,
+     "end": 2371,
+     "quote": "DWP"
+    },
+    {
+     "start": 2550,
+     "end": 2553,
+     "quote": "DWP"
+    },
+    {
+     "start": 2877,
+     "end": 2880,
+     "quote": "DWP"
+    },
+    {
+     "start": 3053,
+     "end": 3056,
+     "quote": "DWP"
+    },
+    {
+     "start": 3475,
+     "end": 3515,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 3941,
+     "end": 3973,
+     "quote": "Department for Work and Pensions"
+    },
+    {
+     "start": 4314,
+     "end": 4354,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 5295,
+     "end": 5335,
+     "quote": "Secretary of State for Work and Pensions"
+    },
+    {
+     "start": 5486,
+     "end": 5489,
+     "quote": "DWP"
+    },
+    {
+     "start": 6041,
+     "end": 6044,
+     "quote": "DWP"
+    },
+    {
+     "start": 6528,
+     "end": 6531,
+     "quote": "DWP"
+    },
+    {
+     "start": 6714,
+     "end": 6717,
+     "quote": "DWP"
+    },
+    {
+     "start": 6972,
+     "end": 6975,
+     "quote": "DWP"
+    },
+    {
+     "start": 7017,
+     "end": 7020,
+     "quote": "DWP"
+    },
+    {
+     "start": 7426,
+     "end": 7429,
+     "quote": "DWP"
+    },
+    {
+     "start": 7591,
+     "end": 7594,
+     "quote": "DWP"
+    },
+    {
+     "start": 7673,
+     "end": 7676,
+     "quote": "DWP"
+    },
+    {
+     "start": 7850,
+     "end": 7853,
+     "quote": "DWP"
+    },
+    {
+     "start": 7970,
+     "end": 7973,
+     "quote": "DWP"
+    },
+    {
+     "start": 8132,
+     "end": 8135,
+     "quote": "DWP"
+    },
+    {
+     "start": 8329,
+     "end": 8332,
+     "quote": "DWP"
+    },
+    {
+     "start": 9552,
+     "end": 9555,
+     "quote": "DWP"
+    },
+    {
+     "start": 10363,
+     "end": 10366,
+     "quote": "DWP"
+    },
+    {
+     "start": 10708,
+     "end": 10711,
+     "quote": "DWP"
+    },
+    {
+     "start": 10859,
+     "end": 10862,
+     "quote": "DWP"
+    },
+    {
+     "start": 10940,
+     "end": 10943,
+     "quote": "DWP"
+    },
+    {
+     "start": 11030,
+     "end": 11033,
+     "quote": "DWP"
+    },
+    {
+     "start": 11391,
+     "end": 11394,
+     "quote": "DWP"
+    },
+    {
+     "start": 11396,
+     "end": 11399,
+     "quote": "DWP"
+    },
+    {
+     "start": 11486,
+     "end": 11489,
+     "quote": "DWP"
+    },
+    {
+     "start": 11665,
+     "end": 11668,
+     "quote": "DWP"
+    },
+    {
+     "start": 11714,
+     "end": 11717,
+     "quote": "DWP"
+    },
+    {
+     "start": 11848,
+     "end": 11851,
+     "quote": "DWP"
+    },
+    {
+     "start": 12127,
+     "end": 12130,
+     "quote": "DWP"
+    },
+    {
+     "start": 12173,
+     "end": 12176,
+     "quote": "DWP"
+    },
+    {
+     "start": 12217,
+     "end": 12220,
+     "quote": "DWP"
+    },
+    {
+     "start": 12275,
+     "end": 12278,
+     "quote": "DWP"
+    },
+    {
+     "start": 12568,
+     "end": 12571,
+     "quote": "DWP"
+    },
+    {
+     "start": 12674,
+     "end": 12677,
+     "quote": "DWP"
+    },
+    {
+     "start": 12984,
+     "end": 12987,
+     "quote": "DWP"
+    },
+    {
+     "start": 13067,
+     "end": 13070,
+     "quote": "DWP"
+    },
+    {
+     "start": 13300,
+     "end": 13303,
+     "quote": "DWP"
+    },
+    {
+     "start": 13543,
+     "end": 13546,
+     "quote": "DWP"
+    },
+    {
+     "start": 13712,
+     "end": 13715,
+     "quote": "DWP"
+    },
+    {
+     "start": 14165,
+     "end": 14168,
+     "quote": "DWP"
+    },
+    {
+     "start": 14178,
+     "end": 14181,
+     "quote": "DWP"
+    },
+    {
+     "start": 14398,
+     "end": 14401,
+     "quote": "DWP"
+    },
+    {
+     "start": 14623,
+     "end": 14626,
+     "quote": "DWP"
+    },
+    {
+     "start": 14775,
+     "end": 14778,
+     "quote": "DWP"
+    },
+    {
+     "start": 15085,
+     "end": 15088,
+     "quote": "DWP"
+    },
+    {
+     "start": 15203,
+     "end": 15206,
+     "quote": "DWP"
+    },
+    {
+     "start": 15457,
+     "end": 15460,
+     "quote": "DWP"
+    },
+    {
+     "start": 15770,
+     "end": 15773,
+     "quote": "DWP"
+    },
+    {
+     "start": 15876,
+     "end": 15879,
+     "quote": "DWP"
+    },
+    {
+     "start": 16044,
+     "end": 16047,
+     "quote": "DWP"
+    },
+    {
+     "start": 16119,
+     "end": 16122,
+     "quote": "DWP"
+    },
+    {
+     "start": 16532,
+     "end": 16535,
+     "quote": "DWP"
+    },
+    {
+     "start": 16601,
+     "end": 16604,
+     "quote": "DWP"
+    },
+    {
+     "start": 16759,
+     "end": 16762,
+     "quote": "DWP"
+    },
+    {
+     "start": 16919,
+     "end": 16922,
+     "quote": "DWP"
+    },
+    {
+     "start": 17039,
+     "end": 17042,
+     "quote": "DWP"
+    },
+    {
+     "start": 17272,
+     "end": 17275,
+     "quote": "DWP"
+    },
+    {
+     "start": 17514,
+     "end": 17517,
+     "quote": "DWP"
+    },
+    {
+     "start": 17772,
+     "end": 17775,
+     "quote": "DWP"
+    },
+    {
+     "start": 17987,
+     "end": 17990,
+     "quote": "DWP"
+    },
+    {
+     "start": 18266,
+     "end": 18269,
+     "quote": "DWP"
+    },
+    {
+     "start": 18525,
+     "end": 18528,
+     "quote": "DWP"
+    },
+    {
+     "start": 18691,
+     "end": 18694,
+     "quote": "DWP"
+    },
+    {
+     "start": 19167,
+     "end": 19170,
+     "quote": "DWP"
+    },
+    {
+     "start": 19634,
+     "end": 19637,
+     "quote": "DWP"
+    },
+    {
+     "start": 19921,
+     "end": 19924,
+     "quote": "DWP"
+    },
+    {
+     "start": 20262,
+     "end": 20265,
+     "quote": "DWP"
+    },
+    {
+     "start": 20424,
+     "end": 20427,
+     "quote": "DWP"
+    },
+    {
+     "start": 20588,
+     "end": 20591,
+     "quote": "DWP"
+    },
+    {
+     "start": 20816,
+     "end": 20819,
+     "quote": "DWP"
+    },
+    {
+     "start": 21078,
+     "end": 21081,
+     "quote": "DWP"
+    },
+    {
+     "start": 21499,
+     "end": 21502,
+     "quote": "DWP"
+    },
+    {
+     "start": 22895,
+     "end": 22898,
+     "quote": "DWP"
+    },
+    {
+     "start": 22934,
+     "end": 22937,
+     "quote": "DWP"
+    },
+    {
+     "start": 23180,
+     "end": 23183,
+     "quote": "DWP"
+    },
+    {
+     "start": 23324,
+     "end": 23327,
+     "quote": "DWP"
+    },
+    {
+     "start": 23329,
+     "end": 23332,
+     "quote": "DWP"
+    },
+    {
+     "start": 23369,
+     "end": 23372,
+     "quote": "DWP"
+    },
+    {
+     "start": 23599,
+     "end": 23602,
+     "quote": "DWP"
+    },
+    {
+     "start": 23650,
+     "end": 23653,
+     "quote": "DWP"
+    },
+    {
+     "start": 23737,
+     "end": 23740,
+     "quote": "DWP"
+    },
+    {
+     "start": 23887,
+     "end": 23890,
+     "quote": "DWP"
+    },
+    {
+     "start": 24151,
+     "end": 24154,
+     "quote": "DWP"
+    },
+    {
+     "start": 24170,
+     "end": 24173,
+     "quote": "DWP"
+    },
+    {
+     "start": 24200,
+     "end": 24203,
+     "quote": "DWP"
+    },
+    {
+     "start": 24271,
+     "end": 24274,
+     "quote": "DWP"
+    },
+    {
+     "start": 24460,
+     "end": 24463,
+     "quote": "DWP"
+    },
+    {
+     "start": 24553,
+     "end": 24556,
+     "quote": "DWP"
+    },
+    {
+     "start": 24755,
+     "end": 24758,
+     "quote": "DWP"
+    },
+    {
+     "start": 25145,
+     "end": 25185,
+     "quote": "Secretary of State for Work and Pensions"
+    }
+   ],
+   "found_by": "ab",
+   "disputed": "'Secretary of State for Work and Pensions (SSWP)' and 'SM/SSWP' use SSWP for this party, but it is not listed. Should be: add SSWP"
+  },
+  {
+   "id": "p2",
+   "name": "Scottish Ministers",
+   "kind": "public_body",
+   "aliases": [
+    "Scottish Government",
+    "SG"
+   ],
+   "at": {
+    "start": 471,
+    "end": 489,
+    "quote": "Scottish Ministers"
+   },
+   "note": "\"SM\" is left out as an alias: it is only used inside the title of the MoU.",
+   "not_in": [
+    "DWP and Scottish Government Joint Communications Framework",
+    "Scottish Government Joint Communications Framework"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 471,
+     "end": 489,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 567,
+     "end": 586,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 588,
+     "end": 590,
+     "quote": "SG"
+    },
+    {
+     "start": 597,
+     "end": 615,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 1049,
+     "end": 1067,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 1207,
+     "end": 1225,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 1661,
+     "end": 1679,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 2380,
+     "end": 2398,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 2561,
+     "end": 2579,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 2662,
+     "end": 2680,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 2889,
+     "end": 2907,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 3064,
+     "end": 3082,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 3447,
+     "end": 3465,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 3978,
+     "end": 3997,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 4124,
+     "end": 4142,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 4286,
+     "end": 4304,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 4601,
+     "end": 4620,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 4662,
+     "end": 4681,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 5344,
+     "end": 5362,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 5532,
+     "end": 5550,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 5641,
+     "end": 5660,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 6087,
+     "end": 6105,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 6471,
+     "end": 6489,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 7862,
+     "end": 7881,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 7924,
+     "end": 7943,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 8086,
+     "end": 8105,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 9577,
+     "end": 9595,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 9803,
+     "end": 9821,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 10332,
+     "end": 10350,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 11054,
+     "end": 11072,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 11498,
+     "end": 11516,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 12622,
+     "end": 12640,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 12996,
+     "end": 13015,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 13090,
+     "end": 13109,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 13313,
+     "end": 13331,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 13508,
+     "end": 13526,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 13844,
+     "end": 13862,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 14800,
+     "end": 14818,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 15215,
+     "end": 15233,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 15778,
+     "end": 15796,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 15884,
+     "end": 15902,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 15980,
+     "end": 15998,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 16135,
+     "end": 16153,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 16343,
+     "end": 16361,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 16509,
+     "end": 16527,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 16613,
+     "end": 16631,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 17059,
+     "end": 17078,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 17188,
+     "end": 17207,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 17284,
+     "end": 17302,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 17752,
+     "end": 17770,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 18009,
+     "end": 18027,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 18278,
+     "end": 18296,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 18537,
+     "end": 18555,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 18703,
+     "end": 18721,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 18781,
+     "end": 18800,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 18842,
+     "end": 18861,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 19026,
+     "end": 19045,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 19959,
+     "end": 19977,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 20300,
+     "end": 20318,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 20393,
+     "end": 20411,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 20637,
+     "end": 20655,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 21511,
+     "end": 21530,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 22963,
+     "end": 22981,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 23095,
+     "end": 23113,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 23381,
+     "end": 23400,
+     "quote": "Scottish Government"
+    },
+    {
+     "start": 23749,
+     "end": 23767,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 24342,
+     "end": 24360,
+     "quote": "Scottish Ministers"
+    },
+    {
+     "start": 25306,
+     "end": 25324,
+     "quote": "Scottish Ministers"
+    }
+   ],
+   "found_by": "ab",
+   "disputed": "'between Scottish Ministers (SM)' uses SM for this party, but it is not listed. Should be: add SM"
+  },
+  {
+   "id": "p3",
+   "name": "Social Security Scotland",
+   "kind": "public_body",
+   "at": {
+    "start": 619,
+    "end": 643,
+    "quote": "Social Security Scotland"
+   },
+   "note": "Part of the Scottish side (clause 1.2), but given duties by name in 5.7 and 14.1. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 231,
+     "end": 255,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 619,
+     "end": 643,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 2597,
+     "end": 2621,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 7561,
+     "end": 7585,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 7596,
+     "end": 7620,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 9179,
+     "end": 9203,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 15464,
+     "end": 15488,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 17363,
+     "end": 17387,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 19172,
+     "end": 19196,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 19605,
+     "end": 19629,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 19926,
+     "end": 19950,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 20267,
+     "end": 20291,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 20360,
+     "end": 20384,
+     "quote": "Social Security Scotland"
+    },
+    {
+     "start": 20604,
+     "end": 20628,
+     "quote": "Social Security Scotland"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "p4",
+   "name": "Office of the Advocate General",
+   "kind": "public_body",
+   "role": "OAG",
+   "aliases": [
+    "OAG"
+   ],
+   "at": {
+    "start": 10371,
+    "end": 10401,
+    "quote": "Office of the Advocate General"
+   },
+   "note": "Not a signatory, but given duties in clause 8.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 10371,
+     "end": 10401,
+     "quote": "Office of the Advocate General"
+    },
+    {
+     "start": 10403,
+     "end": 10406,
+     "quote": "OAG"
+    },
+    {
+     "start": 11887,
+     "end": 11890,
+     "quote": "OAG"
+    },
+    {
+     "start": 11975,
+     "end": 11978,
+     "quote": "OAG"
+    },
+    {
+     "start": 12645,
+     "end": 12648,
+     "quote": "OAG"
+    },
+    {
+     "start": 12685,
+     "end": 12688,
+     "quote": "OAG"
+    },
+    {
+     "start": 12928,
+     "end": 12931,
+     "quote": "OAG"
+    },
+    {
+     "start": 13059,
+     "end": 13062,
+     "quote": "OAG"
+    },
+    {
+     "start": 14173,
+     "end": 14176,
+     "quote": "OAG"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 328,
+    "end": 342,
+    "quote": "this Agreement"
+   },
+   "meaning": {
+    "start": 279,
+    "end": 300,
+    "quote": "This Agency Agreement"
+   },
+   "uses": [
+    {
+     "start": 328,
+     "end": 342,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 1340,
+     "end": 1354,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 2193,
+     "end": 2207,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 3033,
+     "end": 3047,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 3168,
+     "end": 3182,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 3225,
+     "end": 3239,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 3825,
+     "end": 3839,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 7904,
+     "end": 7918,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 8066,
+     "end": 8080,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 8353,
+     "end": 8367,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 9878,
+     "end": 9892,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 10924,
+     "end": 10938,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 12330,
+     "end": 12344,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 13819,
+     "end": 13833,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 14525,
+     "end": 14539,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 15412,
+     "end": 15426,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 16708,
+     "end": 16722,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 17938,
+     "end": 17952,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 18233,
+     "end": 18247,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 18503,
+     "end": 18517,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 18925,
+     "end": 18939,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 20246,
+     "end": 20260,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 20478,
+     "end": 20492,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 20706,
+     "end": 20720,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 21035,
+     "end": 21049,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 21580,
+     "end": 21594,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 21939,
+     "end": 21953,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 24005,
+     "end": 24019,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 24074,
+     "end": 24088,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 24610,
+     "end": 24624,
+     "quote": "this Agreement"
+    },
+    {
+     "start": 24820,
+     "end": 24834,
+     "quote": "this Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 588,
+    "end": 590,
+    "quote": "SG"
+   },
+   "meaning": {
+    "start": 567,
+    "end": 586,
+    "quote": "Scottish Government"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 588,
+     "end": 590,
+     "quote": "SG"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 871,
+    "end": 874,
+    "quote": "DWP"
+   },
+   "meaning": {
+    "start": 837,
+    "end": 869,
+    "quote": "Department for Work and Pensions"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 120,
+     "end": 123,
+     "quote": "DWP"
+    },
+    {
+     "start": 871,
+     "end": 874,
+     "quote": "DWP"
+    },
+    {
+     "start": 2368,
+     "end": 2371,
+     "quote": "DWP"
+    },
+    {
+     "start": 2550,
+     "end": 2553,
+     "quote": "DWP"
+    },
+    {
+     "start": 2877,
+     "end": 2880,
+     "quote": "DWP"
+    },
+    {
+     "start": 3053,
+     "end": 3056,
+     "quote": "DWP"
+    },
+    {
+     "start": 4946,
+     "end": 4949,
+     "quote": "DWP"
+    },
+    {
+     "start": 5486,
+     "end": 5489,
+     "quote": "DWP"
+    },
+    {
+     "start": 6041,
+     "end": 6044,
+     "quote": "DWP"
+    },
+    {
+     "start": 6528,
+     "end": 6531,
+     "quote": "DWP"
+    },
+    {
+     "start": 6714,
+     "end": 6717,
+     "quote": "DWP"
+    },
+    {
+     "start": 6972,
+     "end": 6975,
+     "quote": "DWP"
+    },
+    {
+     "start": 7017,
+     "end": 7020,
+     "quote": "DWP"
+    },
+    {
+     "start": 7426,
+     "end": 7429,
+     "quote": "DWP"
+    },
+    {
+     "start": 7591,
+     "end": 7594,
+     "quote": "DWP"
+    },
+    {
+     "start": 7673,
+     "end": 7676,
+     "quote": "DWP"
+    },
+    {
+     "start": 7850,
+     "end": 7853,
+     "quote": "DWP"
+    },
+    {
+     "start": 7970,
+     "end": 7973,
+     "quote": "DWP"
+    },
+    {
+     "start": 8132,
+     "end": 8135,
+     "quote": "DWP"
+    },
+    {
+     "start": 8329,
+     "end": 8332,
+     "quote": "DWP"
+    },
+    {
+     "start": 9552,
+     "end": 9555,
+     "quote": "DWP"
+    },
+    {
+     "start": 10363,
+     "end": 10366,
+     "quote": "DWP"
+    },
+    {
+     "start": 10708,
+     "end": 10711,
+     "quote": "DWP"
+    },
+    {
+     "start": 10859,
+     "end": 10862,
+     "quote": "DWP"
+    },
+    {
+     "start": 10940,
+     "end": 10943,
+     "quote": "DWP"
+    },
+    {
+     "start": 11030,
+     "end": 11033,
+     "quote": "DWP"
+    },
+    {
+     "start": 11391,
+     "end": 11394,
+     "quote": "DWP"
+    },
+    {
+     "start": 11396,
+     "end": 11399,
+     "quote": "DWP"
+    },
+    {
+     "start": 11486,
+     "end": 11489,
+     "quote": "DWP"
+    },
+    {
+     "start": 11665,
+     "end": 11668,
+     "quote": "DWP"
+    },
+    {
+     "start": 11714,
+     "end": 11717,
+     "quote": "DWP"
+    },
+    {
+     "start": 11848,
+     "end": 11851,
+     "quote": "DWP"
+    },
+    {
+     "start": 12127,
+     "end": 12130,
+     "quote": "DWP"
+    },
+    {
+     "start": 12173,
+     "end": 12176,
+     "quote": "DWP"
+    },
+    {
+     "start": 12217,
+     "end": 12220,
+     "quote": "DWP"
+    },
+    {
+     "start": 12275,
+     "end": 12278,
+     "quote": "DWP"
+    },
+    {
+     "start": 12568,
+     "end": 12571,
+     "quote": "DWP"
+    },
+    {
+     "start": 12674,
+     "end": 12677,
+     "quote": "DWP"
+    },
+    {
+     "start": 12984,
+     "end": 12987,
+     "quote": "DWP"
+    },
+    {
+     "start": 13067,
+     "end": 13070,
+     "quote": "DWP"
+    },
+    {
+     "start": 13300,
+     "end": 13303,
+     "quote": "DWP"
+    },
+    {
+     "start": 13543,
+     "end": 13546,
+     "quote": "DWP"
+    },
+    {
+     "start": 13712,
+     "end": 13715,
+     "quote": "DWP"
+    },
+    {
+     "start": 14165,
+     "end": 14168,
+     "quote": "DWP"
+    },
+    {
+     "start": 14178,
+     "end": 14181,
+     "quote": "DWP"
+    },
+    {
+     "start": 14398,
+     "end": 14401,
+     "quote": "DWP"
+    },
+    {
+     "start": 14623,
+     "end": 14626,
+     "quote": "DWP"
+    },
+    {
+     "start": 14775,
+     "end": 14778,
+     "quote": "DWP"
+    },
+    {
+     "start": 15085,
+     "end": 15088,
+     "quote": "DWP"
+    },
+    {
+     "start": 15203,
+     "end": 15206,
+     "quote": "DWP"
+    },
+    {
+     "start": 15457,
+     "end": 15460,
+     "quote": "DWP"
+    },
+    {
+     "start": 15770,
+     "end": 15773,
+     "quote": "DWP"
+    },
+    {
+     "start": 15876,
+     "end": 15879,
+     "quote": "DWP"
+    },
+    {
+     "start": 16044,
+     "end": 16047,
+     "quote": "DWP"
+    },
+    {
+     "start": 16119,
+     "end": 16122,
+     "quote": "DWP"
+    },
+    {
+     "start": 16532,
+     "end": 16535,
+     "quote": "DWP"
+    },
+    {
+     "start": 16601,
+     "end": 16604,
+     "quote": "DWP"
+    },
+    {
+     "start": 16759,
+     "end": 16762,
+     "quote": "DWP"
+    },
+    {
+     "start": 16919,
+     "end": 16922,
+     "quote": "DWP"
+    },
+    {
+     "start": 17039,
+     "end": 17042,
+     "quote": "DWP"
+    },
+    {
+     "start": 17272,
+     "end": 17275,
+     "quote": "DWP"
+    },
+    {
+     "start": 17514,
+     "end": 17517,
+     "quote": "DWP"
+    },
+    {
+     "start": 17772,
+     "end": 17775,
+     "quote": "DWP"
+    },
+    {
+     "start": 17987,
+     "end": 17990,
+     "quote": "DWP"
+    },
+    {
+     "start": 18266,
+     "end": 18269,
+     "quote": "DWP"
+    },
+    {
+     "start": 18525,
+     "end": 18528,
+     "quote": "DWP"
+    },
+    {
+     "start": 18691,
+     "end": 18694,
+     "quote": "DWP"
+    },
+    {
+     "start": 19167,
+     "end": 19170,
+     "quote": "DWP"
+    },
+    {
+     "start": 19634,
+     "end": 19637,
+     "quote": "DWP"
+    },
+    {
+     "start": 19921,
+     "end": 19924,
+     "quote": "DWP"
+    },
+    {
+     "start": 20143,
+     "end": 20146,
+     "quote": "DWP"
+    },
+    {
+     "start": 20262,
+     "end": 20265,
+     "quote": "DWP"
+    },
+    {
+     "start": 20424,
+     "end": 20427,
+     "quote": "DWP"
+    },
+    {
+     "start": 20588,
+     "end": 20591,
+     "quote": "DWP"
+    },
+    {
+     "start": 20816,
+     "end": 20819,
+     "quote": "DWP"
+    },
+    {
+     "start": 21078,
+     "end": 21081,
+     "quote": "DWP"
+    },
+    {
+     "start": 21499,
+     "end": 21502,
+     "quote": "DWP"
+    },
+    {
+     "start": 22895,
+     "end": 22898,
+     "quote": "DWP"
+    },
+    {
+     "start": 22934,
+     "end": 22937,
+     "quote": "DWP"
+    },
+    {
+     "start": 23180,
+     "end": 23183,
+     "quote": "DWP"
+    },
+    {
+     "start": 23324,
+     "end": 23327,
+     "quote": "DWP"
+    },
+    {
+     "start": 23329,
+     "end": 23332,
+     "quote": "DWP"
+    },
+    {
+     "start": 23369,
+     "end": 23372,
+     "quote": "DWP"
+    },
+    {
+     "start": 23599,
+     "end": 23602,
+     "quote": "DWP"
+    },
+    {
+     "start": 23650,
+     "end": 23653,
+     "quote": "DWP"
+    },
+    {
+     "start": 23737,
+     "end": 23740,
+     "quote": "DWP"
+    },
+    {
+     "start": 23887,
+     "end": 23890,
+     "quote": "DWP"
+    },
+    {
+     "start": 24151,
+     "end": 24154,
+     "quote": "DWP"
+    },
+    {
+     "start": 24170,
+     "end": 24173,
+     "quote": "DWP"
+    },
+    {
+     "start": 24200,
+     "end": 24203,
+     "quote": "DWP"
+    },
+    {
+     "start": 24271,
+     "end": 24274,
+     "quote": "DWP"
+    },
+    {
+     "start": 24460,
+     "end": 24463,
+     "quote": "DWP"
+    },
+    {
+     "start": 24553,
+     "end": 24556,
+     "quote": "DWP"
+    },
+    {
+     "start": 24755,
+     "end": 24758,
+     "quote": "DWP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1189,
+    "end": 1193,
+    "quote": "S.I."
+   },
+   "meaning": {
+    "start": 1167,
+    "end": 1187,
+    "quote": "Statutory Instrument"
+   },
+   "uses": [
+    {
+     "start": 1189,
+     "end": 1193,
+     "quote": "S.I."
+    },
+    {
+     "start": 1755,
+     "end": 1759,
+     "quote": "S.I."
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1533,
+    "end": 1550,
+    "quote": "Initial Agreement"
+   },
+   "meaning": {
+    "start": 1469,
+    "end": 1526,
+    "quote": "The Initial Agreement setting out the agency arrangements"
+   },
+   "uses": [
+    {
+     "start": 1473,
+     "end": 1490,
+     "quote": "Initial Agreement"
+    },
+    {
+     "start": 1533,
+     "end": 1550,
+     "quote": "Initial Agreement"
+    },
+    {
+     "start": 1774,
+     "end": 1791,
+     "quote": "Initial Agreement"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1911,
+    "end": 1928,
+    "quote": "Commencement Date"
+   },
+   "meaning": {
+    "start": 1892,
+    "end": 1904,
+    "quote": "1 April 2023"
+   },
+   "uses": [
+    {
+     "start": 1911,
+     "end": 1928,
+     "quote": "Commencement Date"
+    },
+    {
+     "start": 10879,
+     "end": 10896,
+     "quote": "Commencement Date"
+    },
+    {
+     "start": 12290,
+     "end": 12307,
+     "quote": "Commencement Date"
+    },
+    {
+     "start": 13779,
+     "end": 13796,
+     "quote": "Commencement Date"
+    },
+    {
+     "start": 14478,
+     "end": 14495,
+     "quote": "Commencement Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2053,
+    "end": 2057,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 1887,
+    "end": 2046,
+    "quote": "from 1 April 2023 (“the Commencement Date”) and unless terminated earlier in accordance with its terms, will remain effective up to and including 31 March 2026"
+   },
+   "note": "The label follows the whole phrase on how long the Agreement lasts.",
+   "uses": [
+    {
+     "start": 2053,
+     "end": 2057,
+     "quote": "Term"
+    },
+    {
+     "start": 2162,
+     "end": 2166,
+     "quote": "Term"
+    },
+    {
+     "start": 2362,
+     "end": 2366,
+     "quote": "Term"
+    },
+    {
+     "start": 2811,
+     "end": 2815,
+     "quote": "Term"
+    },
+    {
+     "start": 2871,
+     "end": 2875,
+     "quote": "Term"
+    },
+    {
+     "start": 3122,
+     "end": 3126,
+     "quote": "Term"
+    },
+    {
+     "start": 3262,
+     "end": 3266,
+     "quote": "Term"
+    },
+    {
+     "start": 7469,
+     "end": 7473,
+     "quote": "Term"
+    },
+    {
+     "start": 7896,
+     "end": 7900,
+     "quote": "Term"
+    },
+    {
+     "start": 8058,
+     "end": 8062,
+     "quote": "Term"
+    },
+    {
+     "start": 8345,
+     "end": 8349,
+     "quote": "Term"
+    },
+    {
+     "start": 10916,
+     "end": 10920,
+     "quote": "Term"
+    },
+    {
+     "start": 12322,
+     "end": 12326,
+     "quote": "Term"
+    },
+    {
+     "start": 13811,
+     "end": 13815,
+     "quote": "Term"
+    },
+    {
+     "start": 14517,
+     "end": 14521,
+     "quote": "Term"
+    },
+    {
+     "start": 15404,
+     "end": 15408,
+     "quote": "Term"
+    },
+    {
+     "start": 16700,
+     "end": 16704,
+     "quote": "Term"
+    },
+    {
+     "start": 16837,
+     "end": 16841,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3467,
+    "end": 3469,
+    "quote": "SM"
+   },
+   "meaning": {
+    "start": 3447,
+    "end": 3465,
+    "quote": "Scottish Ministers"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 3467,
+     "end": 3469,
+     "quote": "SM"
+    },
+    {
+     "start": 4306,
+     "end": 4308,
+     "quote": "SM"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3517,
+    "end": 3521,
+    "quote": "SSWP"
+   },
+   "meaning": {
+    "start": 3475,
+    "end": 3515,
+    "quote": "Secretary of State for Work and Pensions"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 3517,
+     "end": 3521,
+     "quote": "SSWP"
+    },
+    {
+     "start": 4356,
+     "end": 4360,
+     "quote": "SSWP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 4211,
+    "end": 4228,
+    "quote": "MoU on Devolution"
+   },
+   "meaning": {
+    "start": 4010,
+    "end": 4209,
+    "quote": "Memorandum of Understanding and Supplementary Agreements on Devolution between the United Kingdom Government, the Scottish Ministers, the Welsh Ministers, and the Northern Ireland Executive Committee"
+   },
+   "uses": [
+    {
+     "start": 4211,
+     "end": 4228,
+     "quote": "MoU on Devolution"
+    },
+    {
+     "start": 21446,
+     "end": 21463,
+     "quote": "MoU on Devolution"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 4273,
+    "end": 4276,
+    "quote": "MoU"
+   },
+   "meaning": {
+    "start": 4244,
+    "end": 4271,
+    "quote": "Memorandum of Understanding"
+   },
+   "uses": [
+    {
+     "start": 4273,
+     "end": 4276,
+     "quote": "MoU"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 4541,
+    "end": 4559,
+    "quote": "SM/SSWP Single MoU"
+   },
+   "meaning": {
+    "start": 4244,
+    "end": 4539,
+    "quote": "Memorandum of Understanding (MoU) between Scottish Ministers (SM) and Secretary of State for Work and Pensions (SSWP) on joint working arrangements covering the implementation of devolved provisions in the Scotland Act 2016 relating to Social Security and Employment Support Services in Scotland"
+   },
+   "uses": [
+    {
+     "start": 4541,
+     "end": 4559,
+     "quote": "SM/SSWP Single MoU"
+    },
+    {
+     "start": 5065,
+     "end": 5083,
+     "quote": "SM/SSWP Single MoU"
+    },
+    {
+     "start": 10287,
+     "end": 10305,
+     "quote": "SM/SSWP Single MoU"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 8628,
+    "end": 8636,
+    "quote": "2000 Act"
+   },
+   "meaning": {
+    "start": 8563,
+    "end": 8621,
+    "quote": "the Regulation of Investigatory Powers (Scotland) Act 2000"
+   },
+   "uses": [
+    {
+     "start": 8628,
+     "end": 8636,
+     "quote": "2000 Act"
+    },
+    {
+     "start": 9297,
+     "end": 9305,
+     "quote": "2000 Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 9037,
+    "end": 9047,
+    "quote": "2010 Order"
+   },
+   "meaning": {
+    "start": 8898,
+    "end": 9030,
+    "quote": "the Regulation of Investigatory Powers (Prescription of Offices, etc. and Specification of Public Authorities) (Scotland) Order 2010"
+   },
+   "uses": [
+    {
+     "start": 9037,
+     "end": 9047,
+     "quote": "2010 Order"
+    },
+    {
+     "start": 9405,
+     "end": 9415,
+     "quote": "2010 Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 10403,
+    "end": 10406,
+    "quote": "OAG"
+   },
+   "meaning": {
+    "start": 10371,
+    "end": 10401,
+    "quote": "Office of the Advocate General"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 10403,
+     "end": 10406,
+     "quote": "OAG"
+    },
+    {
+     "start": 11887,
+     "end": 11890,
+     "quote": "OAG"
+    },
+    {
+     "start": 11975,
+     "end": 11978,
+     "quote": "OAG"
+    },
+    {
+     "start": 12645,
+     "end": 12648,
+     "quote": "OAG"
+    },
+    {
+     "start": 12685,
+     "end": 12688,
+     "quote": "OAG"
+    },
+    {
+     "start": 12928,
+     "end": 12931,
+     "quote": "OAG"
+    },
+    {
+     "start": 13059,
+     "end": 13062,
+     "quote": "OAG"
+    },
+    {
+     "start": 14173,
+     "end": 14176,
+     "quote": "OAG"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 14591,
+    "end": 14595,
+    "quote": "LEAP"
+   },
+   "meaning": {
+    "start": 14543,
+    "end": 14589,
+    "quote": "Legal Entitlement and Administrative Practices"
+   },
+   "uses": [
+    {
+     "start": 14591,
+     "end": 14595,
+     "quote": "LEAP"
+    },
+    {
+     "start": 14638,
+     "end": 14642,
+     "quote": "LEAP"
+    },
+    {
+     "start": 14685,
+     "end": 14689,
+     "quote": "LEAP"
+    },
+    {
+     "start": 14901,
+     "end": 14905,
+     "quote": "LEAP"
+    },
+    {
+     "start": 15059,
+     "end": 15063,
+     "quote": "LEAP"
+    },
+    {
+     "start": 15133,
+     "end": 15137,
+     "quote": "LEAP"
+    },
+    {
+     "start": 15287,
+     "end": 15291,
+     "quote": "LEAP"
+    },
+    {
+     "start": 15962,
+     "end": 15966,
+     "quote": "LEAP"
+    },
+    {
+     "start": 16104,
+     "end": 16108,
+     "quote": "LEAP"
+    },
+    {
+     "start": 16224,
+     "end": 16228,
+     "quote": "LEAP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 17104,
+    "end": 17108,
+    "quote": "SPoC"
+   },
+   "meaning": {
+    "start": 17079,
+    "end": 17102,
+    "quote": "Single Point of Contact"
+   },
+   "uses": [
+    {
+     "start": 17104,
+     "end": 17108,
+     "quote": "SPoC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 17339,
+    "end": 17341,
+    "quote": "MI"
+   },
+   "meaning": {
+    "start": 17315,
+    "end": 17337,
+    "quote": "Management Information"
+   },
+   "uses": [
+    {
+     "start": 17339,
+     "end": 17341,
+     "quote": "MI"
+    },
+    {
+     "start": 17538,
+     "end": 17540,
+     "quote": "MI"
+    },
+    {
+     "start": 17624,
+     "end": 17626,
+     "quote": "MI"
+    },
+    {
+     "start": 17873,
+     "end": 17875,
+     "quote": "MI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 21818,
+    "end": 21822,
+    "quote": "FoIA"
+   },
+   "meaning": {
+    "start": 21781,
+    "end": 21816,
+    "quote": "the Freedom of Information Act 2000"
+   },
+   "uses": [
+    {
+     "start": 21818,
+     "end": 21822,
+     "quote": "FoIA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 21876,
+    "end": 21883,
+    "quote": "FoI(S)A"
+   },
+   "meaning": {
+    "start": 21828,
+    "end": 21874,
+    "quote": "the Freedom of Information (Scotland) Act 2002"
+   },
+   "uses": [
+    {
+     "start": 21876,
+     "end": 21883,
+     "quote": "FoI(S)A"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 21965,
+    "end": 21977,
+    "quote": "Data Subject"
+   },
+   "meaning": {
+    "start": 21989,
+    "end": 22173,
+    "quote": "the same meaning as in section 3(5) Data Protection Act 2018 (DPA) and as referred to in the definition of Personal Data under Article 4(1) General Data Protection Regulation (UK GDPR)"
+   },
+   "uses": [
+    {
+     "start": 20989,
+     "end": 21001,
+     "quote": "Data Subject"
+    },
+    {
+     "start": 21965,
+     "end": 21977,
+     "quote": "Data Subject"
+    },
+    {
+     "start": 22829,
+     "end": 22841,
+     "quote": "Data Subject"
+    },
+    {
+     "start": 23026,
+     "end": 23038,
+     "quote": "Data Subject"
+    },
+    {
+     "start": 23270,
+     "end": 23282,
+     "quote": "Data Subject"
+    },
+    {
+     "start": 24491,
+     "end": 24503,
+     "quote": "Data Subject"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d22",
+   "term": {
+    "start": 22051,
+    "end": 22054,
+    "quote": "DPA"
+   },
+   "meaning": {
+    "start": 22025,
+    "end": 22049,
+    "quote": "Data Protection Act 2018"
+   },
+   "uses": [
+    {
+     "start": 22051,
+     "end": 22054,
+     "quote": "DPA"
+    },
+    {
+     "start": 22436,
+     "end": 22439,
+     "quote": "DPA"
+    },
+    {
+     "start": 22478,
+     "end": 22481,
+     "quote": "DPA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d23",
+   "term": {
+    "start": 22165,
+    "end": 22172,
+    "quote": "UK GDPR"
+   },
+   "meaning": {
+    "start": 22129,
+    "end": 22163,
+    "quote": "General Data Protection Regulation"
+   },
+   "uses": [
+    {
+     "start": 22165,
+     "end": 22172,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 22299,
+     "end": 22306,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 22418,
+     "end": 22425,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 22865,
+     "end": 22872,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 23049,
+     "end": 23056,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 23834,
+     "end": 23841,
+     "quote": "UK GDPR"
+    },
+    {
+     "start": 24406,
+     "end": 24413,
+     "quote": "UK GDPR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d24",
+   "term": {
+    "start": 22192,
+    "end": 22205,
+    "quote": "Personal Data"
+   },
+   "meaning": {
+    "start": 22259,
+    "end": 22306,
+    "quote": "the same meaning as in Article 4 of the UK GDPR"
+   },
+   "uses": [
+    {
+     "start": 22096,
+     "end": 22109,
+     "quote": "Personal Data"
+    },
+    {
+     "start": 22192,
+     "end": 22205,
+     "quote": "Personal Data"
+    },
+    {
+     "start": 23566,
+     "end": 23579,
+     "quote": "Personal Data"
+    },
+    {
+     "start": 24049,
+     "end": 24062,
+     "quote": "Personal Data"
+    },
+    {
+     "start": 24293,
+     "end": 24306,
+     "quote": "Personal Data"
+    },
+    {
+     "start": 24676,
+     "end": 24689,
+     "quote": "Personal Data"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d25",
+   "term": {
+    "start": 22209,
+    "end": 22219,
+    "quote": "Controller"
+   },
+   "meaning": {
+    "start": 22259,
+    "end": 22306,
+    "quote": "the same meaning as in Article 4 of the UK GDPR"
+   },
+   "uses": [
+    {
+     "start": 22209,
+     "end": 22219,
+     "quote": "Controller"
+    },
+    {
+     "start": 22904,
+     "end": 22914,
+     "quote": "Controller"
+    },
+    {
+     "start": 23707,
+     "end": 23717,
+     "quote": "Controller"
+    },
+    {
+     "start": 24591,
+     "end": 24601,
+     "quote": "Controller"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d26",
+   "term": {
+    "start": 22223,
+    "end": 22233,
+    "quote": "Processing"
+   },
+   "meaning": {
+    "start": 22259,
+    "end": 22306,
+    "quote": "the same meaning as in Article 4 of the UK GDPR"
+   },
+   "uses": [
+    {
+     "start": 22223,
+     "end": 22233,
+     "quote": "Processing"
+    },
+    {
+     "start": 24031,
+     "end": 24041,
+     "quote": "Processing"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d27",
+   "term": {
+    "start": 22240,
+    "end": 22247,
+    "quote": "Process"
+   },
+   "meaning": {
+    "start": 22259,
+    "end": 22306,
+    "quote": "the same meaning as in Article 4 of the UK GDPR"
+   },
+   "uses": [
+    {
+     "start": 22240,
+     "end": 22247,
+     "quote": "Process"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3189,
+    "end": 3266,
+    "quote": "If either party wishes to terminate this Agreement before the end of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 11865,
+    "end": 11880,
+    "quote": "where necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 11957,
+    "end": 11974,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 12351,
+    "end": 12566,
+    "quote": "Where a judicial review claim or a challenge brought in the Upper Tribunal relating to a matter covered by paragraphs 8.1, 8.2 or 8.3 above raises a devolution issue as defined in Schedule 6 of the Scotland Act 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 13176,
+    "end": 13361,
+    "quote": "where a Scottish court or tribunal has directed that they should do so, or where the Advocate General (in consultation with DWP) and the Scottish Ministers, consider that is appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 14322,
+    "end": 14668,
+    "quote": "Where, as a result of a decision of a Tribunal or higher courts, or because DWP itself becomes aware of an administrative error which occurred prior to the Commencement Date or occurs during the Term of this Agreement, a Legal Entitlement and Administrative Practices (LEAP) exercise is necessary, or DWP suspects a LEAP exercise may be necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 14675,
+    "end": 14773,
+    "quote": "where the LEAP exercise relates to Attendance Allowance and impacts claimants resident in Scotland"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 15245,
+    "end": 15426,
+    "quote": "should there be any ongoing litigation or LEAP exercise conducted in accordance with the paragraphs above at the time the case was due to transfer, during the Term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 15804,
+    "end": 15874,
+    "quote": "When a case is transferred in circumstances described in paragraph 8.9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 16912,
+    "end": 17037,
+    "quote": "If the DWP business continuity plans are invoked which affect delivery of Attendance Allowance to people resident in Scotland"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 17818,
+    "end": 17869,
+    "quote": "unless it is currently available and easy to access"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 20428,
+    "end": 20492,
+    "quote": "if they are to issue any communication related to this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 20656,
+    "end": 20720,
+    "quote": "if they are to issue any communication related to this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 20958,
+    "end": 21049,
+    "quote": "other than for the purposes of Data Subject rights as noted in section 16 of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 21655,
+    "end": 21672,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 22954,
+    "end": 23089,
+    "quote": "When the Scottish Ministers receive a request pertaining to rights of a Data Subject under the UK GDPR, concerning Attendance Allowance"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1566,
+    "end": 1578,
+    "quote": "1 April 2020"
+   },
+   "value": "2020-04-01",
+   "note": "Start of the earlier agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 1806,
+    "end": 1821,
+    "quote": "three (3) years"
+   },
+   "value": "3",
+   "unit": "year",
+   "note": "Term of the earlier agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1833,
+    "end": 1846,
+    "quote": "31 March 2023"
+   },
+   "value": "2023-03-31",
+   "note": "End of the earlier agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 1892,
+    "end": 1904,
+    "quote": "1 April 2023"
+   },
+   "value": "2023-04-01",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 2033,
+    "end": 2046,
+    "quote": "31 March 2026"
+   },
+   "value": "2026-03-31",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 2208,
+    "end": 2226,
+    "quote": "twelve (12) months"
+   },
+   "value": "12",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 2321,
+    "end": 2339,
+    "quote": "twelve (12) months"
+   },
+   "value": "12",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 2774,
+    "end": 2786,
+    "quote": "three months"
+   },
+   "value": "3",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 2830,
+    "end": 2848,
+    "quote": "twelve (12) months"
+   },
+   "value": "12",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 3280,
+    "end": 3298,
+    "quote": "twelve (12) months"
+   },
+   "value": "12",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 3998,
+    "end": 4008,
+    "quote": "March 2020"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4230,
+    "end": 4242,
+    "quote": "October 2013"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4561,
+    "end": 4573,
+    "quote": "January 2023"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4700,
+    "end": 4713,
+    "quote": "February 2016"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4777,
+    "end": 4787,
+    "quote": "March 2019"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4930,
+    "end": 4944,
+    "quote": "September 2022"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 5005,
+    "end": 5016,
+    "quote": "August 2021"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 5430,
+    "end": 5443,
+    "quote": "February 2022"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 10426,
+    "end": 10448,
+    "quote": "three (3) working days"
+   },
+   "value": "3",
+   "unit": "business_day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 13565,
+    "end": 13587,
+    "quote": "three (3) working days"
+   },
+   "value": "3",
+   "unit": "business_day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 13882,
+    "end": 13904,
+    "quote": "three (3) working days"
+   },
+   "value": "3",
+   "unit": "business_day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 23191,
+    "end": 23213,
+    "quote": "three (3) working days"
+   },
+   "value": "3",
+   "unit": "business_day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 25193,
+    "end": 25203,
+    "quote": "13/03/2023"
+   },
+   "value": "2023-03-13",
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 25332,
+    "end": 25342,
+    "quote": "14/03/2023"
+   },
+   "value": "2023-03-14",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "after",
+   "at": {
+    "start": 2208,
+    "end": 2254,
+    "quote": "twelve (12) months after the Commencement date"
+   },
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 2237,
+    "end": 2254,
+    "quote": "Commencement date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "at": {
+    "start": 2308,
+    "end": 2366,
+    "quote": "No less than twelve (12) months before the end of the Term"
+   },
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 2351,
+    "end": 2366,
+    "quote": "end of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "at": {
+    "start": 2765,
+    "end": 2815,
+    "quote": "at least three months prior to the end of the Term"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 2800,
+    "end": 2815,
+    "quote": "end of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "at": {
+    "start": 2817,
+    "end": 2875,
+    "quote": "No less than twelve (12) months before the end of the Term"
+   },
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 2860,
+    "end": 2875,
+    "quote": "end of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "at": {
+    "start": 3280,
+    "end": 3314,
+    "quote": "twelve (12) months’ written notice"
+   },
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 3215,
+    "end": 3239,
+    "quote": "terminate this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": {
+    "start": 5607,
+    "end": 5727,
+    "quote": "for an interim period, whilst the Scottish Government prepare to take new applications to Pension Age Disability Payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": {
+    "start": 7458,
+    "end": 7473,
+    "quote": "During the Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 7888,
+    "end": 7918,
+    "quote": "For the Term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": {
+    "start": 8050,
+    "end": 8080,
+    "quote": "For the Term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": {
+    "start": 8334,
+    "end": 8367,
+    "quote": "during the Term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 9597,
+    "end": 9628,
+    "quote": "as soon as practically possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 10419,
+    "end": 10938,
+    "quote": "within three (3) working days of the receipt of any pre-action correspondence, initial writ, petition or claim in the Sheriff Court or any petition for judicial review in the Court of Session in relation to Attendance Allowance or any other devolved benefit which is being administered by DWP, or any legal challenge in relation to data protection, which is raised by a person resident in Scotland and/or relates to a decision or action of DWP made before the Commencement Date or made during the Term of this Agreement"
+   },
+   "times": [
+    "t19"
+   ],
+   "anchor": {
+    "start": 10456,
+    "end": 10938,
+    "quote": "receipt of any pre-action correspondence, initial writ, petition or claim in the Sheriff Court or any petition for judicial review in the Court of Session in relation to Attendance Allowance or any other devolved benefit which is being administered by DWP, or any legal challenge in relation to data protection, which is raised by a person resident in Scotland and/or relates to a decision or action of DWP made before the Commencement Date or made during the Term of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 11074,
+    "end": 11105,
+    "quote": "as soon as practically possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 12578,
+    "end": 12609,
+    "quote": "as soon as practically possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": {
+    "start": 13558,
+    "end": 13833,
+    "quote": "within three (3) working days of any challenge which is brought in a tribunal by a claimant resident in Scotland which relates to decisions or actions of DWP in relation to Attendance Allowance which were made before the Commencement Date or during the Term of this Agreement"
+   },
+   "times": [
+    "t20"
+   ],
+   "anchor": {
+    "start": 13591,
+    "end": 13833,
+    "quote": "any challenge which is brought in a tribunal by a claimant resident in Scotland which relates to decisions or actions of DWP in relation to Attendance Allowance which were made before the Commencement Date or during the Term of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": {
+    "start": 13875,
+    "end": 14013,
+    "quote": "within three (3) working days of initial receipt of any correspondence, initial writ, petition or claim referred to in paragraph 8.1 above"
+   },
+   "times": [
+    "t21"
+   ],
+   "anchor": {
+    "start": 13908,
+    "end": 14013,
+    "quote": "initial receipt of any correspondence, initial writ, petition or claim referred to in paragraph 8.1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": {
+    "start": 14819,
+    "end": 14855,
+    "quote": "as soon as is reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "until",
+   "at": {
+    "start": 15919,
+    "end": 15975,
+    "quote": "until the conclusion of that litigation or LEAP exercise"
+   },
+   "anchor": {
+    "start": 15929,
+    "end": 15975,
+    "quote": "conclusion of that litigation or LEAP exercise"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": {
+    "start": 16154,
+    "end": 16187,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "until",
+   "at": {
+    "start": 16815,
+    "end": 16881,
+    "quote": "beyond the end of the Term until the conclusion of that litigation"
+   },
+   "anchor": {
+    "start": 16852,
+    "end": 16881,
+    "quote": "conclusion of that litigation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "at": {
+    "start": 17152,
+    "end": 17185,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "before",
+   "at": {
+    "start": 20521,
+    "end": 20584,
+    "quote": "at the earliest possible opportunity prior to publication/issue"
+   },
+   "anchor": {
+    "start": 20567,
+    "end": 20584,
+    "quote": "publication/issue"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l24",
+   "relation": "before",
+   "at": {
+    "start": 20749,
+    "end": 20812,
+    "quote": "at the earliest possible opportunity prior to publication/issue"
+   },
+   "anchor": {
+    "start": 20795,
+    "end": 20812,
+    "quote": "publication/issue"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l25",
+   "relation": "within",
+   "at": {
+    "start": 23184,
+    "end": 23232,
+    "quote": "within three (3) working days of initial receipt"
+   },
+   "times": [
+    "t22"
+   ],
+   "anchor": {
+    "start": 23217,
+    "end": 23232,
+    "quote": "initial receipt"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "recharge",
+   "at": {
+    "start": 18028,
+    "end": 18152,
+    "quote": "agreed Delegated Expenditure Limit costs associated with the delivery of Attendance Allowance to people resident in Scotland"
+   },
+   "note": "Costs passed on; no figure given. Kept because the sum is worked out from the cited financial documents.",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1286,
+    "end": 1295,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1296,
+    "end": 1449,
+    "quote": "perform those functions, in accordance with this Agreement, insofar as they relate to the delivery of Attendance Allowance to people resident in Scotland"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2181,
+    "end": 2185,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2186,
+    "end": 2207,
+    "quote": "review this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2181,
+    "end": 2185,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2259,
+    "end": 2301,
+    "quote": "set out any changes in a revised Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2399,
+    "end": 2403,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2404,
+    "end": 2680,
+    "quote": "have agreed a case transfer plan for the orderly transfer of all existing claims for Attendance Allowance for claimants resident in Scotland from DWP to the Scottish Ministers or, in practice, Social Security Scotland which will deliver the services for the Scottish Ministers"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "A dated duty to have a plan agreed, so kept although it depends on agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2706,
+    "end": 2710,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2711,
+    "end": 2764,
+    "quote": "provide for all case transfers to have been completed"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "A standard for the plan that both parties must agree.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2908,
+    "end": 2912,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2913,
+    "end": 3182,
+    "quote": "have also agreed a business transition plan providing for the orderly transition of any other functions exercised under this Agreement from DWP to the Scottish Ministers and an orderly exit, at the end of the Term, from the agency arrangements set out in this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "A dated duty to have a plan agreed, so kept although it depends on agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3315,
+    "end": 3319,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3320,
+    "end": 3347,
+    "quote": "be given to the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The thing given is the written notice. The right to end early is only implied.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 5490,
+    "end": 5494,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5552,
+    "end": 5797,
+    "quote": "continue to process new claims to Attendance Allowance for an interim period, whilst the Scottish Government prepare to take new applications to Pension Age Disability Payment, proposed to commence in Autumn 2024, for people resident in Scotland"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 5834,
+    "end": 5838,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5839,
+    "end": 6034,
+    "quote": "be consistent with the delivery of Attendance Allowance and its related functions under the same procedures that cover the delivery of Attendance Allowance to people resident in England and Wales"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A standard for the processing, which DWP does.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 6045,
+    "end": 6049,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6107,
+    "end": 6416,
+    "quote": "continue to deliver an operational service for people resident in Scotland with existing Attendance Allowance cases, consistent with the delivery of Attendance Allowance and its related functions under the same procedures that cover the delivery of Attendance Allowance to people resident in England and Wales"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6490,
+    "end": 6498,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6499,
+    "end": 6562,
+    "quote": "be requesting changes to the DWP business as usual arrangements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Drafted as an explanation, read as a promise.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 7544,
+    "end": 7548,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7549,
+    "end": 7594,
+    "quote": "transfer to Social Security Scotland from DWP"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "No actor is named for the transfer; both have a part in it under 3.4.",
+   "found_by": "a"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 7621,
+    "end": 7625,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7626,
+    "end": 7703,
+    "quote": "create new client awards based on the existing DWP award components and rates"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7944,
+    "end": 7948,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7949,
+    "end": 8043,
+    "quote": "maintain parity with DWP’s rates of Attendance Allowance as part of the normal up-rating cycle"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 8106,
+    "end": 8110,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8111,
+    "end": 8207,
+    "quote": "maintain parity with DWP in terms of the eligibility criteria to all Attendance Allowance claims"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 8221,
+    "end": 8225,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8226,
+    "end": 8332,
+    "quote": "be no difference in the application of debt policy to Attendance Allowance as delivered in Scotland by DWP"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 9556,
+    "end": 9565,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9566,
+    "end": 9821,
+    "quote": "inform the Scottish Ministers, as soon as practically possible, of any changes to Attendance Allowance, including legislation, or supporting legislation that may impact on or require changes to the functions carried out on behalf of the Scottish Ministers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 9924,
+    "end": 9929,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9930,
+    "end": 9947,
+    "quote": "act transparently"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 9952,
+    "end": 9956,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9957,
+    "end": 10084,
+    "quote": "work in a practical way to resolve any issues that may arise, in the spirit of co-operation, trust, respect and confidentiality"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 10101,
+    "end": 10105,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10106,
+    "end": 10186,
+    "quote": "be reviewed, as required, through the Joint Ministerial Working Group on Welfare"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "No reviewer is named; clause 3.3 says both parties review the Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 10351,
+    "end": 10355,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10356,
+    "end": 10417,
+    "quote": "notify DWP and Office of the Advocate General (OAG), by email"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 10944,
+    "end": 10948,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10949,
+    "end": 11023,
+    "quote": "conduct any such litigation on the basis of business as usual arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 11034,
+    "end": 11042,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 11043,
+    "end": 11394,
+    "quote": "inform the Scottish Ministers, as soon as practically possible, on the progress of any judicial review or challenge in relation to data protection, or any decision in such litigation proceedings, which has an impact on the delivery of Attendance Allowance or any other devolved benefit to people resident in Scotland which is being administered by DWP"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 11400,
+    "end": 11404,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11405,
+    "end": 11479,
+    "quote": "conduct any such litigation on the basis of business as usual arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 11718,
+    "end": 11722,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11723,
+    "end": 11843,
+    "quote": "conduct any such litigation at the First tier and Upper Tribunal in accordance with their business as usual arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 11852,
+    "end": 11856,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11857,
+    "end": 11948,
+    "quote": "liaise, where necessary, with OAG to conduct any litigation conducted in the Upper Tribunal"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 11979,
+    "end": 11983,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11984,
+    "end": 12183,
+    "quote": "instruct Standing Junior Counsel from the Advocate General’s panel or Senior Counsel authorised by the Advocate General to appear on behalf of DWP and conduct litigation in accordance with DWP policy"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "OAG is not a signatory.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 12572,
+    "end": 12576,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12611,
+    "end": 12672,
+    "quote": "notify the Scottish Ministers and OAG of the devolution issue"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 12689,
+    "end": 12693,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12703,
+    "end": 12811,
+    "quote": "retain conduct of the litigation in accordance with the arrangements under paragraphs 8.1, 8.2 and 8.3 above"
+   },
+   "bearers": [
+    "p1",
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Softened by \"normally\".",
+   "found_by": "a"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 12932,
+    "end": 12936,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12937,
+    "end": 13057,
+    "quote": "discuss litigation strategy in such cases with DWP and the Scottish Government Legal Directorate on a case by case basis"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 13071,
+    "end": 13074,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13075,
+    "end": 13166,
+    "quote": "agree that the Scottish Government Legal Directorate leads on the conduct of the litigation"
+   },
+   "bearers": [
+    "p1",
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A power OAG and DWP use together, not a variation agreed by both parties to the contract.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 13527,
+    "end": 13535,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 13536,
+    "end": 13556,
+    "quote": "notify DWP, by email"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 14020,
+    "end": 14024,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14025,
+    "end": 14176,
+    "quote": "issue an acknowledgement to the pursuer or claimant noting that their correspondence, initial writ, petition or claim has been forwarded to DWP and OAG"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 14182,
+    "end": 14186,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14187,
+    "end": 14315,
+    "quote": "respond to any such pre-action correspondence, initial writ, petition or claim in accordance with business as usual arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 14779,
+    "end": 14788,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 14789,
+    "end": 15083,
+    "quote": "inform the Scottish Ministers as soon as is reasonably practicable of the need, or potential need, to conduct a LEAP exercise, the reason the exercise is required, or potentially required, the scale and scope of the exercise (if known), and how it will conduct any such LEAP exercise (if known)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 15089,
+    "end": 15093,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15094,
+    "end": 15196,
+    "quote": "plan, organise and administer any such LEAP exercise in accordance with business as usual arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 15438,
+    "end": 15442,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15443,
+    "end": 15540,
+    "quote": "transfer from DWP to Social Security Scotland in accordance with the agreed case transfer process"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "No actor is named for the transfer; both have a part in it under 3.4.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 15903,
+    "end": 15907,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15908,
+    "end": 15918,
+    "quote": "co-operate"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 15999,
+    "end": 16003,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16004,
+    "end": 16117,
+    "quote": "provide any documents or information as DWP may reasonably request to assist with the litigation or LEAP exercise"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 16123,
+    "end": 16127,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16128,
+    "end": 16237,
+    "quote": "inform Scottish Ministers as soon as reasonably practicable of the outcome of the litigation or LEAP exercise"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 16123,
+    "end": 16127,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16242,
+    "end": 16504,
+    "quote": "provide any documents or information used to support that outcome that may reasonably be required by Scottish Ministers to make any required consequential changes to a claimant’s entitlement (subject to any applicable Scottish regulations governing such benefit)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 16536,
+    "end": 16540,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16541,
+    "end": 16593,
+    "quote": "cooperate as necessary to implement any such changes"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 16723,
+    "end": 16727,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16728,
+    "end": 16813,
+    "quote": "continue to be administered by DWP, conducted in accordance with the above paragraphs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 17043,
+    "end": 17047,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17048,
+    "end": 17151,
+    "quote": "advise the Scottish Government Single Point of Contact (SPoC) of the issue, impact and resulting action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 17343,
+    "end": 17347,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17348,
+    "end": 17509,
+    "quote": "be supplied to Social Security Scotland to enable them to discharge accountabilities on the following principles relating to the delivery of Attendance Allowance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17518,
+    "end": 17526,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 17527,
+    "end": 17620,
+    "quote": "create new MI reports that detail performance specifically for claimants resident in Scotland"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 17627,
+    "end": 17631,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17632,
+    "end": 17770,
+    "quote": "only be supplied showing performance, at a Great Britain level, of delivering the functions discharged on behalf of the Scottish Ministers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "Restricts what DWP supplies.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17776,
+    "end": 17784,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 17785,
+    "end": 17817,
+    "quote": "supply data specific to Scotland"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": {
+    "start": 17991,
+    "end": 17995,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17996,
+    "end": 18152,
+    "quote": "recharge the Scottish Ministers agreed Delegated Expenditure Limit costs associated with the delivery of Attendance Allowance to people resident in Scotland"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "\"Will recharge\" by the one being paid is read as a right.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 18297,
+    "end": 18301,
+    "quote": "will"
+   },
+   "action": {
+    "start": 18302,
+    "end": 18459,
+    "quote": "abide by the principles of audit and accountability as set out in the jointly agreed document ‘Scottish Devolution: A Framework for Audit and Accountability’"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 18722,
+    "end": 18726,
+    "quote": "will"
+   },
+   "action": {
+    "start": 18727,
+    "end": 18881,
+    "quote": "abide by the principles in the ‘Agreement between the Scottish Government and the United Kingdom Government on the Scottish Government’s fiscal framework’"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 19276,
+    "end": 19280,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19281,
+    "end": 19373,
+    "quote": "be used going forward as set out in the Financial Arrangement for Formal Agreements document"
+   },
+   "note": "The Special Purpose Audit Framework. No actor is named.",
+   "found_by": "a"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 19480,
+    "end": 19484,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19485,
+    "end": 19557,
+    "quote": "work in a practical way to promote a positive shared claimant experience"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 19638,
+    "end": 19642,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19643,
+    "end": 19804,
+    "quote": "be established to provide an opportunity for ongoing communication and shared understanding between officials on the operational delivery of Attendance Allowance"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "note": "A link between service delivery colleagues of the two bodies.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 19819,
+    "end": 19823,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19824,
+    "end": 19893,
+    "quote": "act in the spirit of co-operation, trust, respect and confidentiality"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 20108,
+    "end": 20112,
+    "quote": "will"
+   },
+   "action": {
+    "start": 20113,
+    "end": 20202,
+    "quote": "be as in the agreed document ‘DWP and Scottish Government Joint Communications Framework’"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 20412,
+    "end": 20416,
+    "quote": "will"
+   },
+   "action": {
+    "start": 20417,
+    "end": 20519,
+    "quote": "notify DWP if they are to issue any communication related to this Agreement, and of any related issues"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 20592,
+    "end": 20596,
+    "quote": "will"
+   },
+   "action": {
+    "start": 20597,
+    "end": 20747,
+    "quote": "notify Social Security Scotland and the Scottish Ministers if they are to issue any communication related to this Agreement, and of any related issues"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "prohibition",
+   "trigger": {
+    "start": 20820,
+    "end": 20828,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 20829,
+    "end": 20956,
+    "quote": "make any changes to Attendance Allowance communications to distinguish between people resident in Scotland or England and Wales"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 21082,
+    "end": 21086,
+    "quote": "will"
+   },
+   "action": {
+    "start": 21087,
+    "end": 21201,
+    "quote": "be operating on the basis of business as usual arrangements with regard to communications for Attendance Allowance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 21345,
+    "end": 21350,
+    "quote": "is to"
+   },
+   "action": {
+    "start": 21351,
+    "end": 21594,
+    "quote": "follow existing processes and obligations for requests to that party and having regard to the ‘MoU on Devolution’ as well as the ‘Concordat between DWP and the Scottish Government’ both as referenced in Section 4 (Derivation) of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 21613,
+    "end": 21617,
+    "quote": "will"
+   },
+   "action": {
+    "start": 21618,
+    "end": 21711,
+    "quote": "assist and cooperate with each other where appropriate to enable each to meet its obligations"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 22873,
+    "end": 22877,
+    "quote": "will"
+   },
+   "action": {
+    "start": 22878,
+    "end": 22946,
+    "quote": "be dealt with by DWP as a Controller in accordance with DWP policies"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 23114,
+    "end": 23118,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23119,
+    "end": 23142,
+    "quote": "acknowledge the request"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 23147,
+    "end": 23151,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23152,
+    "end": 23183,
+    "quote": "forward the said request to DWP"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 23254,
+    "end": 23258,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23259,
+    "end": 23327,
+    "quote": "inform the Data Subject that their request has been forwarded to DWP"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 23333,
+    "end": 23337,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23343,
+    "end": 23455,
+    "quote": "respond on behalf of both DWP and the Scottish Government, in accordance with its business as usual arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 23629,
+    "end": 23633,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23634,
+    "end": 23695,
+    "quote": "be exercised by DWP in accordance with its existing practices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 23891,
+    "end": 23895,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23896,
+    "end": 24019,
+    "quote": "administer Attendance Allowance on the basis of business as usual arrangements as set out under Section 5 of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 24156,
+    "end": 24160,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24161,
+    "end": 24198,
+    "quote": "be under DWP’s existing data policies"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The Processing of Personal Data, which DWP does.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 24415,
+    "end": 24419,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24420,
+    "end": 24463,
+    "quote": "be fulfilled by referring the matter to DWP"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 24471,
+    "end": 24475,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24476,
+    "end": 24545,
+    "quote": "respond to the Data Subject in accordance with its existing practices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 24626,
+    "end": 24630,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24631,
+    "end": 24716,
+    "quote": "take all reasonable steps to ensure that all Personal Data is up to date and accurate"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": {
+    "start": 24723,
+    "end": 24727,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24728,
+    "end": 24834,
+    "quote": "be done in accordance with DWP’s business as usual arrangements as detailed in Section 5 of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A second sentence on how the steps in n77 are taken.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 24853,
+    "end": 24876,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 24877,
+    "end": 25022,
+    "quote": "ensuring that their organisation and the data processing they are responsible for is fully compliant with all current data protection legislation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 10256,
+    "end": 10265,
+    "quote": "Section 6"
+   },
+   "external": true,
+   "found_by": "settling"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 12234,
+    "end": 12247,
+    "quote": "paragraph 8.3"
+   },
+   "targets": [
+    "c8.3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 12458,
+    "end": 12484,
+    "quote": "paragraphs 8.1, 8.2 or 8.3"
+   },
+   "targets": [
+    "c8.1",
+    "c8.2",
+    "c8.3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 12778,
+    "end": 12805,
+    "quote": "paragraphs 8.1, 8.2 and 8.3"
+   },
+   "targets": [
+    "c8.1",
+    "c8.2",
+    "c8.3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 13994,
+    "end": 14007,
+    "quote": "paragraph 8.1"
+   },
+   "targets": [
+    "c8.1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 15334,
+    "end": 15350,
+    "quote": "paragraphs above"
+   },
+   "note": "Too loose to target.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 15861,
+    "end": 15874,
+    "quote": "paragraph 8.9"
+   },
+   "targets": [
+    "c8.9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 16797,
+    "end": 16813,
+    "quote": "above paragraphs"
+   },
+   "note": "Too loose to target.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": {
+    "start": 18207,
+    "end": 18216,
+    "quote": "Section 4"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 18477,
+    "end": 18486,
+    "quote": "Section 4"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 18899,
+    "end": 18908,
+    "quote": "Section 4"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 18941,
+    "end": 18953,
+    "quote": "Paragraph 39"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 19391,
+    "end": 19400,
+    "quote": "Section 4"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 20220,
+    "end": 20229,
+    "quote": "Section 4"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 21021,
+    "end": 21031,
+    "quote": "section 16"
+   },
+   "targets": [
+    "c16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": {
+    "start": 21554,
+    "end": 21563,
+    "quote": "Section 4"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": {
+    "start": 23992,
+    "end": 24001,
+    "quote": "Section 5"
+   },
+   "targets": [
+    "c5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": {
+    "start": 24807,
+    "end": 24816,
+    "quote": "Section 5"
+   },
+   "targets": [
+    "c5"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

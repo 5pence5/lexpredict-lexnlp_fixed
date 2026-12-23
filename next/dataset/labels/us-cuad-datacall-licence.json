@@ -1,0 +1,3113 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-datacall-licence",
+ "language": "en",
+ "title": "DataCallTechnologies 20060918 SB-2A EX-10.9 944510 EX-10.9 Content License Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "content licence",
+ "split": "dev",
+ "group": "cuad-datacalltechnologies",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "2574670f95b9283aaead48d82f300b7c3f2f8d8a0ca8f2f70ba2c0f17c7a3686",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "PURPOSE OF THE AGREEMENT",
+   "at": {
+    "start": 632,
+    "end": 1336,
+    "quote": "1    PURPOSE  OF  THE  AGREEMENT\n\n     1.1  The purpose  of  this  content  distribution  Agreement  (hereinafter           \"Agreement\")  is  to  set  forth  the terms and conditions under which           plan_b  may  use  the  Content  (\"Content\" as set forth in APPENDIX 2)           owned  or  licensed  by  LICENSOR  for  a  commercial  distribution to           plan_b's  End  Users  in  the  territory  (\"Territory\" as set forth in           APPENDIX  2).\n\n     1.2  End User  means  any  third  Party  receiving  Content  on  a  mobile           device  for  a  payment in accordance with the terms and conditions of           this  Agreement  for  their  own  private  and  non-  commercial  use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 671,
+    "end": 1093,
+    "quote": "1.1  The purpose  of  this  content  distribution  Agreement  (hereinafter           \"Agreement\")  is  to  set  forth  the terms and conditions under which           plan_b  may  use  the  Content  (\"Content\" as set forth in APPENDIX 2)           owned  or  licensed  by  LICENSOR  for  a  commercial  distribution to           plan_b's  End  Users  in  the  territory  (\"Territory\" as set forth in           APPENDIX  2)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 1100,
+    "end": 1336,
+    "quote": "1.2  End User  means  any  third  Party  receiving  Content  on  a  mobile           device  for  a  payment in accordance with the terms and conditions of           this  Agreement  for  their  own  private  and  non-  commercial  use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "OBLIGATIONS OF LICENSOR",
+   "at": {
+    "start": 1338,
+    "end": 2036,
+    "quote": "2    OBLIGATIONS  OF  LICENSOR\n\n     2.1  LICENSOR  shall  make  a  first  delivery  of Content to plan_b within           14  days  after the signing of this Agreement unless separately agreed           between  the  Parties.\n\n     2.2  LICENSOR  shall  deliver  Content  according  to  the  specifications           (for  example  formats,  file  sizes)  set  by  plan_b or to be agreed           between  the  Parties  in  writing.\n\n     2.3  LICENSOR  grants  plan_b  for  the  term  of  this Agreement the right           to  produce,  market  and  distribute  Content  to  End  Users (in the           territory  specified  in appendix 2) through its own and its partner's           platform."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 1375,
+    "end": 1564,
+    "quote": "2.1  LICENSOR  shall  make  a  first  delivery  of Content to plan_b within           14  days  after the signing of this Agreement unless separately agreed           between  the  Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 1571,
+    "end": 1772,
+    "quote": "2.2  LICENSOR  shall  deliver  Content  according  to  the  specifications           (for  example  formats,  file  sizes)  set  by  plan_b or to be agreed           between  the  Parties  in  writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 1779,
+    "end": 2036,
+    "quote": "2.3  LICENSOR  grants  plan_b  for  the  term  of  this Agreement the right           to  produce,  market  and  distribute  Content  to  End  Users (in the           territory  specified  in appendix 2) through its own and its partner's           platform."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "OBLIGATIONS OF PLAN_B",
+   "at": {
+    "start": 2038,
+    "end": 3455,
+    "quote": "3    OBLIGATIONS  OF  PLAN_B\n\n     3.1  plan_b  will  distribute  Content  to  End  Users  in  the  Territory           through  its  distribution  channels.\n\n     3.2  plan_b  shall  use  reasonable  commercial  efforts  to  market  and           stimulate  interest  in  the  Content  with  its  customers.\n\n     3.3  plan_b  shall  provide  LICENSOR  with  a  detailed  written  record,           which  includes the number of End User downloads and each distribution           channel.  Such  report  shall  be  provided  to LICENSOR in electronic           format  within  6  weeks  of  the  end  of  a  quarter.\n\n     3.4  LICENSOR  shall  have  the  right  to  use  a  certified  public           accountant  to  inspect and audit all the related records and books of           plan_b to ensure plan_b's compliance with the terms of this Agreement.           In  the  event  that  any such audit reveals that plan_b has underpaid           fees  to  the value of ten (10) percent or more of the total amount of           payments  for  the  period covered by the audit, plan_b shall bear the           cost  of  the audit and shall in any event immediately pay to LICENSOR\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006\n\n\n\n\n\n          the  full  value  of the underpaid or under-reported fees. Such audits           shall  normally  be conducted during normal business hours at plan_b's           premises."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 2073,
+    "end": 2195,
+    "quote": "3.1  plan_b  will  distribute  Content  to  End  Users  in  the  Territory           through  its  distribution  channels."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 2202,
+    "end": 2346,
+    "quote": "3.2  plan_b  shall  use  reasonable  commercial  efforts  to  market  and           stimulate  interest  in  the  Content  with  its  customers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 2353,
+    "end": 2655,
+    "quote": "3.3  plan_b  shall  provide  LICENSOR  with  a  detailed  written  record,           which  includes the number of End User downloads and each distribution           channel.  Such  report  shall  be  provided  to LICENSOR in electronic           format  within  6  weeks  of  the  end  of  a  quarter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": {
+    "start": 2662,
+    "end": 3455,
+    "quote": "3.4  LICENSOR  shall  have  the  right  to  use  a  certified  public           accountant  to  inspect and audit all the related records and books of           plan_b to ensure plan_b's compliance with the terms of this Agreement.           In  the  event  that  any such audit reveals that plan_b has underpaid           fees  to  the value of ten (10) percent or more of the total amount of           payments  for  the  period covered by the audit, plan_b shall bear the           cost  of  the audit and shall in any event immediately pay to LICENSOR\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006\n\n\n\n\n\n          the  full  value  of the underpaid or under-reported fees. Such audits           shall  normally  be conducted during normal business hours at plan_b's           premises."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "REVENUES",
+   "at": {
+    "start": 3457,
+    "end": 3699,
+    "quote": "4    REVENUES\n\n     4.1  plan_b  shall  pay  LICENSOR  a  share of its revenues as set forth in           APPENDIX  2  (\"REVENUES\").\n\n     4.2  All shares  are  net,  plus  the  respective  applying value added tax           (if  applicable)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 3477,
+    "end": 3589,
+    "quote": "4.1  plan_b  shall  pay  LICENSOR  a  share of its revenues as set forth in           APPENDIX  2  (\"REVENUES\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 3596,
+    "end": 3699,
+    "quote": "4.2  All shares  are  net,  plus  the  respective  applying value added tax           (if  applicable)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": {
+    "start": 3701,
+    "end": 5367,
+    "quote": "5    INTELLECTUAL  PROPERTY  RIGHTS\n\n     5.1  LICENSOR  is  the  owner  of  all  intellectual  property  rights,           including  without  limitation,  any  and all patents, utility models,           trade  marks,  rights  in  designs,  trade,  business or domain names,           know-how,  rights  in  databases and copyrights, rights in inventions,           ideas, concepts, trade secrets and confidential information which have           to  be  given  to  fulfill  this  contract.\n\n     5.2  In the  alternative,  if  LICENSOR  is  not  the  sole  and  exclusive           owner  of  all  of  the  foregoing intellectual property rights to the           Content,  LICENSOR  has  been  granted  by  the  owner  or  rightful           sub-licensee  of the intellectual property of the Content the right to           grant  the rights provided by LICENSOR to plan_b under this Agreement.\n\n     5.3  LICENSOR  grants  to  plan_b  a  license  to produce, use, distribute,           promote  and  publicly  display  the  Content  in any possible way for           distribution and marketing purposes. Additionally, Licensee shall have           the  right  to  use  the trademarks, trade names, or logos relating to           Content  (the  \"TRADEMARKS\").\n\n     5.4  LICENSOR  warrants  that  Content  does  not  infringe an intellectual           property  right  enforceable in the agreed country of delivery or use.           LICENSOR indemnifies and holds harmless plan_b against all claims that           Content  infringes any of the above mentioned rights of a third Party.           LICENSOR  shall  pay  all damages awarded in a trial to a third Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 3743,
+    "end": 4192,
+    "quote": "5.1  LICENSOR  is  the  owner  of  all  intellectual  property  rights,           including  without  limitation,  any  and all patents, utility models,           trade  marks,  rights  in  designs,  trade,  business or domain names,           know-how,  rights  in  databases and copyrights, rights in inventions,           ideas, concepts, trade secrets and confidential information which have           to  be  given  to  fulfill  this  contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 4199,
+    "end": 4596,
+    "quote": "5.2  In the  alternative,  if  LICENSOR  is  not  the  sole  and  exclusive           owner  of  all  of  the  foregoing intellectual property rights to the           Content,  LICENSOR  has  been  granted  by  the  owner  or  rightful           sub-licensee  of the intellectual property of the Content the right to           grant  the rights provided by LICENSOR to plan_b under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 4603,
+    "end": 4961,
+    "quote": "5.3  LICENSOR  grants  to  plan_b  a  license  to produce, use, distribute,           promote  and  publicly  display  the  Content  in any possible way for           distribution and marketing purposes. Additionally, Licensee shall have           the  right  to  use  the trademarks, trade names, or logos relating to           Content  (the  \"TRADEMARKS\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": {
+    "start": 4968,
+    "end": 5367,
+    "quote": "5.4  LICENSOR  warrants  that  Content  does  not  infringe an intellectual           property  right  enforceable in the agreed country of delivery or use.           LICENSOR indemnifies and holds harmless plan_b against all claims that           Content  infringes any of the above mentioned rights of a third Party.           LICENSOR  shall  pay  all damages awarded in a trial to a third Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "CONFIDENTIALITY",
+   "at": {
+    "start": 5369,
+    "end": 7170,
+    "quote": "6    CONFIDENTIALITY\n\n     6.1  Each Party  shall  keep  in  confidence  all material and information,           including  without  limitation  Content, received from the other Party           and  marked  as  confidential  or  which  should  be  understood to be           confidential,  and  may  not  use such material or information for any           other  purposes  than  those  set  forth  in  this  Agreement.  The           confidentiality  obligation shall, however, not be applied to material           and  information,  which  as  shown  by  the  receiving  Party,\n\n          6.1.1 is generally  available  or  otherwise  public;  or\n\n          6.1.2 the receiving  Party  has  received  from  a third party without                any  obligation  of  confidentiality;  or\n\n          6.1.3 was in  the  possession  of  the  receiving  Party  prior  to                receipt  of  the same from the other Party without any obligation                of  confidentiality  related  thereto;  or\n\n          6.1.4 the receiving  party  has  independently  developed  without                using  material  or  information  received  from the other Party.\n\n     6.2  Each Party  shall  promptly  upon  termination  of  this  Agreement or           when the Party no longer needs the material or information in question           for  the  purpose  stated  in  this Agreement cease using confidential           material and information received from the other Party and, unless the           Parties  separately  agree on destruction of such material, return the           material  in  question  (including  all  copies  thereof).\n\n     6.3  The rights  and  responsibilities  under  this  section  shall survive           any  termination  or  cancellation  of  this  Agreement  for  2 years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 5396,
+    "end": 6532,
+    "quote": "6.1  Each Party  shall  keep  in  confidence  all material and information,           including  without  limitation  Content, received from the other Party           and  marked  as  confidential  or  which  should  be  understood to be           confidential,  and  may  not  use such material or information for any           other  purposes  than  those  set  forth  in  this  Agreement.  The           confidentiality  obligation shall, however, not be applied to material           and  information,  which  as  shown  by  the  receiving  Party,\n\n          6.1.1 is generally  available  or  otherwise  public;  or\n\n          6.1.2 the receiving  Party  has  received  from  a third party without                any  obligation  of  confidentiality;  or\n\n          6.1.3 was in  the  possession  of  the  receiving  Party  prior  to                receipt  of  the same from the other Party without any obligation                of  confidentiality  related  thereto;  or\n\n          6.1.4 the receiving  party  has  independently  developed  without                using  material  or  information  received  from the other Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.1",
+   "label": "6.1.1",
+   "parent": "c6.1",
+   "at": {
+    "start": 5959,
+    "end": 6016,
+    "quote": "6.1.1 is generally  available  or  otherwise  public;  or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.2",
+   "label": "6.1.2",
+   "parent": "c6.1",
+   "at": {
+    "start": 6028,
+    "end": 6155,
+    "quote": "6.1.2 the receiving  Party  has  received  from  a third party without                any  obligation  of  confidentiality;  or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.3",
+   "label": "6.1.3",
+   "parent": "c6.1",
+   "at": {
+    "start": 6167,
+    "end": 6373,
+    "quote": "6.1.3 was in  the  possession  of  the  receiving  Party  prior  to                receipt  of  the same from the other Party without any obligation                of  confidentiality  related  thereto;  or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.4",
+   "label": "6.1.4",
+   "parent": "c6.1",
+   "at": {
+    "start": 6385,
+    "end": 6532,
+    "quote": "6.1.4 the receiving  party  has  independently  developed  without                using  material  or  information  received  from the other Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 6539,
+    "end": 7007,
+    "quote": "6.2  Each Party  shall  promptly  upon  termination  of  this  Agreement or           when the Party no longer needs the material or information in question           for  the  purpose  stated  in  this Agreement cease using confidential           material and information received from the other Party and, unless the           Parties  separately  agree on destruction of such material, return the           material  in  question  (including  all  copies  thereof)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 7014,
+    "end": 7170,
+    "quote": "6.3  The rights  and  responsibilities  under  this  section  shall survive           any  termination  or  cancellation  of  this  Agreement  for  2 years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "TERM OF THE AGREEMENT AND TERMINATION",
+   "at": {
+    "start": 7172,
+    "end": 8921,
+    "quote": "7    TERM OF  THE  AGREEMENT  AND  TERMINATION\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006\n\n\n\n\n\n     7.1  Unless  otherwise  stated  in  the  Appendix  the  term of this letter           Agreement  shall  continue  for  twenty-four  (24)  months  with  the           effective  date  unless  terminated sooner or extended pursuant to the           terms hereof (\"Initial Term\"). The Initial Term shall automatically be           extended  for  an additional period of half a year unless either party           provides  the  other party with written notification of termination of           the  letter  Agreement  at  least 60 days prior to end of such period.\n\n     7.2  Either  Party  shall  be  entitled  to  cancel  this  Agreement if the           other Party is materially in breach of the terms of this Agreement. If           the  breach  of  contract is capable of being remedied, this Agreement           can  be  cancelled  only  provided  that  the  Party in breach has not           rectified  its breach within thirty (30) days of the written notice by           the  other  Party.\n\n     7.3  Either  Party  may  cancel  this  Agreement  already prior to the date           of  its  fulfillment,  if it becomes evident that the other Party will           commit  a  breach  of  contract  entitling  to  cancellation  of  this           Agreement.\n\n     7.4  Upon termination  or  cancellation  of  this  Agreement  plan_b  shall           cease to use Content for any purpose and delete Content from any files           and  data  storage.\n\n     7.5  After termination  of  this  contract,  there  shall  be  a  sell-off           period  (defined  in  APPENDIX 2) following the date of termination of           this  contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 7280,
+    "end": 7840,
+    "quote": "7.1  Unless  otherwise  stated  in  the  Appendix  the  term of this letter           Agreement  shall  continue  for  twenty-four  (24)  months  with  the           effective  date  unless  terminated sooner or extended pursuant to the           terms hereof (\"Initial Term\"). The Initial Term shall automatically be           extended  for  an additional period of half a year unless either party           provides  the  other party with written notification of termination of           the  letter  Agreement  at  least 60 days prior to end of such period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 7847,
+    "end": 8275,
+    "quote": "7.2  Either  Party  shall  be  entitled  to  cancel  this  Agreement if the           other Party is materially in breach of the terms of this Agreement. If           the  breach  of  contract is capable of being remedied, this Agreement           can  be  cancelled  only  provided  that  the  Party in breach has not           rectified  its breach within thirty (30) days of the written notice by           the  other  Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": {
+    "start": 8282,
+    "end": 8540,
+    "quote": "7.3  Either  Party  may  cancel  this  Agreement  already prior to the date           of  its  fulfillment,  if it becomes evident that the other Party will           commit  a  breach  of  contract  entitling  to  cancellation  of  this           Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "parent": "c7",
+   "at": {
+    "start": 8547,
+    "end": 8733,
+    "quote": "7.4  Upon termination  or  cancellation  of  this  Agreement  plan_b  shall           cease to use Content for any purpose and delete Content from any files           and  data  storage."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "parent": "c7",
+   "at": {
+    "start": 8740,
+    "end": 8921,
+    "quote": "7.5  After termination  of  this  contract,  there  shall  be  a  sell-off           period  (defined  in  APPENDIX 2) following the date of termination of           this  contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "MISCELLANEOUS",
+   "at": {
+    "start": 8923,
+    "end": 9682,
+    "quote": "8    MISCELLANEOUS\n\n     8.1  The Parties  acknowledge  that  they  act  as  independent contractors           and this Agreement does not constitute any partnership, joint venture,           agency  relationship  or  other independent legal entity separate from           the  Parties.\n\n     8.2  Neither  Party  shall  assign  or  transfer  to  any  third  party,           without  the  prior written consent of the other Party, this Agreement           or  any  rights  granted  herein.\n\n     8.3  Any amendments  to  this  Agreement  shall  be  in  writing  and shall           have no effect before signed by the duly authorized representatives of           the  Parties.\n\n     8.4  All  payments  will  be  made  to  Licensor  in United States dollars."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 8948,
+    "end": 9209,
+    "quote": "8.1  The Parties  acknowledge  that  they  act  as  independent contractors           and this Agreement does not constitute any partnership, joint venture,           agency  relationship  or  other independent legal entity separate from           the  Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 9216,
+    "end": 9413,
+    "quote": "8.2  Neither  Party  shall  assign  or  transfer  to  any  third  party,           without  the  prior written consent of the other Party, this Agreement           or  any  rights  granted  herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": {
+    "start": 9420,
+    "end": 9600,
+    "quote": "8.3  Any amendments  to  this  Agreement  shall  be  in  writing  and shall           have no effect before signed by the duly authorized representatives of           the  Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "parent": "c8",
+   "at": {
+    "start": 9607,
+    "end": 9682,
+    "quote": "8.4  All  payments  will  be  made  to  Licensor  in United States dollars."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "SEVERABILITY",
+   "at": {
+    "start": 9684,
+    "end": 10339,
+    "quote": "9    SEVERABILITY\n\n     9.1  In the  event  that  any  provision  in this Agreement will be subject           to  an  interpretation  under which it would be void or unenforceable,           such  provisions  will be construed so as to constitute it a valid and           enforceable provision to the fullest extent possible, and in the event           that  it  cannot  be  so construed, it will, to that extent, be deemed           deleted  and  separable  from  the other provisions of this Agreement,           which  will  remain  in full force and effect and will be construed to           effectuate  its  purposes  to  the  maximum  legal  extent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 9708,
+    "end": 10339,
+    "quote": "9.1  In the  event  that  any  provision  in this Agreement will be subject           to  an  interpretation  under which it would be void or unenforceable,           such  provisions  will be construed so as to constitute it a valid and           enforceable provision to the fullest extent possible, and in the event           that  it  cannot  be  so construed, it will, to that extent, be deemed           deleted  and  separable  from  the other provisions of this Agreement,           which  will  remain  in full force and effect and will be construed to           effectuate  its  purposes  to  the  maximum  legal  extent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "GOVERNING LAW AND VENUE",
+   "at": {
+    "start": 10341,
+    "end": 10834,
+    "quote": "10   GOVERNING  LAW  AND  VENUE\n\n     10.1 This Agreement  shall  be  governed  and  construed in accordance with           the  laws  of  the  United  States of America. The courts of competent           jurisdiction  at  New  York  City,  New York, shall have the exclusive           jurisdiction  over  any  dispute  arising out of or in connection with           this  Agreement.\n\n     10.2 This Agreement  has  been  prepared  in  two (2) identical copies, one           for  each  Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 10379,
+    "end": 10724,
+    "quote": "10.1 This Agreement  shall  be  governed  and  construed in accordance with           the  laws  of  the  United  States of America. The courts of competent           jurisdiction  at  New  York  City,  New York, shall have the exclusive           jurisdiction  over  any  dispute  arising out of or in connection with           this  Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 10731,
+    "end": 10834,
+    "quote": "10.2 This Agreement  has  been  prepared  in  two (2) identical copies, one           for  each  Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "APPENDIX I",
+   "at": {
+    "start": 12171,
+    "end": 12822,
+    "quote": "APPENDIX  I\n\n1.   CONTACT  PLAN_B  MEDIA  AG\n\n     Name:         Matthias  Hellmann\n\n     Position:     Head  of  Content\n\n     Phone:        XXXXXXXXXXXXX\n\n     Email:        XXXXXXXXXXXXXXX\n\n2    CONTACT  LICENSOR\n\n     Name:         Jim  Ammons\n\n     Position:     CEO  /  President\n\n     Phone:        XXXXXXXXXXXX\n\n     Email:        XXXXXXXXXXXXXXXXXXXXXXX\n\n3    CONTACT       LICENSOR  AGENT  (IF  APPLICABLE)\n\n     Name:\n\n     Position:\n\n     Phone:\n\n     Email:\n\n4   BANK  ACCOUNT  LICENSOR\n\n    Bank name:     Bank  Of  America\n\n    Bank address:  Dallas,  Texas\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006\n\n\n\n\n\n    Country:       USA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.1",
+   "label": "APPENDIX I, 1",
+   "heading": "CONTACT PLAN_B MEDIA AG",
+   "parent": "cA1",
+   "at": {
+    "start": 12184,
+    "end": 12362,
+    "quote": "1.   CONTACT  PLAN_B  MEDIA  AG\n\n     Name:         Matthias  Hellmann\n\n     Position:     Head  of  Content\n\n     Phone:        XXXXXXXXXXXXX\n\n     Email:        XXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.2",
+   "label": "APPENDIX I, 2",
+   "heading": "CONTACT LICENSOR",
+   "parent": "cA1",
+   "at": {
+    "start": 12364,
+    "end": 12533,
+    "quote": "2    CONTACT  LICENSOR\n\n     Name:         Jim  Ammons\n\n     Position:     CEO  /  President\n\n     Phone:        XXXXXXXXXXXX\n\n     Email:        XXXXXXXXXXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.3",
+   "label": "APPENDIX I, 3",
+   "heading": "CONTACT LICENSOR AGENT (IF APPLICABLE)",
+   "parent": "cA1",
+   "at": {
+    "start": 12535,
+    "end": 12641,
+    "quote": "3    CONTACT       LICENSOR  AGENT  (IF  APPLICABLE)\n\n     Name:\n\n     Position:\n\n     Phone:\n\n     Email:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.4",
+   "label": "APPENDIX I, 4",
+   "heading": "BANK ACCOUNT LICENSOR",
+   "parent": "cA1",
+   "at": {
+    "start": 12643,
+    "end": 12822,
+    "quote": "4   BANK  ACCOUNT  LICENSOR\n\n    Bank name:     Bank  Of  America\n\n    Bank address:  Dallas,  Texas\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006\n\n\n\n\n\n    Country:       USA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2",
+   "label": "APPENDIX 2",
+   "at": {
+    "start": 12824,
+    "end": 14171,
+    "quote": "APPENDIX  2\n\n1    CONTENT,  SHARE  &  TERRITORY\n\n     1.1  Contract  name (for internal plan_b-ware use): Data Call Technologies,      Inc.\n\nCONTENT                          LICENSOR       TERRITORY            TERMINATION                                   SHARE\n\nTop  News  Headlines Top  Business  Headlines Science/Health  News Entertainment  Headlines\n\nNational  Football  League National  Basketball  Association National  Hockey  League Major  League  Baseball NCAA  Football NCAA  Men's  Basketball Professional  Golf  Association NASCAR\n\nLatest  Sports  Lines               45%        Worldwide             24  months Latest  Sports  Headlines Thought  for  Today Market  Details World  Financial  Highlights Weather: Current  Conditions 48-Hour  Forecast 7-Day  Forecast Weather  Alerts Doppler  Weather  Radar\n\n2    TERMS\n\n     2.1  Contract  start:  04-01-06\n\n     2.2  Contract  end:  04-01-08\n\n     2.3  Commercial  distribution  possible  from:\n\n     2.4  Sell-off  period:  3  months  after  termination\n\n3    PAYMENTS  AND  REPORTS  TO  LICENSOR\n\n     3.1  Reporting:  Quarterly;  30  days  after  end  of  quarter\n\n     3.2  Payment  terms:  30  days  after  receipt  of  invoice\n\n4    EXCLUSIVITY  COPYRIGHT\n\n     4.1  Content  exclusive:  [ ]  Yes  [ ]  No\n\n     4.2  Copyright:\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.1",
+   "label": "APPENDIX 2, 1",
+   "heading": "CONTENT, SHARE & TERRITORY",
+   "parent": "cA2",
+   "at": {
+    "start": 12837,
+    "end": 13642,
+    "quote": "1    CONTENT,  SHARE  &  TERRITORY\n\n     1.1  Contract  name (for internal plan_b-ware use): Data Call Technologies,      Inc.\n\nCONTENT                          LICENSOR       TERRITORY            TERMINATION                                   SHARE\n\nTop  News  Headlines Top  Business  Headlines Science/Health  News Entertainment  Headlines\n\nNational  Football  League National  Basketball  Association National  Hockey  League Major  League  Baseball NCAA  Football NCAA  Men's  Basketball Professional  Golf  Association NASCAR\n\nLatest  Sports  Lines               45%        Worldwide             24  months Latest  Sports  Headlines Thought  for  Today Market  Details World  Financial  Highlights Weather: Current  Conditions 48-Hour  Forecast 7-Day  Forecast Weather  Alerts Doppler  Weather  Radar"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.1.1",
+   "label": "APPENDIX 2, 1.1",
+   "heading": "Contract name",
+   "parent": "cA2.1",
+   "at": {
+    "start": 12878,
+    "end": 13642,
+    "quote": "1.1  Contract  name (for internal plan_b-ware use): Data Call Technologies,      Inc.\n\nCONTENT                          LICENSOR       TERRITORY            TERMINATION                                   SHARE\n\nTop  News  Headlines Top  Business  Headlines Science/Health  News Entertainment  Headlines\n\nNational  Football  League National  Basketball  Association National  Hockey  League Major  League  Baseball NCAA  Football NCAA  Men's  Basketball Professional  Golf  Association NASCAR\n\nLatest  Sports  Lines               45%        Worldwide             24  months Latest  Sports  Headlines Thought  for  Today Market  Details World  Financial  Highlights Weather: Current  Conditions 48-Hour  Forecast 7-Day  Forecast Weather  Alerts Doppler  Weather  Radar"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.2",
+   "label": "APPENDIX 2, 2",
+   "heading": "TERMS",
+   "parent": "cA2",
+   "at": {
+    "start": 13644,
+    "end": 13841,
+    "quote": "2    TERMS\n\n     2.1  Contract  start:  04-01-06\n\n     2.2  Contract  end:  04-01-08\n\n     2.3  Commercial  distribution  possible  from:\n\n     2.4  Sell-off  period:  3  months  after  termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.2.1",
+   "label": "APPENDIX 2, 2.1",
+   "heading": "Contract start",
+   "parent": "cA2.2",
+   "at": {
+    "start": 13661,
+    "end": 13692,
+    "quote": "2.1  Contract  start:  04-01-06"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.2.2",
+   "label": "APPENDIX 2, 2.2",
+   "heading": "Contract end",
+   "parent": "cA2.2",
+   "at": {
+    "start": 13699,
+    "end": 13728,
+    "quote": "2.2  Contract  end:  04-01-08"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.2.3",
+   "label": "APPENDIX 2, 2.3",
+   "heading": "Commercial distribution possible from",
+   "parent": "cA2.2",
+   "at": {
+    "start": 13735,
+    "end": 13781,
+    "quote": "2.3  Commercial  distribution  possible  from:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.2.4",
+   "label": "APPENDIX 2, 2.4",
+   "heading": "Sell-off period",
+   "parent": "cA2.2",
+   "at": {
+    "start": 13788,
+    "end": 13841,
+    "quote": "2.4  Sell-off  period:  3  months  after  termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.3",
+   "label": "APPENDIX 2, 3",
+   "heading": "PAYMENTS AND REPORTS TO LICENSOR",
+   "parent": "cA2",
+   "at": {
+    "start": 13843,
+    "end": 14019,
+    "quote": "3    PAYMENTS  AND  REPORTS  TO  LICENSOR\n\n     3.1  Reporting:  Quarterly;  30  days  after  end  of  quarter\n\n     3.2  Payment  terms:  30  days  after  receipt  of  invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.3.1",
+   "label": "APPENDIX 2, 3.1",
+   "heading": "Reporting",
+   "parent": "cA2.3",
+   "at": {
+    "start": 13891,
+    "end": 13953,
+    "quote": "3.1  Reporting:  Quarterly;  30  days  after  end  of  quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.3.2",
+   "label": "APPENDIX 2, 3.2",
+   "heading": "Payment terms",
+   "parent": "cA2.3",
+   "at": {
+    "start": 13960,
+    "end": 14019,
+    "quote": "3.2  Payment  terms:  30  days  after  receipt  of  invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.4",
+   "label": "APPENDIX 2, 4",
+   "heading": "EXCLUSIVITY COPYRIGHT",
+   "parent": "cA2",
+   "at": {
+    "start": 14021,
+    "end": 14171,
+    "quote": "4    EXCLUSIVITY  COPYRIGHT\n\n     4.1  Content  exclusive:  [ ]  Yes  [ ]  No\n\n     4.2  Copyright:\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.4.1",
+   "label": "APPENDIX 2, 4.1",
+   "heading": "Content exclusive",
+   "parent": "cA2.4",
+   "at": {
+    "start": 14055,
+    "end": 14098,
+    "quote": "4.1  Content  exclusive:  [ ]  Yes  [ ]  No"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.4.2",
+   "label": "APPENDIX 2, 4.2",
+   "heading": "Copyright",
+   "parent": "cA2.4",
+   "at": {
+    "start": 14105,
+    "end": 14171,
+    "quote": "4.2  Copyright:\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Data Call Technologies, Inc.",
+   "kind": "company",
+   "role": "Licensor",
+   "aliases": [
+    "Licensor",
+    "LICENSOR",
+    "DATA CALL TECHNOLOGIES"
+   ],
+   "at": {
+    "start": 142,
+    "end": 170,
+    "quote": "Data Call Technologies, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 142,
+     "end": 170,
+     "quote": "Data Call Technologies, Inc."
+    },
+    {
+     "start": 326,
+     "end": 334,
+     "quote": "Licensor"
+    },
+    {
+     "start": 943,
+     "end": 951,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 1360,
+     "end": 1368,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 1380,
+     "end": 1388,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 1576,
+     "end": 1584,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 1784,
+     "end": 1792,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 2382,
+     "end": 2390,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 2567,
+     "end": 2575,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 2667,
+     "end": 2675,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 3209,
+     "end": 3217,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 3227,
+     "end": 3249,
+     "quote": "DATA CALL TECHNOLOGIES"
+    },
+    {
+     "start": 3502,
+     "end": 3510,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 3748,
+     "end": 3756,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 4230,
+     "end": 4238,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 4376,
+     "end": 4384,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 4556,
+     "end": 4564,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 4608,
+     "end": 4616,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 4973,
+     "end": 4981,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 5135,
+     "end": 5143,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 5297,
+     "end": 5305,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 7228,
+     "end": 7250,
+     "quote": "DATA CALL TECHNOLOGIES"
+    },
+    {
+     "start": 9647,
+     "end": 9655,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10898,
+     "end": 10920,
+     "quote": "DATA CALL TECHNOLOGIES"
+    },
+    {
+     "start": 11609,
+     "end": 11617,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 11644,
+     "end": 11652,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 12378,
+     "end": 12386,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 12554,
+     "end": 12562,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 12662,
+     "end": 12670,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 12753,
+     "end": 12775,
+     "quote": "DATA CALL TECHNOLOGIES"
+    },
+    {
+     "start": 12930,
+     "end": 12963,
+     "quote": "Data Call Technologies,      Inc."
+    },
+    {
+     "start": 12998,
+     "end": 13006,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 13876,
+     "end": 13884,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 14130,
+     "end": 14152,
+     "quote": "DATA CALL TECHNOLOGIES"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "PLAN_B MEDIA AG",
+   "kind": "company",
+   "role": "plan_b",
+   "aliases": [
+    "plan_b",
+    "PLAN_B",
+    "Licensee"
+   ],
+   "at": {
+    "start": 414,
+    "end": 429,
+    "quote": "PLAN_B MEDIA AG"
+   },
+   "note": "'Licensee' in clause 5.3 can only mean plan_b.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 414,
+     "end": 429,
+     "quote": "PLAN_B MEDIA AG"
+    },
+    {
+     "start": 623,
+     "end": 629,
+     "quote": "plan_b"
+    },
+    {
+     "start": 837,
+     "end": 843,
+     "quote": "plan_b"
+    },
+    {
+     "start": 999,
+     "end": 1005,
+     "quote": "plan_b"
+    },
+    {
+     "start": 1437,
+     "end": 1443,
+     "quote": "plan_b"
+    },
+    {
+     "start": 1704,
+     "end": 1710,
+     "quote": "plan_b"
+    },
+    {
+     "start": 1802,
+     "end": 1808,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2060,
+     "end": 2066,
+     "quote": "PLAN_B"
+    },
+    {
+     "start": 2078,
+     "end": 2084,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2207,
+     "end": 2213,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2358,
+     "end": 2364,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2823,
+     "end": 2829,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2840,
+     "end": 2846,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2954,
+     "end": 2960,
+     "quote": "plan_b"
+    },
+    {
+     "start": 3115,
+     "end": 3121,
+     "quote": "plan_b"
+    },
+    {
+     "start": 3427,
+     "end": 3433,
+     "quote": "plan_b"
+    },
+    {
+     "start": 3482,
+     "end": 3488,
+     "quote": "plan_b"
+    },
+    {
+     "start": 4568,
+     "end": 4574,
+     "quote": "plan_b"
+    },
+    {
+     "start": 4630,
+     "end": 4636,
+     "quote": "plan_b"
+    },
+    {
+     "start": 4821,
+     "end": 4829,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5175,
+     "end": 5181,
+     "quote": "plan_b"
+    },
+    {
+     "start": 8609,
+     "end": 8615,
+     "quote": "plan_b"
+    },
+    {
+     "start": 10836,
+     "end": 10853,
+     "quote": "PLAN_B  MEDIA  AG"
+    },
+    {
+     "start": 10871,
+     "end": 10888,
+     "quote": "PLAN_B  MEDIA  AG"
+    },
+    {
+     "start": 12198,
+     "end": 12215,
+     "quote": "PLAN_B  MEDIA  AG"
+    },
+    {
+     "start": 12912,
+     "end": 12918,
+     "quote": "plan_b"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 326,
+    "end": 334,
+    "quote": "Licensor"
+   },
+   "meaning": {
+    "start": 142,
+    "end": 170,
+    "quote": "Data Call Technologies, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 326,
+     "end": 334,
+     "quote": "Licensor"
+    },
+    {
+     "start": 9647,
+     "end": 9655,
+     "quote": "Licensor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 623,
+    "end": 629,
+    "quote": "plan_b"
+   },
+   "meaning": {
+    "start": 414,
+    "end": 429,
+    "quote": "PLAN_B MEDIA AG"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 623,
+     "end": 629,
+     "quote": "plan_b"
+    },
+    {
+     "start": 837,
+     "end": 843,
+     "quote": "plan_b"
+    },
+    {
+     "start": 999,
+     "end": 1005,
+     "quote": "plan_b"
+    },
+    {
+     "start": 1437,
+     "end": 1443,
+     "quote": "plan_b"
+    },
+    {
+     "start": 1704,
+     "end": 1710,
+     "quote": "plan_b"
+    },
+    {
+     "start": 1802,
+     "end": 1808,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2078,
+     "end": 2084,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2207,
+     "end": 2213,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2358,
+     "end": 2364,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2823,
+     "end": 2829,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2840,
+     "end": 2846,
+     "quote": "plan_b"
+    },
+    {
+     "start": 2954,
+     "end": 2960,
+     "quote": "plan_b"
+    },
+    {
+     "start": 3115,
+     "end": 3121,
+     "quote": "plan_b"
+    },
+    {
+     "start": 3427,
+     "end": 3433,
+     "quote": "plan_b"
+    },
+    {
+     "start": 3482,
+     "end": 3488,
+     "quote": "plan_b"
+    },
+    {
+     "start": 4568,
+     "end": 4574,
+     "quote": "plan_b"
+    },
+    {
+     "start": 4630,
+     "end": 4636,
+     "quote": "plan_b"
+    },
+    {
+     "start": 5175,
+     "end": 5181,
+     "quote": "plan_b"
+    },
+    {
+     "start": 8609,
+     "end": 8615,
+     "quote": "plan_b"
+    },
+    {
+     "start": 12912,
+     "end": 12918,
+     "quote": "plan_b"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 757,
+    "end": 766,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 699,
+    "end": 731,
+    "quote": "content  distribution  Agreement"
+   },
+   "uses": [
+    {
+     "start": 722,
+     "end": 731,
+     "quote": "Agreement"
+    },
+    {
+     "start": 757,
+     "end": 766,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1272,
+     "end": 1281,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1497,
+     "end": 1506,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1835,
+     "end": 1844,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2883,
+     "end": 2892,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4586,
+     "end": 4595,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5777,
+     "end": 5786,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6602,
+     "end": 6611,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6742,
+     "end": 6751,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7146,
+     "end": 7155,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7366,
+     "end": 7375,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7783,
+     "end": 7792,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7906,
+     "end": 7915,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7990,
+     "end": 7999,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8075,
+     "end": 8084,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8321,
+     "end": 8330,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8530,
+     "end": 8539,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8598,
+     "end": 8607,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9043,
+     "end": 9052,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9360,
+     "end": 9369,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9451,
+     "end": 9460,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9758,
+     "end": 9767,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10178,
+     "end": 10187,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10389,
+     "end": 10398,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10714,
+     "end": 10723,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10741,
+     "end": 10750,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 871,
+    "end": 878,
+    "quote": "Content"
+   },
+   "meaning": {
+    "start": 880,
+    "end": 906,
+    "quote": "as set forth in APPENDIX 2"
+   },
+   "uses": [
+    {
+     "start": 860,
+     "end": 867,
+     "quote": "Content"
+    },
+    {
+     "start": 871,
+     "end": 878,
+     "quote": "Content"
+    },
+    {
+     "start": 1152,
+     "end": 1159,
+     "quote": "Content"
+    },
+    {
+     "start": 1426,
+     "end": 1433,
+     "quote": "Content"
+    },
+    {
+     "start": 1602,
+     "end": 1609,
+     "quote": "Content"
+    },
+    {
+     "start": 1904,
+     "end": 1911,
+     "quote": "Content"
+    },
+    {
+     "start": 2104,
+     "end": 2111,
+     "quote": "Content"
+    },
+    {
+     "start": 2316,
+     "end": 2323,
+     "quote": "Content"
+    },
+    {
+     "start": 4366,
+     "end": 4373,
+     "quote": "Content"
+    },
+    {
+     "start": 4495,
+     "end": 4502,
+     "quote": "Content"
+    },
+    {
+     "start": 4727,
+     "end": 4734,
+     "quote": "Content"
+    },
+    {
+     "start": 4932,
+     "end": 4939,
+     "quote": "Content"
+    },
+    {
+     "start": 4999,
+     "end": 5006,
+     "quote": "Content"
+    },
+    {
+     "start": 5216,
+     "end": 5223,
+     "quote": "Content"
+    },
+    {
+     "start": 5514,
+     "end": 5521,
+     "quote": "Content"
+    },
+    {
+     "start": 8646,
+     "end": 8653,
+     "quote": "Content"
+    },
+    {
+     "start": 8681,
+     "end": 8688,
+     "quote": "Content"
+    },
+    {
+     "start": 12285,
+     "end": 12292,
+     "quote": "Content"
+    },
+    {
+     "start": 14060,
+     "end": 14067,
+     "quote": "Content"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1043,
+    "end": 1052,
+    "quote": "Territory"
+   },
+   "meaning": {
+    "start": 1054,
+    "end": 1091,
+    "quote": "as set forth in           APPENDIX  2"
+   },
+   "uses": [
+    {
+     "start": 1043,
+     "end": 1052,
+     "quote": "Territory"
+    },
+    {
+     "start": 2138,
+     "end": 2147,
+     "quote": "Territory"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1105,
+    "end": 1113,
+    "quote": "End User"
+   },
+   "meaning": {
+    "start": 1122,
+    "end": 1335,
+    "quote": "any  third  Party  receiving  Content  on  a  mobile           device  for  a  payment in accordance with the terms and conditions of           this  Agreement  for  their  own  private  and  non-  commercial  use"
+   },
+   "uses": [
+    {
+     "start": 1105,
+     "end": 1113,
+     "quote": "End User"
+    },
+    {
+     "start": 2468,
+     "end": 2476,
+     "quote": "End User"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3578,
+    "end": 3586,
+    "quote": "REVENUES"
+   },
+   "meaning": {
+    "start": 3512,
+    "end": 3574,
+    "quote": "a  share of its revenues as set forth in           APPENDIX  2"
+   },
+   "uses": [
+    {
+     "start": 3462,
+     "end": 3470,
+     "quote": "REVENUES"
+    },
+    {
+     "start": 3578,
+     "end": 3586,
+     "quote": "REVENUES"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4948,
+    "end": 4958,
+    "quote": "TRADEMARKS"
+   },
+   "meaning": {
+    "start": 4872,
+    "end": 4939,
+    "quote": "the trademarks, trade names, or logos relating to           Content"
+   },
+   "uses": [
+    {
+     "start": 4948,
+     "end": 4958,
+     "quote": "TRADEMARKS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 7542,
+    "end": 7554,
+    "quote": "Initial Term"
+   },
+   "meaning": {
+    "start": 7399,
+    "end": 7461,
+    "quote": "twenty-four  (24)  months  with  the           effective  date"
+   },
+   "uses": [
+    {
+     "start": 7542,
+     "end": 7554,
+     "quote": "Initial Term"
+    },
+    {
+     "start": 7562,
+     "end": 7574,
+     "quote": "Initial Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 8806,
+    "end": 8831,
+    "quote": "sell-off           period"
+   },
+   "meaning": {
+    "start": 8834,
+    "end": 8857,
+    "quote": "defined  in  APPENDIX 2"
+   },
+   "note": "Appendix 2 item 2.4 gives 3 months after termination.",
+   "uses": [
+    {
+     "start": 8806,
+     "end": 8831,
+     "quote": "sell-off           period"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 1507,
+    "end": 1563,
+    "quote": "unless separately agreed           between  the  Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2904,
+    "end": 3113,
+    "quote": "In  the  event  that  any such audit reveals that plan_b has underpaid           fees  to  the value of ten (10) percent or more of the total amount of           payments  for  the  period covered by the audit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 5847,
+    "end": 6531,
+    "quote": "not be applied to material           and  information,  which  as  shown  by  the  receiving  Party,\n\n          6.1.1 is generally  available  or  otherwise  public;  or\n\n          6.1.2 the receiving  Party  has  received  from  a third party without                any  obligation  of  confidentiality;  or\n\n          6.1.3 was in  the  possession  of  the  receiving  Party  prior  to                receipt  of  the same from the other Party without any obligation                of  confidentiality  related  thereto;  or\n\n          6.1.4 the receiving  party  has  independently  developed  without                using  material  or  information  received  from the other Party"
+   },
+   "note": "One exception with four alternatives, 6.1.1 to 6.1.4.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6573,
+    "end": 6751,
+    "quote": "upon  termination  of  this  Agreement or           when the Party no longer needs the material or information in question           for  the  purpose  stated  in  this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 6847,
+    "end": 6926,
+    "quote": "unless the           Parties  separately  agree on destruction of such material"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7916,
+    "end": 7999,
+    "quote": "if the           other Party is materially in breach of the terms of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 8001,
+    "end": 8068,
+    "quote": "If           the  breach  of  contract is capable of being remedied"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 8121,
+    "end": 8274,
+    "quote": "provided  that  the  Party in breach has not           rectified  its breach within thirty (30) days of the written notice by           the  other  Party"
+   },
+   "note": "Applies only where the breach can be remedied.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 8391,
+    "end": 8539,
+    "quote": "if it becomes evident that the other Party will           commit  a  breach  of  contract  entitling  to  cancellation  of  this           Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 8552,
+    "end": 8607,
+    "quote": "Upon termination  or  cancellation  of  this  Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 9299,
+    "end": 9353,
+    "quote": "without  the  prior written consent of the other Party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 1461,
+    "end": 1469,
+    "quote": "14  days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "6",
+   "unit": "week",
+   "role": "deadline",
+   "at": {
+    "start": 2616,
+    "end": 2624,
+    "quote": "6  weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": {
+    "start": 3259,
+    "end": 3268,
+    "quote": "9/18/2006"
+   },
+   "note": "Page footer naming the filing the text came from.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 7162,
+    "end": 7169,
+    "quote": "2 years"
+   },
+   "note": "How long confidentiality lasts after the end.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": {
+    "start": 7260,
+    "end": 7269,
+    "quote": "9/18/2006"
+   },
+   "note": "Page footer naming the filing the text came from.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "24",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 7399,
+    "end": 7424,
+    "quote": "twenty-four  (24)  months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "0.5",
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 7647,
+    "end": 7658,
+    "quote": "half a year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 7804,
+    "end": 7811,
+    "quote": "60 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8205,
+    "end": 8221,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": {
+    "start": 10930,
+    "end": 10939,
+    "quote": "9/18/2006"
+   },
+   "note": "Page footer naming the filing the text came from.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2006-03-24",
+   "role": "signature",
+   "at": {
+    "start": 10945,
+    "end": 10953,
+    "quote": "03/24/06"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2006-03-24",
+   "role": "signature",
+   "at": {
+    "start": 10980,
+    "end": 10988,
+    "quote": "03/24/06"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2006-03-23",
+   "role": "signature",
+   "at": {
+    "start": 11654,
+    "end": 11661,
+    "quote": "3/23/06"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 11697,
+    "end": 11726,
+    "quote": "_____________________________"
+   },
+   "note": "Blank date line in the unused second column.",
+   "found_by": "a",
+   "disputed": "The underscores in unit 65 are form lines beside the filled date '3/23/06', and the same lines in unit 60 are not labelled as blank dates. Should be: delete"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": {
+    "start": 12785,
+    "end": 12794,
+    "quote": "9/18/2006"
+   },
+   "note": "Page footer naming the filing the text came from.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "24",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 13438,
+    "end": 13448,
+    "quote": "24  months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2006-04-01",
+   "role": "effective",
+   "at": {
+    "start": 13684,
+    "end": 13692,
+    "quote": "04-01-06"
+   },
+   "note": "Read month first, as in the signature dates.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "value": "2008-04-01",
+   "role": "expiry",
+   "at": {
+    "start": 13720,
+    "end": 13728,
+    "quote": "04-01-08"
+   },
+   "note": "Read month first.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 13812,
+    "end": 13821,
+    "quote": "3  months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13920,
+    "end": 13928,
+    "quote": "30  days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13982,
+    "end": 13990,
+    "quote": "30  days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2006-09-18",
+   "role": "other",
+   "at": {
+    "start": 14162,
+    "end": 14171,
+    "quote": "9/18/2006"
+   },
+   "note": "Page footer naming the filing the text came from.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 1481,
+    "end": 1506,
+    "quote": "signing of this Agreement"
+   },
+   "at": {
+    "start": 1444,
+    "end": 1506,
+    "quote": "within           14  days  after the signing of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": {
+    "start": 1820,
+    "end": 1844,
+    "quote": "term  of  this Agreement"
+   },
+   "at": {
+    "start": 1810,
+    "end": 1844,
+    "quote": "for  the  term  of  this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2635,
+    "end": 2654,
+    "quote": "end  of  a  quarter"
+   },
+   "at": {
+    "start": 2608,
+    "end": 2654,
+    "quote": "within  6  weeks  of  the  end  of  a  quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 3190,
+    "end": 3201,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": {
+    "start": 3395,
+    "end": 3423,
+    "quote": "during normal business hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 6563,
+    "end": 6571,
+    "quote": "promptly"
+   },
+   "note": "Runs from the end of the Agreement or of the need for the material.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 7100,
+    "end": 7155,
+    "quote": "any  termination  or  cancellation  of  this  Agreement"
+   },
+   "at": {
+    "start": 7157,
+    "end": 7169,
+    "quote": "for  2 years"
+   },
+   "note": "How long the confidentiality duties last after the end.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 7821,
+    "end": 7839,
+    "quote": "end of such period"
+   },
+   "at": {
+    "start": 7794,
+    "end": 7839,
+    "quote": "at  least 60 days prior to end of such period"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 8229,
+    "end": 8274,
+    "quote": "written notice by           the  other  Party"
+   },
+   "at": {
+    "start": 8198,
+    "end": 8274,
+    "quote": "within thirty (30) days of the written notice by           the  other  Party"
+   },
+   "note": "Time to put the breach right before the right to cancel can be used.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "before",
+   "anchor": {
+    "start": 8353,
+    "end": 8388,
+    "quote": "date           of  its  fulfillment"
+   },
+   "at": {
+    "start": 8340,
+    "end": 8388,
+    "quote": "prior to the date           of  its  fulfillment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t23"
+   ],
+   "anchor": {
+    "start": 13937,
+    "end": 13953,
+    "quote": "end  of  quarter"
+   },
+   "at": {
+    "start": 13920,
+    "end": 13953,
+    "quote": "30  days  after  end  of  quarter"
+   },
+   "note": "Differs from the 6 weeks in clause 3.3.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t24"
+   ],
+   "anchor": {
+    "start": 13999,
+    "end": 14019,
+    "quote": "receipt  of  invoice"
+   },
+   "at": {
+    "start": 13982,
+    "end": 14019,
+    "quote": "30  days  after  receipt  of  invoice"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": {
+    "start": 3008,
+    "end": 3024,
+    "quote": "ten (10) percent"
+   },
+   "value": "10",
+   "role": "minimum underpayment",
+   "base": {
+    "start": 3040,
+    "end": 3113,
+    "quote": "total amount of           payments  for  the  period covered by the audit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": {
+    "start": 3289,
+    "end": 3341,
+    "quote": "full  value  of the underpaid or under-reported fees"
+   },
+   "role": "underpayment",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": {
+    "start": 13405,
+    "end": 13408,
+    "quote": "45%"
+   },
+   "value": "45",
+   "role": "revenue share",
+   "base": {
+    "start": 3524,
+    "end": 3536,
+    "quote": "its revenues"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1390,
+    "end": 1395,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1397,
+    "end": 1443,
+    "quote": "make  a  first  delivery  of Content to plan_b"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1586,
+    "end": 1591,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1593,
+    "end": 1771,
+    "quote": "deliver  Content  according  to  the  specifications           (for  example  formats,  file  sizes)  set  by  plan_b or to be agreed           between  the  Parties  in  writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1794,
+    "end": 1800,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 1869,
+    "end": 2035,
+    "quote": "produce,  market  and  distribute  Content  to  End  Users (in the           territory  specified  in appendix 2) through its own and its partner's           platform"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2086,
+    "end": 2090,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2092,
+    "end": 2194,
+    "quote": "distribute  Content  to  End  Users  in  the  Territory           through  its  distribution  channels"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2215,
+    "end": 2220,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2222,
+    "end": 2345,
+    "quote": "use  reasonable  commercial  efforts  to  market  and           stimulate  interest  in  the  Content  with  its  customers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2366,
+    "end": 2371,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2373,
+    "end": 2526,
+    "quote": "provide  LICENSOR  with  a  detailed  written  record,           which  includes the number of End User downloads and each distribution           channel"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2543,
+    "end": 2548,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2550,
+    "end": 2606,
+    "quote": "be  provided  to LICENSOR in electronic           format"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "Adds the format of the record, so kept as its own norm.",
+   "found_by": "a"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 2677,
+    "end": 2704,
+    "quote": "shall  have  the  right  to"
+   },
+   "action": {
+    "start": 2706,
+    "end": 2892,
+    "quote": "use  a  certified  public           accountant  to  inspect and audit all the related records and books of           plan_b to ensure plan_b's compliance with the terms of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3122,
+    "end": 3127,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3128,
+    "end": 3166,
+    "quote": "bear the           cost  of  the audit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3171,
+    "end": 3176,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3202,
+    "end": 3341,
+    "quote": "pay to LICENSOR\n\nSource: DATA CALL TECHNOLOGIES, SB-2/A, 9/18/2006\n\n\n\n\n\n          the  full  value  of the underpaid or under-reported fees"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a2",
+    "a1"
+   ],
+   "note": "'In any event' may mean this applies below ten percent too. A page footer falls inside the action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3365,
+    "end": 3370,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3372,
+    "end": 3454,
+    "quote": "normally  be conducted during normal business hours at plan_b's           premises"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3490,
+    "end": 3495,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3497,
+    "end": 3574,
+    "quote": "pay  LICENSOR  a  share of its revenues as set forth in           APPENDIX  2"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 4618,
+    "end": 4624,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 4653,
+    "end": 4805,
+    "quote": "produce, use, distribute,           promote  and  publicly  display  the  Content  in any possible way for           distribution and marketing purposes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4830,
+    "end": 4865,
+    "quote": "shall have           the  right  to"
+   },
+   "action": {
+    "start": 4867,
+    "end": 4939,
+    "quote": "use  the trademarks, trade names, or logos relating to           Content"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": {
+    "start": 5144,
+    "end": 5285,
+    "quote": "indemnifies and holds harmless plan_b against all claims that           Content  infringes any of the above mentioned rights of a third Party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Present tense promise with no separate trigger word.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5307,
+    "end": 5312,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5314,
+    "end": 5366,
+    "quote": "pay  all damages awarded in a trial to a third Party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5413,
+    "end": 5418,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5420,
+    "end": 5656,
+    "quote": "keep  in  confidence  all material and information,           including  without  limitation  Content, received from the other Party           and  marked  as  confidential  or  which  should  be  understood to be           confidential"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5664,
+    "end": 5672,
+    "quote": "may  not"
+   },
+   "action": {
+    "start": 5674,
+    "end": 5786,
+    "quote": "use such material or information for any           other  purposes  than  those  set  forth  in  this  Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6556,
+    "end": 6561,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6752,
+    "end": 6841,
+    "quote": "cease using confidential           material and information received from the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6556,
+    "end": 6561,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6928,
+    "end": 7006,
+    "quote": "return the           material  in  question  (including  all  copies  thereof)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "action": {
+    "start": 7689,
+    "end": 7792,
+    "quote": "provides  the  other party with written notification of termination of           the  letter  Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "The right to stop the automatic extension.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 7867,
+    "end": 7890,
+    "quote": "shall  be  entitled  to"
+   },
+   "action": {
+    "start": 7892,
+    "end": 7915,
+    "quote": "cancel  this  Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 8302,
+    "end": 8305,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8307,
+    "end": 8330,
+    "quote": "cancel  this  Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 8617,
+    "end": 8622,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8633,
+    "end": 8669,
+    "quote": "cease to use Content for any purpose"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8617,
+    "end": 8622,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8674,
+    "end": 8732,
+    "quote": "delete Content from any files           and  data  storage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9221,
+    "end": 9242,
+    "quote": "Neither  Party  shall"
+   },
+   "action": {
+    "start": 9244,
+    "end": 9412,
+    "quote": "assign  or  transfer  to  any  third  party,           without  the  prior written consent of the other Party, this Agreement           or  any  rights  granted  herein"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 9627,
+    "end": 9631,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9633,
+    "end": 9681,
+    "quote": "be  made  to  Licensor  in United States dollars"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 10592,
+    "end": 10597,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10607,
+    "end": 10723,
+    "quote": "exclusive           jurisdiction  over  any  dispute  arising out of or in connection with           this  Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "An agreed place for disputes, so a duty on both.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 896,
+    "end": 906,
+    "quote": "APPENDIX 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 1080,
+    "end": 1091,
+    "quote": "APPENDIX  2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 1971,
+    "end": 1981,
+    "quote": "appendix 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 3563,
+    "end": 3574,
+    "quote": "APPENDIX  2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 7061,
+    "end": 7074,
+    "quote": "this  section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 7316,
+    "end": 7329,
+    "quote": "the  Appendix"
+   },
+   "note": "Does not say which. Only Appendix 2 deals with the term.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 8847,
+    "end": 8857,
+    "quote": "APPENDIX 2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n9",
+   "at": {
+    "start": 2954,
+    "end": 3113,
+    "quote": "plan_b has underpaid           fees  to  the value of ten (10) percent or more of the total amount of           payments  for  the  period covered by the audit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n10",
+   "at": {
+    "start": 2954,
+    "end": 3113,
+    "quote": "plan_b has underpaid           fees  to  the value of ten (10) percent or more of the total amount of           payments  for  the  period covered by the audit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n21",
+   "at": {
+    "start": 7919,
+    "end": 7999,
+    "quote": "the           other Party is materially in breach of the terms of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n22",
+   "at": {
+    "start": 8418,
+    "end": 8480,
+    "quote": "the other Party will           commit  a  breach  of  contract"
+   },
+   "note": "A breach that is expected, not yet made.",
+   "found_by": "ab",
+   "disputed": "Later readers split on real: breach is only anticipated, \"will commit\"; no duty has yet failed / Right to cancel answers an evident coming breach of the agreement Should be: no"
+  }
+ ]
+}

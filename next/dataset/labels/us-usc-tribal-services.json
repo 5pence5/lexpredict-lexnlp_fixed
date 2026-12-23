@@ -1,0 +1,4742 @@
+{
+ "format": "1.0",
+ "id": "us-usc-tribal-services",
+ "language": "en",
+ "title": "Model self-determination contract, Indian Self-Determination and Education Assistance Act section 108(c), 25 U.S.C. 5329(c)",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "government services",
+ "split": "dev",
+ "group": "usc-tribal-services",
+ "publisher": "US Congress (United States Code)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title25/html/USCODE-2023-title25-chap46-subchapI-sec5329.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "db2b7c3f73e1924ff76abaa20bc7c79d632c5b469d2bdc9e81096341463add83",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cSection_1",
+   "label": "Section 1",
+   "at": {
+    "start": 0,
+    "end": 20105,
+    "quote": "SECTION 1. AGREEMENT BETWEEN THE SECRETARY AND THE ____________ TRIBAL GOVERNMENT.\n\n(a) Authority and Purpose.—\n\n(1) Authority.—This agreement, denoted a Self-Determination Contract (referred to in this agreement as the 'Contract'), is entered into by the Secretary of the Interior or the Secretary of Health and Human Services (referred to in this agreement as the 'Secretary'), for and on behalf of the United States pursuant to title I of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) and by the authority of the ____________ tribal government or tribal organization (referred to in this agreement as the 'Contractor'). The provisions of title I of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) are incorporated in this agreement.\n\n(2) Purpose.—Each provision of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) and each provision of this Contract shall be liberally construed for the benefit of the Contractor to transfer the funding and the following related functions, services, activities, and programs (or portions thereof), that are otherwise contractable under section 102(a) of such Act, including all related administrative functions, from the Federal Government to the Contractor: (List functions, services, activities, and programs).\n\n(b) Terms, Provisions, and Conditions.—\n\n(1) Term.—Pursuant to section 105(c)(1) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(1)), the term of this contract shall be ____ years. Pursuant to section 105(d)(1) of such Act (25 U.S.C. 450j(d)) , upon the election by the Contractor, the period of this Contract shall be determined on the basis of a calendar year, unless the Secretary and the Contractor agree on a different period in the annual funding agreement incorporated by reference in subsection (f)(2).\n\n(2) Effective date.—This Contract shall become effective upon the date of the approval and execution by the Contractor and the Secretary, unless the Contractor and the Secretary agree on an effective date other than the date specified in this paragraph.\n\n(3) Program standard.—The Contractor agrees to administer the program, services, functions and activities (or portions thereof) listed in subsection (a)(2) of the Contract in conformity with the following standards: (list standards).\n\n(4) Funding amount.—Subject to the availability of appropriations, the Secretary shall make available to the Contractor the total amount specified in the annual funding agreement incorporated by reference in subsection (f)(2). Such amount shall not be less than the applicable amount determined pursuant to section 106(a) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j–1).\n\n(5) Limitation of costs.—The Contractor shall not be obligated to continue performance that requires an expenditure of funds in excess of the amount of funds awarded under this Contract. If, at any time, the Contractor has reason to believe that the total amount required for performance of this Contract or a specific activity conducted under this Contract would be greater than the amount of funds awarded under this Contract, the Contractor shall provide reasonable notice to the appropriate Secretary. If the appropriate Secretary does not take such action as may be necessary to increase the amount of funds awarded under this Contract, the Contractor may suspend performance of the Contract until such time as additional funds are awarded.\n\n(6) Payment.—\n\n(A) In general.—Payments to the Contractor under this Contract shall—\n\n(i) be made as expeditiously as practicable; and\n\n(ii) include financial arrangements to cover funding during periods covered by joint resolutions adopted by Congress making continuing appropriations, to the extent permitted by such resolutions.\n\n(B) Quarterly, semiannual, lump-sum, and other methods of payment.—\n\n(i) In general.—Pursuant to section 108(b) of the Indian Self-Determination and Education Assistance Act, and notwithstanding any other provision of law, for each fiscal year covered by this Contract, the Secretary shall make available to the Contractor the funds specified for the fiscal year under the annual funding agreement incorporated by reference pursuant to subsection (f)(2) by paying to the Contractor, on a quarterly basis, one-quarter of the total amount provided for in the annual funding agreement for that fiscal year, in a lump-sum payment or as semiannual payments, or any other method of payment authorized by law, in accordance with such method as may be requested by the Contractor and specified in the annual funding agreement.\n\n(ii) Method of quarterly payment.—If quarterly payments are specified in the annual funding agreement incorporated by reference pursuant to subsection (f)(2), each quarterly payment made pursuant to clause (i) shall be made on the first day of each quarter of the fiscal year, except that in any case in which the Contract year coincides with the Federal fiscal year, payment for the first quarter shall be made not later than the date that is 10 calendar days after the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract.\n\n(iii) Applicability.—Chapter 39 of title 31, United States Code, shall apply to the payment of funds due under this Contract and the annual funding agreement referred to in clause (i).\n\n(7) Records and monitoring.—\n\n(A) In general.—Except for previously provided copies of tribal records that the Secretary demonstrates are clearly required to be maintained as part of the recordkeeping system of the Department of the Interior or the Department of Health and Human Services (or both), records of the Contractor shall not be considered Federal records for purposes of chapter 5 of title 5, United States Code.\n\n(B) Recordkeeping system.—The Contractor shall maintain a recordkeeping system and, upon reasonable advance request, provide reasonable access to such records to the Secretary.\n\n(C) Responsibilities of contractor.—The Contractor shall be responsible for managing the day-to-day operations conducted under this Contract and for monitoring activities conducted under this Contract to ensure compliance with the Contract and applicable Federal requirements. With respect to the monitoring activities of the Secretary, the routine monitoring visits shall be limited to not more than two performance monitoring visits for this Contract by the head of each operating division, departmental bureau, or departmental agency, or duly authorized representative of such head unless—\n\n(i) the Contractor agrees to one or more additional visits; or\n\n(ii) the appropriate official determines that there is reasonable cause to believe that grounds for reassumption of the Contract, suspension of Contract payments, or other serious Contract performance deficiency may exist.\n\nNo additional visit referred to in clause (ii) shall be made until such time as reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor.\n\n(8) Property.—\n\n(A) In general.—As provided in section 105(f) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(f)), at the request of the Contractor, the Secretary may make available, or transfer to the Contractor, all reasonably divisible real property, facilities, equipment, and personal property that the Secretary has used to provide or administer the programs, services, functions, and activities covered by this Contract. A mutually agreed upon list specifying the property, facilities, and equipment so furnished shall also be prepared by the Secretary, with the concurrence of the Contractor, and periodically revised by the Secretary, with the concurrence of the Contractor.\n\n(B) Records.—The Contractor shall maintain a record of all property referred to in subparagraph (A) or other property acquired by the Contractor under section 105(f)(2)(A) of such Act for purposes of replacement.\n\n(C) Joint use agreements.—Upon the request of the Contractor, the Secretary and the Contractor shall enter into a separate joint use agreement to address the shared use by the parties of real or personal property that is not reasonably divisible.\n\n(D) Acquisition of property.—The Contractor is granted the authority to acquire such excess property as the Contractor may determine to be appropriate in the judgment of the Contractor to support the programs, services, functions, and activities operated pursuant to this Contract.\n\n(E) Confiscated or excess property.—The Secretary shall assist the Contractor in obtaining such confiscated or excess property as may become available to tribes, tribal organizations, or local governments.\n\n(F) Screener identification card.—A screener identification card (General Services Administration form numbered 2946) shall be issued to the Contractor not later than the effective date of this Contract. The designated official shall, upon request, assist the Contractor in securing the use of the card.\n\n(G) Capital equipment.—The Contractor shall determine the capital equipment, leases, rentals, property, or services the Contractor requires to perform the obligations of the Contractor under this subsection, and shall acquire and maintain records of such capital equipment, property rentals, leases, property, or services through applicable procurement procedures of the Contractor.\n\n(9) Availability of funds.—Notwithstanding any other provision of law, any funds provided under this Contract—\n\n(A) shall remain available until expended; and\n\n(B) with respect to such funds, no further—\n\n(i) approval by the Secretary, or\n\n(ii) justifying documentation from the Contractor, shall be required prior to the expenditure of such funds.\n\n(10) Transportation.—Beginning on the effective date of this Contract, the Secretary shall authorize the Contractor to obtain interagency motor pool vehicles and related services for performance of any activities carried out under this Contract.\n\n(11) Federal program guidelines, manuals, or policy directives.—Except as specifically provided in the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) the Contractor is not required to abide by program guidelines, manuals, or policy directives of the Secretary, unless otherwise agreed to by the Contractor and the Secretary, or otherwise required by law.\n\n(12) Disputes.—\n\n(A) Third-party mediation defined.—For the purposes of this Contract, the term 'third-party mediation' means a form of mediation whereby the Secretary and the Contractor nominate a third party who is not employed by or significantly involved with the Secretary of the Interior, the Secretary of Health and Human Services, or the Contractor, to serve as a third-party mediator to mediate disputes under this Contract.\n\n(B) Alternative procedures.—In addition to, or as an alternative to, remedies and procedures prescribed by section 110 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450m–1), the parties to this Contract may jointly—\n\n(i) submit disputes under this Contract to third-party mediation;\n\n(ii) submit the dispute to the adjudicatory body of the Contractor, including the tribal court of the Contractor;\n\n(iii) submit the dispute to mediation processes provided for under the laws, policies, or procedures of the Contractor; or\n\n(iv) use the administrative dispute resolution processes authorized in subchapter IV of chapter 5 of title 5, United States Code.\n\n(C) Effect of decisions.—The Secretary shall be bound by decisions made pursuant to the processes set forth in subparagraph (B), except that the Secretary shall not be bound by any decision that significantly conflicts with the interests of Indians or the United States.\n\n(13) Administrative procedures of contractor.—Pursuant to the Indian Civil Rights Act of 1968 (25 U.S.C. 1301 et seq.), the laws, policies, and procedures of the Contractor shall provide for administrative due process (or the equivalent of administrative due process) with respect to programs, services, functions, and activities that are provided by the Contractor pursuant to this Contract.\n\n(14) Successor annual funding agreement.—\n\n(A) In general.—Negotiations for a successor annual funding agreement, provided for in subsection (f)(2), shall begin not later than 120 days prior to the conclusion of the preceding annual funding agreement. Except as provided in section 105(c)(2) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(2)) the funding for each such successor annual funding agreement shall only be reduced pursuant to section 106(b) of such Act (25 U.S.C. 450j–1(b)).\n\n(B) Information.—The Secretary shall prepare and supply relevant information, and promptly comply with any request by the Contractor for information that the Contractor reasonably needs to determine the amount of funds that may be available for a successor annual funding agreement, as provided for in subsection (f)(2) of this Contract.\n\n(15) Contract requirements; approval by secretary.—\n\n(A) In general.—Except as provided in subparagraph (B), for the term of the Contract, section 2103 of the Revised Statutes (25 U.S.C. 81), section 16 of the Act of June 18, 1934 (48 Stat. 987, chapter 576; 25 U.S.C. 476), and the Act of July 3, 1952 (25 U.S.C. 82a), shall not apply to any contract entered into in connection with this Contract.\n\n(B) Requirements.—Each Contract entered into by the Contractor with a third party in connection with performing the obligations of the Contractor under this Contract shall—\n\n(i) be in writing;\n\n(ii) identify the interested parties, the authorities of such parties, and purposes of the Contract;\n\n(iii) state the work to be performed under the Contract; and\n\n(iv) state the process for making any claim, the payments to be made, and the terms of the Contract, which shall be fixed.\n\n(c) Obligation of the Contractor.—\n\n(1) Contract performance.—Except as provided in subsection (d)(2), the Contractor shall perform the programs, services, functions, and activities as provided in the annual funding agreement under subsection (f)(2) of this Contract.\n\n(2) Amount of funds.—The total amount of funds to be paid under this Contract pursuant to section 106(a) shall be determined in an annual funding agreement entered into between the Secretary and the Contractor, which shall be incorporated into this Contract.\n\n(3) Contracted programs.—Subject to the availability of appropriated funds, the Contractor shall administer the programs, services, functions, and activities identified in this Contract and funded through the annual funding agreement under subsection (f)(2).\n\n(4) Trust services for individual indians.—\n\n(A) In general.—To the extent that the annual funding agreement provides funding for the delivery of trust services to individual Indians that have been provided by the Secretary, the Contractor shall maintain at least the same level of service as the Secretary provided for such individual Indians, subject to the availability of appropriated funds for such services.\n\n(B) Trust services to individual indians.—For the purposes of this paragraph only, the term 'trust services for individual Indians' means only those services that pertain to land or financial management connected to individually held allotments.\n\n(5) Fair and uniform services.—The Contractor shall provide services under this Contract in a fair and uniform manner and shall provide access to an administrative or judicial body empowered to adjudicate or otherwise resolve complaints, claims, and grievances brought by program beneficiaries against the Contractor arising out of the performance of the Contract.\n\n(d) Obligation of the United States.—\n\n(1) Trust responsibility.—\n\n(A) In general.—The United States reaffirms the trust responsibility of the United States to the ____________ Indian tribe(s) to protect and conserve the trust resources of the Indian tribe(s) and the trust resources of individual Indians.\n\n(B) Construction of contract.—Nothing in this Contract may be construed to terminate, waive, modify, or reduce the trust responsibility of the United States to the tribe(s) or individual Indians. The Secretary shall act in good faith in upholding such trust responsibility.\n\n(2) Good faith.—To the extent that health programs are included in this Contract, and within available funds, the Secretary shall act in good faith in cooperating with the Contractor to achieve the goals set forth in the Indian Health Care Improvement Act (25 U.S.C. 1601 et seq.).\n\n(3) Programs retained.—As specified in the annual funding agreement, the United States hereby retains the programs, services, functions, and activities with respect to the tribe(s) that are not specifically assumed by the Contractor in the annual funding agreement under subsection (f)(2).\n\n(e) Other Provisions.—\n\n(1) Designated officials.—Not later than the effective date of this Contract, the United States shall provide to the Contractor, and the Contractor shall provide to the United States, a written designation of a senior official to serve as a representative for notices, proposed amendments to the Contract, and other purposes for this Contract.\n\n(2) Contract modifications or amendment.—\n\n(A) In general.—Except as provided in subparagraph (B), no modification to this Contract shall take effect unless such modification is made in the form of a written amendment to the Contract, and the Contractor and the Secretary provide written consent for the modification.\n\n(B) Exception.—The addition of supplemental funds for programs, functions, and activities (or portions thereof) already included in the annual funding agreement under subsection (f)(2), and the reduction of funds pursuant to section 106(b)(2), shall not be subject to subparagraph (A).\n\n(3) Officials not to benefit.—No Member of Congress, or resident commissioner, shall be admitted to any share or part of any contract executed pursuant to this Contract, or to any benefit that may arise from such contract. This paragraph may not be construed to apply to any contract with a third party entered into under this Contract if such contract is made with a corporation for the general benefit of the corporation.\n\n(4) Covenant against contingent fees.—The parties warrant that no person or selling agency has been employed or retained to solicit or secure any contract executed pursuant to this Contract upon an agreement or understanding for a commission, percentage, brokerage, or contingent fee, excepting bona fide employees or bona fide established commercial or selling agencies maintained by the Contractor for the purpose of securing business.\n\n(f) Attachments.—\n\n(1) Approval of contract.—Unless previously furnished to the Secretary, the resolution of the ____________ Indian tribe(s) authorizing the contracting of the programs, services, functions, and activities identified in this Contract is attached to this Contract as attachment 1.\n\n(2) Annual funding agreement.—\n\n(A) In general.—The annual funding agreement under this Contract shall only contain—\n\n(i) terms that identify the programs, services, functions, and activities to be performed or administered, the general budget category assigned, the funds to be provided, and the time and method of payment; and\n\n(ii) subject to subsections (a) and (b) of section 102 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 5321), such other provisions, including a brief description of the programs, services, functions, and activities to be performed (including those supported by financial resources other than those provided by the Secretary), to which the parties agree.\n\n(B) Incorporation by reference.—The annual funding agreement is hereby incorporated in its entirety in this Contract and attached to this Contract as attachment 2."
+   },
+   "heading": "AGREEMENT BETWEEN THE SECRETARY AND THE ____________ TRIBAL GOVERNMENT",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(a)",
+   "label": "1(a)",
+   "at": {
+    "start": 84,
+    "end": 1355,
+    "quote": "(a) Authority and Purpose.—\n\n(1) Authority.—This agreement, denoted a Self-Determination Contract (referred to in this agreement as the 'Contract'), is entered into by the Secretary of the Interior or the Secretary of Health and Human Services (referred to in this agreement as the 'Secretary'), for and on behalf of the United States pursuant to title I of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) and by the authority of the ____________ tribal government or tribal organization (referred to in this agreement as the 'Contractor'). The provisions of title I of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) are incorporated in this agreement.\n\n(2) Purpose.—Each provision of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) and each provision of this Contract shall be liberally construed for the benefit of the Contractor to transfer the funding and the following related functions, services, activities, and programs (or portions thereof), that are otherwise contractable under section 102(a) of such Act, including all related administrative functions, from the Federal Government to the Contractor: (List functions, services, activities, and programs)."
+   },
+   "heading": "Authority and Purpose",
+   "parent": "cSection_1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(a)(1)",
+   "label": "1(a)(1)",
+   "at": {
+    "start": 113,
+    "end": 807,
+    "quote": "(1) Authority.—This agreement, denoted a Self-Determination Contract (referred to in this agreement as the 'Contract'), is entered into by the Secretary of the Interior or the Secretary of Health and Human Services (referred to in this agreement as the 'Secretary'), for and on behalf of the United States pursuant to title I of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) and by the authority of the ____________ tribal government or tribal organization (referred to in this agreement as the 'Contractor'). The provisions of title I of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) are incorporated in this agreement."
+   },
+   "heading": "Authority",
+   "parent": "c1(a)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(a)(2)",
+   "label": "1(a)(2)",
+   "at": {
+    "start": 809,
+    "end": 1355,
+    "quote": "(2) Purpose.—Each provision of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) and each provision of this Contract shall be liberally construed for the benefit of the Contractor to transfer the funding and the following related functions, services, activities, and programs (or portions thereof), that are otherwise contractable under section 102(a) of such Act, including all related administrative functions, from the Federal Government to the Contractor: (List functions, services, activities, and programs)."
+   },
+   "heading": "Purpose",
+   "parent": "c1(a)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)",
+   "label": "1(b)",
+   "at": {
+    "start": 1357,
+    "end": 14118,
+    "quote": "(b) Terms, Provisions, and Conditions.—\n\n(1) Term.—Pursuant to section 105(c)(1) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(1)), the term of this contract shall be ____ years. Pursuant to section 105(d)(1) of such Act (25 U.S.C. 450j(d)) , upon the election by the Contractor, the period of this Contract shall be determined on the basis of a calendar year, unless the Secretary and the Contractor agree on a different period in the annual funding agreement incorporated by reference in subsection (f)(2).\n\n(2) Effective date.—This Contract shall become effective upon the date of the approval and execution by the Contractor and the Secretary, unless the Contractor and the Secretary agree on an effective date other than the date specified in this paragraph.\n\n(3) Program standard.—The Contractor agrees to administer the program, services, functions and activities (or portions thereof) listed in subsection (a)(2) of the Contract in conformity with the following standards: (list standards).\n\n(4) Funding amount.—Subject to the availability of appropriations, the Secretary shall make available to the Contractor the total amount specified in the annual funding agreement incorporated by reference in subsection (f)(2). Such amount shall not be less than the applicable amount determined pursuant to section 106(a) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j–1).\n\n(5) Limitation of costs.—The Contractor shall not be obligated to continue performance that requires an expenditure of funds in excess of the amount of funds awarded under this Contract. If, at any time, the Contractor has reason to believe that the total amount required for performance of this Contract or a specific activity conducted under this Contract would be greater than the amount of funds awarded under this Contract, the Contractor shall provide reasonable notice to the appropriate Secretary. If the appropriate Secretary does not take such action as may be necessary to increase the amount of funds awarded under this Contract, the Contractor may suspend performance of the Contract until such time as additional funds are awarded.\n\n(6) Payment.—\n\n(A) In general.—Payments to the Contractor under this Contract shall—\n\n(i) be made as expeditiously as practicable; and\n\n(ii) include financial arrangements to cover funding during periods covered by joint resolutions adopted by Congress making continuing appropriations, to the extent permitted by such resolutions.\n\n(B) Quarterly, semiannual, lump-sum, and other methods of payment.—\n\n(i) In general.—Pursuant to section 108(b) of the Indian Self-Determination and Education Assistance Act, and notwithstanding any other provision of law, for each fiscal year covered by this Contract, the Secretary shall make available to the Contractor the funds specified for the fiscal year under the annual funding agreement incorporated by reference pursuant to subsection (f)(2) by paying to the Contractor, on a quarterly basis, one-quarter of the total amount provided for in the annual funding agreement for that fiscal year, in a lump-sum payment or as semiannual payments, or any other method of payment authorized by law, in accordance with such method as may be requested by the Contractor and specified in the annual funding agreement.\n\n(ii) Method of quarterly payment.—If quarterly payments are specified in the annual funding agreement incorporated by reference pursuant to subsection (f)(2), each quarterly payment made pursuant to clause (i) shall be made on the first day of each quarter of the fiscal year, except that in any case in which the Contract year coincides with the Federal fiscal year, payment for the first quarter shall be made not later than the date that is 10 calendar days after the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract.\n\n(iii) Applicability.—Chapter 39 of title 31, United States Code, shall apply to the payment of funds due under this Contract and the annual funding agreement referred to in clause (i).\n\n(7) Records and monitoring.—\n\n(A) In general.—Except for previously provided copies of tribal records that the Secretary demonstrates are clearly required to be maintained as part of the recordkeeping system of the Department of the Interior or the Department of Health and Human Services (or both), records of the Contractor shall not be considered Federal records for purposes of chapter 5 of title 5, United States Code.\n\n(B) Recordkeeping system.—The Contractor shall maintain a recordkeeping system and, upon reasonable advance request, provide reasonable access to such records to the Secretary.\n\n(C) Responsibilities of contractor.—The Contractor shall be responsible for managing the day-to-day operations conducted under this Contract and for monitoring activities conducted under this Contract to ensure compliance with the Contract and applicable Federal requirements. With respect to the monitoring activities of the Secretary, the routine monitoring visits shall be limited to not more than two performance monitoring visits for this Contract by the head of each operating division, departmental bureau, or departmental agency, or duly authorized representative of such head unless—\n\n(i) the Contractor agrees to one or more additional visits; or\n\n(ii) the appropriate official determines that there is reasonable cause to believe that grounds for reassumption of the Contract, suspension of Contract payments, or other serious Contract performance deficiency may exist.\n\nNo additional visit referred to in clause (ii) shall be made until such time as reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor.\n\n(8) Property.—\n\n(A) In general.—As provided in section 105(f) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(f)), at the request of the Contractor, the Secretary may make available, or transfer to the Contractor, all reasonably divisible real property, facilities, equipment, and personal property that the Secretary has used to provide or administer the programs, services, functions, and activities covered by this Contract. A mutually agreed upon list specifying the property, facilities, and equipment so furnished shall also be prepared by the Secretary, with the concurrence of the Contractor, and periodically revised by the Secretary, with the concurrence of the Contractor.\n\n(B) Records.—The Contractor shall maintain a record of all property referred to in subparagraph (A) or other property acquired by the Contractor under section 105(f)(2)(A) of such Act for purposes of replacement.\n\n(C) Joint use agreements.—Upon the request of the Contractor, the Secretary and the Contractor shall enter into a separate joint use agreement to address the shared use by the parties of real or personal property that is not reasonably divisible.\n\n(D) Acquisition of property.—The Contractor is granted the authority to acquire such excess property as the Contractor may determine to be appropriate in the judgment of the Contractor to support the programs, services, functions, and activities operated pursuant to this Contract.\n\n(E) Confiscated or excess property.—The Secretary shall assist the Contractor in obtaining such confiscated or excess property as may become available to tribes, tribal organizations, or local governments.\n\n(F) Screener identification card.—A screener identification card (General Services Administration form numbered 2946) shall be issued to the Contractor not later than the effective date of this Contract. The designated official shall, upon request, assist the Contractor in securing the use of the card.\n\n(G) Capital equipment.—The Contractor shall determine the capital equipment, leases, rentals, property, or services the Contractor requires to perform the obligations of the Contractor under this subsection, and shall acquire and maintain records of such capital equipment, property rentals, leases, property, or services through applicable procurement procedures of the Contractor.\n\n(9) Availability of funds.—Notwithstanding any other provision of law, any funds provided under this Contract—\n\n(A) shall remain available until expended; and\n\n(B) with respect to such funds, no further—\n\n(i) approval by the Secretary, or\n\n(ii) justifying documentation from the Contractor, shall be required prior to the expenditure of such funds.\n\n(10) Transportation.—Beginning on the effective date of this Contract, the Secretary shall authorize the Contractor to obtain interagency motor pool vehicles and related services for performance of any activities carried out under this Contract.\n\n(11) Federal program guidelines, manuals, or policy directives.—Except as specifically provided in the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) the Contractor is not required to abide by program guidelines, manuals, or policy directives of the Secretary, unless otherwise agreed to by the Contractor and the Secretary, or otherwise required by law.\n\n(12) Disputes.—\n\n(A) Third-party mediation defined.—For the purposes of this Contract, the term 'third-party mediation' means a form of mediation whereby the Secretary and the Contractor nominate a third party who is not employed by or significantly involved with the Secretary of the Interior, the Secretary of Health and Human Services, or the Contractor, to serve as a third-party mediator to mediate disputes under this Contract.\n\n(B) Alternative procedures.—In addition to, or as an alternative to, remedies and procedures prescribed by section 110 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450m–1), the parties to this Contract may jointly—\n\n(i) submit disputes under this Contract to third-party mediation;\n\n(ii) submit the dispute to the adjudicatory body of the Contractor, including the tribal court of the Contractor;\n\n(iii) submit the dispute to mediation processes provided for under the laws, policies, or procedures of the Contractor; or\n\n(iv) use the administrative dispute resolution processes authorized in subchapter IV of chapter 5 of title 5, United States Code.\n\n(C) Effect of decisions.—The Secretary shall be bound by decisions made pursuant to the processes set forth in subparagraph (B), except that the Secretary shall not be bound by any decision that significantly conflicts with the interests of Indians or the United States.\n\n(13) Administrative procedures of contractor.—Pursuant to the Indian Civil Rights Act of 1968 (25 U.S.C. 1301 et seq.), the laws, policies, and procedures of the Contractor shall provide for administrative due process (or the equivalent of administrative due process) with respect to programs, services, functions, and activities that are provided by the Contractor pursuant to this Contract.\n\n(14) Successor annual funding agreement.—\n\n(A) In general.—Negotiations for a successor annual funding agreement, provided for in subsection (f)(2), shall begin not later than 120 days prior to the conclusion of the preceding annual funding agreement. Except as provided in section 105(c)(2) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(2)) the funding for each such successor annual funding agreement shall only be reduced pursuant to section 106(b) of such Act (25 U.S.C. 450j–1(b)).\n\n(B) Information.—The Secretary shall prepare and supply relevant information, and promptly comply with any request by the Contractor for information that the Contractor reasonably needs to determine the amount of funds that may be available for a successor annual funding agreement, as provided for in subsection (f)(2) of this Contract.\n\n(15) Contract requirements; approval by secretary.—\n\n(A) In general.—Except as provided in subparagraph (B), for the term of the Contract, section 2103 of the Revised Statutes (25 U.S.C. 81), section 16 of the Act of June 18, 1934 (48 Stat. 987, chapter 576; 25 U.S.C. 476), and the Act of July 3, 1952 (25 U.S.C. 82a), shall not apply to any contract entered into in connection with this Contract.\n\n(B) Requirements.—Each Contract entered into by the Contractor with a third party in connection with performing the obligations of the Contractor under this Contract shall—\n\n(i) be in writing;\n\n(ii) identify the interested parties, the authorities of such parties, and purposes of the Contract;\n\n(iii) state the work to be performed under the Contract; and\n\n(iv) state the process for making any claim, the payments to be made, and the terms of the Contract, which shall be fixed."
+   },
+   "heading": "Terms, Provisions, and Conditions",
+   "parent": "cSection_1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(1)",
+   "label": "1(b)(1)",
+   "at": {
+    "start": 1398,
+    "end": 1900,
+    "quote": "(1) Term.—Pursuant to section 105(c)(1) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(1)), the term of this contract shall be ____ years. Pursuant to section 105(d)(1) of such Act (25 U.S.C. 450j(d)) , upon the election by the Contractor, the period of this Contract shall be determined on the basis of a calendar year, unless the Secretary and the Contractor agree on a different period in the annual funding agreement incorporated by reference in subsection (f)(2)."
+   },
+   "heading": "Term",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(2)",
+   "label": "1(b)(2)",
+   "at": {
+    "start": 1902,
+    "end": 2155,
+    "quote": "(2) Effective date.—This Contract shall become effective upon the date of the approval and execution by the Contractor and the Secretary, unless the Contractor and the Secretary agree on an effective date other than the date specified in this paragraph."
+   },
+   "heading": "Effective date",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(3)",
+   "label": "1(b)(3)",
+   "at": {
+    "start": 2157,
+    "end": 2390,
+    "quote": "(3) Program standard.—The Contractor agrees to administer the program, services, functions and activities (or portions thereof) listed in subsection (a)(2) of the Contract in conformity with the following standards: (list standards)."
+   },
+   "heading": "Program standard",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(4)",
+   "label": "1(b)(4)",
+   "at": {
+    "start": 2392,
+    "end": 2795,
+    "quote": "(4) Funding amount.—Subject to the availability of appropriations, the Secretary shall make available to the Contractor the total amount specified in the annual funding agreement incorporated by reference in subsection (f)(2). Such amount shall not be less than the applicable amount determined pursuant to section 106(a) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j–1)."
+   },
+   "heading": "Funding amount",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(5)",
+   "label": "1(b)(5)",
+   "at": {
+    "start": 2797,
+    "end": 3542,
+    "quote": "(5) Limitation of costs.—The Contractor shall not be obligated to continue performance that requires an expenditure of funds in excess of the amount of funds awarded under this Contract. If, at any time, the Contractor has reason to believe that the total amount required for performance of this Contract or a specific activity conducted under this Contract would be greater than the amount of funds awarded under this Contract, the Contractor shall provide reasonable notice to the appropriate Secretary. If the appropriate Secretary does not take such action as may be necessary to increase the amount of funds awarded under this Contract, the Contractor may suspend performance of the Contract until such time as additional funds are awarded."
+   },
+   "heading": "Limitation of costs",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)",
+   "label": "1(b)(6)",
+   "at": {
+    "start": 3544,
+    "end": 5533,
+    "quote": "(6) Payment.—\n\n(A) In general.—Payments to the Contractor under this Contract shall—\n\n(i) be made as expeditiously as practicable; and\n\n(ii) include financial arrangements to cover funding during periods covered by joint resolutions adopted by Congress making continuing appropriations, to the extent permitted by such resolutions.\n\n(B) Quarterly, semiannual, lump-sum, and other methods of payment.—\n\n(i) In general.—Pursuant to section 108(b) of the Indian Self-Determination and Education Assistance Act, and notwithstanding any other provision of law, for each fiscal year covered by this Contract, the Secretary shall make available to the Contractor the funds specified for the fiscal year under the annual funding agreement incorporated by reference pursuant to subsection (f)(2) by paying to the Contractor, on a quarterly basis, one-quarter of the total amount provided for in the annual funding agreement for that fiscal year, in a lump-sum payment or as semiannual payments, or any other method of payment authorized by law, in accordance with such method as may be requested by the Contractor and specified in the annual funding agreement.\n\n(ii) Method of quarterly payment.—If quarterly payments are specified in the annual funding agreement incorporated by reference pursuant to subsection (f)(2), each quarterly payment made pursuant to clause (i) shall be made on the first day of each quarter of the fiscal year, except that in any case in which the Contract year coincides with the Federal fiscal year, payment for the first quarter shall be made not later than the date that is 10 calendar days after the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract.\n\n(iii) Applicability.—Chapter 39 of title 31, United States Code, shall apply to the payment of funds due under this Contract and the annual funding agreement referred to in clause (i)."
+   },
+   "heading": "Payment",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(A)",
+   "label": "1(b)(6)(A)",
+   "at": {
+    "start": 3559,
+    "end": 3875,
+    "quote": "(A) In general.—Payments to the Contractor under this Contract shall—\n\n(i) be made as expeditiously as practicable; and\n\n(ii) include financial arrangements to cover funding during periods covered by joint resolutions adopted by Congress making continuing appropriations, to the extent permitted by such resolutions."
+   },
+   "heading": "In general",
+   "parent": "c1(b)(6)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(A)(i)",
+   "label": "1(b)(6)(A)(i)",
+   "at": {
+    "start": 3630,
+    "end": 3678,
+    "quote": "(i) be made as expeditiously as practicable; and"
+   },
+   "parent": "c1(b)(6)(A)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(A)(ii)",
+   "label": "1(b)(6)(A)(ii)",
+   "at": {
+    "start": 3680,
+    "end": 3875,
+    "quote": "(ii) include financial arrangements to cover funding during periods covered by joint resolutions adopted by Congress making continuing appropriations, to the extent permitted by such resolutions."
+   },
+   "parent": "c1(b)(6)(A)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(B)",
+   "label": "1(b)(6)(B)",
+   "at": {
+    "start": 3877,
+    "end": 5533,
+    "quote": "(B) Quarterly, semiannual, lump-sum, and other methods of payment.—\n\n(i) In general.—Pursuant to section 108(b) of the Indian Self-Determination and Education Assistance Act, and notwithstanding any other provision of law, for each fiscal year covered by this Contract, the Secretary shall make available to the Contractor the funds specified for the fiscal year under the annual funding agreement incorporated by reference pursuant to subsection (f)(2) by paying to the Contractor, on a quarterly basis, one-quarter of the total amount provided for in the annual funding agreement for that fiscal year, in a lump-sum payment or as semiannual payments, or any other method of payment authorized by law, in accordance with such method as may be requested by the Contractor and specified in the annual funding agreement.\n\n(ii) Method of quarterly payment.—If quarterly payments are specified in the annual funding agreement incorporated by reference pursuant to subsection (f)(2), each quarterly payment made pursuant to clause (i) shall be made on the first day of each quarter of the fiscal year, except that in any case in which the Contract year coincides with the Federal fiscal year, payment for the first quarter shall be made not later than the date that is 10 calendar days after the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract.\n\n(iii) Applicability.—Chapter 39 of title 31, United States Code, shall apply to the payment of funds due under this Contract and the annual funding agreement referred to in clause (i)."
+   },
+   "heading": "Quarterly, semiannual, lump-sum, and other methods of payment",
+   "parent": "c1(b)(6)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(B)(i)",
+   "label": "1(b)(6)(B)(i)",
+   "at": {
+    "start": 3946,
+    "end": 4695,
+    "quote": "(i) In general.—Pursuant to section 108(b) of the Indian Self-Determination and Education Assistance Act, and notwithstanding any other provision of law, for each fiscal year covered by this Contract, the Secretary shall make available to the Contractor the funds specified for the fiscal year under the annual funding agreement incorporated by reference pursuant to subsection (f)(2) by paying to the Contractor, on a quarterly basis, one-quarter of the total amount provided for in the annual funding agreement for that fiscal year, in a lump-sum payment or as semiannual payments, or any other method of payment authorized by law, in accordance with such method as may be requested by the Contractor and specified in the annual funding agreement."
+   },
+   "heading": "In general",
+   "parent": "c1(b)(6)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(B)(ii)",
+   "label": "1(b)(6)(B)(ii)",
+   "at": {
+    "start": 4697,
+    "end": 5347,
+    "quote": "(ii) Method of quarterly payment.—If quarterly payments are specified in the annual funding agreement incorporated by reference pursuant to subsection (f)(2), each quarterly payment made pursuant to clause (i) shall be made on the first day of each quarter of the fiscal year, except that in any case in which the Contract year coincides with the Federal fiscal year, payment for the first quarter shall be made not later than the date that is 10 calendar days after the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract."
+   },
+   "heading": "Method of quarterly payment",
+   "parent": "c1(b)(6)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(6)(B)(iii)",
+   "label": "1(b)(6)(B)(iii)",
+   "at": {
+    "start": 5349,
+    "end": 5533,
+    "quote": "(iii) Applicability.—Chapter 39 of title 31, United States Code, shall apply to the payment of funds due under this Contract and the annual funding agreement referred to in clause (i)."
+   },
+   "heading": "Applicability",
+   "parent": "c1(b)(6)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(7)",
+   "label": "1(b)(7)",
+   "at": {
+    "start": 5535,
+    "end": 7251,
+    "quote": "(7) Records and monitoring.—\n\n(A) In general.—Except for previously provided copies of tribal records that the Secretary demonstrates are clearly required to be maintained as part of the recordkeeping system of the Department of the Interior or the Department of Health and Human Services (or both), records of the Contractor shall not be considered Federal records for purposes of chapter 5 of title 5, United States Code.\n\n(B) Recordkeeping system.—The Contractor shall maintain a recordkeeping system and, upon reasonable advance request, provide reasonable access to such records to the Secretary.\n\n(C) Responsibilities of contractor.—The Contractor shall be responsible for managing the day-to-day operations conducted under this Contract and for monitoring activities conducted under this Contract to ensure compliance with the Contract and applicable Federal requirements. With respect to the monitoring activities of the Secretary, the routine monitoring visits shall be limited to not more than two performance monitoring visits for this Contract by the head of each operating division, departmental bureau, or departmental agency, or duly authorized representative of such head unless—\n\n(i) the Contractor agrees to one or more additional visits; or\n\n(ii) the appropriate official determines that there is reasonable cause to believe that grounds for reassumption of the Contract, suspension of Contract payments, or other serious Contract performance deficiency may exist.\n\nNo additional visit referred to in clause (ii) shall be made until such time as reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor."
+   },
+   "heading": "Records and monitoring",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(7)(A)",
+   "label": "1(b)(7)(A)",
+   "at": {
+    "start": 5565,
+    "end": 5958,
+    "quote": "(A) In general.—Except for previously provided copies of tribal records that the Secretary demonstrates are clearly required to be maintained as part of the recordkeeping system of the Department of the Interior or the Department of Health and Human Services (or both), records of the Contractor shall not be considered Federal records for purposes of chapter 5 of title 5, United States Code."
+   },
+   "heading": "In general",
+   "parent": "c1(b)(7)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(7)(B)",
+   "label": "1(b)(7)(B)",
+   "at": {
+    "start": 5960,
+    "end": 6136,
+    "quote": "(B) Recordkeeping system.—The Contractor shall maintain a recordkeeping system and, upon reasonable advance request, provide reasonable access to such records to the Secretary."
+   },
+   "heading": "Recordkeeping system",
+   "parent": "c1(b)(7)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(7)(C)",
+   "label": "1(b)(7)(C)",
+   "at": {
+    "start": 6138,
+    "end": 7251,
+    "quote": "(C) Responsibilities of contractor.—The Contractor shall be responsible for managing the day-to-day operations conducted under this Contract and for monitoring activities conducted under this Contract to ensure compliance with the Contract and applicable Federal requirements. With respect to the monitoring activities of the Secretary, the routine monitoring visits shall be limited to not more than two performance monitoring visits for this Contract by the head of each operating division, departmental bureau, or departmental agency, or duly authorized representative of such head unless—\n\n(i) the Contractor agrees to one or more additional visits; or\n\n(ii) the appropriate official determines that there is reasonable cause to believe that grounds for reassumption of the Contract, suspension of Contract payments, or other serious Contract performance deficiency may exist.\n\nNo additional visit referred to in clause (ii) shall be made until such time as reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor."
+   },
+   "heading": "Responsibilities of contractor",
+   "parent": "c1(b)(7)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(7)(C)(i)",
+   "label": "1(b)(7)(C)(i)",
+   "at": {
+    "start": 6732,
+    "end": 6794,
+    "quote": "(i) the Contractor agrees to one or more additional visits; or"
+   },
+   "parent": "c1(b)(7)(C)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(7)(C)(ii)",
+   "label": "1(b)(7)(C)(ii)",
+   "at": {
+    "start": 6796,
+    "end": 7251,
+    "quote": "(ii) the appropriate official determines that there is reasonable cause to believe that grounds for reassumption of the Contract, suspension of Contract payments, or other serious Contract performance deficiency may exist.\n\nNo additional visit referred to in clause (ii) shall be made until such time as reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor."
+   },
+   "parent": "c1(b)(7)(C)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)",
+   "label": "1(b)(8)",
+   "at": {
+    "start": 7253,
+    "end": 9607,
+    "quote": "(8) Property.—\n\n(A) In general.—As provided in section 105(f) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(f)), at the request of the Contractor, the Secretary may make available, or transfer to the Contractor, all reasonably divisible real property, facilities, equipment, and personal property that the Secretary has used to provide or administer the programs, services, functions, and activities covered by this Contract. A mutually agreed upon list specifying the property, facilities, and equipment so furnished shall also be prepared by the Secretary, with the concurrence of the Contractor, and periodically revised by the Secretary, with the concurrence of the Contractor.\n\n(B) Records.—The Contractor shall maintain a record of all property referred to in subparagraph (A) or other property acquired by the Contractor under section 105(f)(2)(A) of such Act for purposes of replacement.\n\n(C) Joint use agreements.—Upon the request of the Contractor, the Secretary and the Contractor shall enter into a separate joint use agreement to address the shared use by the parties of real or personal property that is not reasonably divisible.\n\n(D) Acquisition of property.—The Contractor is granted the authority to acquire such excess property as the Contractor may determine to be appropriate in the judgment of the Contractor to support the programs, services, functions, and activities operated pursuant to this Contract.\n\n(E) Confiscated or excess property.—The Secretary shall assist the Contractor in obtaining such confiscated or excess property as may become available to tribes, tribal organizations, or local governments.\n\n(F) Screener identification card.—A screener identification card (General Services Administration form numbered 2946) shall be issued to the Contractor not later than the effective date of this Contract. The designated official shall, upon request, assist the Contractor in securing the use of the card.\n\n(G) Capital equipment.—The Contractor shall determine the capital equipment, leases, rentals, property, or services the Contractor requires to perform the obligations of the Contractor under this subsection, and shall acquire and maintain records of such capital equipment, property rentals, leases, property, or services through applicable procurement procedures of the Contractor."
+   },
+   "heading": "Property",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(A)",
+   "label": "1(b)(8)(A)",
+   "at": {
+    "start": 7269,
+    "end": 7966,
+    "quote": "(A) In general.—As provided in section 105(f) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(f)), at the request of the Contractor, the Secretary may make available, or transfer to the Contractor, all reasonably divisible real property, facilities, equipment, and personal property that the Secretary has used to provide or administer the programs, services, functions, and activities covered by this Contract. A mutually agreed upon list specifying the property, facilities, and equipment so furnished shall also be prepared by the Secretary, with the concurrence of the Contractor, and periodically revised by the Secretary, with the concurrence of the Contractor."
+   },
+   "heading": "In general",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(B)",
+   "label": "1(b)(8)(B)",
+   "at": {
+    "start": 7968,
+    "end": 8180,
+    "quote": "(B) Records.—The Contractor shall maintain a record of all property referred to in subparagraph (A) or other property acquired by the Contractor under section 105(f)(2)(A) of such Act for purposes of replacement."
+   },
+   "heading": "Records",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(C)",
+   "label": "1(b)(8)(C)",
+   "at": {
+    "start": 8182,
+    "end": 8428,
+    "quote": "(C) Joint use agreements.—Upon the request of the Contractor, the Secretary and the Contractor shall enter into a separate joint use agreement to address the shared use by the parties of real or personal property that is not reasonably divisible."
+   },
+   "heading": "Joint use agreements",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(D)",
+   "label": "1(b)(8)(D)",
+   "at": {
+    "start": 8430,
+    "end": 8711,
+    "quote": "(D) Acquisition of property.—The Contractor is granted the authority to acquire such excess property as the Contractor may determine to be appropriate in the judgment of the Contractor to support the programs, services, functions, and activities operated pursuant to this Contract."
+   },
+   "heading": "Acquisition of property",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(E)",
+   "label": "1(b)(8)(E)",
+   "at": {
+    "start": 8713,
+    "end": 8918,
+    "quote": "(E) Confiscated or excess property.—The Secretary shall assist the Contractor in obtaining such confiscated or excess property as may become available to tribes, tribal organizations, or local governments."
+   },
+   "heading": "Confiscated or excess property",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(F)",
+   "label": "1(b)(8)(F)",
+   "at": {
+    "start": 8920,
+    "end": 9223,
+    "quote": "(F) Screener identification card.—A screener identification card (General Services Administration form numbered 2946) shall be issued to the Contractor not later than the effective date of this Contract. The designated official shall, upon request, assist the Contractor in securing the use of the card."
+   },
+   "heading": "Screener identification card",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(8)(G)",
+   "label": "1(b)(8)(G)",
+   "at": {
+    "start": 9225,
+    "end": 9607,
+    "quote": "(G) Capital equipment.—The Contractor shall determine the capital equipment, leases, rentals, property, or services the Contractor requires to perform the obligations of the Contractor under this subsection, and shall acquire and maintain records of such capital equipment, property rentals, leases, property, or services through applicable procurement procedures of the Contractor."
+   },
+   "heading": "Capital equipment",
+   "parent": "c1(b)(8)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(9)",
+   "label": "1(b)(9)",
+   "at": {
+    "start": 9609,
+    "end": 9957,
+    "quote": "(9) Availability of funds.—Notwithstanding any other provision of law, any funds provided under this Contract—\n\n(A) shall remain available until expended; and\n\n(B) with respect to such funds, no further—\n\n(i) approval by the Secretary, or\n\n(ii) justifying documentation from the Contractor, shall be required prior to the expenditure of such funds."
+   },
+   "heading": "Availability of funds",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(9)(A)",
+   "label": "1(b)(9)(A)",
+   "at": {
+    "start": 9721,
+    "end": 9767,
+    "quote": "(A) shall remain available until expended; and"
+   },
+   "parent": "c1(b)(9)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(9)(B)",
+   "label": "1(b)(9)(B)",
+   "at": {
+    "start": 9769,
+    "end": 9957,
+    "quote": "(B) with respect to such funds, no further—\n\n(i) approval by the Secretary, or\n\n(ii) justifying documentation from the Contractor, shall be required prior to the expenditure of such funds."
+   },
+   "parent": "c1(b)(9)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(9)(B)(i)",
+   "label": "1(b)(9)(B)(i)",
+   "at": {
+    "start": 9814,
+    "end": 9847,
+    "quote": "(i) approval by the Secretary, or"
+   },
+   "parent": "c1(b)(9)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(9)(B)(ii)",
+   "label": "1(b)(9)(B)(ii)",
+   "at": {
+    "start": 9849,
+    "end": 9957,
+    "quote": "(ii) justifying documentation from the Contractor, shall be required prior to the expenditure of such funds."
+   },
+   "parent": "c1(b)(9)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(10)",
+   "label": "1(b)(10)",
+   "at": {
+    "start": 9959,
+    "end": 10204,
+    "quote": "(10) Transportation.—Beginning on the effective date of this Contract, the Secretary shall authorize the Contractor to obtain interagency motor pool vehicles and related services for performance of any activities carried out under this Contract."
+   },
+   "heading": "Transportation",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(11)",
+   "label": "1(b)(11)",
+   "at": {
+    "start": 10206,
+    "end": 10592,
+    "quote": "(11) Federal program guidelines, manuals, or policy directives.—Except as specifically provided in the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.) the Contractor is not required to abide by program guidelines, manuals, or policy directives of the Secretary, unless otherwise agreed to by the Contractor and the Secretary, or otherwise required by law."
+   },
+   "heading": "Federal program guidelines, manuals, or policy directives",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)",
+   "label": "1(b)(12)",
+   "at": {
+    "start": 10594,
+    "end": 11980,
+    "quote": "(12) Disputes.—\n\n(A) Third-party mediation defined.—For the purposes of this Contract, the term 'third-party mediation' means a form of mediation whereby the Secretary and the Contractor nominate a third party who is not employed by or significantly involved with the Secretary of the Interior, the Secretary of Health and Human Services, or the Contractor, to serve as a third-party mediator to mediate disputes under this Contract.\n\n(B) Alternative procedures.—In addition to, or as an alternative to, remedies and procedures prescribed by section 110 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450m–1), the parties to this Contract may jointly—\n\n(i) submit disputes under this Contract to third-party mediation;\n\n(ii) submit the dispute to the adjudicatory body of the Contractor, including the tribal court of the Contractor;\n\n(iii) submit the dispute to mediation processes provided for under the laws, policies, or procedures of the Contractor; or\n\n(iv) use the administrative dispute resolution processes authorized in subchapter IV of chapter 5 of title 5, United States Code.\n\n(C) Effect of decisions.—The Secretary shall be bound by decisions made pursuant to the processes set forth in subparagraph (B), except that the Secretary shall not be bound by any decision that significantly conflicts with the interests of Indians or the United States."
+   },
+   "heading": "Disputes",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(A)",
+   "label": "1(b)(12)(A)",
+   "at": {
+    "start": 10611,
+    "end": 11027,
+    "quote": "(A) Third-party mediation defined.—For the purposes of this Contract, the term 'third-party mediation' means a form of mediation whereby the Secretary and the Contractor nominate a third party who is not employed by or significantly involved with the Secretary of the Interior, the Secretary of Health and Human Services, or the Contractor, to serve as a third-party mediator to mediate disputes under this Contract."
+   },
+   "heading": "Third-party mediation defined",
+   "parent": "c1(b)(12)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(B)",
+   "label": "1(b)(12)(B)",
+   "at": {
+    "start": 11029,
+    "end": 11708,
+    "quote": "(B) Alternative procedures.—In addition to, or as an alternative to, remedies and procedures prescribed by section 110 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450m–1), the parties to this Contract may jointly—\n\n(i) submit disputes under this Contract to third-party mediation;\n\n(ii) submit the dispute to the adjudicatory body of the Contractor, including the tribal court of the Contractor;\n\n(iii) submit the dispute to mediation processes provided for under the laws, policies, or procedures of the Contractor; or\n\n(iv) use the administrative dispute resolution processes authorized in subchapter IV of chapter 5 of title 5, United States Code."
+   },
+   "heading": "Alternative procedures",
+   "parent": "c1(b)(12)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(B)(i)",
+   "label": "1(b)(12)(B)(i)",
+   "at": {
+    "start": 11273,
+    "end": 11338,
+    "quote": "(i) submit disputes under this Contract to third-party mediation;"
+   },
+   "parent": "c1(b)(12)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(B)(ii)",
+   "label": "1(b)(12)(B)(ii)",
+   "at": {
+    "start": 11340,
+    "end": 11453,
+    "quote": "(ii) submit the dispute to the adjudicatory body of the Contractor, including the tribal court of the Contractor;"
+   },
+   "parent": "c1(b)(12)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(B)(iii)",
+   "label": "1(b)(12)(B)(iii)",
+   "at": {
+    "start": 11455,
+    "end": 11577,
+    "quote": "(iii) submit the dispute to mediation processes provided for under the laws, policies, or procedures of the Contractor; or"
+   },
+   "parent": "c1(b)(12)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(B)(iv)",
+   "label": "1(b)(12)(B)(iv)",
+   "at": {
+    "start": 11579,
+    "end": 11708,
+    "quote": "(iv) use the administrative dispute resolution processes authorized in subchapter IV of chapter 5 of title 5, United States Code."
+   },
+   "parent": "c1(b)(12)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(12)(C)",
+   "label": "1(b)(12)(C)",
+   "at": {
+    "start": 11710,
+    "end": 11980,
+    "quote": "(C) Effect of decisions.—The Secretary shall be bound by decisions made pursuant to the processes set forth in subparagraph (B), except that the Secretary shall not be bound by any decision that significantly conflicts with the interests of Indians or the United States."
+   },
+   "heading": "Effect of decisions",
+   "parent": "c1(b)(12)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(13)",
+   "label": "1(b)(13)",
+   "at": {
+    "start": 11982,
+    "end": 12374,
+    "quote": "(13) Administrative procedures of contractor.—Pursuant to the Indian Civil Rights Act of 1968 (25 U.S.C. 1301 et seq.), the laws, policies, and procedures of the Contractor shall provide for administrative due process (or the equivalent of administrative due process) with respect to programs, services, functions, and activities that are provided by the Contractor pursuant to this Contract."
+   },
+   "heading": "Administrative procedures of contractor",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(14)",
+   "label": "1(b)(14)",
+   "at": {
+    "start": 12376,
+    "end": 13236,
+    "quote": "(14) Successor annual funding agreement.—\n\n(A) In general.—Negotiations for a successor annual funding agreement, provided for in subsection (f)(2), shall begin not later than 120 days prior to the conclusion of the preceding annual funding agreement. Except as provided in section 105(c)(2) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(2)) the funding for each such successor annual funding agreement shall only be reduced pursuant to section 106(b) of such Act (25 U.S.C. 450j–1(b)).\n\n(B) Information.—The Secretary shall prepare and supply relevant information, and promptly comply with any request by the Contractor for information that the Contractor reasonably needs to determine the amount of funds that may be available for a successor annual funding agreement, as provided for in subsection (f)(2) of this Contract."
+   },
+   "heading": "Successor annual funding agreement",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(14)(A)",
+   "label": "1(b)(14)(A)",
+   "at": {
+    "start": 12419,
+    "end": 12897,
+    "quote": "(A) In general.—Negotiations for a successor annual funding agreement, provided for in subsection (f)(2), shall begin not later than 120 days prior to the conclusion of the preceding annual funding agreement. Except as provided in section 105(c)(2) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(2)) the funding for each such successor annual funding agreement shall only be reduced pursuant to section 106(b) of such Act (25 U.S.C. 450j–1(b))."
+   },
+   "heading": "In general",
+   "parent": "c1(b)(14)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(14)(B)",
+   "label": "1(b)(14)(B)",
+   "at": {
+    "start": 12899,
+    "end": 13236,
+    "quote": "(B) Information.—The Secretary shall prepare and supply relevant information, and promptly comply with any request by the Contractor for information that the Contractor reasonably needs to determine the amount of funds that may be available for a successor annual funding agreement, as provided for in subsection (f)(2) of this Contract."
+   },
+   "heading": "Information",
+   "parent": "c1(b)(14)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)",
+   "label": "1(b)(15)",
+   "at": {
+    "start": 13238,
+    "end": 14118,
+    "quote": "(15) Contract requirements; approval by secretary.—\n\n(A) In general.—Except as provided in subparagraph (B), for the term of the Contract, section 2103 of the Revised Statutes (25 U.S.C. 81), section 16 of the Act of June 18, 1934 (48 Stat. 987, chapter 576; 25 U.S.C. 476), and the Act of July 3, 1952 (25 U.S.C. 82a), shall not apply to any contract entered into in connection with this Contract.\n\n(B) Requirements.—Each Contract entered into by the Contractor with a third party in connection with performing the obligations of the Contractor under this Contract shall—\n\n(i) be in writing;\n\n(ii) identify the interested parties, the authorities of such parties, and purposes of the Contract;\n\n(iii) state the work to be performed under the Contract; and\n\n(iv) state the process for making any claim, the payments to be made, and the terms of the Contract, which shall be fixed."
+   },
+   "heading": "Contract requirements; approval by secretary",
+   "parent": "c1(b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)(A)",
+   "label": "1(b)(15)(A)",
+   "at": {
+    "start": 13291,
+    "end": 13636,
+    "quote": "(A) In general.—Except as provided in subparagraph (B), for the term of the Contract, section 2103 of the Revised Statutes (25 U.S.C. 81), section 16 of the Act of June 18, 1934 (48 Stat. 987, chapter 576; 25 U.S.C. 476), and the Act of July 3, 1952 (25 U.S.C. 82a), shall not apply to any contract entered into in connection with this Contract."
+   },
+   "heading": "In general",
+   "parent": "c1(b)(15)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)(B)",
+   "label": "1(b)(15)(B)",
+   "at": {
+    "start": 13638,
+    "end": 14118,
+    "quote": "(B) Requirements.—Each Contract entered into by the Contractor with a third party in connection with performing the obligations of the Contractor under this Contract shall—\n\n(i) be in writing;\n\n(ii) identify the interested parties, the authorities of such parties, and purposes of the Contract;\n\n(iii) state the work to be performed under the Contract; and\n\n(iv) state the process for making any claim, the payments to be made, and the terms of the Contract, which shall be fixed."
+   },
+   "heading": "Requirements",
+   "parent": "c1(b)(15)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)(B)(i)",
+   "label": "1(b)(15)(B)(i)",
+   "at": {
+    "start": 13812,
+    "end": 13830,
+    "quote": "(i) be in writing;"
+   },
+   "parent": "c1(b)(15)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)(B)(ii)",
+   "label": "1(b)(15)(B)(ii)",
+   "at": {
+    "start": 13832,
+    "end": 13932,
+    "quote": "(ii) identify the interested parties, the authorities of such parties, and purposes of the Contract;"
+   },
+   "parent": "c1(b)(15)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)(B)(iii)",
+   "label": "1(b)(15)(B)(iii)",
+   "at": {
+    "start": 13934,
+    "end": 13994,
+    "quote": "(iii) state the work to be performed under the Contract; and"
+   },
+   "parent": "c1(b)(15)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(b)(15)(B)(iv)",
+   "label": "1(b)(15)(B)(iv)",
+   "at": {
+    "start": 13996,
+    "end": 14118,
+    "quote": "(iv) state the process for making any claim, the payments to be made, and the terms of the Contract, which shall be fixed."
+   },
+   "parent": "c1(b)(15)(B)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)",
+   "label": "1(c)",
+   "at": {
+    "start": 14120,
+    "end": 15935,
+    "quote": "(c) Obligation of the Contractor.—\n\n(1) Contract performance.—Except as provided in subsection (d)(2), the Contractor shall perform the programs, services, functions, and activities as provided in the annual funding agreement under subsection (f)(2) of this Contract.\n\n(2) Amount of funds.—The total amount of funds to be paid under this Contract pursuant to section 106(a) shall be determined in an annual funding agreement entered into between the Secretary and the Contractor, which shall be incorporated into this Contract.\n\n(3) Contracted programs.—Subject to the availability of appropriated funds, the Contractor shall administer the programs, services, functions, and activities identified in this Contract and funded through the annual funding agreement under subsection (f)(2).\n\n(4) Trust services for individual indians.—\n\n(A) In general.—To the extent that the annual funding agreement provides funding for the delivery of trust services to individual Indians that have been provided by the Secretary, the Contractor shall maintain at least the same level of service as the Secretary provided for such individual Indians, subject to the availability of appropriated funds for such services.\n\n(B) Trust services to individual indians.—For the purposes of this paragraph only, the term 'trust services for individual Indians' means only those services that pertain to land or financial management connected to individually held allotments.\n\n(5) Fair and uniform services.—The Contractor shall provide services under this Contract in a fair and uniform manner and shall provide access to an administrative or judicial body empowered to adjudicate or otherwise resolve complaints, claims, and grievances brought by program beneficiaries against the Contractor arising out of the performance of the Contract."
+   },
+   "heading": "Obligation of the Contractor",
+   "parent": "cSection_1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(1)",
+   "label": "1(c)(1)",
+   "at": {
+    "start": 14156,
+    "end": 14387,
+    "quote": "(1) Contract performance.—Except as provided in subsection (d)(2), the Contractor shall perform the programs, services, functions, and activities as provided in the annual funding agreement under subsection (f)(2) of this Contract."
+   },
+   "heading": "Contract performance",
+   "parent": "c1(c)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(2)",
+   "label": "1(c)(2)",
+   "at": {
+    "start": 14389,
+    "end": 14647,
+    "quote": "(2) Amount of funds.—The total amount of funds to be paid under this Contract pursuant to section 106(a) shall be determined in an annual funding agreement entered into between the Secretary and the Contractor, which shall be incorporated into this Contract."
+   },
+   "heading": "Amount of funds",
+   "parent": "c1(c)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(3)",
+   "label": "1(c)(3)",
+   "at": {
+    "start": 14649,
+    "end": 14907,
+    "quote": "(3) Contracted programs.—Subject to the availability of appropriated funds, the Contractor shall administer the programs, services, functions, and activities identified in this Contract and funded through the annual funding agreement under subsection (f)(2)."
+   },
+   "heading": "Contracted programs",
+   "parent": "c1(c)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(4)",
+   "label": "1(c)(4)",
+   "at": {
+    "start": 14909,
+    "end": 15569,
+    "quote": "(4) Trust services for individual indians.—\n\n(A) In general.—To the extent that the annual funding agreement provides funding for the delivery of trust services to individual Indians that have been provided by the Secretary, the Contractor shall maintain at least the same level of service as the Secretary provided for such individual Indians, subject to the availability of appropriated funds for such services.\n\n(B) Trust services to individual indians.—For the purposes of this paragraph only, the term 'trust services for individual Indians' means only those services that pertain to land or financial management connected to individually held allotments."
+   },
+   "heading": "Trust services for individual indians",
+   "parent": "c1(c)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(4)(A)",
+   "label": "1(c)(4)(A)",
+   "at": {
+    "start": 14954,
+    "end": 15322,
+    "quote": "(A) In general.—To the extent that the annual funding agreement provides funding for the delivery of trust services to individual Indians that have been provided by the Secretary, the Contractor shall maintain at least the same level of service as the Secretary provided for such individual Indians, subject to the availability of appropriated funds for such services."
+   },
+   "heading": "In general",
+   "parent": "c1(c)(4)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(4)(B)",
+   "label": "1(c)(4)(B)",
+   "at": {
+    "start": 15324,
+    "end": 15569,
+    "quote": "(B) Trust services to individual indians.—For the purposes of this paragraph only, the term 'trust services for individual Indians' means only those services that pertain to land or financial management connected to individually held allotments."
+   },
+   "heading": "Trust services to individual indians",
+   "parent": "c1(c)(4)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(c)(5)",
+   "label": "1(c)(5)",
+   "at": {
+    "start": 15571,
+    "end": 15935,
+    "quote": "(5) Fair and uniform services.—The Contractor shall provide services under this Contract in a fair and uniform manner and shall provide access to an administrative or judicial body empowered to adjudicate or otherwise resolve complaints, claims, and grievances brought by program beneficiaries against the Contractor arising out of the performance of the Contract."
+   },
+   "heading": "Fair and uniform services",
+   "parent": "c1(c)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)",
+   "label": "1(d)",
+   "at": {
+    "start": 15937,
+    "end": 17092,
+    "quote": "(d) Obligation of the United States.—\n\n(1) Trust responsibility.—\n\n(A) In general.—The United States reaffirms the trust responsibility of the United States to the ____________ Indian tribe(s) to protect and conserve the trust resources of the Indian tribe(s) and the trust resources of individual Indians.\n\n(B) Construction of contract.—Nothing in this Contract may be construed to terminate, waive, modify, or reduce the trust responsibility of the United States to the tribe(s) or individual Indians. The Secretary shall act in good faith in upholding such trust responsibility.\n\n(2) Good faith.—To the extent that health programs are included in this Contract, and within available funds, the Secretary shall act in good faith in cooperating with the Contractor to achieve the goals set forth in the Indian Health Care Improvement Act (25 U.S.C. 1601 et seq.).\n\n(3) Programs retained.—As specified in the annual funding agreement, the United States hereby retains the programs, services, functions, and activities with respect to the tribe(s) that are not specifically assumed by the Contractor in the annual funding agreement under subsection (f)(2)."
+   },
+   "heading": "Obligation of the United States",
+   "parent": "cSection_1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)(1)",
+   "label": "1(d)(1)",
+   "at": {
+    "start": 15976,
+    "end": 16518,
+    "quote": "(1) Trust responsibility.—\n\n(A) In general.—The United States reaffirms the trust responsibility of the United States to the ____________ Indian tribe(s) to protect and conserve the trust resources of the Indian tribe(s) and the trust resources of individual Indians.\n\n(B) Construction of contract.—Nothing in this Contract may be construed to terminate, waive, modify, or reduce the trust responsibility of the United States to the tribe(s) or individual Indians. The Secretary shall act in good faith in upholding such trust responsibility."
+   },
+   "heading": "Trust responsibility",
+   "parent": "c1(d)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)(1)(A)",
+   "label": "1(d)(1)(A)",
+   "at": {
+    "start": 16004,
+    "end": 16243,
+    "quote": "(A) In general.—The United States reaffirms the trust responsibility of the United States to the ____________ Indian tribe(s) to protect and conserve the trust resources of the Indian tribe(s) and the trust resources of individual Indians."
+   },
+   "heading": "In general",
+   "parent": "c1(d)(1)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)(1)(B)",
+   "label": "1(d)(1)(B)",
+   "at": {
+    "start": 16245,
+    "end": 16518,
+    "quote": "(B) Construction of contract.—Nothing in this Contract may be construed to terminate, waive, modify, or reduce the trust responsibility of the United States to the tribe(s) or individual Indians. The Secretary shall act in good faith in upholding such trust responsibility."
+   },
+   "heading": "Construction of contract",
+   "parent": "c1(d)(1)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)(2)",
+   "label": "1(d)(2)",
+   "at": {
+    "start": 16520,
+    "end": 16801,
+    "quote": "(2) Good faith.—To the extent that health programs are included in this Contract, and within available funds, the Secretary shall act in good faith in cooperating with the Contractor to achieve the goals set forth in the Indian Health Care Improvement Act (25 U.S.C. 1601 et seq.)."
+   },
+   "heading": "Good faith",
+   "parent": "c1(d)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(d)(3)",
+   "label": "1(d)(3)",
+   "at": {
+    "start": 16803,
+    "end": 17092,
+    "quote": "(3) Programs retained.—As specified in the annual funding agreement, the United States hereby retains the programs, services, functions, and activities with respect to the tribe(s) that are not specifically assumed by the Contractor in the annual funding agreement under subsection (f)(2)."
+   },
+   "heading": "Programs retained",
+   "parent": "c1(d)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)",
+   "label": "1(e)",
+   "at": {
+    "start": 17094,
+    "end": 18931,
+    "quote": "(e) Other Provisions.—\n\n(1) Designated officials.—Not later than the effective date of this Contract, the United States shall provide to the Contractor, and the Contractor shall provide to the United States, a written designation of a senior official to serve as a representative for notices, proposed amendments to the Contract, and other purposes for this Contract.\n\n(2) Contract modifications or amendment.—\n\n(A) In general.—Except as provided in subparagraph (B), no modification to this Contract shall take effect unless such modification is made in the form of a written amendment to the Contract, and the Contractor and the Secretary provide written consent for the modification.\n\n(B) Exception.—The addition of supplemental funds for programs, functions, and activities (or portions thereof) already included in the annual funding agreement under subsection (f)(2), and the reduction of funds pursuant to section 106(b)(2), shall not be subject to subparagraph (A).\n\n(3) Officials not to benefit.—No Member of Congress, or resident commissioner, shall be admitted to any share or part of any contract executed pursuant to this Contract, or to any benefit that may arise from such contract. This paragraph may not be construed to apply to any contract with a third party entered into under this Contract if such contract is made with a corporation for the general benefit of the corporation.\n\n(4) Covenant against contingent fees.—The parties warrant that no person or selling agency has been employed or retained to solicit or secure any contract executed pursuant to this Contract upon an agreement or understanding for a commission, percentage, brokerage, or contingent fee, excepting bona fide employees or bona fide established commercial or selling agencies maintained by the Contractor for the purpose of securing business."
+   },
+   "heading": "Other Provisions",
+   "parent": "cSection_1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)(1)",
+   "label": "1(e)(1)",
+   "at": {
+    "start": 17118,
+    "end": 17461,
+    "quote": "(1) Designated officials.—Not later than the effective date of this Contract, the United States shall provide to the Contractor, and the Contractor shall provide to the United States, a written designation of a senior official to serve as a representative for notices, proposed amendments to the Contract, and other purposes for this Contract."
+   },
+   "heading": "Designated officials",
+   "parent": "c1(e)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)(2)",
+   "label": "1(e)(2)",
+   "at": {
+    "start": 17463,
+    "end": 18067,
+    "quote": "(2) Contract modifications or amendment.—\n\n(A) In general.—Except as provided in subparagraph (B), no modification to this Contract shall take effect unless such modification is made in the form of a written amendment to the Contract, and the Contractor and the Secretary provide written consent for the modification.\n\n(B) Exception.—The addition of supplemental funds for programs, functions, and activities (or portions thereof) already included in the annual funding agreement under subsection (f)(2), and the reduction of funds pursuant to section 106(b)(2), shall not be subject to subparagraph (A)."
+   },
+   "heading": "Contract modifications or amendment",
+   "parent": "c1(e)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)(2)(A)",
+   "label": "1(e)(2)(A)",
+   "at": {
+    "start": 17506,
+    "end": 17780,
+    "quote": "(A) In general.—Except as provided in subparagraph (B), no modification to this Contract shall take effect unless such modification is made in the form of a written amendment to the Contract, and the Contractor and the Secretary provide written consent for the modification."
+   },
+   "heading": "In general",
+   "parent": "c1(e)(2)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)(2)(B)",
+   "label": "1(e)(2)(B)",
+   "at": {
+    "start": 17782,
+    "end": 18067,
+    "quote": "(B) Exception.—The addition of supplemental funds for programs, functions, and activities (or portions thereof) already included in the annual funding agreement under subsection (f)(2), and the reduction of funds pursuant to section 106(b)(2), shall not be subject to subparagraph (A)."
+   },
+   "heading": "Exception",
+   "parent": "c1(e)(2)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)(3)",
+   "label": "1(e)(3)",
+   "at": {
+    "start": 18069,
+    "end": 18492,
+    "quote": "(3) Officials not to benefit.—No Member of Congress, or resident commissioner, shall be admitted to any share or part of any contract executed pursuant to this Contract, or to any benefit that may arise from such contract. This paragraph may not be construed to apply to any contract with a third party entered into under this Contract if such contract is made with a corporation for the general benefit of the corporation."
+   },
+   "heading": "Officials not to benefit",
+   "parent": "c1(e)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(e)(4)",
+   "label": "1(e)(4)",
+   "at": {
+    "start": 18494,
+    "end": 18931,
+    "quote": "(4) Covenant against contingent fees.—The parties warrant that no person or selling agency has been employed or retained to solicit or secure any contract executed pursuant to this Contract upon an agreement or understanding for a commission, percentage, brokerage, or contingent fee, excepting bona fide employees or bona fide established commercial or selling agencies maintained by the Contractor for the purpose of securing business."
+   },
+   "heading": "Covenant against contingent fees",
+   "parent": "c1(e)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)",
+   "label": "1(f)",
+   "at": {
+    "start": 18933,
+    "end": 20105,
+    "quote": "(f) Attachments.—\n\n(1) Approval of contract.—Unless previously furnished to the Secretary, the resolution of the ____________ Indian tribe(s) authorizing the contracting of the programs, services, functions, and activities identified in this Contract is attached to this Contract as attachment 1.\n\n(2) Annual funding agreement.—\n\n(A) In general.—The annual funding agreement under this Contract shall only contain—\n\n(i) terms that identify the programs, services, functions, and activities to be performed or administered, the general budget category assigned, the funds to be provided, and the time and method of payment; and\n\n(ii) subject to subsections (a) and (b) of section 102 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 5321), such other provisions, including a brief description of the programs, services, functions, and activities to be performed (including those supported by financial resources other than those provided by the Secretary), to which the parties agree.\n\n(B) Incorporation by reference.—The annual funding agreement is hereby incorporated in its entirety in this Contract and attached to this Contract as attachment 2."
+   },
+   "heading": "Attachments",
+   "parent": "cSection_1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)(1)",
+   "label": "1(f)(1)",
+   "at": {
+    "start": 18952,
+    "end": 19229,
+    "quote": "(1) Approval of contract.—Unless previously furnished to the Secretary, the resolution of the ____________ Indian tribe(s) authorizing the contracting of the programs, services, functions, and activities identified in this Contract is attached to this Contract as attachment 1."
+   },
+   "heading": "Approval of contract",
+   "parent": "c1(f)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)(2)",
+   "label": "1(f)(2)",
+   "at": {
+    "start": 19231,
+    "end": 20105,
+    "quote": "(2) Annual funding agreement.—\n\n(A) In general.—The annual funding agreement under this Contract shall only contain—\n\n(i) terms that identify the programs, services, functions, and activities to be performed or administered, the general budget category assigned, the funds to be provided, and the time and method of payment; and\n\n(ii) subject to subsections (a) and (b) of section 102 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 5321), such other provisions, including a brief description of the programs, services, functions, and activities to be performed (including those supported by financial resources other than those provided by the Secretary), to which the parties agree.\n\n(B) Incorporation by reference.—The annual funding agreement is hereby incorporated in its entirety in this Contract and attached to this Contract as attachment 2."
+   },
+   "heading": "Annual funding agreement",
+   "parent": "c1(f)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)(2)(A)",
+   "label": "1(f)(2)(A)",
+   "at": {
+    "start": 19263,
+    "end": 19940,
+    "quote": "(A) In general.—The annual funding agreement under this Contract shall only contain—\n\n(i) terms that identify the programs, services, functions, and activities to be performed or administered, the general budget category assigned, the funds to be provided, and the time and method of payment; and\n\n(ii) subject to subsections (a) and (b) of section 102 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 5321), such other provisions, including a brief description of the programs, services, functions, and activities to be performed (including those supported by financial resources other than those provided by the Secretary), to which the parties agree."
+   },
+   "heading": "In general",
+   "parent": "c1(f)(2)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)(2)(A)(i)",
+   "label": "1(f)(2)(A)(i)",
+   "at": {
+    "start": 19349,
+    "end": 19559,
+    "quote": "(i) terms that identify the programs, services, functions, and activities to be performed or administered, the general budget category assigned, the funds to be provided, and the time and method of payment; and"
+   },
+   "parent": "c1(f)(2)(A)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)(2)(A)(ii)",
+   "label": "1(f)(2)(A)(ii)",
+   "at": {
+    "start": 19561,
+    "end": 19940,
+    "quote": "(ii) subject to subsections (a) and (b) of section 102 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 5321), such other provisions, including a brief description of the programs, services, functions, and activities to be performed (including those supported by financial resources other than those provided by the Secretary), to which the parties agree."
+   },
+   "parent": "c1(f)(2)(A)",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1(f)(2)(B)",
+   "label": "1(f)(2)(B)",
+   "at": {
+    "start": 19942,
+    "end": 20105,
+    "quote": "(B) Incorporation by reference.—The annual funding agreement is hereby incorporated in its entirety in this Contract and attached to this Contract as attachment 2."
+   },
+   "heading": "Incorporation by reference",
+   "parent": "c1(f)(2)",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of the Interior or the Secretary of Health and Human Services",
+   "kind": "public_body",
+   "at": {
+    "start": 256,
+    "end": 327,
+    "quote": "Secretary of the Interior or the Secretary of Health and Human Services"
+   },
+   "role": "Secretary",
+   "aliases": [
+    "Secretary",
+    "Secretary of the Interior",
+    "Secretary of Health and Human Services"
+   ],
+   "note": "A template choice between two Secretaries.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 256,
+     "end": 327,
+     "quote": "Secretary of the Interior or the Secretary of Health and Human Services"
+    },
+    {
+     "start": 367,
+     "end": 376,
+     "quote": "Secretary"
+    },
+    {
+     "start": 1764,
+     "end": 1773,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2029,
+     "end": 2038,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2070,
+     "end": 2079,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2463,
+     "end": 2472,
+     "quote": "Secretary"
+    },
+    {
+     "start": 3292,
+     "end": 3301,
+     "quote": "Secretary"
+    },
+    {
+     "start": 3322,
+     "end": 3331,
+     "quote": "Secretary"
+    },
+    {
+     "start": 4151,
+     "end": 4160,
+     "quote": "Secretary"
+    },
+    {
+     "start": 5646,
+     "end": 5655,
+     "quote": "Secretary"
+    },
+    {
+     "start": 6126,
+     "end": 6135,
+     "quote": "Secretary"
+    },
+    {
+     "start": 6464,
+     "end": 6473,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7436,
+     "end": 7445,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7591,
+     "end": 7600,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7833,
+     "end": 7842,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7916,
+     "end": 7925,
+     "quote": "Secretary"
+    },
+    {
+     "start": 8248,
+     "end": 8257,
+     "quote": "Secretary"
+    },
+    {
+     "start": 8753,
+     "end": 8762,
+     "quote": "Secretary"
+    },
+    {
+     "start": 9834,
+     "end": 9843,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10034,
+     "end": 10043,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10488,
+     "end": 10497,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10552,
+     "end": 10561,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10752,
+     "end": 10761,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10862,
+     "end": 10887,
+     "quote": "Secretary of the Interior"
+    },
+    {
+     "start": 10893,
+     "end": 10931,
+     "quote": "Secretary of Health and Human Services"
+    },
+    {
+     "start": 11739,
+     "end": 11748,
+     "quote": "Secretary"
+    },
+    {
+     "start": 11855,
+     "end": 11864,
+     "quote": "Secretary"
+    },
+    {
+     "start": 12920,
+     "end": 12929,
+     "quote": "Secretary"
+    },
+    {
+     "start": 14570,
+     "end": 14579,
+     "quote": "Secretary"
+    },
+    {
+     "start": 15123,
+     "end": 15132,
+     "quote": "Secretary"
+    },
+    {
+     "start": 15206,
+     "end": 15215,
+     "quote": "Secretary"
+    },
+    {
+     "start": 16445,
+     "end": 16454,
+     "quote": "Secretary"
+    },
+    {
+     "start": 16634,
+     "end": 16643,
+     "quote": "Secretary"
+    },
+    {
+     "start": 17725,
+     "end": 17734,
+     "quote": "Secretary"
+    },
+    {
+     "start": 19013,
+     "end": 19022,
+     "quote": "Secretary"
+    },
+    {
+     "start": 19901,
+     "end": 19910,
+     "quote": "Secretary"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "United States",
+   "kind": "public_body",
+   "at": {
+    "start": 405,
+    "end": 418,
+    "quote": "United States"
+   },
+   "aliases": [
+    "Federal Government"
+   ],
+   "not_in": [
+    "United States Code"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 405,
+     "end": 418,
+     "quote": "United States"
+    },
+    {
+     "start": 1264,
+     "end": 1282,
+     "quote": "Federal Government"
+    },
+    {
+     "start": 11966,
+     "end": 11979,
+     "quote": "United States"
+    },
+    {
+     "start": 15959,
+     "end": 15972,
+     "quote": "United States"
+    },
+    {
+     "start": 16024,
+     "end": 16037,
+     "quote": "United States"
+    },
+    {
+     "start": 16080,
+     "end": 16093,
+     "quote": "United States"
+    },
+    {
+     "start": 16388,
+     "end": 16401,
+     "quote": "United States"
+    },
+    {
+     "start": 16876,
+     "end": 16889,
+     "quote": "United States"
+    },
+    {
+     "start": 17200,
+     "end": 17213,
+     "quote": "United States"
+    },
+    {
+     "start": 17287,
+     "end": 17300,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Contractor",
+   "kind": "public_body",
+   "at": {
+    "start": 553,
+    "end": 606,
+    "quote": "____________ tribal government or tribal organization"
+   },
+   "role": "Contractor",
+   "aliases": [
+    "Contractor"
+   ],
+   "note": "The blank is filled by a tribal government or a tribal organization. It is labelled as a public body for the first of these.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 646,
+     "end": 656,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1011,
+     "end": 1021,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1290,
+     "end": 1300,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1660,
+     "end": 1670,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1782,
+     "end": 1792,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2010,
+     "end": 2020,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2051,
+     "end": 2061,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2183,
+     "end": 2193,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2501,
+     "end": 2511,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2826,
+     "end": 2836,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3005,
+     "end": 3015,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3230,
+     "end": 3240,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3443,
+     "end": 3453,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3591,
+     "end": 3601,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4189,
+     "end": 4199,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4348,
+     "end": 4358,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4638,
+     "end": 4648,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5850,
+     "end": 5860,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5990,
+     "end": 6000,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6178,
+     "end": 6188,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6740,
+     "end": 6750,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7240,
+     "end": 7250,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7420,
+     "end": 7430,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7485,
+     "end": 7495,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7872,
+     "end": 7882,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7955,
+     "end": 7965,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7985,
+     "end": 7995,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8102,
+     "end": 8112,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8232,
+     "end": 8242,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8266,
+     "end": 8276,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8463,
+     "end": 8473,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8538,
+     "end": 8548,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8604,
+     "end": 8614,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8780,
+     "end": 8790,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9061,
+     "end": 9071,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9180,
+     "end": 9190,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9252,
+     "end": 9262,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9345,
+     "end": 9355,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9399,
+     "end": 9409,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9596,
+     "end": 9606,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9888,
+     "end": 9898,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10064,
+     "end": 10074,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10392,
+     "end": 10402,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10533,
+     "end": 10543,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10770,
+     "end": 10780,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10940,
+     "end": 10950,
+     "quote": "Contractor"
+    },
+    {
+     "start": 11396,
+     "end": 11406,
+     "quote": "Contractor"
+    },
+    {
+     "start": 11442,
+     "end": 11452,
+     "quote": "Contractor"
+    },
+    {
+     "start": 11563,
+     "end": 11573,
+     "quote": "Contractor"
+    },
+    {
+     "start": 12144,
+     "end": 12154,
+     "quote": "Contractor"
+    },
+    {
+     "start": 12337,
+     "end": 12347,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13021,
+     "end": 13031,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13057,
+     "end": 13067,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13690,
+     "end": 13700,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13773,
+     "end": 13783,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14142,
+     "end": 14152,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14227,
+     "end": 14237,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14588,
+     "end": 14598,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14729,
+     "end": 14739,
+     "quote": "Contractor"
+    },
+    {
+     "start": 15138,
+     "end": 15148,
+     "quote": "Contractor"
+    },
+    {
+     "start": 15606,
+     "end": 15616,
+     "quote": "Contractor"
+    },
+    {
+     "start": 15877,
+     "end": 15887,
+     "quote": "Contractor"
+    },
+    {
+     "start": 16692,
+     "end": 16702,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17025,
+     "end": 17035,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17235,
+     "end": 17245,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17255,
+     "end": 17265,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17706,
+     "end": 17716,
+     "quote": "Contractor"
+    },
+    {
+     "start": 18883,
+     "end": 18893,
+     "quote": "Contractor"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 221,
+    "end": 229,
+    "quote": "Contract"
+   },
+   "meaning": {
+    "start": 128,
+    "end": 142,
+    "quote": "This agreement"
+   },
+   "note": "The label names this agreement itself, which is also 'denoted a Self-Determination Contract'.",
+   "uses": [
+    {
+     "start": 173,
+     "end": 181,
+     "quote": "Contract"
+    },
+    {
+     "start": 221,
+     "end": 229,
+     "quote": "Contract"
+    },
+    {
+     "start": 950,
+     "end": 958,
+     "quote": "Contract"
+    },
+    {
+     "start": 1691,
+     "end": 1699,
+     "quote": "Contract"
+    },
+    {
+     "start": 1927,
+     "end": 1935,
+     "quote": "Contract"
+    },
+    {
+     "start": 2320,
+     "end": 2328,
+     "quote": "Contract"
+    },
+    {
+     "start": 2974,
+     "end": 2982,
+     "quote": "Contract"
+    },
+    {
+     "start": 3093,
+     "end": 3101,
+     "quote": "Contract"
+    },
+    {
+     "start": 3146,
+     "end": 3154,
+     "quote": "Contract"
+    },
+    {
+     "start": 3216,
+     "end": 3224,
+     "quote": "Contract"
+    },
+    {
+     "start": 3429,
+     "end": 3437,
+     "quote": "Contract"
+    },
+    {
+     "start": 3485,
+     "end": 3493,
+     "quote": "Contract"
+    },
+    {
+     "start": 3613,
+     "end": 3621,
+     "quote": "Contract"
+    },
+    {
+     "start": 4137,
+     "end": 4145,
+     "quote": "Contract"
+    },
+    {
+     "start": 5011,
+     "end": 5019,
+     "quote": "Contract"
+    },
+    {
+     "start": 5338,
+     "end": 5346,
+     "quote": "Contract"
+    },
+    {
+     "start": 5465,
+     "end": 5473,
+     "quote": "Contract"
+    },
+    {
+     "start": 6270,
+     "end": 6278,
+     "quote": "Contract"
+    },
+    {
+     "start": 6330,
+     "end": 6338,
+     "quote": "Contract"
+    },
+    {
+     "start": 6369,
+     "end": 6377,
+     "quote": "Contract"
+    },
+    {
+     "start": 6582,
+     "end": 6590,
+     "quote": "Contract"
+    },
+    {
+     "start": 6916,
+     "end": 6924,
+     "quote": "Contract"
+    },
+    {
+     "start": 6940,
+     "end": 6948,
+     "quote": "Contract"
+    },
+    {
+     "start": 6976,
+     "end": 6984,
+     "quote": "Contract"
+    },
+    {
+     "start": 7701,
+     "end": 7709,
+     "quote": "Contract"
+    },
+    {
+     "start": 8702,
+     "end": 8710,
+     "quote": "Contract"
+    },
+    {
+     "start": 9114,
+     "end": 9122,
+     "quote": "Contract"
+    },
+    {
+     "start": 9710,
+     "end": 9718,
+     "quote": "Contract"
+    },
+    {
+     "start": 10020,
+     "end": 10028,
+     "quote": "Contract"
+    },
+    {
+     "start": 10195,
+     "end": 10203,
+     "quote": "Contract"
+    },
+    {
+     "start": 10671,
+     "end": 10679,
+     "quote": "Contract"
+    },
+    {
+     "start": 11018,
+     "end": 11026,
+     "quote": "Contract"
+    },
+    {
+     "start": 11250,
+     "end": 11258,
+     "quote": "Contract"
+    },
+    {
+     "start": 11304,
+     "end": 11312,
+     "quote": "Contract"
+    },
+    {
+     "start": 12365,
+     "end": 12373,
+     "quote": "Contract"
+    },
+    {
+     "start": 13227,
+     "end": 13235,
+     "quote": "Contract"
+    },
+    {
+     "start": 13243,
+     "end": 13251,
+     "quote": "Contract"
+    },
+    {
+     "start": 13367,
+     "end": 13375,
+     "quote": "Contract"
+    },
+    {
+     "start": 13627,
+     "end": 13635,
+     "quote": "Contract"
+    },
+    {
+     "start": 13661,
+     "end": 13669,
+     "quote": "Contract"
+    },
+    {
+     "start": 13795,
+     "end": 13803,
+     "quote": "Contract"
+    },
+    {
+     "start": 13923,
+     "end": 13931,
+     "quote": "Contract"
+    },
+    {
+     "start": 13981,
+     "end": 13989,
+     "quote": "Contract"
+    },
+    {
+     "start": 14087,
+     "end": 14095,
+     "quote": "Contract"
+    },
+    {
+     "start": 14160,
+     "end": 14168,
+     "quote": "Contract"
+    },
+    {
+     "start": 14378,
+     "end": 14386,
+     "quote": "Contract"
+    },
+    {
+     "start": 14458,
+     "end": 14466,
+     "quote": "Contract"
+    },
+    {
+     "start": 14638,
+     "end": 14646,
+     "quote": "Contract"
+    },
+    {
+     "start": 14826,
+     "end": 14834,
+     "quote": "Contract"
+    },
+    {
+     "start": 15651,
+     "end": 15659,
+     "quote": "Contract"
+    },
+    {
+     "start": 15926,
+     "end": 15934,
+     "quote": "Contract"
+    },
+    {
+     "start": 16291,
+     "end": 16299,
+     "quote": "Contract"
+    },
+    {
+     "start": 16592,
+     "end": 16600,
+     "quote": "Contract"
+    },
+    {
+     "start": 17186,
+     "end": 17194,
+     "quote": "Contract"
+    },
+    {
+     "start": 17414,
+     "end": 17422,
+     "quote": "Contract"
+    },
+    {
+     "start": 17452,
+     "end": 17460,
+     "quote": "Contract"
+    },
+    {
+     "start": 17467,
+     "end": 17475,
+     "quote": "Contract"
+    },
+    {
+     "start": 17586,
+     "end": 17594,
+     "quote": "Contract"
+    },
+    {
+     "start": 17688,
+     "end": 17696,
+     "quote": "Contract"
+    },
+    {
+     "start": 18229,
+     "end": 18237,
+     "quote": "Contract"
+    },
+    {
+     "start": 18396,
+     "end": 18404,
+     "quote": "Contract"
+    },
+    {
+     "start": 18675,
+     "end": 18683,
+     "quote": "Contract"
+    },
+    {
+     "start": 19175,
+     "end": 19183,
+     "quote": "Contract"
+    },
+    {
+     "start": 19204,
+     "end": 19212,
+     "quote": "Contract"
+    },
+    {
+     "start": 19319,
+     "end": 19327,
+     "quote": "Contract"
+    },
+    {
+     "start": 20050,
+     "end": 20058,
+     "quote": "Contract"
+    },
+    {
+     "start": 20080,
+     "end": 20088,
+     "quote": "Contract"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 367,
+    "end": 376,
+    "quote": "Secretary"
+   },
+   "meaning": {
+    "start": 252,
+    "end": 327,
+    "quote": "the Secretary of the Interior or the Secretary of Health and Human Services"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 256,
+     "end": 265,
+     "quote": "Secretary"
+    },
+    {
+     "start": 289,
+     "end": 298,
+     "quote": "Secretary"
+    },
+    {
+     "start": 367,
+     "end": 376,
+     "quote": "Secretary"
+    },
+    {
+     "start": 1764,
+     "end": 1773,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2029,
+     "end": 2038,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2070,
+     "end": 2079,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2463,
+     "end": 2472,
+     "quote": "Secretary"
+    },
+    {
+     "start": 3292,
+     "end": 3301,
+     "quote": "Secretary"
+    },
+    {
+     "start": 3322,
+     "end": 3331,
+     "quote": "Secretary"
+    },
+    {
+     "start": 4151,
+     "end": 4160,
+     "quote": "Secretary"
+    },
+    {
+     "start": 5646,
+     "end": 5655,
+     "quote": "Secretary"
+    },
+    {
+     "start": 6126,
+     "end": 6135,
+     "quote": "Secretary"
+    },
+    {
+     "start": 6464,
+     "end": 6473,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7436,
+     "end": 7445,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7591,
+     "end": 7600,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7833,
+     "end": 7842,
+     "quote": "Secretary"
+    },
+    {
+     "start": 7916,
+     "end": 7925,
+     "quote": "Secretary"
+    },
+    {
+     "start": 8248,
+     "end": 8257,
+     "quote": "Secretary"
+    },
+    {
+     "start": 8753,
+     "end": 8762,
+     "quote": "Secretary"
+    },
+    {
+     "start": 9834,
+     "end": 9843,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10034,
+     "end": 10043,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10488,
+     "end": 10497,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10552,
+     "end": 10561,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10752,
+     "end": 10761,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10862,
+     "end": 10871,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10893,
+     "end": 10902,
+     "quote": "Secretary"
+    },
+    {
+     "start": 11739,
+     "end": 11748,
+     "quote": "Secretary"
+    },
+    {
+     "start": 11855,
+     "end": 11864,
+     "quote": "Secretary"
+    },
+    {
+     "start": 12920,
+     "end": 12929,
+     "quote": "Secretary"
+    },
+    {
+     "start": 14570,
+     "end": 14579,
+     "quote": "Secretary"
+    },
+    {
+     "start": 15123,
+     "end": 15132,
+     "quote": "Secretary"
+    },
+    {
+     "start": 15206,
+     "end": 15215,
+     "quote": "Secretary"
+    },
+    {
+     "start": 16445,
+     "end": 16454,
+     "quote": "Secretary"
+    },
+    {
+     "start": 16634,
+     "end": 16643,
+     "quote": "Secretary"
+    },
+    {
+     "start": 17725,
+     "end": 17734,
+     "quote": "Secretary"
+    },
+    {
+     "start": 19013,
+     "end": 19022,
+     "quote": "Secretary"
+    },
+    {
+     "start": 19901,
+     "end": 19910,
+     "quote": "Secretary"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 646,
+    "end": 656,
+    "quote": "Contractor"
+   },
+   "meaning": {
+    "start": 549,
+    "end": 606,
+    "quote": "the ____________ tribal government or tribal organization"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 646,
+     "end": 656,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1011,
+     "end": 1021,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1290,
+     "end": 1300,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1660,
+     "end": 1670,
+     "quote": "Contractor"
+    },
+    {
+     "start": 1782,
+     "end": 1792,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2010,
+     "end": 2020,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2051,
+     "end": 2061,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2183,
+     "end": 2193,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2501,
+     "end": 2511,
+     "quote": "Contractor"
+    },
+    {
+     "start": 2826,
+     "end": 2836,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3005,
+     "end": 3015,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3230,
+     "end": 3240,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3443,
+     "end": 3453,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3591,
+     "end": 3601,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4189,
+     "end": 4199,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4348,
+     "end": 4358,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4638,
+     "end": 4648,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5850,
+     "end": 5860,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5990,
+     "end": 6000,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6178,
+     "end": 6188,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6740,
+     "end": 6750,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7240,
+     "end": 7250,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7420,
+     "end": 7430,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7485,
+     "end": 7495,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7872,
+     "end": 7882,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7955,
+     "end": 7965,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7985,
+     "end": 7995,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8102,
+     "end": 8112,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8232,
+     "end": 8242,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8266,
+     "end": 8276,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8463,
+     "end": 8473,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8538,
+     "end": 8548,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8604,
+     "end": 8614,
+     "quote": "Contractor"
+    },
+    {
+     "start": 8780,
+     "end": 8790,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9061,
+     "end": 9071,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9180,
+     "end": 9190,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9252,
+     "end": 9262,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9345,
+     "end": 9355,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9399,
+     "end": 9409,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9596,
+     "end": 9606,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9888,
+     "end": 9898,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10064,
+     "end": 10074,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10392,
+     "end": 10402,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10533,
+     "end": 10543,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10770,
+     "end": 10780,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10940,
+     "end": 10950,
+     "quote": "Contractor"
+    },
+    {
+     "start": 11396,
+     "end": 11406,
+     "quote": "Contractor"
+    },
+    {
+     "start": 11442,
+     "end": 11452,
+     "quote": "Contractor"
+    },
+    {
+     "start": 11563,
+     "end": 11573,
+     "quote": "Contractor"
+    },
+    {
+     "start": 12144,
+     "end": 12154,
+     "quote": "Contractor"
+    },
+    {
+     "start": 12337,
+     "end": 12347,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13021,
+     "end": 13031,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13057,
+     "end": 13067,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13690,
+     "end": 13700,
+     "quote": "Contractor"
+    },
+    {
+     "start": 13773,
+     "end": 13783,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14142,
+     "end": 14152,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14227,
+     "end": 14237,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14588,
+     "end": 14598,
+     "quote": "Contractor"
+    },
+    {
+     "start": 14729,
+     "end": 14739,
+     "quote": "Contractor"
+    },
+    {
+     "start": 15138,
+     "end": 15148,
+     "quote": "Contractor"
+    },
+    {
+     "start": 15606,
+     "end": 15616,
+     "quote": "Contractor"
+    },
+    {
+     "start": 15877,
+     "end": 15887,
+     "quote": "Contractor"
+    },
+    {
+     "start": 16692,
+     "end": 16702,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17025,
+     "end": 17035,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17235,
+     "end": 17245,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17255,
+     "end": 17265,
+     "quote": "Contractor"
+    },
+    {
+     "start": 17706,
+     "end": 17716,
+     "quote": "Contractor"
+    },
+    {
+     "start": 18883,
+     "end": 18893,
+     "quote": "Contractor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 10691,
+    "end": 10712,
+    "quote": "third-party mediation"
+   },
+   "meaning": {
+    "start": 10720,
+    "end": 11026,
+    "quote": "a form of mediation whereby the Secretary and the Contractor nominate a third party who is not employed by or significantly involved with the Secretary of the Interior, the Secretary of Health and Human Services, or the Contractor, to serve as a third-party mediator to mediate disputes under this Contract"
+   },
+   "uses": [
+    {
+     "start": 10691,
+     "end": 10712,
+     "quote": "third-party mediation"
+    },
+    {
+     "start": 11316,
+     "end": 11337,
+     "quote": "third-party mediation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 15417,
+    "end": 15454,
+    "quote": "trust services for individual Indians"
+   },
+   "meaning": {
+    "start": 15462,
+    "end": 15568,
+    "quote": "only those services that pertain to land or financial management connected to individually held allotments"
+   },
+   "uses": [
+    {
+     "start": 15417,
+     "end": 15454,
+     "quote": "trust services for individual Indians"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2412,
+    "end": 2457,
+    "quote": "Subject to the availability of appropriations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2984,
+    "end": 3224,
+    "quote": "If, at any time, the Contractor has reason to believe that the total amount required for performance of this Contract or a specific activity conducted under this Contract would be greater than the amount of funds awarded under this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3303,
+    "end": 3437,
+    "quote": "If the appropriate Secretary does not take such action as may be necessary to increase the amount of funds awarded under this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 3831,
+    "end": 3874,
+    "quote": "to the extent permitted by such resolutions"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4731,
+    "end": 4854,
+    "quote": "If quarterly payments are specified in the annual funding agreement incorporated by reference pursuant to subsection (f)(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 4974,
+    "end": 5063,
+    "quote": "except that in any case in which the Contract year coincides with the Federal fiscal year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4986,
+    "end": 5063,
+    "quote": "in any case in which the Contract year coincides with the Federal fiscal year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6044,
+    "end": 6075,
+    "quote": "upon reasonable advance request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 6723,
+    "end": 6790,
+    "quote": "unless—\n\n(i) the Contractor agrees to one or more additional visits"
+   },
+   "note": "Either (i) or (ii).",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 6801,
+    "end": 7017,
+    "quote": "the appropriate official determines that there is reasonable cause to believe that grounds for reassumption of the Contract, suspension of Contract payments, or other serious Contract performance deficiency may exist"
+   },
+   "note": "The opening word 'unless' is in the lead-in.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7398,
+    "end": 7430,
+    "quote": "at the request of the Contractor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 7844,
+    "end": 7882,
+    "quote": "with the concurrence of the Contractor"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 7927,
+    "end": 7965,
+    "quote": "with the concurrence of the Contractor"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 8208,
+    "end": 8242,
+    "quote": "Upon the request of the Contractor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 9155,
+    "end": 9167,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 10270,
+    "end": 10387,
+    "quote": "Except as specifically provided in the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450 et seq.)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": {
+    "start": 10499,
+    "end": 10591,
+    "quote": "unless otherwise agreed to by the Contractor and the Secretary, or otherwise required by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 11839,
+    "end": 11979,
+    "quote": "except that the Secretary shall not be bound by any decision that significantly conflicts with the interests of Indians or the United States"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 12628,
+    "end": 12752,
+    "quote": "Except as provided in section 105(c)(2) of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 450j(c)(2))"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": {
+    "start": 14182,
+    "end": 14221,
+    "quote": "Except as provided in subsection (d)(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 14674,
+    "end": 14723,
+    "quote": "Subject to the availability of appropriated funds"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 14970,
+    "end": 15132,
+    "quote": "To the extent that the annual funding agreement provides funding for the delivery of trust services to individual Indians that have been provided by the Secretary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 15254,
+    "end": 15321,
+    "quote": "subject to the availability of appropriated funds for such services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 16536,
+    "end": 16600,
+    "quote": "To the extent that health programs are included in this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 16606,
+    "end": 16628,
+    "quote": "within available funds"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": {
+    "start": 18292,
+    "end": 18491,
+    "quote": "This paragraph may not be construed to apply to any contract with a third party entered into under this Contract if such contract is made with a corporation for the general benefit of the corporation"
+   },
+   "found_by": "b"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "role": "term",
+   "at": {
+    "start": 1559,
+    "end": 1569,
+    "quote": "____ years"
+   },
+   "unit": "year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 5141,
+    "end": 5157,
+    "quote": "10 calendar days"
+   },
+   "value": "10",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 12552,
+    "end": 12560,
+    "quote": "120 days"
+   },
+   "value": "120",
+   "unit": "day",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "at": {
+    "start": 3494,
+    "end": 3541,
+    "quote": "until such time as additional funds are awarded"
+   },
+   "anchor": {
+    "start": 3513,
+    "end": 3541,
+    "quote": "additional funds are awarded"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 3642,
+    "end": 3673,
+    "quote": "as expeditiously as practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": {
+    "start": 4921,
+    "end": 4972,
+    "quote": "on the first day of each quarter of the fiscal year"
+   },
+   "anchor": {
+    "start": 4941,
+    "end": 4972,
+    "quote": "each quarter of the fiscal year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 5109,
+    "end": 5346,
+    "quote": "not later than the date that is 10 calendar days after the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 5164,
+    "end": 5346,
+    "quote": "the date on which the Office of Management and Budget apportions the appropriations for the fiscal year for the programs, services, functions, and activities subject to this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "at": {
+    "start": 7081,
+    "end": 7250,
+    "quote": "until such time as reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor"
+   },
+   "anchor": {
+    "start": 7100,
+    "end": 7250,
+    "quote": "reasonable advance notice that includes a description of the nature of the problem that requires the additional visit has been given to the Contractor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": {
+    "start": 9072,
+    "end": 9122,
+    "quote": "not later than the effective date of this Contract"
+   },
+   "anchor": {
+    "start": 9091,
+    "end": 9122,
+    "quote": "effective date of this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "at": {
+    "start": 9918,
+    "end": 9956,
+    "quote": "prior to the expenditure of such funds"
+   },
+   "anchor": {
+    "start": 9927,
+    "end": 9956,
+    "quote": "the expenditure of such funds"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "at": {
+    "start": 9980,
+    "end": 10028,
+    "quote": "Beginning on the effective date of this Contract"
+   },
+   "anchor": {
+    "start": 9997,
+    "end": 10028,
+    "quote": "effective date of this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "at": {
+    "start": 12537,
+    "end": 12626,
+    "quote": "not later than 120 days prior to the conclusion of the preceding annual funding agreement"
+   },
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 12570,
+    "end": 12626,
+    "quote": "the conclusion of the preceding annual funding agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 12981,
+    "end": 12989,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "by",
+   "at": {
+    "start": 17144,
+    "end": 17194,
+    "quote": "Not later than the effective date of this Contract"
+   },
+   "anchor": {
+    "start": 17163,
+    "end": 17194,
+    "quote": "effective date of this Contract"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 2516,
+    "end": 2570,
+    "quote": "total amount specified in the annual funding agreement"
+   },
+   "role": "funding",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "at": {
+    "start": 2658,
+    "end": 2775,
+    "quote": "applicable amount determined pursuant to section 106(a) of the Indian Self-Determination and Education Assistance Act"
+   },
+   "role": "minimum funding",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "at": {
+    "start": 2939,
+    "end": 2982,
+    "quote": "amount of funds awarded under this Contract"
+   },
+   "role": "cost cap",
+   "found_by": "b"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": {
+    "start": 4382,
+    "end": 4479,
+    "quote": "one-quarter of the total amount provided for in the annual funding agreement for that fiscal year"
+   },
+   "role": "quarterly payment",
+   "value": "25",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": {
+    "start": 2204,
+    "end": 2389,
+    "quote": "administer the program, services, functions and activities (or portions thereof) listed in subsection (a)(2) of the Contract in conformity with the following standards: (list standards)"
+   },
+   "trigger": {
+    "start": 2194,
+    "end": 2203,
+    "quote": "agrees to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": {
+    "start": 2479,
+    "end": 2617,
+    "quote": "make available to the Contractor the total amount specified in the annual funding agreement incorporated by reference in subsection (f)(2)"
+   },
+   "trigger": {
+    "start": 2473,
+    "end": 2478,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "note": "The floor in the second sentence is linked here as an amount, not as a second norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "action": {
+    "start": 2863,
+    "end": 2982,
+    "quote": "continue performance that requires an expenditure of funds in excess of the amount of funds awarded under this Contract"
+   },
+   "trigger": {
+    "start": 2837,
+    "end": 2862,
+    "quote": "shall not be obligated to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": {
+    "start": 3247,
+    "end": 3301,
+    "quote": "provide reasonable notice to the appropriate Secretary"
+   },
+   "trigger": {
+    "start": 3241,
+    "end": 3246,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "action": {
+    "start": 3458,
+    "end": 3493,
+    "quote": "suspend performance of the Contract"
+   },
+   "trigger": {
+    "start": 3454,
+    "end": 3457,
+    "quote": "may"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": {
+    "start": 3634,
+    "end": 3641,
+    "quote": "be made"
+   },
+   "trigger": {
+    "start": 3622,
+    "end": 3627,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": {
+    "start": 3685,
+    "end": 3829,
+    "quote": "include financial arrangements to cover funding during periods covered by joint resolutions adopted by Congress making continuing appropriations"
+   },
+   "trigger": {
+    "start": 3622,
+    "end": 3627,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": {
+    "start": 4167,
+    "end": 4694,
+    "quote": "make available to the Contractor the funds specified for the fiscal year under the annual funding agreement incorporated by reference pursuant to subsection (f)(2) by paying to the Contractor, on a quarterly basis, one-quarter of the total amount provided for in the annual funding agreement for that fiscal year, in a lump-sum payment or as semiannual payments, or any other method of payment authorized by law, in accordance with such method as may be requested by the Contractor and specified in the annual funding agreement"
+   },
+   "trigger": {
+    "start": 4161,
+    "end": 4166,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": {
+    "start": 4913,
+    "end": 4920,
+    "quote": "be made"
+   },
+   "trigger": {
+    "start": 4907,
+    "end": 4912,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": {
+    "start": 5101,
+    "end": 5108,
+    "quote": "be made"
+   },
+   "trigger": {
+    "start": 5095,
+    "end": 5100,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": {
+    "start": 6007,
+    "end": 6038,
+    "quote": "maintain a recordkeeping system"
+   },
+   "trigger": {
+    "start": 6001,
+    "end": 6006,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": {
+    "start": 6077,
+    "end": 6135,
+    "quote": "provide reasonable access to such records to the Secretary"
+   },
+   "trigger": {
+    "start": 6001,
+    "end": 6006,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": {
+    "start": 6214,
+    "end": 6278,
+    "quote": "managing the day-to-day operations conducted under this Contract"
+   },
+   "trigger": {
+    "start": 6189,
+    "end": 6213,
+    "quote": "shall be responsible for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": {
+    "start": 6287,
+    "end": 6413,
+    "quote": "monitoring activities conducted under this Contract to ensure compliance with the Contract and applicable Federal requirements"
+   },
+   "trigger": {
+    "start": 6189,
+    "end": 6213,
+    "quote": "shall be responsible for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": {
+    "start": 6511,
+    "end": 6722,
+    "quote": "be limited to not more than two performance monitoring visits for this Contract by the head of each operating division, departmental bureau, or departmental agency, or duly authorized representative of such head"
+   },
+   "trigger": {
+    "start": 6505,
+    "end": 6510,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "action": {
+    "start": 7073,
+    "end": 7080,
+    "quote": "be made"
+   },
+   "trigger": {
+    "start": 7067,
+    "end": 7072,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "'No additional visit' carries the negative.",
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "action": {
+    "start": 7450,
+    "end": 7709,
+    "quote": "make available, or transfer to the Contractor, all reasonably divisible real property, facilities, equipment, and personal property that the Secretary has used to provide or administer the programs, services, functions, and activities covered by this Contract"
+   },
+   "trigger": {
+    "start": 7446,
+    "end": 7449,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": {
+    "start": 7814,
+    "end": 7842,
+    "quote": "be prepared by the Secretary"
+   },
+   "trigger": {
+    "start": 7803,
+    "end": 7808,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": {
+    "start": 7888,
+    "end": 7925,
+    "quote": "periodically revised by the Secretary"
+   },
+   "trigger": {
+    "start": 7803,
+    "end": 7808,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": {
+    "start": 8002,
+    "end": 8179,
+    "quote": "maintain a record of all property referred to in subparagraph (A) or other property acquired by the Contractor under section 105(f)(2)(A) of such Act for purposes of replacement"
+   },
+   "trigger": {
+    "start": 7996,
+    "end": 8001,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": {
+    "start": 8283,
+    "end": 8427,
+    "quote": "enter into a separate joint use agreement to address the shared use by the parties of real or personal property that is not reasonably divisible"
+   },
+   "trigger": {
+    "start": 8277,
+    "end": 8282,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "action": {
+    "start": 8502,
+    "end": 8710,
+    "quote": "acquire such excess property as the Contractor may determine to be appropriate in the judgment of the Contractor to support the programs, services, functions, and activities operated pursuant to this Contract"
+   },
+   "trigger": {
+    "start": 8474,
+    "end": 8501,
+    "quote": "is granted the authority to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": {
+    "start": 8769,
+    "end": 8917,
+    "quote": "assist the Contractor in obtaining such confiscated or excess property as may become available to tribes, tribal organizations, or local governments"
+   },
+   "trigger": {
+    "start": 8763,
+    "end": 8768,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": {
+    "start": 9044,
+    "end": 9071,
+    "quote": "be issued to the Contractor"
+   },
+   "trigger": {
+    "start": 9038,
+    "end": 9043,
+    "quote": "shall"
+   },
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The text does not say who issues the card.",
+   "bearers": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": {
+    "start": 9169,
+    "end": 9222,
+    "quote": "assist the Contractor in securing the use of the card"
+   },
+   "trigger": {
+    "start": 9148,
+    "end": 9153,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "The duty is on 'the designated official'. 1(e)(1) has the United States designate a senior official, so it is given to the United States.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": {
+    "start": 9269,
+    "end": 9431,
+    "quote": "determine the capital equipment, leases, rentals, property, or services the Contractor requires to perform the obligations of the Contractor under this subsection"
+   },
+   "trigger": {
+    "start": 9263,
+    "end": 9268,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": {
+    "start": 9443,
+    "end": 9606,
+    "quote": "acquire and maintain records of such capital equipment, property rentals, leases, property, or services through applicable procurement procedures of the Contractor"
+   },
+   "trigger": {
+    "start": 9437,
+    "end": 9442,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "exemption",
+   "action": {
+    "start": 9818,
+    "end": 9843,
+    "quote": "approval by the Secretary"
+   },
+   "trigger": {
+    "start": 9900,
+    "end": 9917,
+    "quote": "shall be required"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'no further' in the lead-in carries the negative.",
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "action": {
+    "start": 9854,
+    "end": 9898,
+    "quote": "justifying documentation from the Contractor"
+   },
+   "trigger": {
+    "start": 9900,
+    "end": 9917,
+    "quote": "shall be required"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'no further' in the lead-in carries the negative.",
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "action": {
+    "start": 10050,
+    "end": 10203,
+    "quote": "authorize the Contractor to obtain interagency motor pool vehicles and related services for performance of any activities carried out under this Contract"
+   },
+   "trigger": {
+    "start": 10044,
+    "end": 10049,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "action": {
+    "start": 10422,
+    "end": 10497,
+    "quote": "abide by program guidelines, manuals, or policy directives of the Secretary"
+   },
+   "trigger": {
+    "start": 10403,
+    "end": 10421,
+    "quote": "is not required to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "action": {
+    "start": 11277,
+    "end": 11337,
+    "quote": "submit disputes under this Contract to third-party mediation"
+   },
+   "trigger": {
+    "start": 11259,
+    "end": 11262,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "action": {
+    "start": 11345,
+    "end": 11452,
+    "quote": "submit the dispute to the adjudicatory body of the Contractor, including the tribal court of the Contractor"
+   },
+   "trigger": {
+    "start": 11259,
+    "end": 11262,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": {
+    "start": 11461,
+    "end": 11573,
+    "quote": "submit the dispute to mediation processes provided for under the laws, policies, or procedures of the Contractor"
+   },
+   "trigger": {
+    "start": 11259,
+    "end": 11262,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "action": {
+    "start": 11584,
+    "end": 11707,
+    "quote": "use the administrative dispute resolution processes authorized in subchapter IV of chapter 5 of title 5, United States Code"
+   },
+   "trigger": {
+    "start": 11259,
+    "end": 11262,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": {
+    "start": 11755,
+    "end": 11837,
+    "quote": "be bound by decisions made pursuant to the processes set forth in subparagraph (B)"
+   },
+   "trigger": {
+    "start": 11749,
+    "end": 11754,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "action": {
+    "start": 12161,
+    "end": 12373,
+    "quote": "provide for administrative due process (or the equivalent of administrative due process) with respect to programs, services, functions, and activities that are provided by the Contractor pursuant to this Contract"
+   },
+   "trigger": {
+    "start": 12155,
+    "end": 12160,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": {
+    "start": 12531,
+    "end": 12536,
+    "quote": "begin"
+   },
+   "trigger": {
+    "start": 12525,
+    "end": 12530,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The subject is 'Negotiations for a successor annual funding agreement'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "action": {
+    "start": 12820,
+    "end": 12874,
+    "quote": "only be reduced pursuant to section 106(b) of such Act"
+   },
+   "trigger": {
+    "start": 12814,
+    "end": 12819,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": {
+    "start": 12936,
+    "end": 12975,
+    "quote": "prepare and supply relevant information"
+   },
+   "trigger": {
+    "start": 12930,
+    "end": 12935,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": {
+    "start": 12990,
+    "end": 13180,
+    "quote": "comply with any request by the Contractor for information that the Contractor reasonably needs to determine the amount of funds that may be available for a successor annual funding agreement"
+   },
+   "trigger": {
+    "start": 12930,
+    "end": 12935,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": {
+    "start": 13816,
+    "end": 14117,
+    "quote": "be in writing;\n\n(ii) identify the interested parties, the authorities of such parties, and purposes of the Contract;\n\n(iii) state the work to be performed under the Contract; and\n\n(iv) state the process for making any claim, the payments to be made, and the terms of the Contract, which shall be fixed"
+   },
+   "trigger": {
+    "start": 13804,
+    "end": 13809,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The items describe one thing, the third-party contract.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": {
+    "start": 14244,
+    "end": 14386,
+    "quote": "perform the programs, services, functions, and activities as provided in the annual funding agreement under subsection (f)(2) of this Contract"
+   },
+   "trigger": {
+    "start": 14238,
+    "end": 14243,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": {
+    "start": 14746,
+    "end": 14906,
+    "quote": "administer the programs, services, functions, and activities identified in this Contract and funded through the annual funding agreement under subsection (f)(2)"
+   },
+   "trigger": {
+    "start": 14740,
+    "end": 14745,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": {
+    "start": 15155,
+    "end": 15252,
+    "quote": "maintain at least the same level of service as the Secretary provided for such individual Indians"
+   },
+   "trigger": {
+    "start": 15149,
+    "end": 15154,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21",
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": {
+    "start": 15623,
+    "end": 15688,
+    "quote": "provide services under this Contract in a fair and uniform manner"
+   },
+   "trigger": {
+    "start": 15617,
+    "end": 15622,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": {
+    "start": 15699,
+    "end": 15934,
+    "quote": "provide access to an administrative or judicial body empowered to adjudicate or otherwise resolve complaints, claims, and grievances brought by program beneficiaries against the Contractor arising out of the performance of the Contract"
+   },
+   "trigger": {
+    "start": 15693,
+    "end": 15698,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": {
+    "start": 16461,
+    "end": 16517,
+    "quote": "act in good faith in upholding such trust responsibility"
+   },
+   "trigger": {
+    "start": 16455,
+    "end": 16460,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Owed in substance to the tribe(s) and individual Indians.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": {
+    "start": 16650,
+    "end": 16775,
+    "quote": "act in good faith in cooperating with the Contractor to achieve the goals set forth in the Indian Health Care Improvement Act"
+   },
+   "trigger": {
+    "start": 16644,
+    "end": 16649,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": {
+    "start": 17220,
+    "end": 17460,
+    "quote": "provide to the Contractor, and the Contractor shall provide to the United States, a written designation of a senior official to serve as a representative for notices, proposed amendments to the Contract, and other purposes for this Contract"
+   },
+   "trigger": {
+    "start": 17214,
+    "end": 17219,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "The object, a written designation, is printed once for both duties.",
+   "found_by": "a"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": {
+    "start": 17272,
+    "end": 17460,
+    "quote": "provide to the United States, a written designation of a senior official to serve as a representative for notices, proposed amendments to the Contract, and other purposes for this Contract"
+   },
+   "trigger": {
+    "start": 17266,
+    "end": 17271,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "action": {
+    "start": 18154,
+    "end": 18290,
+    "quote": "be admitted to any share or part of any contract executed pursuant to this Contract, or to any benefit that may arise from such contract"
+   },
+   "trigger": {
+    "start": 18148,
+    "end": 18153,
+    "quote": "shall"
+   },
+   "note": "'No Member of Congress, or resident commissioner' are not parties; 'No' carries the negative.",
+   "conditions": [
+    "x26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "action": {
+    "start": 19334,
+    "end": 19939,
+    "quote": "only contain—\n\n(i) terms that identify the programs, services, functions, and activities to be performed or administered, the general budget category assigned, the funds to be provided, and the time and method of payment; and\n\n(ii) subject to subsections (a) and (b) of section 102 of the Indian Self-Determination and Education Assistance Act (25 U.S.C. 5321), such other provisions, including a brief description of the programs, services, functions, and activities to be performed (including those supported by financial resources other than those provided by the Secretary), to which the parties agree"
+   },
+   "trigger": {
+    "start": 19328,
+    "end": 19333,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 1882,
+    "end": 1899,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 2140,
+    "end": 2154,
+    "quote": "this paragraph"
+   },
+   "targets": [
+    "c1(b)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 2295,
+    "end": 2312,
+    "quote": "subsection (a)(2)"
+   },
+   "targets": [
+    "c1(a)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 2600,
+    "end": 2617,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 4313,
+    "end": 4330,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 4837,
+    "end": 4854,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 4896,
+    "end": 4906,
+    "quote": "clause (i)"
+   },
+   "targets": [
+    "c1(b)(6)(B)(i)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 5522,
+    "end": 5532,
+    "quote": "clause (i)"
+   },
+   "targets": [
+    "c1(b)(6)(B)(i)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": {
+    "start": 7055,
+    "end": 7066,
+    "quote": "clause (ii)"
+   },
+   "targets": [
+    "c1(b)(7)(C)(ii)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 8051,
+    "end": 8067,
+    "quote": "subparagraph (A)"
+   },
+   "targets": [
+    "c1(b)(8)(A)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 9416,
+    "end": 9431,
+    "quote": "this subsection"
+   },
+   "targets": [
+    "c1(b)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 11821,
+    "end": 11837,
+    "quote": "subparagraph (B)"
+   },
+   "targets": [
+    "c1(b)(12)(B)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 12506,
+    "end": 12523,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 13201,
+    "end": 13218,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 13329,
+    "end": 13345,
+    "quote": "subparagraph (B)"
+   },
+   "targets": [
+    "c1(b)(15)(B)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": {
+    "start": 14204,
+    "end": 14221,
+    "quote": "subsection (d)(2)"
+   },
+   "targets": [
+    "c1(d)(2)"
+   ],
+   "note": "1(d)(2) is the Secretary's good faith duty, so this may be a misprint. Linked as printed.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": {
+    "start": 14352,
+    "end": 14369,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": {
+    "start": 14889,
+    "end": 14906,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": {
+    "start": 15386,
+    "end": 15400,
+    "quote": "this paragraph"
+   },
+   "targets": [
+    "c1(c)(4)"
+   ],
+   "note": "The document calls its (1), (2) level 'paragraph', so this is paragraph (4), not subparagraph (B).",
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": {
+    "start": 17074,
+    "end": 17091,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "at": {
+    "start": 17544,
+    "end": 17560,
+    "quote": "subparagraph (B)"
+   },
+   "targets": [
+    "c1(e)(2)(B)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": {
+    "start": 17949,
+    "end": 17966,
+    "quote": "subsection (f)(2)"
+   },
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": {
+    "start": 18050,
+    "end": 18066,
+    "quote": "subparagraph (A)"
+   },
+   "targets": [
+    "c1(e)(2)(A)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": {
+    "start": 18292,
+    "end": 18306,
+    "quote": "This paragraph"
+   },
+   "targets": [
+    "c1(e)(3)"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "at": {
+    "start": 19216,
+    "end": 19228,
+    "quote": "attachment 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "at": {
+    "start": 20092,
+    "end": 20104,
+    "quote": "attachment 2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

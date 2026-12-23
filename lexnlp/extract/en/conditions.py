@@ -19,6 +19,7 @@ from collections.abc import Generator
 import regex as re
 
 from lexnlp.extract.common.annotations.condition_annotation import ConditionAnnotation
+from lexnlp.extract.en.condition_clauses import find_condition_clause, find_governed_clause, get_condition_kind
 from lexnlp.extract.en.trigger_phrases import find_triggers, join_phrases
 
 CONDITION_PHRASES = [
@@ -69,7 +70,84 @@ CONDITION_PHRASES = [
     "provided, however, that",
     "provided, further",
     "provided, further, that",
+    "provided",
+    "subject only to",
+    "subject always to",
+    "subject in all respects to",
+    "subject exclusively to",
+    "if and as",
+    "if and when",
+    "if and to the extent",
+    "in case",
+    "in case of",
+    "in the case of",
+    "in default of",
+    "once",
+    "while",
+    "during",
+    "throughout",
+    "upon",
+    "whenever",
+    "assuming",
+    "depending on",
+    "depending upon",
+    "to the fullest extent",
+    "to the maximum extent",
+    "only if",
+    "only to the extent",
+    "even if",
+    "except",
+    "except for",
+    "except in",
+    "except with respect to",
+    "other than",
+    "excluding",
+    "exclusive of",
+    "save as",
+    "save for",
+    "with the exception of",
+    "without limiting",
+    "without prejudice to",
+    "regardless of",
+    "irrespective of",
 ]
+
+# The same words in another role: "the state where it is located", "based upon", "the Services provided by"
+_NOT_A_CONDITION = {
+    "where": re.compile(
+        r"(?<=\b(?:states?|places?|locations?|premises|jurisdictions?|countr(?:y|ies)|offices?|address(?:es)?|sites?|areas?|territor(?:y|ies)"
+        r"|court|city|county|instances?|room|facility|facilities)\s+)where|where(?=\s+(?:indicated|shown|marked))",
+        re.IGNORECASE,
+    ),
+    "provided": re.compile(
+        r"(?<![,;(]\s*)provided|provided(?=\s+(?:by|to|for|in|under|herein|hereunder|on|at|with|from|pursuant|above|below|as|and|or|through|therein)\b)",
+        re.IGNORECASE,
+    ),
+    # "upon" introduces a condition only when an event follows
+    "upon": re.compile(
+        r"(?<=\b(?:based|expires?|solely|relied|rely|relying|agreed|agreeing|depend(?:s|ed|ent)?|call(?:ed)?|incumbent|binding|imposed|conferred|levied)\s+)upon"
+        r"|upon(?!\s+(?:(?:the|an?|any|such|its|their|either|written|prior|\w+['’]s?|full|final|successful|satisfactory|mutual|early|earlier|later|of|occurrence|\w+ly)\s+){0,4}"
+        r"(?:terminat|expir|receipt|receiv|request|notice|notif|occur|complet|execut|deliver|approv|accept|breach|default|payment|closing|consummat|earlier|later"
+        r"|happen|death|dissol|bankrupt|insolv|consent|discover|written|demand|commence|exercis|effective|conclusion|satisf|fail|agreement|sale|transfer|merger|change|declar|determin|submission|issuance|filing|purchase|achiev|learning|becoming|cessation|surrender|return|publication|signature|signing|launch|shipment|entry|\w+ing\b))",
+        re.IGNORECASE,
+    ),
+    # "the Tenant is in default of the Lease" states a breach
+    "in default of": re.compile(
+        r"(?<=\b(?:is|are|was|were|be|been|being|not|remains?|then|party|materially)\s+)in", re.IGNORECASE
+    ),
+    "once": re.compile(
+        r"(?<=\b(?:at|than|more|only|not|least)\s+)once|once(?=\s+(?:every|per|a|each|in|again|or)\b|\s*[,.;)])",
+        re.IGNORECASE,
+    ),
+    "while": re.compile(r"(?<=\b(?:a|the|worth|short)\s+)while", re.IGNORECASE),
+    "excluding": re.compile(r"(?<=\b(?:of|by|for|from)\s+)excluding", re.IGNORECASE),
+}
+
+
+def _is_condition(text: str, start: int, end: int) -> bool:
+    other_role = _NOT_A_CONDITION.get(text[start:end].lower())
+    return not other_role or not other_role.match(text, start)
+
 
 # The pattern holds nothing but the phrases and their boundaries. Wildcards around them, which the
 # first versions had, backtrack catastrophically on trigger-free text (see find_triggers).
@@ -143,18 +221,26 @@ def get_condition_annotations(text: str, strict: bool = True) -> Generator[Condi
             Skip a trigger phrase which stands alone in its sentence.
 
     Yields:
-        ConditionAnnotation: ``pre`` and ``post`` reach to the neighbouring trigger phrases or to the
+        ConditionAnnotation: ``clause`` is the condition itself and ``governed`` what depends on it. ``pre`` and ``post`` reach to the neighbouring trigger phrases or to the
         bounds of the sentence, ``coords`` cover ``pre`` and the trigger phrase.
     """
 
-    for trigger in find_triggers(text, RE_CONDITION, "condition"):
+    for trigger in find_triggers(text, RE_CONDITION, "condition", _is_condition):
         if strict and not trigger.pre and not trigger.post:
             continue
+        clause = find_condition_clause(text, trigger.phrase, trigger.span, trigger.sentence)
+        governed = find_governed_clause(text, trigger.span, clause, trigger.sentence)
         yield ConditionAnnotation(
             coords=trigger.coords,
             condition=trigger.phrase,
             pre=trigger.pre,
             post=trigger.post,
+            kind=get_condition_kind(trigger.phrase),
+            cue_coords=trigger.span,
+            clause=text[slice(*clause)] if clause else None,
+            clause_coords=clause,
+            governed=text[slice(*governed)] if governed else None,
+            governed_coords=governed,
         )
 
 

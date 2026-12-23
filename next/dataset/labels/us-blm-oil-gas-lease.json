@@ -1,0 +1,4332 @@
+{
+ "format": "1.0",
+ "id": "us-blm-oil-gas-lease",
+ "language": "en",
+ "title": "BLM Form 3100-11, Lease for Oil and Gas (September 2025)",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "lease",
+ "split": "test",
+ "group": "blm-oil-gas-lease",
+ "publisher": "US Bureau of Land Management",
+ "page": "https://www.doi.gov/copyright",
+ "url": "https://www.blm.gov/sites/blm.gov/files/uploads/Services_National-Operations-Center_Eforms_Fluid-and-Solid-Minerals_3100-011.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "5db7dc45b5972844d325f13892f2afabd1c13ad72b582a3260fa63ba6d91340e",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 572,
+    "end": 608,
+    "quote": "1. Name Street City, State, Zip Code"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 610,
+    "end": 1138,
+    "quote": "2. This application for lease is for: (Check only one)  PUBLIC DOMAIN LANDS  ACQUIRED LANDS (percent U.S. interest ______) Surface managing agency if other than Bureau of Land Management (BLM): Unit/Project ______________ Legal description of land requested: *Parcel No.: *Sale Date (mm/dd/yyyy): _________________\n\nT. R. Meridian State County Total acres applied for ____________ Amount remitted: Filing fee $_______________________ Rental fee $ ___________________ Total $ ______________________ DO NOT WRITE BELOW THIS LINE"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Land included in lease",
+   "at": {
+    "start": 1140,
+    "end": 2600,
+    "quote": "3. Land included in lease:\n\nT. R. Meridian State County Total acres in lease ____________ Rental retained $ ____________ This lease is issued granting the exclusive right to drill for, mine, extract, remove and dispose of all the oil and gas (except helium) in the lands described in Item 3 together with the right to build and maintain necessary improvements thereupon for the term indicated below, subject to renewal or extension in accordance with the appropriate leasing authority. Rights granted are subject to applicable laws, the terms, conditions, and attached stipulations of this lease, the Secretary of the Interior's regulations and formal orders in effect as of lease issuance, and to regulations hereafter promulgated when not inconsistent with lease rights granted or specific provisions of this lease.\n\nFor a competitive lease, this lease is issued to the high bidder pursuant to the highest bidder’s duly executed bid form submitted under 43 CFR 3120 and is subject to the provisions of that bid and those specified on this form.\n\nType and primary term of lease: THE UNITED STATES OF AMERICA  Noncompetitive lease (ten years) by _______________________________________________________ (BLM)  Competitive lease (ten years) _________________________________________________________ (Title) (Date)  Other_________________________________________ EFFECTIVE DATE OF LEASE ______________________________ Continued on Page 2 (Form 3100-11, page 1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 2602,
+    "end": 6314,
+    "quote": "4. (a) Undersigned certifies that the lessee will comply with the Department of the Interior’s nonprocurement debarment and suspension regulations as required by 2 CFR 1400 subpart B and will communicate the requirement to comply with these regulations to persons with whom it does business related to this lease by including this term in its contracts and transactions.\n\n(b) For leases that may be issued as a result of the Mineral Leasing Act (MLA) of 1920, the undersigned certifies that: (1) the lessee is a citizen of the United States; an association (including partnerships and trusts) of such citizens; a municipality; or a corporation organized under the laws of the United States or of any State or Territory thereof; (2) all parties holding an interest in the lease are in compliance with 43 CFR parts 3000 and 3100 and the leasing authorities cited herein; (3) they are in compliance with the acreage limitation requirements wherein the bidder’s/lessee’s chargeable interests, direct and indirect, in each public domain and acquired lands separately in the same State, do not exceed 246,080 acres in oil and gas leases (of which up to 200,000 acres may be in oil and gas options, or 300,000 acres in leases in each leasing District in Alaska of which up to 200,000 acres may be in options); (4) the lessee is not considered a minor under the laws of the State in which the lands covered by this lease are located; (5) the lessee is in compliance with qualifications concerning Federal coal lease holdings provided in sec. 2(a)(2)(A) of the MLA (Title 30 U.S.C. 201(a)(2)(A)); (6) the lessee is in compliance with reclamation requirements for all Federal oil and gas lease holdings as required by sec. 17(g) of the MLA (Title 30 U.S.C. 226(g)); and (7) the lessee is not in violation of sec. 41 of the MLA (Title 30 U.S.C. 195)) .\n\n(c) For leases that may be issued as a result of this sale under the Department of the Interior Appropriations Act of 1981, the undersigned must:\n\n(1) be a citizen or national of the United States; a citizen of another country lawfully admitted for permanent residence; a private, public or municipal corporation organized under the laws of the United States or of any State or Territory thereof; an association (including partnerships and trusts) of such citizens, nationals, resident citizens of another country or private, public or municipal corporations; and (2) certify that all parties in interest are in compliance with 43 CFR part 3130 and the leasing authority cited herein.\n\n(d) Undersigned agrees that signature to this lease constitutes acceptance of this lease, including all terms, conditions, and stipulations of which the lessee has been given notice, and any amendment or separate lease that may include any land described in this lease open to leasing at the time this lease was filed but omitted for any reason from this lease.\n\nThis application will be rejected and will afford the applicant no priority if it is not properly completed in accordance with the regulations, or if it is not accompanied by the required payments.\n\nDuly executed this _______________ day of _________________________, 20____ _________________________________________ (Signature of Lessee or Attorney-in-fact) _____________________________________ ______________________________________________ (Name of President of Company) (Name of Vice President of Company)  See attachment for additional principals Title 18 U.S.C. 1001 and Title 43 U.S.C. 1212 make it a crime for any person knowingly and willfully to make to any Department or agency of the United States any false, fictitious, or fraudulent statements or representations as to any matter within its jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 2605,
+    "end": 2972,
+    "quote": "(a) Undersigned certifies that the lessee will comply with the Department of the Interior’s nonprocurement debarment and suspension regulations as required by 2 CFR 1400 subpart B and will communicate the requirement to comply with these regulations to persons with whom it does business related to this lease by including this term in its contracts and transactions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 2974,
+    "end": 4443,
+    "quote": "(b) For leases that may be issued as a result of the Mineral Leasing Act (MLA) of 1920, the undersigned certifies that: (1) the lessee is a citizen of the United States; an association (including partnerships and trusts) of such citizens; a municipality; or a corporation organized under the laws of the United States or of any State or Territory thereof; (2) all parties holding an interest in the lease are in compliance with 43 CFR parts 3000 and 3100 and the leasing authorities cited herein; (3) they are in compliance with the acreage limitation requirements wherein the bidder’s/lessee’s chargeable interests, direct and indirect, in each public domain and acquired lands separately in the same State, do not exceed 246,080 acres in oil and gas leases (of which up to 200,000 acres may be in oil and gas options, or 300,000 acres in leases in each leasing District in Alaska of which up to 200,000 acres may be in options); (4) the lessee is not considered a minor under the laws of the State in which the lands covered by this lease are located; (5) the lessee is in compliance with qualifications concerning Federal coal lease holdings provided in sec. 2(a)(2)(A) of the MLA (Title 30 U.S.C. 201(a)(2)(A)); (6) the lessee is in compliance with reclamation requirements for all Federal oil and gas lease holdings as required by sec. 17(g) of the MLA (Title 30 U.S.C. 226(g)); and (7) the lessee is not in violation of sec. 41 of the MLA (Title 30 U.S.C. 195)) ."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b1",
+   "label": "4(b)(1)",
+   "parent": "c4b",
+   "at": {
+    "start": 3094,
+    "end": 3329,
+    "quote": "(1) the lessee is a citizen of the United States; an association (including partnerships and trusts) of such citizens; a municipality; or a corporation organized under the laws of the United States or of any State or Territory thereof;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b2",
+   "label": "4(b)(2)",
+   "parent": "c4b",
+   "at": {
+    "start": 3330,
+    "end": 3470,
+    "quote": "(2) all parties holding an interest in the lease are in compliance with 43 CFR parts 3000 and 3100 and the leasing authorities cited herein;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b3",
+   "label": "4(b)(3)",
+   "parent": "c4b",
+   "at": {
+    "start": 3471,
+    "end": 3904,
+    "quote": "(3) they are in compliance with the acreage limitation requirements wherein the bidder’s/lessee’s chargeable interests, direct and indirect, in each public domain and acquired lands separately in the same State, do not exceed 246,080 acres in oil and gas leases (of which up to 200,000 acres may be in oil and gas options, or 300,000 acres in leases in each leasing District in Alaska of which up to 200,000 acres may be in options);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b4",
+   "label": "4(b)(4)",
+   "parent": "c4b",
+   "at": {
+    "start": 3905,
+    "end": 4027,
+    "quote": "(4) the lessee is not considered a minor under the laws of the State in which the lands covered by this lease are located;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b5",
+   "label": "4(b)(5)",
+   "parent": "c4b",
+   "at": {
+    "start": 4028,
+    "end": 4189,
+    "quote": "(5) the lessee is in compliance with qualifications concerning Federal coal lease holdings provided in sec. 2(a)(2)(A) of the MLA (Title 30 U.S.C. 201(a)(2)(A));"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b6",
+   "label": "4(b)(6)",
+   "parent": "c4b",
+   "at": {
+    "start": 4190,
+    "end": 4361,
+    "quote": "(6) the lessee is in compliance with reclamation requirements for all Federal oil and gas lease holdings as required by sec. 17(g) of the MLA (Title 30 U.S.C. 226(g)); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b7",
+   "label": "4(b)(7)",
+   "parent": "c4b",
+   "at": {
+    "start": 4362,
+    "end": 4443,
+    "quote": "(7) the lessee is not in violation of sec. 41 of the MLA (Title 30 U.S.C. 195)) ."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4c",
+   "label": "4(c)",
+   "parent": "c4",
+   "at": {
+    "start": 4445,
+    "end": 5129,
+    "quote": "(c) For leases that may be issued as a result of this sale under the Department of the Interior Appropriations Act of 1981, the undersigned must:\n\n(1) be a citizen or national of the United States; a citizen of another country lawfully admitted for permanent residence; a private, public or municipal corporation organized under the laws of the United States or of any State or Territory thereof; an association (including partnerships and trusts) of such citizens, nationals, resident citizens of another country or private, public or municipal corporations; and (2) certify that all parties in interest are in compliance with 43 CFR part 3130 and the leasing authority cited herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4c1",
+   "label": "4(c)(1)",
+   "parent": "c4c",
+   "at": {
+    "start": 4592,
+    "end": 5008,
+    "quote": "(1) be a citizen or national of the United States; a citizen of another country lawfully admitted for permanent residence; a private, public or municipal corporation organized under the laws of the United States or of any State or Territory thereof; an association (including partnerships and trusts) of such citizens, nationals, resident citizens of another country or private, public or municipal corporations; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4c2",
+   "label": "4(c)(2)",
+   "parent": "c4c",
+   "at": {
+    "start": 5009,
+    "end": 5129,
+    "quote": "(2) certify that all parties in interest are in compliance with 43 CFR part 3130 and the leasing authority cited herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4d",
+   "label": "4(d)",
+   "parent": "c4",
+   "at": {
+    "start": 5131,
+    "end": 6314,
+    "quote": "(d) Undersigned agrees that signature to this lease constitutes acceptance of this lease, including all terms, conditions, and stipulations of which the lessee has been given notice, and any amendment or separate lease that may include any land described in this lease open to leasing at the time this lease was filed but omitted for any reason from this lease.\n\nThis application will be rejected and will afford the applicant no priority if it is not properly completed in accordance with the regulations, or if it is not accompanied by the required payments.\n\nDuly executed this _______________ day of _________________________, 20____ _________________________________________ (Signature of Lessee or Attorney-in-fact) _____________________________________ ______________________________________________ (Name of President of Company) (Name of Vice President of Company)  See attachment for additional principals Title 18 U.S.C. 1001 and Title 43 U.S.C. 1212 make it a crime for any person knowingly and willfully to make to any Department or agency of the United States any false, fictitious, or fraudulent statements or representations as to any matter within its jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cLT",
+   "label": "LEASE TERMS",
+   "heading": "LEASE TERMS",
+   "at": {
+    "start": 6316,
+    "end": 15476,
+    "quote": "LEASE TERMS\n\nSec. 1. Rentals - Rentals must be paid to proper office of lessor suspended by the Secretary upon a sufficient showing by lessee. in advance of each lease year. Annual rental rates per acre or fraction thereof are: Sec. 2. Royalties--Royalties must be paid to proper office of lessor. Royalties must be computed in accordance with regulations on\n\n(a) Noncompetitive lease, $3.00 for the first 2 years; $5.00 production removed or sold. Royalty rates are: for years 3 through 8; thereafter $15.00;\n\n(b) Competitive lease, $3.00 for the first 2 years; $5.00 for (a) Noncompetitive lease, 12.5%; years 3 through 8; thereafter $15.00; (b) Competitive lease, 12.5%;\n\n(c) Other, see attachment; or (c) Other, see attachment; or as specified in regulations at the time this lease is issued. as specified in regulations at the time this lease is issued.\n\nIf this lease or a portion thereof is committed to an approved Lessor reserves the right to specify whether royalty is to be paid cooperative or unit plan which includes a well capable of in value or in kind, and the right to establish reasonable minimum producing leased resources, and the plan contains a provision values on products after giving lessee notice and an opportunity for allocation of production, royalties must be paid on the to be heard. When paid in value, royalties must be due and payable production allocated to this lease. However, annual rentals on the last day of the month following the month in which must continue to be due at the rate specified in (a) or (b) production occurred. When paid in kind, production must be rentals for those lands not within a participating area. delivered, unless otherwise agreed to by lessor, in merchantable condition on the premises where produced without cost to lessor. Failure to pay annual rental, if due, on or before the Lessee must not be required to hold such production in storage anniversary date of this lease (or next official working day if beyond the last day of the month following the month in which office is closed) must automatically terminate this lease by production occurred, nor must lessee be held liable for loss or operation of law. Rentals may be waived, reduced, or destruction of royalty oil or other products in storage from causes Continued on Page 3 (Form 3100-11, page 2) beyond the reasonable control of lessee. or, if an audit or investigation is underway, until released of the obligation to maintain such records by lessor. Minimum royalty in lieu of rental of not less than the rental which otherwise would be required for that lease year must During existence of this lease, information obtained under this be payable at the end of each lease year beginning on or after section will be closed to inspection by the public in accordance a discovery in paying quantities. This minimum royalty may with the Freedom of Information Act (5 U.S.C. 552). be waived, suspended, or reduced, and the above royalty rates may be reduced, for all or portions of this lease if the Sec. 6. Conduct of operations - Lessee must conduct operations in Secretary determines that such action is necessary to a manner that minimizes adverse impacts to the land, air, and encourage the greatest ultimate recovery of the leased water, to cultural, biological, visual, and other resources, and to resources, or is otherwise justified. other land uses or users. Lessee must take reasonable measures deemed necessary by lessor to accomplish the intent of this An interest charge will be assessed on late royalty payments section. To the extent consistent with lease rights granted, such or underpayments in accordance with the Federal Oil and measures may include, but are not limited to, modification to Gas Royalty Management Act of 1982 (FOGRMA) (30 siting or design of facilities, timing of operations, and U.S.C. 1701). Lessee must be liable for royalty payments on specification of interim and final reclamation measures. Lessor oil and gas lost or wasted from a lease site when such loss or reserves the right to continue existing uses and to authorize future waste is due to negligence on the part of the operator, or due uses upon or in the leased lands, including the approval of to the failure to comply with any rule, regulation, order, or easements or rights-of-way. Such uses must be conditioned so as citation issued under FOGRMA or the leasing authority. to prevent unnecessary or unreasonable interference with rights of lessee. Sec. 3. Bonds - A bond must be filed and maintained for lease operations as required under regulations. Prior to disturbing the surface of the leased lands, lessee must contact lessor to be apprised of procedures to be followed and Sec. 4. Diligence, rate of development, unitization, and modifications or reclamation measures that may be necessary. drainage - Lessee must exercise reasonable diligence in Areas to be disturbed may require inventories or special studies to developing and producing, and must prevent unnecessary determine the extent of impacts to other resources. Lessee may be damage to, loss of, or waste of leased resources. Lessor required to complete minor inventories or short term special reserves right to specify rates of development and production studies under guidelines provided by lessor. If in the conduct of in the public interest and to require lessee to subscribe to a operations, threatened or endangered species, objects of historic cooperative or unit plan, within 30 days of notice, if deemed or scientific interest, or substantial unanticipated environmental necessary for proper development and operation of area, effects are observed, lessee must immediately contact lessor. field, or pool embracing these leased lands. Lessee must drill Lessee must cease any operations that would result in the and produce wells necessary to protect leased lands from destruction of such species or objects. drainage or pay compensatory royalty for drainage in amount determined by lessor. Sec. 7. Mining operations - To the extent that impacts from mining operations would be substantially different or greater than those Sec. 5. Documents, evidence, and inspection - Lessee must associated with normal drilling operations, lessor reserves the file with proper office of lessor, not later than 30 days after right to deny approval of such operations. effective date thereof, any contract or evidence of other arrangement for sale or disposal of production. At such times and Sec. 8. Extraction of helium - Lessor reserves the option of in such form as lessor may prescribe, lessee must furnish extracting or having extracted helium from gas production in a detailed statements showing amounts and quality of all manner specified and by means provided by lessor at no expense products removed and sold, proceeds therefrom, and amount or loss to lessee or owner of the gas. Lessee must include in any used for production purposes or unavoidably lost. Lessee contract of sale of gas the provisions of this section. may be required to provide plats and schematic diagrams showing development work and improvements, and reports Sec. 9. Damages to property - Lessee must pay lessor for damage with respect to parties in interest, expenditures, and to lessor's improvements and must save and hold lessor harmless depreciation costs. In the form prescribed by lessor, lessee from all claims for damage or harm to persons or property as a must keep a daily drilling record, a log, information on well result of lease operations. surveys and tests, and a record of subsurface investigations and furnish copies to lessor when required. Lessee must keep Sec. 10. Protection of diverse interests - Lessee must pay, when open at all reasonable times for inspection by any due, all taxes legally assessed and levied under laws of the State representative of lessor, the leased premises and all wells, or the United States; accord all employees complete freedom of improvements, machinery, and fixtures thereon, and all purchase; pay all wages at least twice each month in lawful money books, accounts, maps, and records relative to operations, of the United States; maintain a safe working environment in surveys, or investigations on or in the leased lands. Lessee accordance with standard industry practices; and take measures must maintain copies of all contracts, sales agreements, necessary to protect the health and safety of the public. accounting records, and documentation such as billings, invoices, or similar documentation that supports costs Lessor reserves the right to ensure that production is sold at claimed as manufacturing, preparation, and/or transportation reasonable prices and to prevent monopoly. If lessee operates a costs. All such records must be maintained in lessee's pipeline, or owns controlling interest in a pipeline or a company accounting offices for future audit by lessor. Lessee must operating a pipeline, which may be operated accessible to oil maintain required records for 6 years after they are generated derived from these leased lands, lessee must comply with section Continued on Page 4 (Form 3100-11, page 3) 28 of the MLA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs1",
+   "label": "Sec. 1",
+   "heading": "Rentals",
+   "parent": "cLT",
+   "at": {
+    "start": 6329,
+    "end": 6543,
+    "quote": "Sec. 1. Rentals - Rentals must be paid to proper office of lessor suspended by the Secretary upon a sufficient showing by lessee. in advance of each lease year. Annual rental rates per acre or fraction thereof are:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs2",
+   "label": "Sec. 2",
+   "heading": "Royalties",
+   "parent": "cLT",
+   "at": {
+    "start": 6544,
+    "end": 6674,
+    "quote": "Sec. 2. Royalties--Royalties must be paid to proper office of lessor. Royalties must be computed in accordance with regulations on"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs1a",
+   "label": "Sec. 1(a)",
+   "parent": "cs1",
+   "at": {
+    "start": 6676,
+    "end": 6825,
+    "quote": "(a) Noncompetitive lease, $3.00 for the first 2 years; $5.00 production removed or sold. Royalty rates are: for years 3 through 8; thereafter $15.00;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs1b",
+   "label": "Sec. 1(b)",
+   "parent": "cs1",
+   "at": {
+    "start": 6827,
+    "end": 6888,
+    "quote": "(b) Competitive lease, $3.00 for the first 2 years; $5.00 for"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs2a",
+   "label": "Sec. 2(a)",
+   "parent": "cs2",
+   "at": {
+    "start": 6889,
+    "end": 6959,
+    "quote": "(a) Noncompetitive lease, 12.5%; years 3 through 8; thereafter $15.00;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs2b",
+   "label": "Sec. 2(b)",
+   "parent": "cs2",
+   "at": {
+    "start": 6960,
+    "end": 6989,
+    "quote": "(b) Competitive lease, 12.5%;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs1c",
+   "label": "Sec. 1(c)",
+   "parent": "cs1",
+   "at": {
+    "start": 6991,
+    "end": 7020,
+    "quote": "(c) Other, see attachment; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs2c",
+   "label": "Sec. 2(c)",
+   "parent": "cs2",
+   "at": {
+    "start": 7021,
+    "end": 9340,
+    "quote": "(c) Other, see attachment; or as specified in regulations at the time this lease is issued. as specified in regulations at the time this lease is issued.\n\nIf this lease or a portion thereof is committed to an approved Lessor reserves the right to specify whether royalty is to be paid cooperative or unit plan which includes a well capable of in value or in kind, and the right to establish reasonable minimum producing leased resources, and the plan contains a provision values on products after giving lessee notice and an opportunity for allocation of production, royalties must be paid on the to be heard. When paid in value, royalties must be due and payable production allocated to this lease. However, annual rentals on the last day of the month following the month in which must continue to be due at the rate specified in (a) or (b) production occurred. When paid in kind, production must be rentals for those lands not within a participating area. delivered, unless otherwise agreed to by lessor, in merchantable condition on the premises where produced without cost to lessor. Failure to pay annual rental, if due, on or before the Lessee must not be required to hold such production in storage anniversary date of this lease (or next official working day if beyond the last day of the month following the month in which office is closed) must automatically terminate this lease by production occurred, nor must lessee be held liable for loss or operation of law. Rentals may be waived, reduced, or destruction of royalty oil or other products in storage from causes Continued on Page 3 (Form 3100-11, page 2) beyond the reasonable control of lessee. or, if an audit or investigation is underway, until released of the obligation to maintain such records by lessor. Minimum royalty in lieu of rental of not less than the rental which otherwise would be required for that lease year must During existence of this lease, information obtained under this be payable at the end of each lease year beginning on or after section will be closed to inspection by the public in accordance a discovery in paying quantities. This minimum royalty may with the Freedom of Information Act (5 U.S.C. 552). be waived, suspended, or reduced, and the above royalty rates may be reduced, for all or portions of this lease if the"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs6",
+   "label": "Sec. 6",
+   "heading": "Conduct of operations",
+   "parent": "cLT",
+   "at": {
+    "start": 9341,
+    "end": 10792,
+    "quote": "Sec. 6. Conduct of operations - Lessee must conduct operations in Secretary determines that such action is necessary to a manner that minimizes adverse impacts to the land, air, and encourage the greatest ultimate recovery of the leased water, to cultural, biological, visual, and other resources, and to resources, or is otherwise justified. other land uses or users. Lessee must take reasonable measures deemed necessary by lessor to accomplish the intent of this An interest charge will be assessed on late royalty payments section. To the extent consistent with lease rights granted, such or underpayments in accordance with the Federal Oil and measures may include, but are not limited to, modification to Gas Royalty Management Act of 1982 (FOGRMA) (30 siting or design of facilities, timing of operations, and U.S.C. 1701). Lessee must be liable for royalty payments on specification of interim and final reclamation measures. Lessor oil and gas lost or wasted from a lease site when such loss or reserves the right to continue existing uses and to authorize future waste is due to negligence on the part of the operator, or due uses upon or in the leased lands, including the approval of to the failure to comply with any rule, regulation, order, or easements or rights-of-way. Such uses must be conditioned so as citation issued under FOGRMA or the leasing authority. to prevent unnecessary or unreasonable interference with rights of lessee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs3",
+   "label": "Sec. 3",
+   "heading": "Bonds",
+   "parent": "cLT",
+   "at": {
+    "start": 10793,
+    "end": 11024,
+    "quote": "Sec. 3. Bonds - A bond must be filed and maintained for lease operations as required under regulations. Prior to disturbing the surface of the leased lands, lessee must contact lessor to be apprised of procedures to be followed and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs4",
+   "label": "Sec. 4",
+   "heading": "Diligence, rate of development, unitization, and drainage",
+   "parent": "cLT",
+   "at": {
+    "start": 11025,
+    "end": 12309,
+    "quote": "Sec. 4. Diligence, rate of development, unitization, and modifications or reclamation measures that may be necessary. drainage - Lessee must exercise reasonable diligence in Areas to be disturbed may require inventories or special studies to developing and producing, and must prevent unnecessary determine the extent of impacts to other resources. Lessee may be damage to, loss of, or waste of leased resources. Lessor required to complete minor inventories or short term special reserves right to specify rates of development and production studies under guidelines provided by lessor. If in the conduct of in the public interest and to require lessee to subscribe to a operations, threatened or endangered species, objects of historic cooperative or unit plan, within 30 days of notice, if deemed or scientific interest, or substantial unanticipated environmental necessary for proper development and operation of area, effects are observed, lessee must immediately contact lessor. field, or pool embracing these leased lands. Lessee must drill Lessee must cease any operations that would result in the and produce wells necessary to protect leased lands from destruction of such species or objects. drainage or pay compensatory royalty for drainage in amount determined by lessor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs7",
+   "label": "Sec. 7",
+   "heading": "Mining operations",
+   "parent": "cLT",
+   "at": {
+    "start": 12310,
+    "end": 12442,
+    "quote": "Sec. 7. Mining operations - To the extent that impacts from mining operations would be substantially different or greater than those"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs5",
+   "label": "Sec. 5",
+   "heading": "Documents, evidence, and inspection",
+   "parent": "cLT",
+   "at": {
+    "start": 12443,
+    "end": 12795,
+    "quote": "Sec. 5. Documents, evidence, and inspection - Lessee must associated with normal drilling operations, lessor reserves the file with proper office of lessor, not later than 30 days after right to deny approval of such operations. effective date thereof, any contract or evidence of other arrangement for sale or disposal of production. At such times and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs8",
+   "label": "Sec. 8",
+   "heading": "Extraction of helium",
+   "parent": "cLT",
+   "at": {
+    "start": 12796,
+    "end": 13443,
+    "quote": "Sec. 8. Extraction of helium - Lessor reserves the option of in such form as lessor may prescribe, lessee must furnish extracting or having extracted helium from gas production in a detailed statements showing amounts and quality of all manner specified and by means provided by lessor at no expense products removed and sold, proceeds therefrom, and amount or loss to lessee or owner of the gas. Lessee must include in any used for production purposes or unavoidably lost. Lessee contract of sale of gas the provisions of this section. may be required to provide plats and schematic diagrams showing development work and improvements, and reports"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs9",
+   "label": "Sec. 9",
+   "heading": "Damages to property",
+   "parent": "cLT",
+   "at": {
+    "start": 13444,
+    "end": 13962,
+    "quote": "Sec. 9. Damages to property - Lessee must pay lessor for damage with respect to parties in interest, expenditures, and to lessor's improvements and must save and hold lessor harmless depreciation costs. In the form prescribed by lessor, lessee from all claims for damage or harm to persons or property as a must keep a daily drilling record, a log, information on well result of lease operations. surveys and tests, and a record of subsurface investigations and furnish copies to lessor when required. Lessee must keep"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs10",
+   "label": "Sec. 10",
+   "heading": "Protection of diverse interests",
+   "parent": "cLT",
+   "at": {
+    "start": 13963,
+    "end": 15476,
+    "quote": "Sec. 10. Protection of diverse interests - Lessee must pay, when open at all reasonable times for inspection by any due, all taxes legally assessed and levied under laws of the State representative of lessor, the leased premises and all wells, or the United States; accord all employees complete freedom of improvements, machinery, and fixtures thereon, and all purchase; pay all wages at least twice each month in lawful money books, accounts, maps, and records relative to operations, of the United States; maintain a safe working environment in surveys, or investigations on or in the leased lands. Lessee accordance with standard industry practices; and take measures must maintain copies of all contracts, sales agreements, necessary to protect the health and safety of the public. accounting records, and documentation such as billings, invoices, or similar documentation that supports costs Lessor reserves the right to ensure that production is sold at claimed as manufacturing, preparation, and/or transportation reasonable prices and to prevent monopoly. If lessee operates a costs. All such records must be maintained in lessee's pipeline, or owns controlling interest in a pipeline or a company accounting offices for future audit by lessor. Lessee must operating a pipeline, which may be operated accessible to oil maintain required records for 6 years after they are generated derived from these leased lands, lessee must comply with section Continued on Page 4 (Form 3100-11, page 3) 28 of the MLA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIA1",
+   "label": "INSTRUCTIONS A.1",
+   "parent": "cIA",
+   "at": {
+    "start": 15478,
+    "end": 15535,
+    "quote": "1. Page 1 of this form is to be completed only by parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs11",
+   "label": "Sec. 11",
+   "heading": "Transfer of lease interests and relinquishment of lease",
+   "parent": "cLT",
+   "at": {
+    "start": 15536,
+    "end": 16088,
+    "quote": "Sec. 11. Transfer of lease interests and relinquishment of applying for a noncompetitive lease. The information in lease - As required by regulations, lessee must file with Item 2 is already provided to you in the BLM’s Notice of lessor any assignment or other transfer of an interest in this Competitive Lease Sale. The BLM will complete page 1 of lease. Lessee may relinquish this lease or any legal the form for all other types of leases. subdivision by filing in the proper office a written relinquishment, which will be effective as of the date of"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIA2",
+   "label": "INSTRUCTIONS A.2",
+   "parent": "cIA",
+   "at": {
+    "start": 16089,
+    "end": 16244,
+    "quote": "2. Entries must be typed or printed plainly. filing, subject to the continued obligation of the lessee and surety to pay all accrued rentals and royalties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIA3",
+   "label": "INSTRUCTIONS A.3",
+   "parent": "cIA",
+   "at": {
+    "start": 16245,
+    "end": 16351,
+    "quote": "3. An application must be filed in the proper BLM State Office. Refer to 43 CFR 1821 for office locations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs12",
+   "label": "Sec. 12",
+   "heading": "Delivery of premises",
+   "parent": "cLT",
+   "at": {
+    "start": 16352,
+    "end": 16465,
+    "quote": "Sec. 12. Delivery of premises - At such time as all or portions of this lease are returned to lessor, lessee must"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIA4",
+   "label": "INSTRUCTIONS A.4",
+   "parent": "cIA",
+   "at": {
+    "start": 16466,
+    "end": 16718,
+    "quote": "4. If more space is needed, additional sheets must be attached place affected wells in condition for suspension or to the form submitted. abandonment, reclaim the land as specified by lessor and, within a reasonable period of time, remove equipment and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIB",
+   "label": "INSTRUCTIONS B",
+   "heading": "Special",
+   "parent": "cI",
+   "at": {
+    "start": 16719,
+    "end": 16866,
+    "quote": "B. Special: improvements not deemed necessary by lessor for preservation of producible wells . Item 1 – Enter applicant’s name and mailing address."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIB1",
+   "label": "INSTRUCTIONS B Item 1",
+   "parent": "cIB",
+   "at": {
+    "start": 16814,
+    "end": 16866,
+    "quote": "Item 1 – Enter applicant’s name and mailing address."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs13",
+   "label": "Sec. 13",
+   "heading": "Proceedings in case of default",
+   "parent": "cLT",
+   "at": {
+    "start": 16868,
+    "end": 16928,
+    "quote": "Sec. 13. Proceedings in case of default - If lessee fails to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIB2",
+   "label": "INSTRUCTIONS B Item 2",
+   "parent": "cIB",
+   "at": {
+    "start": 16929,
+    "end": 18050,
+    "quote": "Item 2 – Identify the mineral status and, if acquired lands, comply with any provisions of this lease, and the percentage of Federal ownership of applied for minerals. Indicate noncompliance continues for 30 days after written notice the agency controlling the surface of the land and the name of the thereof, this lease will be subject to cancellation unless or unit or project which the land is a part. The same application may until the leasehold contains a well capable of production of not include both Public Domain and Acquired lands. The oil or gas in paying quantities, or the lease is committed to description of land must conform to 43 CFR 3110. A single parcel an approved cooperative or unit plan or communitization number, Sale Date, and a legal land description must exactly agreement which contains a well capable of production of match the land description of a parcel that was offered in the unitized substances in paying quantities. This provision will Notice of Competitive Lease Sale. not be construed to prevent the exercise by lessor of any other legal and equitable remedy, including waiver of the"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIBp",
+   "label": "Payments",
+   "heading": "Payments",
+   "parent": "cIB",
+   "at": {
+    "start": 18051,
+    "end": 18652,
+    "quote": "Payments: To submit payment, reach out to the appropriate State default. Any such remedy or waiver will not prevent later Office to submit your payment electronically to the BLM. The cancellation for the same default occurring at any other time. amount remitted must include the filing fee and the first year’s Lessee will be subject to applicable previsions and penalties rental at the rate of $3.00 per acre or fraction thereof. The full of FOGRMA (30 U.S.C. 1701). rental based on the total acreage applied for must accompany an application even if the mineral interest of the United States is less"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs14",
+   "label": "Sec. 14",
+   "heading": "Heirs and successors-in-interest",
+   "parent": "cLT",
+   "at": {
+    "start": 18653,
+    "end": 19309,
+    "quote": "Sec. 14. Heirs and successors-in-interest - Each obligation than 100 percent. The filing fee will be retained as a service of this lease will extend to and be binding upon, and every charge even if the application is completely rejected or benefit hereof will inure to the heirs, executors, withdrawn. To protect priority, it is important that the rental administrators, successors, beneficiaries, or assignees of submitted be sufficient to cover all the land requested. If the offer the respective parties hereto. is withdrawn or rejected in whole or in part before a lease issues, the rental remitted for the parts withdrawn or rejected will be returned."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIB3",
+   "label": "INSTRUCTIONS B Item 3",
+   "parent": "cIB",
+   "at": {
+    "start": 19311,
+    "end": 19370,
+    "quote": "Item 3 – This space will be completed by the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI",
+   "label": "INSTRUCTIONS",
+   "heading": "INSTRUCTIONS",
+   "at": {
+    "start": 19371,
+    "end": 19440,
+    "quote": "INSTRUCTIONS\n\nA. General:\n\nContinued on Page 5 (Form 3100-11, page 4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIA",
+   "label": "INSTRUCTIONS A",
+   "heading": "General",
+   "parent": "cI",
+   "at": {
+    "start": 19385,
+    "end": 19440,
+    "quote": "A. General:\n\nContinued on Page 5 (Form 3100-11, page 4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN",
+   "label": "NOTICES",
+   "heading": "NOTICES",
+   "at": {
+    "start": 19441,
+    "end": 20694,
+    "quote": "NOTICES\n\nThis form is exempt from the Paperwork Reduction Act of 1995 (P.L. 104-13) under 5 CFR 1320.3(h)(1).\n\nThe Privacy Act of 1974 and the regulations in 43 CFR 2.48(d) provide that you be furnished with the following information in connection with information required by this oil and gas lease.\n\nAUTHORITY: 30 U.S.C. 181 et seq.; 30 U.S.C 351-359; 42 U.S.C. 6508.\n\nPRINCIPAL PURPOSE: The information is to be used to process oil and gas leases.\n\nROUTINE USES: (1) The adjudication of the lessee's rights to the land or resources. (2) Documentation for public information in support of notations made on land status records for the management, disposal, and use of public lands and resources. (3) Transfer to appropriate Federal agencies when consent or concurrence is required prior to granting a right in public lands or resources. (4)(5) Information from the record and/or the record will be transferred to appropriate Federal, State, local or foreign agencies, when relevant to civil, criminal or regulatory investigations or prosecutions.\n\nEFFECT OF NOT PROVIDING INFORMATION: Disclosure of the information is voluntary. If all the information is not provided, the lease may be rejected. See regulations at 43 CFR 3100.\n\n(Form 3100-11, page 5)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN1",
+   "label": "AUTHORITY",
+   "heading": "AUTHORITY",
+   "parent": "cN",
+   "at": {
+    "start": 19743,
+    "end": 19810,
+    "quote": "AUTHORITY: 30 U.S.C. 181 et seq.; 30 U.S.C 351-359; 42 U.S.C. 6508."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN2",
+   "label": "PRINCIPAL PURPOSE",
+   "heading": "PRINCIPAL PURPOSE",
+   "parent": "cN",
+   "at": {
+    "start": 19812,
+    "end": 19891,
+    "quote": "PRINCIPAL PURPOSE: The information is to be used to process oil and gas leases."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN3",
+   "label": "ROUTINE USES",
+   "heading": "ROUTINE USES",
+   "parent": "cN",
+   "at": {
+    "start": 19893,
+    "end": 20489,
+    "quote": "ROUTINE USES: (1) The adjudication of the lessee's rights to the land or resources. (2) Documentation for public information in support of notations made on land status records for the management, disposal, and use of public lands and resources. (3) Transfer to appropriate Federal agencies when consent or concurrence is required prior to granting a right in public lands or resources. (4)(5) Information from the record and/or the record will be transferred to appropriate Federal, State, local or foreign agencies, when relevant to civil, criminal or regulatory investigations or prosecutions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN31",
+   "label": "ROUTINE USES (1)",
+   "parent": "cN3",
+   "at": {
+    "start": 19907,
+    "end": 19976,
+    "quote": "(1) The adjudication of the lessee's rights to the land or resources."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN32",
+   "label": "ROUTINE USES (2)",
+   "parent": "cN3",
+   "at": {
+    "start": 19977,
+    "end": 20138,
+    "quote": "(2) Documentation for public information in support of notations made on land status records for the management, disposal, and use of public lands and resources."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN33",
+   "label": "ROUTINE USES (3)",
+   "parent": "cN3",
+   "at": {
+    "start": 20139,
+    "end": 20279,
+    "quote": "(3) Transfer to appropriate Federal agencies when consent or concurrence is required prior to granting a right in public lands or resources."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN34",
+   "label": "ROUTINE USES (4)",
+   "parent": "cN3",
+   "at": {
+    "start": 20280,
+    "end": 20283,
+    "quote": "(4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cN35",
+   "label": "ROUTINE USES (5)",
+   "parent": "cN3",
+   "at": {
+    "start": 20283,
+    "end": 20489,
+    "quote": "(5) Information from the record and/or the record will be transferred to appropriate Federal, State, local or foreign agencies, when relevant to civil, criminal or regulatory investigations or prosecutions."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cN4",
+   "label": "EFFECT OF NOT PROVIDING INFORMATION",
+   "heading": "EFFECT OF NOT PROVIDING INFORMATION",
+   "parent": "cN",
+   "at": {
+    "start": 20491,
+    "end": 20694,
+    "quote": "EFFECT OF NOT PROVIDING INFORMATION: Disclosure of the information is voluntary. If all the information is not provided, the lease may be rejected. See regulations at 43 CFR 3100.\n\n(Form 3100-11, page 5)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p4",
+   "name": "Secretary of the Interior",
+   "kind": "public_body",
+   "role": "Secretary",
+   "aliases": [
+    "Secretary"
+   ],
+   "at": {
+    "start": 1741,
+    "end": 1766,
+    "quote": "Secretary of the Interior"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1741,
+     "end": 1766,
+     "quote": "Secretary of the Interior"
+    },
+    {
+     "start": 6412,
+     "end": 6421,
+     "quote": "Secretary"
+    },
+    {
+     "start": 9407,
+     "end": 9416,
+     "quote": "Secretary"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "THE UNITED STATES OF AMERICA",
+   "kind": "public_body",
+   "role": "lessor",
+   "aliases": [
+    "Lessor",
+    "lessor",
+    "UNITED STATES",
+    "Bureau of Land Management",
+    "BUREAU OF LAND MANAGEMENT",
+    "BLM"
+   ],
+   "at": {
+    "start": 2220,
+    "end": 2248,
+    "quote": "THE UNITED STATES OF AMERICA"
+   },
+   "note": "\"United States\" in ordinary capitals is not an alias because it is mostly used for the country",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 14,
+     "end": 27,
+     "quote": "UNITED STATES"
+    },
+    {
+     "start": 86,
+     "end": 111,
+     "quote": "BUREAU OF LAND MANAGEMENT"
+    },
+    {
+     "start": 773,
+     "end": 798,
+     "quote": "Bureau of Land Management"
+    },
+    {
+     "start": 800,
+     "end": 803,
+     "quote": "BLM"
+    },
+    {
+     "start": 2220,
+     "end": 2248,
+     "quote": "THE UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 2344,
+     "end": 2347,
+     "quote": "BLM"
+    },
+    {
+     "start": 6388,
+     "end": 6394,
+     "quote": "lessor"
+    },
+    {
+     "start": 6606,
+     "end": 6612,
+     "quote": "lessor"
+    },
+    {
+     "start": 7239,
+     "end": 7245,
+     "quote": "Lessor"
+    },
+    {
+     "start": 8020,
+     "end": 8026,
+     "quote": "lessor"
+    },
+    {
+     "start": 8101,
+     "end": 8107,
+     "quote": "lessor"
+    },
+    {
+     "start": 8790,
+     "end": 8796,
+     "quote": "lessor"
+    },
+    {
+     "start": 9767,
+     "end": 9773,
+     "quote": "lessor"
+    },
+    {
+     "start": 10275,
+     "end": 10281,
+     "quote": "Lessor"
+    },
+    {
+     "start": 10970,
+     "end": 10976,
+     "quote": "lessor"
+    },
+    {
+     "start": 11438,
+     "end": 11444,
+     "quote": "Lessor"
+    },
+    {
+     "start": 11605,
+     "end": 11611,
+     "quote": "lessor"
+    },
+    {
+     "start": 12002,
+     "end": 12008,
+     "quote": "lessor"
+    },
+    {
+     "start": 12302,
+     "end": 12308,
+     "quote": "lessor"
+    },
+    {
+     "start": 12545,
+     "end": 12551,
+     "quote": "lessor"
+    },
+    {
+     "start": 12592,
+     "end": 12598,
+     "quote": "lessor"
+    },
+    {
+     "start": 12827,
+     "end": 12833,
+     "quote": "Lessor"
+    },
+    {
+     "start": 12873,
+     "end": 12879,
+     "quote": "lessor"
+    },
+    {
+     "start": 13075,
+     "end": 13081,
+     "quote": "lessor"
+    },
+    {
+     "start": 13490,
+     "end": 13496,
+     "quote": "lessor"
+    },
+    {
+     "start": 13566,
+     "end": 13572,
+     "quote": "lessor"
+    },
+    {
+     "start": 13611,
+     "end": 13617,
+     "quote": "lessor"
+    },
+    {
+     "start": 13673,
+     "end": 13679,
+     "quote": "lessor"
+    },
+    {
+     "start": 13924,
+     "end": 13930,
+     "quote": "lessor"
+    },
+    {
+     "start": 14164,
+     "end": 14170,
+     "quote": "lessor"
+    },
+    {
+     "start": 14861,
+     "end": 14867,
+     "quote": "Lessor"
+    },
+    {
+     "start": 15209,
+     "end": 15215,
+     "quote": "lessor"
+    },
+    {
+     "start": 15750,
+     "end": 15753,
+     "quote": "BLM"
+    },
+    {
+     "start": 15766,
+     "end": 15772,
+     "quote": "lessor"
+    },
+    {
+     "start": 15857,
+     "end": 15860,
+     "quote": "BLM"
+    },
+    {
+     "start": 16291,
+     "end": 16294,
+     "quote": "BLM"
+    },
+    {
+     "start": 16446,
+     "end": 16452,
+     "quote": "lessor"
+    },
+    {
+     "start": 16650,
+     "end": 16656,
+     "quote": "lessor"
+    },
+    {
+     "start": 16768,
+     "end": 16774,
+     "quote": "lessor"
+    },
+    {
+     "start": 17979,
+     "end": 17985,
+     "quote": "lessor"
+    },
+    {
+     "start": 18225,
+     "end": 18228,
+     "quote": "BLM"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Lessee",
+   "kind": "other",
+   "role": "Lessee",
+   "aliases": [
+    "lessee",
+    "Undersigned",
+    "undersigned",
+    "applicant"
+   ],
+   "at": {
+    "start": 5825,
+    "end": 5831,
+    "quote": "Lessee"
+   },
+   "note": "May be a person, association, municipality or corporation; the name is blank",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 139,
+     "end": 150,
+     "quote": "undersigned"
+    },
+    {
+     "start": 2609,
+     "end": 2620,
+     "quote": "Undersigned"
+    },
+    {
+     "start": 2640,
+     "end": 2646,
+     "quote": "lessee"
+    },
+    {
+     "start": 3066,
+     "end": 3077,
+     "quote": "undersigned"
+    },
+    {
+     "start": 3102,
+     "end": 3108,
+     "quote": "lessee"
+    },
+    {
+     "start": 3560,
+     "end": 3566,
+     "quote": "lessee"
+    },
+    {
+     "start": 3913,
+     "end": 3919,
+     "quote": "lessee"
+    },
+    {
+     "start": 4036,
+     "end": 4042,
+     "quote": "lessee"
+    },
+    {
+     "start": 4198,
+     "end": 4204,
+     "quote": "lessee"
+    },
+    {
+     "start": 4370,
+     "end": 4376,
+     "quote": "lessee"
+    },
+    {
+     "start": 4573,
+     "end": 4584,
+     "quote": "undersigned"
+    },
+    {
+     "start": 5135,
+     "end": 5146,
+     "quote": "Undersigned"
+    },
+    {
+     "start": 5284,
+     "end": 5290,
+     "quote": "lessee"
+    },
+    {
+     "start": 5548,
+     "end": 5557,
+     "quote": "applicant"
+    },
+    {
+     "start": 5825,
+     "end": 5831,
+     "quote": "Lessee"
+    },
+    {
+     "start": 6451,
+     "end": 6457,
+     "quote": "lessee"
+    },
+    {
+     "start": 7525,
+     "end": 7531,
+     "quote": "lessee"
+    },
+    {
+     "start": 8164,
+     "end": 8170,
+     "quote": "Lessee"
+    },
+    {
+     "start": 8444,
+     "end": 8450,
+     "quote": "lessee"
+    },
+    {
+     "start": 8675,
+     "end": 8681,
+     "quote": "lessee"
+    },
+    {
+     "start": 9373,
+     "end": 9379,
+     "quote": "Lessee"
+    },
+    {
+     "start": 9710,
+     "end": 9716,
+     "quote": "Lessee"
+    },
+    {
+     "start": 10172,
+     "end": 10178,
+     "quote": "Lessee"
+    },
+    {
+     "start": 10785,
+     "end": 10791,
+     "quote": "lessee"
+    },
+    {
+     "start": 10950,
+     "end": 10956,
+     "quote": "lessee"
+    },
+    {
+     "start": 11154,
+     "end": 11160,
+     "quote": "Lessee"
+    },
+    {
+     "start": 11374,
+     "end": 11380,
+     "quote": "Lessee"
+    },
+    {
+     "start": 11672,
+     "end": 11678,
+     "quote": "lessee"
+    },
+    {
+     "start": 11970,
+     "end": 11976,
+     "quote": "lessee"
+    },
+    {
+     "start": 12055,
+     "end": 12061,
+     "quote": "Lessee"
+    },
+    {
+     "start": 12073,
+     "end": 12079,
+     "quote": "Lessee"
+    },
+    {
+     "start": 12489,
+     "end": 12495,
+     "quote": "Lessee"
+    },
+    {
+     "start": 12895,
+     "end": 12901,
+     "quote": "lessee"
+    },
+    {
+     "start": 13165,
+     "end": 13171,
+     "quote": "lessee"
+    },
+    {
+     "start": 13193,
+     "end": 13199,
+     "quote": "Lessee"
+    },
+    {
+     "start": 13270,
+     "end": 13276,
+     "quote": "Lessee"
+    },
+    {
+     "start": 13474,
+     "end": 13480,
+     "quote": "Lessee"
+    },
+    {
+     "start": 13681,
+     "end": 13687,
+     "quote": "lessee"
+    },
+    {
+     "start": 13946,
+     "end": 13952,
+     "quote": "Lessee"
+    },
+    {
+     "start": 14006,
+     "end": 14012,
+     "quote": "Lessee"
+    },
+    {
+     "start": 14565,
+     "end": 14571,
+     "quote": "Lessee"
+    },
+    {
+     "start": 15031,
+     "end": 15037,
+     "quote": "lessee"
+    },
+    {
+     "start": 15095,
+     "end": 15101,
+     "quote": "lessee"
+    },
+    {
+     "start": 15217,
+     "end": 15223,
+     "quote": "Lessee"
+    },
+    {
+     "start": 15387,
+     "end": 15393,
+     "quote": "lessee"
+    },
+    {
+     "start": 15687,
+     "end": 15693,
+     "quote": "lessee"
+    },
+    {
+     "start": 15892,
+     "end": 15898,
+     "quote": "Lessee"
+    },
+    {
+     "start": 16185,
+     "end": 16191,
+     "quote": "lessee"
+    },
+    {
+     "start": 16454,
+     "end": 16460,
+     "quote": "lessee"
+    },
+    {
+     "start": 16829,
+     "end": 16838,
+     "quote": "applicant"
+    },
+    {
+     "start": 16913,
+     "end": 16919,
+     "quote": "lessee"
+    },
+    {
+     "start": 18362,
+     "end": 18368,
+     "quote": "Lessee"
+    },
+    {
+     "start": 19935,
+     "end": 19941,
+     "quote": "lessee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "surety",
+   "kind": "other",
+   "at": {
+    "start": 16196,
+    "end": 16202,
+    "quote": "surety"
+   },
+   "note": "Named only as sharing the duty to pay on relinquishment",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 16196,
+     "end": 16202,
+     "quote": "surety"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 800,
+    "end": 803,
+    "quote": "BLM"
+   },
+   "meaning": {
+    "start": 773,
+    "end": 798,
+    "quote": "Bureau of Land Management"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 800,
+     "end": 803,
+     "quote": "BLM"
+    },
+    {
+     "start": 2344,
+     "end": 2347,
+     "quote": "BLM"
+    },
+    {
+     "start": 15750,
+     "end": 15753,
+     "quote": "BLM"
+    },
+    {
+     "start": 15857,
+     "end": 15860,
+     "quote": "BLM"
+    },
+    {
+     "start": 16291,
+     "end": 16294,
+     "quote": "BLM"
+    },
+    {
+     "start": 18225,
+     "end": 18228,
+     "quote": "BLM"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 3048,
+    "end": 3051,
+    "quote": "MLA"
+   },
+   "meaning": {
+    "start": 3023,
+    "end": 3046,
+    "quote": "the Mineral Leasing Act"
+   },
+   "uses": [
+    {
+     "start": 3048,
+     "end": 3051,
+     "quote": "MLA"
+    },
+    {
+     "start": 4154,
+     "end": 4157,
+     "quote": "MLA"
+    },
+    {
+     "start": 4328,
+     "end": 4331,
+     "quote": "MLA"
+    },
+    {
+     "start": 4415,
+     "end": 4418,
+     "quote": "MLA"
+    },
+    {
+     "start": 15472,
+     "end": 15475,
+     "quote": "MLA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 10088,
+    "end": 10094,
+    "quote": "FOGRMA"
+   },
+   "meaning": {
+    "start": 9970,
+    "end": 10086,
+    "quote": "the Federal Oil and measures may include, but are not limited to, modification to Gas Royalty Management Act of 1982"
+   },
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "uses": [
+    {
+     "start": 10088,
+     "end": 10094,
+     "quote": "FOGRMA"
+    },
+    {
+     "start": 10685,
+     "end": 10691,
+     "quote": "FOGRMA"
+    },
+    {
+     "start": 18494,
+     "end": 18500,
+     "quote": "FOGRMA"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 5570,
+    "end": 5636,
+    "quote": "if it is not properly completed in accordance with the regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 5641,
+    "end": 5690,
+    "quote": "if it is not accompanied by the required payments"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 6422,
+    "end": 6457,
+    "quote": "upon a sufficient showing by lessee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 7176,
+    "end": 7586,
+    "quote": "If this lease or a portion thereof is committed to an approved Lessor reserves the right to specify whether royalty is to be paid cooperative or unit plan which includes a well capable of in value or in kind, and the right to establish reasonable minimum producing leased resources, and the plan contains a provision values on products after giving lessee notice and an opportunity for allocation of production"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 7631,
+    "end": 7649,
+    "quote": "When paid in value"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 7884,
+    "end": 7901,
+    "quote": "When paid in kind"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 7990,
+    "end": 8026,
+    "quote": "unless otherwise agreed to by lessor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 8687,
+    "end": 8727,
+    "quote": "if an audit or investigation is underway"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 9334,
+    "end": 9682,
+    "quote": "if the Sec. 6. Conduct of operations - Lessee must conduct operations in Secretary determines that such action is necessary to a manner that minimizes adverse impacts to the land, air, and encourage the greatest ultimate recovery of the leased water, to cultural, biological, visual, and other resources, and to resources, or is otherwise justified"
+   },
+   "note": "Any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 9877,
+    "end": 9927,
+    "quote": "To the extent consistent with lease rights granted"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 10327,
+    "end": 10716,
+    "quote": "when such loss or reserves the right to continue existing uses and to authorize future waste is due to negligence on the part of the operator, or due uses upon or in the leased lands, including the approval of to the failure to comply with any rule, regulation, order, or easements or rights-of-way. Such uses must be conditioned so as citation issued under FOGRMA or the leasing authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 11613,
+    "end": 11968,
+    "quote": "If in the conduct of in the public interest and to require lessee to subscribe to a operations, threatened or endangered species, objects of historic cooperative or unit plan, within 30 days of notice, if deemed or scientific interest, or substantial unanticipated environmental necessary for proper development and operation of area, effects are observed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11815,
+    "end": 12053,
+    "quote": "if deemed or scientific interest, or substantial unanticipated environmental necessary for proper development and operation of area, effects are observed, lessee must immediately contact lessor. field, or pool embracing these leased lands"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 12338,
+    "end": 12543,
+    "quote": "To the extent that impacts from mining operations would be substantially different or greater than those Sec. 5. Documents, evidence, and inspection - Lessee must associated with normal drilling operations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 13931,
+    "end": 13944,
+    "quote": "when required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 15028,
+    "end": 15385,
+    "quote": "If lessee operates a costs. All such records must be maintained in lessee's pipeline, or owns controlling interest in a pipeline or a company accounting offices for future audit by lessor. Lessee must operating a pipeline, which may be operated accessible to oil maintain required records for 6 years after they are generated derived from these leased lands"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 16384,
+    "end": 16452,
+    "quote": "At such time as all or portions of this lease are returned to lessor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 16910,
+    "end": 17237,
+    "quote": "If lessee fails to Item 2 – Identify the mineral status and, if acquired lands, comply with any provisions of this lease, and the percentage of Federal ownership of applied for minerals. Indicate noncompliance continues for 30 days after written notice the agency controlling the surface of the land and the name of the thereof"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 17282,
+    "end": 17879,
+    "quote": "unless or unit or project which the land is a part. The same application may until the leasehold contains a well capable of production of not include both Public Domain and Acquired lands. The oil or gas in paying quantities, or the lease is committed to description of land must conform to 43 CFR 3110. A single parcel an approved cooperative or unit plan or communitization number, Sale Date, and a legal land description must exactly agreement which contains a well capable of production of match the land description of a parcel that was offered in the unitized substances in paying quantities"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 19124,
+    "end": 19234,
+    "quote": "If the offer the respective parties hereto. is withdrawn or rejected in whole or in part before a lease issues"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 20572,
+    "end": 20610,
+    "quote": "If all the information is not provided"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 43,
+    "end": 57,
+    "quote": "September 2025"
+   },
+   "note": "Form date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 909,
+    "end": 926,
+    "quote": "_________________"
+   },
+   "note": "Sale date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 2273,
+    "end": 2282,
+    "quote": "ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 2370,
+    "end": 2379,
+    "quote": "ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 2448,
+    "end": 2452,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 2527,
+    "end": 2557,
+    "quote": "______________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 5712,
+    "end": 5768,
+    "quote": "_______________ day of _________________________, 20____"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 6722,
+    "end": 6729,
+    "quote": "2 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 6870,
+    "end": 6877,
+    "quote": "2 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11796,
+    "end": 11803,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 12615,
+    "end": 12622,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 15321,
+    "end": 15328,
+    "quote": "6 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 17134,
+    "end": 17141,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 1510,
+    "end": 1538,
+    "quote": "for the term indicated below"
+   },
+   "times": [
+    "t3",
+    "t4"
+   ],
+   "note": "The term is the ten years printed for either type of lease",
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": {
+    "start": 6473,
+    "end": 6488,
+    "quote": "each lease year"
+   },
+   "at": {
+    "start": 6459,
+    "end": 6488,
+    "quote": "in advance of each lease year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "anchor": {
+    "start": 7518,
+    "end": 7629,
+    "quote": "giving lessee notice and an opportunity for allocation of production, royalties must be paid on the to be heard"
+   },
+   "at": {
+    "start": 7512,
+    "end": 7629,
+    "quote": "after giving lessee notice and an opportunity for allocation of production, royalties must be paid on the to be heard"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": {
+    "start": 7863,
+    "end": 7882,
+    "quote": "production occurred"
+   },
+   "at": {
+    "start": 7745,
+    "end": 7882,
+    "quote": "on the last day of the month following the month in which must continue to be due at the rate specified in (a) or (b) production occurred"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "by",
+   "anchor": {
+    "start": 8227,
+    "end": 8257,
+    "quote": "anniversary date of this lease"
+   },
+   "at": {
+    "start": 8147,
+    "end": 8257,
+    "quote": "on or before the Lessee must not be required to hold such production in storage anniversary date of this lease"
+   },
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "b"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "at": {
+    "start": 8291,
+    "end": 8433,
+    "quote": "beyond the last day of the month following the month in which office is closed) must automatically terminate this lease by production occurred"
+   },
+   "anchor": {
+    "start": 8414,
+    "end": 8433,
+    "quote": "production occurred"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "until",
+   "at": {
+    "start": 8729,
+    "end": 8796,
+    "quote": "until released of the obligation to maintain such records by lessor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "anchor": {
+    "start": 8926,
+    "end": 8949,
+    "quote": "existence of this lease"
+   },
+   "at": {
+    "start": 8919,
+    "end": 8949,
+    "quote": "During existence of this lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": {
+    "start": 9008,
+    "end": 9143,
+    "quote": "each lease year beginning on or after section will be closed to inspection by the public in accordance a discovery in paying quantities"
+   },
+   "at": {
+    "start": 8994,
+    "end": 9143,
+    "quote": "at the end of each lease year beginning on or after section will be closed to inspection by the public in accordance a discovery in paying quantities"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "anchor": {
+    "start": 10906,
+    "end": 10948,
+    "quote": "disturbing the surface of the leased lands"
+   },
+   "at": {
+    "start": 10897,
+    "end": 10948,
+    "quote": "Prior to disturbing the surface of the leased lands"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 11807,
+    "end": 11813,
+    "quote": "notice"
+   },
+   "at": {
+    "start": 11789,
+    "end": 11813,
+    "quote": "within 30 days of notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 11982,
+    "end": 11993,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 12672,
+    "end": 12694,
+    "quote": "effective date thereof"
+   },
+   "at": {
+    "start": 12600,
+    "end": 12694,
+    "quote": "not later than 30 days after right to deny approval of such operations. effective date thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "at": {
+    "start": 12778,
+    "end": 12893,
+    "quote": "At such times and Sec. 8. Extraction of helium - Lessor reserves the option of in such form as lessor may prescribe"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "on",
+   "at": {
+    "start": 14023,
+    "end": 14082,
+    "quote": "when open at all reasonable times for inspection by any due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "during",
+   "at": {
+    "start": 14033,
+    "end": 14056,
+    "quote": "at all reasonable times"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 15335,
+    "end": 15353,
+    "quote": "they are generated"
+   },
+   "at": {
+    "start": 15317,
+    "end": 15353,
+    "quote": "for 6 years after they are generated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": {
+    "start": 16662,
+    "end": 16696,
+    "quote": "within a reasonable period of time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "after",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 17148,
+    "end": 17162,
+    "quote": "written notice"
+   },
+   "at": {
+    "start": 17130,
+    "end": 17237,
+    "quote": "for 30 days after written notice the agency controlling the surface of the land and the name of the thereof"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "role": "us interest",
+   "at": {
+    "start": 727,
+    "end": 733,
+    "quote": "______"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "filing fee",
+   "at": {
+    "start": 1021,
+    "end": 1045,
+    "quote": "$_______________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "rental",
+   "at": {
+    "start": 1057,
+    "end": 1078,
+    "quote": "$ ___________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "total",
+   "at": {
+    "start": 1085,
+    "end": 1109,
+    "quote": "$ ______________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "rental retained",
+   "at": {
+    "start": 1246,
+    "end": 1260,
+    "quote": "$ ____________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "value": "3.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 6702,
+    "end": 6707,
+    "quote": "$3.00"
+   },
+   "note": "Per acre or fraction of an acre, per year",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "value": "5.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 6731,
+    "end": 6736,
+    "quote": "$5.00"
+   },
+   "note": "Per acre or fraction of an acre, per year",
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "rate",
+   "value": "15.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 6818,
+    "end": 6824,
+    "quote": "$15.00"
+   },
+   "note": "Per acre or fraction of an acre, per year",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "rate",
+   "value": "3.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 6850,
+    "end": 6855,
+    "quote": "$3.00"
+   },
+   "note": "Per acre or fraction of an acre, per year",
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "rate",
+   "value": "5.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 6879,
+    "end": 6884,
+    "quote": "$5.00"
+   },
+   "note": "Per acre or fraction of an acre, per year",
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "12.5",
+   "base": {
+    "start": 6737,
+    "end": 6763,
+    "quote": "production removed or sold"
+   },
+   "role": "royalty",
+   "at": {
+    "start": 6915,
+    "end": 6920,
+    "quote": "12.5%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "rate",
+   "value": "15.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 6952,
+    "end": 6958,
+    "quote": "$15.00"
+   },
+   "note": "Per acre or fraction of an acre, per year",
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "percent",
+   "value": "12.5",
+   "base": {
+    "start": 6737,
+    "end": 6763,
+    "quote": "production removed or sold"
+   },
+   "role": "royalty",
+   "at": {
+    "start": 6983,
+    "end": 6988,
+    "quote": "12.5%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "floor",
+   "role": "minimum royalty",
+   "at": {
+    "start": 8835,
+    "end": 8913,
+    "quote": "not less than the rental which otherwise would be required for that lease year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "rate",
+   "role": "interest",
+   "at": {
+    "start": 9810,
+    "end": 9825,
+    "quote": "interest charge"
+   },
+   "note": "The rate is left to FOGRMA",
+   "found_by": "b"
+  },
+  {
+   "id": "a18",
+   "kind": "formula",
+   "role": "compensatory royalty",
+   "at": {
+    "start": 12244,
+    "end": 12308,
+    "quote": "compensatory royalty for drainage in amount determined by lessor"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a15",
+   "kind": "rate",
+   "value": "3.00",
+   "currency": "USD",
+   "per": "acre",
+   "role": "rental",
+   "at": {
+    "start": 18446,
+    "end": 18480,
+    "quote": "$3.00 per acre or fraction thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "formula",
+   "role": "rental",
+   "at": {
+    "start": 18519,
+    "end": 18564,
+    "quote": "rental based on the total acreage applied for"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "value": "100",
+   "role": "us interest",
+   "at": {
+    "start": 18718,
+    "end": 18729,
+    "quote": "100 percent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 1282,
+    "end": 1313,
+    "quote": "granting the exclusive right to"
+   },
+   "action": {
+    "start": 1314,
+    "end": 1430,
+    "quote": "drill for, mine, extract, remove and dispose of all the oil and gas (except helium) in the lands described in Item 3"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 1449,
+    "end": 1457,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 1458,
+    "end": 1509,
+    "quote": "build and maintain necessary improvements thereupon"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2647,
+    "end": 2651,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2652,
+    "end": 2784,
+    "quote": "comply with the Department of the Interior’s nonprocurement debarment and suspension regulations as required by 2 CFR 1400 subpart B"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2789,
+    "end": 2793,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2794,
+    "end": 2971,
+    "quote": "communicate the requirement to comply with these regulations to persons with whom it does business related to this lease by including this term in its contracts and transactions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 4585,
+    "end": 4589,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4596,
+    "end": 5003,
+    "quote": "be a citizen or national of the United States; a citizen of another country lawfully admitted for permanent residence; a private, public or municipal corporation organized under the laws of the United States or of any State or Territory thereof; an association (including partnerships and trusts) of such citizens, nationals, resident citizens of another country or private, public or municipal corporations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 4585,
+    "end": 4589,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5013,
+    "end": 5128,
+    "quote": "certify that all parties in interest are in compliance with 43 CFR part 3130 and the leasing authority cited herein"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 5511,
+    "end": 5515,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5516,
+    "end": 5527,
+    "quote": "be rejected"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x21"
+   ],
+   "note": "Either of these grounds. The rejecting body is not named",
+   "found_by": "a"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 6355,
+    "end": 6359,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6360,
+    "end": 6394,
+    "quote": "be paid to proper office of lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2",
+    "l19"
+   ],
+   "amounts": [
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 6573,
+    "end": 6577,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6578,
+    "end": 6612,
+    "quote": "be paid to proper office of lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 6624,
+    "end": 6628,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6629,
+    "end": 6763,
+    "quote": "be computed in accordance with regulations on\n\n(a) Noncompetitive lease, $3.00 for the first 2 years; $5.00 production removed or sold"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "a"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 7246,
+    "end": 7267,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 7268,
+    "end": 7383,
+    "quote": "specify whether royalty is to be paid cooperative or unit plan which includes a well capable of in value or in kind"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 7393,
+    "end": 7401,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 7402,
+    "end": 7511,
+    "quote": "establish reasonable minimum producing leased resources, and the plan contains a provision values on products"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 7598,
+    "end": 7602,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7603,
+    "end": 7719,
+    "quote": "be paid on the to be heard. When paid in value, royalties must be due and payable production allocated to this lease"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "a"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7661,
+    "end": 7665,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7666,
+    "end": 7684,
+    "quote": "be due and payable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 7803,
+    "end": 7807,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7808,
+    "end": 7977,
+    "quote": "continue to be due at the rate specified in (a) or (b) production occurred. When paid in kind, production must be rentals for those lands not within a participating area"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 7914,
+    "end": 7918,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7919,
+    "end": 8107,
+    "quote": "be rentals for those lands not within a participating area. delivered, unless otherwise agreed to by lessor, in merchantable condition on the premises where produced without cost to lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "exemption",
+   "trigger": {
+    "start": 8171,
+    "end": 8194,
+    "quote": "must not be required to"
+   },
+   "action": {
+    "start": 8195,
+    "end": 8226,
+    "quote": "hold such production in storage"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "exemption",
+   "trigger": {
+    "start": 8435,
+    "end": 8443,
+    "quote": "nor must"
+   },
+   "action": {
+    "start": 8451,
+    "end": 8681,
+    "quote": "be held liable for loss or operation of law. Rentals may be waived, reduced, or destruction of royalty oil or other products in storage from causes Continued on Page 3 (Form 3100-11, page 2) beyond the reasonable control of lessee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 8504,
+    "end": 8507,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8508,
+    "end": 8530,
+    "quote": "be waived, reduced, or"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "The rest of the phrase, \"suspended by the Secretary\", is printed earlier because columns are mixed",
+   "amounts": [
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 8914,
+    "end": 8918,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8983,
+    "end": 8993,
+    "quote": "be payable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 9054,
+    "end": 9058,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9059,
+    "end": 9220,
+    "quote": "be closed to inspection by the public in accordance a discovery in paying quantities. This minimum royalty may with the Freedom of Information Act (5 U.S.C. 552)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 9166,
+    "end": 9169,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9222,
+    "end": 9254,
+    "quote": "be waived, suspended, or reduced"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 9284,
+    "end": 9287,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9288,
+    "end": 9333,
+    "quote": "be reduced, for all or portions of this lease"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9380,
+    "end": 9384,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9385,
+    "end": 9708,
+    "quote": "conduct operations in Secretary determines that such action is necessary to a manner that minimizes adverse impacts to the land, air, and encourage the greatest ultimate recovery of the leased water, to cultural, biological, visual, and other resources, and to resources, or is otherwise justified. other land uses or users"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 9717,
+    "end": 9721,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9722,
+    "end": 9875,
+    "quote": "take reasonable measures deemed necessary by lessor to accomplish the intent of this An interest charge will be assessed on late royalty payments section"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab",
+   "disputed": "'To the extent consistent with lease rights granted' qualifies what 'such measures may include', not the duty to take reasonable measures. Should be: no x11"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 9826,
+    "end": 9830,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9831,
+    "end": 9950,
+    "quote": "be assessed on late royalty payments section. To the extent consistent with lease rights granted, such or underpayments"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Read like \"late payments shall accrue interest\", so a duty of the late payer. Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "amounts": [
+    "a17"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 10179,
+    "end": 10183,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10184,
+    "end": 10326,
+    "quote": "be liable for royalty payments on specification of interim and final reclamation measures. Lessor oil and gas lost or wasted from a lease site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": {
+    "start": 10345,
+    "end": 10366,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 10367,
+    "end": 10389,
+    "quote": "continue existing uses"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": {
+    "start": 10345,
+    "end": 10366,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 10397,
+    "end": 10625,
+    "quote": "authorize future waste is due to negligence on the part of the operator, or due uses upon or in the leased lands, including the approval of to the failure to comply with any rule, regulation, order, or easements or rights-of-way"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 10637,
+    "end": 10641,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10642,
+    "end": 10791,
+    "quote": "be conditioned so as citation issued under FOGRMA or the leasing authority. to prevent unnecessary or unreasonable interference with rights of lessee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 10816,
+    "end": 10820,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10821,
+    "end": 10895,
+    "quote": "be filed and maintained for lease operations as required under regulations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 10957,
+    "end": 10961,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10962,
+    "end": 11141,
+    "quote": "contact lessor to be apprised of procedures to be followed and Sec. 4. Diligence, rate of development, unitization, and modifications or reclamation measures that may be necessary"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 11161,
+    "end": 11165,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11166,
+    "end": 11291,
+    "quote": "exercise reasonable diligence in Areas to be disturbed may require inventories or special studies to developing and producing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 11297,
+    "end": 11301,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11302,
+    "end": 11436,
+    "quote": "prevent unnecessary determine the extent of impacts to other resources. Lessee may be damage to, loss of, or waste of leased resources"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": {
+    "start": 11381,
+    "end": 11456,
+    "quote": "may be damage to, loss of, or waste of leased resources. Lessor required to"
+   },
+   "action": {
+    "start": 11457,
+    "end": 11611,
+    "quote": "complete minor inventories or short term special reserves right to specify rates of development and production studies under guidelines provided by lessor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Lessor's right to require it of the lessee. Two printed columns are mixed in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 11506,
+    "end": 11523,
+    "quote": "reserves right to"
+   },
+   "action": {
+    "start": 11524,
+    "end": 11656,
+    "quote": "specify rates of development and production studies under guidelines provided by lessor. If in the conduct of in the public interest"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 11506,
+    "end": 11523,
+    "quote": "reserves right to"
+   },
+   "action": {
+    "start": 11664,
+    "end": 11787,
+    "quote": "require lessee to subscribe to a operations, threatened or endangered species, objects of historic cooperative or unit plan"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 11977,
+    "end": 11981,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11994,
+    "end": 12008,
+    "quote": "contact lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 12062,
+    "end": 12066,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12067,
+    "end": 12308,
+    "quote": "drill Lessee must cease any operations that would result in the and produce wells necessary to protect leased lands from destruction of such species or objects. drainage or pay compensatory royalty for drainage in amount determined by lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Drill or pay is one duty with a choice. Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "amounts": [
+    "a18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12080,
+    "end": 12084,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12085,
+    "end": 12226,
+    "quote": "cease any operations that would result in the and produce wells necessary to protect leased lands from destruction of such species or objects"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 12496,
+    "end": 12500,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12565,
+    "end": 12776,
+    "quote": "file with proper office of lessor, not later than 30 days after right to deny approval of such operations. effective date thereof, any contract or evidence of other arrangement for sale or disposal of production"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": {
+    "start": 12552,
+    "end": 12637,
+    "quote": "reserves the file with proper office of lessor, not later than 30 days after right to"
+   },
+   "action": {
+    "start": 12638,
+    "end": 12670,
+    "quote": "deny approval of such operations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 12902,
+    "end": 12906,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12907,
+    "end": 13268,
+    "quote": "furnish extracting or having extracted helium from gas production in a detailed statements showing amounts and quality of all manner specified and by means provided by lessor at no expense products removed and sold, proceeds therefrom, and amount or loss to lessee or owner of the gas. Lessee must include in any used for production purposes or unavoidably lost"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": {
+    "start": 12834,
+    "end": 12856,
+    "quote": "reserves the option of"
+   },
+   "action": {
+    "start": 12915,
+    "end": 13191,
+    "quote": "extracting or having extracted helium from gas production in a detailed statements showing amounts and quality of all manner specified and by means provided by lessor at no expense products removed and sold, proceeds therefrom, and amount or loss to lessee or owner of the gas"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 13200,
+    "end": 13204,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13205,
+    "end": 13331,
+    "quote": "include in any used for production purposes or unavoidably lost. Lessee contract of sale of gas the provisions of this section"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 13333,
+    "end": 13351,
+    "quote": "may be required to"
+   },
+   "action": {
+    "start": 13352,
+    "end": 13645,
+    "quote": "provide plats and schematic diagrams showing development work and improvements, and reports Sec. 9. Damages to property - Lessee must pay lessor for damage with respect to parties in interest, expenditures, and to lessor's improvements and must save and hold lessor harmless depreciation costs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Lessor's right to require it of the lessee. Two printed columns are mixed in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 13481,
+    "end": 13485,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13486,
+    "end": 13587,
+    "quote": "pay lessor for damage with respect to parties in interest, expenditures, and to lessor's improvements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 13592,
+    "end": 13596,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13597,
+    "end": 13839,
+    "quote": "save and hold lessor harmless depreciation costs. In the form prescribed by lessor, lessee from all claims for damage or harm to persons or property as a must keep a daily drilling record, a log, information on well result of lease operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 13751,
+    "end": 13755,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13756,
+    "end": 13901,
+    "quote": "keep a daily drilling record, a log, information on well result of lease operations. surveys and tests, and a record of subsurface investigations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 13751,
+    "end": 13755,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13906,
+    "end": 13930,
+    "quote": "furnish copies to lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 13953,
+    "end": 13957,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13958,
+    "end": 14563,
+    "quote": "keep Sec. 10. Protection of diverse interests - Lessee must pay, when open at all reasonable times for inspection by any due, all taxes legally assessed and levied under laws of the State representative of lessor, the leased premises and all wells, or the United States; accord all employees complete freedom of improvements, machinery, and fixtures thereon, and all purchase; pay all wages at least twice each month in lawful money books, accounts, maps, and records relative to operations, of the United States; maintain a safe working environment in surveys, or investigations on or in the leased lands"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 14013,
+    "end": 14017,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14018,
+    "end": 14227,
+    "quote": "pay, when open at all reasonable times for inspection by any due, all taxes legally assessed and levied under laws of the State representative of lessor, the leased premises and all wells, or the United States"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 14013,
+    "end": 14017,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14229,
+    "end": 14333,
+    "quote": "accord all employees complete freedom of improvements, machinery, and fixtures thereon, and all purchase"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 14013,
+    "end": 14017,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14335,
+    "end": 14470,
+    "quote": "pay all wages at least twice each month in lawful money books, accounts, maps, and records relative to operations, of the United States"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 14013,
+    "end": 14017,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14472,
+    "end": 14615,
+    "quote": "maintain a safe working environment in surveys, or investigations on or in the leased lands. Lessee accordance with standard industry practices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 14013,
+    "end": 14017,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14621,
+    "end": 14748,
+    "quote": "take measures must maintain copies of all contracts, sales agreements, necessary to protect the health and safety of the public"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 14635,
+    "end": 14639,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14640,
+    "end": 15054,
+    "quote": "maintain copies of all contracts, sales agreements, necessary to protect the health and safety of the public. accounting records, and documentation such as billings, invoices, or similar documentation that supports costs Lessor reserves the right to ensure that production is sold at claimed as manufacturing, preparation, and/or transportation reasonable prices and to prevent monopoly. If lessee operates a costs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": {
+    "start": 14868,
+    "end": 14889,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 14890,
+    "end": 15002,
+    "quote": "ensure that production is sold at claimed as manufacturing, preparation, and/or transportation reasonable prices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 14868,
+    "end": 14889,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 15010,
+    "end": 15026,
+    "quote": "prevent monopoly"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 15073,
+    "end": 15077,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15078,
+    "end": 15215,
+    "quote": "be maintained in lessee's pipeline, or owns controlling interest in a pipeline or a company accounting offices for future audit by lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 15224,
+    "end": 15228,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15291,
+    "end": 15316,
+    "quote": "maintain required records"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "note": "The audit condition goes with the second period only",
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 15394,
+    "end": 15398,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15399,
+    "end": 15475,
+    "quote": "comply with section Continued on Page 4 (Form 3100-11, page 3) 28 of the MLA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 15694,
+    "end": 15698,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15699,
+    "end": 15890,
+    "quote": "file with Item 2 is already provided to you in the BLM’s Notice of lessor any assignment or other transfer of an interest in this Competitive Lease Sale. The BLM will complete page 1 of lease"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 15899,
+    "end": 15902,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15903,
+    "end": 16045,
+    "quote": "relinquish this lease or any legal the form for all other types of leases. subdivision by filing in the proper office a written relinquishment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 16157,
+    "end": 16177,
+    "quote": "continued obligation"
+   },
+   "action": {
+    "start": 16206,
+    "end": 16243,
+    "quote": "pay all accrued rentals and royalties"
+   },
+   "bearers": [
+    "p1",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 16461,
+    "end": 16465,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16529,
+    "end": 16615,
+    "quote": "place affected wells in condition for suspension or to the form submitted. abandonment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 16461,
+    "end": 16465,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16617,
+    "end": 16656,
+    "quote": "reclaim the land as specified by lessor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 16461,
+    "end": 16465,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16698,
+    "end": 16811,
+    "quote": "remove equipment and B. Special: improvements not deemed necessary by lessor for preservation of producible wells"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "note": "Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "right",
+   "trigger": {
+    "start": 17250,
+    "end": 17268,
+    "quote": "will be subject to"
+   },
+   "action": {
+    "start": 17269,
+    "end": 17281,
+    "quote": "cancellation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "note": "The lessor may cancel",
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 18313,
+    "end": 18317,
+    "quote": "must"
+   },
+   "action": {
+    "start": 18318,
+    "end": 18480,
+    "quote": "include the filing fee and the first year’s Lessee will be subject to applicable previsions and penalties rental at the rate of $3.00 per acre or fraction thereof"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2",
+    "a15"
+   ],
+   "note": "From the Instructions, but a payment term and not form-filling. Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 18565,
+    "end": 18569,
+    "quote": "must"
+   },
+   "action": {
+    "start": 18570,
+    "end": 18729,
+    "quote": "accompany an application even if the mineral interest of the United States is less Sec. 14. Heirs and successors-in-interest - Each obligation than 100 percent"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a19"
+   ],
+   "note": "From the Instructions, but a payment term and not form-filling. Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "a"
+  },
+  {
+   "id": "n73",
+   "type": "right",
+   "trigger": {
+    "start": 18790,
+    "end": 18794,
+    "quote": "will"
+   },
+   "action": {
+    "start": 18751,
+    "end": 18953,
+    "quote": "be retained as a service of this lease will extend to and be binding upon, and every charge even if the application is completely rejected or benefit hereof will inure to the heirs, executors, withdrawn"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "From the Instructions, but a payment term and not form-filling. Two printed columns are mixed in the text, so the span takes in words from the other column",
+   "found_by": "a"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 19292,
+    "end": 19296,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19297,
+    "end": 19308,
+    "quote": "be returned"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "From the Instructions, but a payment term and not form-filling",
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "right",
+   "trigger": {
+    "start": 20622,
+    "end": 20625,
+    "quote": "may"
+   },
+   "action": {
+    "start": 20626,
+    "end": 20637,
+    "quote": "be rejected"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 203,
+    "end": 209,
+    "quote": "Item 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 1424,
+    "end": 1430,
+    "quote": "Item 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 1700,
+    "end": 1721,
+    "quote": "attached stipulations"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 6011,
+    "end": 6021,
+    "quote": "attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 7006,
+    "end": 7016,
+    "quote": "attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 7036,
+    "end": 7046,
+    "quote": "attachment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cs1a",
+    "cs1b"
+   ],
+   "at": {
+    "start": 7852,
+    "end": 7862,
+    "quote": "(a) or (b)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cs5"
+   ],
+   "at": {
+    "start": 8978,
+    "end": 9053,
+    "quote": "this be payable at the end of each lease year beginning on or after section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cs6"
+   ],
+   "at": {
+    "start": 9802,
+    "end": 9875,
+    "quote": "this An interest charge will be assessed on late royalty payments section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cs8"
+   ],
+   "at": {
+    "start": 13319,
+    "end": 13331,
+    "quote": "this section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 15709,
+    "end": 15715,
+    "quote": "Item 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 16814,
+    "end": 16820,
+    "quote": "Item 1"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 16929,
+    "end": 16935,
+    "quote": "Item 2"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "cs13"
+   ],
+   "at": {
+    "start": 17881,
+    "end": 17895,
+    "quote": "This provision"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 19311,
+    "end": 19317,
+    "quote": "Item 3"
+   },
+   "found_by": "b"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n71",
+   "norm": "n7",
+   "at": {
+    "start": 5641,
+    "end": 5690,
+    "quote": "if it is not accompanied by the required payments"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n72",
+   "norm": "n7",
+   "at": {
+    "start": 5641,
+    "end": 5690,
+    "quote": "if it is not accompanied by the required payments"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n23",
+   "at": {
+    "start": 9846,
+    "end": 9950,
+    "quote": "late royalty payments section. To the extent consistent with lease rights granted, such or underpayments"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n16",
+   "norm": "n23",
+   "at": {
+    "start": 9846,
+    "end": 9950,
+    "quote": "late royalty payments section. To the extent consistent with lease rights granted, such or underpayments"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n69",
+   "at": {
+    "start": 16910,
+    "end": 17030,
+    "quote": "If lessee fails to Item 2 – Identify the mineral status and, if acquired lands, comply with any provisions of this lease"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

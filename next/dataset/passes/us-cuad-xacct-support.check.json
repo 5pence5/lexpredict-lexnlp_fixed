@@ -1,0 +1,19 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 103,
+ "not_shown": [
+  "d9",
+  "n32",
+  "t9",
+  "x13",
+  "x14",
+  "x2"
+ ],
+ "disputed": {
+  "n38": {
+   "why": "Later readers split on real: only says where such obligations would be found; nobody has to act / Limits XACCT's support obligation, an exemption of XACCT",
+   "should": "no"
+  }
+ }
+}

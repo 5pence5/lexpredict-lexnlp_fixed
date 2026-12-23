@@ -1,0 +1,250 @@
+# SPDX-License-Identifier: MIT
+"""Find passages a person should read when the graph found no answer.
+
+The graph only knows what was extracted and linked, so it can never tell that a
+contract is silent. What it can do is search the text itself for words that an
+answer would use, and point to those places.
+"""
+
+from __future__ import annotations
+
+import re
+from bisect import bisect_left
+from collections.abc import Iterable, Set
+from dataclasses import dataclass, field
+from itertools import pairwise
+from math import log
+from typing import Final
+
+from .model import ContractGraph, Node, Span
+from .timing import Length, read_length
+from .topics import NEAR
+from .words import GENERAL_BREACH, UNPAID, content
+
+MOST: Final = 5
+_FEWEST: Final = 5  # words; what is shorter is a heading
+_ENOUGH: Final = 1.5
+_SAME_SENTENCE: Final = 300  # characters that may still follow a duty in its sentence
+_NEXT_TO: Final = 600  # characters after a duty where its remedy often stands
+_ENDS: Final = re.compile(r"(?<=[.;])\s+(?=[\"\u201c'(\[]?[A-Z(\[\d])|\s*\n\s*\n\s*")
+_FAILS: Final = re.compile(
+    r"\b(?:fail\w*|breach\w*|default\w*|non-?(?:payment|compliance|performance|delivery)|unpaid"
+    r"|overdue|in\s+arrears|past\s+due|late(?:r\s+than)?|delay\w*|refus\w+|neglect\w*|violat\w+"
+    r"|contraven\w+|not\s+(?:been\s+|be\s+|so\s+)?(?:perform|pa(?:y|id)|compl|deliver|ma[dk]e|cure|remed"
+    r"|observ|receiv|provid|return|sign|obtain|agree)\w*)\b"
+    r"|\b(?:if|where|unless|should)\b[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)|\botherwise\b",
+    re.I,
+)
+_ANY_DUTY: Final = re.compile(  # "if the provisions of this Agreement were not performed"
+    r"\b(?:this|the)\s+(?:\w+\s+)?(?:agreement|contract|lease|licen[cs]e|deed|note|warrant)\b"
+    r"|\b(?:its|their|any)\s+(?:\w+\s+)?obligations?\b",
+    re.I,
+)
+_REMEDY: Final = re.compile(
+    r"\b(?:terminat\w+|cancel\w*|rescind\w*|rescission|suspend\w*|withh[eo]ld\w*|forfeit\w*"
+    r"|indemnif\w+|indemnity|damages|compensat\w+|reimburs\w+|refund\w*|liable|liability|interest"
+    r"|penalt\w+|injunct\w+|specific\s+performance|relief|remed(?:y|ies)|laps\w+|los(?:e|es|s)"
+    r"|accelerat\w+|service\s+credits?|deduct\w*|set[\s-]off|step\s+in|replacement|re-?perform\w*"
+    r"|at\s+(?:its|their|his|her|the\s+\w+'?s?)\s+(?:own\s+)?(?:cost|expense)"
+    r"|no\s+longer|cease\w*|void|entitled|deemed)\b",
+    re.I,
+)
+_PROHIBITS: Final = re.compile(
+    r"\b(?:not|no|nor|neither|never|cannot|without|prohibit\w*|forbidden|refrain\w*)\b", re.I
+)
+_CAPS: Final = re.compile(
+    r"\b(?:liab(?:le|ility)|damages)\b(?=[^.;]*\b(?:exceed\w*|limit\w*|cap(?:ped)?|maximum|more\s+than"
+    r"|aggregate|total)\b)|\b(?:exceed|limit|maximum|aggregate|total)\w*\b(?=[^.;]*\bliabilit(?:y|ies)\b)",
+    re.I,
+)
+
+
+# "Failure to do so will ...", "If it does not, ...": the failure is one of the duty just stated.
+_THAT_FAILURE: Final = re.compile(
+    r"^\W*(?:"
+    r"(?:(?:any|the|a)\s+|in\s+(?:the\s+)?(?:event|case)\s+of\s+)?(?:such\s+)?"
+    r"(?:failure|refusal|omission)\s+(?:by\s+[^.;,]{1,60}?\s+)?to\s+(?:so\s+)?do\s*(?:so|this|that)?\b"
+    r"|in\s+(?:the\s+)?(?:event|case)\s+of\s+(?:any\s+)?such\s+(?:failure|refusal|omission)\b"
+    r"|(?:if|should|where|in\s+the\s+event(?:\s+that)?)\s+[^.;,]{1,60}?\s(?:not|n['\u2019]t|fails?|refuses?)"
+    r"\s+(?:to\s+)?(?:do\s+(?:so|this|that)|so\s+do)\b"
+    r"|if\s+(?:it|he|she|they)\s+(?:(?:does|do|did)\s+not|(?:does|do|did)n['\u2019]t|fails?|refuses?)\s*,"
+    r"|failing\s+(?:which|this|that)\b)",
+    re.I,
+)
+_SHOWN: Final = 500
+
+
+def glimpse(text: str) -> str:
+    """Return a passage on one line. A long one is cut around the failure it speaks of."""
+    text = " ".join(text.split())
+    if len(text) <= _SHOWN:
+        return text
+    fails = _FAILS.search(text)
+    start = max(0, fails.start() - _SHOWN // 4) if fails else 0
+    start = min(start, len(text) - _SHOWN)
+    start = text.rfind(" ", 0, start) + 1 if start else 0
+    cut = text[start : start + _SHOWN]
+    if start + _SHOWN < len(text):
+        cut = f"{cut.rsplit(' ', 1)[0]} ..."
+    return f"... {cut}" if start else cut
+
+
+@dataclass(slots=True)
+class _Place:
+    span: Span
+    text: str
+    clause: Node | None = None
+    words: set[str] = field(default_factory=set)
+
+
+class Look:
+    """The sentences of a contract, ready to be searched. Built when first needed."""
+
+    def __init__(self, graph: ContractGraph) -> None:
+        self.graph = graph
+        self._places: list[_Place] | None = None
+        self._remedies: list[tuple[_Place, bool, bool, bool]] | None = None
+        self._counts: dict[str, int] = {}
+
+    @property
+    def places(self) -> list[_Place]:
+        """Every sentence, with its clause and the stems of its words."""
+        if self._places is None:
+            self._places = self._read()
+            for place in self._places:
+                for word in place.words:
+                    self._counts[word] = self._counts.get(word, 0) + 1
+        return self._places
+
+    def _read(self) -> list[_Place]:
+        out: list[_Place] = []
+        # An amendment's own text is no longer what is in force, so it is not searched.
+        known = {n.spans[0].doc for n in self.graph.nodes("duty") if n.spans}
+        known |= {n.spans[0].doc for n in self.graph.nodes("clause") if n.spans}
+        for doc, text in self.graph.documents.items():
+            if known and doc not in known:
+                continue
+            cuts = [0, *(x for m in _ENDS.finditer(text) for x in m.span()), len(text)]
+            mine = [
+                _Place(Span(doc, a, b), text[a:b], words=content(text[a:b]))
+                for a, b in pairwise(cuts)
+                if len(text[a:b].split()) >= _FEWEST
+            ]
+            starts = [p.span.start for p in mine]
+            clauses = [n for n in self.graph.nodes("clause") if n.spans and n.spans[0].doc == doc]
+            clauses.sort(key=lambda n: n.spans[0].start - n.spans[0].end)  # the largest first
+            for clause in clauses:
+                where = clause.spans[0]
+                for i in range(bisect_left(starts, where.start), bisect_left(starts, where.end)):
+                    mine[i].clause = clause
+            out += mine
+        return out
+
+    def _weight(self, word: str) -> float:
+        seen = max(self._counts.get(w, 0) for w in {word, *NEAR.get(word, ())})
+        return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
+
+    def _share(self, words: Iterable[str], place: _Place) -> float:
+        """How much of some words a passage has, by how rare each one is in the contract."""
+        got = total = 0.0
+        for word in words:
+            weight = self._weight(word)
+            total += weight
+            if word in place.words:
+                got += weight
+            elif place.words & set(NEAR.get(word, ())):
+                got += 0.75 * weight
+        return got / total if total else 0.0
+
+    def about(
+        self,
+        topic: Set[str],
+        *,
+        prohibits: bool = False,
+        caps: bool = False,
+        within: Length | None = None,
+    ) -> list[tuple[Span, str | None]]:
+        """Passages that share words with a topic, or that say the kind of thing asked for."""
+        scored: list[tuple[float, _Place]] = []
+        for place in self.places:
+            score = self._share(topic, place)
+            if caps:
+                score = 1.0 if _CAPS.search(place.text) else 0.0
+            elif not topic and prohibits:
+                score = 1.0 if _PROHIBITS.search(place.text) else 0.0
+            elif score and prohibits and _PROHIBITS.search(place.text):
+                score += 0.3
+            if within and (found := read_length(place.text)) and found[0] == within:
+                score += 0.3
+            scored.append((score, place))
+        best = max((s for s, _ in scored), default=0.0)
+        return self._top([(s, p) for s, p in scored if s and s >= 0.5 * best])
+
+    def remedies(self) -> list[tuple[_Place, bool, bool, bool]]:
+        """Passages about a failure or a remedy.
+
+        Each comes with whether it speaks of both, of any breach, and of late payment.
+        """
+        if self._remedies is None:
+            self._remedies = []
+            for place in self.places:
+                fails, helps = bool(_FAILS.search(place.text)), bool(_REMEDY.search(place.text))
+                if not fails and not helps:
+                    continue
+                whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
+                unpaid = bool(UNPAID.search(place.text))
+                self._remedies.append((place, fails and helps, whole, unpaid))
+        return self._remedies
+
+    def after_failure(self, duty: Node, most: int = MOST) -> list[tuple[Span, str | None]]:
+        """Passages that may say what follows when a duty is not performed.
+
+        First come those that name the clause of the duty, stand next to it or share its
+        words. A remedy for any breach of the contract counts too.
+        """
+        graph, own = self.graph, duty.spans[0]
+        homes: list[str] = []
+        clause = graph.clause_of(duty.id)
+        while clause is not None and clause.id not in homes:
+            homes.append(clause.id)
+            clause = graph.clause_of(clause.id)
+        naming = {e.source for home in homes for e in graph.into(home, "refers_to")}
+        words = content(graph.quote(own))
+        pays = "pay" in words
+        scored: list[tuple[float, _Place]] = []
+        for place, both, whole, unpaid in self.remedies():
+            where = place.span
+            if where.doc != own.doc or (own.start <= where.start and where.end <= own.end + 1):
+                continue
+            home = place.clause.id if place.clause else None
+            score = 0.0
+            if home in naming:
+                score += 3
+            if own.end - 1 <= where.start <= own.end + _NEXT_TO:
+                score += 2
+            elif home and home in homes[:2]:
+                score += 1.5
+            if both:
+                score += 1 + 3 * self._share(words, place)
+                score += 1.5 if whole else 0
+                score += 2 if pays and unpaid else 0
+            if score >= _ENOUGH:
+                scored.append((score, place))
+        return self._top(scored, most)
+
+    def next_says(self, duty: Node) -> tuple[Span, str | None] | None:
+        """Return the sentence right after a duty that says what its failure leads to."""
+        own = duty.spans[0]
+        mine = [p for p in self.places if p.span.doc == own.doc]
+        after = next((p for p in mine if p.span.start >= own.end), None)
+        if after is None or not _THAT_FAILURE.search(after.text):
+            return None
+        between = self.graph.documents[own.doc][own.end : after.span.start]
+        if re.search(r"[.;]\s*\S", between) or len(between) > _SAME_SENTENCE:
+            return None
+        return after.span, after.clause.label if after.clause else None
+
+    @staticmethod
+    def _top(scored: list[tuple[float, _Place]], most: int = MOST) -> list[tuple[Span, str | None]]:
+        scored.sort(key=lambda s: (-s[0], s[1].span.start))
+        return [(p.span, p.clause.label if p.clause else None) for _, p in scored[:most]]

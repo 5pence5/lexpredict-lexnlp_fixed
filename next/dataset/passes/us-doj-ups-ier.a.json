@@ -1,0 +1,1536 @@
+{
+ "end": "62|United Parcel Service, Inc.",
+ "notes": "The name of the Injured Party and some email addresses are removed or covered in the text.",
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "I",
+   "heading": "BACKGROUND",
+   "at": "3|I. BACKGROUND"
+  },
+  {
+   "id": "cII",
+   "label": "II",
+   "heading": "TERMS OF SETTLEMENT",
+   "at": "13|II. TERMS"
+  },
+  {
+   "id": "cIII",
+   "label": "III",
+   "heading": "ADDITIONAL TERMS OF SETTLEMENT",
+   "at": "50|III. ADDITIONAL"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cII",
+   "at": "14|1. This Agreement"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cII",
+   "at": "15|2. Respondent"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cII",
+   "at": "16|3. Respondent"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cII",
+   "at": "20|4. Respondent"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cII",
+   "at": "24|5. In accordance"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cII",
+   "at": "25|6. Respondent"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cII",
+   "at": "27|7. Respondent"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cII",
+   "at": "29|8. Within 90"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cII",
+   "at": "37|9. During"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cII",
+   "at": "38|10. Within"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cII",
+   "at": "44|11. During"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cII",
+   "at": "45|12. Nothing"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cII",
+   "at": "46|13. If IER"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cII",
+   "at": "48|14. This"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cII",
+   "at": "49|15. This"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cIII",
+   "at": "51|16. This"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cIII",
+   "at": "52|17. The"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cIII",
+   "at": "54|18. Should"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cIII",
+   "at": "56|19. The"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cIII",
+   "at": "59|20. The"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cIII",
+   "at": "60|21. This"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cIII",
+   "at": "61|22. This"
+  },
+  {
+   "id": "c4A",
+   "label": "4.A",
+   "parent": "c4",
+   "at": "21|A) base wages"
+  },
+  {
+   "id": "c4B",
+   "label": "4.B",
+   "parent": "c4",
+   "at": "21|B) front pay"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": "31|(a) prohibit"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": "32|(b) include"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": "33|(c) state"
+  },
+  {
+   "id": "c8d",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": "34|(d) provide"
+  },
+  {
+   "id": "c8e",
+   "label": "8(e)",
+   "parent": "c8",
+   "at": "35|(e) refer"
+  },
+  {
+   "id": "c8f",
+   "label": "8(f)",
+   "parent": "c8",
+   "at": "36|(f) prohibit"
+  },
+  {
+   "id": "c8a1",
+   "label": "8(a)(1)",
+   "parent": "c8a",
+   "at": "31|(1) in the hiring"
+  },
+  {
+   "id": "c8a2",
+   "label": "8(a)(2)",
+   "parent": "c8a",
+   "at": "31|(2) during"
+  },
+  {
+   "id": "c8a3",
+   "label": "8(a)(3)",
+   "parent": "c8a",
+   "at": "31|(3) in the"
+  },
+  {
+   "id": "c10A",
+   "label": "10.A",
+   "parent": "c10",
+   "at": "38|A) all Respondent"
+  },
+  {
+   "id": "c10B",
+   "label": "10.B",
+   "parent": "c10",
+   "at": "38|B) all Respondent"
+  },
+  {
+   "id": "c10Bi",
+   "label": "10.B.i",
+   "parent": "c10B",
+   "at": "38|i) hiring"
+  },
+  {
+   "id": "c10ci",
+   "label": "10(c).i",
+   "parent": "c10c",
+   "at": "41|i) hiring"
+  },
+  {
+   "id": "c10Bii",
+   "label": "10.B.ii",
+   "parent": "c10B",
+   "at": "38|ii) firing"
+  },
+  {
+   "id": "c10cii",
+   "label": "10(c).ii",
+   "parent": "c10c",
+   "at": "41|ii) firing"
+  },
+  {
+   "id": "c10Biii",
+   "label": "10.B.iii",
+   "parent": "c10B",
+   "at": "38|iii) developing"
+  },
+  {
+   "id": "c10ciii",
+   "label": "10(c).iii",
+   "parent": "c10c",
+   "at": "41|iii) developing"
+  },
+  {
+   "id": "c10Biv",
+   "label": "10.B.iv",
+   "parent": "c10B",
+   "at": "38|iv) implementing"
+  },
+  {
+   "id": "c10civ",
+   "label": "10(c).iv",
+   "parent": "c10c",
+   "at": "41|iv) implementing"
+  },
+  {
+   "id": "c10a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": "39|(a) At"
+  },
+  {
+   "id": "c10b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": "40|(b) All"
+  },
+  {
+   "id": "c10c",
+   "label": "10(c)",
+   "parent": "c10",
+   "at": "41|(c) During"
+  },
+  {
+   "id": "c10d",
+   "label": "10(d)",
+   "parent": "c10",
+   "at": "42|(d) Respondent"
+  },
+  {
+   "id": "c10a1",
+   "label": "10(a)(i)",
+   "parent": "c10a",
+   "at": "39|(i) viewing"
+  },
+  {
+   "id": "c10a2",
+   "label": "10(a)(ii)",
+   "parent": "c10a",
+   "at": "39|(ii) viewing"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United Parcel Service, Inc.",
+   "kind": "company",
+   "role": "Respondent",
+   "aliases": [
+    "Respondent"
+   ],
+   "at": "2|United Parcel Service, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section",
+   "kind": "public_body",
+   "role": "IER",
+   "aliases": [
+    "IER",
+    "Immigrant and Employee Rights Section"
+   ],
+   "not_in": [
+    "IER Charge",
+    "IER Investigations",
+    "IER Poster",
+    "IER Posters"
+   ],
+   "at": "2|United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section"
+  },
+  {
+   "id": "p3",
+   "name": "Injured Party",
+   "kind": "person",
+   "role": "Injured Party",
+   "at": "4|Injured Party",
+   "note": "The person's name is removed from the text"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|Agreement",
+   "meaning": "2|THIS SETTLEMENT AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "2|Respondent",
+   "meaning": "2|United Parcel Service, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "2|IER",
+   "meaning": "2|United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2|parties",
+   "meaning": "2|United Parcel Service, Inc. >> Immigrant and Employee Rights Section"
+  },
+  {
+   "id": "d5",
+   "term": "4|Injured Party",
+   "meaning": "4|Injured Party",
+   "party": "p3",
+   "note": "The name it stands for is removed from the text"
+  },
+  {
+   "id": "d6",
+   "term": "4|IER Charge",
+   "meaning": "4|a charge filed pursuant to >> DJ# 197-36-322"
+  },
+  {
+   "id": "d7",
+   "term": "4|Act",
+   "meaning": "4#2|8 U.S.C. § 1324b"
+  },
+  {
+   "id": "d8",
+   "term": "5|IER Investigations",
+   "meaning": "5|an independent investigation (DJ # 197-36-328) (together with the IER Charge investigation"
+  },
+  {
+   "id": "d9",
+   "term": "14#2|Effective Date",
+   "meaning": "14|the date of the latest signature on the dually-signed Agreement"
+  },
+  {
+   "id": "d10",
+   "term": "14|term of this Agreement",
+   "meaning": "14|30 months following the Effective Date"
+  },
+  {
+   "id": "d11",
+   "term": "27|IER Poster",
+   "meaning": "27|the IER “If You Have The Right to Work” poster"
+  },
+  {
+   "id": "d12",
+   "term": "32|EEO",
+   "meaning": "32|Equal Employment Opportunity"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "25|unless required by law"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "26|without IER’s approval"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "39|At IER’s discretion"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "40|unless the parties otherwise agree"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "45|at IER’s discretion"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "45|unless requested otherwise"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "46|If IER has reason to believe that Respondent is in violation of any provision of this Agreement other than paragraph 5"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "47|If IER notifies Respondent of any purported violation(s) of 8 U.S.C. § 1324b"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "53|Otherwise",
+   "note": "Where the Massachusetts district court has no subject matter jurisdiction"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "57|To the extent any party previously implement a litigation hold >> related to this matter"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2021-08-19",
+   "role": "other",
+   "at": "4|August 19, 2021"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2022-02-10",
+   "role": "other",
+   "at": "5|February 10, 2022"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "7|April 2021"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": "7|November 2021"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "month",
+   "role": "term",
+   "at": "14|30 months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "17|21 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "16|seven days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "20|14 days"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2021-07-06",
+   "role": "period",
+   "at": "21|July 6, 2021"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "28|14 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "29|90 days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "30|21 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "37|14 days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "38|90 days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "41|90 days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "42|10 days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "notice",
+   "at": "45|three business days"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "47|60 days"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2023-09-21",
+   "role": "signature",
+   "at": "66|9-21-2023"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "17|receiving fund transfer instructions from IER",
+   "at": "17|within 21 days of receiving fund transfer instructions from IER"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "16|the Effective Date",
+   "at": "16|no later than seven days after the Effective Date"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "18#1|payment",
+   "at": "18|On the day of payment"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "20|the Effective Date",
+   "at": "20|within 14 days from the Effective Date"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": "22#1|payment",
+   "at": "22|On the day of payment"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "28|the Effective Date",
+   "at": "28|within 14 days from the Effective Date"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "anchor": "28|the term of this Agreement",
+   "at": "28|at least during the term of this Agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "29|the Effective Date",
+   "at": "29|Within 90 days of the Effective Date"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "30|IER’s approval",
+   "at": "30|within 21 days after IER’s approval"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "anchor": "37|the term of this Agreement",
+   "at": "37|During the term of this Agreement"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t13"
+   ],
+   "anchor": "37|the proposed effective date of such new or revised policies",
+   "at": "37|at least 14 days prior to the proposed effective date of such new or revised policies"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "38|the Effective Date",
+   "at": "38|Within 90 days of the Effective Date"
+  },
+  {
+   "id": "l13",
+   "relation": "during",
+   "anchor": "41|the term of this Agreement",
+   "at": "41|During the term of this Agreement"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": "41|hire, transfer, or promotion",
+   "at": "41|within 90 days of hire, transfer, or promotion"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": "42|each training session",
+   "at": "42|within 10 days of each training session"
+  },
+  {
+   "id": "l16",
+   "relation": "during",
+   "anchor": "44|the term of this Agreement",
+   "at": "44|During the term of this Agreement"
+  },
+  {
+   "id": "l17",
+   "relation": "before",
+   "anchor": "47|seeking to enforce paragraph 5 of this Agreement",
+   "at": "47|Before seeking to enforce paragraph 5 of this Agreement"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "anchor": "47|the date IER notifies it of the purported violation(s)",
+   "at": "47|60 days from the date IER notifies it of the purported violation(s)"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "8930",
+   "currency": "USD",
+   "role": "civil penalty",
+   "at": "15|$8,930"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "98883.53",
+   "currency": "USD",
+   "role": "back pay",
+   "at": "20|$98,883.53"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "role": "interest",
+   "at": "22|IRS underpayment rate"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|pay civil penalties to the United States Treasury in the amount of $8,930",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Paid to the US Treasury, which is not a party"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16|shall",
+   "action": "16|provide IER with the name >> payment of the civil penalties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|pay the monies discussed in paragraph 2 via the FedWire electronic fund transfer system",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "18|send confirmation of the payment to >> IER designates)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|have Respondent’s name >> in the subject line",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "20|pay the Injured Party the amount of $98,883.53, less any withholding required by law",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|confirm via email to >> that payment was made",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|pay the Injured Party using the method of payment the Injured Party selects",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "24|shall not",
+   "action": "24|discriminate against individuals >> employment eligibility verification process",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "24|shall not",
+   "action": "24|intimidate, threaten, coerce, or retaliate >> 8 U.S.C. § 1324b",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "25#1|shall",
+   "action": "25|remove, and shall not make in the future, any reference >> regarding the Injured Party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "25#1|shall not",
+   "action": "25|make in the future, any reference >> regarding the Injured Party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "25#2|shall not",
+   "action": "25|disclose to any employer >> or this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|remove any negative personnel records from the Injured Party’s personnel file",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "26|will not",
+   "action": "26|change the Injured Party’s termination code",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|post an English and Spanish version >> (including electronic notices)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "28|will",
+   "action": "28|remain posted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|review any existing employment policies >> Logan Airport location",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|revise or create such policies to include the requirements of this paragraph",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|provide them to IER",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "30#1|shall",
+   "action": "30|review and approve such policies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "30#2|shall",
+   "action": "30|implement the revised policies",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "30#3|shall",
+   "action": "31|prohibit discrimination >> in any investigation or action under 8 U.S.C. § 1324b",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Items (a) to (f) describe what one set of policies must contain"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|also include these prohibited bases of discrimination",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|provide any proposed revisions >> to IER for review and approval",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|provide training on 8 U.S.C. § 1324b, to >> iv) implementing Respondent’s badging application process at Logan Airport",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "39|will",
+   "action": "39|consist of either (i) >> mutually agreed upon by the parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "40#1|will",
+   "action": "40|be paid their normal rate of pay",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Owed for the benefit of the employees"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "40#2|will",
+   "action": "40|occur during their normally scheduled workdays and work hours",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|bear all of its costs associated with these training sessions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "41|shall",
+   "action": "41|attend an IER Employer/HR webinar training",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ],
+   "note": "The duty is on Respondent's new personnel"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|compile attendance records >> the date of the training",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|send the records via email to >> IER designates)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|have Respondent’s name >> in the subject line",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "44|reserves the right to",
+   "action": "44|make such reasonable inquiries >> copies of Respondent’s documents",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|provide data field from such documents in Excel spreadsheet format pursuant to 28 C.F.R. 274a.2(c)(8)(iii)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "46|may",
+   "action": "46|notify Respondent of the purported violation rather than initiate a new investigation or seek to judicially enforce the Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "47#1|shall",
+   "action": "47|notify Respondent of the purported violation(s) of 8 U.S.C. § 1324b",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "47|shall have",
+   "action": "47|cure the violation(s) to IER’s satisfaction >> listed under § 1324b(g)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "49|shall not",
+   "action": "49|seek from Respondent any additional civil penalty >> through the Effective Date",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "53|must",
+   "action": "53|bring any claim or counterclaim to enforce the agreement in a court of competent jurisdiction",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": "55|will not",
+   "action": "55|seek to have any court declare or determine that any provision of this Agreement is invalid",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "exemption",
+   "trigger": "57|is no longer required to",
+   "action": "57|maintain such a litigation hold",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|bear their own costs, attorneys’ fees and other expenses incurred in this investigation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "17|paragraph 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "29|this paragraph"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "37|Paragraph 8"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c10c"
+   ],
+   "at": "41|this paragraph",
+   "note": "By the guide's rule. The sense is paragraph 10"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c10d"
+   ],
+   "at": "42|this paragraph",
+   "note": "By the guide's rule. The sense is paragraph 10"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "46|paragraph 5"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "47|paragraph 5"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2"
+   ],
+   "at": "49|paragraph 2"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cII"
+   ],
+   "at": "51|Part II"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c18"
+   ],
+   "at": "53|Paragraph 18"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": "58|this paragraph"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n37",
+   "at": "46|Respondent is in violation of any provision of this Agreement other than paragraph 5"
+  }
+ ]
+}

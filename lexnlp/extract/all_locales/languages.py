@@ -6,7 +6,12 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+import inspect
 import locale
+import re
+from collections.abc import Callable, Mapping
+from functools import partial
+from typing import Any
 
 
 class LocaleContextManager:
@@ -67,15 +72,53 @@ class Language:
         return self.code
 
 
+# ISO 639-2 codes of the languages LexNLP reads, both the bibliographic and the terminological forms.
+_THREE_LETTER_LANGUAGES = {"eng": "en", "ger": "de", "deu": "de", "spa": "es", "por": "pt"}
+
+
 class Locale:
+    """
+    A language with an optional region: "de", "de-CH", "de_CH", "pt-BR" or "en_US.UTF-8".
+
+    `region` is empty when the caller named none. `locale_code` repeats the language in that case ("de" gives "DE"),
+    which older callers rely on.
+    """
+
     def __init__(self, locale: str = ""):
-        self.language = locale[:2].lower()
-        self.locale_code = locale[3:].upper()
-        if self.language and not self.locale_code:
-            self.locale_code = self.language.upper()
+        # POSIX names carry an encoding or a modifier: en_US.UTF-8, de_DE@euro
+        language, *subtags = re.split(r"[-_/]", re.split(r"[.@]", locale.strip(), maxsplit=1)[0])
+        language = language.lower()
+        self.language = _THREE_LETTER_LANGUAGES.get(language, language)
+        # zh-Hant-HK: the region has two letters or three digits, the script has four letters
+        self.region = next((tag.upper() for tag in subtags if re.fullmatch(r"[A-Za-z]{2}|\d{3}", tag)), "")
+        self.locale_code = self.region or self.language.upper()
 
     def get_locale(self):
         return f"{self.language}-{self.locale_code}"
+
+
+class UnsupportedLocaleError(ValueError):
+    """No rules exist for the requested language, so no result would be trustworthy."""
+
+
+def select_routine(routines: Mapping[str, Callable[..., Any]], locale: Locale) -> Callable[..., Any]:
+    """
+    Return the routine written for the language of `locale`, with the region of `locale` filled in if it takes one.
+
+    An empty locale means the default language. Any other language without rules of its own raises: reading
+    "5,125%" in a French text with English rules gives 5125 percent.
+    """
+    language = locale.language or DEFAULT_LANGUAGE.code
+    try:
+        routine = routines[language]
+    except KeyError:
+        supported = ", ".join(sorted(routines))
+        raise UnsupportedLocaleError(
+            f"No rules for the language {language!r} in this extractor. Supported languages: {supported}."
+        ) from None
+    if "region" in inspect.signature(routine).parameters:
+        return partial(routine, region=locale.region or None)
+    return routine
 
 
 LANG_EN = Language("en", "eng", "English")

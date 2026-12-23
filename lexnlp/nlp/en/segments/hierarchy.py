@@ -1157,7 +1157,7 @@ def _default_paragraph_spans(text: str) -> Iterator[ParagraphSpan]:
         yield cursor, len(text), text[cursor:]
 
 
-def _legacy_sentence_segmenter(text: str) -> Iterable[SentenceSpan]:
+def _default_sentence_segmenter(text: str) -> Iterable[SentenceSpan]:
     from lexnlp.nlp.en.segments.sentences import get_sentence_span
 
     return get_sentence_span(text)
@@ -1368,7 +1368,7 @@ def segment_document(
     validated = _validate_structural_spans(realised_spans, len(text))
     forest = _span_forest(validated)
     paragraph_backend = _default_paragraph_spans if paragraph_segmenter is None else paragraph_segmenter
-    sentence_backend = _legacy_sentence_segmenter if sentence_segmenter is None else sentence_segmenter
+    sentence_backend = _default_sentence_segmenter if sentence_segmenter is None else sentence_segmenter
     paragraph_id = _callable_id(
         paragraph_segmenter,
         paragraph_backend_id,
@@ -1378,7 +1378,7 @@ def segment_document(
     sentence_id = _callable_id(
         sentence_segmenter,
         sentence_backend_id,
-        "lexnlp.sentences.get_sentence_span:v1",
+        "lexnlp.sentences.get_sentence_span:v2",
         name="sentence_backend_id",
     )
     children = _build_children(

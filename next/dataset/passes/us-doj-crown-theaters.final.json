@@ -1,0 +1,1039 @@
+{
+ "clauses": [
+  {
+   "id": "cD",
+   "label": "DEFINITIONS",
+   "heading": "DEFINITIONS",
+   "at": "9|DEFINITIONS"
+  },
+  {
+   "id": "cS",
+   "label": "SUBJECTS OF THE AGREEMENT",
+   "heading": "SUBJECTS OF THE AGREEMENT",
+   "at": "19|SUBJECTS OF THE AGREEMENT"
+  },
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "heading": "BACKGROUND",
+   "at": "23|BACKGROUND"
+  },
+  {
+   "id": "cP",
+   "label": "THE PARTIES",
+   "heading": "THE PARTIES",
+   "at": "29|THE PARTIES"
+  },
+  {
+   "id": "cA",
+   "label": "AGREEMENT",
+   "heading": "AGREEMENT",
+   "at": "31|AGREEMENT"
+  },
+  {
+   "id": "cA1",
+   "label": "Acquisition of Receivers",
+   "heading": "Acquisition of Receivers",
+   "parent": "cA",
+   "at": "36|Acquisition of Receivers"
+  },
+  {
+   "id": "cA2",
+   "label": "Employee Training and Customer Service",
+   "heading": "Employee Training and Customer Service",
+   "parent": "cA",
+   "at": "42|Employee Training and Customer Service"
+  },
+  {
+   "id": "cA3",
+   "label": "Maintenance",
+   "heading": "Maintenance",
+   "parent": "cA",
+   "at": "47|Maintenance"
+  },
+  {
+   "id": "cA4",
+   "label": "Promotion, Outreach, and Advertising",
+   "heading": "Promotion, Outreach, and Advertising",
+   "parent": "cA",
+   "at": "56|Promotion, Outreach, and Advertising"
+  },
+  {
+   "id": "cE",
+   "label": "ENFORCEMENT",
+   "heading": "ENFORCEMENT",
+   "at": "60|ENFORCEMENT"
+  },
+  {
+   "id": "cU",
+   "label": "PUBLIC AGREEMENT",
+   "heading": "PUBLIC AGREEMENT",
+   "at": "65|PUBLIC AGREEMENT"
+  },
+  {
+   "id": "cF",
+   "label": "EFFECTIVE DATE/TERMINATION DATE",
+   "heading": "EFFECTIVE DATE/TERMINATION DATE",
+   "at": "67|EFFECTIVE DATE/TERMINATION DATE"
+  },
+  {
+   "id": "cO",
+   "label": "SCOPE OF AGREEMENT",
+   "heading": "SCOPE OF AGREEMENT",
+   "at": "69|SCOPE OF AGREEMENT"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cD",
+   "at": "10|1. The definitions"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cS",
+   "at": "20|2. The subjects"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cB",
+   "at": "24|3. This matter"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cB",
+   "at": "26|4. The Crown"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cB",
+   "at": "27|5. The Crown"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cB",
+   "at": "28|6. The parties"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cP",
+   "at": "30|7. The parties"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cA",
+   "at": "32|8. Crown"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cA",
+   "at": "33|9. Crown"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cA",
+   "at": "35|10. Providing"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cA1",
+   "at": "37|11. Crown"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cA1",
+   "at": "40|12. By August"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cA1",
+   "at": "41|13. The provisions"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cA2",
+   "at": "43|14. Crown"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cA3",
+   "at": "48|15. Crown"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cA3",
+   "at": "52|16. Within"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cA3",
+   "at": "55|17. Also"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cA4",
+   "at": "57|18. In addition"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cE",
+   "at": "61|19. The Attorney"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cE",
+   "at": "63|20. The Department"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cE",
+   "at": "64|21. Failure"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cU",
+   "at": "66|22. This agreement"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cF",
+   "at": "68|23. The effective"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cO",
+   "at": "70|24. This Agreement"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cO",
+   "at": "71|25. This Agreement"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "parent": "cO",
+   "at": "72|26. The signer"
+  },
+  {
+   "id": "c1A",
+   "label": "1.A",
+   "parent": "c1",
+   "at": "11|A. \"Alteration"
+  },
+  {
+   "id": "c1B",
+   "label": "1.B",
+   "parent": "c1",
+   "at": "12|B. \"Assistive"
+  },
+  {
+   "id": "c1C",
+   "label": "1.C",
+   "parent": "c1",
+   "at": "13|C. \"Auditorium"
+  },
+  {
+   "id": "c1D",
+   "label": "1.D",
+   "parent": "c1",
+   "at": "14|D. \"Multi"
+  },
+  {
+   "id": "c1E",
+   "label": "1.E",
+   "parent": "c1",
+   "at": "15|E. \"Neck"
+  },
+  {
+   "id": "c1F",
+   "label": "1.F",
+   "parent": "c1",
+   "at": "16|F. \"Receiver"
+  },
+  {
+   "id": "c1G",
+   "label": "1.G",
+   "parent": "c1",
+   "at": "17|G. \"Theater"
+  },
+  {
+   "id": "c1H",
+   "label": "1.H",
+   "parent": "c1",
+   "at": "18|H. \"Transmitter"
+  },
+  {
+   "id": "c2A",
+   "label": "2.A",
+   "parent": "c2",
+   "at": "21|A. the acquisition"
+  },
+  {
+   "id": "c2B",
+   "label": "2.B",
+   "parent": "c2",
+   "at": "22|B. the maintenance"
+  },
+  {
+   "id": "c11A",
+   "label": "11.A",
+   "parent": "c11",
+   "at": "38|A. provide 27"
+  },
+  {
+   "id": "c11B",
+   "label": "11.B",
+   "parent": "c11",
+   "at": "39|B. ensure that"
+  },
+  {
+   "id": "c14A",
+   "label": "14.A",
+   "parent": "c14",
+   "at": "44|A. are informed"
+  },
+  {
+   "id": "c14B",
+   "label": "14.B",
+   "parent": "c14",
+   "at": "45|B. know where"
+  },
+  {
+   "id": "c14C",
+   "label": "14.C",
+   "parent": "c14",
+   "at": "46|C. are familiar"
+  },
+  {
+   "id": "c15A",
+   "label": "15.A",
+   "parent": "c15",
+   "at": "49|A. implement a"
+  },
+  {
+   "id": "c15B",
+   "label": "15.B",
+   "parent": "c15",
+   "at": "50|B. establish a"
+  },
+  {
+   "id": "c15C",
+   "label": "15.C",
+   "parent": "c15",
+   "at": "51|C. establish procedures"
+  },
+  {
+   "id": "c16A",
+   "label": "16.A",
+   "parent": "c16",
+   "at": "53|A. that assistive"
+  },
+  {
+   "id": "c16B",
+   "label": "16.B",
+   "parent": "c16",
+   "at": "54|B. the estimated"
+  },
+  {
+   "id": "c18A",
+   "label": "18.A",
+   "parent": "c18",
+   "at": "58|A. within six"
+  },
+  {
+   "id": "c18B",
+   "label": "18.B",
+   "parent": "c18",
+   "at": "59|B. beginning six"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "UNITED STATES"
+   ],
+   "at": "3|UNITED STATES OF AMERICA",
+   "note": "'United States' is left out of the aliases because paragraph 2 uses it for the country.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Crown Theaters",
+   "kind": "company",
+   "aliases": [
+    "CROWN THEATERS",
+    "Crown Theater",
+    "Crown theaters"
+   ],
+   "at": "5|CROWN THEATERS",
+   "note": "Paragraph 17 once uses 'any Crown Theater' for a cinema.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "DEPARTMENT OF JUSTICE",
+    "Department of Justice",
+    "U.S. Department of Justice",
+    "Department"
+   ],
+   "at": "24|United States Department of Justice",
+   "standing": "contracting"
+  },
+  {
+   "id": "p4",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": "61|Attorney General",
+   "not_in": [
+    "Acting Assistant Attorney General",
+    "Assistant Attorney General"
+   ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "11|Alteration",
+   "meaning": "11|the replacement of speakers >> or other means"
+  },
+  {
+   "id": "d2",
+   "term": "12|Assistive Listening System",
+   "meaning": "12|the equipment that augments >> persons with hearing impairments"
+  },
+  {
+   "id": "d3",
+   "term": "13|Auditorium",
+   "meaning": "13|a room within a \"theater\" >> exhibition of motion pictures"
+  },
+  {
+   "id": "d4",
+   "term": "14|Multi-Screen Cinema Complex",
+   "meaning": "14|a single facility containing more than one \"auditorium"
+  },
+  {
+   "id": "d5",
+   "term": "15|Neck Loop Coupling Device",
+   "meaning": "15|a device attached >> hearing aids"
+  },
+  {
+   "id": "d6",
+   "term": "16|Receiver",
+   "meaning": "16|the component of >> \"transmitter"
+  },
+  {
+   "id": "d7",
+   "term": "17|Theater",
+   "meaning": "17|the facility in which >> multi-screen cinema complex"
+  },
+  {
+   "id": "d8",
+   "term": "18|Transmitter",
+   "meaning": "18|the component of >> persons with hearing impairments"
+  },
+  {
+   "id": "d9",
+   "term": "24#2|Department",
+   "meaning": "24|United States Department of Justice",
+   "party": "p3"
+  },
+  {
+   "id": "d10",
+   "term": "24|ADA",
+   "meaning": "24|Americans with Disabilities Act"
+  },
+  {
+   "id": "d11",
+   "term": "24#2|Act",
+   "meaning": "24|Americans with Disabilities Act"
+  },
+  {
+   "id": "d12",
+   "term": "68|effective date",
+   "meaning": "68|the date of the last signature below"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": "27|January 26, 1992"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1999-08-30",
+   "role": "deadline",
+   "at": "37|August 30, 1999"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": "38|January 26, 1992"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1999-08-30",
+   "role": "deadline",
+   "at": "40|August 30, 1999"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "48|six months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "52|six months"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "period",
+   "at": "52|48 hours"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "55|six month"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "58|six months"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "59|six months"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "63|10 days",
+   "note": "Time to put a violation right."
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "signature",
+   "at": "77|Date"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": "88|Date"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2001-02-05",
+   "role": "other",
+   "at": "91|February 5, 2001",
+   "note": "Stands alone after the signatures; looks like a web page date."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t2"
+   ],
+   "at": "37|by August 30, 1999"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t4"
+   ],
+   "at": "40|By August 30, 1999"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "48|effective date of this agreement",
+   "at": "48|within six months of the effective date of this agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "52|effective date of this agreement",
+   "at": "52|Within six months of the effective date of this agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "55|effective date of this agreement",
+   "at": "55|within six month of the effective date of this agreement"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "58|effective date of this agreement",
+   "at": "58|within six months of the effective date of this agreement"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "times": [
+    "t11"
+   ],
+   "anchor": "59|effective date of this agreement",
+   "at": "59|beginning six months from the effective date of this agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "49|immediately"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "anchor": "51|need for repair >> is discovered",
+   "at": "51|by the next business day >> is discovered"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "51|as soon as is practicable"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "anchor": "62|pendency of this agreement",
+   "at": "62|during the pendency of this agreement"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "times": [
+    "t12"
+   ],
+   "anchor": "63|written notice to Crown Theater of possible violation",
+   "at": "63|following written notice >> 10 days"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "at": "63|period of 10 days",
+   "anchor": "63|written notice to Crown Theater of possible violation"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "38|two percent",
+   "role": "minimum receivers",
+   "value": "2",
+   "base": "38|its 1,074 seats"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "41|four percent",
+   "role": "minimum receivers",
+   "value": "4",
+   "base": "41|available seats in all newly- constructed auditoriums"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": "55|full refund of any money actually paid",
+   "role": "refund"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "62|as long as Crown Theaters complies with all terms of this agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "63|If the Department of Justice believes >> has been violated"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "66|upon request"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "38|provide 27 receivers for the assistive listening systems at Crown Cine Theater",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "39|ensure that at least one >> neck loop coupling device",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "40|will",
+   "action": "40|submit to the Department a report >> paragraph 12",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|take all steps necessary >> required by paragraph 18(A)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items A to C describe what the steps must achieve, so this is one duty."
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "49|implement a plan >> complaint is received",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l8"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "50|establish a formal requirement >> Chief Operating Officer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "51|establish procedures >> as is practicable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l9",
+    "l10"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "52|will",
+   "action": "52|establish policies >> will be completed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "55|will",
+   "action": "55|establish a policy >> prerecorded telephone message",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "The closing 'if there was no notice' limits what the policy must give customers, not the duty to have a policy, so it stays in the action."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "57|agrees to",
+   "action": "58|install signage >> has no such signage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "57|agrees to",
+   "action": "59|include information >> telephone announcements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "62|agrees to refrain from",
+   "action": "62|taking more formal enforcement action in this matter",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "63#1|may",
+   "action": "63|review compliance with this Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "63#2|may",
+   "action": "63|institute a civil action >> Title III",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "63|has the opportunity to",
+   "action": "63|cure the alleged violations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "The opening 'If' is read as governing the whole sentence, cure period included."
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "66|may",
+   "action": "66|be made available to any person",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": "40|paragraph 12",
+   "note": "Probably meant paragraph 11."
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": "41|paragraph 12",
+   "note": "Probably meant paragraph 11."
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c18A"
+   ],
+   "at": "46|paragraph 18(A)",
+   "note": "Probably meant paragraph 15.A."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "at": "63|this Agreement or any requirement thereof has been violated",
+   "norm": "n14"
+  }
+ ],
+ "end": "73|FOR THE UNITED STATES",
+ "notes": "Paragraphs 9 and 13 describe duties the ADA already imposes, so they are not labelled as norms."
+}

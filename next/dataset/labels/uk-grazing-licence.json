@@ -1,0 +1,6476 @@
+{
+ "format": "1.0",
+ "id": "uk-grazing-licence",
+ "language": "en",
+ "title": "Homes England template grazing licence (released under RFI3709)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "grazing licence",
+ "split": "dev",
+ "group": "grazing-licence",
+ "publisher": "Homes England",
+ "page": "https://www.gov.uk/government/publications/homes-england-rfi-releases-for-january-2022",
+ "url": "https://assets.publishing.service.gov.uk/media/61fc17788fa8f5388cafdb36/RFI3709_-_Hunting_on_Homes_England_land.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "8a22cd88f77537113d68740534a4502b73de170d65d1d519feb96b7ee1846274",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 542,
+    "end": 1178,
+    "quote": "1 The LICENSOR PERMITS the LICENSEE TO OCCUPY ALL THAT piece of land containing approximately **** acres (***** hectares) or thereabouts at [LAND NAME] shown for the purposes of identification only edged red on the plan reference AG-[REF] annexed hereto (\"the Property\") EXCEPTING AND RESERVING to the LICENSOR for the avoidance of doubt the rights set out in the Schedule to this Agreement and set out elsewhere herein for a licence period commencing on [date] and expiring on [date] on the Licensee paying therefore the license fee of [AMOUNT (£000.00)] on the date of this agreement receipt of which the Licensor hereby acknowledges."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 1180,
+    "end": 10319,
+    "quote": "2 The Licensee HEREBY AGREES with the Licensor as follows:-\n\n(i) To use the Property solely for the grazing of [number] horses or ponies with Passport ID No(s) [*******] belonging to the Licensee and kept for the Licensee's own recreational use and enjoyment and to mow all or part of the Property for hay to be consumed by the Licensee's horses/ponies on the Property and to use the buildings if any on the Property only for purposes ancillary to the exercise of such rights [together with a right to pass and repass over and along the accessway shown coloured *** on the plan with or without animals, vehicles and machinery for all purposes permitted under this licence but not for any other purpose].For the avoidance of doubt the grazing of stallions on the Property is strictly prohibited.\n\n(ii) Not to use the Property or any part of it at any time for any purpose other than for the permitted purpose specified in clause 2(i) above and in particular (but without prejudice to the generality of the foregoing) not to use the Property or any part of it for the purposes of a trade or business including but not limited to the training or exercising of horses in connection with a livery, riding school or any other business.\n\n(iii) To ensure that the Property is not over grazed and/or mown and that any grazing and/or mowing is carried out in due season and in such a way that the pasture is not damaged and to ensure that the Property or any part of it does not become poached by treading and if the Licensor shall give the Licensee written notice that any such damage is in the Licensor's opinion being caused immediately to remove the horses or ponies from the Property and if necessary to apply to any parts of the Property which have been mown an appropriate fertiliser.\n\n(iv) To use all reasonable endeavours to keep the Property free from disease or infestation by pests and destroy all thistles and injurious weeds to which the Weeds Act 1959 applies and invasive weeds listed in Part II of Schedule 9 of the Wildlife and Countryside Act 1981 including Japanese Knotweed and Himalayan Balsam and where applicable spread all the manure produced at the Property on the Property.\n\n(v) Not to tip or permit to be tipped surplus or waste material on the Property and to keep the Property free from litter and debris.\n\n(vi) Not to erect any buildings or structures on the Property or alter or make any additions to any existing buildings and the Licensee shall not apply for planning permission in respect of the Property.\n\n(vii) To indemnify the Licensor and keep the Licensor indemnified from and against all actions proceedings costs claims and demands or other liability in any way arising from this licence, the exercise of any rights given in this licence, any breach of the Licensee’s obligations in this licence, any breach by the Licensee of the Animal Legislation or the escape of any animals from the Property or the access thereto if this is not from a public highway.\n\n(viii) Not to do or permit anything on the Property that is illegal or that could cause nuisance damage or annoyance to the Licensor or any owners or occupiers of adjoining land.\n\n(ix) The Licensor and the Licensee acknowledge that:\n\n(a) the Licensee shall occupy the Property as a licensee and that no relationship of landlord and tenant is created between the Licensor and the Licensee by this licence;\n\n(b) the Licensor retains control, possession and management of the Property and the Licensee has no right to exclude from the Property the Licensor or others authorised by the Licensor;\n\n(c) this licence is personal to the Licensee and is not assignable and the rights may only be exercised by the Licensee or the Licensee’s employees;\n\n(x) To be responsible for the maintenance of all fences hedges gates ditches and watercourses including the provision of any additional stockproof gates or fences that may be required so as to contain the horses and/or ponies being grazed by the Licensee from straying.\n\n(xi) To keep all gates to the Property locked unless being used and to provide and maintain suitable padlocks and chains for this purpose and to lodge with the Licensor a set of keys which shall be returned together with any padlocks upon the expiration of this Agreement.\n\n(xii) To ensure that on the expiration of this Agreement whether by effluxion of time or otherwise the condition of the Property (including any fences hedges gates ditches watercourses or buildings) is in no worse state than it was at the commencement of this Agreement and that the Property is left in a neat and tidy condition.\n\n(xii) To pay all rates including water and drainage rates tax assessments impositions and outgoings in respect of the Property during the period of this Agreement which would usually be paid by a Licensee.\n\n(xiv) To reimburse to the Licensor the full cost of water consumed as assessed at the water meter serving the Property together with a reasonable proportion to be assessed by the Licensor on consumption basis of the cost of repair and maintenance of the water supply equipment from the Licensee’s side of the meter to the trough.\n\n(xv) Not to register the Property on the Rural Land Registry or complete an application to establish entitlement under the Basic Payment Scheme or any other agricultural or environmental scheme and not to do anything or permit anything to be done that will or may constitute a breach of any such scheme affecting the Property.\n\n(xvi) To observe and comply with any and every legal requirement including any and every statute regulation by-law order direction and official code of practice governing or affecting the use of the Property including the keeping of the horses/ponies on the Property.\n\n(xvii) Not to undertake any cultivations or drainage works nor use any fertilisers or manures, pesticides or herbicides on the Property except as set out in clause (iv) above\n\n(xviii) Not to destroy or damage any trees, hedges, fences, gates, watercourses, ponds, ditchers, historical or do anything that might cause the pollution or any watercourse or any supply of water or permit any person onto the Property to search for or remove any archaeological features on the Property and ensure that no such damage is caused by the horses/ponies [and not to obstruct the access road or allow others to obstruct it.]\n\n(xix) To insure to an adequate level of cover (such cover to be for a sum of not less than [two/five] million pounds) against liability to third parties for loss or damage arising in relation to the Property including any liability under the Animals Act 1971 arising because of an escape of any livestock, with an insurance company approved by the Licensor (such approval not to be unreasonably withheld) [in the joint names of the Licensor and the Licensee] [in the name of the Licensee but with a note of the Licensor’s interest endorsed on the policy]. The Licensee shall not do anything that may vitiate in whole or in part any insurance effected by the Licensor in respect of the Property or any adjoining land held by the Licensor.\n\n(xx) On termination of this Agreement forthwith remove all horses/ponies from the Property.\n\n(xxi) To obtain all consents and approvals as may be required from the relevant authorities and any interested parties including but without limitation the Health and Safety Executive and Environmental Health.\n\n(xxii) Without prejudice to the following provisions to be responsible for all health and safety, welfare, environmental and security issues arising from the use of the Property during the licence period, including complying with all laws relating to the Property and the use of the Property by the Licensee and all Animal Legislation and not permitting any trespass on the Property.\n\n(xxiii) It is the Licensee’s responsibility to provide a competent nominated person who will be responsible for health, safety, environmental and security issues whose name and qualifications will have been provided to the Licensor prior to the date hereof and who will ensure that a sufficient number of competent staff are available and responsible for all health and safety and welfare matters relating to the use of the Property.\n\n(xxiv) The Licensee shall notify the Licensor’s Health and Safety Manager immediately by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXX and by telephone to 0300 1234 500 on the occurrence of any of the following events which arise out of or in connection with the grant of this Licence generally:\n\n(a) a fatal accident to any worker or a member of the public;\n\n(b) any injury to a member of the public requiring reporting under the Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 1995 (as amended from time to time) (“RIDDOR”);\n\n(c) any dangerous occurrence, as defined by RIDDOR;\n\n(d) the service of any improvement or prohibition notice under the Health and Safety at Work etc Act 1974;\n\n(e) any incident having health and safety implications which attracts the attention of the police and/or the media;\n\n(f) the commencement of any criminal prosecution under the Health and Safety at Work etc Act 1974."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2i",
+   "label": "2(i)",
+   "parent": "c2",
+   "at": {
+    "start": 1241,
+    "end": 1974,
+    "quote": "(i) To use the Property solely for the grazing of [number] horses or ponies with Passport ID No(s) [*******] belonging to the Licensee and kept for the Licensee's own recreational use and enjoyment and to mow all or part of the Property for hay to be consumed by the Licensee's horses/ponies on the Property and to use the buildings if any on the Property only for purposes ancillary to the exercise of such rights [together with a right to pass and repass over and along the accessway shown coloured *** on the plan with or without animals, vehicles and machinery for all purposes permitted under this licence but not for any other purpose].For the avoidance of doubt the grazing of stallions on the Property is strictly prohibited."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2ii",
+   "label": "2(ii)",
+   "parent": "c2",
+   "at": {
+    "start": 1976,
+    "end": 2409,
+    "quote": "(ii) Not to use the Property or any part of it at any time for any purpose other than for the permitted purpose specified in clause 2(i) above and in particular (but without prejudice to the generality of the foregoing) not to use the Property or any part of it for the purposes of a trade or business including but not limited to the training or exercising of horses in connection with a livery, riding school or any other business."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2iii",
+   "label": "2(iii)",
+   "parent": "c2",
+   "at": {
+    "start": 2411,
+    "end": 2961,
+    "quote": "(iii) To ensure that the Property is not over grazed and/or mown and that any grazing and/or mowing is carried out in due season and in such a way that the pasture is not damaged and to ensure that the Property or any part of it does not become poached by treading and if the Licensor shall give the Licensee written notice that any such damage is in the Licensor's opinion being caused immediately to remove the horses or ponies from the Property and if necessary to apply to any parts of the Property which have been mown an appropriate fertiliser."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2iv",
+   "label": "2(iv)",
+   "parent": "c2",
+   "at": {
+    "start": 2963,
+    "end": 3370,
+    "quote": "(iv) To use all reasonable endeavours to keep the Property free from disease or infestation by pests and destroy all thistles and injurious weeds to which the Weeds Act 1959 applies and invasive weeds listed in Part II of Schedule 9 of the Wildlife and Countryside Act 1981 including Japanese Knotweed and Himalayan Balsam and where applicable spread all the manure produced at the Property on the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2v",
+   "label": "2(v)",
+   "parent": "c2",
+   "at": {
+    "start": 3372,
+    "end": 3505,
+    "quote": "(v) Not to tip or permit to be tipped surplus or waste material on the Property and to keep the Property free from litter and debris."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2vi",
+   "label": "2(vi)",
+   "parent": "c2",
+   "at": {
+    "start": 3507,
+    "end": 3710,
+    "quote": "(vi) Not to erect any buildings or structures on the Property or alter or make any additions to any existing buildings and the Licensee shall not apply for planning permission in respect of the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2vii",
+   "label": "2(vii)",
+   "parent": "c2",
+   "at": {
+    "start": 3712,
+    "end": 4168,
+    "quote": "(vii) To indemnify the Licensor and keep the Licensor indemnified from and against all actions proceedings costs claims and demands or other liability in any way arising from this licence, the exercise of any rights given in this licence, any breach of the Licensee’s obligations in this licence, any breach by the Licensee of the Animal Legislation or the escape of any animals from the Property or the access thereto if this is not from a public highway."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2viii",
+   "label": "2(viii)",
+   "parent": "c2",
+   "at": {
+    "start": 4170,
+    "end": 4348,
+    "quote": "(viii) Not to do or permit anything on the Property that is illegal or that could cause nuisance damage or annoyance to the Licensor or any owners or occupiers of adjoining land."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2ix",
+   "label": "2(ix)",
+   "parent": "c2",
+   "at": {
+    "start": 4350,
+    "end": 4911,
+    "quote": "(ix) The Licensor and the Licensee acknowledge that:\n\n(a) the Licensee shall occupy the Property as a licensee and that no relationship of landlord and tenant is created between the Licensor and the Licensee by this licence;\n\n(b) the Licensor retains control, possession and management of the Property and the Licensee has no right to exclude from the Property the Licensor or others authorised by the Licensor;\n\n(c) this licence is personal to the Licensee and is not assignable and the rights may only be exercised by the Licensee or the Licensee’s employees;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2ixa",
+   "label": "2(ix)(a)",
+   "parent": "c2ix",
+   "at": {
+    "start": 4404,
+    "end": 4574,
+    "quote": "(a) the Licensee shall occupy the Property as a licensee and that no relationship of landlord and tenant is created between the Licensor and the Licensee by this licence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2ixb",
+   "label": "2(ix)(b)",
+   "parent": "c2ix",
+   "at": {
+    "start": 4576,
+    "end": 4761,
+    "quote": "(b) the Licensor retains control, possession and management of the Property and the Licensee has no right to exclude from the Property the Licensor or others authorised by the Licensor;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2ixc",
+   "label": "2(ix)(c)",
+   "parent": "c2ix",
+   "at": {
+    "start": 4763,
+    "end": 4911,
+    "quote": "(c) this licence is personal to the Licensee and is not assignable and the rights may only be exercised by the Licensee or the Licensee’s employees;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2x",
+   "label": "2(x)",
+   "parent": "c2",
+   "at": {
+    "start": 4913,
+    "end": 5182,
+    "quote": "(x) To be responsible for the maintenance of all fences hedges gates ditches and watercourses including the provision of any additional stockproof gates or fences that may be required so as to contain the horses and/or ponies being grazed by the Licensee from straying."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xi",
+   "label": "2(xi)",
+   "parent": "c2",
+   "at": {
+    "start": 5184,
+    "end": 5456,
+    "quote": "(xi) To keep all gates to the Property locked unless being used and to provide and maintain suitable padlocks and chains for this purpose and to lodge with the Licensor a set of keys which shall be returned together with any padlocks upon the expiration of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xii",
+   "label": "2(xii)",
+   "parent": "c2",
+   "at": {
+    "start": 5458,
+    "end": 5787,
+    "quote": "(xii) To ensure that on the expiration of this Agreement whether by effluxion of time or otherwise the condition of the Property (including any fences hedges gates ditches watercourses or buildings) is in no worse state than it was at the commencement of this Agreement and that the Property is left in a neat and tidy condition."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xiii",
+   "label": "2(xii) (alternative)",
+   "parent": "c2",
+   "at": {
+    "start": 5789,
+    "end": 5994,
+    "quote": "(xii) To pay all rates including water and drainage rates tax assessments impositions and outgoings in respect of the Property during the period of this Agreement which would usually be paid by a Licensee."
+   },
+   "note": "Printed as a second (xii); (xiii) is missing.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xiv",
+   "label": "2(xiv)",
+   "parent": "c2",
+   "at": {
+    "start": 5996,
+    "end": 6325,
+    "quote": "(xiv) To reimburse to the Licensor the full cost of water consumed as assessed at the water meter serving the Property together with a reasonable proportion to be assessed by the Licensor on consumption basis of the cost of repair and maintenance of the water supply equipment from the Licensee’s side of the meter to the trough."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xv",
+   "label": "2(xv)",
+   "parent": "c2",
+   "at": {
+    "start": 6327,
+    "end": 6653,
+    "quote": "(xv) Not to register the Property on the Rural Land Registry or complete an application to establish entitlement under the Basic Payment Scheme or any other agricultural or environmental scheme and not to do anything or permit anything to be done that will or may constitute a breach of any such scheme affecting the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xvi",
+   "label": "2(xvi)",
+   "parent": "c2",
+   "at": {
+    "start": 6655,
+    "end": 6922,
+    "quote": "(xvi) To observe and comply with any and every legal requirement including any and every statute regulation by-law order direction and official code of practice governing or affecting the use of the Property including the keeping of the horses/ponies on the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xvii",
+   "label": "2(xvii)",
+   "parent": "c2",
+   "at": {
+    "start": 6924,
+    "end": 7098,
+    "quote": "(xvii) Not to undertake any cultivations or drainage works nor use any fertilisers or manures, pesticides or herbicides on the Property except as set out in clause (iv) above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xviii",
+   "label": "2(xviii)",
+   "parent": "c2",
+   "at": {
+    "start": 7100,
+    "end": 7535,
+    "quote": "(xviii) Not to destroy or damage any trees, hedges, fences, gates, watercourses, ponds, ditchers, historical or do anything that might cause the pollution or any watercourse or any supply of water or permit any person onto the Property to search for or remove any archaeological features on the Property and ensure that no such damage is caused by the horses/ponies [and not to obstruct the access road or allow others to obstruct it.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xix",
+   "label": "2(xix)",
+   "parent": "c2",
+   "at": {
+    "start": 7537,
+    "end": 8274,
+    "quote": "(xix) To insure to an adequate level of cover (such cover to be for a sum of not less than [two/five] million pounds) against liability to third parties for loss or damage arising in relation to the Property including any liability under the Animals Act 1971 arising because of an escape of any livestock, with an insurance company approved by the Licensor (such approval not to be unreasonably withheld) [in the joint names of the Licensor and the Licensee] [in the name of the Licensee but with a note of the Licensor’s interest endorsed on the policy]. The Licensee shall not do anything that may vitiate in whole or in part any insurance effected by the Licensor in respect of the Property or any adjoining land held by the Licensor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xx",
+   "label": "2(xx)",
+   "parent": "c2",
+   "at": {
+    "start": 8276,
+    "end": 8367,
+    "quote": "(xx) On termination of this Agreement forthwith remove all horses/ponies from the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxi",
+   "label": "2(xxi)",
+   "parent": "c2",
+   "at": {
+    "start": 8369,
+    "end": 8578,
+    "quote": "(xxi) To obtain all consents and approvals as may be required from the relevant authorities and any interested parties including but without limitation the Health and Safety Executive and Environmental Health."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxii",
+   "label": "2(xxii)",
+   "parent": "c2",
+   "at": {
+    "start": 8580,
+    "end": 8963,
+    "quote": "(xxii) Without prejudice to the following provisions to be responsible for all health and safety, welfare, environmental and security issues arising from the use of the Property during the licence period, including complying with all laws relating to the Property and the use of the Property by the Licensee and all Animal Legislation and not permitting any trespass on the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxiii",
+   "label": "2(xxiii)",
+   "parent": "c2",
+   "at": {
+    "start": 8965,
+    "end": 9398,
+    "quote": "(xxiii) It is the Licensee’s responsibility to provide a competent nominated person who will be responsible for health, safety, environmental and security issues whose name and qualifications will have been provided to the Licensor prior to the date hereof and who will ensure that a sufficient number of competent staff are available and responsible for all health and safety and welfare matters relating to the use of the Property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxiv",
+   "label": "2(xxiv)",
+   "parent": "c2",
+   "at": {
+    "start": 9400,
+    "end": 10319,
+    "quote": "(xxiv) The Licensee shall notify the Licensor’s Health and Safety Manager immediately by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXX and by telephone to 0300 1234 500 on the occurrence of any of the following events which arise out of or in connection with the grant of this Licence generally:\n\n(a) a fatal accident to any worker or a member of the public;\n\n(b) any injury to a member of the public requiring reporting under the Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 1995 (as amended from time to time) (“RIDDOR”);\n\n(c) any dangerous occurrence, as defined by RIDDOR;\n\n(d) the service of any improvement or prohibition notice under the Health and Safety at Work etc Act 1974;\n\n(e) any incident having health and safety implications which attracts the attention of the police and/or the media;\n\n(f) the commencement of any criminal prosecution under the Health and Safety at Work etc Act 1974."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxiva",
+   "label": "2(xxiv)(a)",
+   "parent": "c2xxiv",
+   "at": {
+    "start": 9690,
+    "end": 9751,
+    "quote": "(a) a fatal accident to any worker or a member of the public;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxivb",
+   "label": "2(xxiv)(b)",
+   "parent": "c2xxiv",
+   "at": {
+    "start": 9753,
+    "end": 9941,
+    "quote": "(b) any injury to a member of the public requiring reporting under the Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 1995 (as amended from time to time) (“RIDDOR”);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxivc",
+   "label": "2(xxiv)(c)",
+   "parent": "c2xxiv",
+   "at": {
+    "start": 9943,
+    "end": 9994,
+    "quote": "(c) any dangerous occurrence, as defined by RIDDOR;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxivd",
+   "label": "2(xxiv)(d)",
+   "parent": "c2xxiv",
+   "at": {
+    "start": 9996,
+    "end": 10102,
+    "quote": "(d) the service of any improvement or prohibition notice under the Health and Safety at Work etc Act 1974;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxive",
+   "label": "2(xxiv)(e)",
+   "parent": "c2xxiv",
+   "at": {
+    "start": 10104,
+    "end": 10219,
+    "quote": "(e) any incident having health and safety implications which attracts the attention of the police and/or the media;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2xxivf",
+   "label": "2(xxiv)(f)",
+   "parent": "c2xxiv",
+   "at": {
+    "start": 10221,
+    "end": 10319,
+    "quote": "(f) the commencement of any criminal prosecution under the Health and Safety at Work etc Act 1974."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 10321,
+    "end": 10567,
+    "quote": "3 The Licensor agrees with the Licensee that if the Licensee observes and performs the Licensee’s agreements and obligations in this Agreement the Licensee may exercise the rights granted to it in relation to the Property for the Licence Period ."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 10569,
+    "end": 11398,
+    "quote": "4 The Licensor reserves the right for its officers servants and agents with or without vehicles to enter upon any part of the Property (reasonable notice having first been given to the Licensee) for any purpose in connection with the development and/or sale of the Licensor’s Land (which expression includes all or any part of the Property and any other land of the Licensor) including (without prejudice to the generality of the foregoing words) for the purpose of inspecting the state user and/or condition of the Property or of any neighbouring land of the Licensor and for the making of any necessary tests or the carrying out of any survey or of any other preliminary work necessary in connection with the development and/or sale of the Licensor’s Land including the felling and removal of timber from any neighbouring land."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 11400,
+    "end": 11790,
+    "quote": "5 The Licensor may terminate this Agreement at any time as regards the whole or any part or parts of the Property by serving on the Licensee not less than one month's notice in writing expiring at any time. The Licensee may terminate this Agreement at any time as regards the whole of the Property by serving on the Licensor not less than one month's notice in writing expiring at any time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 11792,
+    "end": 12385,
+    "quote": "6 Upon the determination of the Agreement by the Licensor pursuant to clause 5 no compensation shall be payable to the Licensee for disturbance but the Licensee shall be entitled to a refund of a proportionate part of the licence fee (calculated on a daily basis) applicable to any unexpired term of the Agreement in respect of the land to which the notice relates subject to the Licensor's right to deduct from such sum a reasonable amount in full or partial satisfaction of any sums due from the Licensee to the Licensor by reason of the Licensee's breach of any provision of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 12387,
+    "end": 12508,
+    "quote": "7 It is expressly agreed and understood that the Licensor does not undertake to repeat this Agreement for another period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 12510,
+    "end": 13705,
+    "quote": "8 This Agreement shall terminate immediately if any of the following happen namely:-\n\n(i) an administration order is made against the Licensee\n\n(ii) a receiver or manager is appointed in respect of the Licensee’s affairs on the whole or any part of the Licensee’s property\n\n(iii) the Licensee is the subject of a Bankruptcy Petition or Bankruptcy Order\n\n(iv) the Licensee dies or becomes incapable by reason of mental or physical illness of discharging his obligations hereunder\n\n(v) the Licensee enters into any arrangement or composition with his creditors (including for the avoidance of doubt any voluntary arrangement within the meaning of Part I or Part VIII of the Insolvency Act 1986)\n\n(vi) the Licensee commits any serious or persistent breach of this Agreement and after the Licensor has given written notice to the Licensee of such breach or breaches the Licensee fails within such reasonable period as the Licensor may specify to rectify the breach or breaches (if capable of rectification) Termination of this licence shall not affect the rights of either party in connection with any breach of any obligation under this Agreement which existed at or before the date of termination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i",
+   "label": "8(i)",
+   "parent": "c8",
+   "at": {
+    "start": 12596,
+    "end": 12652,
+    "quote": "(i) an administration order is made against the Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8ii",
+   "label": "8(ii)",
+   "parent": "c8",
+   "at": {
+    "start": 12654,
+    "end": 12782,
+    "quote": "(ii) a receiver or manager is appointed in respect of the Licensee’s affairs on the whole or any part of the Licensee’s property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8iii",
+   "label": "8(iii)",
+   "parent": "c8",
+   "at": {
+    "start": 12784,
+    "end": 12862,
+    "quote": "(iii) the Licensee is the subject of a Bankruptcy Petition or Bankruptcy Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8iv",
+   "label": "8(iv)",
+   "parent": "c8",
+   "at": {
+    "start": 12864,
+    "end": 12988,
+    "quote": "(iv) the Licensee dies or becomes incapable by reason of mental or physical illness of discharging his obligations hereunder"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8v",
+   "label": "8(v)",
+   "parent": "c8",
+   "at": {
+    "start": 12990,
+    "end": 13202,
+    "quote": "(v) the Licensee enters into any arrangement or composition with his creditors (including for the avoidance of doubt any voluntary arrangement within the meaning of Part I or Part VIII of the Insolvency Act 1986)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8vi",
+   "label": "8(vi)",
+   "parent": "c8",
+   "at": {
+    "start": 13204,
+    "end": 13705,
+    "quote": "(vi) the Licensee commits any serious or persistent breach of this Agreement and after the Licensor has given written notice to the Licensee of such breach or breaches the Licensee fails within such reasonable period as the Licensor may specify to rectify the breach or breaches (if capable of rectification) Termination of this licence shall not affect the rights of either party in connection with any breach of any obligation under this Agreement which existed at or before the date of termination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 13707,
+    "end": 13793,
+    "quote": "9 The Licensor reserves the right to register the Property on the Rural Land Registry."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 13795,
+    "end": 18021,
+    "quote": "10. In this clause the following definitions apply:\n\n“EIR” means the Environmental Information Regulations 2004 and any subordinate legislation made thereunder from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation\n\n“EIR Exception” means any application exemption to EIR\n\n“Exempted Information” means any information that is designated as falling or potentially falling within the FOIA Exemptions or EIR Exceptions\n\n“FOIA” means the Freedom of Information Act 2000 and any subordinate legislation made thereunder from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation\n\n“FOIA Exemption” means any application exemption to FOIA\n\n“Information” means\n\n(a) in relation to FOIA has the meaning given under section 84 of the FOIA; and\n\n(b) in relation to EIR has the meaning given under the definition of Environmental Information in section 2 of EIR\n\n“Request for Information” shall have the meaning set out in FOIA or any request for information under EIR which may relate to the property, this Licence or any activities or business of the Licensor\n\n10.1 The Licensee acknowledges that the Licensor is subject to legal duties which may require the release of Information under FOIA and/or EIR and that the Licensor may be under an obligation to provide Information subject to a Request for Information. The parties acknowledge that such information may include matters relating to, arising out of or under this Licence and any information provided by the Licensee prior thereto\n\n10.2 The Licensor shall be responsible for determining in its absolute discretion whether:\n\n10.2.1 any Information is Exempted Information or remains Exempted Information, or\n\n10.2.2 any Information is to be disclosed in response to a Request for Information and in no event shall the Licensee respond directly to a Request for Information to which the Licensor is required to respond to, except to confirm receipt of the Request for Information and that the Request for Information has been passed to the Licensor unless otherwise expressly authorised to do so by the Licensor\n\n10.3 Subject to clause 10.4 below, the Licensee acknowledges that the Licensor may be obliged under FOIA or EIR to disclose Information:\n\n10.3.1 without consulting the Licensee; or\n\n10.3.2 following consultation with the Licensee and having taken (or not taken, as the case may be) its views into account\n\n10.4 Without in any way limiting clauses 10.1 and 10.3 in the event that the Licensor receives a Request for Information the Licensor will, where appropriate, as soon as reasonably practicable notify the Licensee\n\n10.5 The Licensee will assist and co-operate with the Licensor as requested by the Licensor to enable the Licensor to comply with its disclosure requirements under FOIA and EIR within the prescribed periods for compliance and in particular without limitation will (and shall procure that its employees, agents and sub- contractors will) at their own cost:\n\n10.5.1 transfer any Request for Information received by the Licensee to the Licensor as soon as practicable after receipt and in any event within two working days of receiving a Request for Information:\n\n10.5.2 provide all such assistance as may be required from time to time by the Licensor and supply such data or information as may be requested by the Licensor\n\n10.5.3 provide the Licensor with any data or information in its possession or power in the form that the Licensor requires within five working days (or such other period as the Licensor may specify) of the Licensor requesting that Information;\n\n10.5.4 ensure that all Information produced in the course of the Licensee or relating to the Agreement is retained for disclosure; and\n\n10.5.5 permit the Licensor to inspect all records retained in accordance with clause 10.5.4 as requested from time to time\n\n10.6 Nothing in this Licence will prevent the Licensor from complying with any valid order, decision, enforcement or practice recommendation notice issued to it by the Information Commissioner under FOIA and/or EIR in relation to any Exempted Information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": {
+    "start": 14615,
+    "end": 14694,
+    "quote": "(a) in relation to FOIA has the meaning given under section 84 of the FOIA; and"
+   },
+   "note": "Item inside the definition of Information.",
+   "found_by": "a"
+  },
+  {
+   "id": "c10b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": {
+    "start": 14696,
+    "end": 15010,
+    "quote": "(b) in relation to EIR has the meaning given under the definition of Environmental Information in section 2 of EIR\n\n“Request for Information” shall have the meaning set out in FOIA or any request for information under EIR which may relate to the property, this Licence or any activities or business of the Licensor"
+   },
+   "note": "Item inside the definition of Information.",
+   "found_by": "a"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 15012,
+    "end": 15439,
+    "quote": "10.1 The Licensee acknowledges that the Licensor is subject to legal duties which may require the release of Information under FOIA and/or EIR and that the Licensor may be under an obligation to provide Information subject to a Request for Information. The parties acknowledge that such information may include matters relating to, arising out of or under this Licence and any information provided by the Licensee prior thereto"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 15441,
+    "end": 16018,
+    "quote": "10.2 The Licensor shall be responsible for determining in its absolute discretion whether:\n\n10.2.1 any Information is Exempted Information or remains Exempted Information, or\n\n10.2.2 any Information is to be disclosed in response to a Request for Information and in no event shall the Licensee respond directly to a Request for Information to which the Licensor is required to respond to, except to confirm receipt of the Request for Information and that the Request for Information has been passed to the Licensor unless otherwise expressly authorised to do so by the Licensor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2.1",
+   "label": "10.2.1",
+   "parent": "c10.2",
+   "at": {
+    "start": 15533,
+    "end": 15615,
+    "quote": "10.2.1 any Information is Exempted Information or remains Exempted Information, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2.2",
+   "label": "10.2.2",
+   "parent": "c10.2",
+   "at": {
+    "start": 15617,
+    "end": 16018,
+    "quote": "10.2.2 any Information is to be disclosed in response to a Request for Information and in no event shall the Licensee respond directly to a Request for Information to which the Licensor is required to respond to, except to confirm receipt of the Request for Information and that the Request for Information has been passed to the Licensor unless otherwise expressly authorised to do so by the Licensor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": {
+    "start": 16020,
+    "end": 16324,
+    "quote": "10.3 Subject to clause 10.4 below, the Licensee acknowledges that the Licensor may be obliged under FOIA or EIR to disclose Information:\n\n10.3.1 without consulting the Licensee; or\n\n10.3.2 following consultation with the Licensee and having taken (or not taken, as the case may be) its views into account"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3.1",
+   "label": "10.3.1",
+   "parent": "c10.3",
+   "at": {
+    "start": 16158,
+    "end": 16200,
+    "quote": "10.3.1 without consulting the Licensee; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3.2",
+   "label": "10.3.2",
+   "parent": "c10.3",
+   "at": {
+    "start": 16202,
+    "end": 16324,
+    "quote": "10.3.2 following consultation with the Licensee and having taken (or not taken, as the case may be) its views into account"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "parent": "c10",
+   "at": {
+    "start": 16326,
+    "end": 16538,
+    "quote": "10.4 Without in any way limiting clauses 10.1 and 10.3 in the event that the Licensor receives a Request for Information the Licensor will, where appropriate, as soon as reasonably practicable notify the Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "parent": "c10",
+   "at": {
+    "start": 16540,
+    "end": 17765,
+    "quote": "10.5 The Licensee will assist and co-operate with the Licensor as requested by the Licensor to enable the Licensor to comply with its disclosure requirements under FOIA and EIR within the prescribed periods for compliance and in particular without limitation will (and shall procure that its employees, agents and sub- contractors will) at their own cost:\n\n10.5.1 transfer any Request for Information received by the Licensee to the Licensor as soon as practicable after receipt and in any event within two working days of receiving a Request for Information:\n\n10.5.2 provide all such assistance as may be required from time to time by the Licensor and supply such data or information as may be requested by the Licensor\n\n10.5.3 provide the Licensor with any data or information in its possession or power in the form that the Licensor requires within five working days (or such other period as the Licensor may specify) of the Licensor requesting that Information;\n\n10.5.4 ensure that all Information produced in the course of the Licensee or relating to the Agreement is retained for disclosure; and\n\n10.5.5 permit the Licensor to inspect all records retained in accordance with clause 10.5.4 as requested from time to time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5.1",
+   "label": "10.5.1",
+   "parent": "c10.5",
+   "at": {
+    "start": 16897,
+    "end": 17099,
+    "quote": "10.5.1 transfer any Request for Information received by the Licensee to the Licensor as soon as practicable after receipt and in any event within two working days of receiving a Request for Information:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5.2",
+   "label": "10.5.2",
+   "parent": "c10.5",
+   "at": {
+    "start": 17101,
+    "end": 17260,
+    "quote": "10.5.2 provide all such assistance as may be required from time to time by the Licensor and supply such data or information as may be requested by the Licensor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5.3",
+   "label": "10.5.3",
+   "parent": "c10.5",
+   "at": {
+    "start": 17262,
+    "end": 17505,
+    "quote": "10.5.3 provide the Licensor with any data or information in its possession or power in the form that the Licensor requires within five working days (or such other period as the Licensor may specify) of the Licensor requesting that Information;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5.4",
+   "label": "10.5.4",
+   "parent": "c10.5",
+   "at": {
+    "start": 17507,
+    "end": 17641,
+    "quote": "10.5.4 ensure that all Information produced in the course of the Licensee or relating to the Agreement is retained for disclosure; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5.5",
+   "label": "10.5.5",
+   "parent": "c10.5",
+   "at": {
+    "start": 17643,
+    "end": 17765,
+    "quote": "10.5.5 permit the Licensor to inspect all records retained in accordance with clause 10.5.4 as requested from time to time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.6",
+   "label": "10.6",
+   "parent": "c10",
+   "at": {
+    "start": 17767,
+    "end": 18021,
+    "quote": "10.6 Nothing in this Licence will prevent the Licensor from complying with any valid order, decision, enforcement or practice recommendation notice issued to it by the Information Commissioner under FOIA and/or EIR in relation to any Exempted Information"
+   },
+   "note": "Read as not a norm: it only says nothing stops the Licensor obeying the Commissioner, and 10.2 already lets it decide on disclosure. Could be an exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 18022,
+    "end": 19265,
+    "quote": "11 In this clause the following definition applies:-\n\n“FOIA” means the Freedom of Information Act 2000 and any subordinate legislation made under this Act from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation\n\n11.1 The parties acknowledge that, except for any information which is exempt from disclosure in accordance with the FOIA, and notwithstanding any other term of this Licence, the Licensee hereby consents for the Licensor to publish this Licence to the general public in its entirety (but with any information, which is exemption from disclosure in accordance with the provisions of the FOIA, redacted), including from time to time agreed changes to the contract\n\n11.2 The Licensor shall be responsible for determining in its absolute discretion whether any of the content of the Licence is exempt from disclosure in accordance with the provisions of the FOIA either;\n\n11.2.1 following consultation with the Licensee and having taken (or not taken, as the case may be) its views into account; or\n\n11.2.2 without consulting the Licensee\n\n11.3 The Licensee shall assist and co-operate with the Licensor to enable the Licensor to publish this Licence"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 18319,
+    "end": 18780,
+    "quote": "11.1 The parties acknowledge that, except for any information which is exempt from disclosure in accordance with the FOIA, and notwithstanding any other term of this Licence, the Licensee hereby consents for the Licensor to publish this Licence to the general public in its entirety (but with any information, which is exemption from disclosure in accordance with the provisions of the FOIA, redacted), including from time to time agreed changes to the contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "parent": "c11",
+   "at": {
+    "start": 18782,
+    "end": 19153,
+    "quote": "11.2 The Licensor shall be responsible for determining in its absolute discretion whether any of the content of the Licence is exempt from disclosure in accordance with the provisions of the FOIA either;\n\n11.2.1 following consultation with the Licensee and having taken (or not taken, as the case may be) its views into account; or\n\n11.2.2 without consulting the Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2.1",
+   "label": "11.2.1",
+   "parent": "c11.2",
+   "at": {
+    "start": 18987,
+    "end": 19113,
+    "quote": "11.2.1 following consultation with the Licensee and having taken (or not taken, as the case may be) its views into account; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2.2",
+   "label": "11.2.2",
+   "parent": "c11.2",
+   "at": {
+    "start": 19115,
+    "end": 19153,
+    "quote": "11.2.2 without consulting the Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "parent": "c11",
+   "at": {
+    "start": 19155,
+    "end": 19265,
+    "quote": "11.3 The Licensee shall assist and co-operate with the Licensor to enable the Licensor to publish this Licence"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 19266,
+    "end": 19417,
+    "quote": "12 In this Agreement “Animal Legislation” means the Animal Welfare Act 2006 and the Welfare of Farmed Animals (England) Regulations 2007 (SI 2007/2078)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Rights of Third Parties",
+   "at": {
+    "start": 19418,
+    "end": 19648,
+    "quote": "13 Rights of Third Parties\n\nNone of the provisions of this Licence are intended to or will operate to confer any benefits pursuant to the Contracts (Rights of Third Parties) Act 1999 on a person who is not named as a party hereto."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 19650,
+    "end": 20089,
+    "quote": "14 In this Agreement that any reference to:\n\n14.1 any regulation statute or statutory instrument in this agreement includes a reference to that provision as amended or replaced from time to time and to any subordinate legislation or bylaw made under it\n\n14.2 any natural person includes any legal person and vice versa\n\n14.3 the masculine gender is also to the female gender and vice versa\n\n14.4 singular includes the plural and vice versa"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": {
+    "start": 19695,
+    "end": 19902,
+    "quote": "14.1 any regulation statute or statutory instrument in this agreement includes a reference to that provision as amended or replaced from time to time and to any subordinate legislation or bylaw made under it"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "parent": "c14",
+   "at": {
+    "start": 19904,
+    "end": 19968,
+    "quote": "14.2 any natural person includes any legal person and vice versa"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "parent": "c14",
+   "at": {
+    "start": 19970,
+    "end": 20039,
+    "quote": "14.3 the masculine gender is also to the female gender and vice versa"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.4",
+   "label": "14.4",
+   "parent": "c14",
+   "at": {
+    "start": 20041,
+    "end": 20089,
+    "quote": "14.4 singular includes the plural and vice versa"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 20091,
+    "end": 20338,
+    "quote": "15 This Agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) will be governed by and construed in accordance with the law of England and Wales."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS",
+   "label": "Schedule",
+   "heading": "Rights Excepted and Reserved to the LICENSOR",
+   "at": {
+    "start": 20340,
+    "end": 24740,
+    "quote": "THE SCHEDULE Rights Excepted and Reserved to the LICENSOR\n\n1 Minerals and Other Underground Resources All mines minerals quarries stones and sand brick earth clay gravel turf petroleum and its relative hydrocarbons and all other gases and substances in or under the Property of a kind ordinarily worked or removed by underground or surface working with power to the Landlord and all persons authorised by it to enter on the Property to search for win dress and make merchantable and carry them away from the Property and from neighbouring land over any roadways on the Property or over any other part of the Property and to execute all incidental works including the right to let down the surface of the land the Licensee being paid reasonable compensation for all damage caused by the exercise of such power.\n\n2 Water Resources The right for the Licensor and all persons authorised by it to enter the Property and (subject to the provision of the Water Resources Act 1991) to take water from any stream spring or other source of supply on the Property by means of pipes or otherwise howsoever provided sufficient water is left for the Licensee for the Licensee's lawful use of the Property pursuant to this Agreement.\n\n3 Easements and Wayleaves\n\nThe right to grant any wayleave contract easement or licence to any public or local authority or public utility company or other company or persons with the right to authorise servants and agents of such parties with or without vehicles machinery and plant to enter upon the Property and carry out their works (subject to the payment of reasonable compensation for damage provided a claim in writing is made by the Licensee to the Licensor within a reasonable time from the occurrence of the damage) together with the benefit of all such contracts agreements for easements or licences and all rents and other payments reserved.\n\n4 Timber All timber and other trees (except fruit trees) saplings pollards and underwood with liberty for the Licensor and all persons authorised by it to enter upon the Property in order to mark fell cut and carry them away and to replant them and to cart them from the Property and from neighbouring land over any roadways on the Property or over any other part of the Property without making any payment to the Licensee for such use.\n\n5 Sport\n\n5.1 All game wildfowl woodcock snipe and other wild birds listed in the Wildlife and Countryside Act 1981 Schedule 2 their nests and eggs and all fish together with the exclusive right for the Licensor and all persons authorised by it to go upon the Property.\n\n(a) to rear preserve shoot kill and take them away and\n\n(b) to shoot hunt hawk sport and fish on or over the Property\n\n5.2 (Subject to the Ground Game Act 1880 and the Ground Game (Amendment) Act 1906) the right for the Licensor and all persons authorised by it to kill and take away rabbits hares pigeons or any other pests 6 Access The right for the Licensor and all persons authorised by it with or without vehicles animals machinery and plant to enter onto any part of the Property at all reasonable times for the purposes set out in this Schedule and in clause 4 of this Agreement and for all other reasonable purposes.\n\n7 Rights in Respect of Service Media Without prejudice to the generality of paragraph 3 of this Schedule the right to run pipes drains conduits cables wires or other works (either already existing or any new ones) for the benefit of any other part of the Licensor's neighbouring land and the right to carry out works for the benefit of such land the Licensee being paid reasonable compensation for all damage caused to him by the exercise of such rights.\n\n8 Rights of Way All rights of way (if any) used or enjoyed up to and including the date of this Agreement across any part of the Property whether by the Licensor or any other party in respect of other property of the Licensor.\n\n9 Wayleave Agreements The benefit of all wayleave agreements entered into by the Licensor and existing at the date of this Agreement and all rents and other money payable under them and the power to carry out on the Property at the Licensor cost anything required to be done under them by the Licensor.\n\n10 Historical and other objects All objects of historical interest or value or of geological or palaeotological interest discovered on the Property whether or not such discovery is made by the Licensee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS1",
+   "label": "Schedule, paragraph 1",
+   "heading": "Minerals and Other Underground Resources",
+   "parent": "cS",
+   "at": {
+    "start": 20399,
+    "end": 21149,
+    "quote": "1 Minerals and Other Underground Resources All mines minerals quarries stones and sand brick earth clay gravel turf petroleum and its relative hydrocarbons and all other gases and substances in or under the Property of a kind ordinarily worked or removed by underground or surface working with power to the Landlord and all persons authorised by it to enter on the Property to search for win dress and make merchantable and carry them away from the Property and from neighbouring land over any roadways on the Property or over any other part of the Property and to execute all incidental works including the right to let down the surface of the land the Licensee being paid reasonable compensation for all damage caused by the exercise of such power."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS2",
+   "label": "Schedule, paragraph 2",
+   "heading": "Water Resources",
+   "parent": "cS",
+   "at": {
+    "start": 21151,
+    "end": 21558,
+    "quote": "2 Water Resources The right for the Licensor and all persons authorised by it to enter the Property and (subject to the provision of the Water Resources Act 1991) to take water from any stream spring or other source of supply on the Property by means of pipes or otherwise howsoever provided sufficient water is left for the Licensee for the Licensee's lawful use of the Property pursuant to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS3",
+   "label": "Schedule, paragraph 3",
+   "heading": "Easements and Wayleaves",
+   "parent": "cS",
+   "at": {
+    "start": 21560,
+    "end": 22214,
+    "quote": "3 Easements and Wayleaves\n\nThe right to grant any wayleave contract easement or licence to any public or local authority or public utility company or other company or persons with the right to authorise servants and agents of such parties with or without vehicles machinery and plant to enter upon the Property and carry out their works (subject to the payment of reasonable compensation for damage provided a claim in writing is made by the Licensee to the Licensor within a reasonable time from the occurrence of the damage) together with the benefit of all such contracts agreements for easements or licences and all rents and other payments reserved."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS4",
+   "label": "Schedule, paragraph 4",
+   "heading": "Timber",
+   "parent": "cS",
+   "at": {
+    "start": 22216,
+    "end": 22652,
+    "quote": "4 Timber All timber and other trees (except fruit trees) saplings pollards and underwood with liberty for the Licensor and all persons authorised by it to enter upon the Property in order to mark fell cut and carry them away and to replant them and to cart them from the Property and from neighbouring land over any roadways on the Property or over any other part of the Property without making any payment to the Licensee for such use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS5",
+   "label": "Schedule, paragraph 5",
+   "heading": "Sport",
+   "parent": "cS",
+   "at": {
+    "start": 22654,
+    "end": 23248,
+    "quote": "5 Sport\n\n5.1 All game wildfowl woodcock snipe and other wild birds listed in the Wildlife and Countryside Act 1981 Schedule 2 their nests and eggs and all fish together with the exclusive right for the Licensor and all persons authorised by it to go upon the Property.\n\n(a) to rear preserve shoot kill and take them away and\n\n(b) to shoot hunt hawk sport and fish on or over the Property\n\n5.2 (Subject to the Ground Game Act 1880 and the Ground Game (Amendment) Act 1906) the right for the Licensor and all persons authorised by it to kill and take away rabbits hares pigeons or any other pests"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS5.1",
+   "label": "Schedule, paragraph 5.1",
+   "parent": "cS5",
+   "at": {
+    "start": 22663,
+    "end": 23041,
+    "quote": "5.1 All game wildfowl woodcock snipe and other wild birds listed in the Wildlife and Countryside Act 1981 Schedule 2 their nests and eggs and all fish together with the exclusive right for the Licensor and all persons authorised by it to go upon the Property.\n\n(a) to rear preserve shoot kill and take them away and\n\n(b) to shoot hunt hawk sport and fish on or over the Property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS5.1a",
+   "label": "Schedule, paragraph 5.1(a)",
+   "parent": "cS5.1",
+   "at": {
+    "start": 22924,
+    "end": 22978,
+    "quote": "(a) to rear preserve shoot kill and take them away and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS5.1b",
+   "label": "Schedule, paragraph 5.1(b)",
+   "parent": "cS5.1",
+   "at": {
+    "start": 22980,
+    "end": 23041,
+    "quote": "(b) to shoot hunt hawk sport and fish on or over the Property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS5.2",
+   "label": "Schedule, paragraph 5.2",
+   "parent": "cS5",
+   "at": {
+    "start": 23043,
+    "end": 23248,
+    "quote": "5.2 (Subject to the Ground Game Act 1880 and the Ground Game (Amendment) Act 1906) the right for the Licensor and all persons authorised by it to kill and take away rabbits hares pigeons or any other pests"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS6",
+   "label": "Schedule, paragraph 6",
+   "heading": "Access",
+   "parent": "cS",
+   "at": {
+    "start": 23249,
+    "end": 23548,
+    "quote": "6 Access The right for the Licensor and all persons authorised by it with or without vehicles animals machinery and plant to enter onto any part of the Property at all reasonable times for the purposes set out in this Schedule and in clause 4 of this Agreement and for all other reasonable purposes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS7",
+   "label": "Schedule, paragraph 7",
+   "heading": "Rights in Respect of Service Media",
+   "parent": "cS",
+   "at": {
+    "start": 23550,
+    "end": 24004,
+    "quote": "7 Rights in Respect of Service Media Without prejudice to the generality of paragraph 3 of this Schedule the right to run pipes drains conduits cables wires or other works (either already existing or any new ones) for the benefit of any other part of the Licensor's neighbouring land and the right to carry out works for the benefit of such land the Licensee being paid reasonable compensation for all damage caused to him by the exercise of such rights."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS8",
+   "label": "Schedule, paragraph 8",
+   "heading": "Rights of Way",
+   "parent": "cS",
+   "at": {
+    "start": 24006,
+    "end": 24232,
+    "quote": "8 Rights of Way All rights of way (if any) used or enjoyed up to and including the date of this Agreement across any part of the Property whether by the Licensor or any other party in respect of other property of the Licensor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS9",
+   "label": "Schedule, paragraph 9",
+   "heading": "Wayleave Agreements",
+   "parent": "cS",
+   "at": {
+    "start": 24234,
+    "end": 24536,
+    "quote": "9 Wayleave Agreements The benefit of all wayleave agreements entered into by the Licensor and existing at the date of this Agreement and all rents and other money payable under them and the power to carry out on the Property at the Licensor cost anything required to be done under them by the Licensor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS10",
+   "label": "Schedule, paragraph 10",
+   "heading": "Historical and other objects",
+   "parent": "cS",
+   "at": {
+    "start": 24538,
+    "end": 24740,
+    "quote": "10 Historical and other objects All objects of historical interest or value or of geological or palaeotological interest discovered on the Property whether or not such discovery is made by the Licensee."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "HOMES AND COMMUNITIES AGENCY",
+   "kind": "public_body",
+   "at": {
+    "start": 263,
+    "end": 291,
+    "quote": "HOMES AND COMMUNITIES AGENCY"
+   },
+   "role": "Licensor",
+   "aliases": [
+    "Homes England",
+    "Licensor",
+    "LICENSOR",
+    "Landlord"
+   ],
+   "note": "Landlord in Schedule paragraph 1 is a slip for Licensor.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 15,
+     "end": 43,
+     "quote": "HOMES AND COMMUNITIES AGENCY"
+    },
+    {
+     "start": 56,
+     "end": 69,
+     "quote": "Homes England"
+    },
+    {
+     "start": 165,
+     "end": 178,
+     "quote": "Homes England"
+    },
+    {
+     "start": 263,
+     "end": 291,
+     "quote": "HOMES AND COMMUNITIES AGENCY"
+    },
+    {
+     "start": 304,
+     "end": 317,
+     "quote": "Homes England"
+    },
+    {
+     "start": 415,
+     "end": 423,
+     "quote": "Licensor"
+    },
+    {
+     "start": 548,
+     "end": 556,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 844,
+     "end": 852,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 1149,
+     "end": 1157,
+     "quote": "Licensor"
+    },
+    {
+     "start": 1218,
+     "end": 1226,
+     "quote": "Licensor"
+    },
+    {
+     "start": 2687,
+     "end": 2695,
+     "quote": "Licensor"
+    },
+    {
+     "start": 2766,
+     "end": 2774,
+     "quote": "Licensor"
+    },
+    {
+     "start": 3735,
+     "end": 3743,
+     "quote": "Licensor"
+    },
+    {
+     "start": 3757,
+     "end": 3765,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4294,
+     "end": 4302,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4359,
+     "end": 4367,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4532,
+     "end": 4540,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4584,
+     "end": 4592,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4715,
+     "end": 4723,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4752,
+     "end": 4760,
+     "quote": "Licensor"
+    },
+    {
+     "start": 5344,
+     "end": 5352,
+     "quote": "Licensor"
+    },
+    {
+     "start": 6022,
+     "end": 6030,
+     "quote": "Licensor"
+    },
+    {
+     "start": 6175,
+     "end": 6183,
+     "quote": "Licensor"
+    },
+    {
+     "start": 7885,
+     "end": 7893,
+     "quote": "Licensor"
+    },
+    {
+     "start": 7969,
+     "end": 7977,
+     "quote": "Licensor"
+    },
+    {
+     "start": 8048,
+     "end": 8056,
+     "quote": "Licensor"
+    },
+    {
+     "start": 8195,
+     "end": 8203,
+     "quote": "Licensor"
+    },
+    {
+     "start": 8265,
+     "end": 8273,
+     "quote": "Licensor"
+    },
+    {
+     "start": 9188,
+     "end": 9196,
+     "quote": "Licensor"
+    },
+    {
+     "start": 9437,
+     "end": 9445,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10327,
+     "end": 10335,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10575,
+     "end": 10583,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10834,
+     "end": 10842,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10935,
+     "end": 10943,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11129,
+     "end": 11137,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11311,
+     "end": 11319,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11406,
+     "end": 11414,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11716,
+     "end": 11724,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11841,
+     "end": 11849,
+     "quote": "Licensor"
+    },
+    {
+     "start": 12172,
+     "end": 12180,
+     "quote": "Licensor"
+    },
+    {
+     "start": 12306,
+     "end": 12314,
+     "quote": "Licensor"
+    },
+    {
+     "start": 12436,
+     "end": 12444,
+     "quote": "Licensor"
+    },
+    {
+     "start": 13295,
+     "end": 13303,
+     "quote": "Licensor"
+    },
+    {
+     "start": 13428,
+     "end": 13436,
+     "quote": "Licensor"
+    },
+    {
+     "start": 13713,
+     "end": 13721,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15002,
+     "end": 15010,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15052,
+     "end": 15060,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15168,
+     "end": 15176,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15450,
+     "end": 15458,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15794,
+     "end": 15802,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15947,
+     "end": 15955,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16010,
+     "end": 16018,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16090,
+     "end": 16098,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16403,
+     "end": 16411,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16451,
+     "end": 16459,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16594,
+     "end": 16602,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16623,
+     "end": 16631,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16646,
+     "end": 16654,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16973,
+     "end": 16981,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17180,
+     "end": 17188,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17252,
+     "end": 17260,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17281,
+     "end": 17289,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17367,
+     "end": 17375,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17439,
+     "end": 17447,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17468,
+     "end": 17476,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17661,
+     "end": 17669,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17813,
+     "end": 17821,
+     "quote": "Licensor"
+    },
+    {
+     "start": 18531,
+     "end": 18539,
+     "quote": "Licensor"
+    },
+    {
+     "start": 18791,
+     "end": 18799,
+     "quote": "Licensor"
+    },
+    {
+     "start": 19210,
+     "end": 19218,
+     "quote": "Licensor"
+    },
+    {
+     "start": 19233,
+     "end": 19241,
+     "quote": "Licensor"
+    },
+    {
+     "start": 20389,
+     "end": 20397,
+     "quote": "LICENSOR"
+    },
+    {
+     "start": 20706,
+     "end": 20714,
+     "quote": "Landlord"
+    },
+    {
+     "start": 21187,
+     "end": 21195,
+     "quote": "Licensor"
+    },
+    {
+     "start": 22018,
+     "end": 22026,
+     "quote": "Licensor"
+    },
+    {
+     "start": 22326,
+     "end": 22334,
+     "quote": "Licensor"
+    },
+    {
+     "start": 22856,
+     "end": 22864,
+     "quote": "Licensor"
+    },
+    {
+     "start": 23144,
+     "end": 23152,
+     "quote": "Licensor"
+    },
+    {
+     "start": 23276,
+     "end": 23284,
+     "quote": "Licensor"
+    },
+    {
+     "start": 23805,
+     "end": 23813,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24159,
+     "end": 24167,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24223,
+     "end": 24231,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24315,
+     "end": 24323,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24466,
+     "end": 24474,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24527,
+     "end": 24535,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24878,
+     "end": 24886,
+     "quote": "LICENSOR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Licensee",
+   "kind": "person",
+   "at": {
+    "start": 436,
+    "end": 444,
+    "quote": "LICENSEE"
+   },
+   "role": "Licensee",
+   "aliases": [
+    "LICENSEE"
+   ],
+   "note": "Name left blank.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 77,
+     "end": 85,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 436,
+     "end": 444,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 453,
+     "end": 461,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 495,
+     "end": 503,
+     "quote": "Licensee"
+    },
+    {
+     "start": 569,
+     "end": 577,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 1034,
+     "end": 1042,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1186,
+     "end": 1194,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1367,
+     "end": 1375,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1393,
+     "end": 1401,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1508,
+     "end": 1516,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2711,
+     "end": 2719,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3634,
+     "end": 3642,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3969,
+     "end": 3977,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4027,
+     "end": 4035,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4376,
+     "end": 4384,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4412,
+     "end": 4420,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4549,
+     "end": 4557,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4660,
+     "end": 4668,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4799,
+     "end": 4807,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4874,
+     "end": 4882,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4890,
+     "end": 4898,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5159,
+     "end": 5167,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5985,
+     "end": 5993,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6282,
+     "end": 6290,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7986,
+     "end": 7994,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8016,
+     "end": 8024,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8097,
+     "end": 8105,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8879,
+     "end": 8887,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8983,
+     "end": 8991,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9411,
+     "end": 9419,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10352,
+     "end": 10360,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10373,
+     "end": 10381,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10408,
+     "end": 10416,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10468,
+     "end": 10476,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10754,
+     "end": 10762,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11532,
+     "end": 11540,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11611,
+     "end": 11619,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11911,
+     "end": 11919,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11944,
+     "end": 11952,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12290,
+     "end": 12298,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12332,
+     "end": 12340,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12644,
+     "end": 12652,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12712,
+     "end": 12720,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12763,
+     "end": 12771,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12794,
+     "end": 12802,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12873,
+     "end": 12881,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12998,
+     "end": 13006,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13213,
+     "end": 13221,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13336,
+     "end": 13344,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13376,
+     "end": 13384,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15021,
+     "end": 15029,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15417,
+     "end": 15425,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15726,
+     "end": 15734,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16059,
+     "end": 16067,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16188,
+     "end": 16196,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16241,
+     "end": 16249,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16530,
+     "end": 16538,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16549,
+     "end": 16557,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16957,
+     "end": 16965,
+     "quote": "Licensee"
+    },
+    {
+     "start": 17572,
+     "end": 17580,
+     "quote": "Licensee"
+    },
+    {
+     "start": 18498,
+     "end": 18506,
+     "quote": "Licensee"
+    },
+    {
+     "start": 19026,
+     "end": 19034,
+     "quote": "Licensee"
+    },
+    {
+     "start": 19145,
+     "end": 19153,
+     "quote": "Licensee"
+    },
+    {
+     "start": 19164,
+     "end": 19172,
+     "quote": "Licensee"
+    },
+    {
+     "start": 21053,
+     "end": 21061,
+     "quote": "Licensee"
+    },
+    {
+     "start": 21476,
+     "end": 21484,
+     "quote": "Licensee"
+    },
+    {
+     "start": 21493,
+     "end": 21501,
+     "quote": "Licensee"
+    },
+    {
+     "start": 22002,
+     "end": 22010,
+     "quote": "Licensee"
+    },
+    {
+     "start": 22630,
+     "end": 22638,
+     "quote": "Licensee"
+    },
+    {
+     "start": 23900,
+     "end": 23908,
+     "quote": "Licensee"
+    },
+    {
+     "start": 24731,
+     "end": 24739,
+     "quote": "Licensee"
+    },
+    {
+     "start": 24952,
+     "end": 24960,
+     "quote": "LICENSEE"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 415,
+    "end": 423,
+    "quote": "Licensor"
+   },
+   "meaning": {
+    "start": 263,
+    "end": 291,
+    "quote": "HOMES AND COMMUNITIES AGENCY"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 415,
+     "end": 423,
+     "quote": "Licensor"
+    },
+    {
+     "start": 1149,
+     "end": 1157,
+     "quote": "Licensor"
+    },
+    {
+     "start": 1218,
+     "end": 1226,
+     "quote": "Licensor"
+    },
+    {
+     "start": 2687,
+     "end": 2695,
+     "quote": "Licensor"
+    },
+    {
+     "start": 2766,
+     "end": 2774,
+     "quote": "Licensor"
+    },
+    {
+     "start": 3735,
+     "end": 3743,
+     "quote": "Licensor"
+    },
+    {
+     "start": 3757,
+     "end": 3765,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4294,
+     "end": 4302,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4359,
+     "end": 4367,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4532,
+     "end": 4540,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4584,
+     "end": 4592,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4715,
+     "end": 4723,
+     "quote": "Licensor"
+    },
+    {
+     "start": 4752,
+     "end": 4760,
+     "quote": "Licensor"
+    },
+    {
+     "start": 5344,
+     "end": 5352,
+     "quote": "Licensor"
+    },
+    {
+     "start": 6022,
+     "end": 6030,
+     "quote": "Licensor"
+    },
+    {
+     "start": 6175,
+     "end": 6183,
+     "quote": "Licensor"
+    },
+    {
+     "start": 7885,
+     "end": 7893,
+     "quote": "Licensor"
+    },
+    {
+     "start": 7969,
+     "end": 7977,
+     "quote": "Licensor"
+    },
+    {
+     "start": 8048,
+     "end": 8056,
+     "quote": "Licensor"
+    },
+    {
+     "start": 8195,
+     "end": 8203,
+     "quote": "Licensor"
+    },
+    {
+     "start": 8265,
+     "end": 8273,
+     "quote": "Licensor"
+    },
+    {
+     "start": 9188,
+     "end": 9196,
+     "quote": "Licensor"
+    },
+    {
+     "start": 9437,
+     "end": 9445,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10327,
+     "end": 10335,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10575,
+     "end": 10583,
+     "quote": "Licensor"
+    },
+    {
+     "start": 10935,
+     "end": 10943,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11129,
+     "end": 11137,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11406,
+     "end": 11414,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11716,
+     "end": 11724,
+     "quote": "Licensor"
+    },
+    {
+     "start": 11841,
+     "end": 11849,
+     "quote": "Licensor"
+    },
+    {
+     "start": 12172,
+     "end": 12180,
+     "quote": "Licensor"
+    },
+    {
+     "start": 12306,
+     "end": 12314,
+     "quote": "Licensor"
+    },
+    {
+     "start": 12436,
+     "end": 12444,
+     "quote": "Licensor"
+    },
+    {
+     "start": 13295,
+     "end": 13303,
+     "quote": "Licensor"
+    },
+    {
+     "start": 13428,
+     "end": 13436,
+     "quote": "Licensor"
+    },
+    {
+     "start": 13713,
+     "end": 13721,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15002,
+     "end": 15010,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15052,
+     "end": 15060,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15168,
+     "end": 15176,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15450,
+     "end": 15458,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15794,
+     "end": 15802,
+     "quote": "Licensor"
+    },
+    {
+     "start": 15947,
+     "end": 15955,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16010,
+     "end": 16018,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16090,
+     "end": 16098,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16403,
+     "end": 16411,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16451,
+     "end": 16459,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16594,
+     "end": 16602,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16623,
+     "end": 16631,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16646,
+     "end": 16654,
+     "quote": "Licensor"
+    },
+    {
+     "start": 16973,
+     "end": 16981,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17180,
+     "end": 17188,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17252,
+     "end": 17260,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17281,
+     "end": 17289,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17367,
+     "end": 17375,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17439,
+     "end": 17447,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17468,
+     "end": 17476,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17661,
+     "end": 17669,
+     "quote": "Licensor"
+    },
+    {
+     "start": 17813,
+     "end": 17821,
+     "quote": "Licensor"
+    },
+    {
+     "start": 18531,
+     "end": 18539,
+     "quote": "Licensor"
+    },
+    {
+     "start": 18791,
+     "end": 18799,
+     "quote": "Licensor"
+    },
+    {
+     "start": 19210,
+     "end": 19218,
+     "quote": "Licensor"
+    },
+    {
+     "start": 19233,
+     "end": 19241,
+     "quote": "Licensor"
+    },
+    {
+     "start": 21187,
+     "end": 21195,
+     "quote": "Licensor"
+    },
+    {
+     "start": 22018,
+     "end": 22026,
+     "quote": "Licensor"
+    },
+    {
+     "start": 22326,
+     "end": 22334,
+     "quote": "Licensor"
+    },
+    {
+     "start": 22856,
+     "end": 22864,
+     "quote": "Licensor"
+    },
+    {
+     "start": 23144,
+     "end": 23152,
+     "quote": "Licensor"
+    },
+    {
+     "start": 23276,
+     "end": 23284,
+     "quote": "Licensor"
+    },
+    {
+     "start": 23805,
+     "end": 23813,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24159,
+     "end": 24167,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24223,
+     "end": 24231,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24315,
+     "end": 24323,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24466,
+     "end": 24474,
+     "quote": "Licensor"
+    },
+    {
+     "start": 24527,
+     "end": 24535,
+     "quote": "Licensor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 495,
+    "end": 503,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 436,
+    "end": 449,
+    "quote": "LICENSEE NAME"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 495,
+     "end": 503,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1034,
+     "end": 1042,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1186,
+     "end": 1194,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1367,
+     "end": 1375,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1393,
+     "end": 1401,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1508,
+     "end": 1516,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2711,
+     "end": 2719,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3634,
+     "end": 3642,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3969,
+     "end": 3977,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4027,
+     "end": 4035,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4376,
+     "end": 4384,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4412,
+     "end": 4420,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4549,
+     "end": 4557,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4660,
+     "end": 4668,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4799,
+     "end": 4807,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4874,
+     "end": 4882,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4890,
+     "end": 4898,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5159,
+     "end": 5167,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5985,
+     "end": 5993,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6282,
+     "end": 6290,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7986,
+     "end": 7994,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8016,
+     "end": 8024,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8097,
+     "end": 8105,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8879,
+     "end": 8887,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8983,
+     "end": 8991,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9411,
+     "end": 9419,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10352,
+     "end": 10360,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10373,
+     "end": 10381,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10408,
+     "end": 10416,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10468,
+     "end": 10476,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10754,
+     "end": 10762,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11532,
+     "end": 11540,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11611,
+     "end": 11619,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11911,
+     "end": 11919,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11944,
+     "end": 11952,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12290,
+     "end": 12298,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12332,
+     "end": 12340,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12644,
+     "end": 12652,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12712,
+     "end": 12720,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12763,
+     "end": 12771,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12794,
+     "end": 12802,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12873,
+     "end": 12881,
+     "quote": "Licensee"
+    },
+    {
+     "start": 12998,
+     "end": 13006,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13213,
+     "end": 13221,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13336,
+     "end": 13344,
+     "quote": "Licensee"
+    },
+    {
+     "start": 13376,
+     "end": 13384,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15021,
+     "end": 15029,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15417,
+     "end": 15425,
+     "quote": "Licensee"
+    },
+    {
+     "start": 15726,
+     "end": 15734,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16059,
+     "end": 16067,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16188,
+     "end": 16196,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16241,
+     "end": 16249,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16530,
+     "end": 16538,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16549,
+     "end": 16557,
+     "quote": "Licensee"
+    },
+    {
+     "start": 16957,
+     "end": 16965,
+     "quote": "Licensee"
+    },
+    {
+     "start": 17572,
+     "end": 17580,
+     "quote": "Licensee"
+    },
+    {
+     "start": 18498,
+     "end": 18506,
+     "quote": "Licensee"
+    },
+    {
+     "start": 19026,
+     "end": 19034,
+     "quote": "Licensee"
+    },
+    {
+     "start": 19145,
+     "end": 19153,
+     "quote": "Licensee"
+    },
+    {
+     "start": 19164,
+     "end": 19172,
+     "quote": "Licensee"
+    },
+    {
+     "start": 21053,
+     "end": 21061,
+     "quote": "Licensee"
+    },
+    {
+     "start": 21476,
+     "end": 21484,
+     "quote": "Licensee"
+    },
+    {
+     "start": 21493,
+     "end": 21501,
+     "quote": "Licensee"
+    },
+    {
+     "start": 22002,
+     "end": 22010,
+     "quote": "Licensee"
+    },
+    {
+     "start": 22630,
+     "end": 22638,
+     "quote": "Licensee"
+    },
+    {
+     "start": 23900,
+     "end": 23908,
+     "quote": "Licensee"
+    },
+    {
+     "start": 24731,
+     "end": 24739,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 802,
+    "end": 810,
+    "quote": "Property"
+   },
+   "meaning": {
+    "start": 588,
+    "end": 795,
+    "quote": "ALL THAT piece of land containing approximately **** acres (***** hectares) or thereabouts at [LAND NAME] shown for the purposes of identification only edged red on the plan reference AG-[REF] annexed hereto"
+   },
+   "uses": [
+    {
+     "start": 802,
+     "end": 810,
+     "quote": "Property"
+    },
+    {
+     "start": 1256,
+     "end": 1264,
+     "quote": "Property"
+    },
+    {
+     "start": 1469,
+     "end": 1477,
+     "quote": "Property"
+    },
+    {
+     "start": 1540,
+     "end": 1548,
+     "quote": "Property"
+    },
+    {
+     "start": 1588,
+     "end": 1596,
+     "quote": "Property"
+    },
+    {
+     "start": 1942,
+     "end": 1950,
+     "quote": "Property"
+    },
+    {
+     "start": 1996,
+     "end": 2004,
+     "quote": "Property"
+    },
+    {
+     "start": 2211,
+     "end": 2219,
+     "quote": "Property"
+    },
+    {
+     "start": 2436,
+     "end": 2444,
+     "quote": "Property"
+    },
+    {
+     "start": 2613,
+     "end": 2621,
+     "quote": "Property"
+    },
+    {
+     "start": 2850,
+     "end": 2858,
+     "quote": "Property"
+    },
+    {
+     "start": 2905,
+     "end": 2913,
+     "quote": "Property"
+    },
+    {
+     "start": 3013,
+     "end": 3021,
+     "quote": "Property"
+    },
+    {
+     "start": 3345,
+     "end": 3353,
+     "quote": "Property"
+    },
+    {
+     "start": 3361,
+     "end": 3369,
+     "quote": "Property"
+    },
+    {
+     "start": 3443,
+     "end": 3451,
+     "quote": "Property"
+    },
+    {
+     "start": 3468,
+     "end": 3476,
+     "quote": "Property"
+    },
+    {
+     "start": 3560,
+     "end": 3568,
+     "quote": "Property"
+    },
+    {
+     "start": 3701,
+     "end": 3709,
+     "quote": "Property"
+    },
+    {
+     "start": 4100,
+     "end": 4108,
+     "quote": "Property"
+    },
+    {
+     "start": 4213,
+     "end": 4221,
+     "quote": "Property"
+    },
+    {
+     "start": 4438,
+     "end": 4446,
+     "quote": "Property"
+    },
+    {
+     "start": 4643,
+     "end": 4651,
+     "quote": "Property"
+    },
+    {
+     "start": 4702,
+     "end": 4710,
+     "quote": "Property"
+    },
+    {
+     "start": 5214,
+     "end": 5222,
+     "quote": "Property"
+    },
+    {
+     "start": 5578,
+     "end": 5586,
+     "quote": "Property"
+    },
+    {
+     "start": 5741,
+     "end": 5749,
+     "quote": "Property"
+    },
+    {
+     "start": 5907,
+     "end": 5915,
+     "quote": "Property"
+    },
+    {
+     "start": 6106,
+     "end": 6114,
+     "quote": "Property"
+    },
+    {
+     "start": 6352,
+     "end": 6360,
+     "quote": "Property"
+    },
+    {
+     "start": 6644,
+     "end": 6652,
+     "quote": "Property"
+    },
+    {
+     "start": 6854,
+     "end": 6862,
+     "quote": "Property"
+    },
+    {
+     "start": 6913,
+     "end": 6921,
+     "quote": "Property"
+    },
+    {
+     "start": 7051,
+     "end": 7059,
+     "quote": "Property"
+    },
+    {
+     "start": 7327,
+     "end": 7335,
+     "quote": "Property"
+    },
+    {
+     "start": 7395,
+     "end": 7403,
+     "quote": "Property"
+    },
+    {
+     "start": 7736,
+     "end": 7744,
+     "quote": "Property"
+    },
+    {
+     "start": 8222,
+     "end": 8230,
+     "quote": "Property"
+    },
+    {
+     "start": 8358,
+     "end": 8366,
+     "quote": "Property"
+    },
+    {
+     "start": 8749,
+     "end": 8757,
+     "quote": "Property"
+    },
+    {
+     "start": 8835,
+     "end": 8843,
+     "quote": "Property"
+    },
+    {
+     "start": 8863,
+     "end": 8871,
+     "quote": "Property"
+    },
+    {
+     "start": 8954,
+     "end": 8962,
+     "quote": "Property"
+    },
+    {
+     "start": 9389,
+     "end": 9397,
+     "quote": "Property"
+    },
+    {
+     "start": 10534,
+     "end": 10542,
+     "quote": "Property"
+    },
+    {
+     "start": 10695,
+     "end": 10703,
+     "quote": "Property"
+    },
+    {
+     "start": 10900,
+     "end": 10908,
+     "quote": "Property"
+    },
+    {
+     "start": 11085,
+     "end": 11093,
+     "quote": "Property"
+    },
+    {
+     "start": 11505,
+     "end": 11513,
+     "quote": "Property"
+    },
+    {
+     "start": 11689,
+     "end": 11697,
+     "quote": "Property"
+    },
+    {
+     "start": 13757,
+     "end": 13765,
+     "quote": "Property"
+    },
+    {
+     "start": 20606,
+     "end": 20614,
+     "quote": "Property"
+    },
+    {
+     "start": 20764,
+     "end": 20772,
+     "quote": "Property"
+    },
+    {
+     "start": 20848,
+     "end": 20856,
+     "quote": "Property"
+    },
+    {
+     "start": 20909,
+     "end": 20917,
+     "quote": "Property"
+    },
+    {
+     "start": 20948,
+     "end": 20956,
+     "quote": "Property"
+    },
+    {
+     "start": 21242,
+     "end": 21250,
+     "quote": "Property"
+    },
+    {
+     "start": 21384,
+     "end": 21392,
+     "quote": "Property"
+    },
+    {
+     "start": 21522,
+     "end": 21530,
+     "quote": "Property"
+    },
+    {
+     "start": 21862,
+     "end": 21870,
+     "quote": "Property"
+    },
+    {
+     "start": 22386,
+     "end": 22394,
+     "quote": "Property"
+    },
+    {
+     "start": 22487,
+     "end": 22495,
+     "quote": "Property"
+    },
+    {
+     "start": 22548,
+     "end": 22556,
+     "quote": "Property"
+    },
+    {
+     "start": 22587,
+     "end": 22595,
+     "quote": "Property"
+    },
+    {
+     "start": 22913,
+     "end": 22921,
+     "quote": "Property"
+    },
+    {
+     "start": 23033,
+     "end": 23041,
+     "quote": "Property"
+    },
+    {
+     "start": 23401,
+     "end": 23409,
+     "quote": "Property"
+    },
+    {
+     "start": 24135,
+     "end": 24143,
+     "quote": "Property"
+    },
+    {
+     "start": 24450,
+     "end": 24458,
+     "quote": "Property"
+    },
+    {
+     "start": 24677,
+     "end": 24685,
+     "quote": "Property"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 9932,
+    "end": 9938,
+    "quote": "RIDDOR"
+   },
+   "meaning": {
+    "start": 9820,
+    "end": 9929,
+    "quote": "the Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 1995 (as amended from time to time)"
+   },
+   "uses": [
+    {
+     "start": 9932,
+     "end": 9938,
+     "quote": "RIDDOR"
+    },
+    {
+     "start": 9987,
+     "end": 9993,
+     "quote": "RIDDOR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 10834,
+    "end": 10849,
+    "quote": "Licensor’s Land"
+   },
+   "meaning": {
+    "start": 10877,
+    "end": 10943,
+    "quote": "all or any part of the Property and any other land of the Licensor"
+   },
+   "uses": [
+    {
+     "start": 10834,
+     "end": 10849,
+     "quote": "Licensor’s Land"
+    },
+    {
+     "start": 11311,
+     "end": 11326,
+     "quote": "Licensor’s Land"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 13849,
+    "end": 13852,
+    "quote": "EIR"
+   },
+   "meaning": {
+    "start": 13860,
+    "end": 14095,
+    "quote": "the Environmental Information Regulations 2004 and any subordinate legislation made thereunder from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation"
+   },
+   "uses": [
+    {
+     "start": 13849,
+     "end": 13852,
+     "quote": "EIR"
+    },
+    {
+     "start": 14148,
+     "end": 14151,
+     "quote": "EIR"
+    },
+    {
+     "start": 14281,
+     "end": 14284,
+     "quote": "EIR"
+    },
+    {
+     "start": 14715,
+     "end": 14718,
+     "quote": "EIR"
+    },
+    {
+     "start": 14807,
+     "end": 14810,
+     "quote": "EIR"
+    },
+    {
+     "start": 14914,
+     "end": 14917,
+     "quote": "EIR"
+    },
+    {
+     "start": 15151,
+     "end": 15154,
+     "quote": "EIR"
+    },
+    {
+     "start": 16128,
+     "end": 16131,
+     "quote": "EIR"
+    },
+    {
+     "start": 16713,
+     "end": 16716,
+     "quote": "EIR"
+    },
+    {
+     "start": 17978,
+     "end": 17981,
+     "quote": "EIR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 14098,
+    "end": 14111,
+    "quote": "EIR Exception"
+   },
+   "meaning": {
+    "start": 14119,
+    "end": 14151,
+    "quote": "any application exemption to EIR"
+   },
+   "uses": [
+    {
+     "start": 14098,
+     "end": 14111,
+     "quote": "EIR Exception"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 14154,
+    "end": 14174,
+    "quote": "Exempted Information"
+   },
+   "meaning": {
+    "start": 14182,
+    "end": 14295,
+    "quote": "any information that is designated as falling or potentially falling within the FOIA Exemptions or EIR Exceptions"
+   },
+   "uses": [
+    {
+     "start": 14154,
+     "end": 14174,
+     "quote": "Exempted Information"
+    },
+    {
+     "start": 15559,
+     "end": 15579,
+     "quote": "Exempted Information"
+    },
+    {
+     "start": 15591,
+     "end": 15611,
+     "quote": "Exempted Information"
+    },
+    {
+     "start": 18001,
+     "end": 18021,
+     "quote": "Exempted Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 14298,
+    "end": 14302,
+    "quote": "FOIA"
+   },
+   "meaning": {
+    "start": 14310,
+    "end": 14534,
+    "quote": "the Freedom of Information Act 2000 and any subordinate legislation made thereunder from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation"
+   },
+   "uses": [
+    {
+     "start": 14262,
+     "end": 14266,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14298,
+     "end": 14302,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14588,
+     "end": 14592,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14634,
+     "end": 14638,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14685,
+     "end": 14689,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14872,
+     "end": 14876,
+     "quote": "FOIA"
+    },
+    {
+     "start": 15139,
+     "end": 15143,
+     "quote": "FOIA"
+    },
+    {
+     "start": 16120,
+     "end": 16124,
+     "quote": "FOIA"
+    },
+    {
+     "start": 16704,
+     "end": 16708,
+     "quote": "FOIA"
+    },
+    {
+     "start": 17966,
+     "end": 17970,
+     "quote": "FOIA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 14537,
+    "end": 14551,
+    "quote": "FOIA Exemption"
+   },
+   "meaning": {
+    "start": 14559,
+    "end": 14592,
+    "quote": "any application exemption to FOIA"
+   },
+   "uses": [
+    {
+     "start": 14537,
+     "end": 14551,
+     "quote": "FOIA Exemption"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 14595,
+    "end": 14606,
+    "quote": "Information"
+   },
+   "meaning": {
+    "start": 14619,
+    "end": 14810,
+    "quote": "in relation to FOIA has the meaning given under section 84 of the FOIA; and\n\n(b) in relation to EIR has the meaning given under the definition of Environmental Information in section 2 of EIR"
+   },
+   "uses": [
+    {
+     "start": 13878,
+     "end": 13889,
+     "quote": "Information"
+    },
+    {
+     "start": 14039,
+     "end": 14050,
+     "quote": "Information"
+    },
+    {
+     "start": 14325,
+     "end": 14336,
+     "quote": "Information"
+    },
+    {
+     "start": 14478,
+     "end": 14489,
+     "quote": "Information"
+    },
+    {
+     "start": 14595,
+     "end": 14606,
+     "quote": "Information"
+    },
+    {
+     "start": 14779,
+     "end": 14790,
+     "quote": "Information"
+    },
+    {
+     "start": 15121,
+     "end": 15132,
+     "quote": "Information"
+    },
+    {
+     "start": 15215,
+     "end": 15226,
+     "quote": "Information"
+    },
+    {
+     "start": 15544,
+     "end": 15555,
+     "quote": "Information"
+    },
+    {
+     "start": 15628,
+     "end": 15639,
+     "quote": "Information"
+    },
+    {
+     "start": 16144,
+     "end": 16155,
+     "quote": "Information"
+    },
+    {
+     "start": 17493,
+     "end": 17504,
+     "quote": "Information"
+    },
+    {
+     "start": 17530,
+     "end": 17541,
+     "quote": "Information"
+    },
+    {
+     "start": 17935,
+     "end": 17946,
+     "quote": "Information"
+    },
+    {
+     "start": 18104,
+     "end": 18115,
+     "quote": "Information"
+    },
+    {
+     "start": 18261,
+     "end": 18272,
+     "quote": "Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 14813,
+    "end": 14836,
+    "quote": "Request for Information"
+   },
+   "meaning": {
+    "start": 14849,
+    "end": 15010,
+    "quote": "the meaning set out in FOIA or any request for information under EIR which may relate to the property, this Licence or any activities or business of the Licensor"
+   },
+   "uses": [
+    {
+     "start": 14813,
+     "end": 14836,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 15240,
+     "end": 15263,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 15676,
+     "end": 15699,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 15757,
+     "end": 15780,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 15863,
+     "end": 15886,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 15900,
+     "end": 15923,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 16423,
+     "end": 16446,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 16917,
+     "end": 16940,
+     "quote": "Request for Information"
+    },
+    {
+     "start": 17075,
+     "end": 17098,
+     "quote": "Request for Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 18077,
+    "end": 18081,
+    "quote": "FOIA"
+   },
+   "meaning": {
+    "start": 18089,
+    "end": 18317,
+    "quote": "the Freedom of Information Act 2000 and any subordinate legislation made under this Act from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation"
+   },
+   "note": "Defined a second time, for clause 11.",
+   "uses": [
+    {
+     "start": 18077,
+     "end": 18081,
+     "quote": "FOIA"
+    },
+    {
+     "start": 18436,
+     "end": 18440,
+     "quote": "FOIA"
+    },
+    {
+     "start": 18705,
+     "end": 18709,
+     "quote": "FOIA"
+    },
+    {
+     "start": 18973,
+     "end": 18977,
+     "quote": "FOIA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 19288,
+    "end": 19306,
+    "quote": "Animal Legislation"
+   },
+   "meaning": {
+    "start": 19314,
+    "end": 19417,
+    "quote": "the Animal Welfare Act 2006 and the Welfare of Farmed Animals (England) Regulations 2007 (SI 2007/2078)"
+   },
+   "uses": [
+    {
+     "start": 4043,
+     "end": 4061,
+     "quote": "Animal Legislation"
+    },
+    {
+     "start": 8896,
+     "end": 8914,
+     "quote": "Animal Legislation"
+    },
+    {
+     "start": 19288,
+     "end": 19306,
+     "quote": "Animal Legislation"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1027,
+    "end": 1127,
+    "quote": "on the Licensee paying therefore the license fee of [AMOUNT (£000.00)] on the date of this agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2051,
+    "end": 2118,
+    "quote": "other than for the permitted purpose specified in clause 2(i) above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2680,
+    "end": 2797,
+    "quote": "if the Licensor shall give the Licensee written notice that any such damage is in the Licensor's opinion being caused"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2863,
+    "end": 2875,
+    "quote": "if necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 3290,
+    "end": 3306,
+    "quote": "where applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 5230,
+    "end": 5247,
+    "quote": "unless being used"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 5418,
+    "end": 5455,
+    "quote": "upon the expiration of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 5479,
+    "end": 5556,
+    "quote": "on the expiration of this Agreement whether by effluxion of time or otherwise"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 7060,
+    "end": 7098,
+    "quote": "except as set out in clause (iv) above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 8281,
+    "end": 8313,
+    "quote": "On termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 9562,
+    "end": 9687,
+    "quote": "on the occurrence of any of the following events which arise out of or in connection with the grant of this Licence generally"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 10366,
+    "end": 10463,
+    "quote": "if the Licensee observes and performs the Licensee’s agreements and obligations in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 10705,
+    "end": 10762,
+    "quote": "reasonable notice having first been given to the Licensee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 11794,
+    "end": 11870,
+    "quote": "Upon the determination of the Agreement by the Licensor pursuant to clause 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 15830,
+    "end": 15955,
+    "quote": "except to confirm receipt of the Request for Information and that the Request for Information has been passed to the Licensor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": {
+    "start": 15956,
+    "end": 16018,
+    "quote": "unless otherwise expressly authorised to do so by the Licensor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 16381,
+    "end": 16446,
+    "quote": "in the event that the Licensor receives a Request for Information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 16466,
+    "end": 16483,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 16603,
+    "end": 16631,
+    "quote": "as requested by the Licensor"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 17735,
+    "end": 17765,
+    "quote": "as requested from time to time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 18354,
+    "end": 18440,
+    "quote": "except for any information which is exempt from disclosure in accordance with the FOIA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 21434,
+    "end": 21557,
+    "quote": "provided sufficient water is left for the Licensee for the Licensee's lawful use of the Property pursuant to this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 21898,
+    "end": 21958,
+    "quote": "subject to the payment of reasonable compensation for damage"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 21959,
+    "end": 22085,
+    "quote": "provided a claim in writing is made by the Licensee to the Licensor within a reasonable time from the occurrence of the damage"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 6,
+    "end": 9,
+    "quote": "20■"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 238,
+    "end": 248,
+    "quote": "day of 20■"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 997,
+    "end": 1003,
+    "quote": "[date]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 1020,
+    "end": 1026,
+    "quote": "[date]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 11555,
+    "end": 11564,
+    "quote": "one month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 11739,
+    "end": 11748,
+    "quote": "one month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 17043,
+    "end": 17059,
+    "quote": "two working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 17392,
+    "end": 17409,
+    "quote": "five working days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t3",
+    "t4"
+   ],
+   "at": {
+    "start": 962,
+    "end": 1026,
+    "quote": "for a licence period commencing on [date] and expiring on [date]"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "anchor": {
+    "start": 1101,
+    "end": 1127,
+    "quote": "the date of this agreement"
+   },
+   "at": {
+    "start": 1098,
+    "end": 1127,
+    "quote": "on the date of this agreement"
+   },
+   "note": "When the fee that the licence is conditional on must be paid.",
+   "found_by": "b"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 2798,
+    "end": 2809,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "anchor": {
+    "start": 5923,
+    "end": 5951,
+    "quote": "the period of this Agreement"
+   },
+   "at": {
+    "start": 5916,
+    "end": 5951,
+    "quote": "during the period of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 8314,
+    "end": 8323,
+    "quote": "forthwith"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "anchor": {
+    "start": 8765,
+    "end": 8783,
+    "quote": "the licence period"
+   },
+   "at": {
+    "start": 8758,
+    "end": 8783,
+    "quote": "during the licence period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "anchor": {
+    "start": 9206,
+    "end": 9221,
+    "quote": "the date hereof"
+   },
+   "at": {
+    "start": 9197,
+    "end": 9221,
+    "quote": "prior to the date hereof"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 9474,
+    "end": 9485,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "anchor": {
+    "start": 10547,
+    "end": 10565,
+    "quote": "the Licence Period"
+   },
+   "at": {
+    "start": 10543,
+    "end": 10565,
+    "quote": "for the Licence Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 11541,
+    "end": 11573,
+    "quote": "not less than one month's notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 11725,
+    "end": 11757,
+    "quote": "not less than one month's notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 16485,
+    "end": 16518,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "anchor": {
+    "start": 17011,
+    "end": 17018,
+    "quote": "receipt"
+   },
+   "at": {
+    "start": 16982,
+    "end": 17018,
+    "quote": "as soon as practicable after receipt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 17063,
+    "end": 17098,
+    "quote": "receiving a Request for Information"
+   },
+   "at": {
+    "start": 17036,
+    "end": 17098,
+    "quote": "within two working days of receiving a Request for Information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 17464,
+    "end": 17504,
+    "quote": "the Licensor requesting that Information"
+   },
+   "at": {
+    "start": 17385,
+    "end": 17504,
+    "quote": "within five working days (or such other period as the Licensor may specify) of the Licensor requesting that Information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "anchor": {
+    "start": 22057,
+    "end": 22085,
+    "quote": "the occurrence of the damage"
+   },
+   "at": {
+    "start": 22027,
+    "end": 22085,
+    "quote": "within a reasonable time from the occurrence of the damage"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "licence fee",
+   "at": {
+    "start": 1079,
+    "end": 1097,
+    "quote": "[AMOUNT (£000.00)]"
+   },
+   "currency": "GBP",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "water charge",
+   "at": {
+    "start": 6031,
+    "end": 6114,
+    "quote": "the full cost of water consumed as assessed at the water meter serving the Property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "maintenance contribution",
+   "at": {
+    "start": 6129,
+    "end": 6324,
+    "quote": "a reasonable proportion to be assessed by the Licensor on consumption basis of the cost of repair and maintenance of the water supply equipment from the Licensee’s side of the meter to the trough"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "floor",
+   "role": "insurance cover",
+   "at": {
+    "start": 7628,
+    "end": 7653,
+    "quote": "[two/five] million pounds"
+   },
+   "currency": "GBP",
+   "note": "Two options offered.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "refund",
+   "at": {
+    "start": 11986,
+    "end": 12105,
+    "quote": "a proportionate part of the licence fee (calculated on a daily basis) applicable to any unexpired term of the Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 557,
+    "end": 564,
+    "quote": "PERMITS"
+   },
+   "action": {
+    "start": 581,
+    "end": 795,
+    "quote": "OCCUPY ALL THAT piece of land containing approximately **** acres (***** hectares) or thereabouts at [LAND NAME] shown for the purposes of identification only edged red on the plan reference AG-[REF] annexed hereto"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1",
+    "l16"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The fee is a condition of the licence. Its receipt is already acknowledged, so there is no separate duty to pay.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 1248,
+    "end": 1438,
+    "quote": "use the Property solely for the grazing of [number] horses or ponies with Passport ID No(s) [*******] belonging to the Licensee and kept for the Licensee's own recreational use and enjoyment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 1446,
+    "end": 1548,
+    "quote": "mow all or part of the Property for hay to be consumed by the Licensee's horses/ponies on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Worded as a duty, but may be meant as a permitted use.",
+   "found_by": "settling",
+   "disputed": "'to mow all or part of the Property for hay' reads as a permitted use ('the exercise of such rights') as much as a duty. Should be: right"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 1556,
+    "end": 1655,
+    "quote": "use the buildings if any on the Property only for purposes ancillary to the exercise of such rights"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 1673,
+    "end": 1681,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 1682,
+    "end": 1881,
+    "quote": "pass and repass over and along the accessway shown coloured *** on the plan with or without animals, vehicles and machinery for all purposes permitted under this licence but not for any other purpose"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Optional wording in square brackets.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1951,
+    "end": 1973,
+    "quote": "is strictly prohibited"
+   },
+   "action": {
+    "start": 1914,
+    "end": 1950,
+    "quote": "grazing of stallions on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1981,
+    "end": 1987,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 1988,
+    "end": 2050,
+    "quote": "use the Property or any part of it at any time for any purpose"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2196,
+    "end": 2202,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 2203,
+    "end": 2408,
+    "quote": "use the Property or any part of it for the purposes of a trade or business including but not limited to the training or exercising of horses in connection with a livery, riding school or any other business"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 2420,
+    "end": 2589,
+    "quote": "ensure that the Property is not over grazed and/or mown and that any grazing and/or mowing is carried out in due season and in such a way that the pasture is not damaged"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 2597,
+    "end": 2675,
+    "quote": "ensure that the Property or any part of it does not become poached by treading"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 2813,
+    "end": 2858,
+    "quote": "remove the horses or ponies from the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 2879,
+    "end": 2960,
+    "quote": "apply to any parts of the Property which have been mown an appropriate fertiliser"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 2971,
+    "end": 3063,
+    "quote": "use all reasonable endeavours to keep the Property free from disease or infestation by pests"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 3068,
+    "end": 3285,
+    "quote": "destroy all thistles and injurious weeds to which the Weeds Act 1959 applies and invasive weeds listed in Part II of Schedule 9 of the Wildlife and Countryside Act 1981 including Japanese Knotweed and Himalayan Balsam"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 3307,
+    "end": 3369,
+    "quote": "spread all the manure produced at the Property on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3376,
+    "end": 3382,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 3383,
+    "end": 3451,
+    "quote": "tip or permit to be tipped surplus or waste material on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 3459,
+    "end": 3504,
+    "quote": "keep the Property free from litter and debris"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3512,
+    "end": 3518,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 3519,
+    "end": 3568,
+    "quote": "erect any buildings or structures on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n92",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3512,
+    "end": 3518,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 3572,
+    "end": 3625,
+    "quote": "alter or make any additions to any existing buildings"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3643,
+    "end": 3652,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3653,
+    "end": 3709,
+    "quote": "apply for planning permission in respect of the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 3721,
+    "end": 4167,
+    "quote": "indemnify the Licensor and keep the Licensor indemnified from and against all actions proceedings costs claims and demands or other liability in any way arising from this licence, the exercise of any rights given in this licence, any breach of the Licensee’s obligations in this licence, any breach by the Licensee of the Animal Legislation or the escape of any animals from the Property or the access thereto if this is not from a public highway"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4177,
+    "end": 4183,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 4184,
+    "end": 4347,
+    "quote": "do or permit anything on the Property that is illegal or that could cause nuisance damage or annoyance to the Licensor or any owners or occupiers of adjoining land"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4669,
+    "end": 4684,
+    "quote": "has no right to"
+   },
+   "action": {
+    "start": 4685,
+    "end": 4760,
+    "quote": "exclude from the Property the Licensor or others authorised by the Licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4812,
+    "end": 4818,
+    "quote": "is not"
+   },
+   "action": {
+    "start": 4819,
+    "end": 4829,
+    "quote": "assignable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Ban on assigning the licence, put as a statement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4845,
+    "end": 4853,
+    "quote": "may only"
+   },
+   "action": {
+    "start": 4854,
+    "end": 4910,
+    "quote": "be exercised by the Licensee or the Licensee’s employees"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 4920,
+    "end": 5181,
+    "quote": "be responsible for the maintenance of all fences hedges gates ditches and watercourses including the provision of any additional stockproof gates or fences that may be required so as to contain the horses and/or ponies being grazed by the Licensee from straying"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 5192,
+    "end": 5229,
+    "quote": "keep all gates to the Property locked"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 5255,
+    "end": 5321,
+    "quote": "provide and maintain suitable padlocks and chains for this purpose"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 5329,
+    "end": 5366,
+    "quote": "lodge with the Licensor a set of keys"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 5373,
+    "end": 5378,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5379,
+    "end": 5417,
+    "quote": "be returned together with any padlocks"
+   },
+   "conditions": [
+    "x7"
+   ],
+   "note": "Not clear who returns the keys to whom.",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: keys are lodged with the Licensor, so the Licensor returns them / Passive \"shall be returned\"; padlocks make the returner unclear, so leave empty. Should be: HOMES AND COMMUNITIES AGENCY"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 5467,
+    "end": 5727,
+    "quote": "ensure that on the expiration of this Agreement whether by effluxion of time or otherwise the condition of the Property (including any fences hedges gates ditches watercourses or buildings) is in no worse state than it was at the commencement of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 5737,
+    "end": 5786,
+    "quote": "the Property is left in a neat and tidy condition"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 5798,
+    "end": 5993,
+    "quote": "pay all rates including water and drainage rates tax assessments impositions and outgoings in respect of the Property during the period of this Agreement which would usually be paid by a Licensee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 6005,
+    "end": 6324,
+    "quote": "reimburse to the Licensor the full cost of water consumed as assessed at the water meter serving the Property together with a reasonable proportion to be assessed by the Licensor on consumption basis of the cost of repair and maintenance of the water supply equipment from the Licensee’s side of the meter to the trough"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6332,
+    "end": 6338,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 6339,
+    "end": 6387,
+    "quote": "register the Property on the Rural Land Registry"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n93",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6332,
+    "end": 6338,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 6391,
+    "end": 6520,
+    "quote": "complete an application to establish entitlement under the Basic Payment Scheme or any other agricultural or environmental scheme"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6525,
+    "end": 6531,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 6532,
+    "end": 6652,
+    "quote": "do anything or permit anything to be done that will or may constitute a breach of any such scheme affecting the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 6664,
+    "end": 6921,
+    "quote": "observe and comply with any and every legal requirement including any and every statute regulation by-law order direction and official code of practice governing or affecting the use of the Property including the keeping of the horses/ponies on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6931,
+    "end": 6937,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 6938,
+    "end": 6982,
+    "quote": "undertake any cultivations or drainage works"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on conditions: clause (iv) permits spreading manure, not cultivation or drainage; exception goes with the fertiliser limb / Exception points to (iv), which concerns manures and weeds, not cultivations or drainage. / Exception closes the whole \"not to undertake nor use\" sentence, so covers both limbs Should be: (none)"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6983,
+    "end": 6986,
+    "quote": "nor"
+   },
+   "action": {
+    "start": 6987,
+    "end": 7059,
+    "quote": "use any fertilisers or manures, pesticides or herbicides on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7108,
+    "end": 7114,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 7115,
+    "end": 7208,
+    "quote": "destroy or damage any trees, hedges, fences, gates, watercourses, ponds, ditchers, historical"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7108,
+    "end": 7114,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 7212,
+    "end": 7296,
+    "quote": "do anything that might cause the pollution or any watercourse or any supply of water"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7108,
+    "end": 7114,
+    "quote": "Not to"
+   },
+   "action": {
+    "start": 7300,
+    "end": 7403,
+    "quote": "permit any person onto the Property to search for or remove any archaeological features on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 7408,
+    "end": 7465,
+    "quote": "ensure that no such damage is caused by the horses/ponies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7471,
+    "end": 7477,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 7478,
+    "end": 7533,
+    "quote": "obstruct the access road or allow others to obstruct it"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 7546,
+    "end": 8091,
+    "quote": "insure to an adequate level of cover (such cover to be for a sum of not less than [two/five] million pounds) against liability to third parties for loss or damage arising in relation to the Property including any liability under the Animals Act 1971 arising because of an escape of any livestock, with an insurance company approved by the Licensor (such approval not to be unreasonably withheld) [in the joint names of the Licensor and the Licensee] [in the name of the Licensee but with a note of the Licensor’s interest endorsed on the policy]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7909,
+    "end": 7915,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 7916,
+    "end": 7940,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8106,
+    "end": 8115,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8116,
+    "end": 8273,
+    "quote": "do anything that may vitiate in whole or in part any insurance effected by the Licensor in respect of the Property or any adjoining land held by the Licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 8324,
+    "end": 8366,
+    "quote": "remove all horses/ponies from the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 8378,
+    "end": 8577,
+    "quote": "obtain all consents and approvals as may be required from the relevant authorities and any interested parties including but without limitation the Health and Safety Executive and Environmental Health"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 1202,
+    "end": 1208,
+    "quote": "AGREES"
+   },
+   "action": {
+    "start": 8636,
+    "end": 8962,
+    "quote": "be responsible for all health and safety, welfare, environmental and security issues arising from the use of the Property during the licence period, including complying with all laws relating to the Property and the use of the Property by the Licensee and all Animal Legislation and not permitting any trespass on the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 8973,
+    "end": 9011,
+    "quote": "It is the Licensee’s responsibility to"
+   },
+   "action": {
+    "start": 9012,
+    "end": 9126,
+    "quote": "provide a competent nominated person who will be responsible for health, safety, environmental and security issues"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 9157,
+    "end": 9161,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9162,
+    "end": 9196,
+    "quote": "have been provided to the Licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "What must be provided is the person's name and qualifications.",
+   "found_by": "a"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 9230,
+    "end": 9234,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9235,
+    "end": 9397,
+    "quote": "ensure that a sufficient number of competent staff are available and responsible for all health and safety and welfare matters relating to the use of the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "To be done by the Licensee's nominated person.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 9420,
+    "end": 9425,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9426,
+    "end": 9561,
+    "quote": "notify the Licensor’s Health and Safety Manager immediately by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXX and by telephone to 0300 1234 500"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": {
+    "start": 10477,
+    "end": 10480,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10481,
+    "end": 10542,
+    "quote": "exercise the rights granted to it in relation to the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": {
+    "start": 10584,
+    "end": 10602,
+    "quote": "reserves the right"
+   },
+   "action": {
+    "start": 10668,
+    "end": 11397,
+    "quote": "enter upon any part of the Property (reasonable notice having first been given to the Licensee) for any purpose in connection with the development and/or sale of the Licensor’s Land (which expression includes all or any part of the Property and any other land of the Licensor) including (without prejudice to the generality of the foregoing words) for the purpose of inspecting the state user and/or condition of the Property or of any neighbouring land of the Licensor and for the making of any necessary tests or the carrying out of any survey or of any other preliminary work necessary in connection with the development and/or sale of the Licensor’s Land including the felling and removal of timber from any neighbouring land"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": {
+    "start": 11415,
+    "end": 11418,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11419,
+    "end": 11513,
+    "quote": "terminate this Agreement at any time as regards the whole or any part or parts of the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 11620,
+    "end": 11623,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11624,
+    "end": 11697,
+    "quote": "terminate this Agreement at any time as regards the whole of the Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 11887,
+    "end": 11892,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11871,
+    "end": 11935,
+    "quote": "no compensation shall be payable to the Licensee for disturbance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 11953,
+    "end": 11973,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 11974,
+    "end": 12156,
+    "quote": "a refund of a proportionate part of the licence fee (calculated on a daily basis) applicable to any unexpired term of the Agreement in respect of the land to which the notice relates"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": {
+    "start": 12183,
+    "end": 12191,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 12192,
+    "end": 12384,
+    "quote": "deduct from such sum a reasonable amount in full or partial satisfaction of any sums due from the Licensee to the Licensor by reason of the Licensee's breach of any provision of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "exemption",
+   "trigger": {
+    "start": 12445,
+    "end": 12466,
+    "quote": "does not undertake to"
+   },
+   "action": {
+    "start": 12467,
+    "end": 12507,
+    "quote": "repeat this Agreement for another period"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 13722,
+    "end": 13743,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 13744,
+    "end": 13792,
+    "quote": "register the Property on the Rural Land Registry"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 15459,
+    "end": 15483,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 15484,
+    "end": 15699,
+    "quote": "determining in its absolute discretion whether:\n\n10.2.1 any Information is Exempted Information or remains Exempted Information, or\n\n10.2.2 any Information is to be disclosed in response to a Request for Information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15704,
+    "end": 15721,
+    "quote": "in no event shall"
+   },
+   "action": {
+    "start": 15735,
+    "end": 15828,
+    "quote": "respond directly to a Request for Information to which the Licensor is required to respond to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 16460,
+    "end": 16464,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16519,
+    "end": 16538,
+    "quote": "notify the Licensee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 16558,
+    "end": 16562,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16563,
+    "end": 16761,
+    "quote": "assist and co-operate with the Licensor as requested by the Licensor to enable the Licensor to comply with its disclosure requirements under FOIA and EIR within the prescribed periods for compliance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 16799,
+    "end": 16803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16904,
+    "end": 16981,
+    "quote": "transfer any Request for Information received by the Licensee to the Licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 16799,
+    "end": 16803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17108,
+    "end": 17188,
+    "quote": "provide all such assistance as may be required from time to time by the Licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 16799,
+    "end": 16803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17193,
+    "end": 17260,
+    "quote": "supply such data or information as may be requested by the Licensor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 16799,
+    "end": 16803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17269,
+    "end": 17384,
+    "quote": "provide the Licensor with any data or information in its possession or power in the form that the Licensor requires"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 16799,
+    "end": 16803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17514,
+    "end": 17636,
+    "quote": "ensure that all Information produced in the course of the Licensee or relating to the Agreement is retained for disclosure"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 16799,
+    "end": 16803,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17650,
+    "end": 17734,
+    "quote": "permit the Licensor to inspect all records retained in accordance with clause 10.5.4"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "right",
+   "trigger": {
+    "start": 18514,
+    "end": 18526,
+    "quote": "consents for"
+   },
+   "action": {
+    "start": 18543,
+    "end": 18780,
+    "quote": "publish this Licence to the general public in its entirety (but with any information, which is exemption from disclosure in accordance with the provisions of the FOIA, redacted), including from time to time agreed changes to the contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 18800,
+    "end": 18824,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 18825,
+    "end": 18977,
+    "quote": "determining in its absolute discretion whether any of the content of the Licence is exempt from disclosure in accordance with the provisions of the FOIA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 19173,
+    "end": 19178,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19179,
+    "end": 19265,
+    "quote": "assist and co-operate with the Licensor to enable the Licensor to publish this Licence"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "right",
+   "trigger": {
+    "start": 20693,
+    "end": 20698,
+    "quote": "power"
+   },
+   "action": {
+    "start": 20751,
+    "end": 20956,
+    "quote": "enter on the Property to search for win dress and make merchantable and carry them away from the Property and from neighbouring land over any roadways on the Property or over any other part of the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": {
+    "start": 20693,
+    "end": 20698,
+    "quote": "power"
+   },
+   "action": {
+    "start": 20964,
+    "end": 21048,
+    "quote": "execute all incidental works including the right to let down the surface of the land"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 21062,
+    "end": 21072,
+    "quote": "being paid"
+   },
+   "action": {
+    "start": 21073,
+    "end": 21148,
+    "quote": "reasonable compensation for all damage caused by the exercise of such power"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "right",
+   "trigger": {
+    "start": 21173,
+    "end": 21178,
+    "quote": "right"
+   },
+   "action": {
+    "start": 21232,
+    "end": 21433,
+    "quote": "enter the Property and (subject to the provision of the Water Resources Act 1991) to take water from any stream spring or other source of supply on the Property by means of pipes or otherwise howsoever"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "right",
+   "trigger": {
+    "start": 21591,
+    "end": 21599,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 21600,
+    "end": 21896,
+    "quote": "grant any wayleave contract easement or licence to any public or local authority or public utility company or other company or persons with the right to authorise servants and agents of such parties with or without vehicles machinery and plant to enter upon the Property and carry out their works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": {
+    "start": 21898,
+    "end": 21908,
+    "quote": "subject to"
+   },
+   "action": {
+    "start": 21913,
+    "end": 21958,
+    "quote": "payment of reasonable compensation for damage"
+   },
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "note": "Written as a limit on the right to grant wayleaves. It does not say whether the Licensor or the company doing the works pays.",
+   "bearers": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "right",
+   "trigger": {
+    "start": 22310,
+    "end": 22317,
+    "quote": "liberty"
+   },
+   "action": {
+    "start": 22371,
+    "end": 22651,
+    "quote": "enter upon the Property in order to mark fell cut and carry them away and to replant them and to cart them from the Property and from neighbouring land over any roadways on the Property or over any other part of the Property without making any payment to the Licensee for such use"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n83",
+   "type": "right",
+   "trigger": {
+    "start": 22832,
+    "end": 22847,
+    "quote": "exclusive right"
+   },
+   "action": {
+    "start": 22931,
+    "end": 22974,
+    "quote": "rear preserve shoot kill and take them away"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n84",
+   "type": "right",
+   "trigger": {
+    "start": 22832,
+    "end": 22847,
+    "quote": "exclusive right"
+   },
+   "action": {
+    "start": 22987,
+    "end": 23041,
+    "quote": "shoot hunt hawk sport and fish on or over the Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n85",
+   "type": "right",
+   "trigger": {
+    "start": 23130,
+    "end": 23135,
+    "quote": "right"
+   },
+   "action": {
+    "start": 23189,
+    "end": 23248,
+    "quote": "kill and take away rabbits hares pigeons or any other pests"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n86",
+   "type": "right",
+   "trigger": {
+    "start": 23262,
+    "end": 23267,
+    "quote": "right"
+   },
+   "action": {
+    "start": 23374,
+    "end": 23547,
+    "quote": "enter onto any part of the Property at all reasonable times for the purposes set out in this Schedule and in clause 4 of this Agreement and for all other reasonable purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n87",
+   "type": "right",
+   "trigger": {
+    "start": 23659,
+    "end": 23667,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 23668,
+    "end": 23833,
+    "quote": "run pipes drains conduits cables wires or other works (either already existing or any new ones) for the benefit of any other part of the Licensor's neighbouring land"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n88",
+   "type": "right",
+   "trigger": {
+    "start": 23842,
+    "end": 23850,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 23851,
+    "end": 23895,
+    "quote": "carry out works for the benefit of such land"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": {
+    "start": 23909,
+    "end": 23919,
+    "quote": "being paid"
+   },
+   "action": {
+    "start": 23920,
+    "end": 24003,
+    "quote": "reasonable compensation for all damage caused to him by the exercise of such rights"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n90",
+   "type": "right",
+   "trigger": {
+    "start": 24424,
+    "end": 24432,
+    "quote": "power to"
+   },
+   "action": {
+    "start": 24433,
+    "end": 24535,
+    "quote": "carry out on the Property at the Licensor cost anything required to be done under them by the Licensor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 753,
+    "end": 795,
+    "quote": "the plan reference AG-[REF] annexed hereto"
+   },
+   "note": "The plan is not attached.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 902,
+    "end": 932,
+    "quote": "the Schedule to this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 1749,
+    "end": 1757,
+    "quote": "the plan"
+   },
+   "note": "The plan is not attached.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2i"
+   ],
+   "at": {
+    "start": 2101,
+    "end": 2112,
+    "quote": "clause 2(i)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2iv"
+   ],
+   "at": {
+    "start": 7081,
+    "end": 7092,
+    "quote": "clause (iv)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 11862,
+    "end": 11870,
+    "quote": "clause 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 13802,
+    "end": 13813,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "subject_to",
+   "targets": [
+    "c10.4"
+   ],
+   "at": {
+    "start": 16036,
+    "end": 16047,
+    "quote": "clause 10.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c10.1",
+    "c10.3"
+   ],
+   "at": {
+    "start": 16359,
+    "end": 16380,
+    "quote": "clauses 10.1 and 10.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c10.5.4"
+   ],
+   "at": {
+    "start": 17721,
+    "end": 17734,
+    "quote": "clause 10.5.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": {
+    "start": 18028,
+    "end": 18039,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 23462,
+    "end": 23475,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 23483,
+    "end": 23491,
+    "quote": "clause 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "notwithstanding",
+   "targets": [
+    "cS3"
+   ],
+   "at": {
+    "start": 23626,
+    "end": 23654,
+    "quote": "paragraph 3 of this Schedule"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n10",
+   "at": {
+    "start": 2740,
+    "end": 2797,
+    "quote": "any such damage is in the Licensor's opinion being caused"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n11",
+   "at": {
+    "start": 2740,
+    "end": 2797,
+    "quote": "any such damage is in the Licensor's opinion being caused"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n10",
+   "at": {
+    "start": 2740,
+    "end": 2797,
+    "quote": "any such damage is in the Licensor's opinion being caused"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n11",
+   "at": {
+    "start": 2740,
+    "end": 2797,
+    "quote": "any such damage is in the Licensor's opinion being caused"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": {
+    "start": 3951,
+    "end": 4007,
+    "quote": "any breach of the Licensee’s obligations in this licence"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "norm": "n19",
+   "at": {
+    "start": 4009,
+    "end": 4061,
+    "quote": "any breach by the Licensee of the Animal Legislation"
+   },
+   "scope": "agreement",
+   "found_by": "a"
+  },
+  {
+   "id": "q7",
+   "norm": "n19",
+   "at": {
+    "start": 4065,
+    "end": 4108,
+    "quote": "the escape of any animals from the Property"
+   },
+   "scope": "agreement",
+   "found_by": "a"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "norm": "n59",
+   "at": {
+    "start": 12328,
+    "end": 12384,
+    "quote": "the Licensee's breach of any provision of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

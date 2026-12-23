@@ -1,0 +1,2352 @@
+{
+ "end": "88|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Background",
+   "at": "6|1. Background"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "The Company",
+   "parent": "c1",
+   "at": "7|1.1 The"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "heading": "CNET",
+   "parent": "c1",
+   "at": "10|1.2 CNET"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "CNET's Obligations",
+   "at": "11|2. CNET's"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "TV Promotions",
+   "parent": "c2",
+   "at": "12|2.1 TV"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Banner Promotions",
+   "parent": "c2",
+   "at": "14|2.2 Banner"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "Retail Promotions",
+   "parent": "c2",
+   "at": "15|2.3 Retail"
+  },
+  {
+   "id": "c2.3.1",
+   "label": "2.3.1",
+   "parent": "c2.3",
+   "at": "16|2.3.1 CNET"
+  },
+  {
+   "id": "c2.3.2",
+   "label": "2.3.2",
+   "parent": "c2.3",
+   "at": "17|2.3.2 Subject"
+  },
+  {
+   "id": "c2.3.2.a",
+   "label": "2.3.2(a)",
+   "parent": "c2.3.2",
+   "at": "17|(a) ["
+  },
+  {
+   "id": "c2.3.2.b",
+   "label": "2.3.2(b)",
+   "parent": "c2.3.2",
+   "at": "17|(b) ["
+  },
+  {
+   "id": "c2.3.2.c",
+   "label": "2.3.2(c)",
+   "parent": "c2.3.2",
+   "at": "17|(c) ["
+  },
+  {
+   "id": "c2.3.2.d",
+   "label": "2.3.2(d)",
+   "parent": "c2.3.2",
+   "at": "17|(d) ["
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "heading": "Placement of Retail Promotions",
+   "parent": "c2",
+   "at": "20|2.4 Placement"
+  },
+  {
+   "id": "c2.4.1",
+   "label": "2.4.1",
+   "parent": "c2.4",
+   "at": "24|2.4.1 On"
+  },
+  {
+   "id": "c2.4.2",
+   "label": "2.4.2",
+   "parent": "c2.4",
+   "at": "26|2.4.2 On"
+  },
+  {
+   "id": "c2.4.3",
+   "label": "2.4.3",
+   "parent": "c2.4",
+   "at": "27|2.4.3 On"
+  },
+  {
+   "id": "c2.4.4",
+   "label": "2.4.4",
+   "parent": "c2.4",
+   "at": "28|2.4.4 On"
+  },
+  {
+   "id": "c2.4.5",
+   "label": "2.4.5",
+   "parent": "c2.4",
+   "at": "29|2.4.5 Other"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "heading": "Design and Production of Online Promotions",
+   "parent": "c2",
+   "at": "30|2.5 Design"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "heading": "Reporting",
+   "parent": "c2",
+   "at": "32|2.6 Reporting"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "The Company's Obligations",
+   "at": "34|3. The"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "Operation of Company Site",
+   "parent": "c3",
+   "at": "35|3.1 Operation"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "Reporting",
+   "parent": "c3",
+   "at": "38|3.2 Reporting"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "Cash Consideration",
+   "parent": "c3",
+   "at": "42|3.3 Cash"
+  },
+  {
+   "id": "c3.3.1",
+   "label": "3.3.1",
+   "parent": "c3.3",
+   "at": "43|3.3.1 For"
+  },
+  {
+   "id": "c3.3.2",
+   "label": "3.3.2",
+   "parent": "c3.3",
+   "at": "44|3.3.2 Payments"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "heading": "User Information",
+   "parent": "c3",
+   "at": "45|3.4 User"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "heading": "Reciprocal Marketing",
+   "parent": "c3",
+   "at": "46|3.5 Reciprocal"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Term and Termination",
+   "at": "51|4. Term"
+  },
+  {
+   "id": "c4.a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": "51|(a) either"
+  },
+  {
+   "id": "c4.b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": "52|(b) either"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Exclusivity",
+   "at": "54|5. Exclusivity"
+  },
+  {
+   "id": "c5.a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": "55|(a) standard"
+  },
+  {
+   "id": "c5.b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": "55|(b) any"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Trademark Licenses",
+   "at": "58|6. Trademark"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": "59|6.1 The"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": "63|6.2 The"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Responsibility for the Company Products",
+   "at": "64|7. Responsibility"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Mutual Indemnification",
+   "at": "66|8. Mutual"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "heading": "Indemnification by CNET",
+   "parent": "c8",
+   "at": "67|8.1 Indemnification"
+  },
+  {
+   "id": "c8.1.a",
+   "label": "8.1(a)",
+   "parent": "c8.1",
+   "at": "67|(a) any"
+  },
+  {
+   "id": "c8.1.b",
+   "label": "8.1(b)",
+   "parent": "c8.1",
+   "at": "67|(b) the"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "heading": "Indemnification by the Company",
+   "parent": "c8",
+   "at": "68|8.2 Indemnification"
+  },
+  {
+   "id": "c8.2.a",
+   "label": "8.2(a)",
+   "parent": "c8.2",
+   "at": "69|(a) any"
+  },
+  {
+   "id": "c8.2.b",
+   "label": "8.2(b)",
+   "parent": "c8.2",
+   "at": "70|(b) the"
+  },
+  {
+   "id": "c8.2.c",
+   "label": "8.2(c)",
+   "parent": "c8.2",
+   "at": "70|(c) the"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "heading": "Indemnification Procedures",
+   "parent": "c8",
+   "at": "71|8.3 Indemnification"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Miscellaneous",
+   "at": "74|9. Miscellaneous"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "heading": "LIMITATION OF DAMAGES",
+   "parent": "c9",
+   "at": "75|9.1 LIMITATION"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "heading": "Assignment",
+   "parent": "c9",
+   "at": "76|9.2 Assignment"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "heading": "Relationship of Parties",
+   "parent": "c9",
+   "at": "77|9.3 Relationship"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "heading": "Entire Agreement",
+   "parent": "c9",
+   "at": "78|9.4 Entire"
+  },
+  {
+   "id": "c9.5",
+   "label": "9.5",
+   "heading": "Audit Rights",
+   "parent": "c9",
+   "at": "80|9.5 Audit"
+  },
+  {
+   "id": "c9.6",
+   "label": "9.6",
+   "heading": "Applicable Law",
+   "parent": "c9",
+   "at": "82|9.6 Applicable"
+  },
+  {
+   "id": "c9.7",
+   "label": "9.7",
+   "heading": "Confidentiality",
+   "parent": "c9",
+   "at": "83|9.7. Confidentiality"
+  },
+  {
+   "id": "c9.8",
+   "label": "9.8",
+   "heading": "Press Release",
+   "parent": "c9",
+   "at": "86|9.8 Press"
+  },
+  {
+   "id": "c9.2.a",
+   "label": "9.2(a)",
+   "parent": "c9.2",
+   "at": "76|(a) to"
+  },
+  {
+   "id": "c9.2.b",
+   "label": "9.2(b)",
+   "parent": "c9.2",
+   "at": "76|(b) to"
+  },
+  {
+   "id": "c9.7.a",
+   "label": "9.7(a)",
+   "parent": "c9.7",
+   "at": "85|(a) information"
+  },
+  {
+   "id": "c9.7.b",
+   "label": "9.7(b)",
+   "parent": "c9.7",
+   "at": "85|(b) the"
+  },
+  {
+   "id": "c9.7.c",
+   "label": "9.7(c)",
+   "parent": "c9.7",
+   "at": "85|(c) any"
+  },
+  {
+   "id": "cExhibit_A",
+   "label": "Exhibit A",
+   "heading": "ADVERTISING BANNERS",
+   "at": "91|EXHIBIT A"
+  },
+  {
+   "id": "cExhibit_A.1",
+   "label": "Exhibit A.1",
+   "parent": "cExhibit_A",
+   "at": "94|1. CNET.COM"
+  },
+  {
+   "id": "cExhibit_A.2",
+   "label": "Exhibit A.2",
+   "parent": "cExhibit_A",
+   "at": "94|2. SEARCH.COM"
+  },
+  {
+   "id": "cExhibit_A.3",
+   "label": "Exhibit A.3",
+   "parent": "cExhibit_A",
+   "at": "94|3. GAMECENTER.COM"
+  },
+  {
+   "id": "cExhibit_A.4",
+   "label": "Exhibit A.4",
+   "parent": "cExhibit_A",
+   "at": "94|4. SHAREWARE.COM/DOWNLOAD.COM"
+  },
+  {
+   "id": "cExhibit_B",
+   "label": "Exhibit B",
+   "heading": "PERFORMANCE STANDARDS",
+   "at": "95|EXHIBIT B"
+  },
+  {
+   "id": "cExhibit_B.1",
+   "label": "Exhibit B.1",
+   "parent": "cExhibit_B",
+   "at": "98|1. The"
+  },
+  {
+   "id": "cExhibit_B.2",
+   "label": "Exhibit B.2",
+   "parent": "cExhibit_B",
+   "at": "99|2. Without"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CNET, Inc.",
+   "kind": "company",
+   "role": "CNET",
+   "aliases": [
+    "CNET",
+    "CNET, INC."
+   ],
+   "not_in": [
+    "CNET.COM",
+    "CNET Direct",
+    "CNET Dispatch"
+   ],
+   "at": "4|CNET, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "Cyberian Outpost, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Cyberian Outpost"
+   ],
+   "at": "4|Cyberian Outpost, Inc."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4#2|Agreement",
+   "meaning": "4|This Promotion Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "4#2|CNET",
+   "meaning": "4|CNET, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4#1|Company",
+   "meaning": "4|Cyberian Outpost, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "4|Promotions",
+   "meaning": "4|various links and other online and television promotions"
+  },
+  {
+   "id": "d5",
+   "term": "7|Company Site",
+   "meaning": "7|Internet sites located at >> any successors to such sites"
+  },
+  {
+   "id": "d6",
+   "term": "9|Products",
+   "meaning": "9|All products and services offered for sale through the Company Site"
+  },
+  {
+   "id": "d7",
+   "term": "10|CNET Sites",
+   "meaning": "10|any Internet sites operated by CNET >> Exhibit A"
+  },
+  {
+   "id": "d8",
+   "term": "16|Retail Promotions",
+   "meaning": "16|various retail Promotions >> links to the Company Site"
+  },
+  {
+   "id": "d9",
+   "term": "16|Online Promotions",
+   "meaning": "16|the advertising banners contemplated in the preceding paragraph",
+   "note": "Means the Retail Promotions together with these banners"
+  },
+  {
+   "id": "d10",
+   "term": "18|Retail Impression",
+   "meaning": "18|the display of one page of a CNET Site that contains at least one Retail Promotion"
+  },
+  {
+   "id": "d11",
+   "term": "21|Pre-Filled Links",
+   "meaning": "21|text/HTML links, pre-filled with an appropriate query string or link"
+  },
+  {
+   "id": "d12",
+   "term": "23|fold",
+   "meaning": "23|the visible portion of the screen on a standard 640 x 480 screen size"
+  },
+  {
+   "id": "d13",
+   "term": "31|Users",
+   "meaning": "31|users of the CNET Sites"
+  },
+  {
+   "id": "d14",
+   "term": "38|CNET Sales",
+   "meaning": "38|the total revenue attributable to the Online Promotions >> returns and cancellations",
+   "note": "Unit 39 adds how they are counted"
+  },
+  {
+   "id": "d15",
+   "term": "50|Technology Content Provider",
+   "meaning": "50|a company providing news product information >> manufacturer of those products"
+  },
+  {
+   "id": "d16",
+   "term": "51#2|Term",
+   "meaning": "51|The term of this Agreement"
+  },
+  {
+   "id": "d17",
+   "term": "54|Competing Computer Products Retailer",
+   "meaning": "54|any company other than the Company >> BuyDirect.com"
+  },
+  {
+   "id": "d18",
+   "term": "67|Losses",
+   "meaning": "67|any costs, losses, liabilities and expenses >> attorney's fees"
+  },
+  {
+   "id": "d19",
+   "term": "71#1|Indemnified Party",
+   "meaning": "71|any party entitled to indemnification under this section"
+  },
+  {
+   "id": "d20",
+   "term": "71#1|Indemnifying Party",
+   "meaning": "71|the other party"
+  },
+  {
+   "id": "d21",
+   "term": "83|NDA",
+   "meaning": "83|the Non-Disclosure Agreement between CNET and the Company dated December 5, 1997"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "12|provided that TV.COM remains on the air throughout such period"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "13|Should TV.COM not be run on the air during a portion of the Term"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "19|If CNET fails to provide the Retail Impressions required by the preceding sentence during the Term"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "22|where the graphical layout of the page reasonably permits such positioning"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "22|in other cases"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "28|except the Front Door"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "29|as appropriate and as mutually agreed upon"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "46|expressly excluded from this obligation are emails >> upon product purchase"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "49|Should the Company provide a persistent link >> to a \"Technology Content Provider\""
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "49|provided that CNET offers comparable editorial content"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "52|if the other party commits a material breach >> from the non-breaching party"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "55|provided that the foregoing will not restrict >> excluded from this provision"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "65|except to the extent >> by the Company"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "67|except in cases where the Company is required to indemnify CNET under the following paragraph"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "71|If any party entitled to indemnification >> to the other"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "71|without the consent of the Indemnified Party"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "76|except (a) to the transferee >> with such party",
+   "note": "Either (a) or (b)"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "79|except in writing signed by both parties"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "80|upon reasonable notice"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "81|unless the audit reveals an underpayment by the other party of more than 5%"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "81|in which case"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1998-01-26",
+   "role": "agreement",
+   "at": "4|January 26, 1998"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "other",
+   "at": "12|15 second",
+   "note": "Length of the spot. Seconds are not a listed unit"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "17#1|three months"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "17#2|three months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "17#3|three months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "17#4|three months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "32|30 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "38|30 days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "4",
+   "unit": "hour",
+   "role": "period",
+   "at": "39|4 hours"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "43|30 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "1",
+   "unit": "quarter",
+   "role": "deadline",
+   "at": "45|calendar quarter"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "1998-02-01",
+   "role": "effective",
+   "at": "51|February 1, 1998"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "51|first anniversary"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "51|three >> months"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "52#1|30 days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "52#2|30 days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "53#1|three month"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": "53#2|three month"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "1997-12-05",
+   "role": "other",
+   "at": "83|December 5, 1997"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "93|12 calendar months"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "98|30 day"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "12|during the Term"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "13|during such portion of the Term"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "14|during the Term"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "at": "17|during the first three months of the Term"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "at": "17|during the second three months of the Term"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "at": "17|during the third three months of the Term"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "at": "17|during the fourth three months of the Term"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "anchor": "19#2|the Term",
+   "at": "19|following the Term"
+  },
+  {
+   "id": "l9",
+   "relation": "until",
+   "anchor": "19|the required number of Retail Impressions has been delivered",
+   "at": "19|until the required number of Retail Impressions has been delivered"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "32|the end of each month during the Term",
+   "at": "32|Within 30 days after the end of each month during the Term"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": "35|throughout the Term"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "36|throughout the Term"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "38|the end of each month during the Term",
+   "at": "38|Within 30 days after the end of each month during the Term"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": "43|For each month during the Term"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "43|the end of each month of the Term",
+   "at": "43|within 30 days after the end of each month of the Term"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "at": "45|At least once each calendar quarter"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "at": "46|For the duration of the Term"
+  },
+  {
+   "id": "l18",
+   "relation": "after",
+   "times": [
+    "t14"
+   ],
+   "anchor": "51|the first three >> months of the Term",
+   "at": "51|at any time after the first three >> months of the Term"
+  },
+  {
+   "id": "l19",
+   "relation": "at_least_before",
+   "times": [
+    "t15"
+   ],
+   "at": "52|by giving 30 days' written notice of termination to the other party"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": "52|notice thereof from the non-breaching party",
+   "at": "52|within 30 days after notice thereof"
+  },
+  {
+   "id": "l21",
+   "relation": "during",
+   "at": "55|During the Term"
+  },
+  {
+   "id": "l22",
+   "relation": "during",
+   "at": "59|throughout the Term"
+  },
+  {
+   "id": "l23",
+   "relation": "during",
+   "at": "63|throughout the Term"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "at": "72|promptly"
+  },
+  {
+   "id": "l25",
+   "relation": "during",
+   "at": "80|during normal business hours"
+  },
+  {
+   "id": "l26",
+   "relation": "during",
+   "times": [
+    "t20"
+   ],
+   "at": "93|For each of the first 12 calendar months of the Term"
+  },
+  {
+   "id": "l27",
+   "relation": "during",
+   "at": "97|throughout the Term"
+  },
+  {
+   "id": "l28",
+   "relation": "during",
+   "times": [
+    "t21"
+   ],
+   "at": "98|during any 30 day period"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "floor",
+   "currency": "USD",
+   "role": "minimum commitment",
+   "at": "43|[XXXX]",
+   "note": "Redacted"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "role": "share",
+   "base": "43|CNET Sales",
+   "at": "43|[XXX]",
+   "note": "Redacted. Printed without a percent sign"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": "81|5%"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "20000",
+   "currency": "USD",
+   "role": "retail value",
+   "at": "93|$20,000"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "97",
+   "role": "minimum uptime",
+   "base": "98|the time",
+   "at": "98|97%"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "12#1|will",
+   "action": "12|provide the Company one 15 second \"spot\" for Promotions on its syndicated weekly TV program, TV.COM",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "12#2|will",
+   "action": "12|run on each weekly episode of TV.COM",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "13|will",
+   "action": "13|run two download.com banner advertising programs per month",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "14|will",
+   "action": "14|provide advertising banners to the Company >> as described in Exhibit A",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "16|will",
+   "action": "16|provide for various retail Promotions across the CNET Sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17#1|[XXXXXX] Retail Impressions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "A minimum: \"a total of at least\""
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17#2|[XXXXXX] Retail Impressions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "A minimum: \"a total of at least\""
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17#3|[XXXXXX] Retail Impressions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "A minimum: \"a total of at least\""
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17#4|[XXXXXX] Retail Impressions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "A minimum: \"a total of at least\""
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "19|will",
+   "action": "19|continue to display Retail Impressions in accordance with this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l8",
+    "l9"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "20|will",
+   "action": "20|determine the location and type of each Retail Promotion displayed throughout the CNET Sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "20|may",
+   "action": "20|phase in certain types of Retail Promotions as they are developed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "22#1|will",
+   "action": "22|be displayed above the fold",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "22#2|will",
+   "action": "22|be prominently positioned below the fold",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "28|will",
+   "action": "28|display a Pre-Filled Link on pages within the site",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "29|will",
+   "action": "29|display additional Retail Promotions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "30#1|will",
+   "action": "30|design any graphics required for the Online Promotions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "30#1|will",
+   "action": "30|provide pre-filled query strings or links for all of the Pre-Filled Links",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "30|reasonable assistance from CNET",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "30#2|will",
+   "action": "30|supply digital copies of such graphics and other materials to CNET",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "31|will be responsible for",
+   "action": "31|incorporating the Online Promotions into the CNET Sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "31|will be responsible for",
+   "action": "31|ensuring that the Online Promotions are accessible to users of the CNET Sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "32|will",
+   "action": "32|provide a report to the Company >> clicked on a Retail Promotion during such month",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|provide standard reporting for banner advertisements and television Promotions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "35|will be responsible for",
+   "action": "35|ensuring that each link embedded within an Online Promotion takes the User to the appropriate area within the Company Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "35|will be responsible for",
+   "action": "35|the Company Site functions with reasonable reliability and in a commercially reasonable manner",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|comply with the performance standards set forth in Exhibit B",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "38|will",
+   "action": "38|provide a report to CNET >> returns and cancellations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "40|will",
+   "action": "40|make this information available in a manner >> various Online Promotions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "43#1|will",
+   "action": "43|pay CNET a minimum of [XXXX] in cash, plus [XXX] of CNET Sales",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14",
+    "l15"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|challenge such reports as contemplated by Section 9.5",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "44|will",
+   "action": "44|be made by wire transfer of immediately available funds",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": "44|are nonrefundable",
+   "action": "44|Payments under this Section 3.3",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "45|will",
+   "action": "45|deliver to CNET all aggregate data >> average for the Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|place a link within the Beta Report Newsletter, >> to its users",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "47|will",
+   "action": "47|be a text phrase or series of text phrases >> Software & Hardware Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|provide all entry forms",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|operate the production and sending of the newsletter",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "48|agrees not to",
+   "action": "48|specifically target these subscribers separately >> various newsletters",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "49|shall",
+   "action": "49|be given at least equal prominence to any other Technology Content Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "51|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l18",
+    "l19"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "52|may",
+   "action": "52|terminate this Agreement at any time by giving written notice of termination to the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": "55#1|will not",
+   "action": "55|enter into more than two other agreements >> on any CNET Site",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "56|will not prevent CNET from",
+   "action": "56|displaying text links and other references to Competing Computer Products Retailers >> on the CNET Sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|be placed in such a way as to provide no more or less prominence >> agreement with CNET",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": "59|grants to CNET a non-exclusive, royalty-free license",
+   "action": "59|to use, display and publish any of the Company trademarks, >> in connection with the Promotions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "60|must",
+   "action": "60|comply with any reasonable usage guidelines communicated by the Company to CNET from time to time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "63|will",
+   "action": "63|have throughout the Term, all necessary rights >> any third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "64|will be solely responsible for",
+   "action": "64|any claims or other losses >> through the Company Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "65|agrees not to",
+   "action": "65|make, any representations or warranties concerning the Products",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "67|shall",
+   "action": "67|indemnify and hold the Company harmless from and against any costs, losses, >> claim by a third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "68|shall",
+   "action": "68|indemnify and hold CNET harmless >> claim by a third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "71#1|shall",
+   "action": "71|permit the other party >> at its own expense",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": "71|shall not",
+   "action": "71|enter into any settlement or agree to any disposition >> obligations of Indemnifying Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "71#3|shall",
+   "action": "72|notify Indemnifying Party promptly of any claim for which Indemnifying Party is responsible",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "72#1|shall",
+   "action": "72|cooperate with Indemnifying Party >> any such claim",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "73|shall at all times have the option to",
+   "action": "73|participate in any matter or litigation through counsel of its own selection and at its own expense",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "exemption",
+   "trigger": "75|NEITHER PARTY WILL BE LIABLE FOR",
+   "action": "75|ANY SPECIAL, INDIRECT, >> THIS AGREEMENT",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "prohibition",
+   "trigger": "76|may not",
+   "action": "76|be assigned by either party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": "79|may not",
+   "action": "79|be amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "80|will have the right to",
+   "action": "80|engage an independent third party to audit >> CNET Sales",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "80|provide reasonable cooperation in connection with any such audit",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "81#1|will",
+   "action": "81|pay all expenses of the auditor",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "81#2|will",
+   "action": "81|reimburse all reasonable expenses of the auditor",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "The case is an underpayment of more than 5%"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": "86#1|may",
+   "action": "86|issue a press release concerning the business relationship contemplated by this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "86|will",
+   "action": "86|provide an appropriate quote from one of its senior executive officers for use in the other party's release",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "trigger": "86#2|may",
+   "action": "86|disclose the total consideration payable >> to CNET hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "87|will",
+   "action": "87|provide the other with a reasonable opportunity to review and comment on its press release",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "93|will",
+   "action": "93|provide the Company with one advertising banner \"program\" >> following CNET Sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l26"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "97|must",
+   "action": "97|comply with the following performance standards",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l27"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "98|will",
+   "action": "98|be operational and fully functional >> at least 97% of the time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l28"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "99|shall",
+   "action": "99|provide to users coming to the Company Site >> other distribution partners",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.5",
+    "cExhibit_A"
+   ],
+   "at": "10|Section 2.5 and Exhibit A"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A"
+   ],
+   "at": "14|Exhibit A"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "16|the preceding paragraph"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "17|Section 4"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "21|this Section"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "22|this Section"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_B"
+   ],
+   "at": "36|Exhibit B"
+  },
+  {
+   "id": "r8",
+   "relation": "breach_of",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "37|this paragraph"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3.1"
+   ],
+   "at": "43|this paragraph"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": "43|Section 3.2"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c9.5"
+   ],
+   "at": "43|Section 9.5"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": "44|this Section 3.3"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3.2"
+   ],
+   "at": "53|Section 2.3.2"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c8.2"
+   ],
+   "at": "67|the following paragraph"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "71|this section"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "72|this Section"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": "85|Section 3.2"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c3.4"
+   ],
+   "at": "85|Section 3.4"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c3.5"
+   ],
+   "at": "85|Section 3.5"
+  },
+  {
+   "id": "r20",
+   "relation": "notwithstanding",
+   "targets": [
+    "cExhibit_B.1"
+   ],
+   "at": "99|1"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c2.3.2",
+   "norm": "n10",
+   "at": "19|CNET fails to provide the Retail Impressions required by the preceding sentence during the Term"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n42",
+   "at": "52|the other party commits a material breach of its obligations hereunder"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c3.1",
+   "norm": "n42",
+   "at": "37|Any failure by the Company to comply with this paragraph"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n51",
+   "at": "67|any breach or alleged breach by CNET of its representations, warranties or covenants hereunder"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n52",
+   "at": "69|any breach or alleged breach by the Company of its representations, warranties or covenants hereunder"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n64",
+   "at": "81|the audit reveals an underpayment by the other party of more than 5%"
+  }
+ ]
+}

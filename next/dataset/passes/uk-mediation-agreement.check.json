@@ -1,0 +1,19 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 79,
+ "not_shown": [
+  "n10",
+  "n34",
+  "n35",
+  "n38",
+  "x3",
+  "x6"
+ ],
+ "disputed": {
+  "n14": {
+   "why": "'Under no circumstances should costs of mediator's fees be borne by leaseholders' bans charging non-parties rather than exempting a party.",
+   "should": "prohibition"
+  }
+ }
+}

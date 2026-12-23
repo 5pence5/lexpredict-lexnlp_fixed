@@ -1,0 +1,732 @@
+{
+ "clauses": [
+  {
+   "id": "cBackground",
+   "label": "Background",
+   "at": "10|Background",
+   "heading": "Background"
+  },
+  {
+   "id": "cA",
+   "label": "A",
+   "at": "11|(A)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cB",
+   "label": "B",
+   "at": "13|(B)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cC",
+   "label": "C",
+   "at": "14|(C)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cD",
+   "label": "D",
+   "at": "15|(D)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cTerms",
+   "label": "Terms",
+   "at": "16|Terms",
+   "heading": "Terms"
+  },
+  {
+   "id": "cTerms(a)",
+   "label": "Terms(a)",
+   "at": "18|(a)",
+   "parent": "cTerms"
+  },
+  {
+   "id": "cTerms(b)",
+   "label": "Terms(b)",
+   "at": "19|(b)",
+   "parent": "cTerms"
+  },
+  {
+   "id": "cTerms(c)",
+   "label": "Terms(c)",
+   "at": "20|(c)",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "21|1.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "22|2.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "23|3.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "24|4.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "25|5.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "26|6.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "27|7.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "28|8.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "39|9.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "40|10.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "41|11.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "48|12.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "49|13.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "50|14.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "51|15.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "52|16.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "55|17.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "56|18.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "58|19.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "64|20.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "68|21.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "at": "69|22.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "at": "70|23.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "at": "71|24.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "at": "72|25.",
+   "parent": "cTerms"
+  },
+  {
+   "id": "c1(i)",
+   "label": "1(i)",
+   "at": "21|(i)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(ii)",
+   "label": "1(ii)",
+   "at": "21|(ii)",
+   "parent": "c1"
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "at": "29|(a)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "at": "30|(b)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(c)",
+   "label": "8(c)",
+   "at": "31|(c)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(d)",
+   "label": "8(d)",
+   "at": "32|(d)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(e)",
+   "label": "8(e)",
+   "at": "33|(e)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(f)",
+   "label": "8(f)",
+   "at": "35|(f)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(g)",
+   "label": "8(g)",
+   "at": "36|(g)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(h)",
+   "label": "8(h)",
+   "at": "37|(h)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(i)",
+   "label": "8(i)",
+   "at": "38|(i)",
+   "parent": "c8"
+  },
+  {
+   "id": "c11(a)",
+   "label": "11(a)",
+   "at": "42|(a)",
+   "parent": "c11"
+  },
+  {
+   "id": "c11(a)(i)",
+   "label": "11(a)(i)",
+   "at": "43|(i)",
+   "parent": "c11(a)"
+  },
+  {
+   "id": "c11(a)(ii)",
+   "label": "11(a)(ii)",
+   "at": "44|(ii)",
+   "parent": "c11(a)"
+  },
+  {
+   "id": "c11(b)",
+   "label": "11(b)",
+   "at": "45|(b)",
+   "parent": "c11"
+  },
+  {
+   "id": "c11(c)",
+   "label": "11(c)",
+   "at": "46|(c)",
+   "parent": "c11"
+  },
+  {
+   "id": "c11(d)",
+   "label": "11(d)",
+   "at": "47|(d)",
+   "parent": "c11"
+  },
+  {
+   "id": "c19(a)",
+   "label": "19(a)",
+   "at": "59|(a)",
+   "parent": "c19"
+  },
+  {
+   "id": "c19(b)",
+   "label": "19(b)",
+   "at": "60|(b)",
+   "parent": "c19"
+  },
+  {
+   "id": "c19(b)(i)",
+   "label": "19(b)(i)",
+   "at": "61|(i)",
+   "parent": "c19(b)"
+  },
+  {
+   "id": "c19(b)(ii)",
+   "label": "19(b)(ii)",
+   "at": "62|(ii)",
+   "parent": "c19(b)"
+  },
+  {
+   "id": "c20(a)",
+   "label": "20(a)",
+   "at": "65|(a)",
+   "parent": "c20"
+  },
+  {
+   "id": "c20(b)",
+   "label": "20(b)",
+   "at": "66|(b)",
+   "parent": "c20"
+  },
+  {
+   "id": "c20(c)",
+   "label": "20(c)",
+   "at": "66|(c)",
+   "parent": "c20"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Guarantors",
+   "kind": "class",
+   "at": "4|guarantors listed in paragraph 25",
+   "role": "Guarantors",
+   "aliases": [
+    "Guarantor",
+    "guarantors"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "THE LORD CHANCELLOR",
+   "kind": "public_body",
+   "at": "6|THE LORD CHANCELLOR",
+   "role": "The Lord Chancellor",
+   "aliases": [
+    "Lord Chancellor"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Legal Aid Agency",
+   "kind": "public_body",
+   "at": "11|Legal Aid Agency",
+   "aliases": [
+    "LAA"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|Guarantors",
+   "meaning": "4|Each of the guarantors listed in paragraph 25 below >> [insert company number]",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "6|The Lord Chancellor",
+   "meaning": "6|THE LORD CHANCELLOR",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "7|Provider",
+   "meaning": "7|[insert name of company]"
+  },
+  {
+   "id": "d4",
+   "term": "8|Contract(s)",
+   "meaning": "8|All current and subsequent contracts >> in accordance with its terms"
+  },
+  {
+   "id": "d5",
+   "term": "14#1|Companies",
+   "meaning": "14|incorporated practices"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "22|on demand"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "25|In the event that any Guarantor ceases to be >> director or shareholder of the Provider,"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "9|[date to be completed by LAA only]",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "24|15 business days",
+   "value": "15",
+   "unit": "business_day",
+   "role": "notice"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "24|28 days",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "66|48 hours",
+   "value": "48",
+   "unit": "hour",
+   "role": "period"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "24#1|without undue delay"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": "24|at least 15 business days prior to any change in the directors and or shareholders of the Provider",
+   "times": [
+    "t2"
+   ],
+   "anchor": "24#1|change in the directors and or shareholders of the Provider"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "24#2|without undue delay"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "24|within 28 days of any change in the directors and or shareholders of the Provider",
+   "times": [
+    "t3"
+   ],
+   "anchor": "24#2|change in the directors and or shareholders of the Provider"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "21|guarantee",
+   "action": "21|that the Provider (i) shall perform >> under or in respect of the Contract(s)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "22|agree to",
+   "action": "22|indemnify and keep indemnified the Lord Chancellor >> obligations under the Contract(s)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "24|agree to",
+   "action": "24|inform the Legal Aid Agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "24|undertake to",
+   "action": "24|ensure that the Guarantors and any new director >> with the Lord Chancellor in this form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "24|undertake to",
+   "action": "24|send it to the Legal Aid Agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": "25|shall cease to be liable",
+   "action": "25|under this Deed for any liabilities incurred after the date of his/her departure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "27|will not",
+   "action": "27|unreasonably refuse to discharge this Deed, or to modify its terms, in respect of one or more of the Guarantors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "27|may",
+   "action": "27|be subject to reasonable conditions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Lord Chancellor may impose conditions on a discharge or modification."
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|assign any of its rights or transfer any of its obligations under this Deed",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "49|may not",
+   "action": "49|assign any of their rights, or transfer any of their rights and obligations under this Deed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "49|may not",
+   "action": "49|enter into any transaction which would result in any of those rights or obligations passing to another person",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "58|shall be",
+   "action": "59|in writing; and >> from time to time.",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Passive: whoever gives the notice."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "71|agrees",
+   "action": "71|exclusive jurisdiction to settle any dispute >> (including non-contractual disputes or claims)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "4|paragraph 25",
+   "targets": [
+    "c25"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r2",
+   "at": "66|clause 19",
+   "targets": [
+    "c19"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r3",
+   "at": "66|this clause",
+   "targets": [
+    "c20"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r4",
+   "at": "67|this clause",
+   "targets": [
+    "c20"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r5",
+   "at": "57|this clause",
+   "targets": [
+    "c18"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r6",
+   "at": "68|Clauses 19 and 20",
+   "targets": [
+    "c19",
+    "c20"
+   ],
+   "relation": "refers_to"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n2",
+   "at": "22|the Provider (or any receiver >> failing to comply with its obligations under the Contract(s)"
+  }
+ ],
+ "end": "74|EXECUTED",
+ "notes": "Template. The Provider is not a party and takes no duty under this Deed. The NOTE under paragraph 25 is a drafting note and is not labelled."
+}

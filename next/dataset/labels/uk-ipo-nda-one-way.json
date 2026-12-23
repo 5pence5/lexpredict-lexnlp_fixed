@@ -1,0 +1,885 @@
+{
+ "format": "1.0",
+ "id": "uk-ipo-nda-one-way",
+ "language": "en",
+ "title": "Example one-way non-disclosure agreement",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "confidentiality",
+ "split": "dev",
+ "group": "ipo-nda",
+ "publisher": "Intellectual Property Office",
+ "page": "https://www.gov.uk/government/publications/non-disclosure-agreements",
+ "url": "https://assets.publishing.service.gov.uk/media/5ad448cae5274a76be66c2e1/Example-One-Way-Non-Disclosure-Agreement__3_.odt",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "dbfe445b914c606d35852ef2d71478dc2d8606915e72101a6712582d2718fa42",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 686,
+    "end": 930,
+    "quote": "1. The Discloser intends to disclose information (the Confidential Information) to the Recipient for the purpose of [insert details e.g. discussing the possibility of the Recipient and the Discloser entering into a joint venture] (the Purpose)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 932,
+    "end": 1099,
+    "quote": "2. The Recipient undertakes not to use the Confidential Information for any purpose except the Purpose, without first obtaining the written agreement of the Discloser."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1101,
+    "end": 1456,
+    "quote": "3. The Recipient undertakes to keep the Confidential Information secure and not to disclose it to any third party [except to its employees [and professional advisers] who need to know the same for the Purpose, who know they owe a duty of confidence to the Discloser and who are bound by obligations equivalent to those in clause 2 above and this clause 3."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1458,
+    "end": 1977,
+    "quote": "4. The undertakings in clauses 2 and 3 above apply to all of the information disclosed by the Discloser to the Recipient, regardless of the way or form in which it is disclosed or recorded but they do not apply to:\n\na) any information which is or in future comes into the public domain (unless as a result of the breach of this Agreement); or\n\nb) any information which is already known to the Recipient and which was not subject to any obligation of confidence before it was disclosed to the Recipient by the Discloser."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 1674,
+    "end": 1800,
+    "quote": "a) any information which is or in future comes into the public domain (unless as a result of the breach of this Agreement); or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 1802,
+    "end": 1977,
+    "quote": "b) any information which is already known to the Recipient and which was not subject to any obligation of confidence before it was disclosed to the Recipient by the Discloser."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 1979,
+    "end": 2140,
+    "quote": "5. Nothing in this Agreement will prevent the Recipient from making any disclosure of the Confidential Information required by law or by any competent authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 2142,
+    "end": 2349,
+    "quote": "6. The Recipient will, on request from the Discloser, return all copies and records of the Confidential Information to the Discloser and will not retain any copies or records of the Confidential Information."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 2351,
+    "end": 2604,
+    "quote": "7. Neither this Agreement nor the supply of any information grants the Recipient any licence, interest or right in respect of any intellectual property rights of the Discloser except the right to copy the Confidential Information solely for the Purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 2606,
+    "end": 2744,
+    "quote": "8. The undertakings in clauses 2 and 3 will continue in force [indefinitely.] [for [insert number] years from the date of this Agreement.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 2746,
+    "end": 2993,
+    "quote": "9. This Agreement is governed by, and is to be construed in accordance with, English law. The English Courts will have non-exclusive jurisdiction to deal with any dispute which has arisen or may arise out of, or in connection with, this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Recipient",
+   "kind": "other",
+   "role": "Recipient",
+   "at": {
+    "start": 75,
+    "end": 117,
+    "quote": "[NAME OF INDIVIDUAL RECEIVING INFORMATION]"
+   },
+   "note": "Template: may be an individual or a company, with the name left blank.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 365,
+     "end": 374,
+     "quote": "Recipient"
+    },
+    {
+     "start": 773,
+     "end": 782,
+     "quote": "Recipient"
+    },
+    {
+     "start": 857,
+     "end": 866,
+     "quote": "Recipient"
+    },
+    {
+     "start": 939,
+     "end": 948,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1108,
+     "end": 1117,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1569,
+     "end": 1578,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1851,
+     "end": 1860,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1950,
+     "end": 1959,
+     "quote": "Recipient"
+    },
+    {
+     "start": 2025,
+     "end": 2034,
+     "quote": "Recipient"
+    },
+    {
+     "start": 2149,
+     "end": 2158,
+     "quote": "Recipient"
+    },
+    {
+     "start": 2422,
+     "end": 2431,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3002,
+     "end": 3011,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3075,
+     "end": 3084,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3370,
+     "end": 3379,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3440,
+     "end": 3449,
+     "quote": "Recipient"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Discloser",
+   "kind": "other",
+   "role": "Discloser",
+   "at": {
+    "start": 382,
+    "end": 425,
+    "quote": "[NAME OF INDIVIDUAL DISCLOSING INFORMATION]"
+   },
+   "note": "Template: may be an individual or a company, with the name left blank.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 674,
+     "end": 683,
+     "quote": "Discloser"
+    },
+    {
+     "start": 693,
+     "end": 702,
+     "quote": "Discloser"
+    },
+    {
+     "start": 875,
+     "end": 884,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1089,
+     "end": 1098,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1357,
+     "end": 1366,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1552,
+     "end": 1561,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1967,
+     "end": 1976,
+     "quote": "Discloser"
+    },
+    {
+     "start": 2185,
+     "end": 2194,
+     "quote": "Discloser"
+    },
+    {
+     "start": 2265,
+     "end": 2274,
+     "quote": "Discloser"
+    },
+    {
+     "start": 2517,
+     "end": 2526,
+     "quote": "Discloser"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 365,
+    "end": 374,
+    "quote": "Recipient"
+   },
+   "meaning": {
+    "start": 75,
+    "end": 189,
+    "quote": "[NAME OF INDIVIDUAL RECEIVING INFORMATION] of [address of individual]\n\nOR\n\n[NAME OF COMPANY RECEIVING INFORMATION]"
+   },
+   "party": "p1",
+   "note": "Runs over both template alternatives, individual and company.",
+   "uses": [
+    {
+     "start": 365,
+     "end": 374,
+     "quote": "Recipient"
+    },
+    {
+     "start": 773,
+     "end": 782,
+     "quote": "Recipient"
+    },
+    {
+     "start": 857,
+     "end": 866,
+     "quote": "Recipient"
+    },
+    {
+     "start": 939,
+     "end": 948,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1108,
+     "end": 1117,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1569,
+     "end": 1578,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1851,
+     "end": 1860,
+     "quote": "Recipient"
+    },
+    {
+     "start": 1950,
+     "end": 1959,
+     "quote": "Recipient"
+    },
+    {
+     "start": 2025,
+     "end": 2034,
+     "quote": "Recipient"
+    },
+    {
+     "start": 2149,
+     "end": 2158,
+     "quote": "Recipient"
+    },
+    {
+     "start": 2422,
+     "end": 2431,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3002,
+     "end": 3011,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3075,
+     "end": 3084,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3370,
+     "end": 3379,
+     "quote": "Recipient"
+    },
+    {
+     "start": 3440,
+     "end": 3449,
+     "quote": "Recipient"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 674,
+    "end": 683,
+    "quote": "Discloser"
+   },
+   "meaning": {
+    "start": 382,
+    "end": 498,
+    "quote": "[NAME OF INDIVIDUAL DISCLOSING INFORMATION] of [address of individual]\n\nOR\n\n[NAME OF COMPANY DISCLOSING INFORMATION]"
+   },
+   "party": "p2",
+   "note": "Runs over both template alternatives, individual and company.",
+   "uses": [
+    {
+     "start": 674,
+     "end": 683,
+     "quote": "Discloser"
+    },
+    {
+     "start": 693,
+     "end": 702,
+     "quote": "Discloser"
+    },
+    {
+     "start": 875,
+     "end": 884,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1089,
+     "end": 1098,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1357,
+     "end": 1366,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1552,
+     "end": 1561,
+     "quote": "Discloser"
+    },
+    {
+     "start": 1967,
+     "end": 1976,
+     "quote": "Discloser"
+    },
+    {
+     "start": 2185,
+     "end": 2194,
+     "quote": "Discloser"
+    },
+    {
+     "start": 2265,
+     "end": 2274,
+     "quote": "Discloser"
+    },
+    {
+     "start": 2517,
+     "end": 2526,
+     "quote": "Discloser"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 740,
+    "end": 764,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 723,
+    "end": 734,
+    "quote": "information"
+   },
+   "uses": [
+    {
+     "start": 740,
+     "end": 764,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 975,
+     "end": 999,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 1141,
+     "end": 1165,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 2069,
+     "end": 2093,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 2233,
+     "end": 2257,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 2324,
+     "end": 2348,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 2556,
+     "end": 2580,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 921,
+    "end": 928,
+    "quote": "Purpose"
+   },
+   "meaning": {
+    "start": 802,
+    "end": 915,
+    "quote": "[insert details e.g. discussing the possibility of the Recipient and the Discloser entering into a joint venture]"
+   },
+   "uses": [
+    {
+     "start": 921,
+     "end": 928,
+     "quote": "Purpose"
+    },
+    {
+     "start": 1027,
+     "end": 1034,
+     "quote": "Purpose"
+    },
+    {
+     "start": 1302,
+     "end": 1309,
+     "quote": "Purpose"
+    },
+    {
+     "start": 2596,
+     "end": 2603,
+     "quote": "Purpose"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 1016,
+    "end": 1034,
+    "quote": "except the Purpose"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 1036,
+    "end": 1098,
+    "quote": "without first obtaining the written agreement of the Discloser"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 1216,
+    "end": 1455,
+    "quote": "except to its employees [and professional advisers] who need to know the same for the Purpose, who know they owe a duty of confidence to the Discloser and who are bound by obligations equivalent to those in clause 2 above and this clause 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 1656,
+    "end": 1976,
+    "quote": "do not apply to:\n\na) any information which is or in future comes into the public domain (unless as a result of the breach of this Agreement); or\n\nb) any information which is already known to the Recipient and which was not subject to any obligation of confidence before it was disclosed to the Recipient by the Discloser"
+   },
+   "note": "Covers items a) and b).",
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2165,
+    "end": 2194,
+    "quote": "on request from the Discloser"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 57,
+    "end": 63,
+    "quote": "201[ ]"
+   },
+   "note": "Incomplete year in the template.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 2689,
+    "end": 2710,
+    "quote": "[insert number] years"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2720,
+    "end": 2742,
+    "quote": "date of this Agreement"
+   },
+   "at": {
+    "start": 2685,
+    "end": 2742,
+    "quote": "for [insert number] years from the date of this Agreement"
+   },
+   "note": "Optional wording; the alternative is 'indefinitely'.",
+   "found_by": "a"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": {
+    "start": 949,
+    "end": 966,
+    "quote": "undertakes not to"
+   },
+   "action": {
+    "start": 967,
+    "end": 1015,
+    "quote": "use the Confidential Information for any purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1118,
+    "end": 1131,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 1132,
+    "end": 1172,
+    "quote": "keep the Confidential Information secure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1177,
+    "end": 1183,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 1184,
+    "end": 1214,
+    "quote": "disclose it to any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The 'not to' depends on 'undertakes' earlier in the sentence.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 1982,
+    "end": 2020,
+    "quote": "Nothing in this Agreement will prevent"
+   },
+   "action": {
+    "start": 2040,
+    "end": 2139,
+    "quote": "making any disclosure of the Confidential Information required by law or by any competent authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Read as a permission; it also cuts back the ban in clause 3.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2159,
+    "end": 2163,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2196,
+    "end": 2274,
+    "quote": "return all copies and records of the Confidential Information to the Discloser"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2279,
+    "end": 2287,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 2288,
+    "end": 2348,
+    "quote": "retain any copies or records of the Confidential Information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 2534,
+    "end": 2546,
+    "quote": "the right to"
+   },
+   "action": {
+    "start": 2547,
+    "end": 2603,
+    "quote": "copy the Confidential Information solely for the Purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 1423,
+    "end": 1431,
+    "quote": "clause 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 1442,
+    "end": 1455,
+    "quote": "this clause 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": {
+    "start": 1481,
+    "end": 1496,
+    "quote": "clauses 2 and 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": {
+    "start": 2629,
+    "end": 2644,
+    "quote": "clauses 2 and 3"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

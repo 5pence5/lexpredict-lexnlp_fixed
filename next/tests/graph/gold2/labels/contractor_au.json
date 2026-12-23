@@ -1,0 +1,1231 @@
+{
+ "contract": "contractor_au",
+ "title": "Your Contract With Us",
+ "date": "2026-01-12",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "What this contract covers",
+   "parent": null,
+   "starts": "1. What this contract covers",
+   "ends": "planning call each Monday."
+  },
+  {
+   "id": "c-1.1",
+   "label": "1.1",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.1 You'll design",
+   "ends": "contract (the \"project\")."
+  },
+  {
+   "id": "c-1.2",
+   "label": "1.2",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.2 You're an ",
+   "ends": "for holidays or sick days."
+  },
+  {
+   "id": "c-1.3",
+   "label": "1.3",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.3 You can choose",
+   "ends": "planning call each Monday."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "What we expect from you",
+   "parent": null,
+   "starts": "2. What we expect from you",
+   "ends": "400 off your next payment."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.1 You must:\n",
+   "ends": "long as the project runs."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.2 If you don",
+   "ends": "payment until we get it."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.3 If you tell",
+   "ends": "extra time because of it."
+  },
+  {
+   "id": "c-2.4",
+   "label": "2.4",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.4 You must not",
+   "ends": "agreed in writing first."
+  },
+  {
+   "id": "c-2.5",
+   "label": "2.5",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.5 The dates ",
+   "ends": "400 off your next payment."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "Getting paid",
+   "parent": null,
+   "starts": "3. Getting paid",
+   "ends": "within 60 days of the trip."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 We'll pay ",
+   "ends": "you work on the project."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 Send us an",
+   "ends": "at the end of each month."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.3 We'll pay ",
+   "ends": "within 14 days of getting it."
+  },
+  {
+   "id": "c-3.4",
+   "label": "3.4",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.4 If we pay ",
+   "ends": "add interest at 8% a year."
+  },
+  {
+   "id": "c-3.5",
+   "label": "3.5",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.5 If we're more",
+   "ends": " until you've been paid."
+  },
+  {
+   "id": "c-3.6",
+   "label": "3.6",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.6 We'll also",
+   "ends": "within 60 days of the trip."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "Our side of the deal",
+   "parent": null,
+   "starts": "4. Our side of the deal",
+   "ends": "'re at any of our sites."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 We'll lend",
+   "ends": "laptop before you start work."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 We'll answer",
+   "ends": "the same number of days."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.3 We'll tell",
+   "ends": "draft counts as approved."
+  },
+  {
+   "id": "c-4.4",
+   "label": "4.4",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.4 We'll keep",
+   "ends": "'re at any of our sites."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "Getting it right",
+   "parent": null,
+   "starts": "5. Getting it right",
+   "ends": "cost off what we owe you."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 You promise",
+   "ends": "be done with proper care."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 If a report",
+   "ends": " days of us telling you."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.3 If it still",
+   "ends": "cost off what we owe you."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "Who owns the work",
+   "parent": null,
+   "starts": "6. Who owns the work",
+   "ends": "seven days of being asked."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 Everything",
+   "ends": "the moment we pay for it."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 You may show",
+   "ends": "we've marked as private."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 You must sign",
+   "ends": "seven days of being asked."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "Keeping things private",
+   "parent": null,
+   "starts": "7. Keeping things private",
+   "ends": "to a claim by our client."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.1 You must keep",
+   "ends": "four years after it ends."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.2 You must not",
+   "ends": " onto a personal device."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.3 If any of ",
+   "ends": "24 hours of finding out."
+  },
+  {
+   "id": "c-7.4",
+   "label": "7.4",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.4 Break any ",
+   "ends": "this contract on the spot."
+  },
+  {
+   "id": "c-7.5",
+   "label": "7.5",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.5 You must also",
+   "ends": "to a claim by our client."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "Limits",
+   "parent": null,
+   "starts": "8. Limits\n8.1 ",
+   "ends": "profits the other has lost."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 Neither side",
+   "ends": "total under this contract."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 That limit",
+   "ends": "section 7.5, or to fraud."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 Neither side",
+   "ends": "profits the other has lost."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "Ending things",
+   "parent": null,
+   "starts": "9. Ending things",
+   "ends": "apply to that payment too."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.1 Either side",
+   "ends": "30 days' written notice."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.2 If one side",
+   "ends": "can end it straight away."
+  },
+  {
+   "id": "c-9.3",
+   "label": "9.3",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.3 When this ",
+   "ends": "all of our client's data."
+  },
+  {
+   "id": "c-9.4",
+   "label": "9.4",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.4 If the laptop",
+   "ends": "for each day until it is."
+  },
+  {
+   "id": "c-9.5",
+   "label": "9.5",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.5 We'll still",
+   "ends": "apply to that payment too."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "Odds and ends",
+   "parent": null,
+   "starts": "10. Odds and ends",
+   "ends": "you signed is part of it."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.1 Notices have",
+   "ends": "have to be sent by email."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.2 We can change",
+   "ends": "more than five days' work."
+  },
+  {
+   "id": "c-10.3",
+   "label": "10.3",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.3 You can't",
+   "ends": "contract to anyone else."
+  },
+  {
+   "id": "c-10.4",
+   "label": "10.4",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.4 The law of",
+   "ends": ", the rest still counts."
+  },
+  {
+   "id": "c-10.5",
+   "label": "10.5",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.5 This contract",
+   "ends": "you signed is part of it."
+  },
+  {
+   "id": "c-Work-plan",
+   "label": "Work plan",
+   "heading": "Work plan",
+   "parent": null,
+   "starts": "Work plan\n1. Draft",
+   "ends": "summary for the park's board."
+  },
+  {
+   "id": "c-Work-plan.1",
+   "label": "Work plan.1",
+   "heading": "Draft questionnaire",
+   "parent": "c-Work-plan",
+   "starts": "1. Draft questionnaire",
+   "ends": " us by 13 February 2026."
+  },
+  {
+   "id": "c-Work-plan.2",
+   "label": "Work plan.2",
+   "heading": "Fieldwork",
+   "parent": "c-Work-plan",
+   "starts": "2. Fieldwork. ",
+   "ends": "and the school holidays."
+  },
+  {
+   "id": "c-Work-plan.3",
+   "label": "Work plan.3",
+   "heading": "Final report",
+   "parent": "c-Work-plan",
+   "starts": "3. Final report",
+   "ends": "summary for the park's board."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Quokka Ridge Analytics Pty Ltd",
+   "aliases": ["we", "us", "our"],
+   "forms": ["Quokka Ridge Analytics Pty Ltd", "we", "us", "our", "We", "Us", "Our"],
+   "count": 55,
+   "at": {"clause": null, "quote": "Quokka Ridge Analytics Pty Ltd (\"we\", \"us\" or \"our\")"}
+  },
+  {
+   "id": "p2",
+   "name": "Marguerite Oyelaran",
+   "aliases": ["you", "your"],
+   "forms": ["Marguerite Oyelaran", "you", "your", "You", "Your"],
+   "count": 58,
+   "at": {"clause": null, "quote": "Marguerite Oyelaran (\"you\" or \"your\")"}
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "we",
+   "forms": ["we", "us", "our", "We", "Us", "Our"],
+   "count": 51,
+   "at": {"clause": null, "quote": "Quokka Ridge Analytics Pty Ltd (\"we\", \"us\" or \"our\")"}
+  },
+  {
+   "id": "t2",
+   "term": "you",
+   "forms": ["you", "your", "You", "Your"],
+   "count": 55,
+   "at": {"clause": null, "quote": "Marguerite Oyelaran (\"you\" or \"your\")"}
+  },
+  {
+   "id": "t3",
+   "term": "start date",
+   "forms": ["start date"],
+   "count": 1,
+   "at": {"clause": null, "quote": "It starts on 12 January 2026 (the \"start date\")"}
+  },
+  {
+   "id": "t4",
+   "term": "project",
+   "forms": ["project"],
+   "count": 5,
+   "at": {
+    "clause": "1.1",
+    "quote": "the visitor survey described in the work plan at the back of this contract (the \"project\")"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["Work plan"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "work plan"}
+  },
+  {
+   "id": "r2",
+   "targets": ["Work plan"],
+   "relation": "refers_to",
+   "at": {"clause": "2.1", "quote": "work plan"}
+  },
+  {
+   "id": "r3",
+   "targets": ["Work plan"],
+   "relation": "refers_to",
+   "at": {"clause": "2.5", "quote": "work plan"}
+  },
+  {
+   "id": "r4",
+   "targets": ["Work plan"],
+   "relation": "refers_to",
+   "at": {"clause": "4.2", "quote": "work plan"}
+  },
+  {
+   "id": "r5",
+   "targets": ["7"],
+   "relation": "breach_of",
+   "at": {"clause": "7.4", "quote": "this section 7"}
+  },
+  {
+   "id": "r6",
+   "targets": ["7"],
+   "relation": "breach_of",
+   "at": {"clause": "7.5", "quote": "this section 7"}
+  },
+  {
+   "id": "r7",
+   "targets": ["7.5"],
+   "relation": "refers_to",
+   "at": {"clause": "8.2", "quote": "section 7.5"}
+  },
+  {
+   "id": "r8",
+   "targets": ["3.3", "3.4"],
+   "relation": "refers_to",
+   "at": {"clause": "9.5", "quote": "Sections 3.3 and 3.4"}
+  },
+  {
+   "id": "r9",
+   "targets": ["Work plan"],
+   "relation": "refers_to",
+   "at": {"clause": "10.2", "quote": "work plan"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-1.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "1.1",
+    "quote": "You'll design and run the visitor survey described in the work plan at the back of this contract (the \"project\")."
+   },
+   "bearer": {"clause": "1.1", "quote": "You"},
+   "action": {"clause": "1.1", "quote": "design and run the visitor survey"}
+  },
+  {
+   "id": "n-1.2-1",
+   "kind": "exemption",
+   "at": {"clause": "1.2", "quote": "we don't have to pay you for holidays or sick days"},
+   "bearer": {"clause": "1.2", "quote": "we"},
+   "action": {"clause": "1.2", "quote": "pay you for holidays or sick days"},
+   "counterparties": [{"clause": "1.2", "quote": "you"}]
+  },
+  {
+   "id": "n-1.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "1.3",
+    "quote": "You can choose your own hours, as long as you join our planning call each Monday."
+   },
+   "bearer": {"clause": "1.3", "quote": "You"},
+   "action": {"clause": "1.3", "quote": "choose your own hours"},
+   "conditions": [{"clause": "1.3", "quote": "as long as you join our planning call each Monday"}]
+  },
+  {
+   "id": "n-2.1-1",
+   "kind": "obligation",
+   "at": {"clause": "2.1", "quote": "follow the work plan and any reasonable instruction we give you"},
+   "bearer": {"clause": "2.1", "quote": "You"},
+   "action": {"clause": "2.1", "quote": "follow the work plan and any reasonable instruction we give you"}
+  },
+  {
+   "id": "n-2.1-2",
+   "kind": "obligation",
+   "at": {"clause": "2.1", "quote": "send us a progress note by 5 pm each Friday"},
+   "bearer": {"clause": "2.1", "quote": "You"},
+   "action": {"clause": "2.1", "quote": "send us a progress note"},
+   "counterparties": [{"clause": "2.1", "quote": "us", "in": "us a"}],
+   "timing": [{"clause": "2.1", "quote": "by 5 pm each Friday"}]
+  },
+  {
+   "id": "n-2.1-3",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "tell us within two business days if anything is likely to delay the project"
+   },
+   "bearer": {"clause": "2.1", "quote": "You"},
+   "action": {"clause": "2.1", "quote": "tell us"},
+   "counterparties": [{"clause": "2.1", "quote": "us", "in": "us within"}],
+   "conditions": [{"clause": "2.1", "quote": "if anything is likely to delay the project"}],
+   "timing": [{"clause": "2.1", "quote": "within two business days"}]
+  },
+  {
+   "id": "n-2.1-4",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "keep professional indemnity insurance of at least A$2,000,000 for as long as the project runs"
+   },
+   "bearer": {"clause": "2.1", "quote": "You"},
+   "action": {"clause": "2.1", "quote": "keep professional indemnity insurance of at least A$2,000,000"},
+   "timing": [{"clause": "2.1", "quote": "for as long as the project runs"}]
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "2.2",
+    "quote": "If you don't send a progress note on time, we can hold back your next payment until we get it."
+   },
+   "bearer": {"clause": "2.2", "quote": "we", "in": "we can"},
+   "action": {"clause": "2.2", "quote": "hold back your next payment"},
+   "conditions": [{"clause": "2.2", "quote": "If you don't send a progress note on time"}],
+   "timing": [{"clause": "2.2", "quote": "until we get it"}]
+  },
+  {
+   "id": "n-2.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.3",
+    "quote": "If you tell us about a delay late, you won't be entitled to any extra time because of it."
+   },
+   "bearer": {"clause": "2.3", "quote": "you", "in": "you won"},
+   "action": {"clause": "2.3", "quote": "entitled to any extra time because of it"},
+   "conditions": [{"clause": "2.3", "quote": "If you tell us about a delay late"}]
+  },
+  {
+   "id": "n-2.4-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.4",
+    "quote": "You must not hand any of the work to someone else unless we've agreed in writing first."
+   },
+   "bearer": {"clause": "2.4", "quote": "You"},
+   "action": {"clause": "2.4", "quote": "hand any of the work to someone else"},
+   "exceptions": [{"clause": "2.4", "quote": "unless we've agreed in writing first"}]
+  },
+  {
+   "id": "n-2.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "2.5",
+    "quote": "For each one you miss by more than a week, we may take A$400 off your next payment."
+   },
+   "bearer": {"clause": "2.5", "quote": "we", "in": "we may"},
+   "action": {"clause": "2.5", "quote": "take A$400 off your next payment"},
+   "conditions": [{"clause": "2.5", "quote": "For each one you miss by more than a week"}]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {"clause": "3.1", "quote": "We'll pay you A$980 for each day you work on the project."},
+   "bearer": {"clause": "3.1", "quote": "We"},
+   "action": {"clause": "3.1", "quote": "pay you A$980 for each day you work on the project"},
+   "counterparties": [{"clause": "3.1", "quote": "you", "in": "you A"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {"clause": "3.2", "quote": "Send us an invoice at the end of each month."},
+   "action": {"clause": "3.2", "quote": "Send us an invoice"},
+   "counterparties": [{"clause": "3.2", "quote": "us"}],
+   "timing": [{"clause": "3.2", "quote": "at the end of each month"}]
+  },
+  {
+   "id": "n-3.3-1",
+   "kind": "obligation",
+   "at": {"clause": "3.3", "quote": "We'll pay it within 14 days of getting it."},
+   "bearer": {"clause": "3.3", "quote": "We"},
+   "action": {"clause": "3.3", "quote": "pay it"},
+   "timing": [{"clause": "3.3", "quote": "within 14 days of getting it"}]
+  },
+  {
+   "id": "n-3.4-1",
+   "kind": "obligation",
+   "at": {"clause": "3.4", "quote": "If we pay late, we'll add interest at 8% a year."},
+   "bearer": {"clause": "3.4", "quote": "we", "in": "we'"},
+   "action": {"clause": "3.4", "quote": "add interest at 8% a year"},
+   "conditions": [{"clause": "3.4", "quote": "If we pay late"}]
+  },
+  {
+   "id": "n-3.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "3.5",
+    "quote": "If we're more than 30 days late, you can stop work until you've been paid."
+   },
+   "bearer": {"clause": "3.5", "quote": "you", "in": "you can"},
+   "action": {"clause": "3.5", "quote": "stop work"},
+   "conditions": [{"clause": "3.5", "quote": "If we're more than 30 days late"}],
+   "timing": [{"clause": "3.5", "quote": "until you've been paid"}]
+  },
+  {
+   "id": "n-3.6-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.6",
+    "quote": "We'll also refund travel costs that we approved beforehand, but only if you send us the receipts within 60 days of the trip."
+   },
+   "bearer": {"clause": "3.6", "quote": "We"},
+   "action": {"clause": "3.6", "quote": "refund travel costs that we approved beforehand"},
+   "conditions": [{"clause": "3.6", "quote": "but only if you send us the receipts within 60 days of the trip"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {"clause": "4.1", "quote": "We'll lend you a laptop before you start work."},
+   "bearer": {"clause": "4.1", "quote": "We"},
+   "action": {"clause": "4.1", "quote": "lend you a laptop"},
+   "counterparties": [{"clause": "4.1", "quote": "you", "in": "you a"}],
+   "timing": [{"clause": "4.1", "quote": "before you start work"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "We'll answer any question you send us about the work plan within three business days."
+   },
+   "bearer": {"clause": "4.2", "quote": "We"},
+   "action": {"clause": "4.2", "quote": "answer any question you send us about the work plan"},
+   "timing": [{"clause": "4.2", "quote": "within three business days"}]
+  },
+  {
+   "id": "n-4.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "If we don't, the date for whatever you asked about moves back by the same number of days."
+   },
+   "action": {
+    "clause": "4.2",
+    "quote": "the date for whatever you asked about moves back by the same number of days"
+   },
+   "conditions": [{"clause": "4.2", "quote": "If we don't"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.3",
+    "quote": "We'll tell you what we think of each draft report within ten business days."
+   },
+   "bearer": {"clause": "4.3", "quote": "We"},
+   "action": {"clause": "4.3", "quote": "tell you what we think of each draft report"},
+   "counterparties": [{"clause": "4.3", "quote": "you", "in": "you what"}],
+   "timing": [{"clause": "4.3", "quote": "within ten business days"}]
+  },
+  {
+   "id": "n-4.3-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.3",
+    "quote": "If you haven't heard from us by then, the draft counts as approved."
+   },
+   "action": {"clause": "4.3", "quote": "the draft counts as approved"},
+   "conditions": [{"clause": "4.3", "quote": "If you haven't heard from us by then"}]
+  },
+  {
+   "id": "n-4.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.4",
+    "quote": "We'll keep you covered by our public liability policy while you're at any of our sites."
+   },
+   "bearer": {"clause": "4.4", "quote": "We"},
+   "action": {"clause": "4.4", "quote": "keep you covered by our public liability policy"},
+   "counterparties": [{"clause": "4.4", "quote": "you", "in": "you covered"}],
+   "timing": [{"clause": "4.4", "quote": "while you're at any of our sites"}]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "You promise that your work will be your own and will be done with proper care."
+   },
+   "bearer": {"clause": "5.1", "quote": "You"},
+   "action": {
+    "clause": "5.1",
+    "quote": "promise that your work will be your own and will be done with proper care"
+   }
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "If a report isn't up to that standard, you'll redo it for free within 15 business days of us telling you."
+   },
+   "bearer": {"clause": "5.2", "quote": "you", "in": "you'"},
+   "action": {"clause": "5.2", "quote": "redo it for free"},
+   "conditions": [{"clause": "5.2", "quote": "If a report isn't up to that standard"}],
+   "timing": [{"clause": "5.2", "quote": "within 15 business days of us telling you"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.3",
+    "quote": "If it still isn't right after that, we can pay somebody else to fix it and take the cost off what we owe you."
+   },
+   "bearer": {"clause": "5.3", "quote": "we", "in": "we can"},
+   "action": {"clause": "5.3", "quote": "pay somebody else to fix it and take the cost off what we owe you"},
+   "conditions": [{"clause": "5.3", "quote": "If it still isn't right after that"}]
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6.2",
+    "quote": "You may show finished reports to other clients, except for any part we've marked as private."
+   },
+   "bearer": {"clause": "6.2", "quote": "You"},
+   "action": {"clause": "6.2", "quote": "show finished reports to other clients"},
+   "exceptions": [{"clause": "6.2", "quote": "except for any part we've marked as private"}]
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.3",
+    "quote": "You must sign any document we need to prove our ownership within seven days of being asked."
+   },
+   "bearer": {"clause": "6.3", "quote": "You"},
+   "action": {"clause": "6.3", "quote": "sign any document we need to prove our ownership"},
+   "timing": [{"clause": "6.3", "quote": "within seven days of being asked"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "You must keep our client's data secret, both during the project and for four years after it ends."
+   },
+   "bearer": {"clause": "7.1", "quote": "You"},
+   "action": {"clause": "7.1", "quote": "keep our client's data secret"},
+   "timing": [{"clause": "7.1", "quote": "both during the project and for four years after it ends"}]
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "prohibition",
+   "at": {"clause": "7.2", "quote": "You must not copy that data onto a personal device."},
+   "bearer": {"clause": "7.2", "quote": "You"},
+   "action": {"clause": "7.2", "quote": "copy that data onto a personal device"}
+  },
+  {
+   "id": "n-7.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.3",
+    "quote": "If any of it is lost or stolen, you need to call us within 24 hours of finding out."
+   },
+   "bearer": {"clause": "7.3", "quote": "you"},
+   "action": {"clause": "7.3", "quote": "call us"},
+   "counterparties": [{"clause": "7.3", "quote": "us"}],
+   "conditions": [{"clause": "7.3", "quote": "If any of it is lost or stolen"}],
+   "timing": [{"clause": "7.3", "quote": "within 24 hours of finding out"}]
+  },
+  {
+   "id": "n-7.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "7.4",
+    "quote": "Break any of the rules in this section 7 and we can end this contract on the spot."
+   },
+   "bearer": {"clause": "7.4", "quote": "we"},
+   "action": {"clause": "7.4", "quote": "end this contract on the spot"},
+   "conditions": [{"clause": "7.4", "quote": "Break any of the rules in this section 7"}]
+  },
+  {
+   "id": "n-7.5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.5",
+    "quote": "You must also cover what it costs us if a breach of this section 7 leads to a claim by our client."
+   },
+   "bearer": {"clause": "7.5", "quote": "You"},
+   "action": {"clause": "7.5", "quote": "cover what it costs us"},
+   "counterparties": [{"clause": "7.5", "quote": "us", "in": "us if"}],
+   "conditions": [{"clause": "7.5", "quote": "if a breach of this section 7 leads to a claim by our client"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.1",
+    "quote": "Neither side has to pay the other more than A$250,000 in total under this contract."
+   },
+   "bearer": {"clause": "8.1", "quote": "Neither side"},
+   "action": {"clause": "8.1", "quote": "pay the other more than A$250,000 in total under this contract"}
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "exemption",
+   "at": {"clause": "8.3", "quote": "Neither side is responsible for profits the other has lost."},
+   "bearer": {"clause": "8.3", "quote": "Neither side"},
+   "action": {"clause": "8.3", "quote": "responsible for profits the other has lost"}
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.1",
+    "quote": "Either side can end this contract early by giving the other 30 days' written notice."
+   },
+   "bearer": {"clause": "9.1", "quote": "Either side"},
+   "action": {
+    "clause": "9.1",
+    "quote": "end this contract early by giving the other 30 days' written notice"
+   },
+   "timing": [{"clause": "9.1", "quote": "30 days' written notice"}]
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.2",
+    "quote": "If one side seriously breaks this contract and doesn't fix the problem within ten business days of being told about it, the other side can end it straight away."
+   },
+   "bearer": {"clause": "9.2", "quote": "the other side"},
+   "action": {"clause": "9.2", "quote": "end it straight away"},
+   "conditions": [
+    {
+     "clause": "9.2",
+     "quote": "If one side seriously breaks this contract and doesn't fix the problem within ten business days of being told about it"
+    }
+   ]
+  },
+  {
+   "id": "n-9.3-1",
+   "kind": "obligation",
+   "at": {"clause": "9.3", "quote": "give back the laptop within five business days"},
+   "bearer": {"clause": "9.3", "quote": "you"},
+   "action": {"clause": "9.3", "quote": "give back the laptop"},
+   "conditions": [{"clause": "9.3", "quote": "When this contract ends"}],
+   "timing": [{"clause": "9.3", "quote": "within five business days"}]
+  },
+  {
+   "id": "n-9.3-2",
+   "kind": "obligation",
+   "at": {"clause": "9.3", "quote": "delete all of our client's data"},
+   "bearer": {"clause": "9.3", "quote": "you"},
+   "action": {"clause": "9.3", "quote": "delete all of our client's data"},
+   "conditions": [{"clause": "9.3", "quote": "When this contract ends"}]
+  },
+  {
+   "id": "n-9.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.4",
+    "quote": "If the laptop isn't back in time, we can charge you A$65 for each day until it is."
+   },
+   "bearer": {"clause": "9.4", "quote": "we"},
+   "action": {"clause": "9.4", "quote": "charge you A$65 for each day until it is"},
+   "counterparties": [{"clause": "9.4", "quote": "you"}],
+   "conditions": [{"clause": "9.4", "quote": "If the laptop isn't back in time"}]
+  },
+  {
+   "id": "n-9.5-1",
+   "kind": "obligation",
+   "at": {"clause": "9.5", "quote": "We'll still pay you for every day you worked before the end."},
+   "bearer": {"clause": "9.5", "quote": "We"},
+   "action": {"clause": "9.5", "quote": "pay you for every day you worked before the end"},
+   "counterparties": [{"clause": "9.5", "quote": "you", "in": "you for"}]
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "obligation",
+   "at": {"clause": "10.1", "quote": "Notices have to be sent by email."},
+   "action": {"clause": "10.1", "quote": "sent by email"}
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "permission",
+   "at": {"clause": "10.2", "quote": "We can change the work plan by writing to you."},
+   "bearer": {"clause": "10.2", "quote": "We"},
+   "action": {"clause": "10.2", "quote": "change the work plan by writing to you"}
+  },
+  {
+   "id": "n-10.2-2",
+   "kind": "permission",
+   "at": {"clause": "10.2", "quote": "You can say no to a change that adds more than five days' work."},
+   "bearer": {"clause": "10.2", "quote": "You"},
+   "action": {"clause": "10.2", "quote": "say no to a change that adds more than five days' work"}
+  },
+  {
+   "id": "n-10.3-1",
+   "kind": "prohibition",
+   "at": {"clause": "10.3", "quote": "You can't transfer this contract to anyone else."},
+   "bearer": {"clause": "10.3", "quote": "You"},
+   "action": {"clause": "10.3", "quote": "transfer this contract to anyone else"}
+  },
+  {
+   "id": "n-Work-plan.1-1",
+   "kind": "obligation",
+   "at": {"clause": "Work plan.1", "quote": "You'll send it to us by 13 February 2026."},
+   "bearer": {"clause": "Work plan.1", "quote": "You"},
+   "action": {"clause": "Work plan.1", "quote": "send it to us"},
+   "counterparties": [{"clause": "Work plan.1", "quote": "us"}],
+   "timing": [{"clause": "Work plan.1", "quote": "by 13 February 2026"}]
+  },
+  {
+   "id": "n-Work-plan.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "Work plan.2",
+    "quote": "You'll interview 600 visitors at the wildlife park over the March long weekend and the school holidays."
+   },
+   "bearer": {"clause": "Work plan.2", "quote": "You"},
+   "action": {"clause": "Work plan.2", "quote": "interview 600 visitors at the wildlife park"},
+   "timing": [{"clause": "Work plan.2", "quote": "over the March long weekend and the school holidays"}]
+  },
+  {
+   "id": "n-Work-plan.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "Work plan.3",
+    "quote": "You'll deliver it by 29 May 2026, with the cleaned data and a two-page summary for the park's board."
+   },
+   "bearer": {"clause": "Work plan.3", "quote": "You"},
+   "action": {"clause": "Work plan.3", "quote": "deliver it"},
+   "timing": [{"clause": "Work plan.3", "quote": "by 29 May 2026"}]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-intro-1",
+   "relation": "on",
+   "date": "2026-01-12",
+   "at": {"clause": null, "quote": "12 January 2026"}
+  },
+  {
+   "id": "d-2.1-1",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "business_day",
+   "at": {"clause": "2.1", "quote": "within two business days"}
+  },
+  {
+   "id": "d-2.5-1",
+   "relation": "after",
+   "value": 1.0,
+   "unit": "week",
+   "at": {"clause": "2.5", "quote": "more than a week"}
+  },
+  {
+   "id": "d-3.3-1",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "3.3", "quote": "within 14 days of getting it"},
+   "trigger": {"clause": "3.3", "quote": "getting it"}
+  },
+  {
+   "id": "d-3.5-1",
+   "relation": "after",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "3.5", "quote": "more than 30 days late"}
+  },
+  {
+   "id": "d-3.6-1",
+   "relation": "within",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "3.6", "quote": "within 60 days of the trip"},
+   "trigger": {"clause": "3.6", "quote": "the trip"}
+  },
+  {
+   "id": "d-4.1-1",
+   "relation": "before",
+   "at": {"clause": "4.1", "quote": "before you start work"},
+   "trigger": {"clause": "4.1", "quote": "you start work"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "business_day",
+   "at": {"clause": "4.2", "quote": "within three business days"}
+  },
+  {
+   "id": "d-4.3-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "4.3", "quote": "within ten business days"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "business_day",
+   "at": {"clause": "5.2", "quote": "within 15 business days of us telling you"},
+   "trigger": {"clause": "5.2", "quote": "us telling you"}
+  },
+  {
+   "id": "d-6.3-1",
+   "relation": "within",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "6.3", "quote": "within seven days of being asked"},
+   "trigger": {"clause": "6.3", "quote": "being asked"}
+  },
+  {
+   "id": "d-7.1-1",
+   "relation": "during",
+   "value": 4.0,
+   "unit": "year",
+   "at": {"clause": "7.1", "quote": "for four years after it ends"},
+   "trigger": {"clause": "7.1", "quote": "it ends"}
+  },
+  {
+   "id": "d-7.3-1",
+   "relation": "within",
+   "value": 24.0,
+   "unit": "hour",
+   "at": {"clause": "7.3", "quote": "within 24 hours of finding out"},
+   "trigger": {"clause": "7.3", "quote": "finding out"}
+  },
+  {
+   "id": "d-9.1-1",
+   "relation": "at_least_before",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "9.1", "quote": "30 days' written notice"}
+  },
+  {
+   "id": "d-9.2-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "9.2", "quote": "within ten business days of being told about it"},
+   "trigger": {"clause": "9.2", "quote": "being told about it"}
+  },
+  {
+   "id": "d-9.3-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "9.3", "quote": "within five business days"}
+  },
+  {
+   "id": "d-Work-plan.1-1",
+   "relation": "by",
+   "date": "2026-02-13",
+   "at": {"clause": "Work plan.1", "quote": "by 13 February 2026"}
+  },
+  {
+   "id": "d-Work-plan.3-1",
+   "relation": "by",
+   "date": "2026-05-29",
+   "at": {"clause": "Work plan.3", "quote": "by 29 May 2026"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-2.1-1",
+   "kind": "floor",
+   "value": "2000000",
+   "currency": "AUD",
+   "at": {"clause": "2.1", "quote": "at least A$2,000,000"}
+  },
+  {
+   "id": "a-2.5-1",
+   "kind": "fixed",
+   "value": "400",
+   "currency": "AUD",
+   "at": {"clause": "2.5", "quote": "A$400"}
+  },
+  {
+   "id": "a-3.1-1",
+   "kind": "fixed",
+   "value": "980",
+   "currency": "AUD",
+   "per": "day",
+   "at": {"clause": "3.1", "quote": "A$980 for each day"}
+  },
+  {
+   "id": "a-3.4-1",
+   "kind": "rate",
+   "value": "8",
+   "per": "year",
+   "at": {"clause": "3.4", "quote": "8% a year"}
+  },
+  {
+   "id": "a-8.1-1",
+   "kind": "cap",
+   "value": "250000",
+   "currency": "AUD",
+   "at": {"clause": "8.1", "quote": "A$250,000"}
+  },
+  {
+   "id": "a-9.4-1",
+   "kind": "rate",
+   "value": "65",
+   "currency": "AUD",
+   "per": "day",
+   "at": {"clause": "9.4", "quote": "A$65 for each day"}
+  }
+ ]
+}
