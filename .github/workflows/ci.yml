@@ -507,7 +507,9 @@ jobs:
         run: |
           uv venv .venv-smoke --python "${PYTHON_VERSION}"
           uv pip install --python .venv-smoke/bin/python dist/*.whl
-          .venv-smoke/bin/python - <<'PY'
-          import lexnlp
-          print(getattr(lexnlp, "__version__", "unknown"))
-          PY
+
+      # Outside the repository, so that the wheel is tested and not the checkout.
+      - name: Extract real text with the installed wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          "${GITHUB_WORKSPACE}/.venv-smoke/bin/python" -P "${GITHUB_WORKSPACE}/ci/smoke_test_wheel.py"
