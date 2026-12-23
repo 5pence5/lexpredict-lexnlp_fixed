@@ -477,6 +477,7 @@ def test_labels_and_dates() -> None:
     assert dates_in("on 1 June 2019 and July 4, 2020") == {"2019-06-01", "2020-07-04"}
 
 
+# skip-audit: issue=https://github.com/5pence5/lexpredict-lexnlp_fixed/pull/38 expires=2027-06-30
 @pytest.mark.skipif(
     not (Path(__file__).parent / "gold_amendments" / "labels.json").exists(),
     reason="the real amendments name people, so they are not published: run restore.py first",
