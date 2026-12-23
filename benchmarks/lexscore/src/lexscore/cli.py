@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from . import __version__
+from .counts import read
 from .datasets import TASKS, Task, label_tasks
 from .runner import ToolError, adapter_names, run
 from .scoring import (
@@ -268,6 +269,42 @@ def command_compare(arguments: argparse.Namespace) -> int:
     return 1 if worse else 0
 
 
+def command_counts(arguments: argparse.Namespace) -> int:
+    """Print scores from a counts file. With a second file, fails if a part clearly dropped."""
+    parts, ai_labels = read(arguments.after)
+    old = read(arguments.before)[0] if arguments.before else {}
+    print("Agreement with AI labels." if ai_labels else "Score.", "F1 with its 95% range.\n")
+    print("| Part | Labelled | Precision | Recall | F1 | 95% range | Change |")
+    print("|" + " --- |" * 7)
+    worse = 0
+    for part, documents in parts.items():
+        names = sorted(documents)
+        groups = [documents[name][0] for name in names]
+        rows = by_group(groups, [documents[name][1] for name in names])
+        summary = total(rows)
+        low, high = interval(rows, "exact_f1") or (None, None)
+        change = ""
+        if part in old:
+            before = old[part]
+            if {n: before[n][0] for n in before} != {n: documents[n][0] for n in names}:
+                raise SystemExit(f"{part}: the two files cover different documents")
+            gap = difference(by_group(groups, [before[name][1] for name in names]), rows, "exact_f1")
+            if gap:
+                verdict = "better" if gap[1] > 0 else "worse" if gap[2] < 0 else "no clear change"
+                worse += verdict == "worse"
+                change = f"{100 * gap[0]:+.1f} ({100 * gap[1]:+.1f} to {100 * gap[2]:+.1f}) {verdict}"
+            # Expected when a part is only counted inside the facts that were found.
+            labelled = sum(before[name][1]["gold"] for name in names)
+            if labelled != summary["gold"]:
+                change += f", {labelled} labelled before"
+        precision, recall, f1 = (METRICS[f"exact_{m}"](summary) for m in ("precision", "recall", "f1"))
+        print(
+            f"| {part} | {summary['gold']} | {shown(precision)} | {shown(recall)} | {shown(f1)} "
+            f"| {percent(low)} to {percent(high)} | {change} |"
+        )
+    return 1 if worse else 0
+
+
 def command_misses(arguments: argparse.Namespace) -> None:
     """Show what a tool got wrong. Only for the tuning half."""
     task = tasks_from(arguments).get(arguments.task)
@@ -339,6 +376,11 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("before")
     p.add_argument("after")
     p.set_defaults(run=command_compare)
+
+    p = commands.add_parser("counts", help="show counts from another scorer; fails on a clear drop")
+    p.add_argument("after", type=Path, help="counts file to show")
+    p.add_argument("--before", type=Path, help="counts file to compare it with")
+    p.set_defaults(run=command_counts)
 
     p = commands.add_parser("misses", parents=[shared], help="show mistakes on the tuning half")
     p.add_argument("task")

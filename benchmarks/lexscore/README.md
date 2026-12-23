@@ -100,6 +100,18 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 | `contents`, `signature`, `schedule` | none; the span is the whole region and is scored line by line |
 | `party`, `company`, `court`, `law`, `citation`, `definition` | optional |
 
+## Use your own scorer
+
+Some answers don't fit in one span, such as links between facts or the parts of an obligation. Score those with
+your own code, and write one line per document and part:
+
+```json
+{"document": "a1", "part": "conditions", "labelled": 4, "predicted": 5, "correct": 3, "labelled_by": "ai"}
+```
+
+`lexscore counts new.jsonl --before old.jsonl` then shows each part with its range and says whether it changed.
+Add `group` when several documents are related, such as passages from one contract.
+
 ## Add a tool
 
 Copy a file in `src/lexscore/adapters`, such as `run_nltk.py`, and pass its path to `run`. An adapter returns
