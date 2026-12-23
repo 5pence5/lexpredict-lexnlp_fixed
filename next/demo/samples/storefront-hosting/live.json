@@ -402,5 +402,5 @@
 {"id": "a699fa5c194197f6", "kind": "mention.refers_to", "source_id": "10f6b4105d7104c3", "target_id": "8bc01813ebfe4830", "target_type": "extraction", "confidence": null, "raw_score": null, "evidence": [], "provenance": {"extractor_id": "parties.contract", "extractor_version": "1.0.0", "rule_id": null, "locale": "en", "view": "source"}}
 ],
 "issues": [],
-"run": {"covers": "parties, duties and money", "kinds": ["consequence", "exemption", "mention.party", "mention.reference", "mention.refers_to", "money", "money.based_on", "money.cap", "money.floor", "money.schedule", "money.term", "number.multiple", "obligation", "party", "percent", "percent.term", "permission", "prohibition", "ratio"], "extractors": ["parties.contract 1.0.0", "obligations.rules 1.1.0", "money.en 1.0.0"], "source": "commits fbc99a5 3bad484 0870c16 226ab22", "date": "2026-12-23"}
+"run": {"covers": "parties, duties and money", "kinds": ["consequence", "exemption", "mention.party", "mention.reference", "mention.refers_to", "money", "money.based_on", "money.cap", "money.floor", "money.schedule", "money.term", "number.multiple", "obligation", "party", "percent", "percent.term", "permission", "prohibition", "ratio"], "extractors": ["parties.contract 1.0.0", "obligations.rules 1.1.0", "money.en 1.0.0"], "source": "commits fbc99a5 3bad484 584d9aa b09cfc0", "date": "2026-12-23"}
 }

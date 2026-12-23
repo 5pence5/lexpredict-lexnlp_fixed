@@ -146,6 +146,15 @@
     return { parties, byName, mentions };
   }
 
+  /* "Responsible for claims" and "have control of the site" name a thing, not an act. "Must claims" makes no sense,
+     so those keep the contract's own verb. Empty means the usual must, may or must not. */
+  function verbOf(fact, trigger, action) {
+    const thing = /\b(for|of|from|have|access to)$/i.test(trigger) || /^use of\b/i.test(action);
+    if (!thing || (fact.provenance || {}).rule_id === "have-time") return "";
+    if (!isKind(fact.kind, "prohibition") || /\b(not|no)\b/i.test(trigger)) return trigger;
+    return /^\w+ have$/i.test(trigger) ? "must not have" : "";
+  }
+
   /* A duty in the contract's own words. "All costs shall be borne by HDI" has its subject before the verb
      and the party after it, so joining party, verb and action would read "HDI must borne by HDI". */
   function wording(text, fact) {
@@ -158,7 +167,7 @@
     if (!before) before = clean(text.slice(Math.max(0, trigger.from - 400), trigger.from).split(/[.;:]\s+|\n\s*\n/).pop());
     /* "Acme grants HDI the right to use" lets HDI act, not Acme. Only "be" makes the subject the one acted on. */
     const actorFirst = actor && (actor.to <= trigger.from || !(passive || /^be\b/i.test(action.text)));
-    return { subject: actorFirst ? "" : before.length > 80 ? "…" + before.slice(-79) : before, action: (passive ? "be " : "") + action.text };
+    return { subject: actorFirst ? "" : before.length > 80 ? "…" + before.slice(-79) : before, action: (passive ? "be " : "") + action.text, verb: verbOf(fact, clean(trigger.text), action.text) };
   }
 
   /* The parties on one side of a duty: linked ones first, otherwise words that are exactly a party's name.

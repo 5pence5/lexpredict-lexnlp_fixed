@@ -346,6 +346,7 @@
       /* "Neither party must not" would say the opposite of the contract. */
       const denied = f.wording && /\b(no|neither|none)\b/i.test(f.wording.subject);
       const verb = X.isKind(f.kind, "prohibition") ? [denied ? "may" : "must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : X.isKind(f.kind, "exemption") ? ["need not", "may"] : X.isKind(f.kind, "consequence") ? ["will", ""] : ["may", "may"];
+      if (f.wording && f.wording.verb) verb[0] = denied ? f.wording.verb.replace("must not", "may") : f.wording.verb;
       const names = (f.wording && f.wording.subject) || (both ? "Both" : who.map((p) => p.name).join(", ") || X.clip(X.part(f, "actor"), 50) || "No party named:");
       const a = f.attributes.action || (X.part(f, "action") && X.titleOf(f));
       const when = f.attributes.condition || X.part(f, "condition");

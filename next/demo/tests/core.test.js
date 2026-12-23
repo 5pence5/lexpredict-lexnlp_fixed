@@ -174,7 +174,7 @@ test("an exemption names the party it frees, and a given subject is used", () =>
     fact("exemption", 0, "Nothing here shall oblige FCC to pay", { parts: [at("subject", "Nothing here"), at("trigger", "shall oblige"), at("actor", "FCC"), at("action", "pay")] }),
     fact("obligation", 38, "The fee, if any, shall be paid", { parts: [at("subject", "The fee"), { role: "trigger", start: 55, end: 60 }, at("action", "paid")] }),
     fact("permission", 70, "Acme grants HDI the right to use it", { parts: [at("subject", "Acme"), at("trigger", "grants"), at("actor", "HDI"), at("action", "use it")] })], []));
-  assert.deepEqual(doc.facts.map((f) => f.wording), [{ subject: "", action: "pay" }, { subject: "The fee", action: "be paid" }, { subject: "", action: "use it" }]);
+  assert.deepEqual(doc.facts.map(({ wording: { subject, action } }) => ({ subject, action })), [{ subject: "", action: "pay" }, { subject: "The fee", action: "be paid" }, { subject: "", action: "use it" }]);
 });
 
 test("a passive duty keeps its own subject and verb", () => {
@@ -184,6 +184,16 @@ test("a passive duty keeps its own subject and verb", () => {
     fact("obligation", 0, "All costs shall be borne by HDI", { parts: [at("trigger", "shall"), at("action", "borne by HDI"), at("actor", "HDI")] }),
     fact("obligation", 33, "HDI shall pay", { parts: [at("actor", "HDI", 33), at("trigger", "shall", 33), at("action", "pay", 33)] }),
     fact("obligation", 56, "must be sent", { parts: [at("trigger", "must"), at("action", "sent")] })], []));
-  assert.deepEqual(doc.facts.map((f) => f.wording), [{ subject: "All costs", action: "be borne by HDI" }, { subject: "", action: "pay" }, { subject: "Notices", action: "be sent" }]);
+  assert.deepEqual(doc.facts.map(({ wording: { subject, action } }) => ({ subject, action })), [{ subject: "All costs", action: "be borne by HDI" }, { subject: "", action: "pay" }, { subject: "Notices", action: "be sent" }]);
   assert.equal(X.titleOf(doc.facts[0]), "be borne by HDI");
+});
+
+test("a duty about a thing keeps the contract's own verb", () => {
+  const text = "FCC shall be responsible for claims. HDI shall have any right. FCC shall pay.";
+  const at = (role, words, from = 0) => ({ role, start: text.indexOf(words, from), end: text.indexOf(words, from) + words.length });
+  const doc = X.load(text, wrap([
+    fact("obligation", 0, "FCC shall be responsible for claims", { parts: [at("actor", "FCC"), at("trigger", "shall be responsible for"), at("action", "claims")] }),
+    fact("prohibition", 37, "HDI shall have any right", { parts: [at("actor", "HDI"), at("trigger", "shall have"), at("action", "any right")] }),
+    fact("obligation", 63, "FCC shall pay", { parts: [at("actor", "FCC", 63), at("trigger", "shall", 63), at("action", "pay", 63)] })], []));
+  assert.deepEqual(doc.facts.map((f) => f.wording.verb), ["shall be responsible for", "must not have", ""]);
 });
