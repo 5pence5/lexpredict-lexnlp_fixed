@@ -1,7 +1,7 @@
 # Gold test set: German, French, English with EU citations
 
-179 passages (de 57, fr 65, en 57), labelled by one reader without looking at any extractor code or output.
-`{de,fr,en}.dev.jsonl` and `.test.jsonl`; a document is never in both halves of a language. Run `python check_gold.py` to check offsets, values and splits.
+269 passages (de 87, fr 95, en 87), labelled by AI models without looking at any extractor code or output.
+`{de,fr,en}.dev.jsonl` and `.test.jsonl`; a document is never in both halves of a language. The 90 test passages (30 each) were labelled later for the second measurement; the first test half is now part of the development files.
 The candidate passages were picked for having many numbers, so label density is higher than in average text.
 A second full read was not done by another person, so expect a few mistakes. Fix the file when you find one.
 

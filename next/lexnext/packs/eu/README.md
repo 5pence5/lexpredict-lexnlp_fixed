@@ -144,20 +144,33 @@ Years have four digits. Official identifiers that the citation does not settle b
 
 ## How good it is
 
-First and only run on passages that the rule writers did not see, 2026-12-23. An AI model labelled the passages, in most
-languages without seeing the rules (for Italian and Dutch the same agent wrote both), and no lawyer has checked them.
-Read the figures as agreement with those labels. "Right" means the right law and the right article, paragraph and letter.
+Second measurement, 2026-12-23, on 185 new passages that the rule writers did not see. It was run once, on the finished
+rules. An AI model labelled the passages without seeing the rules, and no lawyer has checked them. Read the figures as
+agreement with those labels. "Right" means the right law and the right article, paragraph and letter.
 
 | References | Labels | Found | Right | Of those reported, real |
 |---|---|---|---|---|
-| German | 94 | 90% | 78% | 98% |
-| French | 66 | 89% | 82% | 97% |
-| Spanish | 81 | 90% | 72% | 95% |
-| Portuguese | 121 | 68% | 55% | 99% |
-| EU law in English | 116 | 83% | 79% | 99% |
-| Italian | 69 | 97% | 93% | 94% |
-| Dutch | 55 | 98% | 76% | 100% |
+| German | 92 | 98% | 85% | 95% |
+| French | 76 | 96% | 86% | 96% |
+| Spanish | 51 | 84% | 71% | 96% |
+| Portuguese | 71 | 89% | 83% (82% as first scored) | 98% |
+| EU law in English | 63 | 100% | 87% | 95% |
+| Dutch | 105 | 89% | 82% (61% as first scored) | 99% |
+| Italian (first measurement) | 69 | 97% | 93% | 94% |
 
-Over the six languages with these readers, dates were right in 196 of 198 cases and money in 91 of 93.
-French company names are weak: 7 of 17 found, 2 with the right name.
-The passages of that run have since moved to the development files, so a later figure needs new passages.
+"As first scored": 24 Dutch and 4 Portuguese labels named the right law by an id the labeller had made up, where the pack
+gives the official one. Those labels now accept both ids (`alt_ids`). Nothing else changed after the run.
+
+| Company names | Labels | Found | Right name | Of those reported, real |
+|---|---|---|---|---|
+| German | 8 | 5 | 4 | 5 of 5 |
+| French | 19 | 15 | 11 | 15 of 16 |
+| Spanish | 25 | 22 | 21 | 22 of 22 |
+| Portuguese | 16 | 13 | 8 | 13 of 13 |
+| Dutch | 7 | 6 | 4 | 6 of 6 |
+
+Dates were right in 146 of 147 cases and money in 37 of 39. Spanish references are the weakest part. In the first
+measurement the same day, on other passages, the right law and article came out for 78% (German), 82% (French), 72%
+(Spanish), 55% (Portuguese), 79% (English) and 76% (Dutch); the two sets differ, so small changes mean little.
+The rules for Italian and its labels came from the same agent, so that row is less independent.
+The passages of the first run have since moved to the development files. Do not tune on the `*.test.jsonl` files.

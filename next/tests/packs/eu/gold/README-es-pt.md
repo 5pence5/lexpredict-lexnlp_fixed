@@ -1,14 +1,16 @@
 # Spanish and Portuguese gold passages
 
-111 real passages: 55 Spanish (`es.dev` 28, `es.test` 27) and 56 European
-Portuguese (`pt.dev` 28, `pt.test` 28). Labels were assigned by an AI model
+176 real passages: 85 Spanish (`es.dev` 55, `es.test` 30) and 91 European
+Portuguese (`pt.dev` 56, `pt.test` 35). The test passages were labelled later,
+for the second measurement, together with the 30 of `nl.test`; the first test
+half is now part of the development files. `alt_ids` in the Dutch and Portuguese
+test files hold the official id where the labeller had made up a short one. Labels were assigned by an AI model
 (Claude) reading each passage, without seeing the extractor or its data. No
 human lawyer has reviewed them. A script only turned the chosen labels into
 offsets and normalised values. All passages were re-read once after labelling,
 and errors found were fixed.
 
-Run `python3 check_es_pt.py` to check offsets, formats, lengths, overlaps and
-that no document is in both splits.
+No document is in both splits.
 
 ## Sources
 
