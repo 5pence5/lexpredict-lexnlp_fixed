@@ -1,5 +1,7 @@
 """Tests for the finder of countries, regions and cities."""
 
+import time
+
 import pytest
 
 from lexnlp.extract.common import gazetteer
@@ -110,3 +112,14 @@ def test_the_lists_are_in_the_package():
 )  # fmt: skip
 def test_towns_counties_and_abbreviations(text, expected):
     assert places(text) == expected
+
+
+@pytest.mark.parametrize(
+    "piece", ["Aa ", "A ", "ACME CORP ", "John Smith ", "Aa-", "Aa'", "Aa, ", "Aa\n", "1 Aa Street "]
+)
+def test_repeated_capitals_do_not_hang(piece):
+    """Such text, as in tables, once took seconds for 2,000 characters; 8,000 now take a fraction of one."""
+    text = (piece * 8000)[:8000]
+    started = time.perf_counter()
+    list(find_places(text))
+    assert time.perf_counter() - started < 5

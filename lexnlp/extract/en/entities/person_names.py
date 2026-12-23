@@ -477,9 +477,11 @@ def _is_surname(token: _Token, key: str, surnames: set[str]) -> bool:
 
 def _repeat(finder: _Finder, part: list[_Token], known: set[str], surnames: set[str]) -> Generator[PersonName]:
     """Find a person again who is named in full elsewhere in the text."""
+    # every token has a word or more, so no longer piece can be a known name: a page of capitals stays fast
+    longest = max((len(name.split()) for name in known), default=1)
     index = 0
     while index < len(part):
-        for last in range(len(part), index, -1):
+        for last in range(min(len(part), index + longest), index, -1):
             piece = part[index:last]
             key = _name_key(" ".join(token.text for token in piece))
             if (len(piece) > 1 and key in known) or (

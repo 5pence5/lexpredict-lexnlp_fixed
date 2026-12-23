@@ -53,7 +53,11 @@ UPPER = "A-ZÀ-ÖØ-ÞŁŚŠŽČĆŘĎŤŇŐŰİĞŞĄĘŻŹŮĚ"
 LOWER = "a-zß-öø-ÿłśšžčćřďťňőűığşąężźůě"
 LETTER = UPPER + LOWER
 # "Boylston", "McKinley", "O'Hare", "N.W.", "l’Eau", "MAHWAH", "Hata’asiya"
-CAPITALISED = rf"(?:[dlDL]['’])?[{UPPER}](?:[{LETTER}]|['’](?=[{LETTER}])|-(?=[{LETTER}]))*\.?"
+# The number of hyphens is limited and letters are never given back, or "Aa-Aa-Aa-..." would take minutes.
+_LETTERS = rf"(?:[{LETTER}]|['’](?=[{LETTER}]))*+"
+CAPITALISED = rf"(?:[dlDL]['’])?[{UPPER}]{_LETTERS}(?:-(?=[{LETTER}]){_LETTERS}){{0,4}}\.?"
+# between two words; a hyphen in front of a capital belongs to the word
+_GAP = rf"(?:\s|-(?![{UPPER}]))+"
 PARTICLE = (
     r"(?:de|del|della|dei|degli|delle|di|da|do|dos|das|du|des|la|le|les|los|las|el|the|The|of|and|y|e|et|en|an|am|"
     r"der|den|dem|van|von|vom|zur|zum|im|in|sur|sous|aan|op|a\.d\.|a\.|St\.|&|n°)"
@@ -121,9 +125,7 @@ COMPOUND = (
     rf"{CAPITALISED}[ ](?:gate|gata|vei|veien|vej|vägen|utca|ulica)[ ]+{CONTINENTAL_NUMBER}(?!\w)"  # "Eksempels gate 2"
 )
 # "An der Welle 3", "Kornblumenring 3", "Overtoom 238", "Dam 5B", "Pendelis 16"
-NAME_AND_NUMBER = (
-    rf"(?:{CAPITALISED}|An|Am|Im|In|Zur|Zum)(?:[ -]+(?:{PARTICLE}|{CAPITALISED})){{0,3}}[ ]+{CONTINENTAL_NUMBER}(?!\w)"
-)
+NAME_AND_NUMBER = rf"(?:{CAPITALISED}|An|Am|Im|In|Zur|Zum)(?:(?:[ ]|-(?![{UPPER}]))+(?:{PARTICLE}|{CAPITALISED})){{0,3}}[ ]+{CONTINENTAL_NUMBER}(?!\w)"
 
 PO_BOX = (
     r"(?:(?:[Pp]\.?\s?[Oo0]\.?|Post\s+Office|POST\s+OFFICE)\s*(?:Box|BOX|Drawer|DRAWER)|Postfach|Postbus|Postboks|"
@@ -215,7 +217,7 @@ _re = {
     }.items()
 }
 CITY_WORD = rf"(?:{CAPITALISED}|[{UPPER}]\.|(?:de|la|del|of|on|upon|the|le|du|and|in)\b)"
-CITY = rf"(?P<city>(?:St\.?\s+|Ft\.?\s+|Mt\.?\s+)?{CAPITALISED}(?:[\s-]+{CITY_WORD}){{0,4}}?(?:\s\d{{1,2}}(?=\s*,))?)"
+CITY = rf"(?P<city>(?:St\.?\s+|Ft\.?\s+|Mt\.?\s+)?{CAPITALISED}(?:{_GAP}{CITY_WORD}){{0,4}}?(?:\s\d{{1,2}}(?=\s*,))?)"
 _TAILS = [
     # Boston, MA 02199-3600 / Beverly Hills CA 90211 / Encinitas, Ca. 92024 / Warsaw, Indiana USA 46580
     (
@@ -270,11 +272,11 @@ _US_ZIP_FIRST = re.compile(rf"{CITY}[\s,]+(?P<region>{US_STATE})", _FLAGS)
 _CITY_LAST = re.compile(rf"(?P<city>{EU_CITY})", _FLAGS)
 _CODE_AFTER_COUNTRY = re.compile(rf"[\s,]*(?P<postcode>{US_ZIP}|{CANADA_ZIP}|{UK_POSTCODE}|\d{{5,6}}(?!\w))", _FLAGS)
 _LOCALITY = re.compile(
-    rf"(?:The\s+)?(?:{CAPITALISED}|\d{{1,2}}(?=\s+[{UPPER}]))(?:[ -]+(?:{PARTICLE}\s+)?{CAPITALISED}){{0,3}}(?=\s*[,\n]|\s\([A-Z]{{2}}\))",
+    rf"(?:The\s+)?(?:{CAPITALISED}|\d{{1,2}}(?=\s+[{UPPER}]))(?:(?:[ ]|-(?![{UPPER}]))+(?:{PARTICLE}\s+)?{CAPITALISED}){{0,3}}(?=\s*[,\n]|\s\([A-Z]{{2}}\))",
     _FLAGS,
 )
 _START = re.compile(
-    rf"(?<![\w.$€£#/§%-])(?:(?={CONTINENTAL_WORD}[ ])|(?=[cC]/[{UPPER}])|(?=(?:No\.?\s?)?\d)|(?={NUMBER_WORD}\s+[{UPPER}])|(?=[{UPPER}]))",
+    rf"(?<![\w.$€£#/§%-])(?<!\w['’])(?:(?={CONTINENTAL_WORD}[ ])|(?=[cC]/[{UPPER}])|(?=(?:No\.?\s?)?\d)|(?={NUMBER_WORD}\s+[{UPPER}])|(?=[{UPPER}]))",
     _FLAGS,
 )
 _PROVINCE = re.compile(rf",[ ]*({CAPITALISED}(?:[ -]{CAPITALISED})?)(?!\w)", _FLAGS)

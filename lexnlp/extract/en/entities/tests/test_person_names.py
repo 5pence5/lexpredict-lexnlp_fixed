@@ -1,5 +1,7 @@
 """Tests for the finder of people. All people are invented."""
 
+import time
+
 import pytest
 
 from lexnlp.extract.en.entities.nltk_maxent import get_person_annotations, get_persons
@@ -89,3 +91,14 @@ def test_return_source_gives_the_sentence_of_each_person():
         ("Peter Samplewood", "Peter Samplewood joined."),
     ]
     assert list(get_persons("", return_source=True)) == []
+
+
+@pytest.mark.parametrize(
+    "piece", ["Aa ", "A ", "ACME CORP ", "John Smith ", "Aa-", "Aa'", "Aa, ", "Aa\n", "1 Aa Street "]
+)
+def test_repeated_capitals_do_not_hang(piece):
+    """Such text, as in tables, once took seconds for 2,000 characters; 8,000 now take a fraction of one."""
+    text = (piece * 8000)[:8000]
+    started = time.perf_counter()
+    list(find_person_names(text))
+    assert time.perf_counter() - started < 5

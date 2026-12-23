@@ -1,5 +1,7 @@
 """Tests for the postal address finder. People, streets and house numbers are invented."""
 
+import time
+
 import pytest
 
 from lexnlp.extract.en.addresses.postal_addresses import find_postal_addresses
@@ -106,3 +108,14 @@ def test_a_day_is_not_a_house_number_but_a_number_after_a_month_may_be():
     assert not list(find_postal_addresses("on 4 May 12 Example Avenue, Chicago, Illinois was sold"))
     (address,) = find_postal_addresses("until 4 May 900 N. Example Avenue, Chicago, Illinois was sold")
     assert address.street == "900 N. Example Avenue"
+
+
+@pytest.mark.parametrize(
+    "piece", ["Aa ", "A ", "ACME CORP ", "John Smith ", "Aa-", "Aa'", "Aa, ", "Aa\n", "1 Aa Street "]
+)
+def test_repeated_capitals_do_not_hang(piece):
+    """Such text, as in tables, once took seconds for 2,000 characters; 8,000 now take a fraction of one."""
+    text = (piece * 8000)[:8000]
+    started = time.perf_counter()
+    list(find_postal_addresses(text))
+    assert time.perf_counter() - started < 5
