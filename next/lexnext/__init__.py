@@ -23,6 +23,7 @@ from lexnext.core.errors import (
     UngroundedSpanError,
     UnknownExtractorError,
     UnknownKindError,
+    UnknownLanguageError,
     UnsupportedLocaleError,
     WorkerCrashError,
     WorkerStartError,
@@ -41,7 +42,7 @@ from lexnext.core.plugins import (
     RelationCandidate,
 )
 from lexnext.core.registry import Registry
-from lexnext.core.result import ExtractionResult
+from lexnext.core.result import ExtractionResult, RunSettings
 from lexnext.core.values import (
     DateValue,
     DurationValue,
@@ -59,6 +60,7 @@ from lexnext.core.views import TextView, ViewBuilder
 
 if TYPE_CHECKING:
     from lexnext.core.batch import extract_many
+    from lexnext.files import open_document
 
 __version__ = "3.0.0.dev0"
 
@@ -69,6 +71,10 @@ def __getattr__(name: str) -> Any:
         from lexnext.core.batch import extract_many  # noqa: PLC0415
 
         return extract_many
+    if name == "open_document":
+        from lexnext.files import open_document  # noqa: PLC0415
+
+        return open_document
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -112,6 +118,7 @@ __all__ = [
     "Registry",
     "Relation",
     "RelationCandidate",
+    "RunSettings",
     "Span",
     "TextValue",
     "TextView",
@@ -119,6 +126,7 @@ __all__ = [
     "UngroundedSpanError",
     "UnknownExtractorError",
     "UnknownKindError",
+    "UnknownLanguageError",
     "UnsupportedLocaleError",
     "ValueType",
     "ViewBuilder",
@@ -129,6 +137,7 @@ __all__ = [
     "extract",
     "extract_many",
     "load_plugins",
+    "open_document",
     "supported",
     "value_type",
 ]
