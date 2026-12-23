@@ -66,6 +66,8 @@ Fixed
 
 * Spanish and Portuguese periods and clock times ("5 dias", "13d-3", "10:30") are no
   longer reported as dates counted from the current day.
+* German, Spanish and Portuguese dates start at the day, not at the preposition in front
+  of it, and pieces of Brazilian case numbers are not dates.
 * The multi-locale date dispatcher was unusable outside English.  It passed
   five positional arguments to parsers that accept three, so German, Spanish
   and Portuguese raised ``TypeError`` on every call.
