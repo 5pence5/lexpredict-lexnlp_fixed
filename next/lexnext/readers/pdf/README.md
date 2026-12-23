@@ -38,6 +38,19 @@ To use another OCR engine, pass `engine=` an object with a `name` and a `read(pi
 
 PDFium cannot be used by two threads at once, so threads take turns when they open pages. Only OCR runs side by side. Use processes to read many files.
 
+**Files from strangers.** A PDF can be made to use up all memory or to end the process, inside PDFium, where Python cannot catch it. Set limits for such files, and each is read in a process of its own:
+
+```python
+from lexnext.readers.pdf import Limits, PdfReadError, read_pdf
+
+try:
+    doc = read_pdf(upload, limits=Limits(seconds=60, memory=2_000_000_000))
+except PdfReadError as error:
+    print(error.code)  # "pdf.too_slow", "pdf.crashed", "pdf.password" or "pdf.damaged"
+```
+
+The memory limit works on Linux only.
+
 ## What you get
 
 | Kind | What it is |

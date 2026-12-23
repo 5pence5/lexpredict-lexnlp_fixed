@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from ._apart import Limits
 from .ocr import OcrEngine, OcrMissingError, OcrWord, RapidOcr
 from .reader import PdfMissingError, PdfReadError, read_pdf
 
 __all__ = [
+    "Limits",
     "OcrEngine",
     "OcrMissingError",
     "OcrWord",

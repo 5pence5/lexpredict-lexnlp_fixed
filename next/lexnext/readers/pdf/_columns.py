@@ -102,6 +102,7 @@ def _best_gap(things: list[_Thing], size: float) -> tuple[float, float, float] |
     half = 0.4 * size
     best: tuple[float, float, float, float] | None = None
     x = left + 0.2 * width
+    step = max(_STEP, width / 400)
     while x < right - 0.2 * width:
         blocks = [b for b in boxes if b.x0 < x + half and b.x1 > x - half]
         for top, bottom in _free(blocks, boxes[0].y0, max(b.y1 for b in boxes)):
@@ -110,7 +111,7 @@ def _best_gap(things: list[_Thing], size: float) -> tuple[float, float, float] |
             score = _score(things, x, top, bottom, left, right, size)
             if score and (best is None or score > best[0]):
                 best = (score, x, top, bottom)
-        x += _STEP
+        x += step
     return best[1:] if best else None
 
 
