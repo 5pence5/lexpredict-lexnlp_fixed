@@ -1,0 +1,5183 @@
+{
+ "format": "1.0",
+ "id": "uk-apha-terms",
+ "language": "en",
+ "title": "APHA standard terms and conditions",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "services",
+ "split": "dev",
+ "group": "apha-terms",
+ "publisher": "Animal and Plant Health Agency",
+ "page": "https://www.gov.uk/government/publications/apha-standard-terms-and-conditions",
+ "url": "https://www.gov.uk/government/publications/apha-standard-terms-and-conditions/apha-standard-terms-and-conditions",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "b8e49b1f63647a127acc4724b49df42ff3299c55c0a368cdea26dec8be9b9dbe",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definition and Interpretation",
+   "at": {
+    "start": 181,
+    "end": 2624,
+    "quote": "1. Definition and Interpretation\n\n1.1 In this Agreement the following words shall have the following meanings:\n\n“Acknowledgement of Order” means the document setting out the Customer’s requirements for the supply of Services.\n\n“Agreement” means the agreement between the Secretary of State and the Customer as evidenced by this document and comprising the Order and these terms and conditions.\n\n“Background IP” means any Intellectual Property, excluding Foreground IP, owned or controlled by any party arising before commencement of or acquired in parallel with carrying out of the Services, which is necessary or may be useful in carrying out the Services.\n\n“Confidential Information” means any information given to or obtained by APHA under this Agreement relating to the Services.\n\n“Customer” means the person(s), firm or company to whom this Agreement is issued. Where the Customer consists of more than one person, the obligation of those persons in respect of this Agreement shall be joint and several.\n\n“Foreground IP” means any Intellectual Property as are obtained, found, produced, devised, developed, or generated in the course of the carrying out of the Services.\n\n“Intellectual Property” means any patent, copyright, design right, registered design, trademark or service mark, trade name, know-how, patentable invention for the purposes of the Patents Act 1977, database right for the purposes of the Copyright and Rights in Databases Regulations 1997, domain name or know-how and any application for any of the foregoing and any similar rights in any jurisdiction.\n\n“Secretary of State” means the Secretary of State for Environment, Food and Rural Affairs acting through the APHA.\n\n“The Services” means the services to be supplied by APHA to the Customer as specified in the Acknowledgement of Order and shall, where the context so admits, include materials, articles and goods to be supplied thereunder.\n\n“Know-how” means and includes all information, biological substances, organisms and materials (whether patentable or not), designs, drawings, techniques, processes, formulae, reports, specifications, practices, procedures, instructions, software and other technical information and data of any kind in whatever form.\n\n“APHA” shall mean the Animal and Plant Health Agency, acting on behalf of the Secretary of State.\n\n1.2 Clause headings are included only for the convenience of the parties and do not affect interpretation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": {
+    "start": 215,
+    "end": 2516,
+    "quote": "1.1 In this Agreement the following words shall have the following meanings:\n\n“Acknowledgement of Order” means the document setting out the Customer’s requirements for the supply of Services.\n\n“Agreement” means the agreement between the Secretary of State and the Customer as evidenced by this document and comprising the Order and these terms and conditions.\n\n“Background IP” means any Intellectual Property, excluding Foreground IP, owned or controlled by any party arising before commencement of or acquired in parallel with carrying out of the Services, which is necessary or may be useful in carrying out the Services.\n\n“Confidential Information” means any information given to or obtained by APHA under this Agreement relating to the Services.\n\n“Customer” means the person(s), firm or company to whom this Agreement is issued. Where the Customer consists of more than one person, the obligation of those persons in respect of this Agreement shall be joint and several.\n\n“Foreground IP” means any Intellectual Property as are obtained, found, produced, devised, developed, or generated in the course of the carrying out of the Services.\n\n“Intellectual Property” means any patent, copyright, design right, registered design, trademark or service mark, trade name, know-how, patentable invention for the purposes of the Patents Act 1977, database right for the purposes of the Copyright and Rights in Databases Regulations 1997, domain name or know-how and any application for any of the foregoing and any similar rights in any jurisdiction.\n\n“Secretary of State” means the Secretary of State for Environment, Food and Rural Affairs acting through the APHA.\n\n“The Services” means the services to be supplied by APHA to the Customer as specified in the Acknowledgement of Order and shall, where the context so admits, include materials, articles and goods to be supplied thereunder.\n\n“Know-how” means and includes all information, biological substances, organisms and materials (whether patentable or not), designs, drawings, techniques, processes, formulae, reports, specifications, practices, procedures, instructions, software and other technical information and data of any kind in whatever form.\n\n“APHA” shall mean the Animal and Plant Health Agency, acting on behalf of the Secretary of State."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": {
+    "start": 2518,
+    "end": 2624,
+    "quote": "1.2 Clause headings are included only for the convenience of the parties and do not affect interpretation."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "The Services",
+   "at": {
+    "start": 2626,
+    "end": 4002,
+    "quote": "2. The Services\n\n2.1 No order for the supply of Services is binding on APHA or the Secretary of State unless and until it has been accepted by APHA in writing.\n\n2.2 The Services to be provided and the dates and amount of payment are set out in the Acknowledgement of Order.\n\nIn carrying out the Services APHA undertakes to the Customer that it shall:-\n\n2.2.1 use its reasonable endeavours to undertake the Services in accordance with and within the time period set out in the Acknowledgement of Order in accordance with best scientific practice and at all times exercising all reasonable skill and care;\n\n2.2.2 devote the efforts of suitably qualified and trained employees and provide all necessary facilities to carry out the Services;\n\n2.2.3 keep detailed records of all research and other work done in carrying out the Services in accordance with best scientific practice;\n\n2.2.4 provide the Customer with a report of the results of the Services;\n\n2.2.5 keep and maintain in its own archive all data, records and results generated from the Services for a period of one year following completion of the Services.\n\n2.3 APHA cannot undertake to provide services of this type for the Customer alone. All equipment and other accessories (except those owned and provided by the Customer) and all materials used for the purposes of the Services shall remain the property of APHA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": {
+    "start": 2643,
+    "end": 2785,
+    "quote": "2.1 No order for the supply of Services is binding on APHA or the Secretary of State unless and until it has been accepted by APHA in writing."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": {
+    "start": 2787,
+    "end": 3741,
+    "quote": "2.2 The Services to be provided and the dates and amount of payment are set out in the Acknowledgement of Order.\n\nIn carrying out the Services APHA undertakes to the Customer that it shall:-\n\n2.2.1 use its reasonable endeavours to undertake the Services in accordance with and within the time period set out in the Acknowledgement of Order in accordance with best scientific practice and at all times exercising all reasonable skill and care;\n\n2.2.2 devote the efforts of suitably qualified and trained employees and provide all necessary facilities to carry out the Services;\n\n2.2.3 keep detailed records of all research and other work done in carrying out the Services in accordance with best scientific practice;\n\n2.2.4 provide the Customer with a report of the results of the Services;\n\n2.2.5 keep and maintain in its own archive all data, records and results generated from the Services for a period of one year following completion of the Services."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "at": {
+    "start": 2979,
+    "end": 3229,
+    "quote": "2.2.1 use its reasonable endeavours to undertake the Services in accordance with and within the time period set out in the Acknowledgement of Order in accordance with best scientific practice and at all times exercising all reasonable skill and care;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "at": {
+    "start": 3231,
+    "end": 3363,
+    "quote": "2.2.2 devote the efforts of suitably qualified and trained employees and provide all necessary facilities to carry out the Services;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.3",
+   "label": "2.2.3",
+   "at": {
+    "start": 3365,
+    "end": 3502,
+    "quote": "2.2.3 keep detailed records of all research and other work done in carrying out the Services in accordance with best scientific practice;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.4",
+   "label": "2.2.4",
+   "at": {
+    "start": 3504,
+    "end": 3576,
+    "quote": "2.2.4 provide the Customer with a report of the results of the Services;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.5",
+   "label": "2.2.5",
+   "at": {
+    "start": 3578,
+    "end": 3741,
+    "quote": "2.2.5 keep and maintain in its own archive all data, records and results generated from the Services for a period of one year following completion of the Services."
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": {
+    "start": 3743,
+    "end": 4002,
+    "quote": "2.3 APHA cannot undertake to provide services of this type for the Customer alone. All equipment and other accessories (except those owned and provided by the Customer) and all materials used for the purposes of the Services shall remain the property of APHA."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Warranties and Indemnities",
+   "at": {
+    "start": 4004,
+    "end": 5902,
+    "quote": "3. Warranties and Indemnities\n\n3.1 The Customer warrants that all information provided by it or on its behalf as to the composition of any materials supplied to APHA will be full and accurate. The Customer further warrants that it will give APHA written notice of any hazards, known or suspected, by the Customer in the use of such materials.\n\n3.2 The Customer warrants that it has the necessary rights and is entitled to use or disclose for the purposes of the Services all Intellectual Property supplied by it to APHA for the purposes of carrying out the Services.\n\n3.3 The Customer shall indemnify and keep indemnified on a full and unqualified basis APHA, the Secretary of State and the Crown against any and all actions, claims, demands, costs, charges and/or expenses arising out of any loss or damage or injury to any person or to any property incurred by the reason of:\n\n3.3.1 any infringement or alleged infringement by the Customer of any Intellectual Property right in relation to the Services,\n\n3.3.2 any negligence, breach of Agreement, breach of statutory duty or other wrongful act or omission on the part of the Customer.\n\n3.4 The Customer will hold APHA indemnified against any claim made against it as a result of any tort committed by its employee whilst on APHA premises.\n\n3.5 In the event of any breach or breaches of this Agreement by APHA, the Secretary of State, APHA or the Crown shall not be liable to the Customer in respect of any resulting:-\n\n3.5.1 loss of profit, business, revenue, goodwill or anticipated savings;\n\n3.5.2 indirect or consequential loss or damage.\n\n3.6 The aggregate liability of APHA, the Secretary of State or the Crown to the Customer arising out of any breach or breaches of this Agreement shall not exceed the total amount payable by the Customer to APHA in accordance with the Acknowledgement of Order and in any event shall not exceed £100,000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": {
+    "start": 4035,
+    "end": 4346,
+    "quote": "3.1 The Customer warrants that all information provided by it or on its behalf as to the composition of any materials supplied to APHA will be full and accurate. The Customer further warrants that it will give APHA written notice of any hazards, known or suspected, by the Customer in the use of such materials."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": {
+    "start": 4348,
+    "end": 4570,
+    "quote": "3.2 The Customer warrants that it has the necessary rights and is entitled to use or disclose for the purposes of the Services all Intellectual Property supplied by it to APHA for the purposes of carrying out the Services."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": {
+    "start": 4572,
+    "end": 5141,
+    "quote": "3.3 The Customer shall indemnify and keep indemnified on a full and unqualified basis APHA, the Secretary of State and the Crown against any and all actions, claims, demands, costs, charges and/or expenses arising out of any loss or damage or injury to any person or to any property incurred by the reason of:\n\n3.3.1 any infringement or alleged infringement by the Customer of any Intellectual Property right in relation to the Services,\n\n3.3.2 any negligence, breach of Agreement, breach of statutory duty or other wrongful act or omission on the part of the Customer."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3.1",
+   "label": "3.3.1",
+   "at": {
+    "start": 4883,
+    "end": 5009,
+    "quote": "3.3.1 any infringement or alleged infringement by the Customer of any Intellectual Property right in relation to the Services,"
+   },
+   "parent": "c3.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3.2",
+   "label": "3.3.2",
+   "at": {
+    "start": 5011,
+    "end": 5141,
+    "quote": "3.3.2 any negligence, breach of Agreement, breach of statutory duty or other wrongful act or omission on the part of the Customer."
+   },
+   "parent": "c3.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": {
+    "start": 5143,
+    "end": 5295,
+    "quote": "3.4 The Customer will hold APHA indemnified against any claim made against it as a result of any tort committed by its employee whilst on APHA premises."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": {
+    "start": 5297,
+    "end": 5598,
+    "quote": "3.5 In the event of any breach or breaches of this Agreement by APHA, the Secretary of State, APHA or the Crown shall not be liable to the Customer in respect of any resulting:-\n\n3.5.1 loss of profit, business, revenue, goodwill or anticipated savings;\n\n3.5.2 indirect or consequential loss or damage."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5.1",
+   "label": "3.5.1",
+   "at": {
+    "start": 5476,
+    "end": 5549,
+    "quote": "3.5.1 loss of profit, business, revenue, goodwill or anticipated savings;"
+   },
+   "parent": "c3.5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5.2",
+   "label": "3.5.2",
+   "at": {
+    "start": 5551,
+    "end": 5598,
+    "quote": "3.5.2 indirect or consequential loss or damage."
+   },
+   "parent": "c3.5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": {
+    "start": 5600,
+    "end": 5902,
+    "quote": "3.6 The aggregate liability of APHA, the Secretary of State or the Crown to the Customer arising out of any breach or breaches of this Agreement shall not exceed the total amount payable by the Customer to APHA in accordance with the Acknowledgement of Order and in any event shall not exceed £100,000."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Insurance",
+   "at": {
+    "start": 5904,
+    "end": 6468,
+    "quote": "4. Insurance\n\n4.1 The Customer shall take out and maintain insurances with reputable insurance companies at a level it considers appropriate to cover all risks arising out of its obligations under this Agreement.\n\n4.2 The Customer shall, if required by APHA, produce to APHA evidence that insurance is in force which complies with the requirements set out in this condition.\n\n4.3 Neither this condition nor the terms of any insurance nor the amount of any insurance cover shall relieve or affect any liability of the Customer under or for breach of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": {
+    "start": 5918,
+    "end": 6116,
+    "quote": "4.1 The Customer shall take out and maintain insurances with reputable insurance companies at a level it considers appropriate to cover all risks arising out of its obligations under this Agreement."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": {
+    "start": 6118,
+    "end": 6278,
+    "quote": "4.2 The Customer shall, if required by APHA, produce to APHA evidence that insurance is in force which complies with the requirements set out in this condition."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": {
+    "start": 6280,
+    "end": 6468,
+    "quote": "4.3 Neither this condition nor the terms of any insurance nor the amount of any insurance cover shall relieve or affect any liability of the Customer under or for breach of this Agreement."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Confidentiality",
+   "at": {
+    "start": 6470,
+    "end": 7758,
+    "quote": "5. Confidentiality\n\n5.1 APHA shall not without the Customer’s written consent disclose to any person other than the Customer or use otherwise than for the purpose of carrying out the Services:-\n\n5.1.1 the nature of the Services or the results obtained; or\n\n5.1.2 any secret or confidential information before or after the date of this Agreement concerning the Services or relating to any products or operations of the Customer providing that the information:\n\n(i) is acquired from the Customer or is specific to the Customer’s business; and\n\n(ii) has not been developed or generated independently APHA; or\n\n(iii) has not been in APHA’s possession prior to acquisition from the Customer; or\n\n(iv) is not in the public domain at the time of disclosure to APHA, or at any time after its disclosure to APHA, through no breach of this Agreement by APHA; or\n\n(v) is not required to be disclosed pursuant to any court order or statutory or other legal requirement.\n\n5.2 The parties acknowledge that, in order to be compliant with the Freedom of Information Act 2000, the Environmental Information Regulations 2004, or any other applicable legislation governing access to information, the parties may be obliged to provide information, on request, to third parties that relates to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": {
+    "start": 6490,
+    "end": 7427,
+    "quote": "5.1 APHA shall not without the Customer’s written consent disclose to any person other than the Customer or use otherwise than for the purpose of carrying out the Services:-\n\n5.1.1 the nature of the Services or the results obtained; or\n\n5.1.2 any secret or confidential information before or after the date of this Agreement concerning the Services or relating to any products or operations of the Customer providing that the information:\n\n(i) is acquired from the Customer or is specific to the Customer’s business; and\n\n(ii) has not been developed or generated independently APHA; or\n\n(iii) has not been in APHA’s possession prior to acquisition from the Customer; or\n\n(iv) is not in the public domain at the time of disclosure to APHA, or at any time after its disclosure to APHA, through no breach of this Agreement by APHA; or\n\n(v) is not required to be disclosed pursuant to any court order or statutory or other legal requirement."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.1",
+   "label": "5.1.1",
+   "at": {
+    "start": 6665,
+    "end": 6725,
+    "quote": "5.1.1 the nature of the Services or the results obtained; or"
+   },
+   "parent": "c5.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.2",
+   "label": "5.1.2",
+   "at": {
+    "start": 6727,
+    "end": 7427,
+    "quote": "5.1.2 any secret or confidential information before or after the date of this Agreement concerning the Services or relating to any products or operations of the Customer providing that the information:\n\n(i) is acquired from the Customer or is specific to the Customer’s business; and\n\n(ii) has not been developed or generated independently APHA; or\n\n(iii) has not been in APHA’s possession prior to acquisition from the Customer; or\n\n(iv) is not in the public domain at the time of disclosure to APHA, or at any time after its disclosure to APHA, through no breach of this Agreement by APHA; or\n\n(v) is not required to be disclosed pursuant to any court order or statutory or other legal requirement."
+   },
+   "parent": "c5.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.2(i)",
+   "label": "5.1.2(i)",
+   "at": {
+    "start": 6930,
+    "end": 7010,
+    "quote": "(i) is acquired from the Customer or is specific to the Customer’s business; and"
+   },
+   "parent": "c5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.2(ii)",
+   "label": "5.1.2(ii)",
+   "at": {
+    "start": 7012,
+    "end": 7075,
+    "quote": "(ii) has not been developed or generated independently APHA; or"
+   },
+   "parent": "c5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.2(iii)",
+   "label": "5.1.2(iii)",
+   "at": {
+    "start": 7077,
+    "end": 7159,
+    "quote": "(iii) has not been in APHA’s possession prior to acquisition from the Customer; or"
+   },
+   "parent": "c5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.2(iv)",
+   "label": "5.1.2(iv)",
+   "at": {
+    "start": 7161,
+    "end": 7321,
+    "quote": "(iv) is not in the public domain at the time of disclosure to APHA, or at any time after its disclosure to APHA, through no breach of this Agreement by APHA; or"
+   },
+   "parent": "c5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1.2(v)",
+   "label": "5.1.2(v)",
+   "at": {
+    "start": 7323,
+    "end": 7427,
+    "quote": "(v) is not required to be disclosed pursuant to any court order or statutory or other legal requirement."
+   },
+   "parent": "c5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": {
+    "start": 7429,
+    "end": 7758,
+    "quote": "5.2 The parties acknowledge that, in order to be compliant with the Freedom of Information Act 2000, the Environmental Information Regulations 2004, or any other applicable legislation governing access to information, the parties may be obliged to provide information, on request, to third parties that relates to this Agreement."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Payments",
+   "at": {
+    "start": 7760,
+    "end": 8932,
+    "quote": "6. Payments\n\n6.1 Payments are the charges payable as are specified in the Acknowledgement of Order, subject to the receipt of a valid VAT invoice. Where the amount of any charge or the times for its payment have not been so specified, payment shall be made within 30 days of the submission by APHA of an invoice for that charge. If any payment is not made by the due date, interest on the amount of that charge shall accrue at the rate equal to 2 percentage points above the central clearing bank rate from the due date until payment is received by APHA. Without prejudice to the above if any payment is not made on the due date APHA also reserves the right to cease the Services and if it thinks fit terminate the Agreement. The Customer forfeits all rights to the results if payment is not made as agreed. Cheques, drafts or other payment instructions should be drawn on a bank trading in the UK.\n\n6.2 The charges quoted in this Agreement are exclusive of VAT unless specified to the contrary.\n\n6.3 If there is more than one party providing finances for the Services, APHA’s agreement to provide the Services is conditional upon agreement being reached with all parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": {
+    "start": 7773,
+    "end": 8658,
+    "quote": "6.1 Payments are the charges payable as are specified in the Acknowledgement of Order, subject to the receipt of a valid VAT invoice. Where the amount of any charge or the times for its payment have not been so specified, payment shall be made within 30 days of the submission by APHA of an invoice for that charge. If any payment is not made by the due date, interest on the amount of that charge shall accrue at the rate equal to 2 percentage points above the central clearing bank rate from the due date until payment is received by APHA. Without prejudice to the above if any payment is not made on the due date APHA also reserves the right to cease the Services and if it thinks fit terminate the Agreement. The Customer forfeits all rights to the results if payment is not made as agreed. Cheques, drafts or other payment instructions should be drawn on a bank trading in the UK."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": {
+    "start": 8660,
+    "end": 8755,
+    "quote": "6.2 The charges quoted in this Agreement are exclusive of VAT unless specified to the contrary."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": {
+    "start": 8757,
+    "end": 8932,
+    "quote": "6.3 If there is more than one party providing finances for the Services, APHA’s agreement to provide the Services is conditional upon agreement being reached with all parties."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "National Audit Office Access",
+   "at": {
+    "start": 8934,
+    "end": 9471,
+    "quote": "7. National Audit Office Access\n\nThe Customer shall permit duly authorised agents of the Secretary of State and/or the National Audit Office or European Court of Auditors to examine the Customer’s records and documents relating to the Services and to provide such copies and oral or written explanations as may reasonably be required. This clause does not constitute a requirement or agreement for the examination, certification or inspection of the accounts of the Customer under section 6(3)(d) and 6(5) of the National Audit Act 1983."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Publication and Public Interest",
+   "at": {
+    "start": 9473,
+    "end": 11102,
+    "quote": "8. Publication and Public Interest\n\n8.1 The results of the Services may be freely published by the Customer, but any mention of APHA or the Secretary of State or Defra must be approved in advance in its context by APHA, and the Customer will not make any reference to APHA or the Secretary of State without obtaining such approval. Notwithstanding the provisions of this clause 8, the Customer shall have the right to use and/or publish any reports and results generated in carrying out the Services in support of submissions to the regulatory authorities.\n\n8.2 In the event that the Services yields Foreground IP or other information (“material”) that reasonably gives serious concern for public health or animal health or welfare of the UK animal sector then such material shall forthwith be brought to the attention of the Customer who shall, insofar as it is reasonably able, jointly with APHA, do such things as are reasonably deemed necessary to rectify those factors identified by APHA as giving rise to such concern. In the event that APHA is of the opinion that the Customer is not taking all reasonable steps to rectify such factors as aforesaid APHA shall so notify the Customer whereupon the Customer and APHA shall use their best endeavours to agree such reasonable steps as ought to be taken. In the event that APHA and the Customer are unable to agree, APHA shall be entitled to release such information that gives rise to such concern as it deems proper (notwithstanding the provisions of Clause 5 hereof) but shall, prior to such release, give the Customer the option to jointly issue such information with APHA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": {
+    "start": 9509,
+    "end": 10029,
+    "quote": "8.1 The results of the Services may be freely published by the Customer, but any mention of APHA or the Secretary of State or Defra must be approved in advance in its context by APHA, and the Customer will not make any reference to APHA or the Secretary of State without obtaining such approval. Notwithstanding the provisions of this clause 8, the Customer shall have the right to use and/or publish any reports and results generated in carrying out the Services in support of submissions to the regulatory authorities."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": {
+    "start": 10031,
+    "end": 11102,
+    "quote": "8.2 In the event that the Services yields Foreground IP or other information (“material”) that reasonably gives serious concern for public health or animal health or welfare of the UK animal sector then such material shall forthwith be brought to the attention of the Customer who shall, insofar as it is reasonably able, jointly with APHA, do such things as are reasonably deemed necessary to rectify those factors identified by APHA as giving rise to such concern. In the event that APHA is of the opinion that the Customer is not taking all reasonable steps to rectify such factors as aforesaid APHA shall so notify the Customer whereupon the Customer and APHA shall use their best endeavours to agree such reasonable steps as ought to be taken. In the event that APHA and the Customer are unable to agree, APHA shall be entitled to release such information that gives rise to such concern as it deems proper (notwithstanding the provisions of Clause 5 hereof) but shall, prior to such release, give the Customer the option to jointly issue such information with APHA."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Intellectual Property Rights",
+   "at": {
+    "start": 11104,
+    "end": 11726,
+    "quote": "9. Intellectual Property Rights\n\n9.1 Subject to any third-party rights other than by virtue of this Agreement, any Foreground IP, including but not limited to any patentable discovery, shall belong to the Customer. Notwithstanding this, APHA shall retain the free and unlimited right to use any and all test samples and biological isolates obtained from such test samples for any APHA purpose.\n\n9.2 All Background IP shall remain vested in the party to whom it belonged at the commencement of this Agreement.\n\nNo licence is granted or implied to either Party’s Background IP except as explicitly set out in this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": {
+    "start": 11137,
+    "end": 11497,
+    "quote": "9.1 Subject to any third-party rights other than by virtue of this Agreement, any Foreground IP, including but not limited to any patentable discovery, shall belong to the Customer. Notwithstanding this, APHA shall retain the free and unlimited right to use any and all test samples and biological isolates obtained from such test samples for any APHA purpose."
+   },
+   "parent": "c9",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": {
+    "start": 11499,
+    "end": 11726,
+    "quote": "9.2 All Background IP shall remain vested in the party to whom it belonged at the commencement of this Agreement.\n\nNo licence is granted or implied to either Party’s Background IP except as explicitly set out in this Agreement."
+   },
+   "parent": "c9",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Force Majeure",
+   "at": {
+    "start": 11728,
+    "end": 12428,
+    "quote": "10. Force Majeure\n\n10.1 Force Majeure shall include but is not limited any riot, strike, lockout, national emergency, terrorist event, outbreak of contagious or other notifiable human or animal disease and other events which are beyond the reasonable control of either party.\n\n10.2 Neither party shall be liable for delay in performing or failure to perform obligations under this Licence if the delay or failure results from events or circumstances of Force Majeure. Such delay of failure shall not constitute a breach of this Agreement and the parties may agree on a plan of action to ensure delayed performance or terminate the with immediate effect, whichever is appropriate in the circumstances."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": {
+    "start": 11747,
+    "end": 12003,
+    "quote": "10.1 Force Majeure shall include but is not limited any riot, strike, lockout, national emergency, terrorist event, outbreak of contagious or other notifiable human or animal disease and other events which are beyond the reasonable control of either party."
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": {
+    "start": 12005,
+    "end": 12428,
+    "quote": "10.2 Neither party shall be liable for delay in performing or failure to perform obligations under this Licence if the delay or failure results from events or circumstances of Force Majeure. Such delay of failure shall not constitute a breach of this Agreement and the parties may agree on a plan of action to ensure delayed performance or terminate the with immediate effect, whichever is appropriate in the circumstances."
+   },
+   "parent": "c10",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Termination",
+   "at": {
+    "start": 12430,
+    "end": 14374,
+    "quote": "11. Termination\n\n11.1 This Agreement may be terminated by APHA or the Customer on giving 2 months written notice. On receipt of written notice of termination, APHA shall, in the most cost-effective way, cease carrying out the Services unless the Customer shall notify APHA that any part of the Services should be completed. On such a termination, payment will be made in respect of the period up to termination, pro rata on a cost basis or, if necessary, on a time basis.\n\n11.2 Either party may terminate this Agreement forthwith by written notice given to the other where: that other party commits a breach of this Agreement which the party serving the notice reasonably considers is not capable of remedy; or that other party has continued in any breach of this Agreement for more than 30 days after being warned in writing of such breach.\n\n11.3 APHA may terminate this Agreement forthwith by written notice given to the Customer if:-\n\n11.3.1 the Customer is a company, and the company passes a resolution or the court makes an order that it should be wound up or that an administrator be appointed, or if the Customer makes a composition or an arrangement with its creditors, or if a receiver or manager or administrator on behalf of a creditor is appointed, or if circumstances arise which entitle the court or a creditor to appoint a receiver, manager or administrator or which entitle the court to make a winding up order; or\n\n11.3.2 the Customer being an individual at any time becomes bankrupt, or has a receiving order made against him or her or makes any composition or arrangement with or for the benefit of his or her creditors, or purports to do so; or\n\n11.3.3 the Customer is a partnership and any partner thereof at any time becomes bankrupt, or has a receiving order made against him or her, or any partner or the partnership makes any composition or arrangement with or for the benefit of their creditors, or purports to do so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": {
+    "start": 12447,
+    "end": 12901,
+    "quote": "11.1 This Agreement may be terminated by APHA or the Customer on giving 2 months written notice. On receipt of written notice of termination, APHA shall, in the most cost-effective way, cease carrying out the Services unless the Customer shall notify APHA that any part of the Services should be completed. On such a termination, payment will be made in respect of the period up to termination, pro rata on a cost basis or, if necessary, on a time basis."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "at": {
+    "start": 12903,
+    "end": 13271,
+    "quote": "11.2 Either party may terminate this Agreement forthwith by written notice given to the other where: that other party commits a breach of this Agreement which the party serving the notice reasonably considers is not capable of remedy; or that other party has continued in any breach of this Agreement for more than 30 days after being warned in writing of such breach."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "at": {
+    "start": 13273,
+    "end": 14374,
+    "quote": "11.3 APHA may terminate this Agreement forthwith by written notice given to the Customer if:-\n\n11.3.1 the Customer is a company, and the company passes a resolution or the court makes an order that it should be wound up or that an administrator be appointed, or if the Customer makes a composition or an arrangement with its creditors, or if a receiver or manager or administrator on behalf of a creditor is appointed, or if circumstances arise which entitle the court or a creditor to appoint a receiver, manager or administrator or which entitle the court to make a winding up order; or\n\n11.3.2 the Customer being an individual at any time becomes bankrupt, or has a receiving order made against him or her or makes any composition or arrangement with or for the benefit of his or her creditors, or purports to do so; or\n\n11.3.3 the Customer is a partnership and any partner thereof at any time becomes bankrupt, or has a receiving order made against him or her, or any partner or the partnership makes any composition or arrangement with or for the benefit of their creditors, or purports to do so."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3.1",
+   "label": "11.3.1",
+   "at": {
+    "start": 13368,
+    "end": 13861,
+    "quote": "11.3.1 the Customer is a company, and the company passes a resolution or the court makes an order that it should be wound up or that an administrator be appointed, or if the Customer makes a composition or an arrangement with its creditors, or if a receiver or manager or administrator on behalf of a creditor is appointed, or if circumstances arise which entitle the court or a creditor to appoint a receiver, manager or administrator or which entitle the court to make a winding up order; or"
+   },
+   "parent": "c11.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3.2",
+   "label": "11.3.2",
+   "at": {
+    "start": 13863,
+    "end": 14095,
+    "quote": "11.3.2 the Customer being an individual at any time becomes bankrupt, or has a receiving order made against him or her or makes any composition or arrangement with or for the benefit of his or her creditors, or purports to do so; or"
+   },
+   "parent": "c11.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3.3",
+   "label": "11.3.3",
+   "at": {
+    "start": 14097,
+    "end": 14374,
+    "quote": "11.3.3 the Customer is a partnership and any partner thereof at any time becomes bankrupt, or has a receiving order made against him or her, or any partner or the partnership makes any composition or arrangement with or for the benefit of their creditors, or purports to do so."
+   },
+   "parent": "c11.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Effect of Termination",
+   "at": {
+    "start": 14376,
+    "end": 15027,
+    "quote": "12. Effect of Termination\n\n12.1 Termination of this Agreement shall not affect:\n\n12.1.1 any obligation or liability of any Party which has accrued at the date of termination; or\n\n12.1.2 any of the provisions of the Agreement which are intended to continue to have effect after the Agreement has been terminated.\n\n12.2 Upon termination of this Agreement APHA or the Secretary of State may set off against any debt owed by the Customer to APHA or the Secretary of State, or the amount of loss and/or damage APHA or the Secretary of State have reasonably assessed as resulting from the termination of the Agreement any sums otherwise due to the Customer."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": {
+    "start": 14403,
+    "end": 14687,
+    "quote": "12.1 Termination of this Agreement shall not affect:\n\n12.1.1 any obligation or liability of any Party which has accrued at the date of termination; or\n\n12.1.2 any of the provisions of the Agreement which are intended to continue to have effect after the Agreement has been terminated."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1.1",
+   "label": "12.1.1",
+   "at": {
+    "start": 14457,
+    "end": 14553,
+    "quote": "12.1.1 any obligation or liability of any Party which has accrued at the date of termination; or"
+   },
+   "parent": "c12.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1.2",
+   "label": "12.1.2",
+   "at": {
+    "start": 14555,
+    "end": 14687,
+    "quote": "12.1.2 any of the provisions of the Agreement which are intended to continue to have effect after the Agreement has been terminated."
+   },
+   "parent": "c12.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": {
+    "start": 14689,
+    "end": 15027,
+    "quote": "12.2 Upon termination of this Agreement APHA or the Secretary of State may set off against any debt owed by the Customer to APHA or the Secretary of State, or the amount of loss and/or damage APHA or the Secretary of State have reasonably assessed as resulting from the termination of the Agreement any sums otherwise due to the Customer."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Transfer of Rights and Obligations",
+   "at": {
+    "start": 15029,
+    "end": 15364,
+    "quote": "13. Transfer of Rights and Obligations\n\n13.1 The Customer shall not assign or sub-contract this Agreement or any part of it without prior consent of APHA in writing.\n\n13.2 The Secretary of State and/or APHA may at any time, on written notice to the Customer, transfer or assign all or any rights and/or obligations under the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": {
+    "start": 15069,
+    "end": 15194,
+    "quote": "13.1 The Customer shall not assign or sub-contract this Agreement or any part of it without prior consent of APHA in writing."
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "at": {
+    "start": 15196,
+    "end": 15364,
+    "quote": "13.2 The Secretary of State and/or APHA may at any time, on written notice to the Customer, transfer or assign all or any rights and/or obligations under the Agreement."
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Waiver and Variation",
+   "at": {
+    "start": 15366,
+    "end": 15981,
+    "quote": "14. Waiver and Variation\n\n14.1 No delay by the Secretary of State or by APHA in enforcing or expressing any right, either arising out of the Agreement or any right in respect of any breach of the Agreement by the Customer, shall constitute a waiver of such right.\n\n14.2 No waiver by the Secretary of State or by APHA of any breach of the Customer’s obligations shall constitute a waiver of any other prior or subsequent breach.\n\n14.3 Any variation of any provision of this Agreement must be effected in writing and issued by APHA. No purported variation by any other means shall bind the Secretary of State or APHA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "at": {
+    "start": 15392,
+    "end": 15629,
+    "quote": "14.1 No delay by the Secretary of State or by APHA in enforcing or expressing any right, either arising out of the Agreement or any right in respect of any breach of the Agreement by the Customer, shall constitute a waiver of such right."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "at": {
+    "start": 15631,
+    "end": 15793,
+    "quote": "14.2 No waiver by the Secretary of State or by APHA of any breach of the Customer’s obligations shall constitute a waiver of any other prior or subsequent breach."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "at": {
+    "start": 15795,
+    "end": 15981,
+    "quote": "14.3 Any variation of any provision of this Agreement must be effected in writing and issued by APHA. No purported variation by any other means shall bind the Secretary of State or APHA."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Subcontracting",
+   "at": {
+    "start": 15983,
+    "end": 16098,
+    "quote": "15. Subcontracting\n\nAPHA shall be free to subcontract or otherwise deal with the whole or any part of the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Legal Relationship",
+   "at": {
+    "start": 16100,
+    "end": 16847,
+    "quote": "16. Legal Relationship\n\n16.1 Nothing in this Agreement shall be construed so as to create a partnership or joint venture between the parties or have the effect of making any employee of the Customer a servant of the Secretary of State, APHA or the Crown or of making any official of the Secretary of State or APHA an employee or servant of the Customer.\n\n16.2 Neither of the parties shall act or describe itself as the agent of the other, nor shall it make or represent that it has authority to make any commitments on the other’s behalf.\n\n16.3 For the purposes of the Contracts (Rights of Third Parties) Act 1999, this Agreement is not intended to, and does not give any person who is not a party to it any right to enforce any of its provisions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "at": {
+    "start": 16124,
+    "end": 16453,
+    "quote": "16.1 Nothing in this Agreement shall be construed so as to create a partnership or joint venture between the parties or have the effect of making any employee of the Customer a servant of the Secretary of State, APHA or the Crown or of making any official of the Secretary of State or APHA an employee or servant of the Customer."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.2",
+   "label": "16.2",
+   "at": {
+    "start": 16455,
+    "end": 16638,
+    "quote": "16.2 Neither of the parties shall act or describe itself as the agent of the other, nor shall it make or represent that it has authority to make any commitments on the other’s behalf."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.3",
+   "label": "16.3",
+   "at": {
+    "start": 16640,
+    "end": 16847,
+    "quote": "16.3 For the purposes of the Contracts (Rights of Third Parties) Act 1999, this Agreement is not intended to, and does not give any person who is not a party to it any right to enforce any of its provisions."
+   },
+   "parent": "c16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Severability",
+   "at": {
+    "start": 16849,
+    "end": 17006,
+    "quote": "17. Severability\n\nIf any part of the Agreement is unenforceable, such unenforceability shall not affect the enforceability of the remainder of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Notices",
+   "at": {
+    "start": 17008,
+    "end": 17251,
+    "quote": "18. Notices\n\nAny notices to be issued shall be in writing to the Parties’ representatives as identified in Clause C of the Agreement and if sent by prepaid first class post shall be deemed to be served on the second Business Day after posting."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Jurisdiction and Governing Law",
+   "at": {
+    "start": 17253,
+    "end": 17399,
+    "quote": "19. Jurisdiction and Governing Law\n\nThis Agreement is subject to English law and to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p2",
+   "name": "Customer",
+   "kind": "other",
+   "at": {
+    "start": 967,
+    "end": 975,
+    "quote": "Customer"
+   },
+   "role": "Customer",
+   "note": "Template: no name given; may be person(s), firm or company",
+   "mentions": [
+    {
+     "start": 137,
+     "end": 145,
+     "quote": "Customer"
+    },
+    {
+     "start": 355,
+     "end": 363,
+     "quote": "Customer"
+    },
+    {
+     "start": 479,
+     "end": 487,
+     "quote": "Customer"
+    },
+    {
+     "start": 967,
+     "end": 975,
+     "quote": "Customer"
+    },
+    {
+     "start": 1058,
+     "end": 1066,
+     "quote": "Customer"
+    },
+    {
+     "start": 1941,
+     "end": 1949,
+     "quote": "Customer"
+    },
+    {
+     "start": 2953,
+     "end": 2961,
+     "quote": "Customer"
+    },
+    {
+     "start": 3522,
+     "end": 3530,
+     "quote": "Customer"
+    },
+    {
+     "start": 3810,
+     "end": 3818,
+     "quote": "Customer"
+    },
+    {
+     "start": 3902,
+     "end": 3910,
+     "quote": "Customer"
+    },
+    {
+     "start": 4043,
+     "end": 4051,
+     "quote": "Customer"
+    },
+    {
+     "start": 4201,
+     "end": 4209,
+     "quote": "Customer"
+    },
+    {
+     "start": 4308,
+     "end": 4316,
+     "quote": "Customer"
+    },
+    {
+     "start": 4356,
+     "end": 4364,
+     "quote": "Customer"
+    },
+    {
+     "start": 4580,
+     "end": 4588,
+     "quote": "Customer"
+    },
+    {
+     "start": 4937,
+     "end": 4945,
+     "quote": "Customer"
+    },
+    {
+     "start": 5132,
+     "end": 5140,
+     "quote": "Customer"
+    },
+    {
+     "start": 5151,
+     "end": 5159,
+     "quote": "Customer"
+    },
+    {
+     "start": 5436,
+     "end": 5444,
+     "quote": "Customer"
+    },
+    {
+     "start": 5680,
+     "end": 5688,
+     "quote": "Customer"
+    },
+    {
+     "start": 5794,
+     "end": 5802,
+     "quote": "Customer"
+    },
+    {
+     "start": 5926,
+     "end": 5934,
+     "quote": "Customer"
+    },
+    {
+     "start": 6126,
+     "end": 6134,
+     "quote": "Customer"
+    },
+    {
+     "start": 6421,
+     "end": 6429,
+     "quote": "Customer"
+    },
+    {
+     "start": 6521,
+     "end": 6529,
+     "quote": "Customer"
+    },
+    {
+     "start": 6586,
+     "end": 6594,
+     "quote": "Customer"
+    },
+    {
+     "start": 6888,
+     "end": 6896,
+     "quote": "Customer"
+    },
+    {
+     "start": 6955,
+     "end": 6963,
+     "quote": "Customer"
+    },
+    {
+     "start": 6986,
+     "end": 6994,
+     "quote": "Customer"
+    },
+    {
+     "start": 7147,
+     "end": 7155,
+     "quote": "Customer"
+    },
+    {
+     "start": 8490,
+     "end": 8498,
+     "quote": "Customer"
+    },
+    {
+     "start": 8971,
+     "end": 8979,
+     "quote": "Customer"
+    },
+    {
+     "start": 9120,
+     "end": 9128,
+     "quote": "Customer"
+    },
+    {
+     "start": 9400,
+     "end": 9408,
+     "quote": "Customer"
+    },
+    {
+     "start": 9572,
+     "end": 9580,
+     "quote": "Customer"
+    },
+    {
+     "start": 9701,
+     "end": 9709,
+     "quote": "Customer"
+    },
+    {
+     "start": 9858,
+     "end": 9866,
+     "quote": "Customer"
+    },
+    {
+     "start": 10299,
+     "end": 10307,
+     "quote": "Customer"
+    },
+    {
+     "start": 10548,
+     "end": 10556,
+     "quote": "Customer"
+    },
+    {
+     "start": 10654,
+     "end": 10662,
+     "quote": "Customer"
+    },
+    {
+     "start": 10677,
+     "end": 10685,
+     "quote": "Customer"
+    },
+    {
+     "start": 10811,
+     "end": 10819,
+     "quote": "Customer"
+    },
+    {
+     "start": 11038,
+     "end": 11046,
+     "quote": "Customer"
+    },
+    {
+     "start": 11309,
+     "end": 11317,
+     "quote": "Customer"
+    },
+    {
+     "start": 12500,
+     "end": 12508,
+     "quote": "Customer"
+    },
+    {
+     "start": 12676,
+     "end": 12684,
+     "quote": "Customer"
+    },
+    {
+     "start": 13353,
+     "end": 13361,
+     "quote": "Customer"
+    },
+    {
+     "start": 13379,
+     "end": 13387,
+     "quote": "Customer"
+    },
+    {
+     "start": 13542,
+     "end": 13550,
+     "quote": "Customer"
+    },
+    {
+     "start": 13874,
+     "end": 13882,
+     "quote": "Customer"
+    },
+    {
+     "start": 14108,
+     "end": 14116,
+     "quote": "Customer"
+    },
+    {
+     "start": 14801,
+     "end": 14809,
+     "quote": "Customer"
+    },
+    {
+     "start": 15018,
+     "end": 15026,
+     "quote": "Customer"
+    },
+    {
+     "start": 15078,
+     "end": 15086,
+     "quote": "Customer"
+    },
+    {
+     "start": 15278,
+     "end": 15286,
+     "quote": "Customer"
+    },
+    {
+     "start": 15579,
+     "end": 15587,
+     "quote": "Customer"
+    },
+    {
+     "start": 15704,
+     "end": 15712,
+     "quote": "Customer"
+    },
+    {
+     "start": 16290,
+     "end": 16298,
+     "quote": "Customer"
+    },
+    {
+     "start": 16444,
+     "end": 16452,
+     "quote": "Customer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of State for Environment, Food and Rural Affairs",
+   "kind": "public_body",
+   "at": {
+    "start": 1792,
+    "end": 1850,
+    "quote": "Secretary of State for Environment, Food and Rural Affairs"
+   },
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State"
+   ],
+   "note": "Contracting party, acting through APHA",
+   "mentions": [
+    {
+     "start": 452,
+     "end": 470,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1762,
+     "end": 1780,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1792,
+     "end": 1850,
+     "quote": "Secretary of State for Environment, Food and Rural Affairs"
+    },
+    {
+     "start": 2497,
+     "end": 2515,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2709,
+     "end": 2727,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4668,
+     "end": 4686,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5371,
+     "end": 5389,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5641,
+     "end": 5659,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 9023,
+     "end": 9041,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 9613,
+     "end": 9631,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 9753,
+     "end": 9771,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14741,
+     "end": 14759,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14825,
+     "end": 14843,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14893,
+     "end": 14911,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15205,
+     "end": 15223,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15413,
+     "end": 15431,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15653,
+     "end": 15671,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15954,
+     "end": 15972,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16316,
+     "end": 16334,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16387,
+     "end": 16405,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Animal and Plant Health Agency",
+   "kind": "public_body",
+   "at": {
+    "start": 2441,
+    "end": 2471,
+    "quote": "Animal and Plant Health Agency"
+   },
+   "role": "APHA",
+   "aliases": [
+    "APHA"
+   ],
+   "mentions": [
+    {
+     "start": 76,
+     "end": 80,
+     "quote": "APHA"
+    },
+    {
+     "start": 913,
+     "end": 917,
+     "quote": "APHA"
+    },
+    {
+     "start": 1870,
+     "end": 1874,
+     "quote": "APHA"
+    },
+    {
+     "start": 1929,
+     "end": 1933,
+     "quote": "APHA"
+    },
+    {
+     "start": 2420,
+     "end": 2424,
+     "quote": "APHA"
+    },
+    {
+     "start": 2441,
+     "end": 2471,
+     "quote": "Animal and Plant Health Agency"
+    },
+    {
+     "start": 2697,
+     "end": 2701,
+     "quote": "APHA"
+    },
+    {
+     "start": 2769,
+     "end": 2773,
+     "quote": "APHA"
+    },
+    {
+     "start": 2930,
+     "end": 2934,
+     "quote": "APHA"
+    },
+    {
+     "start": 3747,
+     "end": 3751,
+     "quote": "APHA"
+    },
+    {
+     "start": 3997,
+     "end": 4001,
+     "quote": "APHA"
+    },
+    {
+     "start": 4165,
+     "end": 4169,
+     "quote": "APHA"
+    },
+    {
+     "start": 4245,
+     "end": 4249,
+     "quote": "APHA"
+    },
+    {
+     "start": 4519,
+     "end": 4523,
+     "quote": "APHA"
+    },
+    {
+     "start": 4658,
+     "end": 4662,
+     "quote": "APHA"
+    },
+    {
+     "start": 5170,
+     "end": 5174,
+     "quote": "APHA"
+    },
+    {
+     "start": 5281,
+     "end": 5285,
+     "quote": "APHA"
+    },
+    {
+     "start": 5361,
+     "end": 5365,
+     "quote": "APHA"
+    },
+    {
+     "start": 5391,
+     "end": 5395,
+     "quote": "APHA"
+    },
+    {
+     "start": 5631,
+     "end": 5635,
+     "quote": "APHA"
+    },
+    {
+     "start": 5806,
+     "end": 5810,
+     "quote": "APHA"
+    },
+    {
+     "start": 6157,
+     "end": 6161,
+     "quote": "APHA"
+    },
+    {
+     "start": 6174,
+     "end": 6178,
+     "quote": "APHA"
+    },
+    {
+     "start": 6494,
+     "end": 6498,
+     "quote": "APHA"
+    },
+    {
+     "start": 7067,
+     "end": 7071,
+     "quote": "APHA"
+    },
+    {
+     "start": 7099,
+     "end": 7103,
+     "quote": "APHA"
+    },
+    {
+     "start": 7223,
+     "end": 7227,
+     "quote": "APHA"
+    },
+    {
+     "start": 7268,
+     "end": 7272,
+     "quote": "APHA"
+    },
+    {
+     "start": 7313,
+     "end": 7317,
+     "quote": "APHA"
+    },
+    {
+     "start": 8053,
+     "end": 8057,
+     "quote": "APHA"
+    },
+    {
+     "start": 8309,
+     "end": 8313,
+     "quote": "APHA"
+    },
+    {
+     "start": 8389,
+     "end": 8393,
+     "quote": "APHA"
+    },
+    {
+     "start": 8830,
+     "end": 8834,
+     "quote": "APHA"
+    },
+    {
+     "start": 9601,
+     "end": 9605,
+     "quote": "APHA"
+    },
+    {
+     "start": 9687,
+     "end": 9691,
+     "quote": "APHA"
+    },
+    {
+     "start": 9741,
+     "end": 9745,
+     "quote": "APHA"
+    },
+    {
+     "start": 10366,
+     "end": 10370,
+     "quote": "APHA"
+    },
+    {
+     "start": 10461,
+     "end": 10465,
+     "quote": "APHA"
+    },
+    {
+     "start": 10516,
+     "end": 10520,
+     "quote": "APHA"
+    },
+    {
+     "start": 10629,
+     "end": 10633,
+     "quote": "APHA"
+    },
+    {
+     "start": 10690,
+     "end": 10694,
+     "quote": "APHA"
+    },
+    {
+     "start": 10798,
+     "end": 10802,
+     "quote": "APHA"
+    },
+    {
+     "start": 10841,
+     "end": 10845,
+     "quote": "APHA"
+    },
+    {
+     "start": 11097,
+     "end": 11101,
+     "quote": "APHA"
+    },
+    {
+     "start": 11341,
+     "end": 11345,
+     "quote": "APHA"
+    },
+    {
+     "start": 11484,
+     "end": 11488,
+     "quote": "APHA"
+    },
+    {
+     "start": 12488,
+     "end": 12492,
+     "quote": "APHA"
+    },
+    {
+     "start": 12589,
+     "end": 12593,
+     "quote": "APHA"
+    },
+    {
+     "start": 12698,
+     "end": 12702,
+     "quote": "APHA"
+    },
+    {
+     "start": 13278,
+     "end": 13282,
+     "quote": "APHA"
+    },
+    {
+     "start": 14729,
+     "end": 14733,
+     "quote": "APHA"
+    },
+    {
+     "start": 14813,
+     "end": 14817,
+     "quote": "APHA"
+    },
+    {
+     "start": 14881,
+     "end": 14885,
+     "quote": "APHA"
+    },
+    {
+     "start": 15178,
+     "end": 15182,
+     "quote": "APHA"
+    },
+    {
+     "start": 15231,
+     "end": 15235,
+     "quote": "APHA"
+    },
+    {
+     "start": 15438,
+     "end": 15442,
+     "quote": "APHA"
+    },
+    {
+     "start": 15678,
+     "end": 15682,
+     "quote": "APHA"
+    },
+    {
+     "start": 15891,
+     "end": 15895,
+     "quote": "APHA"
+    },
+    {
+     "start": 15976,
+     "end": 15980,
+     "quote": "APHA"
+    },
+    {
+     "start": 16003,
+     "end": 16007,
+     "quote": "APHA"
+    },
+    {
+     "start": 16336,
+     "end": 16340,
+     "quote": "APHA"
+    },
+    {
+     "start": 16409,
+     "end": 16413,
+     "quote": "APHA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Crown",
+   "kind": "public_body",
+   "at": {
+    "start": 4695,
+    "end": 4700,
+    "quote": "Crown"
+   },
+   "note": "Not a signatory; indemnified and protected by the liability limits",
+   "mentions": [
+    {
+     "start": 4695,
+     "end": 4700,
+     "quote": "Crown"
+    },
+    {
+     "start": 5403,
+     "end": 5408,
+     "quote": "Crown"
+    },
+    {
+     "start": 5667,
+     "end": 5672,
+     "quote": "Crown"
+    },
+    {
+     "start": 16348,
+     "end": 16353,
+     "quote": "Crown"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "National Audit Office",
+   "kind": "public_body",
+   "at": {
+    "start": 9053,
+    "end": 9074,
+    "quote": "National Audit Office"
+   },
+   "note": "Not a signatory; given access rights",
+   "not_in": [
+    "National Audit Office Access"
+   ],
+   "mentions": [
+    {
+     "start": 9053,
+     "end": 9074,
+     "quote": "National Audit Office"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "European Court of Auditors",
+   "kind": "public_body",
+   "at": {
+    "start": 9078,
+    "end": 9104,
+    "quote": "European Court of Auditors"
+   },
+   "note": "Not a signatory; given access rights",
+   "mentions": [
+    {
+     "start": 9078,
+     "end": 9104,
+     "quote": "European Court of Auditors"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 294,
+    "end": 318,
+    "quote": "Acknowledgement of Order"
+   },
+   "meaning": {
+    "start": 326,
+    "end": 405,
+    "quote": "the document setting out the Customer’s requirements for the supply of Services"
+   },
+   "uses": [
+    {
+     "start": 294,
+     "end": 318,
+     "quote": "Acknowledgement of Order"
+    },
+    {
+     "start": 1970,
+     "end": 1994,
+     "quote": "Acknowledgement of Order"
+    },
+    {
+     "start": 2874,
+     "end": 2898,
+     "quote": "Acknowledgement of Order"
+    },
+    {
+     "start": 3102,
+     "end": 3126,
+     "quote": "Acknowledgement of Order"
+    },
+    {
+     "start": 5834,
+     "end": 5858,
+     "quote": "Acknowledgement of Order"
+    },
+    {
+     "start": 7834,
+     "end": 7858,
+     "quote": "Acknowledgement of Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 409,
+    "end": 418,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 426,
+    "end": 573,
+    "quote": "the agreement between the Secretary of State and the Customer as evidenced by this document and comprising the Order and these terms and conditions"
+   },
+   "uses": [
+    {
+     "start": 169,
+     "end": 178,
+     "quote": "Agreement"
+    },
+    {
+     "start": 227,
+     "end": 236,
+     "quote": "Agreement"
+    },
+    {
+     "start": 409,
+     "end": 418,
+     "quote": "Agreement"
+    },
+    {
+     "start": 929,
+     "end": 938,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1027,
+     "end": 1036,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1152,
+     "end": 1161,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5043,
+     "end": 5052,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5348,
+     "end": 5357,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5735,
+     "end": 5744,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6106,
+     "end": 6115,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6458,
+     "end": 6467,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6805,
+     "end": 6814,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7300,
+     "end": 7309,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7748,
+     "end": 7757,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8475,
+     "end": 8484,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8691,
+     "end": 8700,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11204,
+     "end": 11213,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11602,
+     "end": 11611,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11716,
+     "end": 11725,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12256,
+     "end": 12265,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12457,
+     "end": 12466,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12940,
+     "end": 12949,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13046,
+     "end": 13055,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13194,
+     "end": 13203,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13302,
+     "end": 13311,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14428,
+     "end": 14437,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14591,
+     "end": 14600,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14657,
+     "end": 14666,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14719,
+     "end": 14728,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14978,
+     "end": 14987,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15125,
+     "end": 15134,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15354,
+     "end": 15363,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15507,
+     "end": 15516,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15562,
+     "end": 15571,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15839,
+     "end": 15848,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16145,
+     "end": 16154,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16720,
+     "end": 16729,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16886,
+     "end": 16895,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16996,
+     "end": 17005,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17131,
+     "end": 17140,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17294,
+     "end": 17303,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 577,
+    "end": 590,
+    "quote": "Background IP"
+   },
+   "meaning": {
+    "start": 598,
+    "end": 837,
+    "quote": "any Intellectual Property, excluding Foreground IP, owned or controlled by any party arising before commencement of or acquired in parallel with carrying out of the Services, which is necessary or may be useful in carrying out the Services"
+   },
+   "uses": [
+    {
+     "start": 577,
+     "end": 590,
+     "quote": "Background IP"
+    },
+    {
+     "start": 11507,
+     "end": 11520,
+     "quote": "Background IP"
+    },
+    {
+     "start": 11665,
+     "end": 11678,
+     "quote": "Background IP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 841,
+    "end": 865,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 873,
+    "end": 963,
+    "quote": "any information given to or obtained by APHA under this Agreement relating to the Services"
+   },
+   "uses": [
+    {
+     "start": 841,
+     "end": 865,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 967,
+    "end": 975,
+    "quote": "Customer"
+   },
+   "meaning": {
+    "start": 983,
+    "end": 1046,
+    "quote": "the person(s), firm or company to whom this Agreement is issued"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 137,
+     "end": 145,
+     "quote": "Customer"
+    },
+    {
+     "start": 355,
+     "end": 363,
+     "quote": "Customer"
+    },
+    {
+     "start": 479,
+     "end": 487,
+     "quote": "Customer"
+    },
+    {
+     "start": 967,
+     "end": 975,
+     "quote": "Customer"
+    },
+    {
+     "start": 1058,
+     "end": 1066,
+     "quote": "Customer"
+    },
+    {
+     "start": 1941,
+     "end": 1949,
+     "quote": "Customer"
+    },
+    {
+     "start": 2953,
+     "end": 2961,
+     "quote": "Customer"
+    },
+    {
+     "start": 3522,
+     "end": 3530,
+     "quote": "Customer"
+    },
+    {
+     "start": 3810,
+     "end": 3818,
+     "quote": "Customer"
+    },
+    {
+     "start": 3902,
+     "end": 3910,
+     "quote": "Customer"
+    },
+    {
+     "start": 4043,
+     "end": 4051,
+     "quote": "Customer"
+    },
+    {
+     "start": 4201,
+     "end": 4209,
+     "quote": "Customer"
+    },
+    {
+     "start": 4308,
+     "end": 4316,
+     "quote": "Customer"
+    },
+    {
+     "start": 4356,
+     "end": 4364,
+     "quote": "Customer"
+    },
+    {
+     "start": 4580,
+     "end": 4588,
+     "quote": "Customer"
+    },
+    {
+     "start": 4937,
+     "end": 4945,
+     "quote": "Customer"
+    },
+    {
+     "start": 5132,
+     "end": 5140,
+     "quote": "Customer"
+    },
+    {
+     "start": 5151,
+     "end": 5159,
+     "quote": "Customer"
+    },
+    {
+     "start": 5436,
+     "end": 5444,
+     "quote": "Customer"
+    },
+    {
+     "start": 5680,
+     "end": 5688,
+     "quote": "Customer"
+    },
+    {
+     "start": 5794,
+     "end": 5802,
+     "quote": "Customer"
+    },
+    {
+     "start": 5926,
+     "end": 5934,
+     "quote": "Customer"
+    },
+    {
+     "start": 6126,
+     "end": 6134,
+     "quote": "Customer"
+    },
+    {
+     "start": 6421,
+     "end": 6429,
+     "quote": "Customer"
+    },
+    {
+     "start": 6521,
+     "end": 6529,
+     "quote": "Customer"
+    },
+    {
+     "start": 6586,
+     "end": 6594,
+     "quote": "Customer"
+    },
+    {
+     "start": 6888,
+     "end": 6896,
+     "quote": "Customer"
+    },
+    {
+     "start": 6955,
+     "end": 6963,
+     "quote": "Customer"
+    },
+    {
+     "start": 6986,
+     "end": 6994,
+     "quote": "Customer"
+    },
+    {
+     "start": 7147,
+     "end": 7155,
+     "quote": "Customer"
+    },
+    {
+     "start": 8490,
+     "end": 8498,
+     "quote": "Customer"
+    },
+    {
+     "start": 8971,
+     "end": 8979,
+     "quote": "Customer"
+    },
+    {
+     "start": 9120,
+     "end": 9128,
+     "quote": "Customer"
+    },
+    {
+     "start": 9400,
+     "end": 9408,
+     "quote": "Customer"
+    },
+    {
+     "start": 9572,
+     "end": 9580,
+     "quote": "Customer"
+    },
+    {
+     "start": 9701,
+     "end": 9709,
+     "quote": "Customer"
+    },
+    {
+     "start": 9858,
+     "end": 9866,
+     "quote": "Customer"
+    },
+    {
+     "start": 10299,
+     "end": 10307,
+     "quote": "Customer"
+    },
+    {
+     "start": 10548,
+     "end": 10556,
+     "quote": "Customer"
+    },
+    {
+     "start": 10654,
+     "end": 10662,
+     "quote": "Customer"
+    },
+    {
+     "start": 10677,
+     "end": 10685,
+     "quote": "Customer"
+    },
+    {
+     "start": 10811,
+     "end": 10819,
+     "quote": "Customer"
+    },
+    {
+     "start": 11038,
+     "end": 11046,
+     "quote": "Customer"
+    },
+    {
+     "start": 11309,
+     "end": 11317,
+     "quote": "Customer"
+    },
+    {
+     "start": 12500,
+     "end": 12508,
+     "quote": "Customer"
+    },
+    {
+     "start": 12676,
+     "end": 12684,
+     "quote": "Customer"
+    },
+    {
+     "start": 13353,
+     "end": 13361,
+     "quote": "Customer"
+    },
+    {
+     "start": 13379,
+     "end": 13387,
+     "quote": "Customer"
+    },
+    {
+     "start": 13542,
+     "end": 13550,
+     "quote": "Customer"
+    },
+    {
+     "start": 13874,
+     "end": 13882,
+     "quote": "Customer"
+    },
+    {
+     "start": 14108,
+     "end": 14116,
+     "quote": "Customer"
+    },
+    {
+     "start": 14801,
+     "end": 14809,
+     "quote": "Customer"
+    },
+    {
+     "start": 15018,
+     "end": 15026,
+     "quote": "Customer"
+    },
+    {
+     "start": 15078,
+     "end": 15086,
+     "quote": "Customer"
+    },
+    {
+     "start": 15278,
+     "end": 15286,
+     "quote": "Customer"
+    },
+    {
+     "start": 15579,
+     "end": 15587,
+     "quote": "Customer"
+    },
+    {
+     "start": 15704,
+     "end": 15712,
+     "quote": "Customer"
+    },
+    {
+     "start": 16290,
+     "end": 16298,
+     "quote": "Customer"
+    },
+    {
+     "start": 16444,
+     "end": 16452,
+     "quote": "Customer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1192,
+    "end": 1205,
+    "quote": "Foreground IP"
+   },
+   "meaning": {
+    "start": 1213,
+    "end": 1355,
+    "quote": "any Intellectual Property as are obtained, found, produced, devised, developed, or generated in the course of the carrying out of the Services"
+   },
+   "uses": [
+    {
+     "start": 635,
+     "end": 648,
+     "quote": "Foreground IP"
+    },
+    {
+     "start": 1192,
+     "end": 1205,
+     "quote": "Foreground IP"
+    },
+    {
+     "start": 10073,
+     "end": 10086,
+     "quote": "Foreground IP"
+    },
+    {
+     "start": 11219,
+     "end": 11232,
+     "quote": "Foreground IP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1359,
+    "end": 1380,
+    "quote": "Intellectual Property"
+   },
+   "meaning": {
+    "start": 1388,
+    "end": 1758,
+    "quote": "any patent, copyright, design right, registered design, trademark or service mark, trade name, know-how, patentable invention for the purposes of the Patents Act 1977, database right for the purposes of the Copyright and Rights in Databases Regulations 1997, domain name or know-how and any application for any of the foregoing and any similar rights in any jurisdiction"
+   },
+   "uses": [
+    {
+     "start": 602,
+     "end": 623,
+     "quote": "Intellectual Property"
+    },
+    {
+     "start": 1217,
+     "end": 1238,
+     "quote": "Intellectual Property"
+    },
+    {
+     "start": 1359,
+     "end": 1380,
+     "quote": "Intellectual Property"
+    },
+    {
+     "start": 4479,
+     "end": 4500,
+     "quote": "Intellectual Property"
+    },
+    {
+     "start": 4953,
+     "end": 4974,
+     "quote": "Intellectual Property"
+    },
+    {
+     "start": 11107,
+     "end": 11128,
+     "quote": "Intellectual Property"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1762,
+    "end": 1780,
+    "quote": "Secretary of State"
+   },
+   "meaning": {
+    "start": 1788,
+    "end": 1874,
+    "quote": "the Secretary of State for Environment, Food and Rural Affairs acting through the APHA"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 452,
+     "end": 470,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1762,
+     "end": 1780,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1792,
+     "end": 1810,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2497,
+     "end": 2515,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2709,
+     "end": 2727,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4668,
+     "end": 4686,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5371,
+     "end": 5389,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5641,
+     "end": 5659,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 9023,
+     "end": 9041,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 9613,
+     "end": 9631,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 9753,
+     "end": 9771,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14741,
+     "end": 14759,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14825,
+     "end": 14843,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14893,
+     "end": 14911,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15205,
+     "end": 15223,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15413,
+     "end": 15431,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15653,
+     "end": 15671,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15954,
+     "end": 15972,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16316,
+     "end": 16334,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16387,
+     "end": 16405,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1882,
+    "end": 1890,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 1898,
+    "end": 2098,
+    "quote": "the services to be supplied by APHA to the Customer as specified in the Acknowledgement of Order and shall, where the context so admits, include materials, articles and goods to be supplied thereunder"
+   },
+   "uses": [
+    {
+     "start": 397,
+     "end": 405,
+     "quote": "Services"
+    },
+    {
+     "start": 763,
+     "end": 771,
+     "quote": "Services"
+    },
+    {
+     "start": 829,
+     "end": 837,
+     "quote": "Services"
+    },
+    {
+     "start": 955,
+     "end": 963,
+     "quote": "Services"
+    },
+    {
+     "start": 1347,
+     "end": 1355,
+     "quote": "Services"
+    },
+    {
+     "start": 1882,
+     "end": 1890,
+     "quote": "Services"
+    },
+    {
+     "start": 2633,
+     "end": 2641,
+     "quote": "Services"
+    },
+    {
+     "start": 2674,
+     "end": 2682,
+     "quote": "Services"
+    },
+    {
+     "start": 2795,
+     "end": 2803,
+     "quote": "Services"
+    },
+    {
+     "start": 2921,
+     "end": 2929,
+     "quote": "Services"
+    },
+    {
+     "start": 3032,
+     "end": 3040,
+     "quote": "Services"
+    },
+    {
+     "start": 3354,
+     "end": 3362,
+     "quote": "Services"
+    },
+    {
+     "start": 3449,
+     "end": 3457,
+     "quote": "Services"
+    },
+    {
+     "start": 3567,
+     "end": 3575,
+     "quote": "Services"
+    },
+    {
+     "start": 3670,
+     "end": 3678,
+     "quote": "Services"
+    },
+    {
+     "start": 3732,
+     "end": 3740,
+     "quote": "Services"
+    },
+    {
+     "start": 3959,
+     "end": 3967,
+     "quote": "Services"
+    },
+    {
+     "start": 4466,
+     "end": 4474,
+     "quote": "Services"
+    },
+    {
+     "start": 4561,
+     "end": 4569,
+     "quote": "Services"
+    },
+    {
+     "start": 5000,
+     "end": 5008,
+     "quote": "Services"
+    },
+    {
+     "start": 6653,
+     "end": 6661,
+     "quote": "Services"
+    },
+    {
+     "start": 6689,
+     "end": 6697,
+     "quote": "Services"
+    },
+    {
+     "start": 6830,
+     "end": 6838,
+     "quote": "Services"
+    },
+    {
+     "start": 8431,
+     "end": 8439,
+     "quote": "Services"
+    },
+    {
+     "start": 8820,
+     "end": 8828,
+     "quote": "Services"
+    },
+    {
+     "start": 8862,
+     "end": 8870,
+     "quote": "Services"
+    },
+    {
+     "start": 9169,
+     "end": 9177,
+     "quote": "Services"
+    },
+    {
+     "start": 9532,
+     "end": 9540,
+     "quote": "Services"
+    },
+    {
+     "start": 9964,
+     "end": 9972,
+     "quote": "Services"
+    },
+    {
+     "start": 10057,
+     "end": 10065,
+     "quote": "Services"
+    },
+    {
+     "start": 12656,
+     "end": 12664,
+     "quote": "Services"
+    },
+    {
+     "start": 12724,
+     "end": 12732,
+     "quote": "Services"
+    },
+    {
+     "start": 16089,
+     "end": 16097,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2102,
+    "end": 2110,
+    "quote": "Know-how"
+   },
+   "meaning": {
+    "start": 2131,
+    "end": 2416,
+    "quote": "all information, biological substances, organisms and materials (whether patentable or not), designs, drawings, techniques, processes, formulae, reports, specifications, practices, procedures, instructions, software and other technical information and data of any kind in whatever form"
+   },
+   "uses": [
+    {
+     "start": 2102,
+     "end": 2110,
+     "quote": "Know-how"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2420,
+    "end": 2424,
+    "quote": "APHA"
+   },
+   "meaning": {
+    "start": 2437,
+    "end": 2515,
+    "quote": "the Animal and Plant Health Agency, acting on behalf of the Secretary of State"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 76,
+     "end": 80,
+     "quote": "APHA"
+    },
+    {
+     "start": 913,
+     "end": 917,
+     "quote": "APHA"
+    },
+    {
+     "start": 1870,
+     "end": 1874,
+     "quote": "APHA"
+    },
+    {
+     "start": 1929,
+     "end": 1933,
+     "quote": "APHA"
+    },
+    {
+     "start": 2420,
+     "end": 2424,
+     "quote": "APHA"
+    },
+    {
+     "start": 2697,
+     "end": 2701,
+     "quote": "APHA"
+    },
+    {
+     "start": 2769,
+     "end": 2773,
+     "quote": "APHA"
+    },
+    {
+     "start": 2930,
+     "end": 2934,
+     "quote": "APHA"
+    },
+    {
+     "start": 3747,
+     "end": 3751,
+     "quote": "APHA"
+    },
+    {
+     "start": 3997,
+     "end": 4001,
+     "quote": "APHA"
+    },
+    {
+     "start": 4165,
+     "end": 4169,
+     "quote": "APHA"
+    },
+    {
+     "start": 4245,
+     "end": 4249,
+     "quote": "APHA"
+    },
+    {
+     "start": 4519,
+     "end": 4523,
+     "quote": "APHA"
+    },
+    {
+     "start": 4658,
+     "end": 4662,
+     "quote": "APHA"
+    },
+    {
+     "start": 5170,
+     "end": 5174,
+     "quote": "APHA"
+    },
+    {
+     "start": 5281,
+     "end": 5285,
+     "quote": "APHA"
+    },
+    {
+     "start": 5361,
+     "end": 5365,
+     "quote": "APHA"
+    },
+    {
+     "start": 5391,
+     "end": 5395,
+     "quote": "APHA"
+    },
+    {
+     "start": 5631,
+     "end": 5635,
+     "quote": "APHA"
+    },
+    {
+     "start": 5806,
+     "end": 5810,
+     "quote": "APHA"
+    },
+    {
+     "start": 6157,
+     "end": 6161,
+     "quote": "APHA"
+    },
+    {
+     "start": 6174,
+     "end": 6178,
+     "quote": "APHA"
+    },
+    {
+     "start": 6494,
+     "end": 6498,
+     "quote": "APHA"
+    },
+    {
+     "start": 7067,
+     "end": 7071,
+     "quote": "APHA"
+    },
+    {
+     "start": 7099,
+     "end": 7103,
+     "quote": "APHA"
+    },
+    {
+     "start": 7223,
+     "end": 7227,
+     "quote": "APHA"
+    },
+    {
+     "start": 7268,
+     "end": 7272,
+     "quote": "APHA"
+    },
+    {
+     "start": 7313,
+     "end": 7317,
+     "quote": "APHA"
+    },
+    {
+     "start": 8053,
+     "end": 8057,
+     "quote": "APHA"
+    },
+    {
+     "start": 8309,
+     "end": 8313,
+     "quote": "APHA"
+    },
+    {
+     "start": 8389,
+     "end": 8393,
+     "quote": "APHA"
+    },
+    {
+     "start": 8830,
+     "end": 8834,
+     "quote": "APHA"
+    },
+    {
+     "start": 9601,
+     "end": 9605,
+     "quote": "APHA"
+    },
+    {
+     "start": 9687,
+     "end": 9691,
+     "quote": "APHA"
+    },
+    {
+     "start": 9741,
+     "end": 9745,
+     "quote": "APHA"
+    },
+    {
+     "start": 10366,
+     "end": 10370,
+     "quote": "APHA"
+    },
+    {
+     "start": 10461,
+     "end": 10465,
+     "quote": "APHA"
+    },
+    {
+     "start": 10516,
+     "end": 10520,
+     "quote": "APHA"
+    },
+    {
+     "start": 10629,
+     "end": 10633,
+     "quote": "APHA"
+    },
+    {
+     "start": 10690,
+     "end": 10694,
+     "quote": "APHA"
+    },
+    {
+     "start": 10798,
+     "end": 10802,
+     "quote": "APHA"
+    },
+    {
+     "start": 10841,
+     "end": 10845,
+     "quote": "APHA"
+    },
+    {
+     "start": 11097,
+     "end": 11101,
+     "quote": "APHA"
+    },
+    {
+     "start": 11341,
+     "end": 11345,
+     "quote": "APHA"
+    },
+    {
+     "start": 11484,
+     "end": 11488,
+     "quote": "APHA"
+    },
+    {
+     "start": 12488,
+     "end": 12492,
+     "quote": "APHA"
+    },
+    {
+     "start": 12589,
+     "end": 12593,
+     "quote": "APHA"
+    },
+    {
+     "start": 12698,
+     "end": 12702,
+     "quote": "APHA"
+    },
+    {
+     "start": 13278,
+     "end": 13282,
+     "quote": "APHA"
+    },
+    {
+     "start": 14729,
+     "end": 14733,
+     "quote": "APHA"
+    },
+    {
+     "start": 14813,
+     "end": 14817,
+     "quote": "APHA"
+    },
+    {
+     "start": 14881,
+     "end": 14885,
+     "quote": "APHA"
+    },
+    {
+     "start": 15178,
+     "end": 15182,
+     "quote": "APHA"
+    },
+    {
+     "start": 15231,
+     "end": 15235,
+     "quote": "APHA"
+    },
+    {
+     "start": 15438,
+     "end": 15442,
+     "quote": "APHA"
+    },
+    {
+     "start": 15678,
+     "end": 15682,
+     "quote": "APHA"
+    },
+    {
+     "start": 15891,
+     "end": 15895,
+     "quote": "APHA"
+    },
+    {
+     "start": 15976,
+     "end": 15980,
+     "quote": "APHA"
+    },
+    {
+     "start": 16003,
+     "end": 16007,
+     "quote": "APHA"
+    },
+    {
+     "start": 16336,
+     "end": 16340,
+     "quote": "APHA"
+    },
+    {
+     "start": 16409,
+     "end": 16413,
+     "quote": "APHA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 7777,
+    "end": 7785,
+    "quote": "Payments"
+   },
+   "meaning": {
+    "start": 7790,
+    "end": 7858,
+    "quote": "the charges payable as are specified in the Acknowledgement of Order"
+   },
+   "note": "Given a meaning in passing: 'Payments are the charges ...'",
+   "uses": [
+    {
+     "start": 7763,
+     "end": 7771,
+     "quote": "Payments"
+    },
+    {
+     "start": 7777,
+     "end": 7785,
+     "quote": "Payments"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 10110,
+    "end": 10118,
+    "quote": "material"
+   },
+   "meaning": {
+    "start": 10073,
+    "end": 10107,
+    "quote": "Foreground IP or other information"
+   },
+   "uses": [
+    {
+     "start": 10110,
+     "end": 10118,
+     "quote": "material"
+    },
+    {
+     "start": 10239,
+     "end": 10247,
+     "quote": "material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 11752,
+    "end": 11765,
+    "quote": "Force Majeure"
+   },
+   "meaning": {
+    "start": 11799,
+    "end": 12002,
+    "quote": "any riot, strike, lockout, national emergency, terrorist event, outbreak of contagious or other notifiable human or animal disease and other events which are beyond the reasonable control of either party"
+   },
+   "uses": [
+    {
+     "start": 11732,
+     "end": 11745,
+     "quote": "Force Majeure"
+    },
+    {
+     "start": 11752,
+     "end": 11765,
+     "quote": "Force Majeure"
+    },
+    {
+     "start": 12181,
+     "end": 12194,
+     "quote": "Force Majeure"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 46,
+    "end": 80,
+    "quote": "with the written agreement of APHA"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5301,
+    "end": 5365,
+    "quote": "In the event of any breach or breaches of this Agreement by APHA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 6142,
+    "end": 6161,
+    "quote": "if required by APHA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 6509,
+    "end": 6547,
+    "quote": "without the Customer’s written consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6897,
+    "end": 7426,
+    "quote": "providing that the information:\n\n(i) is acquired from the Customer or is specific to the Customer’s business; and\n\n(ii) has not been developed or generated independently APHA; or\n\n(iii) has not been in APHA’s possession prior to acquisition from the Customer; or\n\n(iv) is not in the public domain at the time of disclosure to APHA, or at any time after its disclosure to APHA, through no breach of this Agreement by APHA; or\n\n(v) is not required to be disclosed pursuant to any court order or statutory or other legal requirement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 7860,
+    "end": 7905,
+    "quote": "subject to the receipt of a valid VAT invoice"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7907,
+    "end": 7993,
+    "quote": "Where the amount of any charge or the times for its payment have not been so specified"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 8089,
+    "end": 8131,
+    "quote": "If any payment is not made by the due date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 8346,
+    "end": 8388,
+    "quote": "if any payment is not made on the due date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 8444,
+    "end": 8460,
+    "quote": "if it thinks fit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 9772,
+    "end": 9803,
+    "quote": "without obtaining such approval"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 10035,
+    "end": 10228,
+    "quote": "In the event that the Services yields Foreground IP or other information (“material”) that reasonably gives serious concern for public health or animal health or welfare of the UK animal sector"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 10319,
+    "end": 10351,
+    "quote": "insofar as it is reasonably able"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 10498,
+    "end": 10628,
+    "quote": "In the event that APHA is of the opinion that the Customer is not taking all reasonable steps to rectify such factors as aforesaid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10780,
+    "end": 10839,
+    "quote": "In the event that APHA and the Customer are unable to agree"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 12117,
+    "end": 12194,
+    "quote": "if the delay or failure results from events or circumstances of Force Majeure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 12544,
+    "end": 12587,
+    "quote": "On receipt of written notice of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 12665,
+    "end": 12752,
+    "quote": "unless the Customer shall notify APHA that any part of the Services should be completed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 12754,
+    "end": 12775,
+    "quote": "On such a termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 12997,
+    "end": 13136,
+    "quote": "where: that other party commits a breach of this Agreement which the party serving the notice reasonably considers is not capable of remedy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 13141,
+    "end": 13270,
+    "quote": "that other party has continued in any breach of this Agreement for more than 30 days after being warned in writing of such breach"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 13362,
+    "end": 13857,
+    "quote": "if:-\n\n11.3.1 the Customer is a company, and the company passes a resolution or the court makes an order that it should be wound up or that an administrator be appointed, or if the Customer makes a composition or an arrangement with its creditors, or if a receiver or manager or administrator on behalf of a creditor is appointed, or if circumstances arise which entitle the court or a creditor to appoint a receiver, manager or administrator or which entitle the court to make a winding up order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 13870,
+    "end": 14091,
+    "quote": "the Customer being an individual at any time becomes bankrupt, or has a receiving order made against him or her or makes any composition or arrangement with or for the benefit of his or her creditors, or purports to do so"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 14104,
+    "end": 14373,
+    "quote": "the Customer is a partnership and any partner thereof at any time becomes bankrupt, or has a receiving order made against him or her, or any partner or the partnership makes any composition or arrangement with or for the benefit of their creditors, or purports to do so"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 14694,
+    "end": 14728,
+    "quote": "Upon termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": {
+    "start": 15153,
+    "end": 15193,
+    "quote": "without prior consent of APHA in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 15253,
+    "end": 15286,
+    "quote": "on written notice to the Customer"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": {
+    "start": 3695,
+    "end": 3703,
+    "quote": "one year"
+   },
+   "unit": "year",
+   "role": "period",
+   "value": "1",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": {
+    "start": 8024,
+    "end": 8031,
+    "quote": "30 days"
+   },
+   "unit": "day",
+   "role": "deadline",
+   "value": "30",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": {
+    "start": 12519,
+    "end": 12527,
+    "quote": "2 months"
+   },
+   "unit": "month",
+   "role": "notice",
+   "value": "2",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": {
+    "start": 13218,
+    "end": 13225,
+    "quote": "30 days"
+   },
+   "unit": "day",
+   "role": "deadline",
+   "value": "30",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": {
+    "start": 17217,
+    "end": 17236,
+    "quote": "second Business Day"
+   },
+   "unit": "business_day",
+   "role": "other",
+   "value": "2",
+   "note": "Deemed service of notices",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 3064,
+    "end": 3126,
+    "quote": "within the time period set out in the Acknowledgement of Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 3679,
+    "end": 3740,
+    "quote": "for a period of one year following completion of the Services"
+   },
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 3714,
+    "end": 3740,
+    "quote": "completion of the Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 8017,
+    "end": 8087,
+    "quote": "within 30 days of the submission by APHA of an invoice for that charge"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 8035,
+    "end": 8087,
+    "quote": "the submission by APHA of an invoice for that charge"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "at": {
+    "start": 8262,
+    "end": 8313,
+    "quote": "from the due date until payment is received by APHA"
+   },
+   "anchor": {
+    "start": 8286,
+    "end": 8313,
+    "quote": "payment is received by APHA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "at": {
+    "start": 9658,
+    "end": 9668,
+    "quote": "in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 10254,
+    "end": 10263,
+    "quote": "forthwith"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "at": {
+    "start": 11006,
+    "end": 11027,
+    "quote": "prior to such release"
+   },
+   "anchor": {
+    "start": 11015,
+    "end": 11027,
+    "quote": "such release"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 12359,
+    "end": 12380,
+    "quote": "with immediate effect"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "at": {
+    "start": 12509,
+    "end": 12542,
+    "quote": "on giving 2 months written notice"
+   },
+   "times": [
+    "t3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 12950,
+    "end": 12959,
+    "quote": "forthwith"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l11",
+   "relation": "after",
+   "at": {
+    "start": 13204,
+    "end": 13270,
+    "quote": "for more than 30 days after being warned in writing of such breach"
+   },
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 13232,
+    "end": 13270,
+    "quote": "being warned in writing of such breach"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 13312,
+    "end": 13321,
+    "quote": "forthwith"
+   },
+   "found_by": "b"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 5766,
+    "end": 5858,
+    "quote": "total amount payable by the Customer to APHA in accordance with the Acknowledgement of Order"
+   },
+   "role": "liability cap",
+   "cap": "a2",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "at": {
+    "start": 5893,
+    "end": 5901,
+    "quote": "£100,000"
+   },
+   "value": "100000",
+   "currency": "GBP",
+   "role": "liability cap",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": {
+    "start": 8205,
+    "end": 8261,
+    "quote": "2 percentage points above the central clearing bank rate"
+   },
+   "value": "2",
+   "role": "interest",
+   "base": {
+    "start": 8145,
+    "end": 8170,
+    "quote": "the amount of that charge"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": {
+    "start": 12842,
+    "end": 12900,
+    "quote": "pro rata on a cost basis or, if necessary, on a time basis"
+   },
+   "role": "termination payment",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 27,
+    "end": 30,
+    "quote": "may"
+   },
+   "action": {
+    "start": 36,
+    "end": 45,
+    "quote": "be varied"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "'May only be varied with' consent is a right with a condition. Who may vary is not said; read as both parties. See also 14.3",
+   "found_by": "a"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2985,
+    "end": 3228,
+    "quote": "use its reasonable endeavours to undertake the Services in accordance with and within the time period set out in the Acknowledgement of Order in accordance with best scientific practice and at all times exercising all reasonable skill and care"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3237,
+    "end": 3299,
+    "quote": "devote the efforts of suitably qualified and trained employees"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3304,
+    "end": 3362,
+    "quote": "provide all necessary facilities to carry out the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3371,
+    "end": 3501,
+    "quote": "keep detailed records of all research and other work done in carrying out the Services in accordance with best scientific practice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3510,
+    "end": 3575,
+    "quote": "provide the Customer with a report of the results of the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3584,
+    "end": 3678,
+    "quote": "keep and maintain in its own archive all data, records and results generated from the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "exemption",
+   "trigger": {
+    "start": 3752,
+    "end": 3771,
+    "quote": "cannot undertake to"
+   },
+   "action": {
+    "start": 3772,
+    "end": 3824,
+    "quote": "provide services of this type for the Customer alone"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Read as no duty to work only for the Customer; could be seen as a bare disclaimer",
+   "found_by": "b"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4052,
+    "end": 4065,
+    "quote": "warrants that"
+   },
+   "action": {
+    "start": 4066,
+    "end": 4195,
+    "quote": "all information provided by it or on its behalf as to the composition of any materials supplied to APHA will be full and accurate"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Warranty about future information, read as a standard the Customer must meet",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4218,
+    "end": 4239,
+    "quote": "warrants that it will"
+   },
+   "action": {
+    "start": 4240,
+    "end": 4345,
+    "quote": "give APHA written notice of any hazards, known or suspected, by the Customer in the use of such materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4589,
+    "end": 4594,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4595,
+    "end": 5140,
+    "quote": "indemnify and keep indemnified on a full and unqualified basis APHA, the Secretary of State and the Crown against any and all actions, claims, demands, costs, charges and/or expenses arising out of any loss or damage or injury to any person or to any property incurred by the reason of:\n\n3.3.1 any infringement or alleged infringement by the Customer of any Intellectual Property right in relation to the Services,\n\n3.3.2 any negligence, breach of Agreement, breach of statutory duty or other wrongful act or omission on the part of the Customer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5160,
+    "end": 5164,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5165,
+    "end": 5294,
+    "quote": "hold APHA indemnified against any claim made against it as a result of any tort committed by its employee whilst on APHA premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": {
+    "start": 5409,
+    "end": 5418,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5419,
+    "end": 5597,
+    "quote": "be liable to the Customer in respect of any resulting:-\n\n3.5.1 loss of profit, business, revenue, goodwill or anticipated savings;\n\n3.5.2 indirect or consequential loss or damage"
+   },
+   "bearers": [
+    "p3",
+    "p1",
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": {
+    "start": 5745,
+    "end": 5754,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5755,
+    "end": 5901,
+    "quote": "exceed the total amount payable by the Customer to APHA in accordance with the Acknowledgement of Order and in any event shall not exceed £100,000"
+   },
+   "bearers": [
+    "p1",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "note": "Liability cap, treated as an exemption above the cap",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5935,
+    "end": 5940,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5941,
+    "end": 6115,
+    "quote": "take out and maintain insurances with reputable insurance companies at a level it considers appropriate to cover all risks arising out of its obligations under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6135,
+    "end": 6140,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6163,
+    "end": 6277,
+    "quote": "produce to APHA evidence that insurance is in force which complies with the requirements set out in this condition"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6499,
+    "end": 6508,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6548,
+    "end": 6594,
+    "quote": "disclose to any person other than the Customer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "note": "Objects are items 5.1.1 and 5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6499,
+    "end": 6508,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6598,
+    "end": 6661,
+    "quote": "use otherwise than for the purpose of carrying out the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "note": "Objects are items 5.1.1 and 5.1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 8003,
+    "end": 8008,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8009,
+    "end": 8016,
+    "quote": "be made"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27",
+    "x6"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Subject of the verb is 'payment'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 8171,
+    "end": 8176,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8177,
+    "end": 8261,
+    "quote": "accrue at the rate equal to 2 percentage points above the central clearing bank rate"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Interest accrues against the payer; read as a duty to pay it",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 8399,
+    "end": 8420,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 8421,
+    "end": 8439,
+    "quote": "cease the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 8399,
+    "end": 8420,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 8461,
+    "end": 8484,
+    "quote": "terminate the Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 8614,
+    "end": 8620,
+    "quote": "should"
+   },
+   "action": {
+    "start": 8621,
+    "end": 8657,
+    "quote": "be drawn on a bank trading in the UK"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'Should' read as an instruction",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 8980,
+    "end": 8985,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8986,
+    "end": 9177,
+    "quote": "permit duly authorised agents of the Secretary of State and/or the National Audit Office or European Court of Auditors to examine the Customer’s records and documents relating to the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8980,
+    "end": 8985,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9185,
+    "end": 9267,
+    "quote": "provide such copies and oral or written explanations as may reasonably be required"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 9541,
+    "end": 9544,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9545,
+    "end": 9580,
+    "quote": "be freely published by the Customer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 9641,
+    "end": 9645,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9646,
+    "end": 9691,
+    "quote": "be approved in advance in its context by APHA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Passive; the Customer must get the approval",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9710,
+    "end": 9718,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 9719,
+    "end": 9771,
+    "quote": "make any reference to APHA or the Secretary of State"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 9867,
+    "end": 9890,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 9891,
+    "end": 10028,
+    "quote": "use and/or publish any reports and results generated in carrying out the Services in support of submissions to the regulatory authorities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 10248,
+    "end": 10253,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10264,
+    "end": 10307,
+    "quote": "be brought to the attention of the Customer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Passive; APHA carries out the Services",
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 10312,
+    "end": 10317,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10372,
+    "end": 10496,
+    "quote": "do such things as are reasonably deemed necessary to rectify those factors identified by APHA as giving rise to such concern"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ],
+   "note": "To be done jointly with APHA, but the Customer is the only subject of the verb",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 10634,
+    "end": 10639,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10640,
+    "end": 10662,
+    "quote": "so notify the Customer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 10695,
+    "end": 10700,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10701,
+    "end": 10778,
+    "quote": "use their best endeavours to agree such reasonable steps as ought to be taken"
+   },
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 10846,
+    "end": 10866,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 10867,
+    "end": 10942,
+    "quote": "release such information that gives rise to such concern as it deems proper"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 10999,
+    "end": 11004,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11029,
+    "end": 11101,
+    "quote": "give the Customer the option to jointly issue such information with APHA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 11346,
+    "end": 11390,
+    "quote": "shall retain the free and unlimited right to"
+   },
+   "action": {
+    "start": 11391,
+    "end": 11496,
+    "quote": "use any and all test samples and biological isolates obtained from such test samples for any APHA purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "exemption",
+   "trigger": {
+    "start": 12024,
+    "end": 12029,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12030,
+    "end": 12116,
+    "quote": "be liable for delay in performing or failure to perform obligations under this Licence"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "exemption",
+   "trigger": {
+    "start": 12218,
+    "end": 12227,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12228,
+    "end": 12265,
+    "quote": "constitute a breach of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "Subject is 'such delay of failure'",
+   "found_by": "settling"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 12282,
+    "end": 12285,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12345,
+    "end": 12358,
+    "quote": "terminate the"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "A word is missing after 'the'. Could mean only by agreement of both parties",
+   "found_by": "b"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 12467,
+    "end": 12470,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12471,
+    "end": 12508,
+    "quote": "be terminated by APHA or the Customer"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 12594,
+    "end": 12599,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12601,
+    "end": 12664,
+    "quote": "in the most cost-effective way, cease carrying out the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 12785,
+    "end": 12789,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12790,
+    "end": 12900,
+    "quote": "be made in respect of the period up to termination, pro rata on a cost basis or, if necessary, on a time basis"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 12921,
+    "end": 12924,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12925,
+    "end": 12996,
+    "quote": "terminate this Agreement forthwith by written notice given to the other"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "note": "l11 belongs to the second alternative, x20",
+   "found_by": "a"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": {
+    "start": 13283,
+    "end": 13286,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13287,
+    "end": 13361,
+    "quote": "terminate this Agreement forthwith by written notice given to the Customer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21",
+    "x22",
+    "x23"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": {
+    "start": 14760,
+    "end": 14763,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14764,
+    "end": 15026,
+    "quote": "set off against any debt owed by the Customer to APHA or the Secretary of State, or the amount of loss and/or damage APHA or the Secretary of State have reasonably assessed as resulting from the termination of the Agreement any sums otherwise due to the Customer"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15087,
+    "end": 15096,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15097,
+    "end": 15152,
+    "quote": "assign or sub-contract this Agreement or any part of it"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": {
+    "start": 15236,
+    "end": 15239,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15288,
+    "end": 15363,
+    "quote": "transfer or assign all or any rights and/or obligations under the Agreement"
+   },
+   "bearers": [
+    "p3",
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 15849,
+    "end": 15853,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15854,
+    "end": 15895,
+    "quote": "be effected in writing and issued by APHA"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Writing binds both parties; only APHA can issue the variation",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": {
+    "start": 16008,
+    "end": 16024,
+    "quote": "shall be free to"
+   },
+   "action": {
+    "start": 16025,
+    "end": 16097,
+    "quote": "subcontract or otherwise deal with the whole or any part of the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16483,
+    "end": 16488,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16489,
+    "end": 16537,
+    "quote": "act or describe itself as the agent of the other"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16543,
+    "end": 16548,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16552,
+    "end": 16637,
+    "quote": "make or represent that it has authority to make any commitments on the other’s behalf"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 17046,
+    "end": 17051,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17052,
+    "end": 17140,
+    "quote": "be in writing to the Parties’ representatives as identified in Clause C of the Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 17304,
+    "end": 17317,
+    "quote": "is subject to"
+   },
+   "action": {
+    "start": 17341,
+    "end": 17398,
+    "quote": "exclusive jurisdiction of the courts of England and Wales"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 6263,
+    "end": 6277,
+    "quote": "this condition"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 6292,
+    "end": 6306,
+    "quote": "this condition"
+   },
+   "targets": [
+    "c4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 9269,
+    "end": 9280,
+    "quote": "This clause"
+   },
+   "targets": [
+    "c7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "notwithstanding",
+   "at": {
+    "start": 9839,
+    "end": 9852,
+    "quote": "this clause 8"
+   },
+   "targets": [
+    "c8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "notwithstanding",
+   "at": {
+    "start": 10978,
+    "end": 10986,
+    "quote": "Clause 5"
+   },
+   "targets": [
+    "c5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 17115,
+    "end": 17123,
+    "quote": "Clause C"
+   },
+   "note": "No Clause C in these terms; probably in the Order",
+   "external": true,
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "at": {
+    "start": 5033,
+    "end": 5052,
+    "quote": "breach of Agreement"
+   },
+   "norm": "n10",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "at": {
+    "start": 8089,
+    "end": 8131,
+    "quote": "If any payment is not made by the due date"
+   },
+   "norm": "n19",
+   "duty": "n18",
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "at": {
+    "start": 8346,
+    "end": 8388,
+    "quote": "if any payment is not made on the due date"
+   },
+   "norm": "n20",
+   "duty": "n18",
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "at": {
+    "start": 8346,
+    "end": 8388,
+    "quote": "if any payment is not made on the due date"
+   },
+   "norm": "n21",
+   "duty": "n18",
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "at": {
+    "start": 10544,
+    "end": 10628,
+    "quote": "the Customer is not taking all reasonable steps to rectify such factors as aforesaid"
+   },
+   "norm": "n31",
+   "duty": "n30",
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "at": {
+    "start": 10544,
+    "end": 10628,
+    "quote": "the Customer is not taking all reasonable steps to rectify such factors as aforesaid"
+   },
+   "norm": "n32",
+   "duty": "n30",
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "at": {
+    "start": 13004,
+    "end": 13055,
+    "quote": "that other party commits a breach of this Agreement"
+   },
+   "norm": "n42",
+   "found_by": "a"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "at": {
+    "start": 13141,
+    "end": 13203,
+    "quote": "that other party has continued in any breach of this Agreement"
+   },
+   "norm": "n42",
+   "found_by": "a"
+  }
+ ]
+}

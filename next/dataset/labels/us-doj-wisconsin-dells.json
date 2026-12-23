@@ -1,0 +1,2201 @@
+{
+ "format": "1.0",
+ "id": "us-doj-wisconsin-dells",
+ "language": "en",
+ "title": "Settlement agreement with the City of Wisconsin Dells, Wisconsin",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-wisconsin-dells",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/widellwi.htm",
+ "url": "https://archive.ada.gov/widellwi.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "7d42973932384096437097df84ee794e0a7ef123f35895a932a1181b0b2bcf1e",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "heading": "BACKGROUND",
+   "at": {
+    "start": 155,
+    "end": 2842,
+    "quote": "BACKGROUND\n\nThis matter was initiated by a compliance review under title II of the Americans with Disabilities Act of 1990 (\"ADA\"), 42 U.S.C. §§ 12131-12134, by the United States Department of Justice (\"Department\") against the City of Wisconsin Dells, Wisconsin (\"City\"). The compliance review was scheduled by the Disability Rights Section (DRS) of the Civil Rights Division of the Department of Justice, under the authority of 28 C.F.R. Part 35, Subpart F, to determine if the City has taken the steps necessary to make its programs, services, and activities accessible to people with disabilities.\n\nThe Department is authorized under 42 U.S.C. § 12188, to investigate this matter to determine the compliance of the City with title II of the ADA and the Department's implementing title II regulation, to issue findings, and, where appropriate, to negotiate and secure voluntary compliance agreements. Furthermore, the Attorney General is authorized, under 42 U.S.C. § 12133, to bring a civil action enforcing title II of the ADA should the Department fail to secure voluntary compliance pursuant to Subpart F. The Department completed an on site investigation of City services, programs, and activities at City facilities and identified multiple title II violations, including programs, services, and activities held at the City Hall, Police Station, Library and Community Center, Wisconsin Dells Pool, Health and Safety and Recreation Building, and Bowman Park. In consideration of the terms of this Agreement as set forth below, the Attorney General agrees to refrain from undertaking further investigation or from filing civil suit in this matter.\n\nThe parties to this Agreement are the United States of America and the City of Wisconsin Dells, Wisconsin. In order to avoid the burdens and expenses of any further investigation and possible litigation, the parties hereby agree as follows:\n\n1. The ADA applies to the City because it is a \"public entity\" as defined by title II. 42 U.S.C. § 12131(1).\n\n2. The City owns the facilities listed in this Agreement.\n\n3. Under title II of the ADA, discrimination against qualified individuals with disabilities on the basis of disability, in the services, programs, or activities of the City is prohibited. 42 U.S.C. § 12132.\n\n4. Under title II of the ADA, each service, program, or activity that is provided by the City, when viewed in its entirety, must be readily accessible to and usable by persons with disabilities. 28 C.F.R. § 35.150(a).\n\n5. The subject matter of this Agreement is the implementation of a plan to ensure that City services, programs, and activities are readily accessible to and usable by persons with disabilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cB",
+   "at": {
+    "start": 2052,
+    "end": 2160,
+    "quote": "1. The ADA applies to the City because it is a \"public entity\" as defined by title II. 42 U.S.C. § 12131(1)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cB",
+   "at": {
+    "start": 2162,
+    "end": 2219,
+    "quote": "2. The City owns the facilities listed in this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cB",
+   "at": {
+    "start": 2221,
+    "end": 2428,
+    "quote": "3. Under title II of the ADA, discrimination against qualified individuals with disabilities on the basis of disability, in the services, programs, or activities of the City is prohibited. 42 U.S.C. § 12132."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cB",
+   "at": {
+    "start": 2430,
+    "end": 2647,
+    "quote": "4. Under title II of the ADA, each service, program, or activity that is provided by the City, when viewed in its entirety, must be readily accessible to and usable by persons with disabilities. 28 C.F.R. § 35.150(a)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cB",
+   "at": {
+    "start": 2649,
+    "end": 2842,
+    "quote": "5. The subject matter of this Agreement is the implementation of a plan to ensure that City services, programs, and activities are readily accessible to and usable by persons with disabilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cR",
+   "label": "REMEDIAL ACTION",
+   "heading": "REMEDIAL ACTION",
+   "at": {
+    "start": 2844,
+    "end": 5150,
+    "quote": "REMEDIAL ACTION\n\n6. Within 30 days of the effective date of this Agreement, the City will add a TTY/TDD telephone number to its system for non-emergency administrative calls to the City.\n\n7. Within 30 days of the effective date of this Agreement, the City will establish a written procedure to ensure that non-emergency TTY/TDD calls are returned by the appropriate City official on the same day as received. If the caller's concerns or questions cannot be handled promptly, the procedures will require a City employee to speak to the caller on the same day in order to establish a time frame for the call-back.\n\n8. The City will publish the non-emergency administrative TTY/TDD telephone number in the local telephone book in its next printing and on its Internet web site within 30 days of the effective date of this Agreement.\n\n9. In order to ensure that programs offered at City Hall are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 9 months of the effective date of this Agreement:\n\n10. In order to ensure that programs offered at the Police Station are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 6 months of the effective date of this Agreement:\n\n11. In order to ensure that programs offered at the Library and Community Center are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 6 months of the effective date of this Agreement:\n\n12. In order to ensure that programs offered at the Wisconsin Dells Pool are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 12 months of the effective date of this Agreement:\n\n13. In order to ensure that programs offered at the Health and Safety and Recreation Building are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 6 months of the effective date of this Agreement:\n\n14. In order to ensure that programs offered at Bowman Park are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 9 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cR",
+   "at": {
+    "start": 2861,
+    "end": 3030,
+    "quote": "6. Within 30 days of the effective date of this Agreement, the City will add a TTY/TDD telephone number to its system for non-emergency administrative calls to the City."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cR",
+   "at": {
+    "start": 3032,
+    "end": 3455,
+    "quote": "7. Within 30 days of the effective date of this Agreement, the City will establish a written procedure to ensure that non-emergency TTY/TDD calls are returned by the appropriate City official on the same day as received. If the caller's concerns or questions cannot be handled promptly, the procedures will require a City employee to speak to the caller on the same day in order to establish a time frame for the call-back."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cR",
+   "at": {
+    "start": 3457,
+    "end": 3673,
+    "quote": "8. The City will publish the non-emergency administrative TTY/TDD telephone number in the local telephone book in its next printing and on its Internet web site within 30 days of the effective date of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cR",
+   "at": {
+    "start": 3675,
+    "end": 3904,
+    "quote": "9. In order to ensure that programs offered at City Hall are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 9 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cR",
+   "at": {
+    "start": 3906,
+    "end": 4145,
+    "quote": "10. In order to ensure that programs offered at the Police Station are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 6 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cR",
+   "at": {
+    "start": 4147,
+    "end": 4400,
+    "quote": "11. In order to ensure that programs offered at the Library and Community Center are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 6 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cR",
+   "at": {
+    "start": 4402,
+    "end": 4648,
+    "quote": "12. In order to ensure that programs offered at the Wisconsin Dells Pool are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 12 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cR",
+   "at": {
+    "start": 4650,
+    "end": 4916,
+    "quote": "13. In order to ensure that programs offered at the Health and Safety and Recreation Building are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 6 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cR",
+   "at": {
+    "start": 4918,
+    "end": 5150,
+    "quote": "14. In order to ensure that programs offered at Bowman Park are readily accessible to and usable by individuals with disabilities, the City will complete the following actions within 9 months of the effective date of this Agreement:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cI",
+   "label": "IMPLEMENTATION AND ENFORCEMENT",
+   "heading": "IMPLEMENTATION AND ENFORCEMENT",
+   "at": {
+    "start": 5152,
+    "end": 8296,
+    "quote": "IMPLEMENTATION AND ENFORCEMENT\n\n15. At 60, 180, and 360 days after the effective date of this Agreement, the City will submit written reports to the Department summarizing the actions the City has taken pursuant to this Agreement. Reports will include photographs, architectural plans, notices published in the newspapers and on the Internet, and copies of adopted policies.\n\n16. If at any time the City desires to modify any portion of this Agreement because of changed conditions making performance impossible or impractical or for any other reason, it will promptly notify the Department in writing, setting forth the facts and circumstances thought to justify modification and the substance of the proposed modification. Until there is written agreement with the Department to the proposed modification, the proposed modification to this Agreement will not take effect and all terms and conditions of the Agreement remain enforceable.\n\n17. The Department may review compliance with this Agreement at any time. If the Department believes that this Agreement or any portion of it has been violated, it will so notify the City in writing and it will attempt to resolve the issue or issues in good faith. If the Department is unable to reach a satisfactory resolution of the issue or issues raised within 30 days of the date it provides notice to the City, it may institute a civil action seeking specific performance of the provisions of this Agreement in an appropriate Federal court.\n\n18. Failure by the Department to enforce this entire Agreement or any provision thereof with regard to any deadline or any other provision herein shall not be construed as a waiver of the Department's right to enforce other deadlines and provisions of this Agreement.\n\n19. In the event that the City fails to comply in a timely manner with any requirement of this Agreement without obtaining sufficient advance written agreement with the Department as a temporary modification of the relevant terms of this Agreement, all terms of this Agreement shall become immediately enforceable in an appropriate Federal court.\n\n20. This Agreement is a public document. A copy of this document or any information contained in it will be provided to any person by the City or the Department on request.\n\n21. The effective date of this Agreement is the date of the last signature below.\n\n22. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement, shall be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or any other Federal law. This Agreement does not affect the City's continuing responsibility to comply with all aspects of the ADA.\n\n23. This Agreement will remain in effect for two years from the effective date of this Agreement, or until full compliance with this Agreement by the City has been achieved. The signers of this document represent that they are able to bind their parties to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cI",
+   "at": {
+    "start": 5184,
+    "end": 5526,
+    "quote": "15. At 60, 180, and 360 days after the effective date of this Agreement, the City will submit written reports to the Department summarizing the actions the City has taken pursuant to this Agreement. Reports will include photographs, architectural plans, notices published in the newspapers and on the Internet, and copies of adopted policies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cI",
+   "at": {
+    "start": 5528,
+    "end": 6090,
+    "quote": "16. If at any time the City desires to modify any portion of this Agreement because of changed conditions making performance impossible or impractical or for any other reason, it will promptly notify the Department in writing, setting forth the facts and circumstances thought to justify modification and the substance of the proposed modification. Until there is written agreement with the Department to the proposed modification, the proposed modification to this Agreement will not take effect and all terms and conditions of the Agreement remain enforceable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cI",
+   "at": {
+    "start": 6092,
+    "end": 6638,
+    "quote": "17. The Department may review compliance with this Agreement at any time. If the Department believes that this Agreement or any portion of it has been violated, it will so notify the City in writing and it will attempt to resolve the issue or issues in good faith. If the Department is unable to reach a satisfactory resolution of the issue or issues raised within 30 days of the date it provides notice to the City, it may institute a civil action seeking specific performance of the provisions of this Agreement in an appropriate Federal court."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cI",
+   "at": {
+    "start": 6640,
+    "end": 6907,
+    "quote": "18. Failure by the Department to enforce this entire Agreement or any provision thereof with regard to any deadline or any other provision herein shall not be construed as a waiver of the Department's right to enforce other deadlines and provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cI",
+   "at": {
+    "start": 6909,
+    "end": 7255,
+    "quote": "19. In the event that the City fails to comply in a timely manner with any requirement of this Agreement without obtaining sufficient advance written agreement with the Department as a temporary modification of the relevant terms of this Agreement, all terms of this Agreement shall become immediately enforceable in an appropriate Federal court."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cI",
+   "at": {
+    "start": 7257,
+    "end": 7429,
+    "quote": "20. This Agreement is a public document. A copy of this document or any information contained in it will be provided to any person by the City or the Department on request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cI",
+   "at": {
+    "start": 7431,
+    "end": 7512,
+    "quote": "21. The effective date of this Agreement is the date of the last signature below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cI",
+   "at": {
+    "start": 7514,
+    "end": 8022,
+    "quote": "22. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written Agreement, shall be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or any other Federal law. This Agreement does not affect the City's continuing responsibility to comply with all aspects of the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cI",
+   "at": {
+    "start": 8024,
+    "end": 8296,
+    "quote": "23. This Agreement will remain in effect for two years from the effective date of this Agreement, or until full compliance with this Agreement by the City has been achieved. The signers of this document represent that they are able to bind their parties to this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "United States"
+   ],
+   "at": {
+    "start": 34,
+    "end": 58,
+    "quote": "UNITED STATES OF AMERICA"
+   },
+   "mentions": [
+    {
+     "start": 34,
+     "end": 58,
+     "quote": "UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 1848,
+     "end": 1872,
+     "quote": "United States of America"
+    },
+    {
+     "start": 8306,
+     "end": 8319,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "City of Wisconsin Dells, Wisconsin",
+   "kind": "public_body",
+   "role": "City",
+   "aliases": [
+    "CITY OF WISCONSIN DELLS, WISCONSIN",
+    "City of Wisconsin Dells",
+    "City"
+   ],
+   "at": {
+    "start": 69,
+    "end": 103,
+    "quote": "CITY OF WISCONSIN DELLS, WISCONSIN"
+   },
+   "not_in": [
+    "City Hall"
+   ],
+   "mentions": [
+    {
+     "start": 69,
+     "end": 103,
+     "quote": "CITY OF WISCONSIN DELLS, WISCONSIN"
+    },
+    {
+     "start": 383,
+     "end": 417,
+     "quote": "City of Wisconsin Dells, Wisconsin"
+    },
+    {
+     "start": 420,
+     "end": 424,
+     "quote": "City"
+    },
+    {
+     "start": 635,
+     "end": 639,
+     "quote": "City"
+    },
+    {
+     "start": 874,
+     "end": 878,
+     "quote": "City"
+    },
+    {
+     "start": 1321,
+     "end": 1325,
+     "quote": "City"
+    },
+    {
+     "start": 1364,
+     "end": 1368,
+     "quote": "City"
+    },
+    {
+     "start": 1881,
+     "end": 1915,
+     "quote": "City of Wisconsin Dells, Wisconsin"
+    },
+    {
+     "start": 2078,
+     "end": 2082,
+     "quote": "City"
+    },
+    {
+     "start": 2169,
+     "end": 2173,
+     "quote": "City"
+    },
+    {
+     "start": 2390,
+     "end": 2394,
+     "quote": "City"
+    },
+    {
+     "start": 2519,
+     "end": 2523,
+     "quote": "City"
+    },
+    {
+     "start": 2736,
+     "end": 2740,
+     "quote": "City"
+    },
+    {
+     "start": 2924,
+     "end": 2928,
+     "quote": "City"
+    },
+    {
+     "start": 3025,
+     "end": 3029,
+     "quote": "City"
+    },
+    {
+     "start": 3095,
+     "end": 3099,
+     "quote": "City"
+    },
+    {
+     "start": 3210,
+     "end": 3214,
+     "quote": "City"
+    },
+    {
+     "start": 3349,
+     "end": 3353,
+     "quote": "City"
+    },
+    {
+     "start": 3464,
+     "end": 3468,
+     "quote": "City"
+    },
+    {
+     "start": 3807,
+     "end": 3811,
+     "quote": "City"
+    },
+    {
+     "start": 4048,
+     "end": 4052,
+     "quote": "City"
+    },
+    {
+     "start": 4303,
+     "end": 4307,
+     "quote": "City"
+    },
+    {
+     "start": 4550,
+     "end": 4554,
+     "quote": "City"
+    },
+    {
+     "start": 4819,
+     "end": 4823,
+     "quote": "City"
+    },
+    {
+     "start": 5053,
+     "end": 5057,
+     "quote": "City"
+    },
+    {
+     "start": 5261,
+     "end": 5265,
+     "quote": "City"
+    },
+    {
+     "start": 5340,
+     "end": 5344,
+     "quote": "City"
+    },
+    {
+     "start": 5551,
+     "end": 5555,
+     "quote": "City"
+    },
+    {
+     "start": 6275,
+     "end": 6279,
+     "quote": "City"
+    },
+    {
+     "start": 6503,
+     "end": 6507,
+     "quote": "City"
+    },
+    {
+     "start": 6935,
+     "end": 6939,
+     "quote": "City"
+    },
+    {
+     "start": 7395,
+     "end": 7399,
+     "quote": "City"
+    },
+    {
+     "start": 7951,
+     "end": 7955,
+     "quote": "City"
+    },
+    {
+     "start": 8174,
+     "end": 8178,
+     "quote": "City"
+    },
+    {
+     "start": 8737,
+     "end": 8741,
+     "quote": "City"
+    },
+    {
+     "start": 8793,
+     "end": 8816,
+     "quote": "City of Wisconsin Dells"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "DEPARTMENT OF JUSTICE",
+    "Department of Justice",
+    "U.S. Department of Justice",
+    "Department"
+   ],
+   "at": {
+    "start": 320,
+    "end": 355,
+    "quote": "United States Department of Justice"
+   },
+   "mentions": [
+    {
+     "start": 105,
+     "end": 126,
+     "quote": "DEPARTMENT OF JUSTICE"
+    },
+    {
+     "start": 320,
+     "end": 355,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 358,
+     "end": 368,
+     "quote": "Department"
+    },
+    {
+     "start": 539,
+     "end": 560,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 762,
+     "end": 772,
+     "quote": "Department"
+    },
+    {
+     "start": 912,
+     "end": 922,
+     "quote": "Department"
+    },
+    {
+     "start": 1198,
+     "end": 1208,
+     "quote": "Department"
+    },
+    {
+     "start": 1272,
+     "end": 1282,
+     "quote": "Department"
+    },
+    {
+     "start": 5301,
+     "end": 5311,
+     "quote": "Department"
+    },
+    {
+     "start": 5732,
+     "end": 5742,
+     "quote": "Department"
+    },
+    {
+     "start": 5919,
+     "end": 5929,
+     "quote": "Department"
+    },
+    {
+     "start": 6100,
+     "end": 6110,
+     "quote": "Department"
+    },
+    {
+     "start": 6173,
+     "end": 6183,
+     "quote": "Department"
+    },
+    {
+     "start": 6364,
+     "end": 6374,
+     "quote": "Department"
+    },
+    {
+     "start": 6659,
+     "end": 6669,
+     "quote": "Department"
+    },
+    {
+     "start": 6828,
+     "end": 6838,
+     "quote": "Department"
+    },
+    {
+     "start": 7078,
+     "end": 7088,
+     "quote": "Department"
+    },
+    {
+     "start": 7407,
+     "end": 7417,
+     "quote": "Department"
+    },
+    {
+     "start": 8626,
+     "end": 8652,
+     "quote": "U.S. Department of Justice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": {
+    "start": 1076,
+    "end": 1092,
+    "quote": "Attorney General"
+   },
+   "not_in": [
+    "Acting Assistant Attorney General",
+    "Assistant Attorney General"
+   ],
+   "note": "An office of the United States that is given a duty by name.",
+   "mentions": [
+    {
+     "start": 1076,
+     "end": 1092,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 1693,
+     "end": 1709,
+     "quote": "Attorney General"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 280,
+    "end": 283,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 238,
+    "end": 277,
+    "quote": "Americans with Disabilities Act of 1990"
+   },
+   "uses": [
+    {
+     "start": 280,
+     "end": 283,
+     "quote": "ADA"
+    },
+    {
+     "start": 900,
+     "end": 903,
+     "quote": "ADA"
+    },
+    {
+     "start": 1183,
+     "end": 1186,
+     "quote": "ADA"
+    },
+    {
+     "start": 2059,
+     "end": 2062,
+     "quote": "ADA"
+    },
+    {
+     "start": 2246,
+     "end": 2249,
+     "quote": "ADA"
+    },
+    {
+     "start": 2455,
+     "end": 2458,
+     "quote": "ADA"
+    },
+    {
+     "start": 7886,
+     "end": 7889,
+     "quote": "ADA"
+    },
+    {
+     "start": 8018,
+     "end": 8021,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 358,
+    "end": 368,
+    "quote": "Department"
+   },
+   "meaning": {
+    "start": 320,
+    "end": 355,
+    "quote": "United States Department of Justice"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 334,
+     "end": 344,
+     "quote": "Department"
+    },
+    {
+     "start": 358,
+     "end": 368,
+     "quote": "Department"
+    },
+    {
+     "start": 539,
+     "end": 549,
+     "quote": "Department"
+    },
+    {
+     "start": 762,
+     "end": 772,
+     "quote": "Department"
+    },
+    {
+     "start": 912,
+     "end": 922,
+     "quote": "Department"
+    },
+    {
+     "start": 1198,
+     "end": 1208,
+     "quote": "Department"
+    },
+    {
+     "start": 1272,
+     "end": 1282,
+     "quote": "Department"
+    },
+    {
+     "start": 5301,
+     "end": 5311,
+     "quote": "Department"
+    },
+    {
+     "start": 5732,
+     "end": 5742,
+     "quote": "Department"
+    },
+    {
+     "start": 5919,
+     "end": 5929,
+     "quote": "Department"
+    },
+    {
+     "start": 6100,
+     "end": 6110,
+     "quote": "Department"
+    },
+    {
+     "start": 6173,
+     "end": 6183,
+     "quote": "Department"
+    },
+    {
+     "start": 6364,
+     "end": 6374,
+     "quote": "Department"
+    },
+    {
+     "start": 6659,
+     "end": 6669,
+     "quote": "Department"
+    },
+    {
+     "start": 6828,
+     "end": 6838,
+     "quote": "Department"
+    },
+    {
+     "start": 7078,
+     "end": 7088,
+     "quote": "Department"
+    },
+    {
+     "start": 7407,
+     "end": 7417,
+     "quote": "Department"
+    },
+    {
+     "start": 8631,
+     "end": 8641,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 420,
+    "end": 424,
+    "quote": "City"
+   },
+   "meaning": {
+    "start": 383,
+    "end": 417,
+    "quote": "City of Wisconsin Dells, Wisconsin"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 383,
+     "end": 387,
+     "quote": "City"
+    },
+    {
+     "start": 420,
+     "end": 424,
+     "quote": "City"
+    },
+    {
+     "start": 635,
+     "end": 639,
+     "quote": "City"
+    },
+    {
+     "start": 874,
+     "end": 878,
+     "quote": "City"
+    },
+    {
+     "start": 1321,
+     "end": 1325,
+     "quote": "City"
+    },
+    {
+     "start": 1364,
+     "end": 1368,
+     "quote": "City"
+    },
+    {
+     "start": 1482,
+     "end": 1486,
+     "quote": "City"
+    },
+    {
+     "start": 1881,
+     "end": 1885,
+     "quote": "City"
+    },
+    {
+     "start": 2078,
+     "end": 2082,
+     "quote": "City"
+    },
+    {
+     "start": 2169,
+     "end": 2173,
+     "quote": "City"
+    },
+    {
+     "start": 2390,
+     "end": 2394,
+     "quote": "City"
+    },
+    {
+     "start": 2519,
+     "end": 2523,
+     "quote": "City"
+    },
+    {
+     "start": 2736,
+     "end": 2740,
+     "quote": "City"
+    },
+    {
+     "start": 2924,
+     "end": 2928,
+     "quote": "City"
+    },
+    {
+     "start": 3025,
+     "end": 3029,
+     "quote": "City"
+    },
+    {
+     "start": 3095,
+     "end": 3099,
+     "quote": "City"
+    },
+    {
+     "start": 3210,
+     "end": 3214,
+     "quote": "City"
+    },
+    {
+     "start": 3349,
+     "end": 3353,
+     "quote": "City"
+    },
+    {
+     "start": 3464,
+     "end": 3468,
+     "quote": "City"
+    },
+    {
+     "start": 3722,
+     "end": 3726,
+     "quote": "City"
+    },
+    {
+     "start": 3807,
+     "end": 3811,
+     "quote": "City"
+    },
+    {
+     "start": 4048,
+     "end": 4052,
+     "quote": "City"
+    },
+    {
+     "start": 4303,
+     "end": 4307,
+     "quote": "City"
+    },
+    {
+     "start": 4550,
+     "end": 4554,
+     "quote": "City"
+    },
+    {
+     "start": 4819,
+     "end": 4823,
+     "quote": "City"
+    },
+    {
+     "start": 5053,
+     "end": 5057,
+     "quote": "City"
+    },
+    {
+     "start": 5261,
+     "end": 5265,
+     "quote": "City"
+    },
+    {
+     "start": 5340,
+     "end": 5344,
+     "quote": "City"
+    },
+    {
+     "start": 5551,
+     "end": 5555,
+     "quote": "City"
+    },
+    {
+     "start": 6275,
+     "end": 6279,
+     "quote": "City"
+    },
+    {
+     "start": 6503,
+     "end": 6507,
+     "quote": "City"
+    },
+    {
+     "start": 6935,
+     "end": 6939,
+     "quote": "City"
+    },
+    {
+     "start": 7395,
+     "end": 7399,
+     "quote": "City"
+    },
+    {
+     "start": 7951,
+     "end": 7955,
+     "quote": "City"
+    },
+    {
+     "start": 8174,
+     "end": 8178,
+     "quote": "City"
+    },
+    {
+     "start": 8737,
+     "end": 8741,
+     "quote": "City"
+    },
+    {
+     "start": 8793,
+     "end": 8797,
+     "quote": "City"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 498,
+    "end": 501,
+    "quote": "DRS"
+   },
+   "meaning": {
+    "start": 471,
+    "end": 496,
+    "quote": "Disability Rights Section"
+   },
+   "uses": [
+    {
+     "start": 498,
+     "end": 501,
+     "quote": "DRS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 7439,
+    "end": 7453,
+    "quote": "effective date"
+   },
+   "meaning": {
+    "start": 7475,
+    "end": 7511,
+    "quote": "the date of the last signature below"
+   },
+   "uses": [
+    {
+     "start": 2886,
+     "end": 2900,
+     "quote": "effective date"
+    },
+    {
+     "start": 3057,
+     "end": 3071,
+     "quote": "effective date"
+    },
+    {
+     "start": 3640,
+     "end": 3654,
+     "quote": "effective date"
+    },
+    {
+     "start": 3871,
+     "end": 3885,
+     "quote": "effective date"
+    },
+    {
+     "start": 4112,
+     "end": 4126,
+     "quote": "effective date"
+    },
+    {
+     "start": 4367,
+     "end": 4381,
+     "quote": "effective date"
+    },
+    {
+     "start": 4615,
+     "end": 4629,
+     "quote": "effective date"
+    },
+    {
+     "start": 4883,
+     "end": 4897,
+     "quote": "effective date"
+    },
+    {
+     "start": 5117,
+     "end": 5131,
+     "quote": "effective date"
+    },
+    {
+     "start": 5223,
+     "end": 5237,
+     "quote": "effective date"
+    },
+    {
+     "start": 7439,
+     "end": 7453,
+     "quote": "effective date"
+    },
+    {
+     "start": 8088,
+     "end": 8102,
+     "quote": "effective date"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3253,
+    "end": 3317,
+    "quote": "If the caller's concerns or questions cannot be handled promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5532,
+    "end": 5702,
+    "quote": "If at any time the City desires to modify any portion of this Agreement because of changed conditions making performance impossible or impractical or for any other reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 6166,
+    "end": 6251,
+    "quote": "If the Department believes that this Agreement or any portion of it has been violated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6357,
+    "end": 6507,
+    "quote": "If the Department is unable to reach a satisfactory resolution of the issue or issues raised within 30 days of the date it provides notice to the City"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 7418,
+    "end": 7428,
+    "quote": "on request"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2871,
+    "end": 2878,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3042,
+    "end": 3049,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3625,
+    "end": 3632,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "9",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 3855,
+    "end": 3863,
+    "quote": "9 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4096,
+    "end": 4104,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4351,
+    "end": 4359,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4598,
+    "end": 4607,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4867,
+    "end": 4875,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "9",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 5101,
+    "end": 5109,
+    "quote": "9 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5191,
+    "end": 5193,
+    "quote": "60"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5195,
+    "end": 5198,
+    "quote": "180"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "360",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5204,
+    "end": 5212,
+    "quote": "360 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6457,
+    "end": 6464,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 8069,
+    "end": 8078,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 8702,
+    "end": 8727,
+    "quote": "_________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 8871,
+    "end": 8893,
+    "quote": "______________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2001-02-07",
+   "role": "other",
+   "at": {
+    "start": 8895,
+    "end": 8911,
+    "quote": "February 7, 2001"
+   },
+   "note": "Stands alone after the signatures; looks like a web page date.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 2886,
+    "end": 2918,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 2864,
+    "end": 2918,
+    "quote": "Within 30 days of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 3057,
+    "end": 3089,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 3035,
+    "end": 3089,
+    "quote": "Within 30 days of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "anchor": {
+    "start": 3243,
+    "end": 3251,
+    "quote": "received"
+   },
+   "at": {
+    "start": 3224,
+    "end": 3251,
+    "quote": "on the same day as received"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "at": {
+    "start": 3386,
+    "end": 3401,
+    "quote": "on the same day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "at": {
+    "start": 3568,
+    "end": 3588,
+    "quote": "in its next printing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3640,
+    "end": 3672,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 3618,
+    "end": 3672,
+    "quote": "within 30 days of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 3871,
+    "end": 3903,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 3848,
+    "end": 3903,
+    "quote": "within 9 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4112,
+    "end": 4144,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 4089,
+    "end": 4144,
+    "quote": "within 6 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 4367,
+    "end": 4399,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 4344,
+    "end": 4399,
+    "quote": "within 6 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 4615,
+    "end": 4647,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 4591,
+    "end": 4647,
+    "quote": "within 12 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 4883,
+    "end": 4915,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 4860,
+    "end": 4915,
+    "quote": "within 6 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 5117,
+    "end": 5149,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 5094,
+    "end": 5149,
+    "quote": "within 9 months of the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "times": [
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "anchor": {
+    "start": 5223,
+    "end": 5255,
+    "quote": "effective date of this Agreement"
+   },
+   "at": {
+    "start": 5188,
+    "end": 5255,
+    "quote": "At 60, 180, and 360 days after the effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 5712,
+    "end": 5720,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 6472,
+    "end": 6507,
+    "quote": "date it provides notice to the City"
+   },
+   "at": {
+    "start": 6450,
+    "end": 6507,
+    "quote": "within 30 days of the date it provides notice to the City"
+   },
+   "note": "Sits inside the condition: the right to sue opens once this time has run.",
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1710,
+    "end": 1732,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 1733,
+    "end": 1766,
+    "quote": "undertaking further investigation"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1710,
+    "end": 1732,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 1775,
+    "end": 1807,
+    "quote": "filing civil suit in this matter"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2929,
+    "end": 2933,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2934,
+    "end": 3029,
+    "quote": "add a TTY/TDD telephone number to its system for non-emergency administrative calls to the City"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3100,
+    "end": 3104,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3105,
+    "end": 3251,
+    "quote": "establish a written procedure to ensure that non-emergency TTY/TDD calls are returned by the appropriate City official on the same day as received"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3334,
+    "end": 3338,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3339,
+    "end": 3454,
+    "quote": "require a City employee to speak to the caller on the same day in order to establish a time frame for the call-back"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The subject is 'the procedures'; the City has to write them that way.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3469,
+    "end": 3473,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3474,
+    "end": 3567,
+    "quote": "publish the non-emergency administrative TTY/TDD telephone number in the local telephone book"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "Split from the web site duty because each place has its own time limit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 3469,
+    "end": 3473,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3593,
+    "end": 3617,
+    "quote": "on its Internet web site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Second place of publication; shares the verb 'publish' with the telephone book duty.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3812,
+    "end": 3816,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3817,
+    "end": 3847,
+    "quote": "complete the following actions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "The list of actions is missing from this text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4053,
+    "end": 4057,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4058,
+    "end": 4088,
+    "quote": "complete the following actions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "The list of actions is missing from this text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4308,
+    "end": 4312,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4313,
+    "end": 4343,
+    "quote": "complete the following actions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The list of actions is missing from this text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4555,
+    "end": 4559,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4560,
+    "end": 4590,
+    "quote": "complete the following actions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "The list of actions is missing from this text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4824,
+    "end": 4828,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4829,
+    "end": 4859,
+    "quote": "complete the following actions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The list of actions is missing from this text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 5058,
+    "end": 5062,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5063,
+    "end": 5093,
+    "quote": "complete the following actions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The list of actions is missing from this text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5266,
+    "end": 5270,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5271,
+    "end": 5381,
+    "quote": "submit written reports to the Department summarizing the actions the City has taken pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5391,
+    "end": 5395,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5396,
+    "end": 5525,
+    "quote": "include photographs, architectural plans, notices published in the newspapers and on the Internet, and copies of adopted policies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5707,
+    "end": 5711,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5721,
+    "end": 5875,
+    "quote": "notify the Department in writing, setting forth the facts and circumstances thought to justify modification and the substance of the proposed modification"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 6111,
+    "end": 6114,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6115,
+    "end": 6152,
+    "quote": "review compliance with this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6256,
+    "end": 6260,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6264,
+    "end": 6290,
+    "quote": "notify the City in writing"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6298,
+    "end": 6302,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6303,
+    "end": 6355,
+    "quote": "attempt to resolve the issue or issues in good faith"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 6512,
+    "end": 6515,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6516,
+    "end": 6637,
+    "quote": "institute a civil action seeking specific performance of the provisions of this Agreement in an appropriate Federal court"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7357,
+    "end": 7361,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7362,
+    "end": 7387,
+    "quote": "be provided to any person"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "at": {
+    "start": 6198,
+    "end": 6251,
+    "quote": "this Agreement or any portion of it has been violated"
+   },
+   "norm": "n19",
+   "found_by": "ab"
+  }
+ ]
+}

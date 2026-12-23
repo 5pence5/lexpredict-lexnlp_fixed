@@ -1,0 +1,6834 @@
+{
+ "format": "1.0",
+ "id": "uk-goods-short-form",
+ "language": "en",
+ "title": "Standard terms and conditions for goods, short form",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "supply of goods",
+ "split": "test",
+ "group": "hmg-goods",
+ "publisher": "Home Office",
+ "page": "https://www.gov.uk/government/publications/standard-terms-and-conditions-for-goods",
+ "url": "https://assets.publishing.service.gov.uk/media/5a7e3394ed915d74e33f0b52/shortformgoodscontract.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "1df2aefe27fc531e8b9e5522c879d5d2cfa3e598e74da66bd947b6c484e5eb53",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS AND INTERPRETATION",
+   "at": {
+    "start": 45,
+    "end": 2108,
+    "quote": "1. DEFINITIONS AND INTERPRETATION\n\n1.1 In these Terms and Conditions, the following words and phrases shall have the following meanings:\n\n“Authority” means the Secretary of State for the Home Department and where the context permits, reference to the “Authority” in these Terms and Conditions shall include reference to an employee of the Authority.\n\n“Condition” means any one or more of these Terms and Conditions.\n\n“Goods” means the goods described in the Purchase Order.\n\n“Order Number” means the unique number that appears on the Purchase Order.\n\n“Parties” means the Authority and the Supplier.\n\n“Price” means the price for the Goods given in the Purchase Order.\n\n“Purchase Order” means an order for the purchase of goods served by the Authority on the Supplier which includes:\n\n- The Order Number\n\n- a description of the Goods;\n\n- the date and, if appropriate, time, for delivery of the Goods;\n\n- details of the delivery address;\n\n- details of the Authority’s address for invoices;\n\n- the Supplier’s address for notices; and\n\n- the Price; and\n\n- any terms applying to the purchase of the goods which are additional to these Terms and Conditions.\n\n“Supplier” means the person, firm or company whose name appears as the addressee in the Purchase Order.\n\n“Terms and Conditions” means these terms and conditions for the supply of goods.\n\n1.2 The headings in these Terms and Conditions are for ease of reference only and shall not affect the interpretation or construction of these Terms and Conditions.\n\n1.3 Where the context permits, the use of the singular shall be construed to include the plural, and the use of plural the singular, and the use of any gender shall include all genders.\n\n1.4 References to an Act of Parliament shall be deemed to include any subordinate legislation of any sort made from time to time under that Act.\n\n1.5 References to any statute, enactment, order, regulation, code or similar instrument shall be construed as a reference to the statute, enactment, order, regulation, code or instrument as subsequently amended or re-enacted."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 80,
+    "end": 1382,
+    "quote": "1.1 In these Terms and Conditions, the following words and phrases shall have the following meanings:\n\n“Authority” means the Secretary of State for the Home Department and where the context permits, reference to the “Authority” in these Terms and Conditions shall include reference to an employee of the Authority.\n\n“Condition” means any one or more of these Terms and Conditions.\n\n“Goods” means the goods described in the Purchase Order.\n\n“Order Number” means the unique number that appears on the Purchase Order.\n\n“Parties” means the Authority and the Supplier.\n\n“Price” means the price for the Goods given in the Purchase Order.\n\n“Purchase Order” means an order for the purchase of goods served by the Authority on the Supplier which includes:\n\n- The Order Number\n\n- a description of the Goods;\n\n- the date and, if appropriate, time, for delivery of the Goods;\n\n- details of the delivery address;\n\n- details of the Authority’s address for invoices;\n\n- the Supplier’s address for notices; and\n\n- the Price; and\n\n- any terms applying to the purchase of the goods which are additional to these Terms and Conditions.\n\n“Supplier” means the person, firm or company whose name appears as the addressee in the Purchase Order.\n\n“Terms and Conditions” means these terms and conditions for the supply of goods."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 1384,
+    "end": 1548,
+    "quote": "1.2 The headings in these Terms and Conditions are for ease of reference only and shall not affect the interpretation or construction of these Terms and Conditions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": {
+    "start": 1550,
+    "end": 1735,
+    "quote": "1.3 Where the context permits, the use of the singular shall be construed to include the plural, and the use of plural the singular, and the use of any gender shall include all genders."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": {
+    "start": 1737,
+    "end": 1881,
+    "quote": "1.4 References to an Act of Parliament shall be deemed to include any subordinate legislation of any sort made from time to time under that Act."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": {
+    "start": 1883,
+    "end": 2108,
+    "quote": "1.5 References to any statute, enactment, order, regulation, code or similar instrument shall be construed as a reference to the statute, enactment, order, regulation, code or instrument as subsequently amended or re-enacted."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GENERAL",
+   "at": {
+    "start": 2110,
+    "end": 2866,
+    "quote": "2. GENERAL\n\n2.1 These Terms and Conditions together with the relevant Purchase Order, any specifications and plans provided by the Authority and any specific guarantee arrangements applying to the Goods constitute the contract between the Parties for the supply of the Goods (the “Contract”).\n\n2.2 In the event of any conflict between a clause in these Terms and Conditions and a term of the Purchase Order, the term of the Purchase Order shall prevail.\n\n2.3 The Contract constitutes the entire agreement between the Parties relating to the supply of the Goods and replaces all previous negotiations, agreements, understandings and representations, whether oral or in writing. However nothing in the Contract shall limit or exclude any liability for fraud."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 2122,
+    "end": 2402,
+    "quote": "2.1 These Terms and Conditions together with the relevant Purchase Order, any specifications and plans provided by the Authority and any specific guarantee arrangements applying to the Goods constitute the contract between the Parties for the supply of the Goods (the “Contract”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2404,
+    "end": 2563,
+    "quote": "2.2 In the event of any conflict between a clause in these Terms and Conditions and a term of the Purchase Order, the term of the Purchase Order shall prevail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2565,
+    "end": 2866,
+    "quote": "2.3 The Contract constitutes the entire agreement between the Parties relating to the supply of the Goods and replaces all previous negotiations, agreements, understandings and representations, whether oral or in writing. However nothing in the Contract shall limit or exclude any liability for fraud."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "THE GOODS",
+   "at": {
+    "start": 2868,
+    "end": 3367,
+    "quote": "3. THE GOODS\n\n3.1 The Supplier shall supply the Goods in accordance with the terms set out in the Purchase Order.\n\n3.2 The Goods shall:\n\na) be to the reasonable satisfaction of the Authority;\n\nb) be fit and sufficient for all purposes for which such Goods are generally used and for any specific purpose made known to the Supplier by the Authority;\n\nc) be of the same quality and description as any sample provided; and\n\nd) comply with any requirements or specifications given on the Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 2882,
+    "end": 2981,
+    "quote": "3.1 The Supplier shall supply the Goods in accordance with the terms set out in the Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 2983,
+    "end": 3367,
+    "quote": "3.2 The Goods shall:\n\na) be to the reasonable satisfaction of the Authority;\n\nb) be fit and sufficient for all purposes for which such Goods are generally used and for any specific purpose made known to the Supplier by the Authority;\n\nc) be of the same quality and description as any sample provided; and\n\nd) comply with any requirements or specifications given on the Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2a",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3005,
+    "end": 3059,
+    "quote": "a) be to the reasonable satisfaction of the Authority;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2b",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3061,
+    "end": 3216,
+    "quote": "b) be fit and sufficient for all purposes for which such Goods are generally used and for any specific purpose made known to the Supplier by the Authority;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2c",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3218,
+    "end": 3287,
+    "quote": "c) be of the same quality and description as any sample provided; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2d",
+   "label": "3.2(d)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3289,
+    "end": 3367,
+    "quote": "d) comply with any requirements or specifications given on the Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "DELIVERY",
+   "at": {
+    "start": 3369,
+    "end": 4442,
+    "quote": "4. DELIVERY\n\n4.1 The Supplier shall deliver the Goods to the address for delivery given in the Purchase Order.\n\n4.2 Where the Supplier requires access to the Authority’s premises in order to deliver the Goods:\n\na) the Supplier shall agree delivery times with the Authority in advance (unless the Authority agrees otherwise);\n\nb) the Supplier shall comply with any rules or security requirements applied by the Authority in relation to access to its premises.\n\n4.3 Except where otherwise agreed by the Authority, delivery of the Goods shall include unloading the Goods at such place and in such manner as the Authority shall reasonably direct.\n\n4.4 The Supplier shall deliver the Goods on or (where the Authority agrees) before the date or dates given in the Purchase Order. Unless the Purchase Order provides otherwise, the time of delivery is of the essence in this Contract and any failure to deliver the Goods by the date (or at the time) given in the Purchase Order shall entitle the Authority to give the Supplier notice terminating the Contract with immediate effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 3382,
+    "end": 3479,
+    "quote": "4.1 The Supplier shall deliver the Goods to the address for delivery given in the Purchase Order."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 3481,
+    "end": 3827,
+    "quote": "4.2 Where the Supplier requires access to the Authority’s premises in order to deliver the Goods:\n\na) the Supplier shall agree delivery times with the Authority in advance (unless the Authority agrees otherwise);\n\nb) the Supplier shall comply with any rules or security requirements applied by the Authority in relation to access to its premises."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2a",
+   "label": "4.2(a)",
+   "parent": "c4.2",
+   "at": {
+    "start": 3580,
+    "end": 3693,
+    "quote": "a) the Supplier shall agree delivery times with the Authority in advance (unless the Authority agrees otherwise);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2b",
+   "label": "4.2(b)",
+   "parent": "c4.2",
+   "at": {
+    "start": 3695,
+    "end": 3827,
+    "quote": "b) the Supplier shall comply with any rules or security requirements applied by the Authority in relation to access to its premises."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 3829,
+    "end": 4011,
+    "quote": "4.3 Except where otherwise agreed by the Authority, delivery of the Goods shall include unloading the Goods at such place and in such manner as the Authority shall reasonably direct."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 4013,
+    "end": 4442,
+    "quote": "4.4 The Supplier shall deliver the Goods on or (where the Authority agrees) before the date or dates given in the Purchase Order. Unless the Purchase Order provides otherwise, the time of delivery is of the essence in this Contract and any failure to deliver the Goods by the date (or at the time) given in the Purchase Order shall entitle the Authority to give the Supplier notice terminating the Contract with immediate effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "PROPERTY AND RISK",
+   "at": {
+    "start": 4444,
+    "end": 4639,
+    "quote": "5. PROPERTY AND RISK\n\n5.1 Without prejudice to the Authority’s other rights and remedies under this Contract, property and risk in the Goods shall pass to the Authority on acceptance of delivery."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 4466,
+    "end": 4639,
+    "quote": "5.1 Without prejudice to the Authority’s other rights and remedies under this Contract, property and risk in the Goods shall pass to the Authority on acceptance of delivery."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "DAMAGE TO GOODS IN TRANSIT",
+   "at": {
+    "start": 4641,
+    "end": 5780,
+    "quote": "6. DAMAGE TO GOODS IN TRANSIT\n\n6.1 Any consignment of Goods dispatched by the Supplier for delivery to the Authority shall be accompanied by a delivery note prepared by the Supplier marked with the order number from the Purchase Order. Where applicable, the delivery note shall also specify the means of transport, the place and date of delivery, the number of packages, the content of the packages, the weight and volume of the packages and whether or not the packaging must be returned to the Supplier.\n\n6.2 Where some or all of the Goods have been damaged in transit (or have failed to arrive at the Authority after dispatch by the Supplier) the Supplier shall either repair or replace the Goods in question (at the choice of the Authority) provided always that:\n\na) in the case of damage in transit the Authority has informed the Supplier of the damage within 30 days of receiving the Goods; and\n\nb) in the case of non-delivery and where the Supplier has notified the Authority of the intended date of delivery, the Authority has informed the Supplier within 10 days of the notified delivery date that the Goods have not been received."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 4672,
+    "end": 5145,
+    "quote": "6.1 Any consignment of Goods dispatched by the Supplier for delivery to the Authority shall be accompanied by a delivery note prepared by the Supplier marked with the order number from the Purchase Order. Where applicable, the delivery note shall also specify the means of transport, the place and date of delivery, the number of packages, the content of the packages, the weight and volume of the packages and whether or not the packaging must be returned to the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 5147,
+    "end": 5780,
+    "quote": "6.2 Where some or all of the Goods have been damaged in transit (or have failed to arrive at the Authority after dispatch by the Supplier) the Supplier shall either repair or replace the Goods in question (at the choice of the Authority) provided always that:\n\na) in the case of damage in transit the Authority has informed the Supplier of the damage within 30 days of receiving the Goods; and\n\nb) in the case of non-delivery and where the Supplier has notified the Authority of the intended date of delivery, the Authority has informed the Supplier within 10 days of the notified delivery date that the Goods have not been received."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2a",
+   "label": "6.2(a)",
+   "parent": "c6.2",
+   "at": {
+    "start": 5408,
+    "end": 5540,
+    "quote": "a) in the case of damage in transit the Authority has informed the Supplier of the damage within 30 days of receiving the Goods; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2b",
+   "label": "6.2(b)",
+   "parent": "c6.2",
+   "at": {
+    "start": 5542,
+    "end": 5780,
+    "quote": "b) in the case of non-delivery and where the Supplier has notified the Authority of the intended date of delivery, the Authority has informed the Supplier within 10 days of the notified delivery date that the Goods have not been received."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "INSPECTION, REJECTION AND GUARANTEE",
+   "at": {
+    "start": 5782,
+    "end": 7524,
+    "quote": "7. INSPECTION, REJECTION AND GUARANTEE\n\n7.1 The Supplier shall permit the Authority to inspect the Goods and shall provide all reasonable assistance to the Authority in undertaking an inspection.\n\n7.2 The Authority shall not be taken to have waived any of its rights under this Contract (and in particular its right to reject the Goods) if it does not carry an inspection or if it approves the Goods following an inspection.\n\n7.3 The Authority may, by written notice to the Supplier, reject any of the Goods which fail to meet the requirements of this Contract, provided always that the Authority gives notice of such rejection within a reasonable time of receiving the Goods.\n\n7.4 If the Authority rejects any of the Goods pursuant to this clause, it shall be entitled to:\n\na) have the Goods concerned either repaired by the Supplier or (at the choice of the Authority) replaced by the Supplier with Goods which comply with this Contract; or\n\nb). obtain a refund of any payment it has made to the Supplier.\n\n7.5 Subject to any alternative guarantee arrangements made between the Authority and the Supplier, the guarantee period applicable to the Goods shall be 12 months from the Authority putting the Goods into service or 18 months from delivery (whichever is the shorter).\n\n7.6 If, within the guarantee period or within 30 days thereafter, the Authority gives the Supplier written notice of any defect which arose within the guarantee period under proper and normal use of the Goods, the Supplier shall remedy such defect as quickly as possible (whether by repair or replacement, as the Authority shall choose) without cost to the Authority.\n\n7.7 Any Goods rejected or returned to the Supplier shall be returned at the Supplier’s expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 5822,
+    "end": 5977,
+    "quote": "7.1 The Supplier shall permit the Authority to inspect the Goods and shall provide all reasonable assistance to the Authority in undertaking an inspection."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 5979,
+    "end": 6206,
+    "quote": "7.2 The Authority shall not be taken to have waived any of its rights under this Contract (and in particular its right to reject the Goods) if it does not carry an inspection or if it approves the Goods following an inspection."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": {
+    "start": 6208,
+    "end": 6458,
+    "quote": "7.3 The Authority may, by written notice to the Supplier, reject any of the Goods which fail to meet the requirements of this Contract, provided always that the Authority gives notice of such rejection within a reasonable time of receiving the Goods."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "parent": "c7",
+   "at": {
+    "start": 6460,
+    "end": 6789,
+    "quote": "7.4 If the Authority rejects any of the Goods pursuant to this clause, it shall be entitled to:\n\na) have the Goods concerned either repaired by the Supplier or (at the choice of the Authority) replaced by the Supplier with Goods which comply with this Contract; or\n\nb). obtain a refund of any payment it has made to the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4a",
+   "label": "7.4(a)",
+   "parent": "c7.4",
+   "at": {
+    "start": 6557,
+    "end": 6724,
+    "quote": "a) have the Goods concerned either repaired by the Supplier or (at the choice of the Authority) replaced by the Supplier with Goods which comply with this Contract; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.4b",
+   "label": "7.4(b)",
+   "parent": "c7.4",
+   "at": {
+    "start": 6726,
+    "end": 6789,
+    "quote": "b). obtain a refund of any payment it has made to the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "parent": "c7",
+   "at": {
+    "start": 6791,
+    "end": 7058,
+    "quote": "7.5 Subject to any alternative guarantee arrangements made between the Authority and the Supplier, the guarantee period applicable to the Goods shall be 12 months from the Authority putting the Goods into service or 18 months from delivery (whichever is the shorter)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "parent": "c7",
+   "at": {
+    "start": 7060,
+    "end": 7427,
+    "quote": "7.6 If, within the guarantee period or within 30 days thereafter, the Authority gives the Supplier written notice of any defect which arose within the guarantee period under proper and normal use of the Goods, the Supplier shall remedy such defect as quickly as possible (whether by repair or replacement, as the Authority shall choose) without cost to the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "parent": "c7",
+   "at": {
+    "start": 7429,
+    "end": 7524,
+    "quote": "7.7 Any Goods rejected or returned to the Supplier shall be returned at the Supplier’s expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "LABELLING AND PACKAGING",
+   "at": {
+    "start": 7526,
+    "end": 8431,
+    "quote": "8. LABELLING AND PACKAGING\n\n8.1 The Goods shall be appropriately packaged and clearly labelled. The labelling and packaging shall comply with any reasonable requirements of the Authority of which the Supplier is aware, and with any statutory requirements. In particular, if the packages contains any material which is hazardous, noxious or dangerous this shall be clearly indicated.\n\n8.2 All packaging shall be considered non-returnable and shall be destroyed unless the Supplier indicates in the advice note accompanying the consignment of Goods that the packaging will be charged for unless it is returned. The Authority shall only accept liability for packaging that does not arrive at the Supplier’s premises following dispatch by the Authority if the Supplier informs the Authority of its non-arrival within 10 days of receiving notification from the Authority that the packaging has been despatched."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 7554,
+    "end": 7908,
+    "quote": "8.1 The Goods shall be appropriately packaged and clearly labelled. The labelling and packaging shall comply with any reasonable requirements of the Authority of which the Supplier is aware, and with any statutory requirements. In particular, if the packages contains any material which is hazardous, noxious or dangerous this shall be clearly indicated."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 7910,
+    "end": 8431,
+    "quote": "8.2 All packaging shall be considered non-returnable and shall be destroyed unless the Supplier indicates in the advice note accompanying the consignment of Goods that the packaging will be charged for unless it is returned. The Authority shall only accept liability for packaging that does not arrive at the Supplier’s premises following dispatch by the Authority if the Supplier informs the Authority of its non-arrival within 10 days of receiving notification from the Authority that the packaging has been despatched."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "INSTALLATION",
+   "at": {
+    "start": 8433,
+    "end": 9635,
+    "quote": "9. INSTALLATION\n\n9.1 Where the Purchase Order requires the Supplier to install the Goods at the Authority’s premises:\n\na) the Supplier shall make no delivery of plant, materials or equipment and shall not commence any installation work without the prior consent of the Authority;\n\nb) the Supplier shall carry out the installation work diligently and with reasonable skill and care;\n\nc) the Supplier shall comply with the Authority’s requirements relating to access to and use of its premises and shall co-ordinate its work with any other employee or contractor who is carrying out work for the Authority; an\n\nd) the Supplier shall keep the Authority’s premises clean and tidy at all times and shall remove all plant and unused materials when the installation work is complete.\n\n9.2 The Authority shall have the power at any time during any installation works to give notice to the Supplier requiring:\n\na) the removal from its premises of any materials which are hazardous or noxious or not in accordance with the Contract;\n\nb) the substitution of proper and suitable materials; and/or\n\nc) the removal and re-execution of any installation work or any Goods which are not in accordance with the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 8450,
+    "end": 9209,
+    "quote": "9.1 Where the Purchase Order requires the Supplier to install the Goods at the Authority’s premises:\n\na) the Supplier shall make no delivery of plant, materials or equipment and shall not commence any installation work without the prior consent of the Authority;\n\nb) the Supplier shall carry out the installation work diligently and with reasonable skill and care;\n\nc) the Supplier shall comply with the Authority’s requirements relating to access to and use of its premises and shall co-ordinate its work with any other employee or contractor who is carrying out work for the Authority; an\n\nd) the Supplier shall keep the Authority’s premises clean and tidy at all times and shall remove all plant and unused materials when the installation work is complete."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1a",
+   "label": "9.1(a)",
+   "parent": "c9.1",
+   "at": {
+    "start": 8552,
+    "end": 8712,
+    "quote": "a) the Supplier shall make no delivery of plant, materials or equipment and shall not commence any installation work without the prior consent of the Authority;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1b",
+   "label": "9.1(b)",
+   "parent": "c9.1",
+   "at": {
+    "start": 8714,
+    "end": 8814,
+    "quote": "b) the Supplier shall carry out the installation work diligently and with reasonable skill and care;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1c",
+   "label": "9.1(c)",
+   "parent": "c9.1",
+   "at": {
+    "start": 8816,
+    "end": 9040,
+    "quote": "c) the Supplier shall comply with the Authority’s requirements relating to access to and use of its premises and shall co-ordinate its work with any other employee or contractor who is carrying out work for the Authority; an"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1d",
+   "label": "9.1(d)",
+   "parent": "c9.1",
+   "at": {
+    "start": 9042,
+    "end": 9209,
+    "quote": "d) the Supplier shall keep the Authority’s premises clean and tidy at all times and shall remove all plant and unused materials when the installation work is complete."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": {
+    "start": 9211,
+    "end": 9635,
+    "quote": "9.2 The Authority shall have the power at any time during any installation works to give notice to the Supplier requiring:\n\na) the removal from its premises of any materials which are hazardous or noxious or not in accordance with the Contract;\n\nb) the substitution of proper and suitable materials; and/or\n\nc) the removal and re-execution of any installation work or any Goods which are not in accordance with the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2a",
+   "label": "9.2(a)",
+   "parent": "c9.2",
+   "at": {
+    "start": 9335,
+    "end": 9455,
+    "quote": "a) the removal from its premises of any materials which are hazardous or noxious or not in accordance with the Contract;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2b",
+   "label": "9.2(b)",
+   "parent": "c9.2",
+   "at": {
+    "start": 9457,
+    "end": 9517,
+    "quote": "b) the substitution of proper and suitable materials; and/or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2c",
+   "label": "9.2(c)",
+   "parent": "c9.2",
+   "at": {
+    "start": 9519,
+    "end": 9635,
+    "quote": "c) the removal and re-execution of any installation work or any Goods which are not in accordance with the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "PAYMENT",
+   "at": {
+    "start": 9637,
+    "end": 10627,
+    "quote": "10. PAYMENT\n\n10.1 In consideration of the supply and delivery of the Goods by the Supplier, the Authority shall pay the Supplier the Price.\n\n10.2 The Supplier shall submit an invoice for the Goods to the Authority’s address for invoices given in the Purchase Order. The invoice shall contain the Order Number given in the Purchase Order, a full description of the Goods supplied and the Price.\n\n10.3 Save where the Goods have not been delivered or are not in accordance with the Contract, the Authority shall pay the Supplier’s invoice within 30 days of receiving it.\n\n10.4 In addition to the Price, the Authority shall (where applicable) pay the Supplier a sum equivalent to any Value Added Tax chargeable on the Goods supplied.\n\n10.5 The Supplier shall implement any legislative requirement to account for goods and services in Euros instead of, or as well as, Sterling at no cost to the Authority. The Authority shall provide all reasonable assistance to facilitate any such requirement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 9650,
+    "end": 9776,
+    "quote": "10.1 In consideration of the supply and delivery of the Goods by the Supplier, the Authority shall pay the Supplier the Price."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 9778,
+    "end": 10030,
+    "quote": "10.2 The Supplier shall submit an invoice for the Goods to the Authority’s address for invoices given in the Purchase Order. The invoice shall contain the Order Number given in the Purchase Order, a full description of the Goods supplied and the Price."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": {
+    "start": 10032,
+    "end": 10204,
+    "quote": "10.3 Save where the Goods have not been delivered or are not in accordance with the Contract, the Authority shall pay the Supplier’s invoice within 30 days of receiving it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "parent": "c10",
+   "at": {
+    "start": 10206,
+    "end": 10366,
+    "quote": "10.4 In addition to the Price, the Authority shall (where applicable) pay the Supplier a sum equivalent to any Value Added Tax chargeable on the Goods supplied."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "parent": "c10",
+   "at": {
+    "start": 10368,
+    "end": 10627,
+    "quote": "10.5 The Supplier shall implement any legislative requirement to account for goods and services in Euros instead of, or as well as, Sterling at no cost to the Authority. The Authority shall provide all reasonable assistance to facilitate any such requirement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "RECOVERY OF SUMS DUE",
+   "at": {
+    "start": 10629,
+    "end": 10905,
+    "quote": "11. RECOVERY OF SUMS DUE\n\n11.1 If any sum is recoverable from or payable by the Supplier under the Contract, that sum may be deducted from any sum then due or which at a later date becomes due to the Supplier under the Contract or under any other agreement with the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 10655,
+    "end": 10905,
+    "quote": "11.1 If any sum is recoverable from or payable by the Supplier under the Contract, that sum may be deducted from any sum then due or which at a later date becomes due to the Supplier under the Contract or under any other agreement with the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "INTELLECTUAL PROPERTY",
+   "at": {
+    "start": 10907,
+    "end": 11458,
+    "quote": "12. INTELLECTUAL PROPERTY\n\n12.1 Save where the Goods are made up in accordance with a design supplied by the Authority, the Supplier warrants that none of the Goods shall infringe any patent, trade mark, registered design, copyright or other rights in industrial property of any third party.\n\n12.2 The Supplier shall indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may incur as a result of or in connection with any breach of Condition 12.1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": {
+    "start": 10934,
+    "end": 11198,
+    "quote": "12.1 Save where the Goods are made up in accordance with a design supplied by the Authority, the Supplier warrants that none of the Goods shall infringe any patent, trade mark, registered design, copyright or other rights in industrial property of any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12",
+   "at": {
+    "start": 11200,
+    "end": 11458,
+    "quote": "12.2 The Supplier shall indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may incur as a result of or in connection with any breach of Condition 12.1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "HEALTH AND SAFETY",
+   "at": {
+    "start": 11460,
+    "end": 12693,
+    "quote": "13. HEALTH AND SAFETY\n\n13.1 The Supplier warrants and represents that:\n\na) it has satisfied itself that all necessary examinations have been made prior to delivery of the Goods, to ensure that the Goods are designed and constructed so that they can be used without risk to health and safety; and\n\nb) that it has made available to the Authority adequate information about any conditions necessary to ensure the Goods can be used safely and without risk to health.\n\n13.2 The Supplier shall indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may incur as a result of or in connection with any breach of Condition 13.1.\n\n13.3 The Supplier shall notify the Authority of any health and safety hazards that may arise in connection with the performance of this Contract.\n\n13.4 The Authority shall notify the Supplier of any health and safety hazards which may exist or arise at its premises and which may affect the Supplier. The Supplier shall draw these hazards to the attention of any of its employees, subcontractors or agents who may be affected by them and instruct such persons in connection with any necessary safety measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": {
+    "start": 11483,
+    "end": 11922,
+    "quote": "13.1 The Supplier warrants and represents that:\n\na) it has satisfied itself that all necessary examinations have been made prior to delivery of the Goods, to ensure that the Goods are designed and constructed so that they can be used without risk to health and safety; and\n\nb) that it has made available to the Authority adequate information about any conditions necessary to ensure the Goods can be used safely and without risk to health."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1a",
+   "label": "13.1(a)",
+   "parent": "c13.1",
+   "at": {
+    "start": 11532,
+    "end": 11755,
+    "quote": "a) it has satisfied itself that all necessary examinations have been made prior to delivery of the Goods, to ensure that the Goods are designed and constructed so that they can be used without risk to health and safety; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1b",
+   "label": "13.1(b)",
+   "parent": "c13.1",
+   "at": {
+    "start": 11757,
+    "end": 11922,
+    "quote": "b) that it has made available to the Authority adequate information about any conditions necessary to ensure the Goods can be used safely and without risk to health."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "parent": "c13",
+   "at": {
+    "start": 11924,
+    "end": 12182,
+    "quote": "13.2 The Supplier shall indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may incur as a result of or in connection with any breach of Condition 13.1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.3",
+   "label": "13.3",
+   "parent": "c13",
+   "at": {
+    "start": 12184,
+    "end": 12329,
+    "quote": "13.3 The Supplier shall notify the Authority of any health and safety hazards that may arise in connection with the performance of this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.4",
+   "label": "13.4",
+   "parent": "c13",
+   "at": {
+    "start": 12331,
+    "end": 12693,
+    "quote": "13.4 The Authority shall notify the Supplier of any health and safety hazards which may exist or arise at its premises and which may affect the Supplier. The Supplier shall draw these hazards to the attention of any of its employees, subcontractors or agents who may be affected by them and instruct such persons in connection with any necessary safety measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "CONFIDENTIALITY AND OFFICIAL SECRETS",
+   "at": {
+    "start": 12695,
+    "end": 13301,
+    "quote": "14. CONFIDENTIALITY AND OFFICIAL SECRETS\n\n14.1 The Supplier undertakes to comply and to procure that its employees comply with the provisions of the Official Secrets Acts 1911 to 1989.\n\n14.2 The Supplier undertakes to keep secret and not to disclose and to procure that its employees, sub-contractors and agents keep secret and do not disclose any information of a confidential nature which it has obtained by reason of this Contract.\n\nNothing in this Condition applies to information that is already in the public domain or the possession of the Supplier, other than by reason of breach of this Condition."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": {
+    "start": 12737,
+    "end": 12879,
+    "quote": "14.1 The Supplier undertakes to comply and to procure that its employees comply with the provisions of the Official Secrets Acts 1911 to 1989."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "parent": "c14",
+   "at": {
+    "start": 12881,
+    "end": 13301,
+    "quote": "14.2 The Supplier undertakes to keep secret and not to disclose and to procure that its employees, sub-contractors and agents keep secret and do not disclose any information of a confidential nature which it has obtained by reason of this Contract.\n\nNothing in this Condition applies to information that is already in the public domain or the possession of the Supplier, other than by reason of breach of this Condition."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "SECURITY MATTERS",
+   "at": {
+    "start": 13303,
+    "end": 13892,
+    "quote": "15. SECURITY MATTERS\n\n15.1 The Supplier shall conduct an annual self-assessment of its compliance with the Authority’s security policy (details of which shall be provided to the Supplier) and shall report such findings to the Authority’s nominated representative in the manner requested by the Authority’s representative.\n\n15.2 The Authority may make available a particular self-assessment tool to assist its suppliers (including the Supplier) in conducting the self-assessment referred to in Condition 15.1 and if the Authority does so, the Supplier shall use that self-\n\nassessment tool."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "parent": "c15",
+   "at": {
+    "start": 13325,
+    "end": 13624,
+    "quote": "15.1 The Supplier shall conduct an annual self-assessment of its compliance with the Authority’s security policy (details of which shall be provided to the Supplier) and shall report such findings to the Authority’s nominated representative in the manner requested by the Authority’s representative."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "parent": "c15",
+   "at": {
+    "start": 13626,
+    "end": 13892,
+    "quote": "15.2 The Authority may make available a particular self-assessment tool to assist its suppliers (including the Supplier) in conducting the self-assessment referred to in Condition 15.1 and if the Authority does so, the Supplier shall use that self-\n\nassessment tool."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "ENVIRONMENTAL MATTERS",
+   "at": {
+    "start": 13894,
+    "end": 14499,
+    "quote": "16. ENVIRONMENTAL MATTERS\n\n16.1 The Supplier confirms that:\n\na) the process used in the manufacture of the Goods relied on minimal use of ozone depleting substances, toxic chemicals and other pollutants including lead, methyl chloroform and formaldehyde;\n\nb) that minimal dependence has been made on non-renewable natural resources such as non-sustainably produced hardwoods;\n\nc) in the manufacture of the Goods and in the choice of any packaging for the Goods, it has given preference to Goods that have maximum recyclability or, where cost effective recycling is impracticable, maximum biodegradability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "parent": "c16",
+   "at": {
+    "start": 13921,
+    "end": 14499,
+    "quote": "16.1 The Supplier confirms that:\n\na) the process used in the manufacture of the Goods relied on minimal use of ozone depleting substances, toxic chemicals and other pollutants including lead, methyl chloroform and formaldehyde;\n\nb) that minimal dependence has been made on non-renewable natural resources such as non-sustainably produced hardwoods;\n\nc) in the manufacture of the Goods and in the choice of any packaging for the Goods, it has given preference to Goods that have maximum recyclability or, where cost effective recycling is impracticable, maximum biodegradability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1a",
+   "label": "16.1(a)",
+   "parent": "c16.1",
+   "at": {
+    "start": 13955,
+    "end": 14148,
+    "quote": "a) the process used in the manufacture of the Goods relied on minimal use of ozone depleting substances, toxic chemicals and other pollutants including lead, methyl chloroform and formaldehyde;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1b",
+   "label": "16.1(b)",
+   "parent": "c16.1",
+   "at": {
+    "start": 14150,
+    "end": 14269,
+    "quote": "b) that minimal dependence has been made on non-renewable natural resources such as non-sustainably produced hardwoods;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1c",
+   "label": "16.1(c)",
+   "parent": "c16.1",
+   "at": {
+    "start": 14271,
+    "end": 14499,
+    "quote": "c) in the manufacture of the Goods and in the choice of any packaging for the Goods, it has given preference to Goods that have maximum recyclability or, where cost effective recycling is impracticable, maximum biodegradability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "INDEMNITY AND INSURANCE",
+   "at": {
+    "start": 14501,
+    "end": 15359,
+    "quote": "17. INDEMNITY AND INSURANCE\n\n17.1 Without prejudice to any rights or remedies of the Authority, the Supplier shall indemnify the Authority against all actions, demands, losses, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may suffer or incur as a result of or in connection with any damage to property or any injury (whether fatal or otherwise) to any person which may result directly or indirectly from any defect in the Goods, or any negligence or breach of this Contract by the Supplier.\n\n17.2 The Supplier warrants that it has in place with a reputable insurance company a policy or policies of insurance covering all the indemnities under this Contract. At the request of the Authority, the Supplier shall produce the relevant policy of insurance together with evidence of payment of its latest premium."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "parent": "c17",
+   "at": {
+    "start": 14530,
+    "end": 15041,
+    "quote": "17.1 Without prejudice to any rights or remedies of the Authority, the Supplier shall indemnify the Authority against all actions, demands, losses, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may suffer or incur as a result of or in connection with any damage to property or any injury (whether fatal or otherwise) to any person which may result directly or indirectly from any defect in the Goods, or any negligence or breach of this Contract by the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.2",
+   "label": "17.2",
+   "parent": "c17",
+   "at": {
+    "start": 15043,
+    "end": 15359,
+    "quote": "17.2 The Supplier warrants that it has in place with a reputable insurance company a policy or policies of insurance covering all the indemnities under this Contract. At the request of the Authority, the Supplier shall produce the relevant policy of insurance together with evidence of payment of its latest premium."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "CHANGE CONTROL",
+   "at": {
+    "start": 15361,
+    "end": 15946,
+    "quote": "18. CHANGE CONTROL\n\n18.1 There shall be no change to the amount of or description of the Goods or the Price unless the Authority has issued a new purchase order in substitution for the Purchase Order. These Terms and Conditions shall apply to any new purchase order and the new purchase order shall become “the Purchase Order” for the purpose of this Contract from the moment it is received by the Supplier.\n\n18.2 This Contract may not be varied or amended unless the variation or amendment is in writing and agreed by authorised representatives of both the Authority and the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.1",
+   "label": "18.1",
+   "parent": "c18",
+   "at": {
+    "start": 15381,
+    "end": 15768,
+    "quote": "18.1 There shall be no change to the amount of or description of the Goods or the Price unless the Authority has issued a new purchase order in substitution for the Purchase Order. These Terms and Conditions shall apply to any new purchase order and the new purchase order shall become “the Purchase Order” for the purpose of this Contract from the moment it is received by the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.2",
+   "label": "18.2",
+   "parent": "c18",
+   "at": {
+    "start": 15770,
+    "end": 15946,
+    "quote": "18.2 This Contract may not be varied or amended unless the variation or amendment is in writing and agreed by authorised representatives of both the Authority and the Supplier."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "ASSIGNMENT OR SUB-CONTRACTING",
+   "at": {
+    "start": 15948,
+    "end": 16501,
+    "quote": "19. ASSIGNMENT OR SUB-CONTRACTING\n\n19.1 The Supplier shall not assign nor sub-contract any part of this Contract without the prior written consent of the Authority.\n\n19.2 Sub-contracting of this Contract shall in no way relieve the Supplier of its obligations under the Contract.\n\n19.3 Where the Supplier enters a sub-contract with a supplier or contractor for the purpose of performing this Contract it shall ensure that the sub-contract has a term requiring the Supplier to pay that supplier or contractor within 30 days of receipt of a valid invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19.1",
+   "label": "19.1",
+   "parent": "c19",
+   "at": {
+    "start": 15983,
+    "end": 16112,
+    "quote": "19.1 The Supplier shall not assign nor sub-contract any part of this Contract without the prior written consent of the Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19.2",
+   "label": "19.2",
+   "parent": "c19",
+   "at": {
+    "start": 16114,
+    "end": 16227,
+    "quote": "19.2 Sub-contracting of this Contract shall in no way relieve the Supplier of its obligations under the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19.3",
+   "label": "19.3",
+   "parent": "c19",
+   "at": {
+    "start": 16229,
+    "end": 16501,
+    "quote": "19.3 Where the Supplier enters a sub-contract with a supplier or contractor for the purpose of performing this Contract it shall ensure that the sub-contract has a term requiring the Supplier to pay that supplier or contractor within 30 days of receipt of a valid invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "RIGHTS OF THIRD PARTIES",
+   "at": {
+    "start": 16503,
+    "end": 16633,
+    "quote": "20. RIGHTS OF THIRD PARTIES\n\n20.1 This Contract shall not create any rights that are enforceable by anyone other than the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.1",
+   "label": "20.1",
+   "parent": "c20",
+   "at": {
+    "start": 16532,
+    "end": 16633,
+    "quote": "20.1 This Contract shall not create any rights that are enforceable by anyone other than the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "TERMINATION",
+   "at": {
+    "start": 16635,
+    "end": 17518,
+    "quote": "21. TERMINATION\n\n21.1 Without prejudice to any other rights or remedies of the Authority under this Contract, the Authority shall have the right forthwith to terminate this Contract by written notice to the Supplier or his trustee in bankruptcy or receiver or (if a company) its liquidator or administrator, if the Supplier shall have a receiver appointed over all or a substantial part of his or its assets or (if an individual) be declared bankrupt or (if a company) shall go into liquidation or have an administrator appointed to manage its affairs.\n\n21.2 The Authority shall be entitled to terminate this Contract by notice to the Supplier with immediate effect if the Supplier has committed a material breach of this Contract and (if such breach is capable of remedy) has failed to remedy such breach within thirty days of being required by the Authority in writing to do so; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1",
+   "label": "21.1",
+   "parent": "c21",
+   "at": {
+    "start": 16652,
+    "end": 17187,
+    "quote": "21.1 Without prejudice to any other rights or remedies of the Authority under this Contract, the Authority shall have the right forthwith to terminate this Contract by written notice to the Supplier or his trustee in bankruptcy or receiver or (if a company) its liquidator or administrator, if the Supplier shall have a receiver appointed over all or a substantial part of his or its assets or (if an individual) be declared bankrupt or (if a company) shall go into liquidation or have an administrator appointed to manage its affairs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.2",
+   "label": "21.2",
+   "parent": "c21",
+   "at": {
+    "start": 17189,
+    "end": 17518,
+    "quote": "21.2 The Authority shall be entitled to terminate this Contract by notice to the Supplier with immediate effect if the Supplier has committed a material breach of this Contract and (if such breach is capable of remedy) has failed to remedy such breach within thirty days of being required by the Authority in writing to do so; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "NOTICES",
+   "at": {
+    "start": 17520,
+    "end": 18290,
+    "quote": "22. NOTICES\n\n22.1 Any notice or other communication given under or pursuant to this Contract must be given in writing and must be delivered in person or sent by post. Communications must be sent to the address for communications given in the Purchase Order (which may be altered at any time by the altering Party giving the other Party 15 days notice of a changed address). Communications to the Authority must be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices.\n\n22.2 A notice or communication shall be deemed to have been received 2 working days after posting in the case of first class delivery and 4 working days after posting in the case of second class delivery unless the receiving Party proves otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22.1",
+   "label": "22.1",
+   "parent": "c22",
+   "at": {
+    "start": 17533,
+    "end": 18040,
+    "quote": "22.1 Any notice or other communication given under or pursuant to this Contract must be given in writing and must be delivered in person or sent by post. Communications must be sent to the address for communications given in the Purchase Order (which may be altered at any time by the altering Party giving the other Party 15 days notice of a changed address). Communications to the Authority must be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22.2",
+   "label": "22.2",
+   "parent": "c22",
+   "at": {
+    "start": 18042,
+    "end": 18290,
+    "quote": "22.2 A notice or communication shall be deemed to have been received 2 working days after posting in the case of first class delivery and 4 working days after posting in the case of second class delivery unless the receiving Party proves otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Freedom of Information",
+   "at": {
+    "start": 18292,
+    "end": 18831,
+    "quote": "23. Freedom of Information\n\n23.1 The Supplier and the Authority shall to comply with the Freedom Of Information Act 2000 (the “FOI Act”), any subordinate legislation made under the FOI Act and any guidance issued by the Information Commissioner, in relation to the Contract.\n\n23.2 The Supplier agrees to assist and cooperate with the Authority to enable the Authority to comply with its obligations under the FOI Act whenever a request is made for information which relates to or arises out of this Contract and/or the supply of the Goods."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23.1",
+   "label": "23.1",
+   "parent": "c23",
+   "at": {
+    "start": 18320,
+    "end": 18566,
+    "quote": "23.1 The Supplier and the Authority shall to comply with the Freedom Of Information Act 2000 (the “FOI Act”), any subordinate legislation made under the FOI Act and any guidance issued by the Information Commissioner, in relation to the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23.2",
+   "label": "23.2",
+   "parent": "c23",
+   "at": {
+    "start": 18568,
+    "end": 18831,
+    "quote": "23.2 The Supplier agrees to assist and cooperate with the Authority to enable the Authority to comply with its obligations under the FOI Act whenever a request is made for information which relates to or arises out of this Contract and/or the supply of the Goods."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "heading": "DISPUTES AND MEDIATION",
+   "at": {
+    "start": 18833,
+    "end": 19719,
+    "quote": "24 DISPUTES AND MEDIATION\n\n24.1 Before resorting to litigation, the Parties shall attempt in good faith to negotiate a settlement to any dispute between them arising out of or in connection with this Contract.\n\n24.2 If the Parties are unable to resolve the dispute, either party may, at any time, refer the dispute to mediation by a neutral advisor or mediator (“the Mediator”).\n\n24.3 If the Parties are unable to agree on a Mediator within 7 days of the request by one party to refer the dispute to mediation, they shall apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator.\n\n24.4 The Parties shall seek to agree directions for how the mediation is conducted and, failing agreement, they shall seek directions from the Mediator.\n\n24.5 If the Parties reach agreement on the resolution of their dispute the agreement shall be reduced to writing and shall be binding."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24.1",
+   "label": "24.1",
+   "parent": "c24",
+   "at": {
+    "start": 18860,
+    "end": 19042,
+    "quote": "24.1 Before resorting to litigation, the Parties shall attempt in good faith to negotiate a settlement to any dispute between them arising out of or in connection with this Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24.2",
+   "label": "24.2",
+   "parent": "c24",
+   "at": {
+    "start": 19044,
+    "end": 19211,
+    "quote": "24.2 If the Parties are unable to resolve the dispute, either party may, at any time, refer the dispute to mediation by a neutral advisor or mediator (“the Mediator”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24.3",
+   "label": "24.3",
+   "parent": "c24",
+   "at": {
+    "start": 19213,
+    "end": 19429,
+    "quote": "24.3 If the Parties are unable to agree on a Mediator within 7 days of the request by one party to refer the dispute to mediation, they shall apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24.4",
+   "label": "24.4",
+   "parent": "c24",
+   "at": {
+    "start": 19431,
+    "end": 19583,
+    "quote": "24.4 The Parties shall seek to agree directions for how the mediation is conducted and, failing agreement, they shall seek directions from the Mediator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24.5",
+   "label": "24.5",
+   "parent": "c24",
+   "at": {
+    "start": 19585,
+    "end": 19719,
+    "quote": "24.5 If the Parties reach agreement on the resolution of their dispute the agreement shall be reduced to writing and shall be binding."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "heading": "GOVERNING LAW",
+   "at": {
+    "start": 19721,
+    "end": 19974,
+    "quote": "25 GOVERNING LAW\n\n25.1 Unless the Purchase Order specifies otherwise, this Contract shall be governed by and construed in accordance with the law of England and Wales and shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25.1",
+   "label": "25.1",
+   "parent": "c25",
+   "at": {
+    "start": 19739,
+    "end": 19974,
+    "quote": "25.1 Unless the Purchase Order specifies otherwise, this Contract shall be governed by and construed in accordance with the law of England and Wales and shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for the Home Department",
+   "kind": "public_body",
+   "role": "Authority",
+   "aliases": [
+    "Authority"
+   ],
+   "at": {
+    "start": 205,
+    "end": 247,
+    "quote": "Secretary of State for the Home Department"
+   },
+   "mentions": [
+    {
+     "start": 184,
+     "end": 193,
+     "quote": "Authority"
+    },
+    {
+     "start": 205,
+     "end": 247,
+     "quote": "Secretary of State for the Home Department"
+    },
+    {
+     "start": 297,
+     "end": 306,
+     "quote": "Authority"
+    },
+    {
+     "start": 384,
+     "end": 393,
+     "quote": "Authority"
+    },
+    {
+     "start": 616,
+     "end": 625,
+     "quote": "Authority"
+    },
+    {
+     "start": 785,
+     "end": 794,
+     "quote": "Authority"
+    },
+    {
+     "start": 998,
+     "end": 1007,
+     "quote": "Authority"
+    },
+    {
+     "start": 2241,
+     "end": 2250,
+     "quote": "Authority"
+    },
+    {
+     "start": 3049,
+     "end": 3058,
+     "quote": "Authority"
+    },
+    {
+     "start": 3206,
+     "end": 3215,
+     "quote": "Authority"
+    },
+    {
+     "start": 3527,
+     "end": 3536,
+     "quote": "Authority"
+    },
+    {
+     "start": 3632,
+     "end": 3641,
+     "quote": "Authority"
+    },
+    {
+     "start": 3665,
+     "end": 3674,
+     "quote": "Authority"
+    },
+    {
+     "start": 3779,
+     "end": 3788,
+     "quote": "Authority"
+    },
+    {
+     "start": 3870,
+     "end": 3879,
+     "quote": "Authority"
+    },
+    {
+     "start": 3977,
+     "end": 3986,
+     "quote": "Authority"
+    },
+    {
+     "start": 4071,
+     "end": 4080,
+     "quote": "Authority"
+    },
+    {
+     "start": 4357,
+     "end": 4366,
+     "quote": "Authority"
+    },
+    {
+     "start": 4495,
+     "end": 4504,
+     "quote": "Authority"
+    },
+    {
+     "start": 4603,
+     "end": 4612,
+     "quote": "Authority"
+    },
+    {
+     "start": 4748,
+     "end": 4757,
+     "quote": "Authority"
+    },
+    {
+     "start": 5244,
+     "end": 5253,
+     "quote": "Authority"
+    },
+    {
+     "start": 5374,
+     "end": 5383,
+     "quote": "Authority"
+    },
+    {
+     "start": 5448,
+     "end": 5457,
+     "quote": "Authority"
+    },
+    {
+     "start": 5613,
+     "end": 5622,
+     "quote": "Authority"
+    },
+    {
+     "start": 5661,
+     "end": 5670,
+     "quote": "Authority"
+    },
+    {
+     "start": 5856,
+     "end": 5865,
+     "quote": "Authority"
+    },
+    {
+     "start": 5938,
+     "end": 5947,
+     "quote": "Authority"
+    },
+    {
+     "start": 5987,
+     "end": 5996,
+     "quote": "Authority"
+    },
+    {
+     "start": 6216,
+     "end": 6225,
+     "quote": "Authority"
+    },
+    {
+     "start": 6369,
+     "end": 6378,
+     "quote": "Authority"
+    },
+    {
+     "start": 6471,
+     "end": 6480,
+     "quote": "Authority"
+    },
+    {
+     "start": 6642,
+     "end": 6651,
+     "quote": "Authority"
+    },
+    {
+     "start": 6862,
+     "end": 6871,
+     "quote": "Authority"
+    },
+    {
+     "start": 6963,
+     "end": 6972,
+     "quote": "Authority"
+    },
+    {
+     "start": 7130,
+     "end": 7139,
+     "quote": "Authority"
+    },
+    {
+     "start": 7373,
+     "end": 7382,
+     "quote": "Authority"
+    },
+    {
+     "start": 7417,
+     "end": 7426,
+     "quote": "Authority"
+    },
+    {
+     "start": 7703,
+     "end": 7712,
+     "quote": "Authority"
+    },
+    {
+     "start": 8139,
+     "end": 8148,
+     "quote": "Authority"
+    },
+    {
+     "start": 8265,
+     "end": 8274,
+     "quote": "Authority"
+    },
+    {
+     "start": 8303,
+     "end": 8312,
+     "quote": "Authority"
+    },
+    {
+     "start": 8382,
+     "end": 8391,
+     "quote": "Authority"
+    },
+    {
+     "start": 8529,
+     "end": 8538,
+     "quote": "Authority"
+    },
+    {
+     "start": 8702,
+     "end": 8711,
+     "quote": "Authority"
+    },
+    {
+     "start": 8854,
+     "end": 8863,
+     "quote": "Authority"
+    },
+    {
+     "start": 9027,
+     "end": 9036,
+     "quote": "Authority"
+    },
+    {
+     "start": 9073,
+     "end": 9082,
+     "quote": "Authority"
+    },
+    {
+     "start": 9219,
+     "end": 9228,
+     "quote": "Authority"
+    },
+    {
+     "start": 9733,
+     "end": 9742,
+     "quote": "Authority"
+    },
+    {
+     "start": 9841,
+     "end": 9850,
+     "quote": "Authority"
+    },
+    {
+     "start": 10130,
+     "end": 10139,
+     "quote": "Authority"
+    },
+    {
+     "start": 10241,
+     "end": 10250,
+     "quote": "Authority"
+    },
+    {
+     "start": 10527,
+     "end": 10536,
+     "quote": "Authority"
+    },
+    {
+     "start": 10542,
+     "end": 10551,
+     "quote": "Authority"
+    },
+    {
+     "start": 10895,
+     "end": 10904,
+     "quote": "Authority"
+    },
+    {
+     "start": 11016,
+     "end": 11025,
+     "quote": "Authority"
+    },
+    {
+     "start": 11238,
+     "end": 11247,
+     "quote": "Authority"
+    },
+    {
+     "start": 11372,
+     "end": 11381,
+     "quote": "Authority"
+    },
+    {
+     "start": 11794,
+     "end": 11803,
+     "quote": "Authority"
+    },
+    {
+     "start": 11962,
+     "end": 11971,
+     "quote": "Authority"
+    },
+    {
+     "start": 12096,
+     "end": 12105,
+     "quote": "Authority"
+    },
+    {
+     "start": 12219,
+     "end": 12228,
+     "quote": "Authority"
+    },
+    {
+     "start": 12340,
+     "end": 12349,
+     "quote": "Authority"
+    },
+    {
+     "start": 13410,
+     "end": 13419,
+     "quote": "Authority"
+    },
+    {
+     "start": 13529,
+     "end": 13538,
+     "quote": "Authority"
+    },
+    {
+     "start": 13597,
+     "end": 13606,
+     "quote": "Authority"
+    },
+    {
+     "start": 13635,
+     "end": 13644,
+     "quote": "Authority"
+    },
+    {
+     "start": 13822,
+     "end": 13831,
+     "quote": "Authority"
+    },
+    {
+     "start": 14586,
+     "end": 14595,
+     "quote": "Authority"
+    },
+    {
+     "start": 14630,
+     "end": 14639,
+     "quote": "Authority"
+    },
+    {
+     "start": 14763,
+     "end": 14772,
+     "quote": "Authority"
+    },
+    {
+     "start": 15232,
+     "end": 15241,
+     "quote": "Authority"
+    },
+    {
+     "start": 15480,
+     "end": 15489,
+     "quote": "Authority"
+    },
+    {
+     "start": 15919,
+     "end": 15928,
+     "quote": "Authority"
+    },
+    {
+     "start": 16102,
+     "end": 16111,
+     "quote": "Authority"
+    },
+    {
+     "start": 16714,
+     "end": 16723,
+     "quote": "Authority"
+    },
+    {
+     "start": 16749,
+     "end": 16758,
+     "quote": "Authority"
+    },
+    {
+     "start": 17198,
+     "end": 17207,
+     "quote": "Authority"
+    },
+    {
+     "start": 17485,
+     "end": 17494,
+     "quote": "Authority"
+    },
+    {
+     "start": 17916,
+     "end": 17925,
+     "quote": "Authority"
+    },
+    {
+     "start": 18346,
+     "end": 18355,
+     "quote": "Authority"
+    },
+    {
+     "start": 18626,
+     "end": 18635,
+     "quote": "Authority"
+    },
+    {
+     "start": 18650,
+     "end": 18659,
+     "quote": "Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Supplier",
+   "kind": "company",
+   "role": "Supplier",
+   "at": {
+    "start": 1198,
+    "end": 1206,
+    "quote": "Supplier"
+   },
+   "note": "Unnamed in the template; may be a person, firm or company.",
+   "mentions": [
+    {
+     "start": 634,
+     "end": 642,
+     "quote": "Supplier"
+    },
+    {
+     "start": 802,
+     "end": 810,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1039,
+     "end": 1047,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1198,
+     "end": 1206,
+     "quote": "Supplier"
+    },
+    {
+     "start": 2890,
+     "end": 2898,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3190,
+     "end": 3198,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3390,
+     "end": 3398,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3495,
+     "end": 3503,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3587,
+     "end": 3595,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3702,
+     "end": 3710,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4021,
+     "end": 4029,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4379,
+     "end": 4387,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4719,
+     "end": 4727,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4814,
+     "end": 4822,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5136,
+     "end": 5144,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5276,
+     "end": 5284,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5290,
+     "end": 5298,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5475,
+     "end": 5483,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5587,
+     "end": 5595,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5688,
+     "end": 5696,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5830,
+     "end": 5838,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6256,
+     "end": 6264,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6608,
+     "end": 6616,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6669,
+     "end": 6677,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6780,
+     "end": 6788,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6880,
+     "end": 6888,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7150,
+     "end": 7158,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7274,
+     "end": 7282,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7471,
+     "end": 7479,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7505,
+     "end": 7513,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7726,
+     "end": 7734,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7997,
+     "end": 8005,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8219,
+     "end": 8227,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8282,
+     "end": 8290,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8492,
+     "end": 8500,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8559,
+     "end": 8567,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8721,
+     "end": 8729,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8823,
+     "end": 8831,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9049,
+     "end": 9057,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9314,
+     "end": 9322,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9719,
+     "end": 9727,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9757,
+     "end": 9765,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9787,
+     "end": 9795,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10154,
+     "end": 10162,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10284,
+     "end": 10292,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10377,
+     "end": 10385,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10709,
+     "end": 10717,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10829,
+     "end": 10837,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11031,
+     "end": 11039,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11209,
+     "end": 11217,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11492,
+     "end": 11500,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11933,
+     "end": 11941,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12193,
+     "end": 12201,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12367,
+     "end": 12375,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12475,
+     "end": 12483,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12489,
+     "end": 12497,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12746,
+     "end": 12754,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12890,
+     "end": 12898,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13242,
+     "end": 13250,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13334,
+     "end": 13342,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13481,
+     "end": 13489,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13737,
+     "end": 13745,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13845,
+     "end": 13853,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13930,
+     "end": 13938,
+     "quote": "Supplier"
+    },
+    {
+     "start": 14601,
+     "end": 14609,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15032,
+     "end": 15040,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15052,
+     "end": 15060,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15247,
+     "end": 15255,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15759,
+     "end": 15767,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15937,
+     "end": 15945,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15992,
+     "end": 16000,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16180,
+     "end": 16188,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16244,
+     "end": 16252,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16412,
+     "end": 16420,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16842,
+     "end": 16850,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16950,
+     "end": 16958,
+     "quote": "Supplier"
+    },
+    {
+     "start": 17270,
+     "end": 17278,
+     "quote": "Supplier"
+    },
+    {
+     "start": 17308,
+     "end": 17316,
+     "quote": "Supplier"
+    },
+    {
+     "start": 18329,
+     "end": 18337,
+     "quote": "Supplier"
+    },
+    {
+     "start": 18577,
+     "end": 18585,
+     "quote": "Supplier"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 184,
+    "end": 193,
+    "quote": "Authority"
+   },
+   "meaning": {
+    "start": 201,
+    "end": 247,
+    "quote": "the Secretary of State for the Home Department"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 184,
+     "end": 193,
+     "quote": "Authority"
+    },
+    {
+     "start": 297,
+     "end": 306,
+     "quote": "Authority"
+    },
+    {
+     "start": 384,
+     "end": 393,
+     "quote": "Authority"
+    },
+    {
+     "start": 616,
+     "end": 625,
+     "quote": "Authority"
+    },
+    {
+     "start": 785,
+     "end": 794,
+     "quote": "Authority"
+    },
+    {
+     "start": 998,
+     "end": 1007,
+     "quote": "Authority"
+    },
+    {
+     "start": 2241,
+     "end": 2250,
+     "quote": "Authority"
+    },
+    {
+     "start": 3049,
+     "end": 3058,
+     "quote": "Authority"
+    },
+    {
+     "start": 3206,
+     "end": 3215,
+     "quote": "Authority"
+    },
+    {
+     "start": 3527,
+     "end": 3536,
+     "quote": "Authority"
+    },
+    {
+     "start": 3632,
+     "end": 3641,
+     "quote": "Authority"
+    },
+    {
+     "start": 3665,
+     "end": 3674,
+     "quote": "Authority"
+    },
+    {
+     "start": 3779,
+     "end": 3788,
+     "quote": "Authority"
+    },
+    {
+     "start": 3870,
+     "end": 3879,
+     "quote": "Authority"
+    },
+    {
+     "start": 3977,
+     "end": 3986,
+     "quote": "Authority"
+    },
+    {
+     "start": 4071,
+     "end": 4080,
+     "quote": "Authority"
+    },
+    {
+     "start": 4357,
+     "end": 4366,
+     "quote": "Authority"
+    },
+    {
+     "start": 4495,
+     "end": 4504,
+     "quote": "Authority"
+    },
+    {
+     "start": 4603,
+     "end": 4612,
+     "quote": "Authority"
+    },
+    {
+     "start": 4748,
+     "end": 4757,
+     "quote": "Authority"
+    },
+    {
+     "start": 5244,
+     "end": 5253,
+     "quote": "Authority"
+    },
+    {
+     "start": 5374,
+     "end": 5383,
+     "quote": "Authority"
+    },
+    {
+     "start": 5448,
+     "end": 5457,
+     "quote": "Authority"
+    },
+    {
+     "start": 5613,
+     "end": 5622,
+     "quote": "Authority"
+    },
+    {
+     "start": 5661,
+     "end": 5670,
+     "quote": "Authority"
+    },
+    {
+     "start": 5856,
+     "end": 5865,
+     "quote": "Authority"
+    },
+    {
+     "start": 5938,
+     "end": 5947,
+     "quote": "Authority"
+    },
+    {
+     "start": 5987,
+     "end": 5996,
+     "quote": "Authority"
+    },
+    {
+     "start": 6216,
+     "end": 6225,
+     "quote": "Authority"
+    },
+    {
+     "start": 6369,
+     "end": 6378,
+     "quote": "Authority"
+    },
+    {
+     "start": 6471,
+     "end": 6480,
+     "quote": "Authority"
+    },
+    {
+     "start": 6642,
+     "end": 6651,
+     "quote": "Authority"
+    },
+    {
+     "start": 6862,
+     "end": 6871,
+     "quote": "Authority"
+    },
+    {
+     "start": 6963,
+     "end": 6972,
+     "quote": "Authority"
+    },
+    {
+     "start": 7130,
+     "end": 7139,
+     "quote": "Authority"
+    },
+    {
+     "start": 7373,
+     "end": 7382,
+     "quote": "Authority"
+    },
+    {
+     "start": 7417,
+     "end": 7426,
+     "quote": "Authority"
+    },
+    {
+     "start": 7703,
+     "end": 7712,
+     "quote": "Authority"
+    },
+    {
+     "start": 8139,
+     "end": 8148,
+     "quote": "Authority"
+    },
+    {
+     "start": 8265,
+     "end": 8274,
+     "quote": "Authority"
+    },
+    {
+     "start": 8303,
+     "end": 8312,
+     "quote": "Authority"
+    },
+    {
+     "start": 8382,
+     "end": 8391,
+     "quote": "Authority"
+    },
+    {
+     "start": 8529,
+     "end": 8538,
+     "quote": "Authority"
+    },
+    {
+     "start": 8702,
+     "end": 8711,
+     "quote": "Authority"
+    },
+    {
+     "start": 8854,
+     "end": 8863,
+     "quote": "Authority"
+    },
+    {
+     "start": 9027,
+     "end": 9036,
+     "quote": "Authority"
+    },
+    {
+     "start": 9073,
+     "end": 9082,
+     "quote": "Authority"
+    },
+    {
+     "start": 9219,
+     "end": 9228,
+     "quote": "Authority"
+    },
+    {
+     "start": 9733,
+     "end": 9742,
+     "quote": "Authority"
+    },
+    {
+     "start": 9841,
+     "end": 9850,
+     "quote": "Authority"
+    },
+    {
+     "start": 10130,
+     "end": 10139,
+     "quote": "Authority"
+    },
+    {
+     "start": 10241,
+     "end": 10250,
+     "quote": "Authority"
+    },
+    {
+     "start": 10527,
+     "end": 10536,
+     "quote": "Authority"
+    },
+    {
+     "start": 10542,
+     "end": 10551,
+     "quote": "Authority"
+    },
+    {
+     "start": 10895,
+     "end": 10904,
+     "quote": "Authority"
+    },
+    {
+     "start": 11016,
+     "end": 11025,
+     "quote": "Authority"
+    },
+    {
+     "start": 11238,
+     "end": 11247,
+     "quote": "Authority"
+    },
+    {
+     "start": 11372,
+     "end": 11381,
+     "quote": "Authority"
+    },
+    {
+     "start": 11794,
+     "end": 11803,
+     "quote": "Authority"
+    },
+    {
+     "start": 11962,
+     "end": 11971,
+     "quote": "Authority"
+    },
+    {
+     "start": 12096,
+     "end": 12105,
+     "quote": "Authority"
+    },
+    {
+     "start": 12219,
+     "end": 12228,
+     "quote": "Authority"
+    },
+    {
+     "start": 12340,
+     "end": 12349,
+     "quote": "Authority"
+    },
+    {
+     "start": 13410,
+     "end": 13419,
+     "quote": "Authority"
+    },
+    {
+     "start": 13529,
+     "end": 13538,
+     "quote": "Authority"
+    },
+    {
+     "start": 13597,
+     "end": 13606,
+     "quote": "Authority"
+    },
+    {
+     "start": 13635,
+     "end": 13644,
+     "quote": "Authority"
+    },
+    {
+     "start": 13822,
+     "end": 13831,
+     "quote": "Authority"
+    },
+    {
+     "start": 14586,
+     "end": 14595,
+     "quote": "Authority"
+    },
+    {
+     "start": 14630,
+     "end": 14639,
+     "quote": "Authority"
+    },
+    {
+     "start": 14763,
+     "end": 14772,
+     "quote": "Authority"
+    },
+    {
+     "start": 15232,
+     "end": 15241,
+     "quote": "Authority"
+    },
+    {
+     "start": 15480,
+     "end": 15489,
+     "quote": "Authority"
+    },
+    {
+     "start": 15919,
+     "end": 15928,
+     "quote": "Authority"
+    },
+    {
+     "start": 16102,
+     "end": 16111,
+     "quote": "Authority"
+    },
+    {
+     "start": 16714,
+     "end": 16723,
+     "quote": "Authority"
+    },
+    {
+     "start": 16749,
+     "end": 16758,
+     "quote": "Authority"
+    },
+    {
+     "start": 17198,
+     "end": 17207,
+     "quote": "Authority"
+    },
+    {
+     "start": 17485,
+     "end": 17494,
+     "quote": "Authority"
+    },
+    {
+     "start": 17916,
+     "end": 17925,
+     "quote": "Authority"
+    },
+    {
+     "start": 18346,
+     "end": 18355,
+     "quote": "Authority"
+    },
+    {
+     "start": 18626,
+     "end": 18635,
+     "quote": "Authority"
+    },
+    {
+     "start": 18650,
+     "end": 18659,
+     "quote": "Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 397,
+    "end": 406,
+    "quote": "Condition"
+   },
+   "meaning": {
+    "start": 414,
+    "end": 459,
+    "quote": "any one or more of these Terms and Conditions"
+   },
+   "uses": [
+    {
+     "start": 397,
+     "end": 406,
+     "quote": "Condition"
+    },
+    {
+     "start": 11443,
+     "end": 11452,
+     "quote": "Condition"
+    },
+    {
+     "start": 12167,
+     "end": 12176,
+     "quote": "Condition"
+    },
+    {
+     "start": 13147,
+     "end": 13156,
+     "quote": "Condition"
+    },
+    {
+     "start": 13291,
+     "end": 13300,
+     "quote": "Condition"
+    },
+    {
+     "start": 13796,
+     "end": 13805,
+     "quote": "Condition"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 463,
+    "end": 468,
+    "quote": "Goods"
+   },
+   "meaning": {
+    "start": 476,
+    "end": 517,
+    "quote": "the goods described in the Purchase Order"
+   },
+   "uses": [
+    {
+     "start": 463,
+     "end": 468,
+     "quote": "Goods"
+    },
+    {
+     "start": 677,
+     "end": 682,
+     "quote": "Goods"
+    },
+    {
+     "start": 871,
+     "end": 876,
+     "quote": "Goods"
+    },
+    {
+     "start": 937,
+     "end": 942,
+     "quote": "Goods"
+    },
+    {
+     "start": 2307,
+     "end": 2312,
+     "quote": "Goods"
+    },
+    {
+     "start": 2379,
+     "end": 2384,
+     "quote": "Goods"
+    },
+    {
+     "start": 2665,
+     "end": 2670,
+     "quote": "Goods"
+    },
+    {
+     "start": 2916,
+     "end": 2921,
+     "quote": "Goods"
+    },
+    {
+     "start": 2991,
+     "end": 2996,
+     "quote": "Goods"
+    },
+    {
+     "start": 3118,
+     "end": 3123,
+     "quote": "Goods"
+    },
+    {
+     "start": 3417,
+     "end": 3422,
+     "quote": "Goods"
+    },
+    {
+     "start": 3572,
+     "end": 3577,
+     "quote": "Goods"
+    },
+    {
+     "start": 3897,
+     "end": 3902,
+     "quote": "Goods"
+    },
+    {
+     "start": 3931,
+     "end": 3936,
+     "quote": "Goods"
+    },
+    {
+     "start": 4048,
+     "end": 4053,
+     "quote": "Goods"
+    },
+    {
+     "start": 4276,
+     "end": 4281,
+     "quote": "Goods"
+    },
+    {
+     "start": 4579,
+     "end": 4584,
+     "quote": "Goods"
+    },
+    {
+     "start": 4695,
+     "end": 4700,
+     "quote": "Goods"
+    },
+    {
+     "start": 5176,
+     "end": 5181,
+     "quote": "Goods"
+    },
+    {
+     "start": 5334,
+     "end": 5339,
+     "quote": "Goods"
+    },
+    {
+     "start": 5530,
+     "end": 5535,
+     "quote": "Goods"
+    },
+    {
+     "start": 5751,
+     "end": 5756,
+     "quote": "Goods"
+    },
+    {
+     "start": 5881,
+     "end": 5886,
+     "quote": "Goods"
+    },
+    {
+     "start": 6112,
+     "end": 6117,
+     "quote": "Goods"
+    },
+    {
+     "start": 6176,
+     "end": 6181,
+     "quote": "Goods"
+    },
+    {
+     "start": 6284,
+     "end": 6289,
+     "quote": "Goods"
+    },
+    {
+     "start": 6452,
+     "end": 6457,
+     "quote": "Goods"
+    },
+    {
+     "start": 6500,
+     "end": 6505,
+     "quote": "Goods"
+    },
+    {
+     "start": 6569,
+     "end": 6574,
+     "quote": "Goods"
+    },
+    {
+     "start": 6683,
+     "end": 6688,
+     "quote": "Goods"
+    },
+    {
+     "start": 6929,
+     "end": 6934,
+     "quote": "Goods"
+    },
+    {
+     "start": 6985,
+     "end": 6990,
+     "quote": "Goods"
+    },
+    {
+     "start": 7263,
+     "end": 7268,
+     "quote": "Goods"
+    },
+    {
+     "start": 7437,
+     "end": 7442,
+     "quote": "Goods"
+    },
+    {
+     "start": 7562,
+     "end": 7567,
+     "quote": "Goods"
+    },
+    {
+     "start": 8067,
+     "end": 8072,
+     "quote": "Goods"
+    },
+    {
+     "start": 8516,
+     "end": 8521,
+     "quote": "Goods"
+    },
+    {
+     "start": 9583,
+     "end": 9588,
+     "quote": "Goods"
+    },
+    {
+     "start": 9706,
+     "end": 9711,
+     "quote": "Goods"
+    },
+    {
+     "start": 9828,
+     "end": 9833,
+     "quote": "Goods"
+    },
+    {
+     "start": 10001,
+     "end": 10006,
+     "quote": "Goods"
+    },
+    {
+     "start": 10052,
+     "end": 10057,
+     "quote": "Goods"
+    },
+    {
+     "start": 10351,
+     "end": 10356,
+     "quote": "Goods"
+    },
+    {
+     "start": 10954,
+     "end": 10959,
+     "quote": "Goods"
+    },
+    {
+     "start": 11066,
+     "end": 11071,
+     "quote": "Goods"
+    },
+    {
+     "start": 11631,
+     "end": 11636,
+     "quote": "Goods"
+    },
+    {
+     "start": 11657,
+     "end": 11662,
+     "quote": "Goods"
+    },
+    {
+     "start": 11870,
+     "end": 11875,
+     "quote": "Goods"
+    },
+    {
+     "start": 14001,
+     "end": 14006,
+     "quote": "Goods"
+    },
+    {
+     "start": 14300,
+     "end": 14305,
+     "quote": "Goods"
+    },
+    {
+     "start": 14349,
+     "end": 14354,
+     "quote": "Goods"
+    },
+    {
+     "start": 14383,
+     "end": 14388,
+     "quote": "Goods"
+    },
+    {
+     "start": 14973,
+     "end": 14978,
+     "quote": "Goods"
+    },
+    {
+     "start": 15450,
+     "end": 15455,
+     "quote": "Goods"
+    },
+    {
+     "start": 18825,
+     "end": 18830,
+     "quote": "Goods"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 521,
+    "end": 533,
+    "quote": "Order Number"
+   },
+   "meaning": {
+    "start": 541,
+    "end": 593,
+    "quote": "the unique number that appears on the Purchase Order"
+   },
+   "uses": [
+    {
+     "start": 521,
+     "end": 533,
+     "quote": "Order Number"
+    },
+    {
+     "start": 834,
+     "end": 846,
+     "quote": "Order Number"
+    },
+    {
+     "start": 9933,
+     "end": 9945,
+     "quote": "Order Number"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 597,
+    "end": 604,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 612,
+    "end": 642,
+    "quote": "the Authority and the Supplier"
+   },
+   "uses": [
+    {
+     "start": 597,
+     "end": 604,
+     "quote": "Parties"
+    },
+    {
+     "start": 2349,
+     "end": 2356,
+     "quote": "Parties"
+    },
+    {
+     "start": 2627,
+     "end": 2634,
+     "quote": "Parties"
+    },
+    {
+     "start": 16625,
+     "end": 16632,
+     "quote": "Parties"
+    },
+    {
+     "start": 18901,
+     "end": 18908,
+     "quote": "Parties"
+    },
+    {
+     "start": 19056,
+     "end": 19063,
+     "quote": "Parties"
+    },
+    {
+     "start": 19225,
+     "end": 19232,
+     "quote": "Parties"
+    },
+    {
+     "start": 19440,
+     "end": 19447,
+     "quote": "Parties"
+    },
+    {
+     "start": 19597,
+     "end": 19604,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 646,
+    "end": 651,
+    "quote": "Price"
+   },
+   "meaning": {
+    "start": 659,
+    "end": 710,
+    "quote": "the price for the Goods given in the Purchase Order"
+   },
+   "uses": [
+    {
+     "start": 646,
+     "end": 651,
+     "quote": "Price"
+    },
+    {
+     "start": 1082,
+     "end": 1087,
+     "quote": "Price"
+    },
+    {
+     "start": 9770,
+     "end": 9775,
+     "quote": "Price"
+    },
+    {
+     "start": 10024,
+     "end": 10029,
+     "quote": "Price"
+    },
+    {
+     "start": 10230,
+     "end": 10235,
+     "quote": "Price"
+    },
+    {
+     "start": 15463,
+     "end": 15468,
+     "quote": "Price"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 714,
+    "end": 728,
+    "quote": "Purchase Order"
+   },
+   "meaning": {
+    "start": 736,
+    "end": 1194,
+    "quote": "an order for the purchase of goods served by the Authority on the Supplier which includes:\n\n- The Order Number\n\n- a description of the Goods;\n\n- the date and, if appropriate, time, for delivery of the Goods;\n\n- details of the delivery address;\n\n- details of the Authority’s address for invoices;\n\n- the Supplier’s address for notices; and\n\n- the Price; and\n\n- any terms applying to the purchase of the goods which are additional to these Terms and Conditions"
+   },
+   "uses": [
+    {
+     "start": 503,
+     "end": 517,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 579,
+     "end": 593,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 696,
+     "end": 710,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 714,
+     "end": 728,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 1285,
+     "end": 1299,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 2180,
+     "end": 2194,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 2502,
+     "end": 2516,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 2534,
+     "end": 2548,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 2966,
+     "end": 2980,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 3352,
+     "end": 3366,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 3464,
+     "end": 3478,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 4127,
+     "end": 4141,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 4154,
+     "end": 4168,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 4324,
+     "end": 4338,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 4861,
+     "end": 4875,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 8464,
+     "end": 8478,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 9887,
+     "end": 9901,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 9959,
+     "end": 9973,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 15546,
+     "end": 15560,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 15672,
+     "end": 15686,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 17762,
+     "end": 17776,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 17989,
+     "end": 18003,
+     "quote": "Purchase Order"
+    },
+    {
+     "start": 19755,
+     "end": 19769,
+     "quote": "Purchase Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1198,
+    "end": 1206,
+    "quote": "Supplier"
+   },
+   "meaning": {
+    "start": 1214,
+    "end": 1299,
+    "quote": "the person, firm or company whose name appears as the addressee in the Purchase Order"
+   },
+   "party": "p2",
+   "note": "No name is given, so the meaning is the description.",
+   "uses": [
+    {
+     "start": 634,
+     "end": 642,
+     "quote": "Supplier"
+    },
+    {
+     "start": 802,
+     "end": 810,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1039,
+     "end": 1047,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1198,
+     "end": 1206,
+     "quote": "Supplier"
+    },
+    {
+     "start": 2890,
+     "end": 2898,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3190,
+     "end": 3198,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3390,
+     "end": 3398,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3495,
+     "end": 3503,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3587,
+     "end": 3595,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3702,
+     "end": 3710,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4021,
+     "end": 4029,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4379,
+     "end": 4387,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4719,
+     "end": 4727,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4814,
+     "end": 4822,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5136,
+     "end": 5144,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5276,
+     "end": 5284,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5290,
+     "end": 5298,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5475,
+     "end": 5483,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5587,
+     "end": 5595,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5688,
+     "end": 5696,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5830,
+     "end": 5838,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6256,
+     "end": 6264,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6608,
+     "end": 6616,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6669,
+     "end": 6677,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6780,
+     "end": 6788,
+     "quote": "Supplier"
+    },
+    {
+     "start": 6880,
+     "end": 6888,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7150,
+     "end": 7158,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7274,
+     "end": 7282,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7471,
+     "end": 7479,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7505,
+     "end": 7513,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7726,
+     "end": 7734,
+     "quote": "Supplier"
+    },
+    {
+     "start": 7997,
+     "end": 8005,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8219,
+     "end": 8227,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8282,
+     "end": 8290,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8492,
+     "end": 8500,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8559,
+     "end": 8567,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8721,
+     "end": 8729,
+     "quote": "Supplier"
+    },
+    {
+     "start": 8823,
+     "end": 8831,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9049,
+     "end": 9057,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9314,
+     "end": 9322,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9719,
+     "end": 9727,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9757,
+     "end": 9765,
+     "quote": "Supplier"
+    },
+    {
+     "start": 9787,
+     "end": 9795,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10154,
+     "end": 10162,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10284,
+     "end": 10292,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10377,
+     "end": 10385,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10709,
+     "end": 10717,
+     "quote": "Supplier"
+    },
+    {
+     "start": 10829,
+     "end": 10837,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11031,
+     "end": 11039,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11209,
+     "end": 11217,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11492,
+     "end": 11500,
+     "quote": "Supplier"
+    },
+    {
+     "start": 11933,
+     "end": 11941,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12193,
+     "end": 12201,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12367,
+     "end": 12375,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12475,
+     "end": 12483,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12489,
+     "end": 12497,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12746,
+     "end": 12754,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12890,
+     "end": 12898,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13242,
+     "end": 13250,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13334,
+     "end": 13342,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13481,
+     "end": 13489,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13737,
+     "end": 13745,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13845,
+     "end": 13853,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13930,
+     "end": 13938,
+     "quote": "Supplier"
+    },
+    {
+     "start": 14601,
+     "end": 14609,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15032,
+     "end": 15040,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15052,
+     "end": 15060,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15247,
+     "end": 15255,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15759,
+     "end": 15767,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15937,
+     "end": 15945,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15992,
+     "end": 16000,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16180,
+     "end": 16188,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16244,
+     "end": 16252,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16412,
+     "end": 16420,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16842,
+     "end": 16850,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16950,
+     "end": 16958,
+     "quote": "Supplier"
+    },
+    {
+     "start": 17270,
+     "end": 17278,
+     "quote": "Supplier"
+    },
+    {
+     "start": 17308,
+     "end": 17316,
+     "quote": "Supplier"
+    },
+    {
+     "start": 18329,
+     "end": 18337,
+     "quote": "Supplier"
+    },
+    {
+     "start": 18577,
+     "end": 18585,
+     "quote": "Supplier"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1303,
+    "end": 1323,
+    "quote": "Terms and Conditions"
+   },
+   "meaning": {
+    "start": 1331,
+    "end": 1381,
+    "quote": "these terms and conditions for the supply of goods"
+   },
+   "uses": [
+    {
+     "start": 93,
+     "end": 113,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 317,
+     "end": 337,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 439,
+     "end": 459,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1174,
+     "end": 1194,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1303,
+     "end": 1323,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1410,
+     "end": 1430,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 1527,
+     "end": 1547,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 2132,
+     "end": 2152,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 2463,
+     "end": 2483,
+     "quote": "Terms and Conditions"
+    },
+    {
+     "start": 15568,
+     "end": 15588,
+     "quote": "Terms and Conditions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2391,
+    "end": 2399,
+    "quote": "Contract"
+   },
+   "meaning": {
+    "start": 2126,
+    "end": 2312,
+    "quote": "These Terms and Conditions together with the relevant Purchase Order, any specifications and plans provided by the Authority and any specific guarantee arrangements applying to the Goods"
+   },
+   "uses": [
+    {
+     "start": 2391,
+     "end": 2399,
+     "quote": "Contract"
+    },
+    {
+     "start": 2573,
+     "end": 2581,
+     "quote": "Contract"
+    },
+    {
+     "start": 2810,
+     "end": 2818,
+     "quote": "Contract"
+    },
+    {
+     "start": 4236,
+     "end": 4244,
+     "quote": "Contract"
+    },
+    {
+     "start": 4411,
+     "end": 4419,
+     "quote": "Contract"
+    },
+    {
+     "start": 4544,
+     "end": 4552,
+     "quote": "Contract"
+    },
+    {
+     "start": 6060,
+     "end": 6068,
+     "quote": "Contract"
+    },
+    {
+     "start": 6334,
+     "end": 6342,
+     "quote": "Contract"
+    },
+    {
+     "start": 6712,
+     "end": 6720,
+     "quote": "Contract"
+    },
+    {
+     "start": 9446,
+     "end": 9454,
+     "quote": "Contract"
+    },
+    {
+     "start": 9626,
+     "end": 9634,
+     "quote": "Contract"
+    },
+    {
+     "start": 10116,
+     "end": 10124,
+     "quote": "Contract"
+    },
+    {
+     "start": 10728,
+     "end": 10736,
+     "quote": "Contract"
+    },
+    {
+     "start": 10848,
+     "end": 10856,
+     "quote": "Contract"
+    },
+    {
+     "start": 12320,
+     "end": 12328,
+     "quote": "Contract"
+    },
+    {
+     "start": 13120,
+     "end": 13128,
+     "quote": "Contract"
+    },
+    {
+     "start": 15016,
+     "end": 15024,
+     "quote": "Contract"
+    },
+    {
+     "start": 15200,
+     "end": 15208,
+     "quote": "Contract"
+    },
+    {
+     "start": 15712,
+     "end": 15720,
+     "quote": "Contract"
+    },
+    {
+     "start": 15780,
+     "end": 15788,
+     "quote": "Contract"
+    },
+    {
+     "start": 16052,
+     "end": 16060,
+     "quote": "Contract"
+    },
+    {
+     "start": 16143,
+     "end": 16151,
+     "quote": "Contract"
+    },
+    {
+     "start": 16218,
+     "end": 16226,
+     "quote": "Contract"
+    },
+    {
+     "start": 16340,
+     "end": 16348,
+     "quote": "Contract"
+    },
+    {
+     "start": 16542,
+     "end": 16550,
+     "quote": "Contract"
+    },
+    {
+     "start": 16735,
+     "end": 16743,
+     "quote": "Contract"
+    },
+    {
+     "start": 16808,
+     "end": 16816,
+     "quote": "Contract"
+    },
+    {
+     "start": 17244,
+     "end": 17252,
+     "quote": "Contract"
+    },
+    {
+     "start": 17357,
+     "end": 17365,
+     "quote": "Contract"
+    },
+    {
+     "start": 17604,
+     "end": 17612,
+     "quote": "Contract"
+    },
+    {
+     "start": 18557,
+     "end": 18565,
+     "quote": "Contract"
+    },
+    {
+     "start": 18791,
+     "end": 18799,
+     "quote": "Contract"
+    },
+    {
+     "start": 19033,
+     "end": 19041,
+     "quote": "Contract"
+    },
+    {
+     "start": 19796,
+     "end": 19804,
+     "quote": "Contract"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 6894,
+    "end": 6910,
+    "quote": "guarantee period"
+   },
+   "meaning": {
+    "start": 6944,
+    "end": 7057,
+    "quote": "12 months from the Authority putting the Goods into service or 18 months from delivery (whichever is the shorter)"
+   },
+   "note": "Given a meaning in passing and used as a term in 7.6.",
+   "uses": [
+    {
+     "start": 6894,
+     "end": 6910,
+     "quote": "guarantee period"
+    },
+    {
+     "start": 7079,
+     "end": 7095,
+     "quote": "guarantee period"
+    },
+    {
+     "start": 7211,
+     "end": 7227,
+     "quote": "guarantee period"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 18419,
+    "end": 18426,
+    "quote": "FOI Act"
+   },
+   "meaning": {
+    "start": 18377,
+    "end": 18412,
+    "quote": "the Freedom Of Information Act 2000"
+   },
+   "uses": [
+    {
+     "start": 18419,
+     "end": 18426,
+     "quote": "FOI Act"
+    },
+    {
+     "start": 18473,
+     "end": 18480,
+     "quote": "FOI Act"
+    },
+    {
+     "start": 18701,
+     "end": 18708,
+     "quote": "FOI Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 19200,
+    "end": 19208,
+    "quote": "Mediator"
+   },
+   "meaning": {
+    "start": 19164,
+    "end": 19193,
+    "quote": "a neutral advisor or mediator"
+   },
+   "uses": [
+    {
+     "start": 19200,
+     "end": 19208,
+     "quote": "Mediator"
+    },
+    {
+     "start": 19258,
+     "end": 19266,
+     "quote": "Mediator"
+    },
+    {
+     "start": 19420,
+     "end": 19428,
+     "quote": "Mediator"
+    },
+    {
+     "start": 19574,
+     "end": 19582,
+     "quote": "Mediator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 19400,
+    "end": 19404,
+    "quote": "CEDR"
+   },
+   "meaning": {
+    "start": 19364,
+    "end": 19397,
+    "quote": "the Centre for Dispute Resolution"
+   },
+   "uses": [
+    {
+     "start": 19400,
+     "end": 19404,
+     "quote": "CEDR"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3485,
+    "end": 3577,
+    "quote": "Where the Supplier requires access to the Authority’s premises in order to deliver the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 3654,
+    "end": 3691,
+    "quote": "unless the Authority agrees otherwise"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 3833,
+    "end": 3879,
+    "quote": "Except where otherwise agreed by the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 4143,
+    "end": 4187,
+    "quote": "Unless the Purchase Order provides otherwise"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4877,
+    "end": 4893,
+    "quote": "Where applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 5151,
+    "end": 5285,
+    "quote": "Where some or all of the Goods have been damaged in transit (or have failed to arrive at the Authority after dispatch by the Supplier)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 5385,
+    "end": 5535,
+    "quote": "provided always that:\n\na) in the case of damage in transit the Authority has informed the Supplier of the damage within 30 days of receiving the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 5545,
+    "end": 5779,
+    "quote": "in the case of non-delivery and where the Supplier has notified the Authority of the intended date of delivery, the Authority has informed the Supplier within 10 days of the notified delivery date that the Goods have not been received"
+   },
+   "note": "Also introduced by \"provided always that\" in 6.2.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6344,
+    "end": 6457,
+    "quote": "provided always that the Authority gives notice of such rejection within a reasonable time of receiving the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 6464,
+    "end": 6529,
+    "quote": "If the Authority rejects any of the Goods pursuant to this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 7064,
+    "end": 7268,
+    "quote": "If, within the guarantee period or within 30 days thereafter, the Authority gives the Supplier written notice of any defect which arose within the guarantee period under proper and normal use of the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 7797,
+    "end": 7875,
+    "quote": "if the packages contains any material which is hazardous, noxious or dangerous"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": {
+    "start": 7986,
+    "end": 8133,
+    "quote": "unless the Supplier indicates in the advice note accompanying the consignment of Goods that the packaging will be charged for unless it is returned"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 8275,
+    "end": 8430,
+    "quote": "if the Supplier informs the Authority of its non-arrival within 10 days of receiving notification from the Authority that the packaging has been despatched"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 8454,
+    "end": 8549,
+    "quote": "Where the Purchase Order requires the Supplier to install the Goods at the Authority’s premises"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": {
+    "start": 8669,
+    "end": 8711,
+    "quote": "without the prior consent of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 10037,
+    "end": 10124,
+    "quote": "Save where the Goods have not been delivered or are not in accordance with the Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 10258,
+    "end": 10274,
+    "quote": "where applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 10660,
+    "end": 10736,
+    "quote": "If any sum is recoverable from or payable by the Supplier under the Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x35",
+   "kind": "exception",
+   "at": {
+    "start": 10939,
+    "end": 11025,
+    "quote": "Save where the Goods are made up in accordance with a design supplied by the Authority"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 13131,
+    "end": 13300,
+    "quote": "Nothing in this Condition applies to information that is already in the public domain or the possession of the Supplier, other than by reason of breach of this Condition"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 13815,
+    "end": 13839,
+    "quote": "if the Authority does so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 15210,
+    "end": 15241,
+    "quote": "At the request of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 15469,
+    "end": 15560,
+    "quote": "unless the Authority has issued a new purchase order in substitution for the Purchase Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 15818,
+    "end": 15945,
+    "quote": "unless the variation or amendment is in writing and agreed by authorised representatives of both the Authority and the Supplier"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": {
+    "start": 16061,
+    "end": 16111,
+    "quote": "without the prior written consent of the Authority"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 16234,
+    "end": 16348,
+    "quote": "Where the Supplier enters a sub-contract with a supplier or contractor for the purpose of performing this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 16943,
+    "end": 17186,
+    "quote": "if the Supplier shall have a receiver appointed over all or a substantial part of his or its assets or (if an individual) be declared bankrupt or (if a company) shall go into liquidation or have an administrator appointed to manage its affairs"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 17301,
+    "end": 17514,
+    "quote": "if the Supplier has committed a material breach of this Contract and (if such breach is capable of remedy) has failed to remedy such breach within thirty days of being required by the Authority in writing to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 18709,
+    "end": 18830,
+    "quote": "whenever a request is made for information which relates to or arises out of this Contract and/or the supply of the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 19049,
+    "end": 19097,
+    "quote": "If the Parties are unable to resolve the dispute"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 19218,
+    "end": 19342,
+    "quote": "If the Parties are unable to agree on a Mediator within 7 days of the request by one party to refer the dispute to mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 19519,
+    "end": 19536,
+    "quote": "failing agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": {
+    "start": 19590,
+    "end": 19655,
+    "quote": "If the Parties reach agreement on the resolution of their dispute"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x34",
+   "kind": "exception",
+   "at": {
+    "start": 19744,
+    "end": 19789,
+    "quote": "Unless the Purchase Order specifies otherwise"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5505,
+    "end": 5512,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5704,
+    "end": 5711,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 6944,
+    "end": 6953,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "18",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 7007,
+    "end": 7016,
+    "quote": "18 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7106,
+    "end": 7113,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8339,
+    "end": 8346,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10180,
+    "end": 10187,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 16463,
+    "end": 16470,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 17448,
+    "end": 17459,
+    "quote": "thirty days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 17856,
+    "end": 17863,
+    "quote": "15 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 18111,
+    "end": 18125,
+    "quote": "2 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "4",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 18180,
+    "end": 18194,
+    "quote": "4 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 19274,
+    "end": 19280,
+    "quote": "7 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": {
+    "start": 3642,
+    "end": 3652,
+    "quote": "in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": {
+    "start": 4054,
+    "end": 4141,
+    "quote": "on or (where the Authority agrees) before the date or dates given in the Purchase Order"
+   },
+   "note": "The date is in the Purchase Order. \"Where the Authority agrees\" only allows earlier delivery, so it is not a condition on the duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": {
+    "start": 4420,
+    "end": 4441,
+    "quote": "with immediate effect"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 5516,
+    "end": 5535,
+    "quote": "receiving the Goods"
+   },
+   "at": {
+    "start": 5498,
+    "end": 5535,
+    "quote": "within 30 days of receiving the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 5719,
+    "end": 5741,
+    "quote": "notified delivery date"
+   },
+   "at": {
+    "start": 5697,
+    "end": 5741,
+    "quote": "within 10 days of the notified delivery date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "anchor": {
+    "start": 6438,
+    "end": 6457,
+    "quote": "receiving the Goods"
+   },
+   "at": {
+    "start": 6410,
+    "end": 6457,
+    "quote": "within a reasonable time of receiving the Goods"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 7079,
+    "end": 7095,
+    "quote": "guarantee period"
+   },
+   "at": {
+    "start": 7068,
+    "end": 7124,
+    "quote": "within the guarantee period or within 30 days thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 7308,
+    "end": 7330,
+    "quote": "as quickly as possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 8350,
+    "end": 8430,
+    "quote": "receiving notification from the Authority that the packaging has been despatched"
+   },
+   "at": {
+    "start": 8332,
+    "end": 8430,
+    "quote": "within 10 days of receiving notification from the Authority that the packaging has been despatched"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "anchor": {
+    "start": 9179,
+    "end": 9208,
+    "quote": "installation work is complete"
+   },
+   "at": {
+    "start": 9170,
+    "end": 9208,
+    "quote": "when the installation work is complete"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "anchor": {
+    "start": 9269,
+    "end": 9291,
+    "quote": "any installation works"
+   },
+   "at": {
+    "start": 9262,
+    "end": 9291,
+    "quote": "during any installation works"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 10191,
+    "end": 10203,
+    "quote": "receiving it"
+   },
+   "at": {
+    "start": 10173,
+    "end": 10203,
+    "quote": "within 30 days of receiving it"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 16474,
+    "end": 16500,
+    "quote": "receipt of a valid invoice"
+   },
+   "at": {
+    "start": 16456,
+    "end": 16500,
+    "quote": "within 30 days of receipt of a valid invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": {
+    "start": 16780,
+    "end": 16789,
+    "quote": "forthwith"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": {
+    "start": 17279,
+    "end": 17300,
+    "quote": "with immediate effect"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 17463,
+    "end": 17514,
+    "quote": "being required by the Authority in writing to do so"
+   },
+   "at": {
+    "start": 17441,
+    "end": 17514,
+    "quote": "within thirty days of being required by the Authority in writing to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "at_least_before",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 17876,
+    "end": 17891,
+    "quote": "changed address"
+   },
+   "at": {
+    "start": 17856,
+    "end": 17891,
+    "quote": "15 days notice of a changed address"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l15",
+   "relation": "before",
+   "anchor": {
+    "start": 18872,
+    "end": 18895,
+    "quote": "resorting to litigation"
+   },
+   "at": {
+    "start": 18865,
+    "end": 18895,
+    "quote": "Before resorting to litigation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 19288,
+    "end": 19342,
+    "quote": "request by one party to refer the dispute to mediation"
+   },
+   "at": {
+    "start": 19267,
+    "end": 19342,
+    "quote": "within 7 days of the request by one party to refer the dispute to mediation"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 663,
+    "end": 710,
+    "quote": "price for the Goods given in the Purchase Order"
+   },
+   "note": "The figure is in the Purchase Order.",
+   "found_by": "a"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "refund",
+   "at": {
+    "start": 6749,
+    "end": 6788,
+    "quote": "any payment it has made to the Supplier"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "tax",
+   "at": {
+    "start": 10293,
+    "end": 10365,
+    "quote": "a sum equivalent to any Value Added Tax chargeable on the Goods supplied"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2899,
+    "end": 2904,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2905,
+    "end": 2980,
+    "quote": "supply the Goods in accordance with the terms set out in the Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2997,
+    "end": 3002,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3008,
+    "end": 3058,
+    "quote": "be to the reasonable satisfaction of the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2997,
+    "end": 3002,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3064,
+    "end": 3215,
+    "quote": "be fit and sufficient for all purposes for which such Goods are generally used and for any specific purpose made known to the Supplier by the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2997,
+    "end": 3002,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3221,
+    "end": 3282,
+    "quote": "be of the same quality and description as any sample provided"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2997,
+    "end": 3002,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3292,
+    "end": 3366,
+    "quote": "comply with any requirements or specifications given on the Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3399,
+    "end": 3404,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3405,
+    "end": 3478,
+    "quote": "deliver the Goods to the address for delivery given in the Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3596,
+    "end": 3601,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3602,
+    "end": 3641,
+    "quote": "agree delivery times with the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3711,
+    "end": 3716,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3717,
+    "end": 3826,
+    "quote": "comply with any rules or security requirements applied by the Authority in relation to access to its premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3903,
+    "end": 3908,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3909,
+    "end": 4010,
+    "quote": "include unloading the Goods at such place and in such manner as the Authority shall reasonably direct"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4030,
+    "end": 4035,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4036,
+    "end": 4053,
+    "quote": "deliver the Goods"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 4339,
+    "end": 4352,
+    "quote": "shall entitle"
+   },
+   "action": {
+    "start": 4370,
+    "end": 4419,
+    "quote": "give the Supplier notice terminating the Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4758,
+    "end": 4763,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4764,
+    "end": 4875,
+    "quote": "be accompanied by a delivery note prepared by the Supplier marked with the order number from the Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4913,
+    "end": 4918,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4924,
+    "end": 5144,
+    "quote": "specify the means of transport, the place and date of delivery, the number of packages, the content of the packages, the weight and volume of the packages and whether or not the packaging must be returned to the Supplier"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5299,
+    "end": 5304,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5305,
+    "end": 5384,
+    "quote": "either repair or replace the Goods in question (at the choice of the Authority)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "The deadlines limit the Authority's report of damage or non-arrival, on which the duty depends.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5839,
+    "end": 5844,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5845,
+    "end": 5886,
+    "quote": "permit the Authority to inspect the Goods"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5891,
+    "end": 5896,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5897,
+    "end": 5976,
+    "quote": "provide all reasonable assistance to the Authority in undertaking an inspection"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 6226,
+    "end": 6229,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6266,
+    "end": 6342,
+    "quote": "reject any of the Goods which fail to meet the requirements of this Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 6534,
+    "end": 6554,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 6560,
+    "end": 6720,
+    "quote": "have the Goods concerned either repaired by the Supplier or (at the choice of the Authority) replaced by the Supplier with Goods which comply with this Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 6534,
+    "end": 6554,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 6730,
+    "end": 6788,
+    "quote": "obtain a refund of any payment it has made to the Supplier"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7283,
+    "end": 7288,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7289,
+    "end": 7426,
+    "quote": "remedy such defect as quickly as possible (whether by repair or replacement, as the Authority shall choose) without cost to the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7480,
+    "end": 7485,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7486,
+    "end": 7523,
+    "quote": "be returned at the Supplier’s expense"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Supplier bears the cost; who sends the Goods back is not said.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7568,
+    "end": 7573,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7574,
+    "end": 7620,
+    "quote": "be appropriately packaged and clearly labelled"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7650,
+    "end": 7655,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7656,
+    "end": 7780,
+    "quote": "comply with any reasonable requirements of the Authority of which the Supplier is aware, and with any statutory requirements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7881,
+    "end": 7886,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7887,
+    "end": 7907,
+    "quote": "be clearly indicated"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7967,
+    "end": 7972,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7973,
+    "end": 7985,
+    "quote": "be destroyed"
+   },
+   "conditions": [
+    "x13"
+   ],
+   "note": "The contract does not say who destroys the packaging; probably the Authority.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 8149,
+    "end": 8159,
+    "quote": "shall only"
+   },
+   "action": {
+    "start": 8160,
+    "end": 8274,
+    "quote": "accept liability for packaging that does not arrive at the Supplier’s premises following dispatch by the Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Worded as a duty, but in effect a limit on the Authority's liability; could be read as an exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8568,
+    "end": 8573,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8574,
+    "end": 8623,
+    "quote": "make no delivery of plant, materials or equipment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8628,
+    "end": 8637,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8638,
+    "end": 8668,
+    "quote": "commence any installation work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8730,
+    "end": 8735,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8736,
+    "end": 8813,
+    "quote": "carry out the installation work diligently and with reasonable skill and care"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8832,
+    "end": 8837,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8838,
+    "end": 8924,
+    "quote": "comply with the Authority’s requirements relating to access to and use of its premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 8929,
+    "end": 8934,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8935,
+    "end": 9036,
+    "quote": "co-ordinate its work with any other employee or contractor who is carrying out work for the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 9058,
+    "end": 9063,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9064,
+    "end": 9121,
+    "quote": "keep the Authority’s premises clean and tidy at all times"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 9126,
+    "end": 9131,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9132,
+    "end": 9169,
+    "quote": "remove all plant and unused materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 9229,
+    "end": 9249,
+    "quote": "shall have the power"
+   },
+   "action": {
+    "start": 9295,
+    "end": 9634,
+    "quote": "give notice to the Supplier requiring:\n\na) the removal from its premises of any materials which are hazardous or noxious or not in accordance with the Contract;\n\nb) the substitution of proper and suitable materials; and/or\n\nc) the removal and re-execution of any installation work or any Goods which are not in accordance with the Contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "One act (giving notice); the items say what it may require.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 9743,
+    "end": 9748,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9749,
+    "end": 9775,
+    "quote": "pay the Supplier the Price"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 9796,
+    "end": 9801,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9802,
+    "end": 9901,
+    "quote": "submit an invoice for the Goods to the Authority’s address for invoices given in the Purchase Order"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9915,
+    "end": 9920,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9921,
+    "end": 10029,
+    "quote": "contain the Order Number given in the Purchase Order, a full description of the Goods supplied and the Price"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 10140,
+    "end": 10145,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10146,
+    "end": 10172,
+    "quote": "pay the Supplier’s invoice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10251,
+    "end": 10256,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10276,
+    "end": 10365,
+    "quote": "pay the Supplier a sum equivalent to any Value Added Tax chargeable on the Goods supplied"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10386,
+    "end": 10391,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10392,
+    "end": 10536,
+    "quote": "implement any legislative requirement to account for goods and services in Euros instead of, or as well as, Sterling at no cost to the Authority"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 10552,
+    "end": 10557,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10558,
+    "end": 10626,
+    "quote": "provide all reasonable assistance to facilitate any such requirement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 10747,
+    "end": 10750,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10751,
+    "end": 10904,
+    "quote": "be deducted from any sum then due or which at a later date becomes due to the Supplier under the Contract or under any other agreement with the Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": {
+    "start": 11040,
+    "end": 11053,
+    "quote": "warrants that"
+   },
+   "action": {
+    "start": 11054,
+    "end": 11197,
+    "quote": "none of the Goods shall infringe any patent, trade mark, registered design, copyright or other rights in industrial property of any third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x35"
+   ],
+   "note": "A promise about the future, so a duty though worded as a warranty.",
+   "found_by": "b"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 11218,
+    "end": 11223,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11224,
+    "end": 11457,
+    "quote": "indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may incur as a result of or in connection with any breach of Condition 12.1"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 11942,
+    "end": 11947,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11948,
+    "end": 12181,
+    "quote": "indemnify the Authority against all actions, demands, charges, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may incur as a result of or in connection with any breach of Condition 13.1"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 12202,
+    "end": 12207,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12208,
+    "end": 12328,
+    "quote": "notify the Authority of any health and safety hazards that may arise in connection with the performance of this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 12350,
+    "end": 12355,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12356,
+    "end": 12483,
+    "quote": "notify the Supplier of any health and safety hazards which may exist or arise at its premises and which may affect the Supplier"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 12498,
+    "end": 12503,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12504,
+    "end": 12617,
+    "quote": "draw these hazards to the attention of any of its employees, subcontractors or agents who may be affected by them"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 12498,
+    "end": 12503,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12622,
+    "end": 12692,
+    "quote": "instruct such persons in connection with any necessary safety measures"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12755,
+    "end": 12768,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 12769,
+    "end": 12878,
+    "quote": "comply and to procure that its employees comply with the provisions of the Official Secrets Acts 1911 to 1989"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 12899,
+    "end": 12912,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 12913,
+    "end": 13128,
+    "quote": "keep secret and not to disclose and to procure that its employees, sub-contractors and agents keep secret and do not disclose any information of a confidential nature which it has obtained by reason of this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "note": "Keeping secret and making staff do so is one duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 13343,
+    "end": 13348,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13349,
+    "end": 13437,
+    "quote": "conduct an annual self-assessment of its compliance with the Authority’s security policy"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 13456,
+    "end": 13461,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13462,
+    "end": 13489,
+    "quote": "be provided to the Supplier"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Details of the security policy; in brackets in the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 13495,
+    "end": 13500,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13501,
+    "end": 13623,
+    "quote": "report such findings to the Authority’s nominated representative in the manner requested by the Authority’s representative"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 13645,
+    "end": 13648,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13649,
+    "end": 13810,
+    "quote": "make available a particular self-assessment tool to assist its suppliers (including the Supplier) in conducting the self-assessment referred to in Condition 15.1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 13854,
+    "end": 13859,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13860,
+    "end": 13891,
+    "quote": "use that self-\n\nassessment tool"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 14610,
+    "end": 14615,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14616,
+    "end": 15040,
+    "quote": "indemnify the Authority against all actions, demands, losses, expenses and costs (including legal costs on a solicitor and client basis) which the Authority may suffer or incur as a result of or in connection with any damage to property or any injury (whether fatal or otherwise) to any person which may result directly or indirectly from any defect in the Goods, or any negligence or breach of this Contract by the Supplier"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 15256,
+    "end": 15261,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15262,
+    "end": 15358,
+    "quote": "produce the relevant policy of insurance together with evidence of payment of its latest premium"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15392,
+    "end": 15397,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15398,
+    "end": 15468,
+    "quote": "be no change to the amount of or description of the Goods or the Price"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "note": "\"There shall be no change ... unless\": read as a bar on both parties, like \"may not be varied unless\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15789,
+    "end": 15796,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 15797,
+    "end": 15817,
+    "quote": "be varied or amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16001,
+    "end": 16010,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 16011,
+    "end": 16060,
+    "quote": "assign nor sub-contract any part of this Contract"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 16352,
+    "end": 16357,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16358,
+    "end": 16455,
+    "quote": "ensure that the sub-contract has a term requiring the Supplier to pay that supplier or contractor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The 30 days run on the payment the sub-contract must provide for.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 16759,
+    "end": 16779,
+    "quote": "shall have the right"
+   },
+   "action": {
+    "start": 16793,
+    "end": 16941,
+    "quote": "terminate this Contract by written notice to the Supplier or his trustee in bankruptcy or receiver or (if a company) its liquidator or administrator"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": {
+    "start": 17208,
+    "end": 17228,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 17229,
+    "end": 17278,
+    "quote": "terminate this Contract by notice to the Supplier"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l18",
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 17613,
+    "end": 17617,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17618,
+    "end": 17685,
+    "quote": "be given in writing and must be delivered in person or sent by post"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 17702,
+    "end": 17706,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17707,
+    "end": 17776,
+    "quote": "be sent to the address for communications given in the Purchase Order"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": {
+    "start": 17784,
+    "end": 17787,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17788,
+    "end": 17832,
+    "quote": "be altered at any time by the altering Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 17926,
+    "end": 17930,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17931,
+    "end": 18039,
+    "quote": "be sent to the address given for the buyer contact in the Purchase Order and not to the address for invoices"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 18356,
+    "end": 18361,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18365,
+    "end": 18565,
+    "quote": "comply with the Freedom Of Information Act 2000 (the “FOI Act”), any subordinate legislation made under the FOI Act and any guidance issued by the Information Commissioner, in relation to the Contract"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 18586,
+    "end": 18595,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 18596,
+    "end": 18708,
+    "quote": "assist and cooperate with the Authority to enable the Authority to comply with its obligations under the FOI Act"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 18909,
+    "end": 18914,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18915,
+    "end": 19041,
+    "quote": "attempt in good faith to negotiate a settlement to any dispute between them arising out of or in connection with this Contract"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "right",
+   "trigger": {
+    "start": 19112,
+    "end": 19115,
+    "quote": "may"
+   },
+   "action": {
+    "start": 19130,
+    "end": 19193,
+    "quote": "refer the dispute to mediation by a neutral advisor or mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 19349,
+    "end": 19354,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19355,
+    "end": 19428,
+    "quote": "apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 19448,
+    "end": 19453,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19454,
+    "end": 19513,
+    "quote": "seek to agree directions for how the mediation is conducted"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 19543,
+    "end": 19548,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19549,
+    "end": 19582,
+    "quote": "seek directions from the Mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x32"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 19670,
+    "end": 19675,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19676,
+    "end": 19697,
+    "quote": "be reduced to writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x33"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 19892,
+    "end": 19897,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19916,
+    "end": 19973,
+    "quote": "exclusive jurisdiction of the courts of England and Wales"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": {
+    "start": 6518,
+    "end": 6529,
+    "quote": "this clause"
+   },
+   "note": "The rejection happens under 7.3, so read as the whole of clause 7.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "breach_of",
+   "targets": [
+    "c12.1"
+   ],
+   "at": {
+    "start": 11443,
+    "end": 11457,
+    "quote": "Condition 12.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "breach_of",
+   "targets": [
+    "c13.1"
+   ],
+   "at": {
+    "start": 12167,
+    "end": 12181,
+    "quote": "Condition 13.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c14.2"
+   ],
+   "at": {
+    "start": 13142,
+    "end": 13156,
+    "quote": "this Condition"
+   },
+   "note": "The contract calls its second-level paragraphs \"Condition 12.1\", so read as 14.2, not 14.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "breach_of",
+   "targets": [
+    "c14.2"
+   ],
+   "at": {
+    "start": 13286,
+    "end": 13300,
+    "quote": "this Condition"
+   },
+   "note": "As r4.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c15.1"
+   ],
+   "at": {
+    "start": 13796,
+    "end": 13810,
+    "quote": "Condition 15.1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n11",
+   "at": {
+    "start": 4249,
+    "end": 4338,
+    "quote": "any failure to deliver the Goods by the date (or at the time) given in the Purchase Order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n6",
+   "norm": "n14",
+   "at": {
+    "start": 5220,
+    "end": 5284,
+    "quote": "failed to arrive at the Authority after dispatch by the Supplier"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n17",
+   "at": {
+    "start": 6296,
+    "end": 6342,
+    "quote": "fail to meet the requirements of this Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": {
+    "start": 6296,
+    "end": 6342,
+    "quote": "fail to meet the requirements of this Contract"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": {
+    "start": 6296,
+    "end": 6342,
+    "quote": "fail to meet the requirements of this Contract"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "clause",
+   "clause": "c3.2",
+   "norm": "n20",
+   "at": {
+    "start": 7177,
+    "end": 7268,
+    "quote": "any defect which arose within the guarantee period under proper and normal use of the Goods"
+   },
+   "note": "A defect is a failure to meet the standards in 3.2; the text does not name the clause.",
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n34",
+   "at": {
+    "start": 9599,
+    "end": 9634,
+    "quote": "not in accordance with the Contract"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "norm": "n43",
+   "at": {
+    "start": 11429,
+    "end": 11457,
+    "quote": "any breach of Condition 12.1"
+   },
+   "duty": "n79",
+   "found_by": "ab"
+  },
+  {
+   "id": "q9",
+   "scope": "clause",
+   "clause": "c13.1",
+   "norm": "n44",
+   "at": {
+    "start": 12153,
+    "end": 12181,
+    "quote": "any breach of Condition 13.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q10",
+   "scope": "agreement",
+   "norm": "n58",
+   "at": {
+    "start": 15001,
+    "end": 15040,
+    "quote": "breach of this Contract by the Supplier"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q11",
+   "scope": "agreement",
+   "norm": "n65",
+   "at": {
+    "start": 17304,
+    "end": 17365,
+    "quote": "the Supplier has committed a material breach of this Contract"
+   },
+   "found_by": "b"
+  }
+ ]
+}

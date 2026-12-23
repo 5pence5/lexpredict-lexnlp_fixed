@@ -1,0 +1,2719 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-sphere3d-consulting",
+ "language": "en",
+ "title": "SPHERE3DCORP 06 24 2020-EX-10.12-CONSULTING AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "consulting",
+ "split": "test",
+ "group": "cuad-spheredcorp",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "59825609175a78820dcd40845a1848d25dea65c627ee4e322c82bada7d1daf90",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "DUTIES",
+   "heading": "DUTIES",
+   "at": {
+    "start": 894,
+    "end": 2943,
+    "quote": "DUTIES.\n\nThe Company hereby engages the Consultant and the Consultant hereby accepts engagement as a consultant. It is understood and agreed, and it is the express intention of the parties to this Agreement, that the Consultant is an independent contractor, and not an employee or agent of the Company for any purpose whatsoever. Consultant shall perform all duties and obligations as described on Exhibit A hereto (the \"Services\") and agrees to be available at such times as may be scheduled by the Company. It is understood, however, that the Consultant will maintain Consultant's own business in addition to providing services to the Company. The Consultant agrees to promptly perform all services required of the Consultant hereunder in an efficient, professional, trustworthy and businesslike manner. A description of the Consultant's services are attached hereto as Exhibit A and incorporated by reference herein.\n\nIn connection with Consultant's performance of the Services specified in the Statement of Work, Company agrees to provide Consultant and/or each subcontractor, such materials as may be necessary for the Services to be performed (the \"Materials\"). The Company hereby represents, warrants, covenants and agrees that the Materials will be true and accurate and shall be free of any material omissions or misstatements and otherwise compliant will all applicable laws.\n\nThe Company shall provide disclosures in each of its Forms 10-K and 10-Q as to the existence of this Agreement and any Statement of Work, the amount paid or to be paid in connection with each Statement of Work and the types of services to be provided under each Statement of Work.\n\nDuring the Term, the Company shall advise Consultant of any and all promotional activities with respect to its securities, prior to the commencement of such activities, including, but not limited to, press releases and engagements with other investment relations firms or other service providers providing services similar to those or the Services provided in a Statement of Work."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "CONSULTING SERVICES & COMPENSATION",
+   "heading": "CONSULTING SERVICES & COMPENSATION",
+   "at": {
+    "start": 2945,
+    "end": 4308,
+    "quote": "CONSULTING SERVICES & COMPENSATION. Commencing on the Effective Date, the Consultant will be retained as a Consultant and independent contractor for the Company for the Term as set forth in Section 3. For services rendered hereunder during the term, the Consultant shall receive:\n\nA cash pre-payment of US$150,000 which Consultant acknowledges it received directly from an investor participating in the Company's March 2020 convertible debenture offering and that no additional cash payment is due and payable under this Agreement.\n\nA total of 100,000 of the Company's restricted common stock issued under and pursuant to the terms of Regulation D under the Securities Act of 1933 (the \"Shares\") shall be issued upon execution of this contract provided that the issuance of the Shares shall be subject to prior approval of the Board of Directors. The company shall cause its counsel to provide an opinion letter for removal of any legend when and if such legend may be removed in accordance with applicable law.\n\n\n\n\n\nA one time issuance of 50,000 Common Stock options priced at the Nasdaq Official Closing Price (\"NCOP\") on the date of approval of the Board of Directors of the company. All options shall vest monthly for six months.\n\nA total of 100,000 RSA's (\"Restricted Stock Awards\") that vest immediately, subject to prior approval of the Board of Directors."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "TERM & TERMINATION",
+   "heading": "TERM & TERMINATION",
+   "at": {
+    "start": 4310,
+    "end": 4855,
+    "quote": "TERM & TERMINATION. This Agreement is for a term (the \"Term\") of 12 months from the Effective Date on June 1s t 2020 and expiring May 31st 2021.\n\n(a) In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term. Without notification the contract will automatically extend for an additional month of service.\n\nUpon termination, Consultant agrees to perform the necessary information transfer required at the time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3a",
+   "label": "TERM & TERMINATION(a)",
+   "at": {
+    "start": 4456,
+    "end": 4855,
+    "quote": "(a) In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term. Without notification the contract will automatically extend for an additional month of service.\n\nUpon termination, Consultant agrees to perform the necessary information transfer required at the time."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "CONFIDENTIALITY",
+   "heading": "CONFIDENTIALITY",
+   "at": {
+    "start": 4857,
+    "end": 5415,
+    "quote": "CONFIDENTIALITY. All knowledge and information of a proprietary and confidential nature relating to the Company which the Consultant obtains during the Consulting period, from the Company or the Company's employees, agents or Consultants shall be for all purposes regarded and treated as strictly confidential for so long as such information remains proprietary and confidential and shall be held in trust by the Consultant solely for the Company's benefit and use and shall not be directly or indirectly disclosed in any manner whatsoever by the Consultant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES",
+   "heading": "CONSULTANT'S REPRESENTATIONS & WARRANTIES",
+   "at": {
+    "start": 5417,
+    "end": 7287,
+    "quote": "CONSULTANT'S REPRESENTATIONS & WARRANTIES. Consultant represents and warrants to the Company as follows:\n\nThe Consultant (i) has adequate means of providing for the Consultant's current needs and possible personal contingencies; (ii) is acquiring the Shares for investment and not with a view to their distribution and has no need for liquidity in this investment; (iii) is able to bear the substantial economic risks of an investment in the Shares for an indefinite period; and (iv) is an \"accredited investor\" as defined in Rule 501 of Regulation D of the Securities Act of 1933, as amended.\n\nConsultant is not under any legal obligation, including any obligation of confidentiality or non-competition, which prevents Consultant from executing or fully performing this Consulting Agreement, or which would render such execution or performance a breach of contract with any third party, or which would give any third party any rights in any intellectual property which might be developed by Consultant hereunder; and\n\nConsultant shall perform the Services hereunder in accordance with the terms of this Agreement and applicable regulations, guidelines and licensing requirements; and\n\nConsultant has all requisite power and authority to execute, deliver, and perform this Agreement, and this Agreement has been duly authorized, executed and delivered by Consultant and is Consultant's legal, valid and binding obligation, and is enforceable as to Consultant in accordance with its terms.\n\nThe Consultant certifies, under penalties of perjury that the Consultant is not subject to backup withholding as a result of a failure to report all interest or dividends, or because the Internal Revenue Service has notified the Consultant that the Consultant is no longer subject to backup withholding, and that Consultant has provided the Company an accurate taxpayer ID number."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5i",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(i)",
+   "at": {
+    "start": 5538,
+    "end": 5645,
+    "quote": "(i) has adequate means of providing for the Consultant's current needs and possible personal contingencies;"
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5ii",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(ii)",
+   "at": {
+    "start": 5646,
+    "end": 5781,
+    "quote": "(ii) is acquiring the Shares for investment and not with a view to their distribution and has no need for liquidity in this investment;"
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5iii",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(iii)",
+   "at": {
+    "start": 5782,
+    "end": 5895,
+    "quote": "(iii) is able to bear the substantial economic risks of an investment in the Shares for an indefinite period; and"
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5iv",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(iv)",
+   "at": {
+    "start": 5896,
+    "end": 7287,
+    "quote": "(iv) is an \"accredited investor\" as defined in Rule 501 of Regulation D of the Securities Act of 1933, as amended.\n\nConsultant is not under any legal obligation, including any obligation of confidentiality or non-competition, which prevents Consultant from executing or fully performing this Consulting Agreement, or which would render such execution or performance a breach of contract with any third party, or which would give any third party any rights in any intellectual property which might be developed by Consultant hereunder; and\n\nConsultant shall perform the Services hereunder in accordance with the terms of this Agreement and applicable regulations, guidelines and licensing requirements; and\n\nConsultant has all requisite power and authority to execute, deliver, and perform this Agreement, and this Agreement has been duly authorized, executed and delivered by Consultant and is Consultant's legal, valid and binding obligation, and is enforceable as to Consultant in accordance with its terms.\n\nThe Consultant certifies, under penalties of perjury that the Consultant is not subject to backup withholding as a result of a failure to report all interest or dividends, or because the Internal Revenue Service has notified the Consultant that the Consultant is no longer subject to backup withholding, and that Consultant has provided the Company an accurate taxpayer ID number."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "SEVERABILITY",
+   "heading": "SEVERABILITY",
+   "at": {
+    "start": 7289,
+    "end": 7869,
+    "quote": "SEVERABILITY. In the event any provision of this Consulting Agreement is determined by a court of competent jurisdiction to be unenforceable, the parties will negotiate in good faith to restore the unenforceable provision to an enforceable state and to provide reasonable additions or adjustments to the terms of the other provisions of this Consulting Agreement so as to render the whole Consulting Agreement valid and binding to the fullest extent possible, and in any event, this Consulting Agreement shall be interpreted to be valid and binding to the fullest extent possible."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "NON-DISCLOSURE OF TERMS",
+   "heading": "NON-DISCLOSURE OF TERMS",
+   "at": {
+    "start": 7871,
+    "end": 8153,
+    "quote": "NON-DISCLOSURE OF TERMS. The terms of this Agreement shall be kept confidential, and no party, representative, attorney or family member shall reveal its contents to any third party except as required by law or as necessary to comply with law or preexisting contractual commitments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "INDEMNIFICATION",
+   "heading": "INDEMNIFICATION",
+   "at": {
+    "start": 8159,
+    "end": 9043,
+    "quote": "INDEMNIFICATION. Consultant shall indemnify, defend and hold harmless the Company, the Parent, and each of their members, their affiliates and their respective directors, officers, employees, representatives, agents, successors and assigns (collectively, \"Indemnitees\") from and against any and all claims, losses, liabilities, damages, costs, expenses (including, without limitation, attorneys fees and expenses) demands, fines, penalties, injunctions, suits and causes of action of any kind or nature whatsoever (collectively referred to as \"Damages\") instituted by any third party and arising out of Consultant's performance of services under this Consulting Agreement, unless said Damages arise out of the negligence or willful misconduct of the Company, its members, affiliates and their respective directors, officers, employees, representatives, agents, successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "SEC & LEGAL COMPLIANCE",
+   "heading": "SEC & LEGAL COMPLIANCE",
+   "at": {
+    "start": 9045,
+    "end": 10638,
+    "quote": "SEC & LEGAL COMPLIANCE. Consultant hereby represents that it has in place policies and procedures relating to, and addressing, with the commercially reasonable intent to ensure compliance with, all applicable securities laws, rules and regulations, including but not limited to the use, release or other publication of forward-looking statements within the meaning of Section 27A of the Securities Act and Section 21E of the Exchange Act and disclosure requirements outlined in Section 17B of the Exchange Act regarding the required disclosure of the nature and terms of its relationship with the Company in any and all literature or other communication(s) relating to these services, including but not limited to: Press Releases, letters to investors and telephone or other personal communication(s) with potential or current investors. In addition, Consultant acknowledges that United States securities laws and the rules and regulations promulgated thereunder prohibit any person with material, non- public information about a company from purchasing, selling, trading, or entering into options, puts, calls or other derivatives in respect of securities of such issuer or from communicating such information to any other person or entity and Consultant shall comply with such laws, rules and regulations. Consultant will take no action to manipulate the market price of the Company's securities in violation of law or regulation, nor pay or otherwise induce others to take any such actions, nor publish comments about the Company without appropriately disclosing payments received therefor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "MISCELLANEOUS",
+   "heading": "MISCELLANEOUS",
+   "at": {
+    "start": 10640,
+    "end": 11327,
+    "quote": "MISCELLANEOUS\n\nThis Consulting Agreement shall be governed by, and construed pursuant to the laws of the State of New York, applicable to agreements made and performed wholly within such State. Any disputes under this Consulting Agreement shall be resolved by appropriate proceedings in the state of New York.\n\nThis Consulting Agreement may not be changed orally, but may be changed only in a writing executed by the party to be charged with enforcement.\n\nIf any terms and conditions of this Consulting Agreement shall be held to be illegal, invalid or otherwise unenforceable by a court of competent jurisdiction, all remaining terms and conditions shall remain in full force and effect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "heading": "Consultant Services",
+   "at": {
+    "start": 11579,
+    "end": 12394,
+    "quote": "EXHIBIT A\n\nConsultant Services\n\nThe Consultant agrees, to the extent reasonably require in the conduct of its business with the Company, to place at the disposal of the Company its judgment and experience and to provide business development services to the Company, including, but not limited to, the following:\n\na. Advise and assist the company in developing and implementing appropriate plans and materials for presenting the Company and its business plan, strategy and personnel to the financial community.\n\nb. With the cooperation of the Company, maintain an awareness during the term of the agreement of the Company's plan's and strategy as it relates to the financial community.\n\nc. Create awareness of the company among investors and media.\n\nd. Assist the Company in steps for financial and public relations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAa",
+   "label": "Exhibit A.a",
+   "at": {
+    "start": 11892,
+    "end": 12088,
+    "quote": "a. Advise and assist the company in developing and implementing appropriate plans and materials for presenting the Company and its business plan, strategy and personnel to the financial community."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAb",
+   "label": "Exhibit A.b",
+   "at": {
+    "start": 12090,
+    "end": 12263,
+    "quote": "b. With the cooperation of the Company, maintain an awareness during the term of the agreement of the Company's plan's and strategy as it relates to the financial community."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAc",
+   "label": "Exhibit A.c",
+   "at": {
+    "start": 12265,
+    "end": 12326,
+    "quote": "c. Create awareness of the company among investors and media."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAd",
+   "label": "Exhibit A.d",
+   "at": {
+    "start": 12328,
+    "end": 12394,
+    "quote": "d. Assist the Company in steps for financial and public relations."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "GROUPE PARAMEUS CORP",
+   "kind": "company",
+   "at": {
+    "start": 146,
+    "end": 166,
+    "quote": "GROUPE PARAMEUS CORP"
+   },
+   "role": "Consultant",
+   "aliases": [
+    "Consultant",
+    "CONSULTANT"
+   ],
+   "not_in": [
+    "Consultant Services"
+   ],
+   "mentions": [
+    {
+     "start": 146,
+     "end": 166,
+     "quote": "GROUPE PARAMEUS CORP"
+    },
+    {
+     "start": 190,
+     "end": 200,
+     "quote": "Consultant"
+    },
+    {
+     "start": 275,
+     "end": 285,
+     "quote": "Consultant"
+    },
+    {
+     "start": 401,
+     "end": 411,
+     "quote": "Consultant"
+    },
+    {
+     "start": 549,
+     "end": 559,
+     "quote": "Consultant"
+    },
+    {
+     "start": 569,
+     "end": 579,
+     "quote": "Consultant"
+    },
+    {
+     "start": 857,
+     "end": 867,
+     "quote": "Consultant"
+    },
+    {
+     "start": 934,
+     "end": 944,
+     "quote": "Consultant"
+    },
+    {
+     "start": 953,
+     "end": 963,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1111,
+     "end": 1121,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1224,
+     "end": 1234,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1439,
+     "end": 1449,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1464,
+     "end": 1474,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1544,
+     "end": 1554,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1611,
+     "end": 1621,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1721,
+     "end": 1731,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1834,
+     "end": 1844,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1937,
+     "end": 1947,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2605,
+     "end": 2615,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3019,
+     "end": 3029,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3052,
+     "end": 3062,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3199,
+     "end": 3209,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3265,
+     "end": 3275,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4770,
+     "end": 4780,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4979,
+     "end": 4989,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5270,
+     "end": 5280,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5404,
+     "end": 5414,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5417,
+     "end": 5427,
+     "quote": "CONSULTANT"
+    },
+    {
+     "start": 5460,
+     "end": 5470,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5527,
+     "end": 5537,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5582,
+     "end": 5592,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6012,
+     "end": 6022,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6137,
+     "end": 6147,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6409,
+     "end": 6419,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6436,
+     "end": 6446,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6603,
+     "end": 6613,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6772,
+     "end": 6782,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6790,
+     "end": 6800,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6865,
+     "end": 6875,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6911,
+     "end": 6921,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6969,
+     "end": 6979,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7136,
+     "end": 7146,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7156,
+     "end": 7166,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7220,
+     "end": 7230,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8176,
+     "end": 8186,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8762,
+     "end": 8772,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9069,
+     "end": 9079,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9896,
+     "end": 9906,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10290,
+     "end": 10300,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10353,
+     "end": 10363,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11508,
+     "end": 11528,
+     "quote": "GROUPE PARAMEUS CORP"
+    },
+    {
+     "start": 11615,
+     "end": 11625,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Sphere 3D Corp.",
+   "kind": "company",
+   "at": {
+    "start": 293,
+    "end": 308,
+    "quote": "Sphere 3D Corp."
+   },
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "note": "Lower-case 'company' is also used for it, but unit 35 has 'a company' in general, so it is not an alias",
+   "mentions": [
+    {
+     "start": 293,
+     "end": 308,
+     "quote": "Sphere 3D Corp."
+    },
+    {
+     "start": 380,
+     "end": 387,
+     "quote": "Company"
+    },
+    {
+     "start": 537,
+     "end": 544,
+     "quote": "Company"
+    },
+    {
+     "start": 607,
+     "end": 614,
+     "quote": "Company"
+    },
+    {
+     "start": 841,
+     "end": 848,
+     "quote": "Company"
+    },
+    {
+     "start": 907,
+     "end": 914,
+     "quote": "Company"
+    },
+    {
+     "start": 1188,
+     "end": 1195,
+     "quote": "Company"
+    },
+    {
+     "start": 1394,
+     "end": 1401,
+     "quote": "Company"
+    },
+    {
+     "start": 1531,
+     "end": 1538,
+     "quote": "Company"
+    },
+    {
+     "start": 1911,
+     "end": 1918,
+     "quote": "Company"
+    },
+    {
+     "start": 2066,
+     "end": 2073,
+     "quote": "Company"
+    },
+    {
+     "start": 2285,
+     "end": 2292,
+     "quote": "Company"
+    },
+    {
+     "start": 2584,
+     "end": 2591,
+     "quote": "Company"
+    },
+    {
+     "start": 3098,
+     "end": 3105,
+     "quote": "Company"
+    },
+    {
+     "start": 3348,
+     "end": 3355,
+     "quote": "Company"
+    },
+    {
+     "start": 3504,
+     "end": 3511,
+     "quote": "Company"
+    },
+    {
+     "start": 4961,
+     "end": 4968,
+     "quote": "Company"
+    },
+    {
+     "start": 5037,
+     "end": 5044,
+     "quote": "Company"
+    },
+    {
+     "start": 5052,
+     "end": 5059,
+     "quote": "Company"
+    },
+    {
+     "start": 5296,
+     "end": 5303,
+     "quote": "Company"
+    },
+    {
+     "start": 5502,
+     "end": 5509,
+     "quote": "Company"
+    },
+    {
+     "start": 7248,
+     "end": 7255,
+     "quote": "Company"
+    },
+    {
+     "start": 8233,
+     "end": 8240,
+     "quote": "Company"
+    },
+    {
+     "start": 8909,
+     "end": 8916,
+     "quote": "Company"
+    },
+    {
+     "start": 9642,
+     "end": 9649,
+     "quote": "Company"
+    },
+    {
+     "start": 10422,
+     "end": 10429,
+     "quote": "Company"
+    },
+    {
+     "start": 10570,
+     "end": 10577,
+     "quote": "Company"
+    },
+    {
+     "start": 11429,
+     "end": 11444,
+     "quote": "Sphere 3D Corp."
+    },
+    {
+     "start": 11707,
+     "end": 11714,
+     "quote": "Company"
+    },
+    {
+     "start": 11748,
+     "end": 11755,
+     "quote": "Company"
+    },
+    {
+     "start": 11836,
+     "end": 11843,
+     "quote": "Company"
+    },
+    {
+     "start": 12007,
+     "end": 12014,
+     "quote": "Company"
+    },
+    {
+     "start": 12121,
+     "end": 12128,
+     "quote": "Company"
+    },
+    {
+     "start": 12192,
+     "end": 12199,
+     "quote": "Company"
+    },
+    {
+     "start": 12342,
+     "end": 12349,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Indemnitees",
+   "kind": "class",
+   "at": {
+    "start": 8229,
+    "end": 8398,
+    "quote": "the Company, the Parent, and each of their members, their affiliates and their respective directors, officers, employees, representatives, agents, successors and assigns"
+   },
+   "role": "Indemnitees",
+   "note": "Includes the Company and an undefined Parent",
+   "mentions": [
+    {
+     "start": 8415,
+     "end": 8426,
+     "quote": "Indemnitees"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "p4",
+   "name": "Parent",
+   "kind": "company",
+   "at": {
+    "start": 8246,
+    "end": 8252,
+    "quote": "Parent"
+   },
+   "note": "Never defined; named only as someone to be indemnified",
+   "mentions": [
+    {
+     "start": 8246,
+     "end": 8252,
+     "quote": "Parent"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 114,
+    "end": 128,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 93,
+    "end": 107,
+    "quote": "June 1st, 2020"
+   },
+   "uses": [
+    {
+     "start": 114,
+     "end": 128,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2999,
+     "end": 3013,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 4394,
+     "end": 4408,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 11412,
+     "end": 11426,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 190,
+    "end": 200,
+    "quote": "Consultant"
+   },
+   "meaning": {
+    "start": 146,
+    "end": 166,
+    "quote": "GROUPE PARAMEUS CORP"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 190,
+     "end": 200,
+     "quote": "Consultant"
+    },
+    {
+     "start": 275,
+     "end": 285,
+     "quote": "Consultant"
+    },
+    {
+     "start": 401,
+     "end": 411,
+     "quote": "Consultant"
+    },
+    {
+     "start": 549,
+     "end": 559,
+     "quote": "Consultant"
+    },
+    {
+     "start": 569,
+     "end": 579,
+     "quote": "Consultant"
+    },
+    {
+     "start": 857,
+     "end": 867,
+     "quote": "Consultant"
+    },
+    {
+     "start": 934,
+     "end": 944,
+     "quote": "Consultant"
+    },
+    {
+     "start": 953,
+     "end": 963,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1111,
+     "end": 1121,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1224,
+     "end": 1234,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1439,
+     "end": 1449,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1464,
+     "end": 1474,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1544,
+     "end": 1554,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1611,
+     "end": 1621,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1721,
+     "end": 1731,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1834,
+     "end": 1844,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1937,
+     "end": 1947,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2605,
+     "end": 2615,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3019,
+     "end": 3029,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3052,
+     "end": 3062,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3199,
+     "end": 3209,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3265,
+     "end": 3275,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4770,
+     "end": 4780,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4979,
+     "end": 4989,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5270,
+     "end": 5280,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5404,
+     "end": 5414,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5460,
+     "end": 5470,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5527,
+     "end": 5537,
+     "quote": "Consultant"
+    },
+    {
+     "start": 5582,
+     "end": 5592,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6012,
+     "end": 6022,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6137,
+     "end": 6147,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6409,
+     "end": 6419,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6436,
+     "end": 6446,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6603,
+     "end": 6613,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6772,
+     "end": 6782,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6790,
+     "end": 6800,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6865,
+     "end": 6875,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6911,
+     "end": 6921,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6969,
+     "end": 6979,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7136,
+     "end": 7146,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7156,
+     "end": 7166,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7220,
+     "end": 7230,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8176,
+     "end": 8186,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8762,
+     "end": 8772,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9069,
+     "end": 9079,
+     "quote": "Consultant"
+    },
+    {
+     "start": 9896,
+     "end": 9906,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10290,
+     "end": 10300,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10353,
+     "end": 10363,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11590,
+     "end": 11600,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11615,
+     "end": 11625,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 380,
+    "end": 387,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 293,
+    "end": 308,
+    "quote": "Sphere 3D Corp."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 380,
+     "end": 387,
+     "quote": "Company"
+    },
+    {
+     "start": 537,
+     "end": 544,
+     "quote": "Company"
+    },
+    {
+     "start": 607,
+     "end": 614,
+     "quote": "Company"
+    },
+    {
+     "start": 841,
+     "end": 848,
+     "quote": "Company"
+    },
+    {
+     "start": 907,
+     "end": 914,
+     "quote": "Company"
+    },
+    {
+     "start": 1188,
+     "end": 1195,
+     "quote": "Company"
+    },
+    {
+     "start": 1394,
+     "end": 1401,
+     "quote": "Company"
+    },
+    {
+     "start": 1531,
+     "end": 1538,
+     "quote": "Company"
+    },
+    {
+     "start": 1911,
+     "end": 1918,
+     "quote": "Company"
+    },
+    {
+     "start": 2066,
+     "end": 2073,
+     "quote": "Company"
+    },
+    {
+     "start": 2285,
+     "end": 2292,
+     "quote": "Company"
+    },
+    {
+     "start": 2584,
+     "end": 2591,
+     "quote": "Company"
+    },
+    {
+     "start": 3098,
+     "end": 3105,
+     "quote": "Company"
+    },
+    {
+     "start": 3348,
+     "end": 3355,
+     "quote": "Company"
+    },
+    {
+     "start": 3504,
+     "end": 3511,
+     "quote": "Company"
+    },
+    {
+     "start": 4961,
+     "end": 4968,
+     "quote": "Company"
+    },
+    {
+     "start": 5037,
+     "end": 5044,
+     "quote": "Company"
+    },
+    {
+     "start": 5052,
+     "end": 5059,
+     "quote": "Company"
+    },
+    {
+     "start": 5296,
+     "end": 5303,
+     "quote": "Company"
+    },
+    {
+     "start": 5502,
+     "end": 5509,
+     "quote": "Company"
+    },
+    {
+     "start": 7248,
+     "end": 7255,
+     "quote": "Company"
+    },
+    {
+     "start": 8233,
+     "end": 8240,
+     "quote": "Company"
+    },
+    {
+     "start": 8909,
+     "end": 8916,
+     "quote": "Company"
+    },
+    {
+     "start": 9642,
+     "end": 9649,
+     "quote": "Company"
+    },
+    {
+     "start": 10422,
+     "end": 10429,
+     "quote": "Company"
+    },
+    {
+     "start": 10570,
+     "end": 10577,
+     "quote": "Company"
+    },
+    {
+     "start": 11707,
+     "end": 11714,
+     "quote": "Company"
+    },
+    {
+     "start": 11748,
+     "end": 11755,
+     "quote": "Company"
+    },
+    {
+     "start": 11836,
+     "end": 11843,
+     "quote": "Company"
+    },
+    {
+     "start": 12007,
+     "end": 12014,
+     "quote": "Company"
+    },
+    {
+     "start": 12121,
+     "end": 12128,
+     "quote": "Company"
+    },
+    {
+     "start": 12192,
+     "end": 12199,
+     "quote": "Company"
+    },
+    {
+     "start": 12342,
+     "end": 12349,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1315,
+    "end": 1323,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 1249,
+    "end": 1308,
+    "quote": "all duties and obligations as described on Exhibit A hereto"
+   },
+   "uses": [
+    {
+     "start": 1315,
+     "end": 1323,
+     "quote": "Services"
+    },
+    {
+     "start": 1866,
+     "end": 1874,
+     "quote": "Services"
+    },
+    {
+     "start": 2018,
+     "end": 2026,
+     "quote": "Services"
+    },
+    {
+     "start": 2902,
+     "end": 2910,
+     "quote": "Services"
+    },
+    {
+     "start": 6465,
+     "end": 6473,
+     "quote": "Services"
+    },
+    {
+     "start": 11601,
+     "end": 11609,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2049,
+    "end": 2058,
+    "quote": "Materials"
+   },
+   "meaning": {
+    "start": 1975,
+    "end": 2042,
+    "quote": "such materials as may be necessary for the Services to be performed"
+   },
+   "uses": [
+    {
+     "start": 2049,
+     "end": 2058,
+     "quote": "Materials"
+    },
+    {
+     "start": 2133,
+     "end": 2142,
+     "quote": "Materials"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3632,
+    "end": 3638,
+    "quote": "Shares"
+   },
+   "meaning": {
+    "start": 3478,
+    "end": 3625,
+    "quote": "A total of 100,000 of the Company's restricted common stock issued under and pursuant to the terms of Regulation D under the Securities Act of 1933"
+   },
+   "uses": [
+    {
+     "start": 3632,
+     "end": 3638,
+     "quote": "Shares"
+    },
+    {
+     "start": 3723,
+     "end": 3729,
+     "quote": "Shares"
+    },
+    {
+     "start": 5668,
+     "end": 5674,
+     "quote": "Shares"
+    },
+    {
+     "start": 5859,
+     "end": 5865,
+     "quote": "Shares"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4059,
+    "end": 4063,
+    "quote": "NCOP"
+   },
+   "meaning": {
+    "start": 4023,
+    "end": 4056,
+    "quote": "the Nasdaq Official Closing Price"
+   },
+   "uses": [
+    {
+     "start": 4059,
+     "end": 4063,
+     "quote": "NCOP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 4207,
+    "end": 4230,
+    "quote": "Restricted Stock Awards"
+   },
+   "meaning": {
+    "start": 4199,
+    "end": 4204,
+    "quote": "RSA's"
+   },
+   "uses": [
+    {
+     "start": 4207,
+     "end": 4230,
+     "quote": "Restricted Stock Awards"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 4365,
+    "end": 4369,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 4375,
+    "end": 4453,
+    "quote": "12 months from the Effective Date on June 1s t 2020 and expiring May 31st 2021"
+   },
+   "uses": [
+    {
+     "start": 2574,
+     "end": 2578,
+     "quote": "Term"
+    },
+    {
+     "start": 3114,
+     "end": 3118,
+     "quote": "Term"
+    },
+    {
+     "start": 4365,
+     "end": 4369,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 5908,
+    "end": 5927,
+    "quote": "accredited investor"
+   },
+   "meaning": {
+    "start": 5929,
+    "end": 6009,
+    "quote": "as defined in Rule 501 of Regulation D of the Securities Act of 1933, as amended"
+   },
+   "uses": [
+    {
+     "start": 5908,
+     "end": 5927,
+     "quote": "accredited investor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 8415,
+    "end": 8426,
+    "quote": "Indemnitees"
+   },
+   "meaning": {
+    "start": 8229,
+    "end": 8398,
+    "quote": "the Company, the Parent, and each of their members, their affiliates and their respective directors, officers, employees, representatives, agents, successors and assigns"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 8415,
+     "end": 8426,
+     "quote": "Indemnitees"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 8703,
+    "end": 8710,
+    "quote": "Damages"
+   },
+   "meaning": {
+    "start": 8446,
+    "end": 8672,
+    "quote": "any and all claims, losses, liabilities, damages, costs, expenses (including, without limitation, attorneys fees and expenses) demands, fines, penalties, injunctions, suits and causes of action of any kind or nature whatsoever"
+   },
+   "uses": [
+    {
+     "start": 8703,
+     "end": 8710,
+     "quote": "Damages"
+    },
+    {
+     "start": 8844,
+     "end": 8851,
+     "quote": "Damages"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 9364,
+    "end": 9390,
+    "quote": "forward-looking statements"
+   },
+   "meaning": {
+    "start": 9391,
+    "end": 9482,
+    "quote": "within the meaning of Section 27A of the Securities Act and Section 21E of the Exchange Act"
+   },
+   "note": "Meaning borrowed from statute, like \"accredited investor\"",
+   "uses": [
+    {
+     "start": 9364,
+     "end": 9390,
+     "quote": "forward-looking statements"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3689,
+    "end": 3790,
+    "quote": "provided that the issuance of the Shares shall be subject to prior approval of the Board of Directors"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3883,
+    "end": 3955,
+    "quote": "when and if such legend may be removed in accordance with applicable law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4256,
+    "end": 4307,
+    "quote": "subject to prior approval of the Board of Directors"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4460,
+    "end": 4560,
+    "quote": "In the case that the company would not like to extend the terms of agreement for an additional month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4752,
+    "end": 4768,
+    "quote": "Upon termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7303,
+    "end": 7429,
+    "quote": "In the event any provision of this Consulting Agreement is determined by a court of competent jurisdiction to be unenforceable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 8053,
+    "end": 8152,
+    "quote": "except as required by law or as necessary to comply with law or preexisting contractual commitments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 8832,
+    "end": 9042,
+    "quote": "unless said Damages arise out of the negligence or willful misconduct of the Company, its members, affiliates and their respective directors, officers, employees, representatives, agents, successors and assigns"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 10578,
+    "end": 10637,
+    "quote": "without appropriately disclosing payments received therefor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 11023,
+    "end": 11093,
+    "quote": "only in a writing executed by the party to be charged with enforcement"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 11634,
+    "end": 11714,
+    "quote": "to the extent reasonably require in the conduct of its business with the Company"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": {
+    "start": 93,
+    "end": 107,
+    "quote": "June 1st, 2020"
+   },
+   "role": "effective",
+   "value": "2020-06-01",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": {
+    "start": 3358,
+    "end": 3368,
+    "quote": "March 2020"
+   },
+   "role": "other",
+   "note": "No day given",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": {
+    "start": 4167,
+    "end": 4177,
+    "quote": "six months"
+   },
+   "unit": "month",
+   "role": "period",
+   "value": "6",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": {
+    "start": 4375,
+    "end": 4384,
+    "quote": "12 months"
+   },
+   "unit": "month",
+   "role": "term",
+   "value": "12",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": {
+    "start": 4412,
+    "end": 4426,
+    "quote": "June 1s t 2020"
+   },
+   "role": "effective",
+   "value": "2020-06-01",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": {
+    "start": 4440,
+    "end": 4453,
+    "quote": "May 31st 2021"
+   },
+   "role": "expiry",
+   "value": "2021-05-31",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": {
+    "start": 4544,
+    "end": 4560,
+    "quote": "additional month"
+   },
+   "unit": "month",
+   "role": "renewal",
+   "value": "1",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": {
+    "start": 4608,
+    "end": 4614,
+    "quote": "5 days"
+   },
+   "unit": "day",
+   "role": "deadline",
+   "value": "5",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "at": {
+    "start": 4640,
+    "end": 4648,
+    "quote": "12 month"
+   },
+   "unit": "month",
+   "role": "term",
+   "value": "12",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "at": {
+    "start": 4722,
+    "end": 4738,
+    "quote": "additional month"
+   },
+   "unit": "month",
+   "role": "renewal",
+   "value": "1",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 1565,
+    "end": 1573,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 2563,
+    "end": 2578,
+    "quote": "During the Term"
+   },
+   "anchor": {
+    "start": 2570,
+    "end": 2578,
+    "quote": "the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "at": {
+    "start": 2686,
+    "end": 2730,
+    "quote": "prior to the commencement of such activities"
+   },
+   "anchor": {
+    "start": 2695,
+    "end": 2730,
+    "quote": "the commencement of such activities"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": {
+    "start": 3657,
+    "end": 3688,
+    "quote": "upon execution of this contract"
+   },
+   "anchor": {
+    "start": 3662,
+    "end": 3688,
+    "quote": "execution of this contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 4601,
+    "end": 4653,
+    "quote": "within 5 days of the conclusion of the 12 month term"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 4618,
+    "end": 4653,
+    "quote": "the conclusion of the 12 month term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": {
+    "start": 5167,
+    "end": 5235,
+    "quote": "for so long as such information remains proprietary and confidential"
+   },
+   "anchor": {
+    "start": 5182,
+    "end": 5235,
+    "quote": "such information remains proprietary and confidential"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": {
+    "start": 12152,
+    "end": 12184,
+    "quote": "during the term of the agreement"
+   },
+   "anchor": {
+    "start": 12159,
+    "end": 12184,
+    "quote": "the term of the agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": {
+    "start": 3248,
+    "end": 3258,
+    "quote": "US$150,000"
+   },
+   "value": "150000",
+   "currency": "USD",
+   "role": "price",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": {
+    "start": 4027,
+    "end": 4130,
+    "quote": "Nasdaq Official Closing Price (\"NCOP\") on the date of approval of the Board of Directors of the company"
+   },
+   "role": "option price",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1235,
+    "end": 1240,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1241,
+    "end": 1308,
+    "quote": "perform all duties and obligations as described on Exhibit A hereto"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1330,
+    "end": 1339,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1340,
+    "end": 1401,
+    "quote": "be available at such times as may be scheduled by the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1555,
+    "end": 1564,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1574,
+    "end": 1698,
+    "quote": "perform all services required of the Consultant hereunder in an efficient, professional, trustworthy and businesslike manner"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1919,
+    "end": 1928,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1929,
+    "end": 2042,
+    "quote": "provide Consultant and/or each subcontractor, such materials as may be necessary for the Services to be performed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2117,
+    "end": 2128,
+    "quote": "agrees that"
+   },
+   "action": {
+    "start": 2129,
+    "end": 2278,
+    "quote": "the Materials will be true and accurate and shall be free of any material omissions or misstatements and otherwise compliant will all applicable laws"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2293,
+    "end": 2298,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2299,
+    "end": 2560,
+    "quote": "provide disclosures in each of its Forms 10-K and 10-Q as to the existence of this Agreement and any Statement of Work, the amount paid or to be paid in connection with each Statement of Work and the types of services to be provided under each Statement of Work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2592,
+    "end": 2597,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2598,
+    "end": 2942,
+    "quote": "advise Consultant of any and all promotional activities with respect to its securities, prior to the commencement of such activities, including, but not limited to, press releases and engagements with other investment relations firms or other service providers providing services similar to those or the Services provided in a Statement of Work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3210,
+    "end": 3223,
+    "quote": "shall receive"
+   },
+   "action": {
+    "start": 3226,
+    "end": 3258,
+    "quote": "A cash pre-payment of US$150,000"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Acknowledged as already received, from an investor",
+   "found_by": "a"
+  },
+  {
+   "id": "n35",
+   "type": "exemption",
+   "trigger": {
+    "start": 3409,
+    "end": 3411,
+    "quote": "no"
+   },
+   "action": {
+    "start": 3412,
+    "end": 3475,
+    "quote": "additional cash payment is due and payable under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Company owes no cash beyond the pre-payment",
+   "found_by": "b"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3641,
+    "end": 3646,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3647,
+    "end": 3656,
+    "quote": "be issued"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3804,
+    "end": 3809,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3810,
+    "end": 3882,
+    "quote": "cause its counsel to provide an opinion letter for removal of any legend"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3210,
+    "end": 3223,
+    "quote": "shall receive"
+   },
+   "action": {
+    "start": 3962,
+    "end": 4130,
+    "quote": "A one time issuance of 50,000 Common Stock options priced at the Nasdaq Official Closing Price (\"NCOP\") on the date of approval of the Board of Directors of the company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3210,
+    "end": 3223,
+    "quote": "shall receive"
+   },
+   "action": {
+    "start": 4180,
+    "end": 4254,
+    "quote": "A total of 100,000 RSA's (\"Restricted Stock Awards\") that vest immediately"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4574,
+    "end": 4578,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4579,
+    "end": 4600,
+    "quote": "notify the consultant"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "'Must' is printed, so an obligation, though it works as a right to stop the automatic extension. The extension is not a norm, so no consequence",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4781,
+    "end": 4790,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4791,
+    "end": 4854,
+    "quote": "perform the necessary information transfer required at the time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5095,
+    "end": 5100,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5101,
+    "end": 5166,
+    "quote": "be for all purposes regarded and treated as strictly confidential"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5240,
+    "end": 5245,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5246,
+    "end": 5321,
+    "quote": "be held in trust by the Consultant solely for the Company's benefit and use"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'For so long as' (l6) is printed only with the first duty in the sentence; it may be meant for this one too",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5326,
+    "end": 5335,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5336,
+    "end": 5414,
+    "quote": "be directly or indirectly disclosed in any manner whatsoever by the Consultant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'For so long as' (l6) is printed only with the first duty in the sentence; it may be meant for this one too",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6447,
+    "end": 6452,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6453,
+    "end": 6596,
+    "quote": "perform the Services hereunder in accordance with the terms of this Agreement and applicable regulations, guidelines and licensing requirements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 7443,
+    "end": 7447,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7448,
+    "end": 7747,
+    "quote": "negotiate in good faith to restore the unenforceable provision to an enforceable state and to provide reasonable additions or adjustments to the terms of the other provisions of this Consulting Agreement so as to render the whole Consulting Agreement valid and binding to the fullest extent possible"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7924,
+    "end": 7929,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7930,
+    "end": 7950,
+    "quote": "be kept confidential"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8008,
+    "end": 8013,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8014,
+    "end": 8052,
+    "quote": "reveal its contents to any third party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "Representatives, attorneys and family members are bound through their party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 8187,
+    "end": 8192,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8193,
+    "end": 8830,
+    "quote": "indemnify, defend and hold harmless the Company, the Parent, and each of their members, their affiliates and their respective directors, officers, employees, representatives, agents, successors and assigns (collectively, \"Indemnitees\") from and against any and all claims, losses, liabilities, damages, costs, expenses (including, without limitation, attorneys fees and expenses) demands, fines, penalties, injunctions, suits and causes of action of any kind or nature whatsoever (collectively referred to as \"Damages\") instituted by any third party and arising out of Consultant's performance of services under this Consulting Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 10301,
+    "end": 10306,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10307,
+    "end": 10351,
+    "quote": "comply with such laws, rules and regulations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10364,
+    "end": 10368,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10369,
+    "end": 10476,
+    "quote": "take no action to manipulate the market price of the Company's securities in violation of law or regulation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10478,
+    "end": 10481,
+    "quote": "nor"
+   },
+   "action": {
+    "start": 10482,
+    "end": 10537,
+    "quote": "pay or otherwise induce others to take any such actions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10539,
+    "end": 10542,
+    "quote": "nor"
+   },
+   "action": {
+    "start": 10543,
+    "end": 10577,
+    "quote": "publish comments about the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 10879,
+    "end": 10884,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10885,
+    "end": 10948,
+    "quote": "be resolved by appropriate proceedings in the state of New York"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10977,
+    "end": 10984,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 10985,
+    "end": 11002,
+    "quote": "be changed orally"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 11008,
+    "end": 11011,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11012,
+    "end": 11022,
+    "quote": "be changed"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Second half of the same sentence as n28",
+   "found_by": "settling"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 11626,
+    "end": 11632,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 11716,
+    "end": 11783,
+    "quote": "to place at the disposal of the Company its judgment and experience"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 11626,
+    "end": 11632,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 11788,
+    "end": 12393,
+    "quote": "to provide business development services to the Company, including, but not limited to, the following:\n\na. Advise and assist the company in developing and implementing appropriate plans and materials for presenting the Company and its business plan, strategy and personnel to the financial community.\n\nb. With the cooperation of the Company, maintain an awareness during the term of the agreement of the Company's plan's and strategy as it relates to the financial community.\n\nc. Create awareness of the company among investors and media.\n\nd. Assist the Company in steps for financial and public relations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "The 'including' list is part of this duty; only item b has its own timing and its own norm",
+   "found_by": "settling"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 11626,
+    "end": 11632,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 12130,
+    "end": 12262,
+    "quote": "maintain an awareness during the term of the agreement of the Company's plan's and strategy as it relates to the financial community"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 1292,
+    "end": 1301,
+    "quote": "Exhibit A"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1766,
+    "end": 1775,
+    "quote": "Exhibit A"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 3135,
+    "end": 3144,
+    "quote": "Section 3"
+   },
+   "targets": [
+    "c3"
+   ],
+   "note": "Sections are unnumbered; the third titled one is meant",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

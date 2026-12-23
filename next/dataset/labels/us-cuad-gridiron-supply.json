@@ -1,0 +1,1779 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-gridiron-supply",
+ "language": "en",
+ "title": "GRIDIRONBIONUTRIENTS,INC 02 05 2020-EX-10.3-SUPPLY AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "supply",
+ "split": "test",
+ "group": "cuad-gridironbionutrientsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "2d0c3a19a2bc4c12dba7eb75994c998180efd09aa689716d35d28077cf223b86",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Products and Payments",
+   "at": {
+    "start": 820,
+    "end": 2738,
+    "quote": "1. Products and Payments A. Product. Shi Farms agrees to sell Product and Gridiron agrees to purchase 30,000 lbs. of hemp biomass (\"Biomass\") from Shi Farms. Biomass must contain a minimum of six percent (6%) total Cannabidiol (CBD/and or CBDA) and all Biomass must have less than three percent (3%) total TCH content. The Biomass must contain no contaminates that are above acceptable industry standards for processing Biomass including but not limited to: Mold and Mildew; Non- Hemp Plant Material; Soil; Insects; Rodent Droppings; Wet or Rotting Material; Heavy Metals; Residual Pesticides or Herbicides; Bacteria. B. Pricing. Both Parties mutually agree that the Purchase Price of the Product is determined on a $5.00 per pound basis for a total cost of one hundred fifty thousand dollars ($150,000). C. Certificate of Analysis (COA). Both Parties agree that CBD potency numbers are determined by a third-party lab according to standard testing protocol which was provided by the seller. Buyer may take their own samples (\"Product Samples\") for testing as well. D. Payment. Both Parties agree that once the Parties have agreed to transaction which includes the purchase and sale of the Product that the Buyer will remit payment upon execution of this agreement. E. Quarantine. Once the payment has been received, Shi Farms will use its best efforts to quarantine product to ensure safe keeping of the Product until delivery date as agreed by the Parties. F. Delivery. Product Samples. The point of delivery of the Product Samples shall be a laboratory determined by Gridiron, if Gridiron determines that third party analysis of the Biomass is required for processing. Shi Farms shall be responsible to ship the Product Samples to the designated laboratory. Biomass. Shi Farms shall be responsible for delivery of the Biomass to the processor determined by Gridiron, in good form as described above \"A. Product\".\n\n1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.A",
+   "label": "1.A",
+   "heading": "Product",
+   "at": {
+    "start": 845,
+    "end": 1437,
+    "quote": "A. Product. Shi Farms agrees to sell Product and Gridiron agrees to purchase 30,000 lbs. of hemp biomass (\"Biomass\") from Shi Farms. Biomass must contain a minimum of six percent (6%) total Cannabidiol (CBD/and or CBDA) and all Biomass must have less than three percent (3%) total TCH content. The Biomass must contain no contaminates that are above acceptable industry standards for processing Biomass including but not limited to: Mold and Mildew; Non- Hemp Plant Material; Soil; Insects; Rodent Droppings; Wet or Rotting Material; Heavy Metals; Residual Pesticides or Herbicides; Bacteria."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B",
+   "label": "1.B",
+   "heading": "Pricing",
+   "at": {
+    "start": 1438,
+    "end": 1624,
+    "quote": "B. Pricing. Both Parties mutually agree that the Purchase Price of the Product is determined on a $5.00 per pound basis for a total cost of one hundred fifty thousand dollars ($150,000)."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.C",
+   "label": "1.C",
+   "heading": "Certificate of Analysis (COA)",
+   "at": {
+    "start": 1625,
+    "end": 1885,
+    "quote": "C. Certificate of Analysis (COA). Both Parties agree that CBD potency numbers are determined by a third-party lab according to standard testing protocol which was provided by the seller. Buyer may take their own samples (\"Product Samples\") for testing as well."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.D",
+   "label": "1.D",
+   "heading": "Payment",
+   "at": {
+    "start": 1886,
+    "end": 2085,
+    "quote": "D. Payment. Both Parties agree that once the Parties have agreed to transaction which includes the purchase and sale of the Product that the Buyer will remit payment upon execution of this agreement."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.E",
+   "label": "1.E",
+   "heading": "Quarantine",
+   "at": {
+    "start": 2086,
+    "end": 2278,
+    "quote": "E. Quarantine. Once the payment has been received, Shi Farms will use its best efforts to quarantine product to ensure safe keeping of the Product until delivery date as agreed by the Parties."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.F",
+   "label": "1.F",
+   "heading": "Delivery",
+   "at": {
+    "start": 2279,
+    "end": 2738,
+    "quote": "F. Delivery. Product Samples. The point of delivery of the Product Samples shall be a laboratory determined by Gridiron, if Gridiron determines that third party analysis of the Biomass is required for processing. Shi Farms shall be responsible to ship the Product Samples to the designated laboratory. Biomass. Shi Farms shall be responsible for delivery of the Biomass to the processor determined by Gridiron, in good form as described above \"A. Product\".\n\n1"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.Fa",
+   "label": "Product Samples",
+   "heading": "Product Samples",
+   "at": {
+    "start": 2292,
+    "end": 2580,
+    "quote": "Product Samples. The point of delivery of the Product Samples shall be a laboratory determined by Gridiron, if Gridiron determines that third party analysis of the Biomass is required for processing. Shi Farms shall be responsible to ship the Product Samples to the designated laboratory."
+   },
+   "parent": "c1.F",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.Fb",
+   "label": "Biomass",
+   "heading": "Biomass",
+   "at": {
+    "start": 2581,
+    "end": 2738,
+    "quote": "Biomass. Shi Farms shall be responsible for delivery of the Biomass to the processor determined by Gridiron, in good form as described above \"A. Product\".\n\n1"
+   },
+   "parent": "c1.F",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Term and Termination",
+   "at": {
+    "start": 2744,
+    "end": 2872,
+    "quote": "2. Term and Termination. A. Termination. Either Party may terminate this Agreement at any time prior to delivery of the Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.A",
+   "label": "2.A",
+   "heading": "Termination",
+   "at": {
+    "start": 2769,
+    "end": 2872,
+    "quote": "A. Termination. Either Party may terminate this Agreement at any time prior to delivery of the Product."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Indemnification",
+   "at": {
+    "start": 2873,
+    "end": 3490,
+    "quote": "3. Indemnification. Gridiron and affiliated parties shall indemnify and hold Shi Farms harmless from any claims, losses, actions, damages, liabilities, taxes , obligations, fines, proceedings, deficiencies and out of pocket costs and expenses (including but not limited to attorneys' fees and disbursements) without limitation resulting from or arising out of any inaccuracy or breach of any representation or warranty; any non-performance or any obligation incurred by Gridiron and its affiliated parties. If any claim or legal proceeding is filed by a third party, prompt notice is required by the one to the other."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Notices",
+   "at": {
+    "start": 3491,
+    "end": 3940,
+    "quote": "4. Notices. All notices required or permitted under this Agreement must be in writing and delivered by email or personal delivery on the date sent; or if my facsimile on the date sent; or if by certified US mail on the third business day following such mailing; or if by overnight courier, on the next business day. Shi Farms:XXX XXX X XXXX XXXXXXX XX XXXXX ATTN: Steven Turetsky Gridiron: 1119 West 1st Ave - Suite G Spokane, WA 99021 ATTN: Tim Orr"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Entire Agreement",
+   "at": {
+    "start": 3941,
+    "end": 5412,
+    "quote": "5. Entire Agreement. A. Amendment, Waiver, Assignment. This Agreement may not be waived, amended or assigned without an agreed written and signed document, signed by both Parties. B. Governing Law. This Agreement and any amendments thereto shall be construed according to the laws of the State of Colorado without regard to conflicts of law principles and any disputes hereunder shall be litigated in a state court in Colorado. C. Confidential Information. In the course of performing their respective obligations, each party will enter into possession of information of the other party which the Parties wish to protect and deem \"Confidential Information.\" This will include all Intellectual Property, processes, pricing, and any information that is marked confidential. When the Agreement ends, each party shall return all copies of any such information to the other and take every reasonable measure to preclude its representatives from sharing or keeping such information. Failure to do so shall constitute a material breach of this Agreement with all rights and remedies available to the party whose material has been Disclosed. D. Counterparts and Severability. This document may be signed in counterparts which, when taken together, constitute the whole. Should any provision of this Agreement deemed unenforceable and thus stricken, the remainder of the Agreement remains in full force and effect upon both parties.\n\n[Remainder of Page Intentionally Left Blank] 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.A",
+   "label": "5.A",
+   "heading": "Amendment, Waiver, Assignment",
+   "at": {
+    "start": 3962,
+    "end": 4120,
+    "quote": "A. Amendment, Waiver, Assignment. This Agreement may not be waived, amended or assigned without an agreed written and signed document, signed by both Parties."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.B",
+   "label": "5.B",
+   "heading": "Governing Law",
+   "at": {
+    "start": 4121,
+    "end": 4368,
+    "quote": "B. Governing Law. This Agreement and any amendments thereto shall be construed according to the laws of the State of Colorado without regard to conflicts of law principles and any disputes hereunder shall be litigated in a state court in Colorado."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.C",
+   "label": "5.C",
+   "heading": "Confidential Information",
+   "at": {
+    "start": 4369,
+    "end": 5074,
+    "quote": "C. Confidential Information. In the course of performing their respective obligations, each party will enter into possession of information of the other party which the Parties wish to protect and deem \"Confidential Information.\" This will include all Intellectual Property, processes, pricing, and any information that is marked confidential. When the Agreement ends, each party shall return all copies of any such information to the other and take every reasonable measure to preclude its representatives from sharing or keeping such information. Failure to do so shall constitute a material breach of this Agreement with all rights and remedies available to the party whose material has been Disclosed."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.D",
+   "label": "5.D",
+   "heading": "Counterparts and Severability",
+   "at": {
+    "start": 5075,
+    "end": 5412,
+    "quote": "D. Counterparts and Severability. This document may be signed in counterparts which, when taken together, constitute the whole. Should any provision of this Agreement deemed unenforceable and thus stricken, the remainder of the Agreement remains in full force and effect upon both parties.\n\n[Remainder of Page Intentionally Left Blank] 2"
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "EWSD 1, LLC",
+   "kind": "company",
+   "role": "Shi Farms",
+   "aliases": [
+    "Shi Farms",
+    "SHI FARMS",
+    "seller"
+   ],
+   "at": {
+    "start": 87,
+    "end": 98,
+    "quote": "EWSD 1, LLC"
+   },
+   "mentions": [
+    {
+     "start": 87,
+     "end": 98,
+     "quote": "EWSD 1, LLC"
+    },
+    {
+     "start": 107,
+     "end": 116,
+     "quote": "SHI FARMS"
+    },
+    {
+     "start": 119,
+     "end": 128,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 307,
+     "end": 316,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 429,
+     "end": 438,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 474,
+     "end": 483,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 534,
+     "end": 543,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 857,
+     "end": 866,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 967,
+     "end": 976,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 1804,
+     "end": 1810,
+     "quote": "seller"
+    },
+    {
+     "start": 2137,
+     "end": 2146,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2492,
+     "end": 2501,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2590,
+     "end": 2599,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2950,
+     "end": 2959,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 3807,
+     "end": 3816,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 5501,
+     "end": 5512,
+     "quote": "EWSD 1, LLC"
+    },
+    {
+     "start": 5519,
+     "end": 5528,
+     "quote": "Shi Farms"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Gridiron BioNutrients, Inc",
+   "kind": "company",
+   "role": "Gridiron",
+   "aliases": [
+    "Gridiron BioNutrients, Inc.",
+    "Gridiron",
+    "Buyer"
+   ],
+   "at": {
+    "start": 173,
+    "end": 199,
+    "quote": "Gridiron BioNutrients, Inc"
+   },
+   "note": "\"Buyer\" is used in 1.C and 1.D without being defined; it can only be Gridiron.",
+   "mentions": [
+    {
+     "start": 173,
+     "end": 199,
+     "quote": "Gridiron BioNutrients, Inc"
+    },
+    {
+     "start": 224,
+     "end": 232,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 388,
+     "end": 396,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 574,
+     "end": 582,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 587,
+     "end": 595,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 894,
+     "end": 902,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 1812,
+     "end": 1817,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2027,
+     "end": 2032,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2390,
+     "end": 2398,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2403,
+     "end": 2411,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2680,
+     "end": 2688,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2893,
+     "end": 2901,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 3343,
+     "end": 3351,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 3871,
+     "end": 3879,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 5529,
+     "end": 5556,
+     "quote": "Gridiron BioNutrients, Inc."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 51,
+    "end": 60,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 30,
+    "end": 44,
+    "quote": "This Agreement"
+   },
+   "uses": [
+    {
+     "start": 35,
+     "end": 44,
+     "quote": "Agreement"
+    },
+    {
+     "start": 51,
+     "end": 60,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2817,
+     "end": 2826,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3548,
+     "end": 3557,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3951,
+     "end": 3960,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4001,
+     "end": 4010,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4144,
+     "end": 4153,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4722,
+     "end": 4731,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4978,
+     "end": 4987,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5232,
+     "end": 5241,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5303,
+     "end": 5312,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5469,
+     "end": 5478,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 119,
+    "end": 128,
+    "quote": "Shi Farms"
+   },
+   "meaning": {
+    "start": 87,
+    "end": 98,
+    "quote": "EWSD 1, LLC"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 119,
+     "end": 128,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 307,
+     "end": 316,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 429,
+     "end": 438,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 474,
+     "end": 483,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 534,
+     "end": 543,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 857,
+     "end": 866,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 967,
+     "end": 976,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2137,
+     "end": 2146,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2492,
+     "end": 2501,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2590,
+     "end": 2599,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 2950,
+     "end": 2959,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 3807,
+     "end": 3816,
+     "quote": "Shi Farms"
+    },
+    {
+     "start": 5519,
+     "end": 5528,
+     "quote": "Shi Farms"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 224,
+    "end": 232,
+    "quote": "Gridiron"
+   },
+   "meaning": {
+    "start": 173,
+    "end": 199,
+    "quote": "Gridiron BioNutrients, Inc"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 173,
+     "end": 181,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 224,
+     "end": 232,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 388,
+     "end": 396,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 574,
+     "end": 582,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 587,
+     "end": 595,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 894,
+     "end": 902,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2390,
+     "end": 2398,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2403,
+     "end": 2411,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2680,
+     "end": 2688,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 2893,
+     "end": 2901,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 3343,
+     "end": 3351,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 3871,
+     "end": 3879,
+     "quote": "Gridiron"
+    },
+    {
+     "start": 5529,
+     "end": 5537,
+     "quote": "Gridiron"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 258,
+    "end": 263,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 87,
+    "end": 221,
+    "quote": "EWSD 1, LLC, d/b/a/ SHI FARMS (\"Shi Farms\"), a Delaware limited liability company and Gridiron BioNutrients, Inc, a Nevada Corporation"
+   },
+   "uses": [
+    {
+     "start": 258,
+     "end": 263,
+     "quote": "Party"
+    },
+    {
+     "start": 2792,
+     "end": 2797,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 289,
+    "end": 296,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 87,
+    "end": 221,
+    "quote": "EWSD 1, LLC, d/b/a/ SHI FARMS (\"Shi Farms\"), a Delaware limited liability company and Gridiron BioNutrients, Inc, a Nevada Corporation"
+   },
+   "uses": [
+    {
+     "start": 289,
+     "end": 296,
+     "quote": "Parties"
+    },
+    {
+     "start": 449,
+     "end": 456,
+     "quote": "Parties"
+    },
+    {
+     "start": 794,
+     "end": 801,
+     "quote": "Parties"
+    },
+    {
+     "start": 1455,
+     "end": 1462,
+     "quote": "Parties"
+    },
+    {
+     "start": 1664,
+     "end": 1671,
+     "quote": "Parties"
+    },
+    {
+     "start": 1903,
+     "end": 1910,
+     "quote": "Parties"
+    },
+    {
+     "start": 1931,
+     "end": 1938,
+     "quote": "Parties"
+    },
+    {
+     "start": 2270,
+     "end": 2277,
+     "quote": "Parties"
+    },
+    {
+     "start": 4112,
+     "end": 4119,
+     "quote": "Parties"
+    },
+    {
+     "start": 4538,
+     "end": 4545,
+     "quote": "Parties"
+    },
+    {
+     "start": 5442,
+     "end": 5449,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 373,
+    "end": 380,
+    "quote": "Product"
+   },
+   "meaning": {
+    "start": 358,
+    "end": 370,
+    "quote": "hemp biomass"
+   },
+   "uses": [
+    {
+     "start": 373,
+     "end": 380,
+     "quote": "Product"
+    },
+    {
+     "start": 416,
+     "end": 423,
+     "quote": "Product"
+    },
+    {
+     "start": 504,
+     "end": 511,
+     "quote": "Product"
+    },
+    {
+     "start": 563,
+     "end": 570,
+     "quote": "Product"
+    },
+    {
+     "start": 848,
+     "end": 855,
+     "quote": "Product"
+    },
+    {
+     "start": 882,
+     "end": 889,
+     "quote": "Product"
+    },
+    {
+     "start": 1509,
+     "end": 1516,
+     "quote": "Product"
+    },
+    {
+     "start": 2010,
+     "end": 2017,
+     "quote": "Product"
+    },
+    {
+     "start": 2225,
+     "end": 2232,
+     "quote": "Product"
+    },
+    {
+     "start": 2726,
+     "end": 2733,
+     "quote": "Product"
+    },
+    {
+     "start": 2864,
+     "end": 2871,
+     "quote": "Product"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 952,
+    "end": 959,
+    "quote": "Biomass"
+   },
+   "meaning": {
+    "start": 937,
+    "end": 949,
+    "quote": "hemp biomass"
+   },
+   "uses": [
+    {
+     "start": 952,
+     "end": 959,
+     "quote": "Biomass"
+    },
+    {
+     "start": 978,
+     "end": 985,
+     "quote": "Biomass"
+    },
+    {
+     "start": 1073,
+     "end": 1080,
+     "quote": "Biomass"
+    },
+    {
+     "start": 1143,
+     "end": 1150,
+     "quote": "Biomass"
+    },
+    {
+     "start": 1240,
+     "end": 1247,
+     "quote": "Biomass"
+    },
+    {
+     "start": 2456,
+     "end": 2463,
+     "quote": "Biomass"
+    },
+    {
+     "start": 2581,
+     "end": 2588,
+     "quote": "Biomass"
+    },
+    {
+     "start": 2641,
+     "end": 2648,
+     "quote": "Biomass"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1048,
+    "end": 1051,
+    "quote": "CBD"
+   },
+   "meaning": {
+    "start": 1035,
+    "end": 1046,
+    "quote": "Cannabidiol"
+   },
+   "note": "Bracket reads \"CBD/and or CBDA\".",
+   "uses": [
+    {
+     "start": 1048,
+     "end": 1051,
+     "quote": "CBD"
+    },
+    {
+     "start": 1683,
+     "end": 1686,
+     "quote": "CBD"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1653,
+    "end": 1656,
+    "quote": "COA"
+   },
+   "meaning": {
+    "start": 1628,
+    "end": 1651,
+    "quote": "Certificate of Analysis"
+   },
+   "uses": [
+    {
+     "start": 1653,
+     "end": 1656,
+     "quote": "COA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1847,
+    "end": 1862,
+    "quote": "Product Samples"
+   },
+   "meaning": {
+    "start": 1827,
+    "end": 1844,
+    "quote": "their own samples"
+   },
+   "uses": [
+    {
+     "start": 1847,
+     "end": 1862,
+     "quote": "Product Samples"
+    },
+    {
+     "start": 2292,
+     "end": 2307,
+     "quote": "Product Samples"
+    },
+    {
+     "start": 2338,
+     "end": 2353,
+     "quote": "Product Samples"
+    },
+    {
+     "start": 2535,
+     "end": 2550,
+     "quote": "Product Samples"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 4572,
+    "end": 4596,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 4497,
+    "end": 4561,
+    "quote": "information of the other party which the Parties wish to protect"
+   },
+   "note": "The next sentence adds a list of what this includes.",
+   "uses": [
+    {
+     "start": 4372,
+     "end": 4396,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 4572,
+     "end": 4596,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1922,
+    "end": 2017,
+    "quote": "once the Parties have agreed to transaction which includes the purchase and sale of the Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2101,
+    "end": 2135,
+    "quote": "Once the payment has been received"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2400,
+    "end": 2490,
+    "quote": "if Gridiron determines that third party analysis of the Biomass is required for processing"
+   },
+   "note": "Printed in the sentence on the point of delivery, which is not a norm; it governs when samples are shipped.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3380,
+    "end": 3438,
+    "quote": "If any claim or legal proceeding is filed by a third party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 4050,
+    "end": 4119,
+    "quote": "without an agreed written and signed document, signed by both Parties"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4713,
+    "end": 4736,
+    "quote": "When the Agreement ends"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 3710,
+    "end": 3728,
+    "quote": "third business day"
+   },
+   "value": "3",
+   "unit": "business_day",
+   "note": "When a mailed notice takes effect.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 3788,
+    "end": 3805,
+    "quote": "next business day"
+   },
+   "value": "1",
+   "unit": "business_day",
+   "note": "When a couriered notice takes effect.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 5609,
+    "end": 5618,
+    "quote": "1/26/2020"
+   },
+   "value": "2020-01-26",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 5625,
+    "end": 5634,
+    "quote": "1/27/2020"
+   },
+   "value": "2020-01-27",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "at": {
+    "start": 2052,
+    "end": 2084,
+    "quote": "upon execution of this agreement"
+   },
+   "anchor": {
+    "start": 2057,
+    "end": 2084,
+    "quote": "execution of this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "at": {
+    "start": 2233,
+    "end": 2277,
+    "quote": "until delivery date as agreed by the Parties"
+   },
+   "anchor": {
+    "start": 2239,
+    "end": 2277,
+    "quote": "delivery date as agreed by the Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "at": {
+    "start": 2839,
+    "end": 2871,
+    "quote": "prior to delivery of the Product"
+   },
+   "anchor": {
+    "start": 2848,
+    "end": 2871,
+    "quote": "delivery of the Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 3440,
+    "end": 3446,
+    "quote": "prompt"
+   },
+   "anchor": {
+    "start": 3383,
+    "end": 3438,
+    "quote": "any claim or legal proceeding is filed by a third party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "6",
+   "role": "minimum cbd content",
+   "base": {
+    "start": 978,
+    "end": 985,
+    "quote": "Biomass"
+   },
+   "at": {
+    "start": 1012,
+    "end": 1028,
+    "quote": "six percent (6%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "3",
+   "role": "maximum thc content",
+   "base": {
+    "start": 1073,
+    "end": 1080,
+    "quote": "Biomass"
+   },
+   "at": {
+    "start": 1101,
+    "end": 1119,
+    "quote": "three percent (3%)"
+   },
+   "note": "Printed \"TCH\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 1536,
+    "end": 1551,
+    "quote": "$5.00 per pound"
+   },
+   "per": "pound",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "150000",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 1578,
+    "end": 1623,
+    "quote": "one hundred fifty thousand dollars ($150,000)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 867,
+    "end": 876,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 877,
+    "end": 889,
+    "quote": "sell Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 903,
+    "end": 912,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 913,
+    "end": 976,
+    "quote": "purchase 30,000 lbs. of hemp biomass (\"Biomass\") from Shi Farms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 986,
+    "end": 990,
+    "quote": "must"
+   },
+   "action": {
+    "start": 991,
+    "end": 1064,
+    "quote": "contain a minimum of six percent (6%) total Cannabidiol (CBD/and or CBDA)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Bearer taken from 1.F, where Shi Farms must deliver Biomass as described here.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1081,
+    "end": 1085,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1086,
+    "end": 1137,
+    "quote": "have less than three percent (3%) total TCH content"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1151,
+    "end": 1155,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1156,
+    "end": 1436,
+    "quote": "contain no contaminates that are above acceptable industry standards for processing Biomass including but not limited to: Mold and Mildew; Non- Hemp Plant Material; Soil; Insects; Rodent Droppings; Wet or Rotting Material; Heavy Metals; Residual Pesticides or Herbicides; Bacteria"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 1818,
+    "end": 1821,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1822,
+    "end": 1876,
+    "quote": "take their own samples (\"Product Samples\") for testing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2033,
+    "end": 2037,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2038,
+    "end": 2051,
+    "quote": "remit payment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2147,
+    "end": 2151,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2152,
+    "end": 2232,
+    "quote": "use its best efforts to quarantine product to ensure safe keeping of the Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2502,
+    "end": 2525,
+    "quote": "shall be responsible to"
+   },
+   "action": {
+    "start": 2526,
+    "end": 2579,
+    "quote": "ship the Product Samples to the designated laboratory"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2600,
+    "end": 2624,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 2625,
+    "end": 2733,
+    "quote": "delivery of the Biomass to the processor determined by Gridiron, in good form as described above \"A. Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 2798,
+    "end": 2801,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2802,
+    "end": 2826,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 2925,
+    "end": 2930,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2931,
+    "end": 3378,
+    "quote": "indemnify and hold Shi Farms harmless from any claims, losses, actions, damages, liabilities, taxes , obligations, fines, proceedings, deficiencies and out of pocket costs and expenses (including but not limited to attorneys' fees and disbursements) without limitation resulting from or arising out of any inaccuracy or breach of any representation or warranty; any non-performance or any obligation incurred by Gridiron and its affiliated parties"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Also binds the undefined \"affiliated parties\" of Gridiron.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3454,
+    "end": 3465,
+    "quote": "is required"
+   },
+   "action": {
+    "start": 3447,
+    "end": 3453,
+    "quote": "notice"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "No verb: \"prompt notice is required by the one to the other\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3558,
+    "end": 3562,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3563,
+    "end": 3805,
+    "quote": "be in writing and delivered by email or personal delivery on the date sent; or if my facsimile on the date sent; or if by certified US mail on the third business day following such mailing; or if by overnight courier, on the next business day"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4011,
+    "end": 4018,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 4019,
+    "end": 4049,
+    "quote": "be waived, amended or assigned"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4320,
+    "end": 4325,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4326,
+    "end": 4367,
+    "quote": "be litigated in a state court in Colorado"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4749,
+    "end": 4754,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4755,
+    "end": 4809,
+    "quote": "return all copies of any such information to the other"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4749,
+    "end": 4754,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4814,
+    "end": 4916,
+    "quote": "take every reasonable measure to preclude its representatives from sharing or keeping such information"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 5017,
+    "end": 5029,
+    "quote": "available to"
+   },
+   "action": {
+    "start": 4993,
+    "end": 5016,
+    "quote": "all rights and remedies"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The holder is the party whose information was disclosed.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.A"
+   ],
+   "at": {
+    "start": 2723,
+    "end": 2733,
+    "quote": "A. Product"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n12",
+   "at": {
+    "start": 3233,
+    "end": 3378,
+    "quote": "any inaccuracy or breach of any representation or warranty; any non-performance or any obligation incurred by Gridiron and its affiliated parties"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n17",
+   "norm": "n19",
+   "at": {
+    "start": 4918,
+    "end": 4934,
+    "quote": "Failure to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n19",
+   "at": {
+    "start": 4918,
+    "end": 4934,
+    "quote": "Failure to do so"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

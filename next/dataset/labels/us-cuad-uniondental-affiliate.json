@@ -1,0 +1,3175 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-uniondental-affiliate",
+ "language": "en",
+ "title": "UnionDentalHoldingsInc 20050204 8-KA EX-10 3345577 EX-10 Affiliate Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "affiliate",
+ "split": "dev",
+ "group": "cuad-uniondentalholdingsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "552913b336a816ccd16a4acfdef63791d383dc26b7483b856cc717bf6e7d9cd1",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "at": {
+    "start": 1150,
+    "end": 1395,
+    "quote": "1.  Definitions.  A  Confidential  Information@  shall  mean  any  and  all information  that a Party may reasonably  expect to remain  confidential and not shared with the general public at any time or that information that is protected by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Services",
+   "at": {
+    "start": 1402,
+    "end": 2264,
+    "quote": "2.  Services.  It is anticipated  that the Business  Affiliate will provide services both for clients of the Business Affiliate and UDC that involve the use and disclosure of Confidential Information (the \"Services\"). Except as otherwise specified  herein,  the  Parties  may  make  any  and all  uses of  Confidential Information  necessary to perform the  Services.  Additionally,  the Parties may disclose Confidential  Information for the purposes authorized by this Agreement only (a) to its employees,  subcontractors  and agents,  in accordance with this Agreement,  or (b) as directed by the other Party.  The Parties  expressly agree that any and all uses or disclosures of the Confidential  Information by a Party will be done in accordance  with the terms of this  Agreement and the provisions of all applicable federal and state laws and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 1888,
+    "end": 1978,
+    "quote": "(a) to its employees,  subcontractors  and agents,  in accordance with this Agreement,  or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 1979,
+    "end": 2264,
+    "quote": "(b) as directed by the other Party.  The Parties  expressly agree that any and all uses or disclosures of the Confidential  Information by a Party will be done in accordance  with the terms of this  Agreement and the provisions of all applicable federal and state laws and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Responsibilities of the Parties",
+   "at": {
+    "start": 2271,
+    "end": 5537,
+    "quote": "3.  Responsibilities  of  the  Parties.  With  regard  to  its  use  and/or disclosure  of  Confidential  Information,  each Party  hereby  agrees to do the following:\n\n          a. Use and/or disclose the Confidential  Information only as permitted      or required by this Agreement or as otherwise required by law;\n\n                                        1\n\n          b. Report to the other Party, in writing, any use and/or disclosure of      the  Confidential  Information  that is not  permitted  or required by this      Agreement of which a Party  becomes aware within five (5) days of a Party=s      discovery of such unauthorized use and/or disclosure;\n\n          c.  Use  appropriate  safeguards  to  maintain  the  security  of  the      Confidential  Information and to prevent unauthorized use and/or disclosure      of such Confidential Information;\n\n          d. Require all of its employees,  representatives,  subcontractors  or      agents that receive or use or have access to Confidential Information under      this Agreement to agree in writing to adhere to the same  restrictions  and      conditions on the use and/or  disclosure of Confidential  Information  that      apply  herein,   including   the   obligation  to  return  or  destroy  the      Confidential Information as provided under paragraph g of this Section 3.\n\n          e. Make available,  during normal business hours, at a Party=s offices      all records, books, agreements, policies and procedures relating to the use      and/or  disclosure  of  Confidential  Information  that is  subject to this      Agreement,  to the other  Party  within ten (10) days of a Party's  written      request,  for the purpose of  enabling a Party to verify the other  Party=s      compliance with the terms of this Agreement;\n\n          f. Within  fifteen  (15) days of  receiving a written  request  from a      Party,  provide to the other Party such  information  as is  requested by a      Party to permit the other  Party to  respond  to a request  by the  subject      individual for amendment and accounting  purposes of the disclosures of the      individual=s Confidential Information;\n\n          g.  Return to a Party or  destroy,  as  requested  by a Party,  within      fifteen (15) days of the  termination of this Agreement,  any  Confidential      Information  provided  to such  Party and in its  possession  and retain no      copies or back-up tapes;\n\n          h. Parties agrees to mitigate, to the extent practicable,  any harmful      effect  that is  known to a Party of a use or  disclosure  of  Confidential      Information by a Party in violation of the requirements of this Agreement;\n\n          i. To inform a Party of any  changes  in the form of notice of privacy      practices  that the other  Party  provides to  individuals  and provide the      Party a copy of the notice currently in use; and\n\n          j. To  inform  the Party of any  changes  in, or  withdrawal  of,  the      consent  or  authorization   provided  to  a  Party  by  individuals  whose      Confidential Information may be used and/or disclosed by a Party under this      Agreement.\n\n                                        2\n\nSource: UNION DENTAL HOLDINGS, INC., 8-K/A, 2/4/2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": {
+    "start": 2450,
+    "end": 2631,
+    "quote": "a. Use and/or disclose the Confidential  Information only as permitted      or required by this Agreement or as otherwise required by law;\n\n                                        1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": {
+    "start": 2643,
+    "end": 2934,
+    "quote": "b. Report to the other Party, in writing, any use and/or disclosure of      the  Confidential  Information  that is not  permitted  or required by this      Agreement of which a Party  becomes aware within five (5) days of a Party=s      discovery of such unauthorized use and/or disclosure;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": {
+    "start": 2946,
+    "end": 3136,
+    "quote": "c.  Use  appropriate  safeguards  to  maintain  the  security  of  the      Confidential  Information and to prevent unauthorized use and/or disclosure      of such Confidential Information;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": {
+    "start": 3148,
+    "end": 3621,
+    "quote": "d. Require all of its employees,  representatives,  subcontractors  or      agents that receive or use or have access to Confidential Information under      this Agreement to agree in writing to adhere to the same  restrictions  and      conditions on the use and/or  disclosure of Confidential  Information  that      apply  herein,   including   the   obligation  to  return  or  destroy  the      Confidential Information as provided under paragraph g of this Section 3."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3e",
+   "label": "3(e)",
+   "parent": "c3",
+   "at": {
+    "start": 3633,
+    "end": 4077,
+    "quote": "e. Make available,  during normal business hours, at a Party=s offices      all records, books, agreements, policies and procedures relating to the use      and/or  disclosure  of  Confidential  Information  that is  subject to this      Agreement,  to the other  Party  within ten (10) days of a Party's  written      request,  for the purpose of  enabling a Party to verify the other  Party=s      compliance with the terms of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3f",
+   "label": "3(f)",
+   "parent": "c3",
+   "at": {
+    "start": 4089,
+    "end": 4446,
+    "quote": "f. Within  fifteen  (15) days of  receiving a written  request  from a      Party,  provide to the other Party such  information  as is  requested by a      Party to permit the other  Party to  respond  to a request  by the  subject      individual for amendment and accounting  purposes of the disclosures of the      individual=s Confidential Information;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3g",
+   "label": "3(g)",
+   "parent": "c3",
+   "at": {
+    "start": 4458,
+    "end": 4720,
+    "quote": "g.  Return to a Party or  destroy,  as  requested  by a Party,  within      fifteen (15) days of the  termination of this Agreement,  any  Confidential      Information  provided  to such  Party and in its  possession  and retain no      copies or back-up tapes;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3h",
+   "label": "3(h)",
+   "parent": "c3",
+   "at": {
+    "start": 4732,
+    "end": 4963,
+    "quote": "h. Parties agrees to mitigate, to the extent practicable,  any harmful      effect  that is  known to a Party of a use or  disclosure  of  Confidential      Information by a Party in violation of the requirements of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": {
+    "start": 4975,
+    "end": 5180,
+    "quote": "i. To inform a Party of any  changes  in the form of notice of privacy      practices  that the other  Party  provides to  individuals  and provide the      Party a copy of the notice currently in use; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3j",
+   "label": "3(j)",
+   "parent": "c3",
+   "at": {
+    "start": 5192,
+    "end": 5537,
+    "quote": "j. To  inform  the Party of any  changes  in, or  withdrawal  of,  the      consent  or  authorization   provided  to  a  Party  by  individuals  whose      Confidential Information may be used and/or disclosed by a Party under this      Agreement.\n\n                                        2\n\nSource: UNION DENTAL HOLDINGS, INC., 8-K/A, 2/4/2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Mutual Representation and Warranty",
+   "at": {
+    "start": 5548,
+    "end": 5977,
+    "quote": "4. Mutual  Representation and Warranty.  Each Party represents and warrants to the  other  Party  that all of its  employees,  agents,  representatives  and members of its work force,  whose  services  may be used to fulfill  obligations under this  Agreement,  are or shall be  appropriately  informed of the terms of this  Agreement  and are  under  legal  obligation  to  comply  fully  with  all provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Term and Termination",
+   "at": {
+    "start": 5984,
+    "end": 7617,
+    "quote": "5. Term and Termination.\n\n          a. Term. This Agreement  shall become  effective on the Effective Date      and shall  continue in effect until  either  Party  informs the other Party      with thirty (30) day prior written notice of termination of this Agreement.\n\n          b. Termination.  UDC may immediately  terminate this Agreement without      notice  and any  related  agreement  if it  determines  that  the  Business      Affiliate  has breached a material  provision  of this  Agreement or if the      activities  contemplated under this Agreement will result in a violation of      any federal or state law or if such Services  would,  in the opinion of UDC      and its counsel. Alternatively, UDC may choose to: (i) provide the Business      Affiliate  with ten (10) days written notice of the existence of an alleged      material breach;  and (ii) afford the Business  Affiliate an opportunity to      cure said alleged material breach upon mutually agreeable terms. Failure to      cure in the manner set forth in this paragraph is grounds for the immediate      termination of the Agreement.\n\n          c. Effect of Termination.  Upon termination of this Agreement, for any      reason, each Party hereto shall return to the other Party, or destroy,  all      of such Party's  Confidential  Information  in the  possession of the other      Party.  This provision shall apply to Confidential  Information  that is in      the possession of  subcontractors or agents of each Party. Each Party shall      retain no copies of the Confidential  Information of the other Party except      as may be required by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "heading": "Term",
+   "parent": "c5",
+   "at": {
+    "start": 6020,
+    "end": 6252,
+    "quote": "a. Term. This Agreement  shall become  effective on the Effective Date      and shall  continue in effect until  either  Party  informs the other Party      with thirty (30) day prior written notice of termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "heading": "Termination",
+   "parent": "c5",
+   "at": {
+    "start": 6264,
+    "end": 7098,
+    "quote": "b. Termination.  UDC may immediately  terminate this Agreement without      notice  and any  related  agreement  if it  determines  that  the  Business      Affiliate  has breached a material  provision  of this  Agreement or if the      activities  contemplated under this Agreement will result in a violation of      any federal or state law or if such Services  would,  in the opinion of UDC      and its counsel. Alternatively, UDC may choose to: (i) provide the Business      Affiliate  with ten (10) days written notice of the existence of an alleged      material breach;  and (ii) afford the Business  Affiliate an opportunity to      cure said alleged material breach upon mutually agreeable terms. Failure to      cure in the manner set forth in this paragraph is grounds for the immediate      termination of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b1",
+   "label": "5(b)(i)",
+   "parent": "c5b",
+   "at": {
+    "start": 6715,
+    "end": 6847,
+    "quote": "(i) provide the Business      Affiliate  with ten (10) days written notice of the existence of an alleged      material breach;  and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b2",
+   "label": "5(b)(ii)",
+   "parent": "c5b",
+   "at": {
+    "start": 6848,
+    "end": 7098,
+    "quote": "(ii) afford the Business  Affiliate an opportunity to      cure said alleged material breach upon mutually agreeable terms. Failure to      cure in the manner set forth in this paragraph is grounds for the immediate      termination of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5c",
+   "label": "5(c)",
+   "heading": "Effect of Termination",
+   "parent": "c5",
+   "at": {
+    "start": 7110,
+    "end": 7617,
+    "quote": "c. Effect of Termination.  Upon termination of this Agreement, for any      reason, each Party hereto shall return to the other Party, or destroy,  all      of such Party's  Confidential  Information  in the  possession of the other      Party.  This provision shall apply to Confidential  Information  that is in      the possession of  subcontractors or agents of each Party. Each Party shall      retain no copies of the Confidential  Information of the other Party except      as may be required by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Indemnification",
+   "at": {
+    "start": 7624,
+    "end": 8395,
+    "quote": "6. Indemnification.  The Parties hereby covenant and agree to indemnify and hold harmless each other, it's agents and  representatives  from and against any and all losses, costs, expenses, liabilities, claims, demands, judgments and its settlements  of every  nature that are actually  incurred by a Party,  including without limitation reasonable attorney's fees for pre-trial,  trial,  appellate, judgment,  post-judgment,  execution, and alternative dispute resolution,  which arise out of any use or disclosure of Confidential  Information not specifically permitted by this  Agreement  or arise out of the services  rendered by Business Affiliate.  The provisions of this Paragraph 6 shall survive the  termination of this Agreement for whatever reasons whatsoever."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 8402,
+    "end": 12921,
+    "quote": "7. Miscellaneous.\n\n          a.  Survival.  The  respective  rights  and  obligations  of  Business      Affiliate  and UDC under the  provisions  of  Sections  3(g)  [Responsibilities of the Parties] and 3(h)  [Responsibilities of the Parties] and 6      shall survive the termination of this Agreement indefinitely.\n\n                                        3\n\n          b. Amendment. This Agreement may not be modified or amended, except in      writing as agreed to by each Party.\n\n          c. No Third Party  Beneficiaries.  Nothing  express or implied in this      Agreement is intended to confer, nor anything herein shall confer, upon any      person other than the Parties hereto any rights, remedies,  obligations, or      liabilities whatsoever.\n\n          d.  Notices.  All  notices or  communications  required  or  permitted      pursuant  to the terms of this  Agreement  will be in  writing  and will be      delivered in person or by means of certified or  registered  mail,  postage      prepaid, return receipt requested, to such Party at its last known address,      or such other person or address as such Party may specify by similar notice      to the other Party hereto or by telephone  facsimile  with a hard copy sent      by mail on the next  business  day.  All such  notices will be deemed given      upon delivery if delivered by hand, on the third business day after deposit      with the U.S. Postal  Service,  and on the first business day after sending      it by facsimile.\n\n          e. Relationship of the Parties. It is expressly  understood and agreed      that (i) in the performance of Services under this Agreement,  the Business      Affiliate shall at all times act as an independent  contractor with respect      to UDC and not as an employee or agent of UDC and (ii) nothing contained in      this Agreement  shall be construed to create a joint venture,  partnership,      association  or  other  affiliation,  or  like  relationship,  between  the      Parties,  it being  specifically  agreed that the relationship is and shall      remain  that  of  independent   Parties  to  a  contractual   relationship.      Accordingly,  UDC shall  neither have nor exercise any specific  control or      direction over the particular  methods by which Business Affiliate performs      services  required by this  Agreement.  In no event shall  either  Party be      liable  for the debts or  obligations  of the  other,  except as  otherwise      specifically provided in this Agreement. Neither Party shall have any claim      under this Agreement or otherwise against the other Party for vacation pay,      paid  sick  leave,   retirement   benefits,   social   security,   worker=s      compensation, health, disability,  professional malpractice or unemployment      insurance  benefits,  or other employee  benefits of any kind. Based on the      foregoing, (i) Business Affiliate will not be treated as an employee of UDC      for Federal tax  purposes;  (ii) UNION DENTAL  CORP.,  will not withhold on      behalf  of  Business  Affiliate  any  sums  for  income  tax,  unemployment      insurance,  social security or any other withholding pursuant to any law or      requirement of any  government  body, or make available any of the benefits      afforded to employees of UDC (iii) all of such  payments,  withholdings  or      benefits due any governmental agency, if any, are Business Affiliate=s sole      responsibility;  and  (iv)  Business  Affiliate  will  indemnify  and  hold      harmless UDC from any and all loss or liability arising from his failure to      make  such  payments,  withholds  and  benefits,  if any.  In the event the      Internal Revenue Service or any other  governmental  agency should question      or challenge the Business  Affiliate=s  independent  contractor status, the      Parties  hereby agree that both  Business  Affiliate and UDC shall have the      right to participate in any discussions or negotiations\n\nSource: UNION DENTAL HOLDINGS, INC., 8-K/A, 2/4/2005\n\n\n\n\n\n                                        4\n\n     occurring with such agency or agencies,  regardless of with whom or by whom      such discussions or negotiations are initiated.\n\n          f. Business  Affiliate  acknowledges  that the Business  Affiliate has      read,  understood  and accepted the terms and  conditions in UDC's Business      Affiliate manual, the terms and conditions of which are hereby incorporated      into this agreement by reference."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "heading": "Survival",
+   "parent": "c7",
+   "at": {
+    "start": 8431,
+    "end": 8762,
+    "quote": "a.  Survival.  The  respective  rights  and  obligations  of  Business      Affiliate  and UDC under the  provisions  of  Sections  3(g)  [Responsibilities of the Parties] and 3(h)  [Responsibilities of the Parties] and 6      shall survive the termination of this Agreement indefinitely.\n\n                                        3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "heading": "Amendment",
+   "parent": "c7",
+   "at": {
+    "start": 8774,
+    "end": 8885,
+    "quote": "b. Amendment. This Agreement may not be modified or amended, except in      writing as agreed to by each Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "heading": "No Third Party Beneficiaries",
+   "parent": "c7",
+   "at": {
+    "start": 8897,
+    "end": 9158,
+    "quote": "c. No Third Party  Beneficiaries.  Nothing  express or implied in this      Agreement is intended to confer, nor anything herein shall confer, upon any      person other than the Parties hereto any rights, remedies,  obligations, or      liabilities whatsoever."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7d",
+   "label": "7(d)",
+   "heading": "Notices",
+   "parent": "c7",
+   "at": {
+    "start": 9170,
+    "end": 9910,
+    "quote": "d.  Notices.  All  notices or  communications  required  or  permitted      pursuant  to the terms of this  Agreement  will be in  writing  and will be      delivered in person or by means of certified or  registered  mail,  postage      prepaid, return receipt requested, to such Party at its last known address,      or such other person or address as such Party may specify by similar notice      to the other Party hereto or by telephone  facsimile  with a hard copy sent      by mail on the next  business  day.  All such  notices will be deemed given      upon delivery if delivered by hand, on the third business day after deposit      with the U.S. Postal  Service,  and on the first business day after sending      it by facsimile."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e",
+   "label": "7(e)",
+   "heading": "Relationship of the Parties",
+   "parent": "c7",
+   "at": {
+    "start": 9922,
+    "end": 12638,
+    "quote": "e. Relationship of the Parties. It is expressly  understood and agreed      that (i) in the performance of Services under this Agreement,  the Business      Affiliate shall at all times act as an independent  contractor with respect      to UDC and not as an employee or agent of UDC and (ii) nothing contained in      this Agreement  shall be construed to create a joint venture,  partnership,      association  or  other  affiliation,  or  like  relationship,  between  the      Parties,  it being  specifically  agreed that the relationship is and shall      remain  that  of  independent   Parties  to  a  contractual   relationship.      Accordingly,  UDC shall  neither have nor exercise any specific  control or      direction over the particular  methods by which Business Affiliate performs      services  required by this  Agreement.  In no event shall  either  Party be      liable  for the debts or  obligations  of the  other,  except as  otherwise      specifically provided in this Agreement. Neither Party shall have any claim      under this Agreement or otherwise against the other Party for vacation pay,      paid  sick  leave,   retirement   benefits,   social   security,   worker=s      compensation, health, disability,  professional malpractice or unemployment      insurance  benefits,  or other employee  benefits of any kind. Based on the      foregoing, (i) Business Affiliate will not be treated as an employee of UDC      for Federal tax  purposes;  (ii) UNION DENTAL  CORP.,  will not withhold on      behalf  of  Business  Affiliate  any  sums  for  income  tax,  unemployment      insurance,  social security or any other withholding pursuant to any law or      requirement of any  government  body, or make available any of the benefits      afforded to employees of UDC (iii) all of such  payments,  withholdings  or      benefits due any governmental agency, if any, are Business Affiliate=s sole      responsibility;  and  (iv)  Business  Affiliate  will  indemnify  and  hold      harmless UDC from any and all loss or liability arising from his failure to      make  such  payments,  withholds  and  benefits,  if any.  In the event the      Internal Revenue Service or any other  governmental  agency should question      or challenge the Business  Affiliate=s  independent  contractor status, the      Parties  hereby agree that both  Business  Affiliate and UDC shall have the      right to participate in any discussions or negotiations\n\nSource: UNION DENTAL HOLDINGS, INC., 8-K/A, 2/4/2005\n\n\n\n\n\n                                        4\n\n     occurring with such agency or agencies,  regardless of with whom or by whom      such discussions or negotiations are initiated."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e1",
+   "label": "7(e)(i)",
+   "parent": "c7e",
+   "at": {
+    "start": 10003,
+    "end": 10209,
+    "quote": "(i) in the performance of Services under this Agreement,  the Business      Affiliate shall at all times act as an independent  contractor with respect      to UDC and not as an employee or agent of UDC and"
+   },
+   "note": "7(e) prints two separate (i) series, so labels repeat.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e2",
+   "label": "7(e)(ii)",
+   "parent": "c7e",
+   "at": {
+    "start": 10210,
+    "end": 11304,
+    "quote": "(ii) nothing contained in      this Agreement  shall be construed to create a joint venture,  partnership,      association  or  other  affiliation,  or  like  relationship,  between  the      Parties,  it being  specifically  agreed that the relationship is and shall      remain  that  of  independent   Parties  to  a  contractual   relationship.      Accordingly,  UDC shall  neither have nor exercise any specific  control or      direction over the particular  methods by which Business Affiliate performs      services  required by this  Agreement.  In no event shall  either  Party be      liable  for the debts or  obligations  of the  other,  except as  otherwise      specifically provided in this Agreement. Neither Party shall have any claim      under this Agreement or otherwise against the other Party for vacation pay,      paid  sick  leave,   retirement   benefits,   social   security,   worker=s      compensation, health, disability,  professional malpractice or unemployment      insurance  benefits,  or other employee  benefits of any kind. Based on the      foregoing,"
+   },
+   "note": "7(e) prints two separate (i) series, so labels repeat.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e3",
+   "label": "7(e)(i)",
+   "parent": "c7e",
+   "at": {
+    "start": 11305,
+    "end": 11401,
+    "quote": "(i) Business Affiliate will not be treated as an employee of UDC      for Federal tax  purposes;"
+   },
+   "note": "7(e) prints two separate (i) series, so labels repeat.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e4",
+   "label": "7(e)(ii)",
+   "parent": "c7e",
+   "at": {
+    "start": 11403,
+    "end": 11727,
+    "quote": "(ii) UNION DENTAL  CORP.,  will not withhold on      behalf  of  Business  Affiliate  any  sums  for  income  tax,  unemployment      insurance,  social security or any other withholding pursuant to any law or      requirement of any  government  body, or make available any of the benefits      afforded to employees of UDC"
+   },
+   "note": "7(e) prints two separate (i) series, so labels repeat.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e5",
+   "label": "7(e)(iii)",
+   "parent": "c7e",
+   "at": {
+    "start": 11728,
+    "end": 11881,
+    "quote": "(iii) all of such  payments,  withholdings  or      benefits due any governmental agency, if any, are Business Affiliate=s sole      responsibility;  and"
+   },
+   "note": "7(e) prints two separate (i) series, so labels repeat.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e6",
+   "label": "7(e)(iv)",
+   "parent": "c7e",
+   "at": {
+    "start": 11883,
+    "end": 12638,
+    "quote": "(iv)  Business  Affiliate  will  indemnify  and  hold      harmless UDC from any and all loss or liability arising from his failure to      make  such  payments,  withholds  and  benefits,  if any.  In the event the      Internal Revenue Service or any other  governmental  agency should question      or challenge the Business  Affiliate=s  independent  contractor status, the      Parties  hereby agree that both  Business  Affiliate and UDC shall have the      right to participate in any discussions or negotiations\n\nSource: UNION DENTAL HOLDINGS, INC., 8-K/A, 2/4/2005\n\n\n\n\n\n                                        4\n\n     occurring with such agency or agencies,  regardless of with whom or by whom      such discussions or negotiations are initiated."
+   },
+   "note": "7(e) prints two separate (i) series, so labels repeat.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7f",
+   "label": "7(f)",
+   "parent": "c7",
+   "at": {
+    "start": 12650,
+    "end": 12921,
+    "quote": "f. Business  Affiliate  acknowledges  that the Business  Affiliate has      read,  understood  and accepted the terms and  conditions in UDC's Business      Affiliate manual, the terms and conditions of which are hereby incorporated      into this agreement by reference."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Dr. George D. Green",
+   "kind": "person",
+   "role": "Business Affiliate",
+   "aliases": [
+    "Business Affiliate",
+    "George D. Green"
+   ],
+   "at": {
+    "start": 240,
+    "end": 259,
+    "quote": "Dr. George D. Green"
+   },
+   "note": "The alias also matches inside \"Business Affiliate Agreement\" and \"Business Affiliate manual\", and the name matches the signature given for UDC.",
+   "mentions": [
+    {
+     "start": 76,
+     "end": 95,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 240,
+     "end": 259,
+     "quote": "Dr. George D. Green"
+    },
+    {
+     "start": 266,
+     "end": 284,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 360,
+     "end": 378,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 533,
+     "end": 552,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 632,
+     "end": 651,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 1445,
+     "end": 1464,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 1511,
+     "end": 1529,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 6407,
+     "end": 6430,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 6731,
+     "end": 6754,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 6864,
+     "end": 6883,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 8258,
+     "end": 8276,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 8493,
+     "end": 8516,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 10065,
+     "end": 10088,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 10694,
+     "end": 10712,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 11309,
+     "end": 11327,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 11468,
+     "end": 11487,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 11830,
+     "end": 11848,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 11889,
+     "end": 11908,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12202,
+     "end": 12221,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12299,
+     "end": 12318,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12653,
+     "end": 12672,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12697,
+     "end": 12716,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12793,
+     "end": 12816,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 13090,
+     "end": 13108,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 13218,
+     "end": 13233,
+     "quote": "George D. Green"
+    },
+    {
+     "start": 13339,
+     "end": 13354,
+     "quote": "George D. Green"
+    },
+    {
+     "start": 13623,
+     "end": 13638,
+     "quote": "George D. Green"
+    },
+    {
+     "start": 13744,
+     "end": 13759,
+     "quote": "George D. Green"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "UNION DENTAL CORP.",
+   "kind": "company",
+   "role": "UDC",
+   "aliases": [
+    "UDC"
+   ],
+   "at": {
+    "start": 291,
+    "end": 309,
+    "quote": "UNION DENTAL CORP."
+   },
+   "mentions": [
+    {
+     "start": 291,
+     "end": 309,
+     "quote": "UNION DENTAL CORP."
+    },
+    {
+     "start": 337,
+     "end": 340,
+     "quote": "UDC"
+    },
+    {
+     "start": 383,
+     "end": 386,
+     "quote": "UDC"
+    },
+    {
+     "start": 578,
+     "end": 581,
+     "quote": "UDC"
+    },
+    {
+     "start": 657,
+     "end": 660,
+     "quote": "UDC"
+    },
+    {
+     "start": 1534,
+     "end": 1537,
+     "quote": "UDC"
+    },
+    {
+     "start": 6281,
+     "end": 6284,
+     "quote": "UDC"
+    },
+    {
+     "start": 6655,
+     "end": 6658,
+     "quote": "UDC"
+    },
+    {
+     "start": 6696,
+     "end": 6699,
+     "quote": "UDC"
+    },
+    {
+     "start": 8522,
+     "end": 8525,
+     "quote": "UDC"
+    },
+    {
+     "start": 10163,
+     "end": 10166,
+     "quote": "UDC"
+    },
+    {
+     "start": 10202,
+     "end": 10205,
+     "quote": "UDC"
+    },
+    {
+     "start": 10579,
+     "end": 10582,
+     "quote": "UDC"
+    },
+    {
+     "start": 11366,
+     "end": 11369,
+     "quote": "UDC"
+    },
+    {
+     "start": 11408,
+     "end": 11427,
+     "quote": "UNION DENTAL  CORP."
+    },
+    {
+     "start": 11724,
+     "end": 11727,
+     "quote": "UDC"
+    },
+    {
+     "start": 11951,
+     "end": 11954,
+     "quote": "UDC"
+    },
+    {
+     "start": 12323,
+     "end": 12326,
+     "quote": "UDC"
+    },
+    {
+     "start": 12787,
+     "end": 12790,
+     "quote": "UDC"
+    },
+    {
+     "start": 13562,
+     "end": 13580,
+     "quote": "UNION DENTAL CORP."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 111,
+    "end": 120,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 76,
+    "end": 106,
+    "quote": "Business  Affiliate  Agreement"
+   },
+   "uses": [
+    {
+     "start": 97,
+     "end": 106,
+     "quote": "Agreement"
+    },
+    {
+     "start": 111,
+     "end": 120,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1873,
+     "end": 1882,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1964,
+     "end": 1973,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2178,
+     "end": 2187,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2546,
+     "end": 2555,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2800,
+     "end": 2809,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3310,
+     "end": 3319,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3871,
+     "end": 3880,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4067,
+     "end": 4076,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4580,
+     "end": 4589,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4953,
+     "end": 4962,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5430,
+     "end": 5439,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5798,
+     "end": 5807,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5873,
+     "end": 5882,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5967,
+     "end": 5976,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6034,
+     "end": 6043,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6242,
+     "end": 6251,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6317,
+     "end": 6326,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6477,
+     "end": 6486,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6538,
+     "end": 6547,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7088,
+     "end": 7097,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7162,
+     "end": 7171,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8205,
+     "end": 8214,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8353,
+     "end": 8362,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8696,
+     "end": 8705,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8793,
+     "end": 8802,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8973,
+     "end": 8982,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9278,
+     "end": 9287,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10049,
+     "end": 10058,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10246,
+     "end": 10255,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10755,
+     "end": 10764,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10919,
+     "end": 10928,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10981,
+     "end": 10990,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12988,
+     "end": 12997,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 190,
+    "end": 205,
+    "quote": "Effective  Date"
+   },
+   "meaning": {
+    "start": 168,
+    "end": 185,
+    "quote": "October 15,  2004"
+   },
+   "uses": [
+    {
+     "start": 190,
+     "end": 205,
+     "quote": "Effective  Date"
+    },
+    {
+     "start": 6076,
+     "end": 6090,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 266,
+    "end": 284,
+    "quote": "Business Affiliate"
+   },
+   "meaning": {
+    "start": 240,
+    "end": 259,
+    "quote": "Dr. George D. Green"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 76,
+     "end": 95,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 266,
+     "end": 284,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 360,
+     "end": 378,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 533,
+     "end": 552,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 632,
+     "end": 651,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 1445,
+     "end": 1464,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 1511,
+     "end": 1529,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 6407,
+     "end": 6430,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 6731,
+     "end": 6754,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 6864,
+     "end": 6883,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 8258,
+     "end": 8276,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 8493,
+     "end": 8516,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 10065,
+     "end": 10088,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 10694,
+     "end": 10712,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 11309,
+     "end": 11327,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 11468,
+     "end": 11487,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 11830,
+     "end": 11848,
+     "quote": "Business Affiliate"
+    },
+    {
+     "start": 11889,
+     "end": 11908,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12202,
+     "end": 12221,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12299,
+     "end": 12318,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12653,
+     "end": 12672,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12697,
+     "end": 12716,
+     "quote": "Business  Affiliate"
+    },
+    {
+     "start": 12793,
+     "end": 12816,
+     "quote": "Business      Affiliate"
+    },
+    {
+     "start": 13090,
+     "end": 13108,
+     "quote": "Business Affiliate"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 337,
+    "end": 340,
+    "quote": "UDC"
+   },
+   "meaning": {
+    "start": 291,
+    "end": 309,
+    "quote": "UNION DENTAL CORP."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 337,
+     "end": 340,
+     "quote": "UDC"
+    },
+    {
+     "start": 383,
+     "end": 386,
+     "quote": "UDC"
+    },
+    {
+     "start": 578,
+     "end": 581,
+     "quote": "UDC"
+    },
+    {
+     "start": 657,
+     "end": 660,
+     "quote": "UDC"
+    },
+    {
+     "start": 1534,
+     "end": 1537,
+     "quote": "UDC"
+    },
+    {
+     "start": 6281,
+     "end": 6284,
+     "quote": "UDC"
+    },
+    {
+     "start": 6655,
+     "end": 6658,
+     "quote": "UDC"
+    },
+    {
+     "start": 6696,
+     "end": 6699,
+     "quote": "UDC"
+    },
+    {
+     "start": 8522,
+     "end": 8525,
+     "quote": "UDC"
+    },
+    {
+     "start": 10163,
+     "end": 10166,
+     "quote": "UDC"
+    },
+    {
+     "start": 10202,
+     "end": 10205,
+     "quote": "UDC"
+    },
+    {
+     "start": 10579,
+     "end": 10582,
+     "quote": "UDC"
+    },
+    {
+     "start": 11366,
+     "end": 11369,
+     "quote": "UDC"
+    },
+    {
+     "start": 11724,
+     "end": 11727,
+     "quote": "UDC"
+    },
+    {
+     "start": 11951,
+     "end": 11954,
+     "quote": "UDC"
+    },
+    {
+     "start": 12323,
+     "end": 12326,
+     "quote": "UDC"
+    },
+    {
+     "start": 12787,
+     "end": 12790,
+     "quote": "UDC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 427,
+    "end": 434,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 360,
+    "end": 386,
+    "quote": "Business Affiliate and UDC"
+   },
+   "uses": [
+    {
+     "start": 427,
+     "end": 434,
+     "quote": "Parties"
+    },
+    {
+     "start": 1064,
+     "end": 1071,
+     "quote": "Parties"
+    },
+    {
+     "start": 1665,
+     "end": 1672,
+     "quote": "Parties"
+    },
+    {
+     "start": 1790,
+     "end": 1797,
+     "quote": "Parties"
+    },
+    {
+     "start": 2020,
+     "end": 2027,
+     "quote": "Parties"
+    },
+    {
+     "start": 2302,
+     "end": 2309,
+     "quote": "Parties"
+    },
+    {
+     "start": 4735,
+     "end": 4742,
+     "quote": "Parties"
+    },
+    {
+     "start": 7649,
+     "end": 7656,
+     "quote": "Parties"
+    },
+    {
+     "start": 8594,
+     "end": 8601,
+     "quote": "Parties"
+    },
+    {
+     "start": 8638,
+     "end": 8645,
+     "quote": "Parties"
+    },
+    {
+     "start": 9076,
+     "end": 9083,
+     "quote": "Parties"
+    },
+    {
+     "start": 9945,
+     "end": 9952,
+     "quote": "Parties"
+    },
+    {
+     "start": 10403,
+     "end": 10410,
+     "quote": "Parties"
+    },
+    {
+     "start": 10516,
+     "end": 10523,
+     "quote": "Parties"
+    },
+    {
+     "start": 12266,
+     "end": 12273,
+     "quote": "Parties"
+    },
+    {
+     "start": 12954,
+     "end": 12961,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 458,
+    "end": 463,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 360,
+    "end": 386,
+    "quote": "Business Affiliate and UDC"
+   },
+   "uses": [
+    {
+     "start": 458,
+     "end": 463,
+     "quote": "Party"
+    },
+    {
+     "start": 1246,
+     "end": 1251,
+     "quote": "Party"
+    },
+    {
+     "start": 2008,
+     "end": 2013,
+     "quote": "Party"
+    },
+    {
+     "start": 2120,
+     "end": 2125,
+     "quote": "Party"
+    },
+    {
+     "start": 2396,
+     "end": 2401,
+     "quote": "Party"
+    },
+    {
+     "start": 2666,
+     "end": 2671,
+     "quote": "Party"
+    },
+    {
+     "start": 2821,
+     "end": 2826,
+     "quote": "Party"
+    },
+    {
+     "start": 2868,
+     "end": 2873,
+     "quote": "Party"
+    },
+    {
+     "start": 3688,
+     "end": 3693,
+     "quote": "Party"
+    },
+    {
+     "start": 3897,
+     "end": 3902,
+     "quote": "Party"
+    },
+    {
+     "start": 3930,
+     "end": 3935,
+     "quote": "Party"
+    },
+    {
+     "start": 3993,
+     "end": 3998,
+     "quote": "Party"
+    },
+    {
+     "start": 4020,
+     "end": 4025,
+     "quote": "Party"
+    },
+    {
+     "start": 4165,
+     "end": 4170,
+     "quote": "Party"
+    },
+    {
+     "start": 4194,
+     "end": 4199,
+     "quote": "Party"
+    },
+    {
+     "start": 4246,
+     "end": 4251,
+     "quote": "Party"
+    },
+    {
+     "start": 4273,
+     "end": 4278,
+     "quote": "Party"
+    },
+    {
+     "start": 4474,
+     "end": 4479,
+     "quote": "Party"
+    },
+    {
+     "start": 4514,
+     "end": 4519,
+     "quote": "Party"
+    },
+    {
+     "start": 4647,
+     "end": 4652,
+     "quote": "Party"
+    },
+    {
+     "start": 4836,
+     "end": 4841,
+     "quote": "Party"
+    },
+    {
+     "start": 4906,
+     "end": 4911,
+     "quote": "Party"
+    },
+    {
+     "start": 4990,
+     "end": 4995,
+     "quote": "Party"
+    },
+    {
+     "start": 5078,
+     "end": 5083,
+     "quote": "Party"
+    },
+    {
+     "start": 5132,
+     "end": 5137,
+     "quote": "Party"
+    },
+    {
+     "start": 5211,
+     "end": 5216,
+     "quote": "Party"
+    },
+    {
+     "start": 5314,
+     "end": 5319,
+     "quote": "Party"
+    },
+    {
+     "start": 5408,
+     "end": 5413,
+     "quote": "Party"
+    },
+    {
+     "start": 5594,
+     "end": 5599,
+     "quote": "Party"
+    },
+    {
+     "start": 5639,
+     "end": 5644,
+     "quote": "Party"
+    },
+    {
+     "start": 6141,
+     "end": 6146,
+     "quote": "Party"
+    },
+    {
+     "start": 6166,
+     "end": 6171,
+     "quote": "Party"
+    },
+    {
+     "start": 7199,
+     "end": 7204,
+     "quote": "Party"
+    },
+    {
+     "start": 7238,
+     "end": 7243,
+     "quote": "Party"
+    },
+    {
+     "start": 7275,
+     "end": 7280,
+     "quote": "Party"
+    },
+    {
+     "start": 7348,
+     "end": 7353,
+     "quote": "Party"
+    },
+    {
+     "start": 7481,
+     "end": 7486,
+     "quote": "Party"
+    },
+    {
+     "start": 7493,
+     "end": 7498,
+     "quote": "Party"
+    },
+    {
+     "start": 7573,
+     "end": 7578,
+     "quote": "Party"
+    },
+    {
+     "start": 7925,
+     "end": 7930,
+     "quote": "Party"
+    },
+    {
+     "start": 8879,
+     "end": 8884,
+     "quote": "Party"
+    },
+    {
+     "start": 8909,
+     "end": 8914,
+     "quote": "Party"
+    },
+    {
+     "start": 9451,
+     "end": 9456,
+     "quote": "Party"
+    },
+    {
+     "start": 9529,
+     "end": 9534,
+     "quote": "Party"
+    },
+    {
+     "start": 9583,
+     "end": 9588,
+     "quote": "Party"
+    },
+    {
+     "start": 10794,
+     "end": 10799,
+     "quote": "Party"
+    },
+    {
+     "start": 10938,
+     "end": 10943,
+     "quote": "Party"
+    },
+    {
+     "start": 11022,
+     "end": 11027,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1171,
+    "end": 1196,
+    "quote": "Confidential  Information"
+   },
+   "meaning": {
+    "start": 1212,
+    "end": 1394,
+    "quote": "any  and  all information  that a Party may reasonably  expect to remain  confidential and not shared with the general public at any time or that information that is protected by law"
+   },
+   "uses": [
+    {
+     "start": 1171,
+     "end": 1196,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 1577,
+     "end": 1601,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 1708,
+     "end": 1732,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 1811,
+     "end": 1836,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 2089,
+     "end": 2114,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 2363,
+     "end": 2388,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 2477,
+     "end": 2502,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 2724,
+     "end": 2749,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 3022,
+     "end": 3047,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 3111,
+     "end": 3135,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3269,
+     "end": 3293,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3430,
+     "end": 3455,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 3548,
+     "end": 3572,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3814,
+     "end": 3839,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 4421,
+     "end": 4445,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 4597,
+     "end": 4626,
+     "quote": "Confidential      Information"
+    },
+    {
+     "start": 4871,
+     "end": 4900,
+     "quote": "Confidential      Information"
+    },
+    {
+     "start": 5349,
+     "end": 5373,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 7284,
+     "end": 7309,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 7386,
+     "end": 7411,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 7534,
+     "end": 7559,
+     "quote": "Confidential  Information"
+    },
+    {
+     "start": 8143,
+     "end": 8168,
+     "quote": "Confidential  Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1608,
+    "end": 1616,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 1478,
+    "end": 1601,
+    "quote": "services both for clients of the Business Affiliate and UDC that involve the use and disclosure of Confidential Information"
+   },
+   "uses": [
+    {
+     "start": 1406,
+     "end": 1414,
+     "quote": "Services"
+    },
+    {
+     "start": 1608,
+     "end": 1616,
+     "quote": "Services"
+    },
+    {
+     "start": 1760,
+     "end": 1768,
+     "quote": "Services"
+    },
+    {
+     "start": 6619,
+     "end": 6627,
+     "quote": "Services"
+    },
+    {
+     "start": 10029,
+     "end": 10037,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 1620,
+    "end": 1657,
+    "quote": "Except as otherwise specified  herein"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4494,
+    "end": 4519,
+    "quote": "as  requested  by a Party"
+   },
+   "note": "May only settle the choice between returning and destroying, not whether the duty arises.",
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 6377,
+    "end": 6486,
+    "quote": "if it  determines  that  the  Business      Affiliate  has breached a material  provision  of this  Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6490,
+    "end": 6607,
+    "quote": "if the      activities  contemplated under this Agreement will result in a violation of      any federal or state law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6611,
+    "end": 6679,
+    "quote": "if such Services  would,  in the opinion of UDC      and its counsel"
+   },
+   "note": "The sentence is unfinished in the source",
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6972,
+    "end": 7034,
+    "quote": "Failure to      cure in the manner set forth in this paragraph"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7137,
+    "end": 7192,
+    "quote": "Upon termination of this Agreement, for any      reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 7579,
+    "end": 7616,
+    "quote": "except      as may be required by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 8835,
+    "end": 8884,
+    "quote": "except in      writing as agreed to by each Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 10863,
+    "end": 10928,
+    "quote": "except as  otherwise      specifically provided in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12082,
+    "end": 12255,
+    "quote": "In the event the      Internal Revenue Service or any other  governmental  agency should question      or challenge the Business  Affiliate=s  independent  contractor status"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2005-01-28",
+   "role": "agreement",
+   "at": {
+    "start": 131,
+    "end": 149,
+    "quote": "January  28,  2005"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2004-10-15",
+   "role": "effective",
+   "at": {
+    "start": 168,
+    "end": 185,
+    "quote": "October 15,  2004"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2849,
+    "end": 2862,
+    "quote": "five (5) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3911,
+    "end": 3924,
+    "quote": "ten (10) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4100,
+    "end": 4118,
+    "quote": "fifteen  (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4534,
+    "end": 4551,
+    "quote": "fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2005-02-04",
+   "role": "other",
+   "at": {
+    "start": 5529,
+    "end": 5537,
+    "quote": "2/4/2005"
+   },
+   "note": "Filing date in the page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6182,
+    "end": 6197,
+    "quote": "thirty (30) day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6761,
+    "end": 6774,
+    "quote": "ten (10) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 9666,
+    "end": 9685,
+    "quote": "next  business  day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 9775,
+    "end": 9793,
+    "quote": "third business day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 9856,
+    "end": 9874,
+    "quote": "first business day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2005-02-04",
+   "role": "other",
+   "at": {
+    "start": 12448,
+    "end": 12456,
+    "quote": "2/4/2005"
+   },
+   "note": "Filing date in the page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2005-02-04",
+   "role": "other",
+   "at": {
+    "start": 14075,
+    "end": 14083,
+    "quote": "2/4/2005"
+   },
+   "note": "Filing date in the page footer",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 2866,
+    "end": 2933,
+    "quote": "a Party=s      discovery of such unauthorized use and/or disclosure"
+   },
+   "at": {
+    "start": 2842,
+    "end": 2933,
+    "quote": "within five (5) days of a Party=s      discovery of such unauthorized use and/or disclosure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 3653,
+    "end": 3681,
+    "quote": "during normal business hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 3928,
+    "end": 3959,
+    "quote": "a Party's  written      request"
+   },
+   "at": {
+    "start": 3904,
+    "end": 3959,
+    "quote": "within ten (10) days of a Party's  written      request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4123,
+    "end": 4170,
+    "quote": "receiving a written  request  from a      Party"
+   },
+   "at": {
+    "start": 4092,
+    "end": 4170,
+    "quote": "Within  fifteen  (15) days of  receiving a written  request  from a      Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 4560,
+    "end": 4589,
+    "quote": "termination of this Agreement"
+   },
+   "at": {
+    "start": 4522,
+    "end": 4589,
+    "quote": "within      fifteen (15) days of the  termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 6182,
+    "end": 6218,
+    "quote": "thirty (30) day prior written notice"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 6289,
+    "end": 6300,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 6761,
+    "end": 6789,
+    "quote": "ten (10) days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 7054,
+    "end": 7063,
+    "quote": "immediate"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 9659,
+    "end": 9685,
+    "quote": "on the next  business  day"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 1674,
+    "end": 1677,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1679,
+    "end": 1768,
+    "quote": "make  any  and all  uses of  Confidential Information  necessary to perform the  Services"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 1798,
+    "end": 1801,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1802,
+    "end": 2013,
+    "quote": "disclose Confidential  Information for the purposes authorized by this Agreement only (a) to its employees,  subcontractors  and agents,  in accordance with this Agreement,  or (b) as directed by the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2126,
+    "end": 2130,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2131,
+    "end": 2263,
+    "quote": "be done in accordance  with the terms of this  Agreement and the provisions of all applicable federal and state laws and regulations"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2453,
+    "end": 2587,
+    "quote": "Use and/or disclose the Confidential  Information only as permitted      or required by this Agreement or as otherwise required by law"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2646,
+    "end": 2841,
+    "quote": "Report to the other Party, in writing, any use and/or disclosure of      the  Confidential  Information  that is not  permitted  or required by this      Agreement of which a Party  becomes aware"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2950,
+    "end": 3135,
+    "quote": "Use  appropriate  safeguards  to  maintain  the  security  of  the      Confidential  Information and to prevent unauthorized use and/or disclosure      of such Confidential Information"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3151,
+    "end": 3620,
+    "quote": "Require all of its employees,  representatives,  subcontractors  or      agents that receive or use or have access to Confidential Information under      this Agreement to agree in writing to adhere to the same  restrictions  and      conditions on the use and/or  disclosure of Confidential  Information  that      apply  herein,   including   the   obligation  to  return  or  destroy  the      Confidential Information as provided under paragraph g of this Section 3"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3636,
+    "end": 4076,
+    "quote": "Make available,  during normal business hours, at a Party=s offices      all records, books, agreements, policies and procedures relating to the use      and/or  disclosure  of  Confidential  Information  that is  subject to this      Agreement,  to the other  Party  within ten (10) days of a Party's  written      request,  for the purpose of  enabling a Party to verify the other  Party=s      compliance with the terms of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4173,
+    "end": 4445,
+    "quote": "provide to the other Party such  information  as is  requested by a      Party to permit the other  Party to  respond  to a request  by the  subject      individual for amendment and accounting  purposes of the disclosures of the      individual=s Confidential Information"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4462,
+    "end": 4675,
+    "quote": "Return to a Party or  destroy,  as  requested  by a Party,  within      fifteen (15) days of the  termination of this Agreement,  any  Confidential      Information  provided  to such  Party and in its  possession"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4681,
+    "end": 4719,
+    "quote": "retain no      copies or back-up tapes"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in the action: 'agrees to ... retain no copies'",
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4743,
+    "end": 4752,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4753,
+    "end": 4962,
+    "quote": "mitigate, to the extent practicable,  any harmful      effect  that is  known to a Party of a use or  disclosure  of  Confidential      Information by a Party in violation of the requirements of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4981,
+    "end": 5109,
+    "quote": "inform a Party of any  changes  in the form of notice of privacy      practices  that the other  Party  provides to  individuals"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5115,
+    "end": 5175,
+    "quote": "provide the      Party a copy of the notice currently in use"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5199,
+    "end": 5439,
+    "quote": "inform  the Party of any  changes  in, or  withdrawal  of,  the      consent  or  authorization   provided  to  a  Party  by  individuals  whose      Confidential Information may be used and/or disclosed by a Party under this      Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5817,
+    "end": 5822,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5823,
+    "end": 5882,
+    "quote": "be  appropriately  informed of the terms of this  Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Mostly a warranty of fact, but 'or shall be' promises future conduct",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "action": {
+    "start": 6148,
+    "end": 6251,
+    "quote": "informs the other Party      with thirty (30) day prior written notice of termination of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "A right to end the contract on notice, stated through the term, with no 'may'",
+   "found_by": "a"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 6285,
+    "end": 6288,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6302,
+    "end": 6375,
+    "quote": "terminate this Agreement without      notice  and any  related  agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 6700,
+    "end": 6713,
+    "quote": "may choose to"
+   },
+   "action": {
+    "start": 6719,
+    "end": 6841,
+    "quote": "provide the Business      Affiliate  with ten (10) days written notice of the existence of an alleged      material breach"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 6700,
+    "end": 6713,
+    "quote": "may choose to"
+   },
+   "action": {
+    "start": 6853,
+    "end": 6970,
+    "quote": "afford the Business  Affiliate an opportunity to      cure said alleged material breach upon mutually agreeable terms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 7035,
+    "end": 7049,
+    "quote": "is grounds for"
+   },
+   "action": {
+    "start": 7054,
+    "end": 7097,
+    "quote": "immediate      termination of the Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "The holder is not named here; UDC runs the cure process",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7212,
+    "end": 7217,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7218,
+    "end": 7353,
+    "quote": "return to the other Party, or destroy,  all      of such Party's  Confidential  Information  in the  possession of the other      Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7499,
+    "end": 7504,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7510,
+    "end": 7578,
+    "quote": "retain no copies of the Confidential  Information of the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7677,
+    "end": 7685,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 7686,
+    "end": 8276,
+    "quote": "indemnify and hold harmless each other, it's agents and  representatives  from and against any and all losses, costs, expenses, liabilities, claims, demands, judgments and its settlements  of every  nature that are actually  incurred by a Party,  including without limitation reasonable attorney's fees for pre-trial,  trial,  appellate, judgment,  post-judgment,  execution, and alternative dispute resolution,  which arise out of any use or disclosure of Confidential  Information not specifically permitted by this  Agreement  or arise out of the services  rendered by Business Affiliate"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Each Party indemnifies the other, even for loss from services only Business Affiliate renders.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8803,
+    "end": 8810,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 8811,
+    "end": 8833,
+    "quote": "be modified or amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 9289,
+    "end": 9293,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9294,
+    "end": 9685,
+    "quote": "be in  writing  and will be      delivered in person or by means of certified or  registered  mail,  postage      prepaid, return receipt requested, to such Party at its last known address,      or such other person or address as such Party may specify by similar notice      to the other Party hereto or by telephone  facsimile  with a hard copy sent      by mail on the next  business  day"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The deadline is only for the hard copy after a fax",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 9535,
+    "end": 9538,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9539,
+    "end": 9588,
+    "quote": "specify by similar notice      to the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 10089,
+    "end": 10094,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10108,
+    "end": 10205,
+    "quote": "act as an independent  contractor with respect      to UDC and not as an employee or agent of UDC"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10583,
+    "end": 10597,
+    "quote": "shall  neither"
+   },
+   "action": {
+    "start": 10598,
+    "end": 10764,
+    "quote": "have nor exercise any specific  control or      direction over the particular  methods by which Business Affiliate performs      services  required by this  Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": {
+    "start": 10767,
+    "end": 10784,
+    "quote": "In no event shall"
+   },
+   "action": {
+    "start": 10800,
+    "end": 10860,
+    "quote": "be      liable  for the debts or  obligations  of the  other"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10930,
+    "end": 10949,
+    "quote": "Neither Party shall"
+   },
+   "action": {
+    "start": 10950,
+    "end": 11274,
+    "quote": "have any claim      under this Agreement or otherwise against the other Party for vacation pay,      paid  sick  leave,   retirement   benefits,   social   security,   worker=s      compensation, health, disability,  professional malpractice or unemployment      insurance  benefits,  or other employee  benefits of any kind"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Could be read as an exemption for the other Party; follows the \"neither Party shall\" rule.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11328,
+    "end": 11336,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11337,
+    "end": 11400,
+    "quote": "be treated as an employee of UDC      for Federal tax  purposes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive; UDC is the one who would treat him as an employee",
+   "found_by": "a"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11430,
+    "end": 11438,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11439,
+    "end": 11654,
+    "quote": "withhold on      behalf  of  Business  Affiliate  any  sums  for  income  tax,  unemployment      insurance,  social security or any other withholding pursuant to any law or      requirement of any  government  body"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11430,
+    "end": 11438,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11659,
+    "end": 11727,
+    "quote": "make available any of the benefits      afforded to employees of UDC"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 11826,
+    "end": 11875,
+    "quote": "are Business Affiliate=s sole      responsibility"
+   },
+   "action": {
+    "start": 11734,
+    "end": 11816,
+    "quote": "all of such  payments,  withholdings  or      benefits due any governmental agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 11910,
+    "end": 11914,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11916,
+    "end": 12070,
+    "quote": "indemnify  and  hold      harmless UDC from any and all loss or liability arising from his failure to      make  such  payments,  withholds  and  benefits"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 12327,
+    "end": 12355,
+    "quote": "shall have the      right to"
+   },
+   "action": {
+    "start": 12356,
+    "end": 12637,
+    "quote": "participate in any discussions or negotiations\n\nSource: UNION DENTAL HOLDINGS, INC., 8-K/A, 2/4/2005\n\n\n\n\n\n                                        4\n\n     occurring with such agency or agencies,  regardless of with whom or by whom      such discussions or negotiations are initiated"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "A page footer falls inside the action",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3g"
+   ],
+   "at": {
+    "start": 3591,
+    "end": 3620,
+    "quote": "paragraph g of this Section 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c5b"
+   ],
+   "at": {
+    "start": 7020,
+    "end": 7034,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5c"
+   ],
+   "at": {
+    "start": 7356,
+    "end": 7370,
+    "quote": "This provision"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 8302,
+    "end": 8313,
+    "quote": "Paragraph 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3g",
+    "c3h",
+    "c6"
+   ],
+   "at": {
+    "start": 8553,
+    "end": 8652,
+    "quote": "Sections  3(g)  [Responsibilities of the Parties] and 3(h)  [Responsibilities of the Parties] and 6"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n5",
+   "at": {
+    "start": 2685,
+    "end": 2809,
+    "quote": "any use and/or disclosure of      the  Confidential  Information  that is not  permitted  or required by this      Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n12",
+   "at": {
+    "start": 4845,
+    "end": 4962,
+    "quote": "a use or  disclosure  of  Confidential      Information by a Party in violation of the requirements of this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": {
+    "start": 6402,
+    "end": 6486,
+    "quote": "the  Business      Affiliate  has breached a material  provision  of this  Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n21",
+   "at": {
+    "start": 6972,
+    "end": 7034,
+    "quote": "Failure to      cure in the manner set forth in this paragraph"
+   },
+   "note": "The failure is an uncured material breach",
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n24",
+   "at": {
+    "start": 8118,
+    "end": 8214,
+    "quote": "any use or disclosure of Confidential  Information not specifically permitted by this  Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n36",
+   "at": {
+    "start": 12003,
+    "end": 12070,
+    "quote": "his failure to      make  such  payments,  withholds  and  benefits"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

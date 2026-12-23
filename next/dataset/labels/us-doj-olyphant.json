@@ -1,0 +1,1859 @@
+{
+ "format": "1.0",
+ "id": "us-doj-olyphant",
+ "language": "en",
+ "title": "Settlement agreement with the Borough of Olyphant, Pennsylvania",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-olyphant",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/olyphant.htm",
+ "url": "https://archive.ada.gov/olyphant.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "ddb9a28f8f4dedac7add6fbeb5ad50b9d2538b37646645c8986a2a4a66d8c8a7",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cA",
+   "label": "Background",
+   "heading": "Background",
+   "at": {
+    "start": 155,
+    "end": 1561,
+    "quote": "Background\n\n1. This matter was initiated by a complaint filed under title II of the Americans with Disabilities Act of 1990 (ADA), 42 U.S.C. §§ 12131 - 12134, with the United States Department of Justice, Civil Rights Division, Coordination and Review Section (Department), against the Borough of Olyphant, Pennsylvania (Borough). The complaint alleges that the Olyphant Municipal Building is inaccessible to persons with mobility impairments.\n\n2. The Department of Justice is authorized under 28 C.F.R.\n\nPart 35, Subpart F, to investigate fully the allegations of the complaint in this matter to determine the compliance of the Borough with title II of the ADA and the Department's implementing title II regulation, issue findings, and, where appropriate, negotiate and secure voluntary compliance agreements. Furthermore, the Attorney General is authorized under 42 U.S.C. § 12133 to bring a civil action enforcing title II of the ADA should the Department of Justice fail to secure voluntary compliance pursuant to Subpart F. In consideration of the terms of this Agreement, the Attorney General agrees to refrain from undertaking further investigation or from filing civil suit in this matter.\n\n3. The parties to this Agreement are the United States of America and the Borough. In order to avoid the burdens and expenses of an investigation and possible litigation, the parties hereby agree as follows:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 167,
+    "end": 598,
+    "quote": "1. This matter was initiated by a complaint filed under title II of the Americans with Disabilities Act of 1990 (ADA), 42 U.S.C. §§ 12131 - 12134, with the United States Department of Justice, Civil Rights Division, Coordination and Review Section (Department), against the Borough of Olyphant, Pennsylvania (Borough). The complaint alleges that the Olyphant Municipal Building is inaccessible to persons with mobility impairments."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 600,
+    "end": 1352,
+    "quote": "2. The Department of Justice is authorized under 28 C.F.R.\n\nPart 35, Subpart F, to investigate fully the allegations of the complaint in this matter to determine the compliance of the Borough with title II of the ADA and the Department's implementing title II regulation, issue findings, and, where appropriate, negotiate and secure voluntary compliance agreements. Furthermore, the Attorney General is authorized under 42 U.S.C. § 12133 to bring a civil action enforcing title II of the ADA should the Department of Justice fail to secure voluntary compliance pursuant to Subpart F. In consideration of the terms of this Agreement, the Attorney General agrees to refrain from undertaking further investigation or from filing civil suit in this matter."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1354,
+    "end": 1561,
+    "quote": "3. The parties to this Agreement are the United States of America and the Borough. In order to avoid the burdens and expenses of an investigation and possible litigation, the parties hereby agree as follows:"
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "Facts",
+   "heading": "Facts",
+   "at": {
+    "start": 1563,
+    "end": 1831,
+    "quote": "Facts\n\n4. The Borough owns and operates a building, commonly known as the Municipal Building, located in Olyphant, Pennsylvania.\n\n5. Because of architectural barriers, the Municipal Building is not readily accessible to and usable by persons with mobility impairments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1570,
+    "end": 1691,
+    "quote": "4. The Borough owns and operates a building, commonly known as the Municipal Building, located in Olyphant, Pennsylvania."
+   },
+   "parent": "cB",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 1693,
+    "end": 1831,
+    "quote": "5. Because of architectural barriers, the Municipal Building is not readily accessible to and usable by persons with mobility impairments."
+   },
+   "parent": "cB",
+   "found_by": "ab"
+  },
+  {
+   "id": "cC",
+   "label": "Jurisdiction",
+   "heading": "Jurisdiction",
+   "at": {
+    "start": 1833,
+    "end": 2344,
+    "quote": "Jurisdiction\n\n6. The ADA applies to the Borough because it is a public entity as defined in 42 U.S.C. 12131.\n\n7. Title II of the ADA prohibits discrimination against qualified individuals with disabilities on the basis of disability, in the services, programs, or activities of a public entity such as the Borough.\n\n8. Under the ADA, the services, programs, and activities provided in the Olyphant Municipal Building, when viewed in their entirety, must be accessible to and usable by persons with disabilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 1847,
+    "end": 1941,
+    "quote": "6. The ADA applies to the Borough because it is a public entity as defined in 42 U.S.C. 12131."
+   },
+   "parent": "cC",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 1943,
+    "end": 2147,
+    "quote": "7. Title II of the ADA prohibits discrimination against qualified individuals with disabilities on the basis of disability, in the services, programs, or activities of a public entity such as the Borough."
+   },
+   "parent": "cC",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 2149,
+    "end": 2344,
+    "quote": "8. Under the ADA, the services, programs, and activities provided in the Olyphant Municipal Building, when viewed in their entirety, must be accessible to and usable by persons with disabilities."
+   },
+   "parent": "cC",
+   "found_by": "ab"
+  },
+  {
+   "id": "cD",
+   "label": "Remedial Action",
+   "heading": "Remedial Action",
+   "at": {
+    "start": 2346,
+    "end": 4869,
+    "quote": "Remedial Action\n\n9. The Borough will construct an accessible ramp to the rear entrance of the Municipal Building adjacent to the accessible parking area. Construction will be completed by July 31, 1998. The ramp will comply with the requirements of the ADA Standards for Accessible Design, 28 C.F.R. Part 36, Appendix A, § 4.8.\n\n10. The Borough will alter the restroom facilities on the first floor of the Municipal Building so that there is a unisex restroom that complies with the requirements of the ADA Standards for Accessible Design, 28 C.F.R. Part 36, Appendix A, § 4.22. Alterations will be completed by July 31, 1998. The Borough will install signage on the second floor restrooms indicating where the accessible restroom is located.\n\n11. The Borough will make the following modifications to its policies within 10 days of the effective date of this Agreement:\n\na. Borough officials whose offices are located on the second floor of the Municipal Building will, upon request, conduct business in the first floor conference room with persons who cannot access the second floor due to disability. This policy will be posted in a conspicuous place in the lobby of the Municipal Building along with instructions on how and where to make such a request.\n\nb. The Borough will continue to take all possible steps to find an accessible permanent location for the meetings currently held in inaccessible Municipal Building rooms.\n\nc. Until an accessible permanent location is found, public meetings will be moved to an accessible location upon request when such request is made so that a person with a disability can attend the meeting. Required notice for such a request shall not exceed two days prior to the meeting date and notice shall not be required prior to the publication of the meeting's agenda. If a request is received later than two days prior to the meeting date and after the publication of the meeting's agenda, the Borough will make reasonable efforts to move the meeting to an accessible location. This policy will be included in all announcements and advertisements of public meetings that are to be held in inaccessible areas of the Municipal Building.\n\n12. Within 30 days of the effective date of this Agreement, the Borough will submit to the Department documentation of the effective policy modifications outlined in paragraph 11, above.\n\n13. No later than September 1, 1998, the Borough will submit to the Department documentation of the completed renovations outlined in paragraphs 9 and 10, above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 2363,
+    "end": 2673,
+    "quote": "9. The Borough will construct an accessible ramp to the rear entrance of the Municipal Building adjacent to the accessible parking area. Construction will be completed by July 31, 1998. The ramp will comply with the requirements of the ADA Standards for Accessible Design, 28 C.F.R. Part 36, Appendix A, § 4.8."
+   },
+   "parent": "cD",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 2675,
+    "end": 3088,
+    "quote": "10. The Borough will alter the restroom facilities on the first floor of the Municipal Building so that there is a unisex restroom that complies with the requirements of the ADA Standards for Accessible Design, 28 C.F.R. Part 36, Appendix A, § 4.22. Alterations will be completed by July 31, 1998. The Borough will install signage on the second floor restrooms indicating where the accessible restroom is located."
+   },
+   "parent": "cD",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 3090,
+    "end": 4518,
+    "quote": "11. The Borough will make the following modifications to its policies within 10 days of the effective date of this Agreement:\n\na. Borough officials whose offices are located on the second floor of the Municipal Building will, upon request, conduct business in the first floor conference room with persons who cannot access the second floor due to disability. This policy will be posted in a conspicuous place in the lobby of the Municipal Building along with instructions on how and where to make such a request.\n\nb. The Borough will continue to take all possible steps to find an accessible permanent location for the meetings currently held in inaccessible Municipal Building rooms.\n\nc. Until an accessible permanent location is found, public meetings will be moved to an accessible location upon request when such request is made so that a person with a disability can attend the meeting. Required notice for such a request shall not exceed two days prior to the meeting date and notice shall not be required prior to the publication of the meeting's agenda. If a request is received later than two days prior to the meeting date and after the publication of the meeting's agenda, the Borough will make reasonable efforts to move the meeting to an accessible location. This policy will be included in all announcements and advertisements of public meetings that are to be held in inaccessible areas of the Municipal Building."
+   },
+   "parent": "cD",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11a",
+   "label": "11(a)",
+   "at": {
+    "start": 3217,
+    "end": 3602,
+    "quote": "a. Borough officials whose offices are located on the second floor of the Municipal Building will, upon request, conduct business in the first floor conference room with persons who cannot access the second floor due to disability. This policy will be posted in a conspicuous place in the lobby of the Municipal Building along with instructions on how and where to make such a request."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11b",
+   "label": "11(b)",
+   "at": {
+    "start": 3604,
+    "end": 3774,
+    "quote": "b. The Borough will continue to take all possible steps to find an accessible permanent location for the meetings currently held in inaccessible Municipal Building rooms."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11c",
+   "label": "11(c)",
+   "at": {
+    "start": 3776,
+    "end": 4518,
+    "quote": "c. Until an accessible permanent location is found, public meetings will be moved to an accessible location upon request when such request is made so that a person with a disability can attend the meeting. Required notice for such a request shall not exceed two days prior to the meeting date and notice shall not be required prior to the publication of the meeting's agenda. If a request is received later than two days prior to the meeting date and after the publication of the meeting's agenda, the Borough will make reasonable efforts to move the meeting to an accessible location. This policy will be included in all announcements and advertisements of public meetings that are to be held in inaccessible areas of the Municipal Building."
+   },
+   "parent": "c11",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 4520,
+    "end": 4706,
+    "quote": "12. Within 30 days of the effective date of this Agreement, the Borough will submit to the Department documentation of the effective policy modifications outlined in paragraph 11, above."
+   },
+   "parent": "cD",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 4708,
+    "end": 4869,
+    "quote": "13. No later than September 1, 1998, the Borough will submit to the Department documentation of the completed renovations outlined in paragraphs 9 and 10, above."
+   },
+   "parent": "cD",
+   "found_by": "ab"
+  },
+  {
+   "id": "cE",
+   "label": "Implementation and Enforcement of the Agreement",
+   "heading": "Implementation and Enforcement of the Agreement",
+   "at": {
+    "start": 4871,
+    "end": 6533,
+    "quote": "Implementation and Enforcement of the Agreement\n\n14. The Department of Justice may review compliance with this Agreement at any time. If the Department of Justice believes that this Agreement or any requirement thereof has been violated, it may institute a civil action in Federal district court, following written notice to the Borough of the possible violation and a period of ten (10) days in which the Borough has the opportunity to cure the alleged violation.\n\n15. Failure by the Department of Justice to enforce this entire Agreement or any provision thereof with respect to any deadline or any other provision herein shall not be construed as a waiver of the Department of Justice's right to enforce other deadlines and provisions of this Agreement.\n\n16. This agreement is a public document. A copy of this document or any information contained in it may be made available to any person by the Borough or the Department on request.\n\n17. The effective date of this Agreement is the date of the last signature below.\n\n18. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written agreement, shall be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or any other Federal law. This Agreement does not affect the Borough's continuing responsibility to comply with all aspects of the ADA.\n\n19. The signer of this document for the Borough represents that he or she is authorized to bind the Borough to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 4920,
+    "end": 5335,
+    "quote": "14. The Department of Justice may review compliance with this Agreement at any time. If the Department of Justice believes that this Agreement or any requirement thereof has been violated, it may institute a civil action in Federal district court, following written notice to the Borough of the possible violation and a period of ten (10) days in which the Borough has the opportunity to cure the alleged violation."
+   },
+   "parent": "cE",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 5337,
+    "end": 5627,
+    "quote": "15. Failure by the Department of Justice to enforce this entire Agreement or any provision thereof with respect to any deadline or any other provision herein shall not be construed as a waiver of the Department of Justice's right to enforce other deadlines and provisions of this Agreement."
+   },
+   "parent": "cE",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": {
+    "start": 5629,
+    "end": 5809,
+    "quote": "16. This agreement is a public document. A copy of this document or any information contained in it may be made available to any person by the Borough or the Department on request."
+   },
+   "parent": "cE",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": {
+    "start": 5811,
+    "end": 5892,
+    "quote": "17. The effective date of this Agreement is the date of the last signature below."
+   },
+   "parent": "cE",
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": {
+    "start": 5894,
+    "end": 6405,
+    "quote": "18. This Agreement constitutes the entire agreement between the parties on the matters raised herein, and no other statement, promise, or agreement, either written or oral, made by either party or agents of either party, that is not contained in this written agreement, shall be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or any other Federal law. This Agreement does not affect the Borough's continuing responsibility to comply with all aspects of the ADA."
+   },
+   "parent": "cE",
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": {
+    "start": 6407,
+    "end": 6533,
+    "quote": "19. The signer of this document for the Borough represents that he or she is authorized to bind the Borough to this Agreement."
+   },
+   "parent": "cE",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "United States"
+   ],
+   "at": {
+    "start": 35,
+    "end": 59,
+    "quote": "UNITED STATES OF AMERICA"
+   },
+   "mentions": [
+    {
+     "start": 35,
+     "end": 59,
+     "quote": "UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 1395,
+     "end": 1419,
+     "quote": "United States of America"
+    },
+    {
+     "start": 6543,
+     "end": 6556,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Borough of Olyphant, Pennsylvania",
+   "kind": "public_body",
+   "role": "Borough",
+   "aliases": [
+    "BOROUGH OF OLYPHANT, PENNSYLVANIA",
+    "Borough"
+   ],
+   "at": {
+    "start": 70,
+    "end": 103,
+    "quote": "BOROUGH OF OLYPHANT, PENNSYLVANIA"
+   },
+   "mentions": [
+    {
+     "start": 70,
+     "end": 103,
+     "quote": "BOROUGH OF OLYPHANT, PENNSYLVANIA"
+    },
+    {
+     "start": 441,
+     "end": 474,
+     "quote": "Borough of Olyphant, Pennsylvania"
+    },
+    {
+     "start": 476,
+     "end": 483,
+     "quote": "Borough"
+    },
+    {
+     "start": 784,
+     "end": 791,
+     "quote": "Borough"
+    },
+    {
+     "start": 1428,
+     "end": 1435,
+     "quote": "Borough"
+    },
+    {
+     "start": 1577,
+     "end": 1584,
+     "quote": "Borough"
+    },
+    {
+     "start": 1873,
+     "end": 1880,
+     "quote": "Borough"
+    },
+    {
+     "start": 2139,
+     "end": 2146,
+     "quote": "Borough"
+    },
+    {
+     "start": 2370,
+     "end": 2377,
+     "quote": "Borough"
+    },
+    {
+     "start": 2683,
+     "end": 2690,
+     "quote": "Borough"
+    },
+    {
+     "start": 2977,
+     "end": 2984,
+     "quote": "Borough"
+    },
+    {
+     "start": 3098,
+     "end": 3105,
+     "quote": "Borough"
+    },
+    {
+     "start": 3220,
+     "end": 3227,
+     "quote": "Borough"
+    },
+    {
+     "start": 3611,
+     "end": 3618,
+     "quote": "Borough"
+    },
+    {
+     "start": 4278,
+     "end": 4285,
+     "quote": "Borough"
+    },
+    {
+     "start": 4584,
+     "end": 4591,
+     "quote": "Borough"
+    },
+    {
+     "start": 4749,
+     "end": 4756,
+     "quote": "Borough"
+    },
+    {
+     "start": 5200,
+     "end": 5207,
+     "quote": "Borough"
+    },
+    {
+     "start": 5277,
+     "end": 5284,
+     "quote": "Borough"
+    },
+    {
+     "start": 5772,
+     "end": 5779,
+     "quote": "Borough"
+    },
+    {
+     "start": 6331,
+     "end": 6338,
+     "quote": "Borough"
+    },
+    {
+     "start": 6447,
+     "end": 6454,
+     "quote": "Borough"
+    },
+    {
+     "start": 6507,
+     "end": 6514,
+     "quote": "Borough"
+    },
+    {
+     "start": 6868,
+     "end": 6875,
+     "quote": "Borough"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "United States Department of Justice, Civil Rights Division, Coordination and Review Section",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "Department",
+    "Department of Justice",
+    "United States Department of Justice",
+    "U.S. Department of Justice"
+   ],
+   "at": {
+    "start": 323,
+    "end": 414,
+    "quote": "United States Department of Justice, Civil Rights Division, Coordination and Review Section"
+   },
+   "note": "The text uses \"Department\" and \"Department of Justice\" for the same body.",
+   "mentions": [
+    {
+     "start": 105,
+     "end": 126,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 323,
+     "end": 414,
+     "quote": "United States Department of Justice, Civil Rights Division, Coordination and Review Section"
+    },
+    {
+     "start": 416,
+     "end": 426,
+     "quote": "Department"
+    },
+    {
+     "start": 607,
+     "end": 628,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 825,
+     "end": 835,
+     "quote": "Department"
+    },
+    {
+     "start": 1103,
+     "end": 1124,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 4611,
+     "end": 4621,
+     "quote": "Department"
+    },
+    {
+     "start": 4776,
+     "end": 4786,
+     "quote": "Department"
+    },
+    {
+     "start": 4928,
+     "end": 4949,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 5012,
+     "end": 5033,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 5356,
+     "end": 5377,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 5537,
+     "end": 5558,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 5787,
+     "end": 5797,
+     "quote": "Department"
+    },
+    {
+     "start": 6771,
+     "end": 6797,
+     "quote": "U.S. Department of Justice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": {
+    "start": 983,
+    "end": 999,
+    "quote": "Attorney General"
+   },
+   "not_in": [
+    "Acting Assistant Attorney General",
+    "Assistant Attorney General"
+   ],
+   "note": "An office acting for the United States.",
+   "mentions": [
+    {
+     "start": 983,
+     "end": 999,
+     "quote": "Attorney General"
+    },
+    {
+     "start": 1237,
+     "end": 1253,
+     "quote": "Attorney General"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 280,
+    "end": 283,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 235,
+    "end": 278,
+    "quote": "the Americans with Disabilities Act of 1990"
+   },
+   "uses": [
+    {
+     "start": 280,
+     "end": 283,
+     "quote": "ADA"
+    },
+    {
+     "start": 813,
+     "end": 816,
+     "quote": "ADA"
+    },
+    {
+     "start": 1088,
+     "end": 1091,
+     "quote": "ADA"
+    },
+    {
+     "start": 1854,
+     "end": 1857,
+     "quote": "ADA"
+    },
+    {
+     "start": 1962,
+     "end": 1965,
+     "quote": "ADA"
+    },
+    {
+     "start": 2162,
+     "end": 2165,
+     "quote": "ADA"
+    },
+    {
+     "start": 2599,
+     "end": 2602,
+     "quote": "ADA"
+    },
+    {
+     "start": 2849,
+     "end": 2852,
+     "quote": "ADA"
+    },
+    {
+     "start": 6266,
+     "end": 6269,
+     "quote": "ADA"
+    },
+    {
+     "start": 6401,
+     "end": 6404,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 416,
+    "end": 426,
+    "quote": "Department"
+   },
+   "meaning": {
+    "start": 323,
+    "end": 414,
+    "quote": "United States Department of Justice, Civil Rights Division, Coordination and Review Section"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 105,
+     "end": 115,
+     "quote": "Department"
+    },
+    {
+     "start": 337,
+     "end": 347,
+     "quote": "Department"
+    },
+    {
+     "start": 416,
+     "end": 426,
+     "quote": "Department"
+    },
+    {
+     "start": 607,
+     "end": 617,
+     "quote": "Department"
+    },
+    {
+     "start": 825,
+     "end": 835,
+     "quote": "Department"
+    },
+    {
+     "start": 1103,
+     "end": 1113,
+     "quote": "Department"
+    },
+    {
+     "start": 4611,
+     "end": 4621,
+     "quote": "Department"
+    },
+    {
+     "start": 4776,
+     "end": 4786,
+     "quote": "Department"
+    },
+    {
+     "start": 4928,
+     "end": 4938,
+     "quote": "Department"
+    },
+    {
+     "start": 5012,
+     "end": 5022,
+     "quote": "Department"
+    },
+    {
+     "start": 5356,
+     "end": 5366,
+     "quote": "Department"
+    },
+    {
+     "start": 5537,
+     "end": 5547,
+     "quote": "Department"
+    },
+    {
+     "start": 5787,
+     "end": 5797,
+     "quote": "Department"
+    },
+    {
+     "start": 6776,
+     "end": 6786,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 476,
+    "end": 483,
+    "quote": "Borough"
+   },
+   "meaning": {
+    "start": 441,
+    "end": 474,
+    "quote": "Borough of Olyphant, Pennsylvania"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 441,
+     "end": 448,
+     "quote": "Borough"
+    },
+    {
+     "start": 476,
+     "end": 483,
+     "quote": "Borough"
+    },
+    {
+     "start": 784,
+     "end": 791,
+     "quote": "Borough"
+    },
+    {
+     "start": 1428,
+     "end": 1435,
+     "quote": "Borough"
+    },
+    {
+     "start": 1577,
+     "end": 1584,
+     "quote": "Borough"
+    },
+    {
+     "start": 1873,
+     "end": 1880,
+     "quote": "Borough"
+    },
+    {
+     "start": 2139,
+     "end": 2146,
+     "quote": "Borough"
+    },
+    {
+     "start": 2370,
+     "end": 2377,
+     "quote": "Borough"
+    },
+    {
+     "start": 2683,
+     "end": 2690,
+     "quote": "Borough"
+    },
+    {
+     "start": 2977,
+     "end": 2984,
+     "quote": "Borough"
+    },
+    {
+     "start": 3098,
+     "end": 3105,
+     "quote": "Borough"
+    },
+    {
+     "start": 3220,
+     "end": 3227,
+     "quote": "Borough"
+    },
+    {
+     "start": 3611,
+     "end": 3618,
+     "quote": "Borough"
+    },
+    {
+     "start": 4278,
+     "end": 4285,
+     "quote": "Borough"
+    },
+    {
+     "start": 4584,
+     "end": 4591,
+     "quote": "Borough"
+    },
+    {
+     "start": 4749,
+     "end": 4756,
+     "quote": "Borough"
+    },
+    {
+     "start": 5200,
+     "end": 5207,
+     "quote": "Borough"
+    },
+    {
+     "start": 5277,
+     "end": 5284,
+     "quote": "Borough"
+    },
+    {
+     "start": 5772,
+     "end": 5779,
+     "quote": "Borough"
+    },
+    {
+     "start": 6331,
+     "end": 6338,
+     "quote": "Borough"
+    },
+    {
+     "start": 6447,
+     "end": 6454,
+     "quote": "Borough"
+    },
+    {
+     "start": 6507,
+     "end": 6514,
+     "quote": "Borough"
+    },
+    {
+     "start": 6868,
+     "end": 6875,
+     "quote": "Borough"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1637,
+    "end": 1655,
+    "quote": "Municipal Building"
+   },
+   "meaning": {
+    "start": 1603,
+    "end": 1613,
+    "quote": "a building"
+   },
+   "note": "The words \"located in Olyphant, Pennsylvania\" follow the term.",
+   "uses": [
+    {
+     "start": 526,
+     "end": 544,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 1637,
+     "end": 1655,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 1735,
+     "end": 1753,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 2231,
+     "end": 2249,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 2440,
+     "end": 2458,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 2752,
+     "end": 2770,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 3291,
+     "end": 3309,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 3519,
+     "end": 3537,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 3749,
+     "end": 3767,
+     "quote": "Municipal Building"
+    },
+    {
+     "start": 4499,
+     "end": 4517,
+     "quote": "Municipal Building"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 5819,
+    "end": 5833,
+    "quote": "effective date"
+   },
+   "meaning": {
+    "start": 5855,
+    "end": 5891,
+    "quote": "the date of the last signature below"
+   },
+   "uses": [
+    {
+     "start": 3182,
+     "end": 3196,
+     "quote": "effective date"
+    },
+    {
+     "start": 4546,
+     "end": 4560,
+     "quote": "effective date"
+    },
+    {
+     "start": 5819,
+     "end": 5833,
+     "quote": "effective date"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3316,
+    "end": 3328,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3884,
+    "end": 3980,
+    "quote": "upon request when such request is made so that a person with a disability can attend the meeting"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4152,
+    "end": 4272,
+    "quote": "If a request is received later than two days prior to the meeting date and after the publication of the meeting's agenda"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5005,
+    "end": 5107,
+    "quote": "If the Department of Justice believes that this Agreement or any requirement thereof has been violated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 5798,
+    "end": 5808,
+    "quote": "on request"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 2534,
+    "end": 2547,
+    "quote": "July 31, 1998"
+   },
+   "value": "1998-07-31",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 2958,
+    "end": 2971,
+    "quote": "July 31, 1998"
+   },
+   "value": "1998-07-31",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 3167,
+    "end": 3174,
+    "quote": "10 days"
+   },
+   "value": "10",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 4034,
+    "end": 4042,
+    "quote": "two days"
+   },
+   "value": "2",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 4188,
+    "end": 4196,
+    "quote": "two days"
+   },
+   "value": "2",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 4531,
+    "end": 4538,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 4726,
+    "end": 4743,
+    "quote": "September 1, 1998"
+   },
+   "value": "1998-09-01",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 5250,
+    "end": 5263,
+    "quote": "ten (10) days"
+   },
+   "value": "10",
+   "unit": "day",
+   "note": "Cure period.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 6675,
+    "end": 6699,
+    "quote": "________________________"
+   },
+   "note": "Blank.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 6919,
+    "end": 6943,
+    "quote": "________________________"
+   },
+   "note": "Blank.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "at": {
+    "start": 2531,
+    "end": 2547,
+    "quote": "by July 31, 1998"
+   },
+   "times": [
+    "t1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": {
+    "start": 2955,
+    "end": 2971,
+    "quote": "by July 31, 1998"
+   },
+   "times": [
+    "t2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 3160,
+    "end": 3214,
+    "quote": "within 10 days of the effective date of this Agreement"
+   },
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3182,
+    "end": 3214,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "at": {
+    "start": 3779,
+    "end": 3826,
+    "quote": "Until an accessible permanent location is found"
+   },
+   "anchor": {
+    "start": 3785,
+    "end": 3826,
+    "quote": "an accessible permanent location is found"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "at": {
+    "start": 4102,
+    "end": 4150,
+    "quote": "prior to the publication of the meeting's agenda"
+   },
+   "anchor": {
+    "start": 4115,
+    "end": 4150,
+    "quote": "publication of the meeting's agenda"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 4524,
+    "end": 4578,
+    "quote": "Within 30 days of the effective date of this Agreement"
+   },
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 4546,
+    "end": 4578,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "at": {
+    "start": 4712,
+    "end": 4743,
+    "quote": "No later than September 1, 1998"
+   },
+   "times": [
+    "t7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "at": {
+    "start": 5168,
+    "end": 5334,
+    "quote": "following written notice to the Borough of the possible violation and a period of ten (10) days in which the Borough has the opportunity to cure the alleged violation"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 5178,
+    "end": 5233,
+    "quote": "written notice to the Borough of the possible violation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 5240,
+    "end": 5263,
+    "quote": "period of ten (10) days"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 5178,
+    "end": 5233,
+    "quote": "written notice to the Borough of the possible violation"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1254,
+    "end": 1276,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 1277,
+    "end": 1310,
+    "quote": "undertaking further investigation"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1254,
+    "end": 1276,
+    "quote": "agrees to refrain from"
+   },
+   "action": {
+    "start": 1319,
+    "end": 1351,
+    "quote": "filing civil suit in this matter"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2378,
+    "end": 2382,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2383,
+    "end": 2498,
+    "quote": "construct an accessible ramp to the rear entrance of the Municipal Building adjacent to the accessible parking area"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2558,
+    "end": 2562,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2563,
+    "end": 2672,
+    "quote": "comply with the requirements of the ADA Standards for Accessible Design, 28 C.F.R. Part 36, Appendix A, § 4.8"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2691,
+    "end": 2695,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2696,
+    "end": 2923,
+    "quote": "alter the restroom facilities on the first floor of the Municipal Building so that there is a unisex restroom that complies with the requirements of the ADA Standards for Accessible Design, 28 C.F.R. Part 36, Appendix A, § 4.22"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2985,
+    "end": 2989,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2990,
+    "end": 3087,
+    "quote": "install signage on the second floor restrooms indicating where the accessible restroom is located"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3106,
+    "end": 3110,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3111,
+    "end": 3159,
+    "quote": "make the following modifications to its policies"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3310,
+    "end": 3314,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3330,
+    "end": 3447,
+    "quote": "conduct business in the first floor conference room with persons who cannot access the second floor due to disability"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "The actors are the Borough's officials, under a policy the Borough must adopt.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3461,
+    "end": 3465,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3466,
+    "end": 3601,
+    "quote": "be posted in a conspicuous place in the lobby of the Municipal Building along with instructions on how and where to make such a request"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3619,
+    "end": 3623,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3624,
+    "end": 3773,
+    "quote": "continue to take all possible steps to find an accessible permanent location for the meetings currently held in inaccessible Municipal Building rooms"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3844,
+    "end": 3848,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3849,
+    "end": 3883,
+    "quote": "be moved to an accessible location"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4017,
+    "end": 4026,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4027,
+    "end": 4068,
+    "quote": "exceed two days prior to the meeting date"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Limits the notice the Borough may ask for. The two days are a ceiling on that notice, not a time to act by, so there is no deadline record.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4080,
+    "end": 4089,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4090,
+    "end": 4101,
+    "quote": "be required"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Read as a limit on what the Borough may require. Could be read as an exemption of the person asking, who is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4286,
+    "end": 4290,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4291,
+    "end": 4360,
+    "quote": "make reasonable efforts to move the meeting to an accessible location"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4374,
+    "end": 4378,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4379,
+    "end": 4517,
+    "quote": "be included in all announcements and advertisements of public meetings that are to be held in inaccessible areas of the Municipal Building"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4592,
+    "end": 4596,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4597,
+    "end": 4705,
+    "quote": "submit to the Department documentation of the effective policy modifications outlined in paragraph 11, above"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4757,
+    "end": 4761,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4762,
+    "end": 4868,
+    "quote": "submit to the Department documentation of the completed renovations outlined in paragraphs 9 and 10, above"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 4950,
+    "end": 4953,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4954,
+    "end": 5003,
+    "quote": "review compliance with this Agreement at any time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 5112,
+    "end": 5115,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5116,
+    "end": 5166,
+    "quote": "institute a civil action in Federal district court"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 5285,
+    "end": 5307,
+    "quote": "has the opportunity to"
+   },
+   "action": {
+    "start": 5308,
+    "end": 5334,
+    "quote": "cure the alleged violation"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 5729,
+    "end": 5732,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5733,
+    "end": 5764,
+    "quote": "be made available to any person"
+   },
+   "bearers": [
+    "p2",
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "a"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": {
+    "start": 4686,
+    "end": 4698,
+    "quote": "paragraph 11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c9",
+    "c10"
+   ],
+   "at": {
+    "start": 4842,
+    "end": 4861,
+    "quote": "paragraphs 9 and 10"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n21",
+   "at": {
+    "start": 5048,
+    "end": 5107,
+    "quote": "this Agreement or any requirement thereof has been violated"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

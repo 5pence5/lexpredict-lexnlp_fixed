@@ -1,0 +1,1156 @@
+{
+ "end": "26|IN WITNESS",
+ "notes": "Duties and protections of the master, crew and captains are given to Owner, who employs them.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "TERM; TERMINATION",
+   "at": "4|1. TERM; TERMINATION"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GENERAL TERMS",
+   "at": "9|2. GENERAL TERMS"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "RATE",
+   "at": "15|3. RATE"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "LOAD AND DISCHARGE",
+   "at": "19|4. LOAD AND DISCHARGE"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "TITLE TO PRODUCT",
+   "at": "20|5. TITLE TO PRODUCT"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "ASSIGNMENT",
+   "at": "21|6. ASSIGNMENT"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "ENTIRE AGREEMENT",
+   "at": "21|7. ENTIRE AGREEMENT"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "GOVERNING LAW",
+   "at": "23|8. GOVERNING LAW"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "ADDITIONAL TERMS",
+   "at": "24|9. ADDITIONAL TERMS"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "heading": "ADDITIONAL TERMS",
+   "at": "32|EXHIBIT A"
+  },
+  {
+   "id": "cA1",
+   "label": "Exhibit A.1",
+   "heading": "INVOICING & PAYMENT",
+   "parent": "cA",
+   "at": "35|1. INVOICING & PAYMENT"
+  },
+  {
+   "id": "cA2",
+   "label": "Exhibit A.2",
+   "heading": "DEMISE OF CHARTER",
+   "parent": "cA",
+   "at": "36|2. DEMISE OF CHARTER"
+  },
+  {
+   "id": "cA3",
+   "label": "Exhibit A.3",
+   "heading": "POLLUTION PREVENTION",
+   "parent": "cA",
+   "at": "38|3. POLLUTION PREVENTION"
+  },
+  {
+   "id": "cA4",
+   "label": "Exhibit A.4",
+   "heading": "INDEMNITY",
+   "parent": "cA",
+   "at": "41|4. INDEMNITY"
+  },
+  {
+   "id": "cA5",
+   "label": "Exhibit A.5",
+   "heading": "COMPLIANCE WITH LAW; INSURANCE",
+   "parent": "cA",
+   "at": "44|5. COMPLIANCE WITH LAW; INSURANCE"
+  },
+  {
+   "id": "cA6",
+   "label": "Exhibit A.6",
+   "heading": "CHARTERER'S REPRESENTATIVES",
+   "parent": "cA",
+   "at": "47|6. CHARTERER'S REPRESENTATIVES"
+  },
+  {
+   "id": "cA7",
+   "label": "Exhibit A.7",
+   "heading": "DRUG & ALCOHOL ABUSE POLICY",
+   "parent": "cA",
+   "at": "48|7. DRUG & ALCOHOL ABUSE POLICY"
+  },
+  {
+   "id": "cA8",
+   "label": "Exhibit A.8",
+   "heading": "CONDITION OF EQUIPMENT",
+   "parent": "cA",
+   "at": "49|8. CONDITION OF EQUIPMENT"
+  },
+  {
+   "id": "cA9",
+   "label": "Exhibit A.9",
+   "heading": "SUBLET",
+   "parent": "cA",
+   "at": "52|9. SUBLET"
+  },
+  {
+   "id": "cA10",
+   "label": "Exhibit A.10",
+   "heading": "FORCE MAJEURE",
+   "parent": "cA",
+   "at": "53|10. FORCE MAJEURE"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Martin Operating Partnership L.P.",
+   "kind": "company",
+   "role": "Owner",
+   "aliases": [
+    "Owner",
+    "MARTIN OPERATING PARTNERSHIP L.P."
+   ],
+   "at": "3|Martin Operating Partnership L.P."
+  },
+  {
+   "id": "p2",
+   "name": "Midstream Fuel Service LLC",
+   "kind": "company",
+   "role": "Charterer",
+   "aliases": [
+    "Charterer",
+    "CHARTERER",
+    "MIDSTREAM FUEL SERVICE LLC"
+   ],
+   "at": "3|Midstream Fuel Service LLC"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Agreement",
+   "meaning": "3|MARINE TRANSPORTATION AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "3#1|Owner",
+   "meaning": "3|Martin Operating Partnership L.P.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|Charterer",
+   "meaning": "3|Midstream Fuel Service LLC",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "5|Initial Term",
+   "meaning": "5|3 years"
+  },
+  {
+   "id": "d5",
+   "term": "5#1|Commencement Date",
+   "meaning": "5|the date first set forth above"
+  },
+  {
+   "id": "d6",
+   "term": "6#1|Renewal Term",
+   "meaning": "6|successive one year terms"
+  },
+  {
+   "id": "d7",
+   "term": "6#3|Term",
+   "meaning": "6|successive one year terms >> together with the Initial Term",
+   "note": "The label covers the Renewal Terms and the Initial Term together."
+  },
+  {
+   "id": "d8",
+   "term": "18#1|Consumer Price Index",
+   "meaning": "18|the \"Consumer Price Index for Urban >> Department of Labor"
+  },
+  {
+   "id": "d9",
+   "term": "19#1|Index",
+   "meaning": "18|the \"Consumer Price Index for Urban >> Department of Labor"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "8|in the event of a breach by the other party of its obligations hereunder"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "8|subject to 10 days >> 10 day period"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "10|so long as Owner has the required equipment available"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "21|without the express written consent of the other party"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "38|in the case of >> waters of the United States"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "38|upon notice to Owner"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "39|except to the extent >> contributed to by Charterer"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "40|If Owner believes that >> should be discontinued"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "40|if it elects to continue such measures"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "41|except to the extent >> omissions of Charterer"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "42|except to the extent >> omissions of Owner"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "50|To the extent required by applicable law"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "53|unless otherwise in this Agreement expressly provided"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "53|unless caused by the personal design or neglect of Owner"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "53|unless caused by want >> equipped and supplied"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "54|unless otherwise in this Agreement expressly provided"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "54|provided bond is promptly furnished to release such vessel or cargo"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "12|where necessary",
+   "note": "Only for being certified and licensed."
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2003-12-23",
+   "role": "agreement",
+   "at": "3|23rd day of December, 2003"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "term",
+   "at": "5|3 years"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "expiry",
+   "at": "5|3rd anniversary"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": "6|one year"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "6|30 days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "7#1|30 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "7#2|30 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "notice",
+   "at": "8|10 days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "8|10 day"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "16|30 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "35|30 days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "anchor": "6|expiration of the Initial Term or Renewal Term",
+   "at": "6|30 days prior to the expiration of the Initial Term or Renewal Term"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "7|end of the Initial Term",
+   "at": "7|Within 30 days of the end of the Initial Term"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "7|end of each Renewal Term",
+   "at": "7|within 30 days of the end of each Renewal Term"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": "8|10 days prior written notice"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t9"
+   ],
+   "at": "8|during such 10 day period"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": "10|During the Term"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "16|invoice date",
+   "at": "16|within 30 days of invoice date"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "35|invoice date",
+   "at": "35|within 30 days of invoice date"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "38|promptly"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": "44|During the Term of this Agreement"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": "45|at all times during the Term of this Agreement"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "48|at all times during the Term of this Agreement"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": "50|at all times during the Term of this Agreement"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "anchor": "49|commencement of each voyage by any vessel under this Agreement",
+   "at": "49|before and at commencement of each voyage by any vessel under this Agreement"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": "54|promptly",
+   "note": "Sits inside the bond condition."
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "currency": "USD",
+   "per": "gallon",
+   "role": "price",
+   "at": "16|$______ per gallon"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "price adjustment",
+   "at": "17|factor equal to the >> of the preceding year",
+   "note": "The yearly adjustment happens by itself under the formula, so it is not a norm."
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "500000000",
+   "currency": "USD",
+   "role": "insurance",
+   "at": "45|$500,000,000"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": "6|elects not to renew >> notice of such election",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "A right to stop renewal, stated inside an 'unless', with no 'may'"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "7|shall have the right",
+   "action": "7|renegotiate the fee specified below for the use of the vessels",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "8|shall have the right to",
+   "action": "8|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "8|opportunity",
+   "action": "8|cure such breach",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "10|agrees that",
+   "action": "10|Owner will be the >> sale to Charterer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "11#1|shall",
+   "action": "11|provide sufficient and proper equipment for Charterer's performance of such transportation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "11#2|shall",
+   "action": "11|be manned, equipped, supplied and operated by Owner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "12#1|shall",
+   "action": "12|be fully qualified, experience and, where necessary, certified and licensed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "note": "Master and crew are Owner's."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "12#2|shall",
+   "action": "12|be maintained in a >> laws and regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "13|will",
+   "action": "13|follow Owner's normal scheduling >> time to time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "16|agrees to",
+   "action": "16|pay to Owner a >> of product transported",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "16#1|will",
+   "action": "16|invoice such fees to Charterer on a monthly basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "\"Will invoice\" by the one being paid is a right. Payment runs from the invoice date, so it could be read as a duty."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "16#2|will",
+   "action": "16|pay such invoiced amounts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "21|agrees not to",
+   "action": "21|tender for load any >> storage of similar product",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "21|Neither party shall",
+   "action": "21|assign this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|be modified or amended only by written agreement executed by both parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Worded as \"shall ... only\", so kept as an obligation; it works as a ban on unwritten changes."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "35#1|will",
+   "action": "35|be paid by Charterer >> normal payment protocols",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "35#2|will",
+   "action": "35|be specified in the applicable invoice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|be itemized to include charges by applicable vessel by day",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|observe the reasonable instructions >> under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The duty is on the Master, who is in Owner's employ"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "38|will",
+   "action": "38#1|undertake such measures as >> resultant pollution damage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "38#2|may",
+   "action": "38#2|undertake such measures",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "39#1|shall",
+   "action": "39|keep Owner advised of >> under such circumstances",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "39#2|shall",
+   "action": "39|be at Owner's expense",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "40|may",
+   "action": "40|so notify Charterer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|do so at its own risk and expense",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "41|agrees to",
+   "action": "41|fully defend, protect, indemnify >> transportation services hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "42|agrees to",
+   "action": "42|fully defend, protect, indemnify >> transportation services hereunder",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "trigger": "43|shall expressly exclude",
+   "action": "43|any liability for consequential >> lost profits",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "44|shall",
+   "action": "44|comply in all material >> products transportation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "45|will",
+   "action": "45|maintain at all times >> $500,000,000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|board any vessel used >> fulfilling its obligations under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Held by Charterer's representatives"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|maintain and enforce at >> U.S. Coast Guard",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "49|shall",
+   "action": "49|exercise commercially reasonable efforts >> preservation of the same",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "50|will",
+   "action": "50|maintain at all times >> carriage of inflammable liquids",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "52|shall not be permitted to",
+   "action": "52|sublet the use of any vessels to any third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "exemption",
+   "trigger": "53|shall not",
+   "action": "53|be responsible for any >> actual fault of Owner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18",
+    "x19"
+   ],
+   "note": "Also protects the vessels and their captains. The last two exceptions each limit one item in the list"
+  },
+  {
+   "id": "n41",
+   "type": "exemption",
+   "trigger": "54|neither the vessels, their captains or Owner, nor the Charterer, shall",
+   "action": "54|be responsible for any >> or civil commotion",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x21"
+   ],
+   "note": "The bond condition is only for seizure under legal process",
+   "deadlines": [
+    "l15"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "17|Section 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "24|Exhibit A"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "34|These additional terms",
+   "note": "The exhibit speaking of itself."
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": "37|THIS CLAUSE"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n3",
+   "at": "8|a breach by the other party of its obligations hereunder"
+  }
+ ]
+}

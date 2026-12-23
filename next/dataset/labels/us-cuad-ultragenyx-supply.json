@@ -1,0 +1,3980 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-ultragenyx-supply",
+ "language": "en",
+ "title": "ULTRAGENYXPHARMACEUTICALINC 12 23 2013-EX-10.9-SUPPLY AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "supply",
+ "split": "test",
+ "group": "cuad-ultragenyxpharmaceuticalinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "17ac5985ac36701f55353d870e6c8ad5686b6e105a82c5b49a033adc70b2d541",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "heading": "Supply of Product",
+   "at": {
+    "start": 1330,
+    "end": 2096,
+    "quote": "Article 1 Supply of Product\n\n1) Subject to the terms and conditions set forth in this Agreement Cremer shall supply Ultragenyx with the Product free from defect and meeting the product specification attached to this Agreement as Annex A (the \"Product Specifications\").\n\n2) Cremer shall supply Ultragenyx exclusively with the Product worldwide. The aforesaid exclusivity is limited to [***] (collectively, the \"Field\"). Cremer may supply the Product to other customers outside of the Field.\n\n3) Ultragenyx shall purchase the Product exclusively from Cremer.\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "Article 1(1)",
+   "parent": "c1",
+   "at": {
+    "start": 1359,
+    "end": 1598,
+    "quote": "1) Subject to the terms and conditions set forth in this Agreement Cremer shall supply Ultragenyx with the Product free from defect and meeting the product specification attached to this Agreement as Annex A (the \"Product Specifications\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "Article 1(2)",
+   "parent": "c1",
+   "at": {
+    "start": 1600,
+    "end": 1819,
+    "quote": "2) Cremer shall supply Ultragenyx exclusively with the Product worldwide. The aforesaid exclusivity is limited to [***] (collectively, the \"Field\"). Cremer may supply the Product to other customers outside of the Field."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "Article 1(3)",
+   "parent": "c1",
+   "at": {
+    "start": 1821,
+    "end": 2096,
+    "quote": "3) Ultragenyx shall purchase the Product exclusively from Cremer.\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "heading": "Orders and Delivery",
+   "at": {
+    "start": 2102,
+    "end": 3461,
+    "quote": "Article 2 Orders and Delivery\n\n1) The Product will be ordered by Ultragenyx through purchase orders. Purchase orders shall be submitted in any written or electronic form or by facsimile, setting out the quantity of Product required and the date for delivery. Cremer shall give its order confirmation in writing stating the quantity and Price (as defined below). Cremer shall not be obliged to deliver the Product in the absence of a written order confirmation given to Ultragenyx.\n\n2) Delivery of the Product in bulk form by Cremer shall be EXW (Incoterms 2010), unless otherwise agreed in writing by the Parties.\n\n3) Within [***] days of execution of this Agreement, Cremer shall deliver to Ultragenyx the Master Batch Record for the Product for Ultragenyx to review.\n\n4) All Product shall be delivered with the applicable certificate of analysis and batch records for the Product delivered and an invoice for the quantity of Product delivered.\n\n5) If Ultragenyx obtains regulatory approval for the processed Product, the Parties shall enter into a separate commercial supply agreement for the Product that sets forth the forecasting and ordering mechanism for commercial supply of the Product, enablement of the manufacturing process in the event of a failure to supply, the term of such commercial supply agreement and other customary terms and conditions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "Article 2(1)",
+   "parent": "c2",
+   "at": {
+    "start": 2133,
+    "end": 2582,
+    "quote": "1) The Product will be ordered by Ultragenyx through purchase orders. Purchase orders shall be submitted in any written or electronic form or by facsimile, setting out the quantity of Product required and the date for delivery. Cremer shall give its order confirmation in writing stating the quantity and Price (as defined below). Cremer shall not be obliged to deliver the Product in the absence of a written order confirmation given to Ultragenyx."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "Article 2(2)",
+   "parent": "c2",
+   "at": {
+    "start": 2584,
+    "end": 2715,
+    "quote": "2) Delivery of the Product in bulk form by Cremer shall be EXW (Incoterms 2010), unless otherwise agreed in writing by the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "Article 2(3)",
+   "parent": "c2",
+   "at": {
+    "start": 2717,
+    "end": 2870,
+    "quote": "3) Within [***] days of execution of this Agreement, Cremer shall deliver to Ultragenyx the Master Batch Record for the Product for Ultragenyx to review."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "Article 2(4)",
+   "parent": "c2",
+   "at": {
+    "start": 2872,
+    "end": 3047,
+    "quote": "4) All Product shall be delivered with the applicable certificate of analysis and batch records for the Product delivered and an invoice for the quantity of Product delivered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "Article 2(5)",
+   "parent": "c2",
+   "at": {
+    "start": 3049,
+    "end": 3461,
+    "quote": "5) If Ultragenyx obtains regulatory approval for the processed Product, the Parties shall enter into a separate commercial supply agreement for the Product that sets forth the forecasting and ordering mechanism for commercial supply of the Product, enablement of the manufacturing process in the event of a failure to supply, the term of such commercial supply agreement and other customary terms and conditions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "heading": "Prices and payment",
+   "at": {
+    "start": 3463,
+    "end": 4327,
+    "quote": "Article 3 Prices and payment\n\n1) The prices payable by Ultragenyx to Cremer for the Product (the \"Price\") shall be agreed [***] every contract year; provided, that the Price may not increase more than the [***] for such period or [***]%, whichever is higher. At the date of signing the Parties agree on a Price of €[***] per kilogram for the Product.\n\n2) If the parties cannot agree on a price for the Product by the beginning of a following contract year, Cremer may refuse to deliver the Product to Ultragenyx until the Parties agreed on a respective price.\n\n3) Payments shall be made by Ultragenyx in Euro and within [***] days after receipt of a proper invoice.\n\n4) Transfer of title with respect to any Product shall be subject to full payment and settlement of all claims Cremer may have against Ultragenyx in connection with the execution of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "Article 3(1)",
+   "parent": "c3",
+   "at": {
+    "start": 3493,
+    "end": 3813,
+    "quote": "1) The prices payable by Ultragenyx to Cremer for the Product (the \"Price\") shall be agreed [***] every contract year; provided, that the Price may not increase more than the [***] for such period or [***]%, whichever is higher. At the date of signing the Parties agree on a Price of €[***] per kilogram for the Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "Article 3(2)",
+   "parent": "c3",
+   "at": {
+    "start": 3815,
+    "end": 4022,
+    "quote": "2) If the parties cannot agree on a price for the Product by the beginning of a following contract year, Cremer may refuse to deliver the Product to Ultragenyx until the Parties agreed on a respective price."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "Article 3(3)",
+   "parent": "c3",
+   "at": {
+    "start": 4024,
+    "end": 4128,
+    "quote": "3) Payments shall be made by Ultragenyx in Euro and within [***] days after receipt of a proper invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "Article 3(4)",
+   "parent": "c3",
+   "at": {
+    "start": 4130,
+    "end": 4327,
+    "quote": "4) Transfer of title with respect to any Product shall be subject to full payment and settlement of all claims Cremer may have against Ultragenyx in connection with the execution of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "heading": "Specification; Warranties; Cremer's Liability; Indemnification",
+   "at": {
+    "start": 4329,
+    "end": 9355,
+    "quote": "Article 4 Specification; Warranties; Cremer's Liability; Indemnification\n\n1) The Parties assume that the Product constitutes an active pharmaceutical ingredient in the meaning of Sec. 4 para. 19 AMG. Ultragenyx shall process the Product into a pharmaceutical product in the meaning of Sec. 2 AMG and market the processed Product as a pharmaceutical product in the meaning of Sec 2 AMG and to perform clinical trials. Cremer does not participate in the processing, manufacturing and marketing of the respective pharmaceutical product or in the clinical trials.\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n2\n\n\n\n\n\n2) Upon execution of this Agreement and any purchase order, Cremer shall provide Ultragenyx with following documentation regarding the Product: Certificate of Analysis and the applicants' part of the Drug Master File once compiled.\n\n3) Cremer represents and warrants that all quantities of Product delivered under the Agreement were manufactured in accordance with GMP. The Product shall be free from defects if it is within the specifications according to Annex A.\n\n4) Cremer represents and warrants that it has not received any written notice from a third party alleging that the manufacture, use or sale of the Product infringes intellectual property rights of a third party.\n\n5) Ultragenyx will perform final release of the Product. Ultragenyx may rely on the documentation provided by Cremer and Ultragenyx will not need to independently test the Product unless Ultragenyx determines such independent testing is necessary. In the event that the Product fails to conform to the Product Specifications, and/or GMP, Ultragenyx may reject the Product by giving written notice to Cremer within [***] days after receipt of the Product and all documentation (except such [***] day period will not apply for any latent defect). Within [***] days following receipt of the rejected and returned Product from Ultragenyx, Cremer will, at Ultragenyx's choice, replace such quantity of Product with Product conforming to the Product Specifications, and GMP or refund Ultragenyx the Price paid for such Product.\n\n6) Cremer does not warrant or represent that the Product is effective in a pharmaceutical way within the meaning of Sec. 4 para. 19 AMG. Cremer does not warrant or represent that the Product is safe in a pharmaceutical and pharmacological way. Cremer does not warrant or represent that the Product is suitable for the intended Purpose by Ultragenyx. Cremer is not a pharmaceutical manufacturer within the meaning of Sec. 4 para. 18 AMG. Cremer's liability in connection with the Purpose and the processing and marketing of a pharmaceutical product is excluded. No. 9 below applies.\n\n7) Except for a claim arising out of Cremer's intentional misconduct or gross negligence under this Agreement, in the event of legal proceedings being instituted against Cremer by a third party arising out of Ultragenyx's development, processing and commercialization of the Product, Ultragenyx shall indemnify and keep indemnified Cremer in full against all damages, losses, injuries, costs and expenses in connection with such legal proceedings. Cremer will inform Ultragenyx about any legal proceedings being instituted against Cremer without delay. Ultragenyx shall control the respective legal proceedings but shall not settle any claim that admits fault on behalf of Cremer without Cremer's consent (not be unreasonably withheld).\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n3\n\n\n\n\n\n8) In the event of legal proceedings being instituted against Ultragenyx by a third party arising out of Cremer's intentional misconduct or gross negligence under this Agreement, Cremer shall indemnify and keep indemnified Ultragenyx in full against all damages, losses, injuries, costs and expenses in connection with such legal proceedings. Ultragenyx will inform Cremer about any legal proceedings being instituted against Ultragenyx without delay. Cremer shall control the respective legal proceedings but shall not settle any claim without Ultragenyx's consent (not be unreasonably withheld).\n\n9) Cremer's liability arising from this Agreement is limited to intentional misconduct or gross negligence. This limitation of liability does not apply to the injury of the life, body or health of a person, to claims according to the Product Liability Act (Produkthaftungsgesetz) or any other coercive legal liability claims.\n\n10) NEITHER PARTY MAY CLAIM AND NEITHER PARTY IS LIABLE FOR CLAIMS FOR INDIRECT DAMAGES AND LOSSES, SUCH AS SPECIAL OR CONSEQUENTIAL LOSS OR DAMAGE, ANY LOSS OF ACTUAL OR ANTICIPATED PROFIT, OR REVENUE, ANTICIPATED SAVINGS OR BUSINESS OR DAMAGE TO GOODWILL OR BRAND EQUITY, ARE EXCLUDED."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "Article 4(1)",
+   "parent": "c4",
+   "at": {
+    "start": 4403,
+    "end": 5098,
+    "quote": "1) The Parties assume that the Product constitutes an active pharmaceutical ingredient in the meaning of Sec. 4 para. 19 AMG. Ultragenyx shall process the Product into a pharmaceutical product in the meaning of Sec. 2 AMG and market the processed Product as a pharmaceutical product in the meaning of Sec 2 AMG and to perform clinical trials. Cremer does not participate in the processing, manufacturing and marketing of the respective pharmaceutical product or in the clinical trials.\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "Article 4(2)",
+   "parent": "c4",
+   "at": {
+    "start": 5104,
+    "end": 5335,
+    "quote": "2) Upon execution of this Agreement and any purchase order, Cremer shall provide Ultragenyx with following documentation regarding the Product: Certificate of Analysis and the applicants' part of the Drug Master File once compiled."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "Article 4(3)",
+   "parent": "c4",
+   "at": {
+    "start": 5337,
+    "end": 5569,
+    "quote": "3) Cremer represents and warrants that all quantities of Product delivered under the Agreement were manufactured in accordance with GMP. The Product shall be free from defects if it is within the specifications according to Annex A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "Article 4(4)",
+   "parent": "c4",
+   "at": {
+    "start": 5571,
+    "end": 5782,
+    "quote": "4) Cremer represents and warrants that it has not received any written notice from a third party alleging that the manufacture, use or sale of the Product infringes intellectual property rights of a third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "Article 4(5)",
+   "parent": "c4",
+   "at": {
+    "start": 5784,
+    "end": 6605,
+    "quote": "5) Ultragenyx will perform final release of the Product. Ultragenyx may rely on the documentation provided by Cremer and Ultragenyx will not need to independently test the Product unless Ultragenyx determines such independent testing is necessary. In the event that the Product fails to conform to the Product Specifications, and/or GMP, Ultragenyx may reject the Product by giving written notice to Cremer within [***] days after receipt of the Product and all documentation (except such [***] day period will not apply for any latent defect). Within [***] days following receipt of the rejected and returned Product from Ultragenyx, Cremer will, at Ultragenyx's choice, replace such quantity of Product with Product conforming to the Product Specifications, and GMP or refund Ultragenyx the Price paid for such Product."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6",
+   "label": "Article 4(6)",
+   "parent": "c4",
+   "at": {
+    "start": 6607,
+    "end": 7188,
+    "quote": "6) Cremer does not warrant or represent that the Product is effective in a pharmaceutical way within the meaning of Sec. 4 para. 19 AMG. Cremer does not warrant or represent that the Product is safe in a pharmaceutical and pharmacological way. Cremer does not warrant or represent that the Product is suitable for the intended Purpose by Ultragenyx. Cremer is not a pharmaceutical manufacturer within the meaning of Sec. 4 para. 18 AMG. Cremer's liability in connection with the Purpose and the processing and marketing of a pharmaceutical product is excluded. No. 9 below applies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.7",
+   "label": "Article 4(7)",
+   "parent": "c4",
+   "at": {
+    "start": 7190,
+    "end": 8136,
+    "quote": "7) Except for a claim arising out of Cremer's intentional misconduct or gross negligence under this Agreement, in the event of legal proceedings being instituted against Cremer by a third party arising out of Ultragenyx's development, processing and commercialization of the Product, Ultragenyx shall indemnify and keep indemnified Cremer in full against all damages, losses, injuries, costs and expenses in connection with such legal proceedings. Cremer will inform Ultragenyx about any legal proceedings being instituted against Cremer without delay. Ultragenyx shall control the respective legal proceedings but shall not settle any claim that admits fault on behalf of Cremer without Cremer's consent (not be unreasonably withheld).\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.8",
+   "label": "Article 4(8)",
+   "parent": "c4",
+   "at": {
+    "start": 8142,
+    "end": 8739,
+    "quote": "8) In the event of legal proceedings being instituted against Ultragenyx by a third party arising out of Cremer's intentional misconduct or gross negligence under this Agreement, Cremer shall indemnify and keep indemnified Ultragenyx in full against all damages, losses, injuries, costs and expenses in connection with such legal proceedings. Ultragenyx will inform Cremer about any legal proceedings being instituted against Ultragenyx without delay. Cremer shall control the respective legal proceedings but shall not settle any claim without Ultragenyx's consent (not be unreasonably withheld)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.9",
+   "label": "Article 4(9)",
+   "parent": "c4",
+   "at": {
+    "start": 8741,
+    "end": 9066,
+    "quote": "9) Cremer's liability arising from this Agreement is limited to intentional misconduct or gross negligence. This limitation of liability does not apply to the injury of the life, body or health of a person, to claims according to the Product Liability Act (Produkthaftungsgesetz) or any other coercive legal liability claims."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.10",
+   "label": "Article 4(10)",
+   "parent": "c4",
+   "at": {
+    "start": 9068,
+    "end": 9355,
+    "quote": "10) NEITHER PARTY MAY CLAIM AND NEITHER PARTY IS LIABLE FOR CLAIMS FOR INDIRECT DAMAGES AND LOSSES, SUCH AS SPECIAL OR CONSEQUENTIAL LOSS OR DAMAGE, ANY LOSS OF ACTUAL OR ANTICIPATED PROFIT, OR REVENUE, ANTICIPATED SAVINGS OR BUSINESS OR DAMAGE TO GOODWILL OR BRAND EQUITY, ARE EXCLUDED."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "heading": "Term and Termination",
+   "at": {
+    "start": 9357,
+    "end": 10193,
+    "quote": "Article 5 Term and Termination\n\n1) This Agreement shall become effective on the date of its execution and shall remain in force for three years (the \"Initial Term\"). Thereafter, the Agreement shall be automatically renewed for additional two year periods (each a \"Renewal Term\", the Initial Term and all Renewal Terms, the \"Term\") unless either Party notifies the other Party of its intention not to renew in writing at least three calendar months before the expiration of the then current Term.\n\n2) If a Party materially breaches an obligation under this Agreement and does not cure such breach within sixty (60) days of receiving notice of such breach from the non-breaching Party, the non-breaching Party may terminate this Agreement immediately upon written notice to the breaching Party.\n\n3) Every termination has to be in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "Article 5(1)",
+   "parent": "c5",
+   "at": {
+    "start": 9389,
+    "end": 9852,
+    "quote": "1) This Agreement shall become effective on the date of its execution and shall remain in force for three years (the \"Initial Term\"). Thereafter, the Agreement shall be automatically renewed for additional two year periods (each a \"Renewal Term\", the Initial Term and all Renewal Terms, the \"Term\") unless either Party notifies the other Party of its intention not to renew in writing at least three calendar months before the expiration of the then current Term."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "Article 5(2)",
+   "parent": "c5",
+   "at": {
+    "start": 9854,
+    "end": 10149,
+    "quote": "2) If a Party materially breaches an obligation under this Agreement and does not cure such breach within sixty (60) days of receiving notice of such breach from the non-breaching Party, the non-breaching Party may terminate this Agreement immediately upon written notice to the breaching Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "Article 5(3)",
+   "parent": "c5",
+   "at": {
+    "start": 10151,
+    "end": 10193,
+    "quote": "3) Every termination has to be in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "heading": "General Terms and Conditions",
+   "at": {
+    "start": 10195,
+    "end": 10308,
+    "quote": "Article 6 General Terms and Conditions\n\nThe application of General Terms and Conditions of any Party is excluded."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "heading": "Product Development",
+   "at": {
+    "start": 10310,
+    "end": 11207,
+    "quote": "Article 7 Product Development\n\nAt the request and expense of Ultragenyx, Cremer shall perform development work for Ultragenyx to develop new formulations of the Product. All such work shall be performed pursuant to a statement of work (including a budget) to be agreed upon by the Parties and attached as an annex to this Agreement (each, a \"Statement of Work\"). In the event that in the course of performing a Statement of Work new Product know­how and intellectual property rights may result, can be created or have been created the Parties will enter into a separate Agreement in order to define the rights and duties regarding the aforesaid know how and intellectual property rights.\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "Article 8",
+   "heading": "Invalidity",
+   "at": {
+    "start": 11213,
+    "end": 11586,
+    "quote": "Article 8 Invalidity\n\nIn the event that any individual clauses of these terms and conditions are, or shall become, invalid, this shall not affect the validity of the remaining clauses. An invalid condition shall be deemed to have been replaced by such provision which is legally valid and corresponds nearest to the economic purpose of the clause originally deemed invalid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "Article 9",
+   "heading": "Applicable Law; Modifications; Annexes; Miscellaneous",
+   "at": {
+    "start": 11588,
+    "end": 13718,
+    "quote": "Article 9 Applicable Law; Modifications; Annexes; Miscellaneous\n\n1) The laws of the Federal Republic of Germany shall apply to the Agreement and any legal relations thereof, especially any purchase order, between Cremer and Ultragenyx shall be governed by that law. The law of the United Nations Conventions of the formation of Agreements for the international sale of goods (CISG) is excluded. Exclusive place of Jurisdiction is Hamburg, Germany.\n\n2) No addition or modification to this Agreement shall be valid unless made in writing and signed by the Parties.\n\n3) The Annex attached to this Agreement form an integral part of the Agreement.\n\n4) This Agreement, including the Annexes and any Statement of Work, constitutes the entire agreement between the Parties concerning the subject matter hereof and supersedes all written or oral prior agreements or understandings with respect thereto except the Confidentiality Agreement between the parties dated September 26t h, 2012. This Agreement shall be binding upon and shall inure to the benefit of the Parties hereto, their successors and assigns.\n\n5) All waivers must be in writing and signed by the Party to be charged. Any waiver or failure to enforce any provision of this Agreement on one occasion will not be deemed a waiver of any other provision or of such provision on any other occasion.\n\n6) Each Party must deliver all notices, consents, and approvals required or permitted under this Agreement in writing to the other Party at the address specified above, by personal delivery, by certified or registered mail (postage prepaid and return receipt requested), by a nationally- recognized overnight carrier, or by facsimile transmission with electronic confirmation of transmission. Notice will be effective upon receipt or refusal of delivery. Each Party may change its address for receipt of notice by giving notice of such change to the other Party.\n\n7) This Agreement may be executed in counterparts by original signature, facsimile or PDF files, each of which shall be deemed an original, but all of which together shall constitute one and the same instrument.\n\n5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "Article 9(1)",
+   "parent": "c9",
+   "at": {
+    "start": 11653,
+    "end": 12035,
+    "quote": "1) The laws of the Federal Republic of Germany shall apply to the Agreement and any legal relations thereof, especially any purchase order, between Cremer and Ultragenyx shall be governed by that law. The law of the United Nations Conventions of the formation of Agreements for the international sale of goods (CISG) is excluded. Exclusive place of Jurisdiction is Hamburg, Germany."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "Article 9(2)",
+   "parent": "c9",
+   "at": {
+    "start": 12037,
+    "end": 12150,
+    "quote": "2) No addition or modification to this Agreement shall be valid unless made in writing and signed by the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.3",
+   "label": "Article 9(3)",
+   "parent": "c9",
+   "at": {
+    "start": 12152,
+    "end": 12231,
+    "quote": "3) The Annex attached to this Agreement form an integral part of the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.4",
+   "label": "Article 9(4)",
+   "parent": "c9",
+   "at": {
+    "start": 12233,
+    "end": 12688,
+    "quote": "4) This Agreement, including the Annexes and any Statement of Work, constitutes the entire agreement between the Parties concerning the subject matter hereof and supersedes all written or oral prior agreements or understandings with respect thereto except the Confidentiality Agreement between the parties dated September 26t h, 2012. This Agreement shall be binding upon and shall inure to the benefit of the Parties hereto, their successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.5",
+   "label": "Article 9(5)",
+   "parent": "c9",
+   "at": {
+    "start": 12690,
+    "end": 12938,
+    "quote": "5) All waivers must be in writing and signed by the Party to be charged. Any waiver or failure to enforce any provision of this Agreement on one occasion will not be deemed a waiver of any other provision or of such provision on any other occasion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.6",
+   "label": "Article 9(6)",
+   "parent": "c9",
+   "at": {
+    "start": 12940,
+    "end": 13502,
+    "quote": "6) Each Party must deliver all notices, consents, and approvals required or permitted under this Agreement in writing to the other Party at the address specified above, by personal delivery, by certified or registered mail (postage prepaid and return receipt requested), by a nationally- recognized overnight carrier, or by facsimile transmission with electronic confirmation of transmission. Notice will be effective upon receipt or refusal of delivery. Each Party may change its address for receipt of notice by giving notice of such change to the other Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.7",
+   "label": "Article 9(7)",
+   "parent": "c9",
+   "at": {
+    "start": 13504,
+    "end": 13718,
+    "quote": "7) This Agreement may be executed in counterparts by original signature, facsimile or PDF files, each of which shall be deemed an original, but all of which together shall constitute one and the same instrument.\n\n5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAx",
+   "label": "Annex A",
+   "heading": "Specification of the Product Trihepatanoin (Heptansäuretriglycerid)",
+   "at": {
+    "start": 13966,
+    "end": 14592,
+    "quote": "Annex A — Specification of the Product Trihepatanoin (Heptansäuretriglycerid)\n\nNo  Test   EP method  Limits\n\n1  [***] [***],  [***] 2  [***] [***]  [***] 3  [***] [***]  [***] 4  [***] [***]  [***] 5  [***] [***]  [***] 6  [***] [***]  [***] 7  [***] [***]  [***] 8  [***] [***]  [***] 9  [***] [***]  [***] 10  [***] [***]  [***] 11  [***] [***]  [***] 12  [***]  [***] 13  [***] [***]  [***] 18  [***] [***]  [***]\n\n[***] Certain information in this document has been omitted and filed separately with the Securities and Exchange Commission. Confidential treatment has been requested with respect to the omitted portions.\n\n7"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CREMER OLEO GmbH & Co KG",
+   "kind": "company",
+   "role": "Cremer",
+   "aliases": [
+    "Cremer",
+    "CREMER OLEO GmbH & Co. KG"
+   ],
+   "at": {
+    "start": 41,
+    "end": 65,
+    "quote": "CREMER OLEO GmbH & Co KG"
+   },
+   "mentions": [
+    {
+     "start": 41,
+     "end": 65,
+     "quote": "CREMER OLEO GmbH & Co KG"
+    },
+    {
+     "start": 143,
+     "end": 149,
+     "quote": "Cremer"
+    },
+    {
+     "start": 408,
+     "end": 414,
+     "quote": "Cremer"
+    },
+    {
+     "start": 686,
+     "end": 692,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1426,
+     "end": 1432,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1603,
+     "end": 1609,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1749,
+     "end": 1755,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1879,
+     "end": 1885,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2361,
+     "end": 2367,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2464,
+     "end": 2470,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2627,
+     "end": 2633,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2770,
+     "end": 2776,
+     "quote": "Cremer"
+    },
+    {
+     "start": 3532,
+     "end": 3538,
+     "quote": "Cremer"
+    },
+    {
+     "start": 3920,
+     "end": 3926,
+     "quote": "Cremer"
+    },
+    {
+     "start": 4241,
+     "end": 4247,
+     "quote": "Cremer"
+    },
+    {
+     "start": 4366,
+     "end": 4372,
+     "quote": "Cremer"
+    },
+    {
+     "start": 4746,
+     "end": 4752,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5164,
+     "end": 5170,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5340,
+     "end": 5346,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5574,
+     "end": 5580,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5894,
+     "end": 5900,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6184,
+     "end": 6190,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6419,
+     "end": 6425,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6610,
+     "end": 6616,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6744,
+     "end": 6750,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6851,
+     "end": 6857,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6957,
+     "end": 6963,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7044,
+     "end": 7050,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7227,
+     "end": 7233,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7360,
+     "end": 7366,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7522,
+     "end": 7528,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7638,
+     "end": 7644,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7721,
+     "end": 7727,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7863,
+     "end": 7869,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7878,
+     "end": 7884,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8247,
+     "end": 8253,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8321,
+     "end": 8327,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8508,
+     "end": 8514,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8594,
+     "end": 8600,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8744,
+     "end": 8750,
+     "quote": "Cremer"
+    },
+    {
+     "start": 10383,
+     "end": 10389,
+     "quote": "Cremer"
+    },
+    {
+     "start": 11801,
+     "end": 11807,
+     "quote": "Cremer"
+    },
+    {
+     "start": 13831,
+     "end": 13855,
+     "quote": "CREMER OLEO GmbH & Co KG"
+    },
+    {
+     "start": 13859,
+     "end": 13884,
+     "quote": "CREMER OLEO GmbH & Co. KG"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Ultragenyx Pharmaceutical Inc",
+   "kind": "company",
+   "role": "Ultragenyx",
+   "aliases": [
+    "Ultragenyx"
+   ],
+   "at": {
+    "start": 158,
+    "end": 187,
+    "quote": "Ultragenyx Pharmaceutical Inc"
+   },
+   "mentions": [
+    {
+     "start": 158,
+     "end": 187,
+     "quote": "Ultragenyx Pharmaceutical Inc"
+    },
+    {
+     "start": 300,
+     "end": 310,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 466,
+     "end": 476,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 705,
+     "end": 715,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 868,
+     "end": 878,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1143,
+     "end": 1153,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1446,
+     "end": 1456,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1623,
+     "end": 1633,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1824,
+     "end": 1834,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2167,
+     "end": 2177,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2571,
+     "end": 2581,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2794,
+     "end": 2804,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2849,
+     "end": 2859,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 3055,
+     "end": 3065,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 3518,
+     "end": 3528,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 3964,
+     "end": 3974,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 4053,
+     "end": 4063,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 4265,
+     "end": 4275,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 4529,
+     "end": 4539,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5185,
+     "end": 5195,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5787,
+     "end": 5797,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5841,
+     "end": 5851,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5905,
+     "end": 5915,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5971,
+     "end": 5981,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6122,
+     "end": 6132,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6407,
+     "end": 6417,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6435,
+     "end": 6445,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6562,
+     "end": 6572,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6945,
+     "end": 6955,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7399,
+     "end": 7409,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7474,
+     "end": 7484,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7657,
+     "end": 7667,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7743,
+     "end": 7753,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8204,
+     "end": 8214,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8365,
+     "end": 8375,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8485,
+     "end": 8495,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8568,
+     "end": 8578,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8687,
+     "end": 8697,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 10371,
+     "end": 10381,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 10425,
+     "end": 10435,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 11812,
+     "end": 11822,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 13798,
+     "end": 13827,
+     "quote": "Ultragenyx Pharmaceutical Inc"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 143,
+    "end": 149,
+    "quote": "Cremer"
+   },
+   "meaning": {
+    "start": 41,
+    "end": 65,
+    "quote": "CREMER OLEO GmbH & Co KG"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 143,
+     "end": 149,
+     "quote": "Cremer"
+    },
+    {
+     "start": 408,
+     "end": 414,
+     "quote": "Cremer"
+    },
+    {
+     "start": 686,
+     "end": 692,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1426,
+     "end": 1432,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1603,
+     "end": 1609,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1749,
+     "end": 1755,
+     "quote": "Cremer"
+    },
+    {
+     "start": 1879,
+     "end": 1885,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2361,
+     "end": 2367,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2464,
+     "end": 2470,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2627,
+     "end": 2633,
+     "quote": "Cremer"
+    },
+    {
+     "start": 2770,
+     "end": 2776,
+     "quote": "Cremer"
+    },
+    {
+     "start": 3532,
+     "end": 3538,
+     "quote": "Cremer"
+    },
+    {
+     "start": 3920,
+     "end": 3926,
+     "quote": "Cremer"
+    },
+    {
+     "start": 4241,
+     "end": 4247,
+     "quote": "Cremer"
+    },
+    {
+     "start": 4366,
+     "end": 4372,
+     "quote": "Cremer"
+    },
+    {
+     "start": 4746,
+     "end": 4752,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5164,
+     "end": 5170,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5340,
+     "end": 5346,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5574,
+     "end": 5580,
+     "quote": "Cremer"
+    },
+    {
+     "start": 5894,
+     "end": 5900,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6184,
+     "end": 6190,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6419,
+     "end": 6425,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6610,
+     "end": 6616,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6744,
+     "end": 6750,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6851,
+     "end": 6857,
+     "quote": "Cremer"
+    },
+    {
+     "start": 6957,
+     "end": 6963,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7044,
+     "end": 7050,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7227,
+     "end": 7233,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7360,
+     "end": 7366,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7522,
+     "end": 7528,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7638,
+     "end": 7644,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7721,
+     "end": 7727,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7863,
+     "end": 7869,
+     "quote": "Cremer"
+    },
+    {
+     "start": 7878,
+     "end": 7884,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8247,
+     "end": 8253,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8321,
+     "end": 8327,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8508,
+     "end": 8514,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8594,
+     "end": 8600,
+     "quote": "Cremer"
+    },
+    {
+     "start": 8744,
+     "end": 8750,
+     "quote": "Cremer"
+    },
+    {
+     "start": 10383,
+     "end": 10389,
+     "quote": "Cremer"
+    },
+    {
+     "start": 11801,
+     "end": 11807,
+     "quote": "Cremer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 300,
+    "end": 310,
+    "quote": "Ultragenyx"
+   },
+   "meaning": {
+    "start": 158,
+    "end": 187,
+    "quote": "Ultragenyx Pharmaceutical Inc"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 158,
+     "end": 168,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 300,
+     "end": 310,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 466,
+     "end": 476,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 705,
+     "end": 715,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 868,
+     "end": 878,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1143,
+     "end": 1153,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1446,
+     "end": 1456,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1623,
+     "end": 1633,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 1824,
+     "end": 1834,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2167,
+     "end": 2177,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2571,
+     "end": 2581,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2794,
+     "end": 2804,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 2849,
+     "end": 2859,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 3055,
+     "end": 3065,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 3518,
+     "end": 3528,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 3964,
+     "end": 3974,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 4053,
+     "end": 4063,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 4265,
+     "end": 4275,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 4529,
+     "end": 4539,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5185,
+     "end": 5195,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5787,
+     "end": 5797,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5841,
+     "end": 5851,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5905,
+     "end": 5915,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 5971,
+     "end": 5981,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6122,
+     "end": 6132,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6407,
+     "end": 6417,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6435,
+     "end": 6445,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6562,
+     "end": 6572,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 6945,
+     "end": 6955,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7399,
+     "end": 7409,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7474,
+     "end": 7484,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7657,
+     "end": 7667,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 7743,
+     "end": 7753,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8204,
+     "end": 8214,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8365,
+     "end": 8375,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8485,
+     "end": 8495,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8568,
+     "end": 8578,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 8687,
+     "end": 8697,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 10371,
+     "end": 10381,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 10425,
+     "end": 10435,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 11812,
+     "end": 11822,
+     "quote": "Ultragenyx"
+    },
+    {
+     "start": 13798,
+     "end": 13808,
+     "quote": "Ultragenyx"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 350,
+    "end": 355,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 41,
+    "end": 187,
+    "quote": "CREMER OLEO GmbH & Co KG, Glockengiesserwall 3, 20095 Hamburg,\n\nGermany\n\n— hereinafter referred to as Cremer —\n\nand\n\nUltragenyx Pharmaceutical Inc"
+   },
+   "uses": [
+    {
+     "start": 350,
+     "end": 355,
+     "quote": "Party"
+    },
+    {
+     "start": 9702,
+     "end": 9707,
+     "quote": "Party"
+    },
+    {
+     "start": 9727,
+     "end": 9732,
+     "quote": "Party"
+    },
+    {
+     "start": 9862,
+     "end": 9867,
+     "quote": "Party"
+    },
+    {
+     "start": 10034,
+     "end": 10039,
+     "quote": "Party"
+    },
+    {
+     "start": 10059,
+     "end": 10064,
+     "quote": "Party"
+    },
+    {
+     "start": 10143,
+     "end": 10148,
+     "quote": "Party"
+    },
+    {
+     "start": 10290,
+     "end": 10295,
+     "quote": "Party"
+    },
+    {
+     "start": 12742,
+     "end": 12747,
+     "quote": "Party"
+    },
+    {
+     "start": 12948,
+     "end": 12953,
+     "quote": "Party"
+    },
+    {
+     "start": 13071,
+     "end": 13076,
+     "quote": "Party"
+    },
+    {
+     "start": 13400,
+     "end": 13405,
+     "quote": "Party"
+    },
+    {
+     "start": 13496,
+     "end": 13501,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 377,
+    "end": 384,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 41,
+    "end": 187,
+    "quote": "CREMER OLEO GmbH & Co KG, Glockengiesserwall 3, 20095 Hamburg,\n\nGermany\n\n— hereinafter referred to as Cremer —\n\nand\n\nUltragenyx Pharmaceutical Inc"
+   },
+   "uses": [
+    {
+     "start": 377,
+     "end": 384,
+     "quote": "Parties"
+    },
+    {
+     "start": 666,
+     "end": 673,
+     "quote": "Parties"
+    },
+    {
+     "start": 1296,
+     "end": 1303,
+     "quote": "Parties"
+    },
+    {
+     "start": 2707,
+     "end": 2714,
+     "quote": "Parties"
+    },
+    {
+     "start": 3125,
+     "end": 3132,
+     "quote": "Parties"
+    },
+    {
+     "start": 3749,
+     "end": 3756,
+     "quote": "Parties"
+    },
+    {
+     "start": 3985,
+     "end": 3992,
+     "quote": "Parties"
+    },
+    {
+     "start": 4410,
+     "end": 4417,
+     "quote": "Parties"
+    },
+    {
+     "start": 10591,
+     "end": 10598,
+     "quote": "Parties"
+    },
+    {
+     "start": 10845,
+     "end": 10852,
+     "quote": "Parties"
+    },
+    {
+     "start": 12142,
+     "end": 12149,
+     "quote": "Parties"
+    },
+    {
+     "start": 12346,
+     "end": 12353,
+     "quote": "Parties"
+    },
+    {
+     "start": 12643,
+     "end": 12650,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 779,
+    "end": 786,
+    "quote": "Product"
+   },
+   "meaning": {
+    "start": 716,
+    "end": 740,
+    "quote": "the product Triheptanoin"
+   },
+   "uses": [
+    {
+     "start": 779,
+     "end": 786,
+     "quote": "Product"
+    },
+    {
+     "start": 902,
+     "end": 909,
+     "quote": "Product"
+    },
+    {
+     "start": 1045,
+     "end": 1052,
+     "quote": "Product"
+    },
+    {
+     "start": 1210,
+     "end": 1217,
+     "quote": "Product"
+    },
+    {
+     "start": 1350,
+     "end": 1357,
+     "quote": "Product"
+    },
+    {
+     "start": 1466,
+     "end": 1473,
+     "quote": "Product"
+    },
+    {
+     "start": 1655,
+     "end": 1662,
+     "quote": "Product"
+    },
+    {
+     "start": 1771,
+     "end": 1778,
+     "quote": "Product"
+    },
+    {
+     "start": 1854,
+     "end": 1861,
+     "quote": "Product"
+    },
+    {
+     "start": 2140,
+     "end": 2147,
+     "quote": "Product"
+    },
+    {
+     "start": 2317,
+     "end": 2324,
+     "quote": "Product"
+    },
+    {
+     "start": 2507,
+     "end": 2514,
+     "quote": "Product"
+    },
+    {
+     "start": 2603,
+     "end": 2610,
+     "quote": "Product"
+    },
+    {
+     "start": 2837,
+     "end": 2844,
+     "quote": "Product"
+    },
+    {
+     "start": 2879,
+     "end": 2886,
+     "quote": "Product"
+    },
+    {
+     "start": 2976,
+     "end": 2983,
+     "quote": "Product"
+    },
+    {
+     "start": 3029,
+     "end": 3036,
+     "quote": "Product"
+    },
+    {
+     "start": 3112,
+     "end": 3119,
+     "quote": "Product"
+    },
+    {
+     "start": 3197,
+     "end": 3204,
+     "quote": "Product"
+    },
+    {
+     "start": 3289,
+     "end": 3296,
+     "quote": "Product"
+    },
+    {
+     "start": 3547,
+     "end": 3554,
+     "quote": "Product"
+    },
+    {
+     "start": 3805,
+     "end": 3812,
+     "quote": "Product"
+    },
+    {
+     "start": 3865,
+     "end": 3872,
+     "quote": "Product"
+    },
+    {
+     "start": 3953,
+     "end": 3960,
+     "quote": "Product"
+    },
+    {
+     "start": 4171,
+     "end": 4178,
+     "quote": "Product"
+    },
+    {
+     "start": 4434,
+     "end": 4441,
+     "quote": "Product"
+    },
+    {
+     "start": 4558,
+     "end": 4565,
+     "quote": "Product"
+    },
+    {
+     "start": 4650,
+     "end": 4657,
+     "quote": "Product"
+    },
+    {
+     "start": 5239,
+     "end": 5246,
+     "quote": "Product"
+    },
+    {
+     "start": 5394,
+     "end": 5401,
+     "quote": "Product"
+    },
+    {
+     "start": 5478,
+     "end": 5485,
+     "quote": "Product"
+    },
+    {
+     "start": 5718,
+     "end": 5725,
+     "quote": "Product"
+    },
+    {
+     "start": 5832,
+     "end": 5839,
+     "quote": "Product"
+    },
+    {
+     "start": 5956,
+     "end": 5963,
+     "quote": "Product"
+    },
+    {
+     "start": 6054,
+     "end": 6061,
+     "quote": "Product"
+    },
+    {
+     "start": 6148,
+     "end": 6155,
+     "quote": "Product"
+    },
+    {
+     "start": 6230,
+     "end": 6237,
+     "quote": "Product"
+    },
+    {
+     "start": 6394,
+     "end": 6401,
+     "quote": "Product"
+    },
+    {
+     "start": 6481,
+     "end": 6488,
+     "quote": "Product"
+    },
+    {
+     "start": 6494,
+     "end": 6501,
+     "quote": "Product"
+    },
+    {
+     "start": 6597,
+     "end": 6604,
+     "quote": "Product"
+    },
+    {
+     "start": 6656,
+     "end": 6663,
+     "quote": "Product"
+    },
+    {
+     "start": 6790,
+     "end": 6797,
+     "quote": "Product"
+    },
+    {
+     "start": 6897,
+     "end": 6904,
+     "quote": "Product"
+    },
+    {
+     "start": 7465,
+     "end": 7472,
+     "quote": "Product"
+    },
+    {
+     "start": 8975,
+     "end": 8982,
+     "quote": "Product"
+    },
+    {
+     "start": 10320,
+     "end": 10327,
+     "quote": "Product"
+    },
+    {
+     "start": 10471,
+     "end": 10478,
+     "quote": "Product"
+    },
+    {
+     "start": 10743,
+     "end": 10750,
+     "quote": "Product"
+    },
+    {
+     "start": 13997,
+     "end": 14004,
+     "quote": "Product"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1012,
+    "end": 1015,
+    "quote": "AMG"
+   },
+   "meaning": {
+    "start": 965,
+    "end": 991,
+    "quote": "German Pharmaceuticals Act"
+   },
+   "uses": [
+    {
+     "start": 1012,
+     "end": 1015,
+     "quote": "AMG"
+    },
+    {
+     "start": 1271,
+     "end": 1274,
+     "quote": "AMG"
+    },
+    {
+     "start": 4524,
+     "end": 4527,
+     "quote": "AMG"
+    },
+    {
+     "start": 4621,
+     "end": 4624,
+     "quote": "AMG"
+    },
+    {
+     "start": 4710,
+     "end": 4713,
+     "quote": "AMG"
+    },
+    {
+     "start": 6739,
+     "end": 6742,
+     "quote": "AMG"
+    },
+    {
+     "start": 7039,
+     "end": 7042,
+     "quote": "AMG"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1118,
+    "end": 1125,
+    "quote": "Purpose"
+   },
+   "meaning": {
+    "start": 890,
+    "end": 1065,
+    "quote": "process the Product into a pharmaceutical product in the meaning of Sec. 2 German Pharmaceuticals Act (Arzneimittelgesetz—AMG) and to market the processed Product in the Field"
+   },
+   "uses": [
+    {
+     "start": 1118,
+     "end": 1125,
+     "quote": "Purpose"
+    },
+    {
+     "start": 6934,
+     "end": 6941,
+     "quote": "Purpose"
+    },
+    {
+     "start": 7086,
+     "end": 7093,
+     "quote": "Purpose"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1573,
+    "end": 1595,
+    "quote": "Product Specifications"
+   },
+   "meaning": {
+    "start": 1503,
+    "end": 1566,
+    "quote": "the product specification attached to this Agreement as Annex A"
+   },
+   "uses": [
+    {
+     "start": 1573,
+     "end": 1595,
+     "quote": "Product Specifications"
+    },
+    {
+     "start": 6086,
+     "end": 6108,
+     "quote": "Product Specifications"
+    },
+    {
+     "start": 6520,
+     "end": 6542,
+     "quote": "Product Specifications"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1740,
+    "end": 1745,
+    "quote": "Field"
+   },
+   "meaning": {
+    "start": 1714,
+    "end": 1719,
+    "quote": "[***]"
+   },
+   "uses": [
+    {
+     "start": 1060,
+     "end": 1065,
+     "quote": "Field"
+    },
+    {
+     "start": 1740,
+     "end": 1745,
+     "quote": "Field"
+    },
+    {
+     "start": 1813,
+     "end": 1818,
+     "quote": "Field"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 3561,
+    "end": 3566,
+    "quote": "Price"
+   },
+   "meaning": {
+    "start": 3496,
+    "end": 3554,
+    "quote": "The prices payable by Ultragenyx to Cremer for the Product"
+   },
+   "uses": [
+    {
+     "start": 2438,
+     "end": 2443,
+     "quote": "Price"
+    },
+    {
+     "start": 3561,
+     "end": 3566,
+     "quote": "Price"
+    },
+    {
+     "start": 3631,
+     "end": 3636,
+     "quote": "Price"
+    },
+    {
+     "start": 3768,
+     "end": 3773,
+     "quote": "Price"
+    },
+    {
+     "start": 6577,
+     "end": 6582,
+     "quote": "Price"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 9507,
+    "end": 9519,
+    "quote": "Initial Term"
+   },
+   "meaning": {
+    "start": 9489,
+    "end": 9500,
+    "quote": "three years"
+   },
+   "uses": [
+    {
+     "start": 9507,
+     "end": 9519,
+     "quote": "Initial Term"
+    },
+    {
+     "start": 9640,
+     "end": 9652,
+     "quote": "Initial Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 9621,
+    "end": 9633,
+    "quote": "Renewal Term"
+   },
+   "meaning": {
+    "start": 9584,
+    "end": 9611,
+    "quote": "additional two year periods"
+   },
+   "uses": [
+    {
+     "start": 9621,
+     "end": 9633,
+     "quote": "Renewal Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 9681,
+    "end": 9685,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 9636,
+    "end": 9674,
+    "quote": "the Initial Term and all Renewal Terms"
+   },
+   "uses": [
+    {
+     "start": 9367,
+     "end": 9371,
+     "quote": "Term"
+    },
+    {
+     "start": 9681,
+     "end": 9685,
+     "quote": "Term"
+    },
+    {
+     "start": 9847,
+     "end": 9851,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 10652,
+    "end": 10669,
+    "quote": "Statement of Work"
+   },
+   "meaning": {
+    "start": 10525,
+    "end": 10641,
+    "quote": "a statement of work (including a budget) to be agreed upon by the Parties and attached as an annex to this Agreement"
+   },
+   "uses": [
+    {
+     "start": 10652,
+     "end": 10669,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 10721,
+     "end": 10738,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 12282,
+     "end": 12299,
+     "quote": "Statement of Work"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 11964,
+    "end": 11968,
+    "quote": "CISG"
+   },
+   "meaning": {
+    "start": 11869,
+    "end": 11962,
+    "quote": "United Nations Conventions of the formation of Agreements for the international sale of goods"
+   },
+   "uses": [
+    {
+     "start": 11964,
+     "end": 11968,
+     "quote": "CISG"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2515,
+    "end": 2581,
+    "quote": "in the absence of a written order confirmation given to Ultragenyx"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2665,
+    "end": 2714,
+    "quote": "unless otherwise agreed in writing by the Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3052,
+    "end": 3119,
+    "quote": "If Ultragenyx obtains regulatory approval for the processed Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3818,
+    "end": 3918,
+    "quote": "If the parties cannot agree on a price for the Product by the beginning of a following contract year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5321,
+    "end": 5334,
+    "quote": "once compiled"
+   },
+   "note": "Applies to the Drug Master File part only.",
+   "found_by": "b"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 5964,
+    "end": 6030,
+    "quote": "unless Ultragenyx determines such independent testing is necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6032,
+    "end": 6120,
+    "quote": "In the event that the Product fails to conform to the Product Specifications, and/or GMP"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 6261,
+    "end": 6326,
+    "quote": "except such [***] day period will not apply for any latent defect"
+   },
+   "note": "Lifts only the time limit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 7193,
+    "end": 7299,
+    "quote": "Except for a claim arising out of Cremer's intentional misconduct or gross negligence under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7301,
+    "end": 7472,
+    "quote": "in the event of legal proceedings being instituted against Cremer by a third party arising out of Ultragenyx's development, processing and commercialization of the Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 7870,
+    "end": 7894,
+    "quote": "without Cremer's consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 8145,
+    "end": 8319,
+    "quote": "In the event of legal proceedings being instituted against Ultragenyx by a third party arising out of Cremer's intentional misconduct or gross negligence under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": {
+    "start": 8679,
+    "end": 8707,
+    "quote": "without Ultragenyx's consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 8878,
+    "end": 9065,
+    "quote": "does not apply to the injury of the life, body or health of a person, to claims according to the Product Liability Act (Produkthaftungsgesetz) or any other coercive legal liability claims"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 9857,
+    "end": 10039,
+    "quote": "If a Party materially breaches an obligation under this Agreement and does not cure such breach within sixty (60) days of receiving notice of such breach from the non-breaching Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 10341,
+    "end": 10381,
+    "quote": "At the request and expense of Ultragenyx"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 10673,
+    "end": 10840,
+    "quote": "In the event that in the course of performing a Statement of Work new Product know­how and intellectual property rights may result, can be created or have been created"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2727,
+    "end": 2737,
+    "quote": "[***] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4083,
+    "end": 4093,
+    "quote": "[***] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6198,
+    "end": 6208,
+    "quote": "[***] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6273,
+    "end": 6282,
+    "quote": "[***] day"
+   },
+   "note": "Repeats the period just given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6336,
+    "end": 6346,
+    "quote": "[***] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 9489,
+    "end": 9500,
+    "quote": "three years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 9595,
+    "end": 9603,
+    "quote": "two year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 9783,
+    "end": 9804,
+    "quote": "three calendar months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9960,
+    "end": 9975,
+    "quote": "sixty (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2012-09-26",
+   "role": "other",
+   "at": {
+    "start": 12545,
+    "end": 12566,
+    "quote": "September 26t h, 2012"
+   },
+   "note": "Date of the separate Confidentiality Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2012-11-19",
+   "role": "signature",
+   "at": {
+    "start": 13733,
+    "end": 13753,
+    "quote": "November 19t h, 2012"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 2741,
+    "end": 2768,
+    "quote": "execution of this Agreement"
+   },
+   "at": {
+    "start": 2720,
+    "end": 2768,
+    "quote": "Within [***] days of execution of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": {
+    "start": 3880,
+    "end": 3918,
+    "quote": "beginning of a following contract year"
+   },
+   "at": {
+    "start": 3873,
+    "end": 3918,
+    "quote": "by the beginning of a following contract year"
+   },
+   "note": "Time limit inside the condition.",
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "until",
+   "anchor": {
+    "start": 3981,
+    "end": 4021,
+    "quote": "the Parties agreed on a respective price"
+   },
+   "at": {
+    "start": 3975,
+    "end": 4021,
+    "quote": "until the Parties agreed on a respective price"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 4100,
+    "end": 4127,
+    "quote": "receipt of a proper invoice"
+   },
+   "at": {
+    "start": 4076,
+    "end": 4127,
+    "quote": "within [***] days after receipt of a proper invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 5112,
+    "end": 5162,
+    "quote": "execution of this Agreement and any purchase order"
+   },
+   "at": {
+    "start": 5107,
+    "end": 5162,
+    "quote": "Upon execution of this Agreement and any purchase order"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 6215,
+    "end": 6259,
+    "quote": "receipt of the Product and all documentation"
+   },
+   "at": {
+    "start": 6191,
+    "end": 6259,
+    "quote": "within [***] days after receipt of the Product and all documentation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 6357,
+    "end": 6417,
+    "quote": "receipt of the rejected and returned Product from Ultragenyx"
+   },
+   "at": {
+    "start": 6329,
+    "end": 6417,
+    "quote": "Within [***] days following receipt of the rejected and returned Product from Ultragenyx"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 7728,
+    "end": 7741,
+    "quote": "without delay"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 8579,
+    "end": 8592,
+    "quote": "without delay"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 9816,
+    "end": 9851,
+    "quote": "expiration of the then current Term"
+   },
+   "at": {
+    "start": 9774,
+    "end": 9851,
+    "quote": "at least three calendar months before the expiration of the then current Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 9979,
+    "end": 10039,
+    "quote": "receiving notice of such breach from the non-breaching Party"
+   },
+   "at": {
+    "start": 9953,
+    "end": 10039,
+    "quote": "within sixty (60) days of receiving notice of such breach from the non-breaching Party"
+   },
+   "note": "Time to cure, inside the condition for terminating.",
+   "found_by": "a"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "anchor": {
+    "start": 10111,
+    "end": 10148,
+    "quote": "written notice to the breaching Party"
+   },
+   "at": {
+    "start": 10094,
+    "end": 10148,
+    "quote": "immediately upon written notice to the breaching Party"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 3668,
+    "end": 3720,
+    "quote": "[***] for such period or [***]%, whichever is higher"
+   },
+   "role": "maximum price increase",
+   "note": "Both figures are blacked out.",
+   "found_by": "a"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": {
+    "start": 3693,
+    "end": 3699,
+    "quote": "[***]%"
+   },
+   "role": "maximum price increase",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": {
+    "start": 3777,
+    "end": 3796,
+    "quote": "€[***] per kilogram"
+   },
+   "role": "price",
+   "currency": "EUR",
+   "per": "kilogram",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": {
+    "start": 6577,
+    "end": 6604,
+    "quote": "Price paid for such Product"
+   },
+   "role": "refund",
+   "found_by": "b"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1433,
+    "end": 1438,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1439,
+    "end": 1566,
+    "quote": "supply Ultragenyx with the Product free from defect and meeting the product specification attached to this Agreement as Annex A"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1610,
+    "end": 1615,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1616,
+    "end": 1672,
+    "quote": "supply Ultragenyx exclusively with the Product worldwide"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Exclusivity is limited to the Field by the next sentence.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1756,
+    "end": 1759,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1760,
+    "end": 1818,
+    "quote": "supply the Product to other customers outside of the Field"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1835,
+    "end": 1840,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1841,
+    "end": 1885,
+    "quote": "purchase the Product exclusively from Cremer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2148,
+    "end": 2152,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2153,
+    "end": 2201,
+    "quote": "be ordered by Ultragenyx through purchase orders"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2219,
+    "end": 2224,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2225,
+    "end": 2359,
+    "quote": "be submitted in any written or electronic form or by facsimile, setting out the quantity of Product required and the date for delivery"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2368,
+    "end": 2373,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2374,
+    "end": 2443,
+    "quote": "give its order confirmation in writing stating the quantity and Price"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": {
+    "start": 2471,
+    "end": 2494,
+    "quote": "shall not be obliged to"
+   },
+   "action": {
+    "start": 2495,
+    "end": 2514,
+    "quote": "deliver the Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2634,
+    "end": 2639,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2640,
+    "end": 2663,
+    "quote": "be EXW (Incoterms 2010)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2777,
+    "end": 2782,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2783,
+    "end": 2869,
+    "quote": "deliver to Ultragenyx the Master Batch Record for the Product for Ultragenyx to review"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 2887,
+    "end": 2892,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2893,
+    "end": 3046,
+    "quote": "be delivered with the applicable certificate of analysis and batch records for the Product delivered and an invoice for the quantity of Product delivered"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3133,
+    "end": 3138,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3139,
+    "end": 3460,
+    "quote": "enter into a separate commercial supply agreement for the Product that sets forth the forecasting and ordering mechanism for commercial supply of the Product, enablement of the manufacturing process in the event of a failure to supply, the term of such commercial supply agreement and other customary terms and conditions"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3637,
+    "end": 3644,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 3645,
+    "end": 3720,
+    "quote": "increase more than the [***] for such period or [***]%, whichever is higher"
+   },
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "note": "A limit on the price itself; the text names nobody who must keep to it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 3927,
+    "end": 3930,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3931,
+    "end": 3974,
+    "quote": "refuse to deliver the Product to Ultragenyx"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "note": "Clause 3(1) says prices 'shall be agreed' each year. That is an agreement to agree, so it is not a norm and this is not a consequence of one.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4036,
+    "end": 4041,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4042,
+    "end": 4071,
+    "quote": "be made by Ultragenyx in Euro"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4540,
+    "end": 4545,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4546,
+    "end": 4624,
+    "quote": "process the Product into a pharmaceutical product in the meaning of Sec. 2 AMG"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4540,
+    "end": 4545,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4629,
+    "end": 4713,
+    "quote": "market the processed Product as a pharmaceutical product in the meaning of Sec 2 AMG"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4540,
+    "end": 4545,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4721,
+    "end": 4744,
+    "quote": "perform clinical trials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 5171,
+    "end": 5176,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5177,
+    "end": 5320,
+    "quote": "provide Ultragenyx with following documentation regarding the Product: Certificate of Analysis and the applicants' part of the Drug Master File"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5347,
+    "end": 5375,
+    "quote": "represents and warrants that"
+   },
+   "action": {
+    "start": 5376,
+    "end": 5472,
+    "quote": "all quantities of Product delivered under the Agreement were manufactured in accordance with GMP"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Past tense, but it covers every future delivery, so it is read as a standard for the goods. The next sentence, 'shall be free from defects if it is within the specifications', says when Product counts as free from defects and is not a norm.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5798,
+    "end": 5802,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5803,
+    "end": 5839,
+    "quote": "perform final release of the Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 5852,
+    "end": 5855,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5856,
+    "end": 5900,
+    "quote": "rely on the documentation provided by Cremer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "exemption",
+   "trigger": {
+    "start": 5916,
+    "end": 5932,
+    "quote": "will not need to"
+   },
+   "action": {
+    "start": 5933,
+    "end": 5963,
+    "quote": "independently test the Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 6133,
+    "end": 6136,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6137,
+    "end": 6190,
+    "quote": "reject the Product by giving written notice to Cremer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6426,
+    "end": 6430,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6456,
+    "end": 6604,
+    "quote": "replace such quantity of Product with Product conforming to the Product Specifications, and GMP or refund Ultragenyx the Price paid for such Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "Replacement or refund, at Ultragenyx's choice.",
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "exemption",
+   "trigger": {
+    "start": 7155,
+    "end": 7166,
+    "quote": "is excluded"
+   },
+   "action": {
+    "start": 7053,
+    "end": 7154,
+    "quote": "liability in connection with the Purpose and the processing and marketing of a pharmaceutical product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7485,
+    "end": 7490,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7491,
+    "end": 7636,
+    "quote": "indemnify and keep indemnified Cremer in full against all damages, losses, injuries, costs and expenses in connection with such legal proceedings"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 7645,
+    "end": 7649,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7650,
+    "end": 7727,
+    "quote": "inform Ultragenyx about any legal proceedings being instituted against Cremer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 7754,
+    "end": 7759,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7760,
+    "end": 7800,
+    "quote": "control the respective legal proceedings"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7805,
+    "end": 7814,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7815,
+    "end": 7869,
+    "quote": "settle any claim that admits fault on behalf of Cremer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7896,
+    "end": 7899,
+    "quote": "not"
+   },
+   "action": {
+    "start": 7900,
+    "end": 7924,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Bracketed duty: the consent of Cremer may not be unreasonably withheld.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8328,
+    "end": 8333,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8334,
+    "end": 8483,
+    "quote": "indemnify and keep indemnified Ultragenyx in full against all damages, losses, injuries, costs and expenses in connection with such legal proceedings"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 8496,
+    "end": 8500,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8501,
+    "end": 8578,
+    "quote": "inform Cremer about any legal proceedings being instituted against Ultragenyx"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 8601,
+    "end": 8606,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8607,
+    "end": 8647,
+    "quote": "control the respective legal proceedings"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8652,
+    "end": 8661,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8662,
+    "end": 8678,
+    "quote": "settle any claim"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8709,
+    "end": 8712,
+    "quote": "not"
+   },
+   "action": {
+    "start": 8713,
+    "end": 8737,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bracketed duty: the consent of Ultragenyx may not be unreasonably withheld.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "trigger": {
+    "start": 8791,
+    "end": 8804,
+    "quote": "is limited to"
+   },
+   "action": {
+    "start": 8753,
+    "end": 8847,
+    "quote": "liability arising from this Agreement is limited to intentional misconduct or gross negligence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "Cremer is not liable for anything less than gross negligence.",
+   "found_by": "a"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9072,
+    "end": 9089,
+    "quote": "NEITHER PARTY MAY"
+   },
+   "action": {
+    "start": 9090,
+    "end": 9340,
+    "quote": "CLAIM AND NEITHER PARTY IS LIABLE FOR CLAIMS FOR INDIRECT DAMAGES AND LOSSES, SUCH AS SPECIAL OR CONSEQUENTIAL LOSS OR DAMAGE, ANY LOSS OF ACTUAL OR ANTICIPATED PROFIT, OR REVENUE, ANTICIPATED SAVINGS OR BUSINESS OR DAMAGE TO GOODWILL OR BRAND EQUITY"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n40",
+   "type": "exemption",
+   "trigger": {
+    "start": 9100,
+    "end": 9127,
+    "quote": "NEITHER PARTY IS LIABLE FOR"
+   },
+   "action": {
+    "start": 9128,
+    "end": 9340,
+    "quote": "CLAIMS FOR INDIRECT DAMAGES AND LOSSES, SUCH AS SPECIAL OR CONSEQUENTIAL LOSS OR DAMAGE, ANY LOSS OF ACTUAL OR ANTICIPATED PROFIT, OR REVENUE, ANTICIPATED SAVINGS OR BUSINESS OR DAMAGE TO GOODWILL OR BRAND EQUITY"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "action": {
+    "start": 9708,
+    "end": 9773,
+    "quote": "notifies the other Party of its intention not to renew in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "No trigger word: the right to stop renewal is stated as an exception to automatic renewal.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 10065,
+    "end": 10068,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10069,
+    "end": 10093,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l11",
+    "l12"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 10172,
+    "end": 10178,
+    "quote": "has to"
+   },
+   "action": {
+    "start": 10179,
+    "end": 10192,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 10390,
+    "end": 10395,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10396,
+    "end": 10478,
+    "quote": "perform development work for Ultragenyx to develop new formulations of the Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 10494,
+    "end": 10499,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10500,
+    "end": 10641,
+    "quote": "be performed pursuant to a statement of work (including a budget) to be agreed upon by the Parties and attached as an annex to this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 10853,
+    "end": 10857,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10858,
+    "end": 10996,
+    "quote": "enter into a separate Agreement in order to define the rights and duties regarding the aforesaid know how and intellectual property rights"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": {
+    "start": 11983,
+    "end": 12034,
+    "quote": "Exclusive place of Jurisdiction is Hamburg, Germany"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed place for disputes, with no duty word.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12705,
+    "end": 12709,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12710,
+    "end": 12761,
+    "quote": "be in writing and signed by the Party to be charged"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 12954,
+    "end": 12958,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12959,
+    "end": 13331,
+    "quote": "deliver all notices, consents, and approvals required or permitted under this Agreement in writing to the other Party at the address specified above, by personal delivery, by certified or registered mail (postage prepaid and return receipt requested), by a nationally- recognized overnight carrier, or by facsimile transmission with electronic confirmation of transmission"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": {
+    "start": 13406,
+    "end": 13409,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13410,
+    "end": 13501,
+    "quote": "change its address for receipt of notice by giving notice of such change to the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 1559,
+    "end": 1566,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 5561,
+    "end": 5568,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c4.9"
+   ],
+   "at": {
+    "start": 7168,
+    "end": 7173,
+    "quote": "No. 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 10618,
+    "end": 10641,
+    "quote": "annex to this Agreement"
+   },
+   "note": "A future annex for each Statement of Work.",
+   "found_by": "a"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 12159,
+    "end": 12164,
+    "quote": "Annex"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 12266,
+    "end": 12273,
+    "quote": "Annexes"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "at": {
+    "start": 6050,
+    "end": 6120,
+    "quote": "the Product fails to conform to the Product Specifications, and/or GMP"
+   },
+   "norm": "n25",
+   "duty": "n1",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "at": {
+    "start": 6050,
+    "end": 6120,
+    "quote": "the Product fails to conform to the Product Specifications, and/or GMP"
+   },
+   "norm": "n26",
+   "duty": "n1",
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n21",
+   "at": {
+    "start": 6050,
+    "end": 6120,
+    "quote": "the Product fails to conform to the Product Specifications, and/or GMP"
+   },
+   "norm": "n25",
+   "found_by": "settling"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n21",
+   "at": {
+    "start": 6050,
+    "end": 6120,
+    "quote": "the Product fails to conform to the Product Specifications, and/or GMP"
+   },
+   "norm": "n26",
+   "found_by": "settling"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "at": {
+    "start": 9860,
+    "end": 9922,
+    "quote": "a Party materially breaches an obligation under this Agreement"
+   },
+   "norm": "n42",
+   "found_by": "a"
+  }
+ ]
+}

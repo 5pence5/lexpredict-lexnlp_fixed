@@ -1,0 +1,2267 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-mphase-cobranding",
+ "language": "en",
+ "title": "MphaseTechnologiesInc 20030911 10-K EX-10.15 1560667 EX-10.15 Co-Branding Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "co-branding",
+ "split": "dev",
+ "group": "cuad-mphasetechnologiesinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "c00e73fa23804a8ea70f011dfaca0debf75bccdeb375ca864cbf2a36a0ff4ce8",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 917,
+    "end": 1087,
+    "quote": "1.       mPhase may apply only the exact logo shown on Schedule A of this          Agreement (the \"Lucent Co-Branding Logo\"} in Approved Uses for mPhase's          Goods."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 1089,
+    "end": 1509,
+    "quote": "2.       mPhase agrees to abide by the guidelines appearing on Schedule B of          this Agreement specifying the dimensions, requirements and          specifications, and the review process related to use of the Lucent          Co-Branding Logo. mPhase understands that these guidelines may be          updated from time to time and agrees to abide by those updates as well          as the guidelines provided herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1511,
+    "end": 1878,
+    "quote": "3.       In the event that mPhase's use of the Lucent Co-Branding Logo, in the          sole judgment of Lucent, may adversely affect Lucent's rights to the          mark shown on Schedule A or the marks and names LUCENT, LUCENT          TECHNOLOGIES or LUCENT INNOVATION RING DESIGN, Lucent may upon written          notification to mPhase, terminate this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1880,
+    "end": 2168,
+    "quote": "4.       mPhase agrees that it acquires no rights to the Lucent Co-Branding Logo          nor to the marks LUCENT, LUCENT TECHNOLOGIES or LUCENT INNOVATION RING          DESIGN, by its use and that any use of the Lucent Co-Branding Logo by          mPhase inures to the benefit of Lucent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 2170,
+    "end": 2540,
+    "quote": "5.       mPhase agrees not to adopt any designation which is confusingly similar          to the Lucent Co-Branding Logo or Lucent's marks LUCENT, LUCENT          TECHNOLOGIES or LUCENT INNOVATION RING DESIGN. Any attempt to do so          shall be a breach of this Agreement and Lucent may terminate this          Agreement without notice in the event of such a breach."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 2542,
+    "end": 2746,
+    "quote": "6.       This Agreement shall terminate in the event of a significant change in          the management or ownership of mPhase or in the event mPhase is the          subject of any bankruptcy proceedings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 2748,
+    "end": 3018,
+    "quote": "7.       Lucent is generally aware of the current quality of mPhase's Goods.          mPhase agrees to maintain the quality of its Goods associated with the          Lucent Co-Branding Logo to a level of quality comparable to the current          quality of their Goods."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 3020,
+    "end": 3249,
+    "quote": "8.       If Lucent determines that mPhase's Goods are no longer maintained at          the current level of quality, Lucent shall so notify mPhase, in          writing, and Lucent shall have the right to terminate this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 3251,
+    "end": 3543,
+    "quote": "9.       mPhase agrees to allow Lucent to inspect the Approved Uses bearing the          Lucent Co-Branding Logo, to ensure that those uses reviewed and          approved pursuant to the procedure set forth in Schedule B continue to          be in compliance with the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 3545,
+    "end": 4202,
+    "quote": "10.      In the event that mPhase becomes aware of any unauthorized use of the          Lucent Co-Branding Logo or other Lucent marks by third parties, mPhase          agrees to promptly notify Lucent and to cooperate fully, at Lucent's          expense, in any enforcement of Lucent's rights against such third\n\nSource: MPHASE TECHNOLOGIES INC, 10-K, 9/11/2003\n\n\n\n\n\nparties. Nothing contained in this paragraph shall be construed to          require Lucent to enforce any rights against third parties or to          restrict Lucent's rights to license or consent to such third parties'          use of the Lucent Co-Branding Logo or any other Lucent marks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 4204,
+    "end": 4741,
+    "quote": "11.      The Term of this Agreement will commence on the date above, and shall          continue for a term of one (1) year. mPhase shall have the right to          annually renew this agreement for a period of one year upon each annual          expiration with the written consent of Lucent, which written consent          shall not be unreasonably withheld. Either party wishing to terminate          the Agreement must give written notice to the other party at least          thirty (30) days prior to the desired date of termination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 4743,
+    "end": 5033,
+    "quote": "12.      Upon termination of this Agreement, mPhase shall immediately cease use          of the Lucent Co-Branding Logo, provided, however, that mPhase shall          have no obligation to remove such Co-Branding Logo from any Goods sold          prior to the date of such termination.\n\n-2-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 5035,
+    "end": 5227,
+    "quote": "13.      Neither Party shall be liable to the other for special, incidental, or          consequential damages, even if such Party has been advised of the          possibility of such damages."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 5229,
+    "end": 5338,
+    "quote": "14.      This Agreement shall not be assigned by mPhase without the prior          written consent of Lucent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 5340,
+    "end": 5474,
+    "quote": "15.      The validity, construction and performance of this Agreement shall be          governed by the laws of the State of New York."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": {
+    "start": 5476,
+    "end": 5869,
+    "quote": "16.      This Agreement, including the Schedules and Addenda hereto, constitutes          the entire Agreement between the Parties concerning the subject matter          hereof and supersedes all proposals, oral or written, all negotiations,          conversations, and/or discussions between the Parties relating to this          Agreement and all past courses of dealing or industry customs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Schedule A",
+   "at": {
+    "start": 6506,
+    "end": 6764,
+    "quote": "Schedule A                                    ----------\n\n------------------\n\nTechnology                                By\n\n[graphic]                               Lucent Technologies\n\n------------------\n\n-4-\n\nSource: MPHASE TECHNOLOGIES INC, 10-K, 9/11/2003"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "Schedule B",
+   "heading": "Co-Branding Guidelines",
+   "at": {
+    "start": 6770,
+    "end": 8321,
+    "quote": "Schedule B                                    ----------\n\nCo-Branding Guidelines\n\nControl Specifications\n\no  Consistent with our guidelines, 'Bell Labs Innovations' from the Lucent Logo    can never appear on co-branded offers.\n\no  The 2-logos of each company can never be combined to form a compositE logo    or suggest the \"two company's\" are part of one company.\n\no  Our Logo must always maintain a staging of 1/2 the diameter of the Innovation    Ring of clearspace.\n\no  The Lucent Logo may be reproduced in black or with the Innovation Ring in    Lucent Red with black type.\n\no  The Lucent co-branding Art shown in Schedule A above may not be altered in    any way from the form in which it is provided to mPhase by Lucent    Technologies.\n\no  Since our mark is prominent, it is important that a form of each new or    initial use of the Lucent Co-Branding Logo be reviewed individually prior to    implementation. Although mPhase may receive Co-branding approval for one    application, it has not been granted 'blanket use' of the Co-Branding Logo or    the Lucent Marks on all other applications.\n\no  Samples of each new or initial use of the Lucent Co-Branding Logo should be    sent to Corporate Identity, Lucent Technologies, Attn: Bob Cort, Room 3A 405,    600 Mountain Avenue, Murray Hill, NJ 07974-0636; and to Lucent Technologies    Inc., Attn: Trademarks & Copyrights, Room 2F 181, 600 Mountain Avenue, Murray    Hill, NJ 07974-0636 for approval prior to any use of the materials.\n\n-5-\n\nSource: MPHASE TECHNOLOGIES INC, 10-K, 9/11/2003"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBc",
+   "label": "Control Specifications",
+   "heading": "Control Specifications",
+   "at": {
+    "start": 6852,
+    "end": 8321,
+    "quote": "Control Specifications\n\no  Consistent with our guidelines, 'Bell Labs Innovations' from the Lucent Logo    can never appear on co-branded offers.\n\no  The 2-logos of each company can never be combined to form a compositE logo    or suggest the \"two company's\" are part of one company.\n\no  Our Logo must always maintain a staging of 1/2 the diameter of the Innovation    Ring of clearspace.\n\no  The Lucent Logo may be reproduced in black or with the Innovation Ring in    Lucent Red with black type.\n\no  The Lucent co-branding Art shown in Schedule A above may not be altered in    any way from the form in which it is provided to mPhase by Lucent    Technologies.\n\no  Since our mark is prominent, it is important that a form of each new or    initial use of the Lucent Co-Branding Logo be reviewed individually prior to    implementation. Although mPhase may receive Co-branding approval for one    application, it has not been granted 'blanket use' of the Co-Branding Logo or    the Lucent Marks on all other applications.\n\no  Samples of each new or initial use of the Lucent Co-Branding Logo should be    sent to Corporate Identity, Lucent Technologies, Attn: Bob Cort, Room 3A 405,    600 Mountain Avenue, Murray Hill, NJ 07974-0636; and to Lucent Technologies    Inc., Attn: Trademarks & Copyrights, Room 2F 181, 600 Mountain Avenue, Murray    Hill, NJ 07974-0636 for approval prior to any use of the materials.\n\n-5-\n\nSource: MPHASE TECHNOLOGIES INC, 10-K, 9/11/2003"
+   },
+   "parent": "cB",
+   "found_by": "a"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Lucent Technologies Inc.",
+   "kind": "company",
+   "at": {
+    "start": 106,
+    "end": 130,
+    "quote": "Lucent Technologies Inc."
+   },
+   "role": "Lucent",
+   "aliases": [
+    "Lucent",
+    "Lucent Technologies"
+   ],
+   "note": "'Lucent' and 'Lucent Technologies' also occur inside the names of its marks and logo, so some matched mentions are of the marks",
+   "mentions": [
+    {
+     "start": 106,
+     "end": 130,
+     "quote": "Lucent Technologies Inc."
+    },
+    {
+     "start": 248,
+     "end": 254,
+     "quote": "Lucent"
+    },
+    {
+     "start": 486,
+     "end": 505,
+     "quote": "Lucent Technologies"
+    },
+    {
+     "start": 729,
+     "end": 735,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1016,
+     "end": 1022,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1304,
+     "end": 1310,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1558,
+     "end": 1564,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1616,
+     "end": 1622,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1645,
+     "end": 1651,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1796,
+     "end": 1802,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1937,
+     "end": 1943,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2093,
+     "end": 2099,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2161,
+     "end": 2167,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2267,
+     "end": 2273,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2294,
+     "end": 2300,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2450,
+     "end": 2456,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2757,
+     "end": 2763,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2914,
+     "end": 2920,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3032,
+     "end": 3038,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3137,
+     "end": 3143,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3193,
+     "end": 3199,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3283,
+     "end": 3289,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3340,
+     "end": 3346,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3633,
+     "end": 3639,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3666,
+     "end": 3672,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3739,
+     "end": 3745,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3773,
+     "end": 3779,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3822,
+     "end": 3828,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3996,
+     "end": 4002,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4071,
+     "end": 4077,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4152,
+     "end": 4158,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4189,
+     "end": 4195,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4489,
+     "end": 4495,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4839,
+     "end": 4845,
+     "quote": "Lucent"
+    },
+    {
+     "start": 5331,
+     "end": 5337,
+     "quote": "Lucent"
+    },
+    {
+     "start": 6016,
+     "end": 6040,
+     "quote": "Lucent Technologies Inc."
+    },
+    {
+     "start": 6670,
+     "end": 6689,
+     "quote": "Lucent Technologies"
+    },
+    {
+     "start": 6944,
+     "end": 6950,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7249,
+     "end": 7255,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7322,
+     "end": 7328,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7358,
+     "end": 7364,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7491,
+     "end": 7513,
+     "quote": "Lucent    Technologies"
+    },
+    {
+     "start": 7613,
+     "end": 7619,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7835,
+     "end": 7841,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7921,
+     "end": 7927,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7986,
+     "end": 8005,
+     "quote": "Lucent Technologies"
+    },
+    {
+     "start": 8095,
+     "end": 8122,
+     "quote": "Lucent Technologies    Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "mPhase Technologies Inc.",
+   "kind": "company",
+   "at": {
+    "start": 261,
+    "end": 285,
+    "quote": "mPhase Technologies Inc."
+   },
+   "role": "mPhase",
+   "aliases": [
+    "mPhase",
+    "mPhase, Inc.",
+    "MPHASE TECHNOLOGIES INC"
+   ],
+   "mentions": [
+    {
+     "start": 261,
+     "end": 285,
+     "quote": "mPhase Technologies Inc."
+    },
+    {
+     "start": 377,
+     "end": 383,
+     "quote": "mPhase"
+    },
+    {
+     "start": 461,
+     "end": 467,
+     "quote": "mPhase"
+    },
+    {
+     "start": 753,
+     "end": 759,
+     "quote": "mPhase"
+    },
+    {
+     "start": 926,
+     "end": 932,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1063,
+     "end": 1069,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1098,
+     "end": 1104,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1338,
+     "end": 1344,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1538,
+     "end": 1544,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1845,
+     "end": 1851,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1889,
+     "end": 1895,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2129,
+     "end": 2135,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2179,
+     "end": 2185,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2662,
+     "end": 2668,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2685,
+     "end": 2691,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2809,
+     "end": 2815,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2834,
+     "end": 2840,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3055,
+     "end": 3061,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3160,
+     "end": 3166,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3260,
+     "end": 3266,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3572,
+     "end": 3578,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3697,
+     "end": 3703,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3866,
+     "end": 3889,
+     "quote": "MPHASE TECHNOLOGIES INC"
+    },
+    {
+     "start": 4329,
+     "end": 4335,
+     "quote": "mPhase"
+    },
+    {
+     "start": 4788,
+     "end": 4794,
+     "quote": "mPhase"
+    },
+    {
+     "start": 4888,
+     "end": 4894,
+     "quote": "mPhase"
+    },
+    {
+     "start": 5278,
+     "end": 5284,
+     "quote": "mPhase"
+    },
+    {
+     "start": 6058,
+     "end": 6070,
+     "quote": "mPhase, Inc."
+    },
+    {
+     "start": 6724,
+     "end": 6747,
+     "quote": "MPHASE TECHNOLOGIES INC"
+    },
+    {
+     "start": 7481,
+     "end": 7487,
+     "quote": "mPhase"
+    },
+    {
+     "start": 7699,
+     "end": 7705,
+     "quote": "mPhase"
+    },
+    {
+     "start": 8281,
+     "end": 8304,
+     "quote": "MPHASE TECHNOLOGIES INC"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 248,
+    "end": 254,
+    "quote": "Lucent"
+   },
+   "meaning": {
+    "start": 106,
+    "end": 130,
+    "quote": "Lucent Technologies Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 106,
+     "end": 112,
+     "quote": "Lucent"
+    },
+    {
+     "start": 248,
+     "end": 254,
+     "quote": "Lucent"
+    },
+    {
+     "start": 486,
+     "end": 492,
+     "quote": "Lucent"
+    },
+    {
+     "start": 729,
+     "end": 735,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1616,
+     "end": 1622,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1645,
+     "end": 1651,
+     "quote": "Lucent"
+    },
+    {
+     "start": 1796,
+     "end": 1802,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2161,
+     "end": 2167,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2294,
+     "end": 2300,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2450,
+     "end": 2456,
+     "quote": "Lucent"
+    },
+    {
+     "start": 2757,
+     "end": 2763,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3032,
+     "end": 3038,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3137,
+     "end": 3143,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3193,
+     "end": 3199,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3283,
+     "end": 3289,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3666,
+     "end": 3672,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3739,
+     "end": 3745,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3773,
+     "end": 3779,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3822,
+     "end": 3828,
+     "quote": "Lucent"
+    },
+    {
+     "start": 3996,
+     "end": 4002,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4071,
+     "end": 4077,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4189,
+     "end": 4195,
+     "quote": "Lucent"
+    },
+    {
+     "start": 4489,
+     "end": 4495,
+     "quote": "Lucent"
+    },
+    {
+     "start": 5331,
+     "end": 5337,
+     "quote": "Lucent"
+    },
+    {
+     "start": 6016,
+     "end": 6022,
+     "quote": "Lucent"
+    },
+    {
+     "start": 6670,
+     "end": 6676,
+     "quote": "Lucent"
+    },
+    {
+     "start": 6944,
+     "end": 6950,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7249,
+     "end": 7255,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7322,
+     "end": 7328,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7358,
+     "end": 7364,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7491,
+     "end": 7497,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7835,
+     "end": 7841,
+     "quote": "Lucent"
+    },
+    {
+     "start": 7986,
+     "end": 7992,
+     "quote": "Lucent"
+    },
+    {
+     "start": 8095,
+     "end": 8101,
+     "quote": "Lucent"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 377,
+    "end": 383,
+    "quote": "mPhase"
+   },
+   "meaning": {
+    "start": 261,
+    "end": 285,
+    "quote": "mPhase Technologies Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 261,
+     "end": 267,
+     "quote": "mPhase"
+    },
+    {
+     "start": 377,
+     "end": 383,
+     "quote": "mPhase"
+    },
+    {
+     "start": 461,
+     "end": 467,
+     "quote": "mPhase"
+    },
+    {
+     "start": 753,
+     "end": 759,
+     "quote": "mPhase"
+    },
+    {
+     "start": 926,
+     "end": 932,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1063,
+     "end": 1069,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1098,
+     "end": 1104,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1338,
+     "end": 1344,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1538,
+     "end": 1544,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1845,
+     "end": 1851,
+     "quote": "mPhase"
+    },
+    {
+     "start": 1889,
+     "end": 1895,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2129,
+     "end": 2135,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2179,
+     "end": 2185,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2662,
+     "end": 2668,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2685,
+     "end": 2691,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2809,
+     "end": 2815,
+     "quote": "mPhase"
+    },
+    {
+     "start": 2834,
+     "end": 2840,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3055,
+     "end": 3061,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3160,
+     "end": 3166,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3260,
+     "end": 3266,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3572,
+     "end": 3578,
+     "quote": "mPhase"
+    },
+    {
+     "start": 3697,
+     "end": 3703,
+     "quote": "mPhase"
+    },
+    {
+     "start": 4329,
+     "end": 4335,
+     "quote": "mPhase"
+    },
+    {
+     "start": 4788,
+     "end": 4794,
+     "quote": "mPhase"
+    },
+    {
+     "start": 4888,
+     "end": 4894,
+     "quote": "mPhase"
+    },
+    {
+     "start": 5278,
+     "end": 5284,
+     "quote": "mPhase"
+    },
+    {
+     "start": 6058,
+     "end": 6064,
+     "quote": "mPhase"
+    },
+    {
+     "start": 7481,
+     "end": 7487,
+     "quote": "mPhase"
+    },
+    {
+     "start": 7699,
+     "end": 7705,
+     "quote": "mPhase"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 409,
+    "end": 414,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 106,
+    "end": 374,
+    "quote": "Lucent Technologies Inc., a Delaware corporation having a principal place of business at 600 Mountain Avenue, Murray Hill, New Jersey 07974 (\"Lucent\") and mPhase Technologies Inc., a New Jersey corporation located at 587 Connecticut Avenue, Norwalk, Connecticut 068545"
+   },
+   "uses": [
+    {
+     "start": 409,
+     "end": 414,
+     "quote": "Party"
+    },
+    {
+     "start": 5052,
+     "end": 5057,
+     "quote": "Party"
+    },
+    {
+     "start": 5160,
+     "end": 5165,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 440,
+    "end": 447,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 106,
+    "end": 374,
+    "quote": "Lucent Technologies Inc., a Delaware corporation having a principal place of business at 600 Mountain Avenue, Murray Hill, New Jersey 07974 (\"Lucent\") and mPhase Technologies Inc., a New Jersey corporation located at 587 Connecticut Avenue, Norwalk, Connecticut 068545"
+   },
+   "uses": [
+    {
+     "start": 440,
+     "end": 447,
+     "quote": "Parties"
+    },
+    {
+     "start": 790,
+     "end": 797,
+     "quote": "Parties"
+    },
+    {
+     "start": 5599,
+     "end": 5606,
+     "quote": "Parties"
+    },
+    {
+     "start": 5773,
+     "end": 5780,
+     "quote": "Parties"
+    },
+    {
+     "start": 5895,
+     "end": 5902,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 651,
+    "end": 664,
+    "quote": "Approved Uses"
+   },
+   "meaning": {
+    "start": 572,
+    "end": 648,
+    "quote": "printed circuit boards, product packaging and in printed marketing materials"
+   },
+   "uses": [
+    {
+     "start": 651,
+     "end": 664,
+     "quote": "Approved Uses"
+    },
+    {
+     "start": 1045,
+     "end": 1058,
+     "quote": "Approved Uses"
+    },
+    {
+     "start": 3305,
+     "end": 3318,
+     "quote": "Approved Uses"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 717,
+    "end": 722,
+    "quote": "Goods"
+   },
+   "meaning": {
+    "start": 690,
+    "end": 710,
+    "quote": "multi-access product"
+   },
+   "uses": [
+    {
+     "start": 717,
+     "end": 722,
+     "quote": "Goods"
+    },
+    {
+     "start": 1081,
+     "end": 1086,
+     "quote": "Goods"
+    },
+    {
+     "start": 2818,
+     "end": 2823,
+     "quote": "Goods"
+    },
+    {
+     "start": 2879,
+     "end": 2884,
+     "quote": "Goods"
+    },
+    {
+     "start": 3012,
+     "end": 3017,
+     "quote": "Goods"
+    },
+    {
+     "start": 3064,
+     "end": 3069,
+     "quote": "Goods"
+    },
+    {
+     "start": 4970,
+     "end": 4975,
+     "quote": "Goods"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1016,
+    "end": 1039,
+    "quote": "Lucent Co-Branding Logo"
+   },
+   "meaning": {
+    "start": 948,
+    "end": 1009,
+    "quote": "the exact logo shown on Schedule A of this          Agreement"
+   },
+   "uses": [
+    {
+     "start": 1016,
+     "end": 1039,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 1304,
+     "end": 1336,
+     "quote": "Lucent          Co-Branding Logo"
+    },
+    {
+     "start": 1558,
+     "end": 1581,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 1937,
+     "end": 1960,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 2093,
+     "end": 2116,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 2267,
+     "end": 2290,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 2914,
+     "end": 2937,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 3340,
+     "end": 3363,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 3633,
+     "end": 3656,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 4152,
+     "end": 4175,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 4839,
+     "end": 4862,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 7613,
+     "end": 7636,
+     "quote": "Lucent Co-Branding Logo"
+    },
+    {
+     "start": 7921,
+     "end": 7944,
+     "quote": "Lucent Co-Branding Logo"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1520,
+    "end": 1794,
+    "quote": "In the event that mPhase's use of the Lucent Co-Branding Logo, in the          sole judgment of Lucent, may adversely affect Lucent's rights to the          mark shown on Schedule A or the marks and names LUCENT, LUCENT          TECHNOLOGIES or LUCENT INNOVATION RING DESIGN"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 1807,
+    "end": 1851,
+    "quote": "upon written          notification to mPhase"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2510,
+    "end": 2539,
+    "quote": "in the event of such a breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3029,
+    "end": 3135,
+    "quote": "If Lucent determines that mPhase's Goods are no longer maintained at          the current level of quality"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 3554,
+    "end": 3695,
+    "quote": "In the event that mPhase becomes aware of any unauthorized use of the          Lucent Co-Branding Logo or other Lucent marks by third parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4461,
+    "end": 4495,
+    "quote": "with the written consent of Lucent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 4752,
+    "end": 4786,
+    "quote": "Upon termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 5285,
+    "end": 5337,
+    "quote": "without the prior          written consent of Lucent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": {
+    "start": 66,
+    "end": 90,
+    "quote": "21st day of January 2003"
+   },
+   "role": "agreement",
+   "value": "2003-01-21",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": {
+    "start": 3897,
+    "end": 3906,
+    "quote": "9/11/2003"
+   },
+   "role": "other",
+   "value": "2003-09-11",
+   "note": "Filing date in a page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": {
+    "start": 4315,
+    "end": 4327,
+    "quote": "one (1) year"
+   },
+   "unit": "year",
+   "role": "term",
+   "value": "1",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": {
+    "start": 4415,
+    "end": 4423,
+    "quote": "one year"
+   },
+   "unit": "year",
+   "role": "renewal",
+   "value": "1",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": {
+    "start": 4683,
+    "end": 4699,
+    "quote": "thirty (30) days"
+   },
+   "unit": "day",
+   "role": "notice",
+   "value": "30",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": {
+    "start": 6379,
+    "end": 6386,
+    "quote": "1/28/03"
+   },
+   "role": "signature",
+   "value": "2003-01-28",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": {
+    "start": 6421,
+    "end": 6429,
+    "quote": "01/21/03"
+   },
+   "role": "signature",
+   "value": "2003-01-21",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": {
+    "start": 6755,
+    "end": 6764,
+    "quote": "9/11/2003"
+   },
+   "role": "other",
+   "value": "2003-09-11",
+   "note": "Filing date in a page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": {
+    "start": 8312,
+    "end": 8321,
+    "quote": "9/11/2003"
+   },
+   "role": "other",
+   "value": "2003-09-11",
+   "note": "Filing date in a page footer",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 3723,
+    "end": 3731,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": {
+    "start": 4424,
+    "end": 4460,
+    "quote": "upon each annual          expiration"
+   },
+   "anchor": {
+    "start": 4429,
+    "end": 4460,
+    "quote": "each annual          expiration"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "at": {
+    "start": 4665,
+    "end": 4740,
+    "quote": "at least          thirty (30) days prior to the desired date of termination"
+   },
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 4709,
+    "end": 4740,
+    "quote": "the desired date of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 4801,
+    "end": 4812,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "at": {
+    "start": 8232,
+    "end": 8265,
+    "quote": "prior to any use of the materials"
+   },
+   "anchor": {
+    "start": 8241,
+    "end": 8265,
+    "quote": "any use of the materials"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 933,
+    "end": 936,
+    "quote": "may"
+   },
+   "action": {
+    "start": 937,
+    "end": 1086,
+    "quote": "apply only the exact logo shown on Schedule A of this          Agreement (the \"Lucent Co-Branding Logo\"} in Approved Uses for mPhase's          Goods"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1105,
+    "end": 1114,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1115,
+    "end": 1336,
+    "quote": "abide by the guidelines appearing on Schedule B of          this Agreement specifying the dimensions, requirements and          specifications, and the review process related to use of the Lucent          Co-Branding Logo"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 1379,
+    "end": 1382,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1383,
+    "end": 1420,
+    "quote": "be          updated from time to time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive; the guidelines are Lucent's, so Lucent is read as the one who may update them",
+   "found_by": "b"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1425,
+    "end": 1434,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1435,
+    "end": 1508,
+    "quote": "abide by those updates as well          as the guidelines provided herein"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 1803,
+    "end": 1806,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1853,
+    "end": 1877,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2186,
+    "end": 2199,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 2200,
+    "end": 2378,
+    "quote": "adopt any designation which is confusingly similar          to the Lucent Co-Branding Logo or Lucent's marks LUCENT, LUCENT          TECHNOLOGIES or LUCENT INNOVATION RING DESIGN"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 2457,
+    "end": 2460,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2461,
+    "end": 2509,
+    "quote": "terminate this          Agreement without notice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2841,
+    "end": 2850,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2851,
+    "end": 3017,
+    "quote": "maintain the quality of its Goods associated with the          Lucent Co-Branding Logo to a level of quality comparable to the current          quality of their Goods"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3144,
+    "end": 3149,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3150,
+    "end": 3187,
+    "quote": "so notify mPhase, in          writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 3200,
+    "end": 3223,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 3224,
+    "end": 3248,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3267,
+    "end": 3276,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3277,
+    "end": 3542,
+    "quote": "allow Lucent to inspect the Approved Uses bearing the          Lucent Co-Branding Logo, to ensure that those uses reviewed and          approved pursuant to the procedure set forth in Schedule B continue to          be in compliance with the terms of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3713,
+    "end": 3722,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3732,
+    "end": 3745,
+    "quote": "notify Lucent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3713,
+    "end": 3722,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3753,
+    "end": 3919,
+    "quote": "cooperate fully, at Lucent's          expense, in any enforcement of Lucent's rights against such third\n\nSource: MPHASE TECHNOLOGIES INC, 10-K, 9/11/2003\n\n\n\n\n\nparties"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "A page footer interrupts the sentence",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": {
+    "start": 3921,
+    "end": 3995,
+    "quote": "Nothing contained in this paragraph shall be construed to          require"
+   },
+   "action": {
+    "start": 4006,
+    "end": 4046,
+    "quote": "enforce any rights against third parties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4336,
+    "end": 4359,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 4369,
+    "end": 4423,
+    "quote": "annually renew this agreement for a period of one year"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4528,
+    "end": 4537,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4538,
+    "end": 4562,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Subject is Lucent's written consent",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4621,
+    "end": 4625,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4626,
+    "end": 4664,
+    "quote": "give written notice to the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "'Must' is printed, so an obligation. No clause gives a separate right to terminate at will; this one seems to assume it",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4795,
+    "end": 4800,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4813,
+    "end": 4862,
+    "quote": "cease use          of the Lucent Co-Branding Logo"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "exemption",
+   "trigger": {
+    "start": 4895,
+    "end": 4931,
+    "quote": "shall          have no obligation to"
+   },
+   "action": {
+    "start": 4932,
+    "end": 5027,
+    "quote": "remove such Co-Branding Logo from any Goods sold          prior to the date of such termination"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "exemption",
+   "trigger": {
+    "start": 5058,
+    "end": 5063,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5064,
+    "end": 5145,
+    "quote": "be liable to the other for special, incidental, or          consequential damages"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5253,
+    "end": 5262,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5263,
+    "end": 5284,
+    "quote": "be assigned by mPhase"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6959,
+    "end": 6968,
+    "quote": "can never"
+   },
+   "action": {
+    "start": 6969,
+    "end": 6996,
+    "quote": "appear on co-branded offers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7030,
+    "end": 7039,
+    "quote": "can never"
+   },
+   "action": {
+    "start": 7040,
+    "end": 7134,
+    "quote": "be combined to form a compositE logo    or suggest the \"two company's\" are part of one company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7149,
+    "end": 7153,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7154,
+    "end": 7239,
+    "quote": "always maintain a staging of 1/2 the diameter of the Innovation    Ring of clearspace"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 7261,
+    "end": 7264,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7265,
+    "end": 7348,
+    "quote": "be reproduced in black or with the Innovation Ring in    Lucent Red with black type"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7407,
+    "end": 7414,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7415,
+    "end": 7513,
+    "quote": "be altered in    any way from the form in which it is provided to mPhase by Lucent    Technologies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7945,
+    "end": 7951,
+    "quote": "should"
+   },
+   "action": {
+    "start": 7952,
+    "end": 8231,
+    "quote": "be    sent to Corporate Identity, Lucent Technologies, Attn: Bob Cort, Room 3A 405,    600 Mountain Avenue, Murray Hill, NJ 07974-0636; and to Lucent Technologies    Inc., Attn: Trademarks & Copyrights, Room 2F 181, 600 Mountain Avenue, Murray    Hill, NJ 07974-0636 for approval"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "'Should' read as part of the review process mPhase agreed to follow",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 972,
+    "end": 982,
+    "quote": "Schedule A"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1152,
+    "end": 1162,
+    "quote": "Schedule B"
+   },
+   "targets": [
+    "cB"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 1691,
+    "end": 1701,
+    "quote": "Schedule A"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 3461,
+    "end": 3471,
+    "quote": "Schedule B"
+   },
+   "targets": [
+    "cB"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 3942,
+    "end": 3956,
+    "quote": "this paragraph"
+   },
+   "targets": [
+    "c10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 5511,
+    "end": 5536,
+    "quote": "the Schedules and Addenda"
+   },
+   "targets": [
+    "cA",
+    "cB"
+   ],
+   "note": "No addenda in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 7390,
+    "end": 7400,
+    "quote": "Schedule A"
+   },
+   "targets": [
+    "cA"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "at": {
+    "start": 2380,
+    "end": 2400,
+    "quote": "Any attempt to do so"
+   },
+   "norm": "n6",
+   "duty": "n5",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "at": {
+    "start": 3055,
+    "end": 3135,
+    "quote": "mPhase's Goods are no longer maintained at          the current level of quality"
+   },
+   "norm": "n8",
+   "duty": "n7",
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "at": {
+    "start": 3055,
+    "end": 3135,
+    "quote": "mPhase's Goods are no longer maintained at          the current level of quality"
+   },
+   "norm": "n9",
+   "duty": "n7",
+   "found_by": "ab"
+  }
+ ]
+}

@@ -1,0 +1,2321 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-bellring-manufacturing",
+ "language": "en",
+ "title": "BellringBrandsInc 20190920 S-1 EX-10.12 11817081 EX-10.12 Manufacturing Agreement3",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "manufacturing",
+ "split": "dev",
+ "group": "cuad-bellringbrandsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "063435deaed983bff69035a1db93843b925146affc740e05cc2e99778995e589",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Term",
+   "at": {
+    "start": 1212,
+    "end": 1704,
+    "quote": "1. Term. This Second Amendment shall be effective from The Second Amendment Effective Date and shall expire on December 31, 2021. Upon expiration, this Second Amendment shall be of no further force or effect, and the terms and conditions of the Agreement shall as they were before the Second Amendment Effective Date. Notwithstanding anything herein to the contrary, a Party's right to enforce the terms and conditions of this Second Amendment shall survive the Second Amendment's expiration."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "BASIC TERMS",
+   "at": {
+    "start": 1705,
+    "end": 2085,
+    "quote": "2. 1 BASIC TERMS. Section 1, of the Agreement is amended as follows:\n\na. Section 1(a)(viii) is removed in its entirety and replaced with:\n\n\"(viii) Pricing and Terms for Tetra 325 ml Dreamcaps ........................ Schedule C\"\n\nb. A new section, Section 1(a)(xi), is inserted to read\n\n\"(xi) Pricing and Terms for Aseptic Plastic Bottles ........................... Schedule C-1\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.a",
+   "label": "2.a",
+   "parent": "c2",
+   "at": {
+    "start": 1775,
+    "end": 1933,
+    "quote": "a. Section 1(a)(viii) is removed in its entirety and replaced with:\n\n\"(viii) Pricing and Terms for Tetra 325 ml Dreamcaps ........................ Schedule C\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.b",
+   "label": "2.b",
+   "parent": "c2",
+   "at": {
+    "start": 1935,
+    "end": 2085,
+    "quote": "b. A new section, Section 1(a)(xi), is inserted to read\n\n\"(xi) Pricing and Terms for Aseptic Plastic Bottles ........................... Schedule C-1\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "PRODUCTION OF PRODUCT",
+   "at": {
+    "start": 2086,
+    "end": 5710,
+    "quote": "3. PRODUCTION OF PRODUCT.\n\na. Section 2(a) of the Agreement is amended so that the first sentence that previously read:\n\n\"Heritage shall produce the products described on Schedule A attached hereto, as may be amended by the Parties hereafter from time to time (the \"Products\"), for Premier at [***] Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities (the \"Facilities\"). [***]\"\n\nSource: BELLRING BRANDS, INC., S-1, 9/20/2019\n\n\n\n\n\nnow reads:\n\n\"Heritage shall produce the products described on Schedule A and Schedule A-1 attached hereto, as may be amended by the Parties hereafter from time to time (the \"Products,\" each individual unit of Product \"Unit\"), for Premier at [***] Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities (the \"Facilities\"). [***], except that, notwithstanding anything herein to the contrary, [***].\"\n\nb. Section 2(c) of the Agreement is amended so that the term \"Units\" as defined therein is now referred to as \"Tetra Units\".\n\nc. Section 2(d) of the Agreement is amended so that whereas it previously read:\n\n\"During the Term, Premier shall have the right (but not the obligation) to order from Heritage quantities of Products in excess of [***] and provided Heritage has the capacity and the ability to produce such additional quantities of Products, Heritage agrees to produce such additional quantities per the pricing and terms on Schedule C.\"\n\nit now reads:\n\n\"During the Term, Premier shall have the right (but not the obligation) to order from Heritage quantities of Products in in excess of [***] and provided Heritage has the capacity and the ability to produce such additional quantities of Products, Heritage agrees to produce such additional quantities per the pricing and terms on Schedule C.\"\n\nd. Section 2(e) of the Agreement is amended so that whereas it previously read:\n\n[***]\n\nit now reads:\n\n[***]\n\ne. Section 2(f) of the Agreement is amended so that whereas it previously read:\n\n[***]\n\nit now reads:\n\n[***]\n\nf. Section 2(m) of the Agreement is amended so that the term \"Units\" appearing in the second complete sentence is replaced with the term \"Tetra Units\".\n\ng. Section 2(n) of the Agreement is amended so that the last sentence that previously read:\n\n\"The final production quantity by Heritage and Jasper will count towards the MAOV requirements\" 2\n\nSource: BELLRING BRANDS, INC., S-1, 9/20/2019\n\n\n\n\n\nnow reads:\n\n\"The final production quantity of Tetra Units by Heritage and Jasper will count toward the MAOV requirements for Tetra Units.\"\n\nh. Section 2(o)(i) of the Agreement is amended so that the first sentence that previously read:\n\n\"All Products manufactured, packaged and delivered to Heritage or Jasper under the terms of this Agreement shall conform to the specifications supplied to Heritage by Premier as listed on Schedule A, which Schedule may from time to time be modified by Premier in writing (the \"Specifications\"), shall conform to Post Holding's Quality Expectations Manual attached hereto as Schedule E, and shall conform in all material respects to samples previously supplied to Premier by Heritage.\"\n\nnow reads:\n\n\"All Products manufactured, packaged and delivered by Heritage or Jasper under the terms of this Agreement shall conform to the specifications supplied to Heritage by Premier as listed on Schedule A and/or Schedule A-1, which Schedules may from time to time be modified by Premier in writing (the \"Specifications\"), shall conform to Post Holding's Quality Expectations Manual attached hereto as Schedule E, and shall conform in all material respects to samples previously supplied to Premier by Heritage.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.a",
+   "label": "3.a",
+   "parent": "c3",
+   "at": {
+    "start": 2113,
+    "end": 2947,
+    "quote": "a. Section 2(a) of the Agreement is amended so that the first sentence that previously read:\n\n\"Heritage shall produce the products described on Schedule A attached hereto, as may be amended by the Parties hereafter from time to time (the \"Products\"), for Premier at [***] Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities (the \"Facilities\"). [***]\"\n\nSource: BELLRING BRANDS, INC., S-1, 9/20/2019\n\n\n\n\n\nnow reads:\n\n\"Heritage shall produce the products described on Schedule A and Schedule A-1 attached hereto, as may be amended by the Parties hereafter from time to time (the \"Products,\" each individual unit of Product \"Unit\"), for Premier at [***] Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities (the \"Facilities\"). [***], except that, notwithstanding anything herein to the contrary, [***].\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.b",
+   "label": "3.b",
+   "parent": "c3",
+   "at": {
+    "start": 2949,
+    "end": 3073,
+    "quote": "b. Section 2(c) of the Agreement is amended so that the term \"Units\" as defined therein is now referred to as \"Tetra Units\"."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.c",
+   "label": "3.c",
+   "parent": "c3",
+   "at": {
+    "start": 3075,
+    "end": 3852,
+    "quote": "c. Section 2(d) of the Agreement is amended so that whereas it previously read:\n\n\"During the Term, Premier shall have the right (but not the obligation) to order from Heritage quantities of Products in excess of [***] and provided Heritage has the capacity and the ability to produce such additional quantities of Products, Heritage agrees to produce such additional quantities per the pricing and terms on Schedule C.\"\n\nit now reads:\n\n\"During the Term, Premier shall have the right (but not the obligation) to order from Heritage quantities of Products in in excess of [***] and provided Heritage has the capacity and the ability to produce such additional quantities of Products, Heritage agrees to produce such additional quantities per the pricing and terms on Schedule C.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.d",
+   "label": "3.d",
+   "parent": "c3",
+   "at": {
+    "start": 3854,
+    "end": 3962,
+    "quote": "d. Section 2(e) of the Agreement is amended so that whereas it previously read:\n\n[***]\n\nit now reads:\n\n[***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.e",
+   "label": "3.e",
+   "parent": "c3",
+   "at": {
+    "start": 3964,
+    "end": 4072,
+    "quote": "e. Section 2(f) of the Agreement is amended so that whereas it previously read:\n\n[***]\n\nit now reads:\n\n[***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.f",
+   "label": "3.f",
+   "parent": "c3",
+   "at": {
+    "start": 4074,
+    "end": 4225,
+    "quote": "f. Section 2(m) of the Agreement is amended so that the term \"Units\" appearing in the second complete sentence is replaced with the term \"Tetra Units\"."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.g",
+   "label": "3.g",
+   "parent": "c3",
+   "at": {
+    "start": 4227,
+    "end": 4608,
+    "quote": "g. Section 2(n) of the Agreement is amended so that the last sentence that previously read:\n\n\"The final production quantity by Heritage and Jasper will count towards the MAOV requirements\" 2\n\nSource: BELLRING BRANDS, INC., S-1, 9/20/2019\n\n\n\n\n\nnow reads:\n\n\"The final production quantity of Tetra Units by Heritage and Jasper will count toward the MAOV requirements for Tetra Units.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.h",
+   "label": "3.h",
+   "parent": "c3",
+   "at": {
+    "start": 4610,
+    "end": 5710,
+    "quote": "h. Section 2(o)(i) of the Agreement is amended so that the first sentence that previously read:\n\n\"All Products manufactured, packaged and delivered to Heritage or Jasper under the terms of this Agreement shall conform to the specifications supplied to Heritage by Premier as listed on Schedule A, which Schedule may from time to time be modified by Premier in writing (the \"Specifications\"), shall conform to Post Holding's Quality Expectations Manual attached hereto as Schedule E, and shall conform in all material respects to samples previously supplied to Premier by Heritage.\"\n\nnow reads:\n\n\"All Products manufactured, packaged and delivered by Heritage or Jasper under the terms of this Agreement shall conform to the specifications supplied to Heritage by Premier as listed on Schedule A and/or Schedule A-1, which Schedules may from time to time be modified by Premier in writing (the \"Specifications\"), shall conform to Post Holding's Quality Expectations Manual attached hereto as Schedule E, and shall conform in all material respects to samples previously supplied to Premier by Heritage.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Section 3 DELIVER, PRICING, BILLING AND PAYMENT",
+   "at": {
+    "start": 5711,
+    "end": 6763,
+    "quote": "4. Section 3 DELIVER, PRICING, BILLING AND PAYMENT\n\na. Section 3(b) of the Agreement is amended so that whereas it previously read:\n\n\"Heritage shall purchase all ingredients and packaging materials identified in Schedule C to be used in connection with the manufacturer of the Products. Heritage shall invoice Premier through the [***] billing as identified on Schedule C.\"\n\nnow reads:\n\n\"Heritage shall purchase all ingredients and packaging materials identified in the relevant Schedule C or Schedule C-l to be used in connection with the manufacturer of the Products. Heritage shall invoice Premier through the [***] billing as identified on the relevant Schedule C or Schedule C-l. Heritage shall not, however, purchase ingredients or packaging materials in excess of those required [***].\"\n\nb. Section 3(c) of the Agreement is amended so that whereas it previously read:\n\n\"Heritage shall charge Premier [***] as set forth in Schedule C.\"\n\nit now reads:\n\n\"Heritage shall charge Premier [***] as set forth in the relevant Schedule C or Schedule C-1.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.a",
+   "label": "4.a",
+   "parent": "c4",
+   "at": {
+    "start": 5763,
+    "end": 6504,
+    "quote": "a. Section 3(b) of the Agreement is amended so that whereas it previously read:\n\n\"Heritage shall purchase all ingredients and packaging materials identified in Schedule C to be used in connection with the manufacturer of the Products. Heritage shall invoice Premier through the [***] billing as identified on Schedule C.\"\n\nnow reads:\n\n\"Heritage shall purchase all ingredients and packaging materials identified in the relevant Schedule C or Schedule C-l to be used in connection with the manufacturer of the Products. Heritage shall invoice Premier through the [***] billing as identified on the relevant Schedule C or Schedule C-l. Heritage shall not, however, purchase ingredients or packaging materials in excess of those required [***].\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.b",
+   "label": "4.b",
+   "parent": "c4",
+   "at": {
+    "start": 6506,
+    "end": 6763,
+    "quote": "b. Section 3(c) of the Agreement is amended so that whereas it previously read:\n\n\"Heritage shall charge Premier [***] as set forth in Schedule C.\"\n\nit now reads:\n\n\"Heritage shall charge Premier [***] as set forth in the relevant Schedule C or Schedule C-1.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Schedule A-l",
+   "at": {
+    "start": 6764,
+    "end": 6947,
+    "quote": "5. Schedule A-l. The following is attached to and incorporated into the Agreement as Schedule A-l:\n\nSchedule A-1 ([***])\n\n[***]\n\n[***] 3\n\nSource: BELLRING BRANDS, INC., S-1, 9/20/2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cScheduleA-1",
+   "label": "Schedule A-1",
+   "parent": "c5",
+   "at": {
+    "start": 6864,
+    "end": 6947,
+    "quote": "Schedule A-1 ([***])\n\n[***]\n\n[***] 3\n\nSource: BELLRING BRANDS, INC., S-1, 9/20/2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 6953,
+    "end": 7372,
+    "quote": "6. Section 13 NOTICES is amended such that whereas Notice to PREMIER was required to:\n\n\"VP Operations Premier Nutrition Corporation 188 Spear Street, Suite 600 San Francisco, CA 94608 Email:[***]\n\nWith a Copy to General Counsel: Email [***]\"\n\nit is now required to:\n\n\"Premier Nutrition Corporation VP Operations 1222 67th Street, Suite 210 Emeryville, CA 94608 Email: [***]\n\nWith a Copy to General Counsel: Email [***]\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Schedule C-l",
+   "at": {
+    "start": 7373,
+    "end": 7500,
+    "quote": "7. Schedule C-l. The following is attached to and incorporated into the Agreement as Schedule C-l:\n\nSchedule C-1 ([***])\n\n[***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cScheduleC-1",
+   "label": "Schedule C-1",
+   "parent": "c7",
+   "at": {
+    "start": 7473,
+    "end": 7500,
+    "quote": "Schedule C-1 ([***])\n\n[***]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 7502,
+    "end": 7658,
+    "quote": "8. Except as otherwise specified above in this Amendment, all other terms, conditions, and covenants of the Agreement shall remain in full force and effect."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Stremick's Heritage Foods, LLC",
+   "kind": "company",
+   "role": "Heritage",
+   "aliases": [
+    "Heritage",
+    "HERITAGE",
+    "STREMICK'S HERITAGE FOODS, LLC",
+    "STREMICKS HERITAGE FOODS, LLC"
+   ],
+   "at": {
+    "start": 181,
+    "end": 211,
+    "quote": "Stremick's Heritage Foods, LLC"
+   },
+   "mentions": [
+    {
+     "start": 19,
+     "end": 49,
+     "quote": "STREMICK'S HERITAGE FOODS, LLC"
+    },
+    {
+     "start": 181,
+     "end": 211,
+     "quote": "Stremick's Heritage Foods, LLC"
+    },
+    {
+     "start": 215,
+     "end": 223,
+     "quote": "Heritage"
+    },
+    {
+     "start": 396,
+     "end": 404,
+     "quote": "Heritage"
+    },
+    {
+     "start": 451,
+     "end": 459,
+     "quote": "Heritage"
+    },
+    {
+     "start": 570,
+     "end": 578,
+     "quote": "HERITAGE"
+    },
+    {
+     "start": 744,
+     "end": 752,
+     "quote": "HERITAGE"
+    },
+    {
+     "start": 2208,
+     "end": 2216,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2385,
+     "end": 2393,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2399,
+     "end": 2407,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2547,
+     "end": 2555,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2781,
+     "end": 2789,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2795,
+     "end": 2803,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3242,
+     "end": 3250,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3306,
+     "end": 3314,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3399,
+     "end": 3407,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3597,
+     "end": 3605,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3664,
+     "end": 3672,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3757,
+     "end": 3765,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4354,
+     "end": 4362,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4531,
+     "end": 4539,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4761,
+     "end": 4769,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4862,
+     "end": 4870,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5181,
+     "end": 5189,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5259,
+     "end": 5267,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5360,
+     "end": 5368,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5700,
+     "end": 5708,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5845,
+     "end": 5853,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5998,
+     "end": 6006,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6099,
+     "end": 6107,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6281,
+     "end": 6289,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6396,
+     "end": 6404,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6588,
+     "end": 6596,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6670,
+     "end": 6678,
+     "quote": "Heritage"
+    },
+    {
+     "start": 7834,
+     "end": 7863,
+     "quote": "STREMICKS HERITAGE FOODS, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Premier Nutrition Corporation",
+   "kind": "company",
+   "role": "Premier",
+   "aliases": [
+    "Premier",
+    "PREMIER",
+    "PREMIER NUTRITION CORPORATION"
+   ],
+   "at": {
+    "start": 227,
+    "end": 256,
+    "quote": "Premier Nutrition Corporation"
+   },
+   "mentions": [
+    {
+     "start": 54,
+     "end": 83,
+     "quote": "PREMIER NUTRITION CORPORATION"
+    },
+    {
+     "start": 227,
+     "end": 256,
+     "quote": "Premier Nutrition Corporation"
+    },
+    {
+     "start": 259,
+     "end": 266,
+     "quote": "Premier"
+    },
+    {
+     "start": 409,
+     "end": 416,
+     "quote": "Premier"
+    },
+    {
+     "start": 464,
+     "end": 471,
+     "quote": "Premier"
+    },
+    {
+     "start": 558,
+     "end": 565,
+     "quote": "PREMIER"
+    },
+    {
+     "start": 848,
+     "end": 855,
+     "quote": "PREMIER"
+    },
+    {
+     "start": 2368,
+     "end": 2375,
+     "quote": "Premier"
+    },
+    {
+     "start": 2764,
+     "end": 2771,
+     "quote": "Premier"
+    },
+    {
+     "start": 3174,
+     "end": 3181,
+     "quote": "Premier"
+    },
+    {
+     "start": 3529,
+     "end": 3536,
+     "quote": "Premier"
+    },
+    {
+     "start": 4874,
+     "end": 4881,
+     "quote": "Premier"
+    },
+    {
+     "start": 4959,
+     "end": 4966,
+     "quote": "Premier"
+    },
+    {
+     "start": 5170,
+     "end": 5177,
+     "quote": "Premier"
+    },
+    {
+     "start": 5372,
+     "end": 5379,
+     "quote": "Premier"
+    },
+    {
+     "start": 5478,
+     "end": 5485,
+     "quote": "Premier"
+    },
+    {
+     "start": 5689,
+     "end": 5696,
+     "quote": "Premier"
+    },
+    {
+     "start": 6021,
+     "end": 6028,
+     "quote": "Premier"
+    },
+    {
+     "start": 6304,
+     "end": 6311,
+     "quote": "Premier"
+    },
+    {
+     "start": 6610,
+     "end": 6617,
+     "quote": "Premier"
+    },
+    {
+     "start": 6692,
+     "end": 6699,
+     "quote": "Premier"
+    },
+    {
+     "start": 7014,
+     "end": 7021,
+     "quote": "PREMIER"
+    },
+    {
+     "start": 7055,
+     "end": 7084,
+     "quote": "Premier Nutrition Corporation"
+    },
+    {
+     "start": 7221,
+     "end": 7250,
+     "quote": "Premier Nutrition Corporation"
+    },
+    {
+     "start": 7804,
+     "end": 7833,
+     "quote": "PREMIER NUTRITION CORPORATION"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Jasper Products, LLC",
+   "kind": "company",
+   "aliases": [
+    "Jasper"
+   ],
+   "at": {
+    "start": 7879,
+    "end": 7899,
+    "quote": "Jasper Products, LLC"
+   },
+   "note": "Not in the parties line, but Heritage signs 'as and for' it.",
+   "mentions": [
+    {
+     "start": 2435,
+     "end": 2441,
+     "quote": "Jasper"
+    },
+    {
+     "start": 2831,
+     "end": 2837,
+     "quote": "Jasper"
+    },
+    {
+     "start": 4367,
+     "end": 4373,
+     "quote": "Jasper"
+    },
+    {
+     "start": 4544,
+     "end": 4550,
+     "quote": "Jasper"
+    },
+    {
+     "start": 4773,
+     "end": 4779,
+     "quote": "Jasper"
+    },
+    {
+     "start": 5271,
+     "end": 5277,
+     "quote": "Jasper"
+    },
+    {
+     "start": 7879,
+     "end": 7899,
+     "quote": "Jasper Products, LLC"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 133,
+    "end": 149,
+    "quote": "Second Amendment"
+   },
+   "meaning": {
+    "start": 109,
+    "end": 130,
+    "quote": "This Second Amendment"
+   },
+   "uses": [
+    {
+     "start": 114,
+     "end": 130,
+     "quote": "Second Amendment"
+    },
+    {
+     "start": 133,
+     "end": 149,
+     "quote": "Second Amendment"
+    },
+    {
+     "start": 1226,
+     "end": 1242,
+     "quote": "Second Amendment"
+    },
+    {
+     "start": 1364,
+     "end": 1380,
+     "quote": "Second Amendment"
+    },
+    {
+     "start": 1639,
+     "end": 1655,
+     "quote": "Second Amendment"
+    },
+    {
+     "start": 1674,
+     "end": 1690,
+     "quote": "Second Amendment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 215,
+    "end": 223,
+    "quote": "Heritage"
+   },
+   "meaning": {
+    "start": 181,
+    "end": 211,
+    "quote": "Stremick's Heritage Foods, LLC"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 192,
+     "end": 200,
+     "quote": "Heritage"
+    },
+    {
+     "start": 215,
+     "end": 223,
+     "quote": "Heritage"
+    },
+    {
+     "start": 396,
+     "end": 404,
+     "quote": "Heritage"
+    },
+    {
+     "start": 451,
+     "end": 459,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2208,
+     "end": 2216,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2385,
+     "end": 2393,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2399,
+     "end": 2407,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2547,
+     "end": 2555,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2781,
+     "end": 2789,
+     "quote": "Heritage"
+    },
+    {
+     "start": 2795,
+     "end": 2803,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3242,
+     "end": 3250,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3306,
+     "end": 3314,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3399,
+     "end": 3407,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3597,
+     "end": 3605,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3664,
+     "end": 3672,
+     "quote": "Heritage"
+    },
+    {
+     "start": 3757,
+     "end": 3765,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4354,
+     "end": 4362,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4531,
+     "end": 4539,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4761,
+     "end": 4769,
+     "quote": "Heritage"
+    },
+    {
+     "start": 4862,
+     "end": 4870,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5181,
+     "end": 5189,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5259,
+     "end": 5267,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5360,
+     "end": 5368,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5700,
+     "end": 5708,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5845,
+     "end": 5853,
+     "quote": "Heritage"
+    },
+    {
+     "start": 5998,
+     "end": 6006,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6099,
+     "end": 6107,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6281,
+     "end": 6289,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6396,
+     "end": 6404,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6588,
+     "end": 6596,
+     "quote": "Heritage"
+    },
+    {
+     "start": 6670,
+     "end": 6678,
+     "quote": "Heritage"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 259,
+    "end": 266,
+    "quote": "Premier"
+   },
+   "meaning": {
+    "start": 227,
+    "end": 256,
+    "quote": "Premier Nutrition Corporation"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 227,
+     "end": 234,
+     "quote": "Premier"
+    },
+    {
+     "start": 259,
+     "end": 266,
+     "quote": "Premier"
+    },
+    {
+     "start": 409,
+     "end": 416,
+     "quote": "Premier"
+    },
+    {
+     "start": 464,
+     "end": 471,
+     "quote": "Premier"
+    },
+    {
+     "start": 2368,
+     "end": 2375,
+     "quote": "Premier"
+    },
+    {
+     "start": 2764,
+     "end": 2771,
+     "quote": "Premier"
+    },
+    {
+     "start": 3174,
+     "end": 3181,
+     "quote": "Premier"
+    },
+    {
+     "start": 3529,
+     "end": 3536,
+     "quote": "Premier"
+    },
+    {
+     "start": 4874,
+     "end": 4881,
+     "quote": "Premier"
+    },
+    {
+     "start": 4959,
+     "end": 4966,
+     "quote": "Premier"
+    },
+    {
+     "start": 5170,
+     "end": 5177,
+     "quote": "Premier"
+    },
+    {
+     "start": 5372,
+     "end": 5379,
+     "quote": "Premier"
+    },
+    {
+     "start": 5478,
+     "end": 5485,
+     "quote": "Premier"
+    },
+    {
+     "start": 5689,
+     "end": 5696,
+     "quote": "Premier"
+    },
+    {
+     "start": 6021,
+     "end": 6028,
+     "quote": "Premier"
+    },
+    {
+     "start": 6304,
+     "end": 6311,
+     "quote": "Premier"
+    },
+    {
+     "start": 6610,
+     "end": 6617,
+     "quote": "Premier"
+    },
+    {
+     "start": 6692,
+     "end": 6699,
+     "quote": "Premier"
+    },
+    {
+     "start": 7055,
+     "end": 7062,
+     "quote": "Premier"
+    },
+    {
+     "start": 7221,
+     "end": 7228,
+     "quote": "Premier"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 306,
+    "end": 337,
+    "quote": "Second Amendment Effective Date"
+   },
+   "meaning": {
+    "start": 288,
+    "end": 303,
+    "quote": "October 1, 2018"
+   },
+   "uses": [
+    {
+     "start": 306,
+     "end": 337,
+     "quote": "Second Amendment Effective Date"
+    },
+    {
+     "start": 1271,
+     "end": 1302,
+     "quote": "Second Amendment Effective Date"
+    },
+    {
+     "start": 1497,
+     "end": 1528,
+     "quote": "Second Amendment Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 438,
+    "end": 447,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 364,
+    "end": 435,
+    "quote": "Manufacturing Agreement between Heritage and Premier dated July 1, 2017"
+   },
+   "uses": [
+    {
+     "start": 378,
+     "end": 387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 438,
+     "end": 447,
+     "quote": "Agreement"
+    },
+    {
+     "start": 596,
+     "end": 605,
+     "quote": "Agreement"
+    },
+    {
+     "start": 658,
+     "end": 667,
+     "quote": "Agreement"
+    },
+    {
+     "start": 917,
+     "end": 926,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1102,
+     "end": 1111,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1201,
+     "end": 1210,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1457,
+     "end": 1466,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1741,
+     "end": 1750,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2136,
+     "end": 2145,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2972,
+     "end": 2981,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3098,
+     "end": 3107,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3877,
+     "end": 3886,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3987,
+     "end": 3996,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4097,
+     "end": 4106,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4250,
+     "end": 4259,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4636,
+     "end": 4645,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4804,
+     "end": 4813,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5302,
+     "end": 5311,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5786,
+     "end": 5795,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6529,
+     "end": 6538,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6836,
+     "end": 6845,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7445,
+     "end": 7454,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7610,
+     "end": 7619,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7709,
+     "end": 7718,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 506,
+    "end": 511,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 451,
+    "end": 471,
+    "quote": "Heritage and Premier"
+   },
+   "uses": [
+    {
+     "start": 506,
+     "end": 511,
+     "quote": "Party"
+    },
+    {
+     "start": 1581,
+     "end": 1586,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 538,
+    "end": 545,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 451,
+    "end": 471,
+    "quote": "Heritage and Premier"
+   },
+   "uses": [
+    {
+     "start": 538,
+     "end": 545,
+     "quote": "Parties"
+    },
+    {
+     "start": 621,
+     "end": 628,
+     "quote": "Parties"
+    },
+    {
+     "start": 1138,
+     "end": 1145,
+     "quote": "Parties"
+    },
+    {
+     "start": 2310,
+     "end": 2317,
+     "quote": "Parties"
+    },
+    {
+     "start": 2666,
+     "end": 2673,
+     "quote": "Parties"
+    },
+    {
+     "start": 7684,
+     "end": 7691,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 825,
+    "end": 841,
+    "quote": "Bottled Products"
+   },
+   "meaning": {
+    "start": 778,
+    "end": 822,
+    "quote": "Products packaged in aseptic plastic bottles"
+   },
+   "uses": [
+    {
+     "start": 825,
+     "end": 841,
+     "quote": "Bottled Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2708,
+    "end": 2716,
+    "quote": "Products"
+   },
+   "meaning": {
+    "start": 2570,
+    "end": 2701,
+    "quote": "the products described on Schedule A and Schedule A-1 attached hereto, as may be amended by the Parties hereafter from time to time"
+   },
+   "note": "New wording only; the replaced wording in unit 16 is not labelled.",
+   "uses": [
+    {
+     "start": 778,
+     "end": 786,
+     "quote": "Products"
+    },
+    {
+     "start": 2352,
+     "end": 2360,
+     "quote": "Products"
+    },
+    {
+     "start": 2708,
+     "end": 2716,
+     "quote": "Products"
+    },
+    {
+     "start": 3265,
+     "end": 3273,
+     "quote": "Products"
+    },
+    {
+     "start": 3389,
+     "end": 3397,
+     "quote": "Products"
+    },
+    {
+     "start": 3620,
+     "end": 3628,
+     "quote": "Products"
+    },
+    {
+     "start": 3747,
+     "end": 3755,
+     "quote": "Products"
+    },
+    {
+     "start": 4712,
+     "end": 4720,
+     "quote": "Products"
+    },
+    {
+     "start": 5210,
+     "end": 5218,
+     "quote": "Products"
+    },
+    {
+     "start": 5988,
+     "end": 5996,
+     "quote": "Products"
+    },
+    {
+     "start": 6271,
+     "end": 6279,
+     "quote": "Products"
+    },
+    {
+     "start": 7886,
+     "end": 7894,
+     "quote": "Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2752,
+    "end": 2756,
+    "quote": "Unit"
+   },
+   "meaning": {
+    "start": 2719,
+    "end": 2750,
+    "quote": "each individual unit of Product"
+   },
+   "uses": [
+    {
+     "start": 2752,
+     "end": 2756,
+     "quote": "Unit"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2857,
+    "end": 2867,
+    "quote": "Facilities"
+   },
+   "meaning": {
+    "start": 2781,
+    "end": 2850,
+    "quote": "Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities"
+   },
+   "uses": [
+    {
+     "start": 2461,
+     "end": 2471,
+     "quote": "Facilities"
+    },
+    {
+     "start": 2857,
+     "end": 2867,
+     "quote": "Facilities"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 3060,
+    "end": 3071,
+    "quote": "Tetra Units"
+   },
+   "meaning": {
+    "start": 3010,
+    "end": 3036,
+    "quote": "\"Units\" as defined therein"
+   },
+   "uses": [
+    {
+     "start": 3060,
+     "end": 3071,
+     "quote": "Tetra Units"
+    },
+    {
+     "start": 4212,
+     "end": 4223,
+     "quote": "Tetra Units"
+    },
+    {
+     "start": 4516,
+     "end": 4527,
+     "quote": "Tetra Units"
+    },
+    {
+     "start": 4595,
+     "end": 4606,
+     "quote": "Tetra Units"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 5503,
+    "end": 5517,
+    "quote": "Specifications"
+   },
+   "meaning": {
+    "start": 5329,
+    "end": 5496,
+    "quote": "the specifications supplied to Heritage by Premier as listed on Schedule A and/or Schedule A-1, which Schedules may from time to time be modified by Premier in writing"
+   },
+   "note": "New wording only.",
+   "uses": [
+    {
+     "start": 4984,
+     "end": 4998,
+     "quote": "Specifications"
+    },
+    {
+     "start": 5503,
+     "end": 5517,
+     "quote": "Specifications"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2878,
+    "end": 2945,
+    "quote": "except that, notwithstanding anything herein to the contrary, [***]"
+   },
+   "note": "What is excepted is redacted.",
+   "found_by": "b"
+  },
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3655,
+    "end": 3755,
+    "quote": "provided Heritage has the capacity and the ability to produce such additional quantities of Products"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2018-10-01",
+   "role": "effective",
+   "at": {
+    "start": 288,
+    "end": 303,
+    "quote": "October 1, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2017-07-01",
+   "role": "agreement",
+   "at": {
+    "start": 423,
+    "end": 435,
+    "quote": "July 1, 2017"
+   },
+   "note": "Date of the agreement being amended.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2021-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 1323,
+    "end": 1340,
+    "quote": "December 31, 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": {
+    "start": 2519,
+    "end": 2528,
+    "quote": "9/20/2019"
+   },
+   "note": "Page footer: filing date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": {
+    "start": 4455,
+    "end": 4464,
+    "quote": "9/20/2019"
+   },
+   "note": "Page footer: filing date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": {
+    "start": 6938,
+    "end": 6947,
+    "quote": "9/20/2019"
+   },
+   "note": "Page footer: filing date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2019-09-20",
+   "role": "other",
+   "at": {
+    "start": 8015,
+    "end": 8024,
+    "quote": "9/20/2019"
+   },
+   "note": "Page footer: filing date.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": {
+    "start": 3519,
+    "end": 3527,
+    "quote": "the Term"
+   },
+   "at": {
+    "start": 3512,
+    "end": 3527,
+    "quote": "During the Term"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 6700,
+    "end": 6705,
+    "quote": "[***]"
+   },
+   "note": "Redacted; the kind is a guess.",
+   "found_by": "settling"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 7495,
+    "end": 7500,
+    "quote": "[***]"
+   },
+   "note": "Redacted pricing schedule; the kind is a guess.",
+   "found_by": "settling"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2556,
+    "end": 2561,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2562,
+    "end": 2869,
+    "quote": "produce the products described on Schedule A and Schedule A-1 attached hereto, as may be amended by the Parties hereafter from time to time (the \"Products,\" each individual unit of Product \"Unit\"), for Premier at [***] Heritage's or Heritage's wholly owned subsidiary, Jasper's facilities (the \"Facilities\")"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 3537,
+    "end": 3557,
+    "quote": "shall have the right"
+   },
+   "action": {
+    "start": 3586,
+    "end": 3650,
+    "quote": "order from Heritage quantities of Products in in excess of [***]"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3766,
+    "end": 3775,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3776,
+    "end": 3850,
+    "quote": "produce such additional quantities per the pricing and terms on Schedule C"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 5312,
+    "end": 5317,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5318,
+    "end": 5423,
+    "quote": "conform to the specifications supplied to Heritage by Premier as listed on Schedule A and/or Schedule A-1"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The goods are delivered 'by Heritage or Jasper', and Heritage signs 'as and for' Jasper.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 5441,
+    "end": 5444,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5463,
+    "end": 5496,
+    "quote": "be modified by Premier in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 5521,
+    "end": 5526,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5527,
+    "end": 5610,
+    "quote": "conform to Post Holding's Quality Expectations Manual attached hereto as Schedule E"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The goods are delivered 'by Heritage or Jasper', and Heritage signs 'as and for' Jasper.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 5616,
+    "end": 5621,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5622,
+    "end": 5708,
+    "quote": "conform in all material respects to samples previously supplied to Premier by Heritage"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The goods are delivered 'by Heritage or Jasper', and Heritage signs 'as and for' Jasper.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 6108,
+    "end": 6113,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6114,
+    "end": 6279,
+    "quote": "purchase all ingredients and packaging materials identified in the relevant Schedule C or Schedule C-l to be used in connection with the manufacturer of the Products"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 6290,
+    "end": 6295,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6296,
+    "end": 6394,
+    "quote": "invoice Premier through the [***] billing as identified on the relevant Schedule C or Schedule C-l"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6405,
+    "end": 6414,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6425,
+    "end": 6502,
+    "quote": "purchase ingredients or packaging materials in excess of those required [***]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 6679,
+    "end": 6684,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6685,
+    "end": 6761,
+    "quote": "charge Premier [***] as set forth in the relevant Schedule C or Schedule C-1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'Shall charge' by the one being paid is read as a right. The price is redacted.",
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 7199,
+    "end": 7217,
+    "quote": "is now required to"
+   },
+   "action": {
+    "start": 7221,
+    "end": 7371,
+    "quote": "Premier Nutrition Corporation VP Operations 1222 67th Street, Suite 210 Emeryville, CA 94608 Email: [***]\n\nWith a Copy to General Counsel: Email [***]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No verb is printed; notices to Premier go to this address, with a copy to its General Counsel.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1723,
+    "end": 1732,
+    "quote": "Section 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1778,
+    "end": 1796,
+    "quote": "Section 1(a)(viii)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1922,
+    "end": 1932,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1953,
+    "end": 1969,
+    "quote": "Section 1(a)(xi)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleC-1"
+   ],
+   "at": {
+    "start": 2072,
+    "end": 2084,
+    "quote": "Schedule C-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2116,
+    "end": 2128,
+    "quote": "Section 2(a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2257,
+    "end": 2267,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2596,
+    "end": 2606,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleA-1"
+   ],
+   "at": {
+    "start": 2611,
+    "end": 2623,
+    "quote": "Schedule A-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2952,
+    "end": 2964,
+    "quote": "Section 2(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3078,
+    "end": 3090,
+    "quote": "Section 2(d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3482,
+    "end": 3492,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3840,
+    "end": 3850,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3857,
+    "end": 3869,
+    "quote": "Section 2(e)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3967,
+    "end": 3979,
+    "quote": "Section 2(f)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4077,
+    "end": 4089,
+    "quote": "Section 2(m)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4230,
+    "end": 4242,
+    "quote": "Section 2(n)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4613,
+    "end": 4628,
+    "quote": "Section 2(o)(i)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4895,
+    "end": 4905,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5081,
+    "end": 5091,
+    "quote": "Schedule E"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5393,
+    "end": 5403,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleA-1"
+   ],
+   "at": {
+    "start": 5411,
+    "end": 5423,
+    "quote": "Schedule A-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5600,
+    "end": 5610,
+    "quote": "Schedule E"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5714,
+    "end": 5723,
+    "quote": "Section 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5766,
+    "end": 5778,
+    "quote": "Section 3(b)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5923,
+    "end": 5933,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6072,
+    "end": 6082,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6190,
+    "end": 6200,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleC-1"
+   ],
+   "at": {
+    "start": 6204,
+    "end": 6216,
+    "quote": "Schedule C-l"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6368,
+    "end": 6378,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleC-1"
+   ],
+   "at": {
+    "start": 6382,
+    "end": 6394,
+    "quote": "Schedule C-l"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6509,
+    "end": 6521,
+    "quote": "Section 3(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6640,
+    "end": 6650,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6735,
+    "end": 6745,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleC-1"
+   ],
+   "at": {
+    "start": 6749,
+    "end": 6761,
+    "quote": "Schedule C-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleA-1"
+   ],
+   "at": {
+    "start": 6849,
+    "end": 6861,
+    "quote": "Schedule A-l"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6956,
+    "end": 6966,
+    "quote": "Section 13"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "targets": [
+    "cScheduleC-1"
+   ],
+   "at": {
+    "start": 7458,
+    "end": 7470,
+    "quote": "Schedule C-l"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

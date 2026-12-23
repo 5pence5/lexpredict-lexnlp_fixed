@@ -1,0 +1,2804 @@
+{
+ "format": "1.0",
+ "id": "us-doj-new-hampshire-lottery",
+ "language": "en",
+ "title": "Settlement agreement with the New Hampshire Sweepstakes Commission",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "test",
+ "group": "doj-new-hampshire-lottery",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/nhlottry.htm",
+ "url": "https://archive.ada.gov/nhlottry.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "bc202459629912db59826e8d875f7db53aa05b17a2cff17683d791fa25552c2d",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 789,
+    "end": 881,
+    "quote": "1. The Commission is a public entity as defined in 42 U.S.C. § 12131 and 28 C.F.R. § 35.104."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 883,
+    "end": 991,
+    "quote": "2. A \"lottery retailer\" is any entity in New Hampshire authorized by the Commission to sell lottery tickets."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 993,
+    "end": 1604,
+    "quote": "3. Under title II, the Commission is responsible for ensuring that qualified individuals with disabilities are not, because its facilities are inaccessible to or unusable by such individuals, excluded from receiving the benefits of the services, programs, and activities conducted therein, or otherwise subjected to discrimination by the Commission. 42 U.S.C. § 12131 and 28 C.F.R. § 35.149. This agreement, however, does not constitute admission by the Commission of any fault, non-compliance with the ADA or of any legal obligation of the Commission to ensure the compliance of lottery retailers with the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1606,
+    "end": 1854,
+    "quote": "4. Title II requires a public entity to operate each service, program, or activity so that the service, program, or activity, when viewed in its entirety, is readily accessible to and usable by individuals with disabilities. See 28 C.F.R. § 35.150."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 1856,
+    "end": 2218,
+    "quote": "5. The accessibility of lottery retailers regarding the sale and redemption of lottery tickets, is the subject of this Agreement. Title II does not require that each lottery retailer's facility be accessible, so long as the lottery program, when viewed in its entirety, is readily accessible to and usable by individuals with disabilities. See 28 C.F.R. §35.150."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 2220,
+    "end": 3223,
+    "quote": "6. The Commission, as a public entity that employs 50 or more persons, will designate an individual (\"ADA Coordinator\") to be responsible for carrying out its responsibilities under title II and will publicize the name, office address, and telephone number of such employee within 30 days of the effective date of this Agreement. The Commission will also adopt and publish grievance procedures providing for the prompt and equitable resolution of complaints alleging any actions prohibited by the ADA. The notice publicizing the ADA Coordinator and grievance procedures will be available in alternate formats designed to ensure effective communication with individuals with hearing or vision impairments and will be published on two separate occasions in a newspaper of general circulation serving the State of New Hampshire. The notice will also be prominently posted at all Commission facilities that are open to the public and at all lottery retailers' facilities. See 28 C.F.R. §§ 35.106 and 35.107."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 3225,
+    "end": 5504,
+    "quote": "7. The Commission will conduct a self-evaluation of the lottery program within 180 days after the effective date of this Agreement to determine whether it is, when viewed in its entirety, readily accessible to and usable by individuals with disabilities, as required by 28 C.F.R. § 35.105. The Commission will evaluate the facilities of each lottery retailer, including, at a minimum, the accessibility of the parking, the route to the facility, the entrance to the facility, and the point at which the purchase of a lottery ticket takes place (e.g. the counter). The assessment will include an evaluation of any curb side service provided and of whether individuals with vision or hearing impairments can purchase tickets on an equal basis with other individuals.\n\nThe Commission will prepare a self-evaluation report that includes:\n\na) a survey of the accessibility of each lottery retailer, including a listing of all accessible retailers. The survey will include a review of each lottery retailer's policies, if any, concerning access for persons with disabilities.\n\n(b) an evaluation of the accessibility of the lottery program and a determination of whether it is readily accessible to and usable by individuals with disabilities, as required by 28 C.F.R. § 35.150. This program accessibility standard does not require that every lottery retailer be accessible, so long as the lottery program, when viewed in its entirety, is readily accessible to and usable by individuals with disabilities.\n\n(c) in making the program accessibility determination, the Commission will assess the convenience of the locations of accessible lottery retailers their dispersal within geographic areas, the ratio of accessible to inaccessible retailers in each town and each county, and the rate of use of the retailers.\n\nIf the Commission determines that the lottery program is not accessible to and usable by individuals with disabilities, it shall identify both interim and permanent modification(s) to make the program accessible. Consistent with paragraph 5 above, the modification(s) must ensure substantially equivalent access to the program for individuals with and without disabilities, in terms of number of lottery retailers, convenience of location, dispersal, and frequency of use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7(a)",
+   "label": "7(a)",
+   "at": {
+    "start": 4060,
+    "end": 4294,
+    "quote": "a) a survey of the accessibility of each lottery retailer, including a listing of all accessible retailers. The survey will include a review of each lottery retailer's policies, if any, concerning access for persons with disabilities."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7(b)",
+   "label": "7(b)",
+   "at": {
+    "start": 4296,
+    "end": 4723,
+    "quote": "(b) an evaluation of the accessibility of the lottery program and a determination of whether it is readily accessible to and usable by individuals with disabilities, as required by 28 C.F.R. § 35.150. This program accessibility standard does not require that every lottery retailer be accessible, so long as the lottery program, when viewed in its entirety, is readily accessible to and usable by individuals with disabilities."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7(c)",
+   "label": "7(c)",
+   "at": {
+    "start": 4725,
+    "end": 5504,
+    "quote": "(c) in making the program accessibility determination, the Commission will assess the convenience of the locations of accessible lottery retailers their dispersal within geographic areas, the ratio of accessible to inaccessible retailers in each town and each county, and the rate of use of the retailers.\n\nIf the Commission determines that the lottery program is not accessible to and usable by individuals with disabilities, it shall identify both interim and permanent modification(s) to make the program accessible. Consistent with paragraph 5 above, the modification(s) must ensure substantially equivalent access to the program for individuals with and without disabilities, in terms of number of lottery retailers, convenience of location, dispersal, and frequency of use."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 5506,
+    "end": 6297,
+    "quote": "8. In the event that structural changes to facilities are required in order to achieve program accessibility, the Commission will develop a transition plan setting forth the steps necessary to complete such changes, as required by 28 C.F.R. § 35.150(d). The Commission agrees that its transition plan shall, at a minimum:\n\n(a) identify physical obstacles in lottery retail facilities that limit accessibility;\n\n(b) describe in detail the methods that will be used to make the facilities accessible, including arrangements with owners and operators of third party facilities;\n\n(c) specify the schedule for taking the steps necessary to achieve compliance with the ADA, both on an interim and a permanent basis; and,\n\n(d) indicate the official responsible for implementing the transition plan."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "at": {
+    "start": 5829,
+    "end": 5915,
+    "quote": "(a) identify physical obstacles in lottery retail facilities that limit accessibility;"
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "at": {
+    "start": 5917,
+    "end": 6080,
+    "quote": "(b) describe in detail the methods that will be used to make the facilities accessible, including arrangements with owners and operators of third party facilities;"
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(c)",
+   "label": "8(c)",
+   "at": {
+    "start": 6082,
+    "end": 6220,
+    "quote": "(c) specify the schedule for taking the steps necessary to achieve compliance with the ADA, both on an interim and a permanent basis; and,"
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8(d)",
+   "label": "8(d)",
+   "at": {
+    "start": 6222,
+    "end": 6297,
+    "quote": "(d) indicate the official responsible for implementing the transition plan."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 6299,
+    "end": 6858,
+    "quote": "9. In preparing the self-evaluation report and transitionn plan, the Commission shall provide an opportunity to interested persons, including individuals with disabilities or organizations representing individuals with disabilities, to participate by submitting comments. Within 10 days of the effective date of this Agreement, the Commission will also publish a notice on two separate occasions in a newspaper of general circulation serving the State of New Hampshire inviting persons with disabilities to participate in preparing the self-evaluation report."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 6860,
+    "end": 7811,
+    "quote": "10. The Commission agrees to submit the self-evaluation report and transition plan to the Department within 210 days of the effective date of this Agreement. The Department agrees to either accept or reject the self-evaluation report and transition plan within 30 days of its receipt of the report and plan.\n\nAcceptance of the self-evaluation report and transition plan will not be unreasonably withheld. If the Department rejects the self-evaluation report or the transition plan, it shall identify revisions that would make the report or plan acceptable. The Commission will accept or reject the Department's proposed revisions within 30 days of receipt. If the parties disagree on the adequacy of the self-evaluation report and transition plan, this Agreement shall become null and void in its entirety or, in the discretion of the parties, the dispute may be adjudicated by petition to the Federal District Court for the District of New Hampshire."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 7813,
+    "end": 8686,
+    "quote": "11. The Commission agrees that all interim modifications or renovations proposed in the self-evaluation report will be implemented within 30 days of receiving the Department's acceptance of the self-evaluation report and the transition plan or within 30 days of the Commission's acceptance of the Department's proposed revisions, whichever is earlier. The Commission agrees that all permanent modifications or renovations proposed in the self-evaluation report and the transition plan will be implemented within 180 days of receiving the Department's acceptance of the self-evaluation report and transition plan. No later than the 210th day, the Commission agrees to submit to the Department a final report on compliance with the ADA. The Commission will maintain and make available for public inspection the self-evaluation and transition plan for a period of three years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 8688,
+    "end": 9194,
+    "quote": "12. If the Commission desires to modify any portion of the self-evaluation report or the transition plan because changed conditions make performance impossible or impractical, it shall promptly notify the Department in writing, setting forth the facts and circumstances thought to justify the modification. The Commission must also provide a proposed alternative provision. The proposed modification is not effective until the Department approves it in writing. Approval shall not be unreasonably withheld."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 9196,
+    "end": 9563,
+    "quote": "13. The Commission will publish and make available to the public the list of accessible lottery retailers referenced in Paragraph 7(a) above within 210 days of the effective date of this Agreement. Within 30 days of the Commission's completion of its obligations under this Agreement, the Commission will update and republish the list of accessible lottery retailers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 9565,
+    "end": 9807,
+    "quote": "14. The Commission will do a biennial survey and evaluation of all lottery retailers to determine whether the lottery program in New Hampshire is, when viewed in its entirety, readily accessible to and usable by individuals with disabilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 9809,
+    "end": 10495,
+    "quote": "15. The owners and lessees of the Commission's lottery retailers each have separate responsibilities under the provisions of title III of the ADA. Title III requires such public accommodations to remove barriers to access that prevent individuals with disabilities from receiving services, where such removal is readily achievable. See 28 C.F.R. § 36.304. The Commission will assist the Department in reminding the lottery retailers of their title III responsibilities by distributing a notice to be prepared by the Department to lottery retailers.\n\nSaid distribution shall be concluded within 30 days of the receipt of an appropriate notice from the Department and annually thereafter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": {
+    "start": 10497,
+    "end": 10855,
+    "quote": "16. The Department of Justice may review compliance with this Agreement at any time. If it believes that this Agreement, or any requirement thereof, has been violated, the Department of Justice may institute a civil action seeking specific performance of the provisions of this Agreement in the United States District Court for the District of New Hampshire."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": {
+    "start": 10857,
+    "end": 10938,
+    "quote": "17. The effective date of this Agreement is the date of the last signature below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": {
+    "start": 10940,
+    "end": 11454,
+    "quote": "18. This Agreement constitutes the entire agreement between the parties on the matters addressed herein. No other statement, promise or agreement, either written or oral, made by either party or agents of either party, that is not contained in the written Agreement, shall be enforceable. This Agreement does not purport to remedy any other potential violations of the ADA or J any other Federal laws. This Agreement does not affect the Commission's continuing responsibility to comply with all aspects of the ADA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": {
+    "start": 11456,
+    "end": 11701,
+    "quote": "19. This Agreement is a public document. A copy of this document may be made available to any person. The Commission will provide a copy of this Agreement to any person upon request.\n\nThis Agreement expires in five years from the effective date."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "UNITED STATES OF AMERICA"
+   ],
+   "at": {
+    "start": 35,
+    "end": 59,
+    "quote": "UNITED STATES OF AMERICA"
+   },
+   "mentions": [
+    {
+     "start": 35,
+     "end": 59,
+     "quote": "UNITED STATES OF AMERICA"
+    },
+    {
+     "start": 11711,
+     "end": 11735,
+     "quote": "United States of America"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "p2",
+   "name": "New Hampshire Sweepstakes Commission",
+   "kind": "public_body",
+   "role": "Commission",
+   "aliases": [
+    "Commission",
+    "NEW HAMPSHIRE SWEEPSTAKES COMMISSION"
+   ],
+   "at": {
+    "start": 70,
+    "end": 106,
+    "quote": "NEW HAMPSHIRE SWEEPSTAKES COMMISSION"
+   },
+   "mentions": [
+    {
+     "start": 70,
+     "end": 106,
+     "quote": "NEW HAMPSHIRE SWEEPSTAKES COMMISSION"
+    },
+    {
+     "start": 374,
+     "end": 410,
+     "quote": "New Hampshire Sweepstakes Commission"
+    },
+    {
+     "start": 413,
+     "end": 423,
+     "quote": "Commission"
+    },
+    {
+     "start": 458,
+     "end": 468,
+     "quote": "Commission"
+    },
+    {
+     "start": 796,
+     "end": 806,
+     "quote": "Commission"
+    },
+    {
+     "start": 956,
+     "end": 966,
+     "quote": "Commission"
+    },
+    {
+     "start": 1016,
+     "end": 1026,
+     "quote": "Commission"
+    },
+    {
+     "start": 1331,
+     "end": 1341,
+     "quote": "Commission"
+    },
+    {
+     "start": 1447,
+     "end": 1457,
+     "quote": "Commission"
+    },
+    {
+     "start": 1534,
+     "end": 1544,
+     "quote": "Commission"
+    },
+    {
+     "start": 2227,
+     "end": 2237,
+     "quote": "Commission"
+    },
+    {
+     "start": 2554,
+     "end": 2564,
+     "quote": "Commission"
+    },
+    {
+     "start": 3096,
+     "end": 3106,
+     "quote": "Commission"
+    },
+    {
+     "start": 3232,
+     "end": 3242,
+     "quote": "Commission"
+    },
+    {
+     "start": 3519,
+     "end": 3529,
+     "quote": "Commission"
+    },
+    {
+     "start": 3995,
+     "end": 4005,
+     "quote": "Commission"
+    },
+    {
+     "start": 4784,
+     "end": 4794,
+     "quote": "Commission"
+    },
+    {
+     "start": 5039,
+     "end": 5049,
+     "quote": "Commission"
+    },
+    {
+     "start": 5620,
+     "end": 5630,
+     "quote": "Commission"
+    },
+    {
+     "start": 5764,
+     "end": 5774,
+     "quote": "Commission"
+    },
+    {
+     "start": 6368,
+     "end": 6378,
+     "quote": "Commission"
+    },
+    {
+     "start": 6631,
+     "end": 6641,
+     "quote": "Commission"
+    },
+    {
+     "start": 6868,
+     "end": 6878,
+     "quote": "Commission"
+    },
+    {
+     "start": 7421,
+     "end": 7431,
+     "quote": "Commission"
+    },
+    {
+     "start": 7821,
+     "end": 7831,
+     "quote": "Commission"
+    },
+    {
+     "start": 8079,
+     "end": 8089,
+     "quote": "Commission"
+    },
+    {
+     "start": 8169,
+     "end": 8179,
+     "quote": "Commission"
+    },
+    {
+     "start": 8459,
+     "end": 8469,
+     "quote": "Commission"
+    },
+    {
+     "start": 8552,
+     "end": 8562,
+     "quote": "Commission"
+    },
+    {
+     "start": 8699,
+     "end": 8709,
+     "quote": "Commission"
+    },
+    {
+     "start": 8999,
+     "end": 9009,
+     "quote": "Commission"
+    },
+    {
+     "start": 9204,
+     "end": 9214,
+     "quote": "Commission"
+    },
+    {
+     "start": 9416,
+     "end": 9426,
+     "quote": "Commission"
+    },
+    {
+     "start": 9485,
+     "end": 9495,
+     "quote": "Commission"
+    },
+    {
+     "start": 9573,
+     "end": 9583,
+     "quote": "Commission"
+    },
+    {
+     "start": 9843,
+     "end": 9853,
+     "quote": "Commission"
+    },
+    {
+     "start": 10169,
+     "end": 10179,
+     "quote": "Commission"
+    },
+    {
+     "start": 11377,
+     "end": 11387,
+     "quote": "Commission"
+    },
+    {
+     "start": 11562,
+     "end": 11572,
+     "quote": "Commission"
+    },
+    {
+     "start": 12019,
+     "end": 12055,
+     "quote": "New Hampshire Sweepstakes Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "Department",
+    "Department of Justice",
+    "U.S. Department of Justice"
+   ],
+   "at": {
+    "start": 311,
+    "end": 346,
+    "quote": "United States Department of Justice"
+   },
+   "mentions": [
+    {
+     "start": 108,
+     "end": 129,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 311,
+     "end": 346,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 349,
+     "end": 359,
+     "quote": "Department"
+    },
+    {
+     "start": 6950,
+     "end": 6960,
+     "quote": "Department"
+    },
+    {
+     "start": 7022,
+     "end": 7032,
+     "quote": "Department"
+    },
+    {
+     "start": 7272,
+     "end": 7282,
+     "quote": "Department"
+    },
+    {
+     "start": 7458,
+     "end": 7468,
+     "quote": "Department"
+    },
+    {
+     "start": 7976,
+     "end": 7986,
+     "quote": "Department"
+    },
+    {
+     "start": 8110,
+     "end": 8120,
+     "quote": "Department"
+    },
+    {
+     "start": 8351,
+     "end": 8361,
+     "quote": "Department"
+    },
+    {
+     "start": 8494,
+     "end": 8504,
+     "quote": "Department"
+    },
+    {
+     "start": 8893,
+     "end": 8903,
+     "quote": "Department"
+    },
+    {
+     "start": 9115,
+     "end": 9125,
+     "quote": "Department"
+    },
+    {
+     "start": 10196,
+     "end": 10206,
+     "quote": "Department"
+    },
+    {
+     "start": 10325,
+     "end": 10335,
+     "quote": "Department"
+    },
+    {
+     "start": 10460,
+     "end": 10470,
+     "quote": "Department"
+    },
+    {
+     "start": 10505,
+     "end": 10526,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 10669,
+     "end": 10690,
+     "quote": "Department of Justice"
+    },
+    {
+     "start": 11896,
+     "end": 11922,
+     "quote": "U.S. Department of Justice"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 268,
+    "end": 271,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 223,
+    "end": 266,
+    "quote": "the Americans with Disabilities Act of 1990"
+   },
+   "uses": [
+    {
+     "start": 268,
+     "end": 271,
+     "quote": "ADA"
+    },
+    {
+     "start": 1496,
+     "end": 1499,
+     "quote": "ADA"
+    },
+    {
+     "start": 1600,
+     "end": 1603,
+     "quote": "ADA"
+    },
+    {
+     "start": 2717,
+     "end": 2720,
+     "quote": "ADA"
+    },
+    {
+     "start": 6169,
+     "end": 6172,
+     "quote": "ADA"
+    },
+    {
+     "start": 8543,
+     "end": 8546,
+     "quote": "ADA"
+    },
+    {
+     "start": 9951,
+     "end": 9954,
+     "quote": "ADA"
+    },
+    {
+     "start": 11309,
+     "end": 11312,
+     "quote": "ADA"
+    },
+    {
+     "start": 11450,
+     "end": 11453,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 349,
+    "end": 359,
+    "quote": "Department"
+   },
+   "meaning": {
+    "start": 311,
+    "end": 346,
+    "quote": "United States Department of Justice"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 108,
+     "end": 118,
+     "quote": "Department"
+    },
+    {
+     "start": 325,
+     "end": 335,
+     "quote": "Department"
+    },
+    {
+     "start": 349,
+     "end": 359,
+     "quote": "Department"
+    },
+    {
+     "start": 6950,
+     "end": 6960,
+     "quote": "Department"
+    },
+    {
+     "start": 7022,
+     "end": 7032,
+     "quote": "Department"
+    },
+    {
+     "start": 7272,
+     "end": 7282,
+     "quote": "Department"
+    },
+    {
+     "start": 7458,
+     "end": 7468,
+     "quote": "Department"
+    },
+    {
+     "start": 7976,
+     "end": 7986,
+     "quote": "Department"
+    },
+    {
+     "start": 8110,
+     "end": 8120,
+     "quote": "Department"
+    },
+    {
+     "start": 8351,
+     "end": 8361,
+     "quote": "Department"
+    },
+    {
+     "start": 8494,
+     "end": 8504,
+     "quote": "Department"
+    },
+    {
+     "start": 8893,
+     "end": 8903,
+     "quote": "Department"
+    },
+    {
+     "start": 9115,
+     "end": 9125,
+     "quote": "Department"
+    },
+    {
+     "start": 10196,
+     "end": 10206,
+     "quote": "Department"
+    },
+    {
+     "start": 10325,
+     "end": 10335,
+     "quote": "Department"
+    },
+    {
+     "start": 10460,
+     "end": 10470,
+     "quote": "Department"
+    },
+    {
+     "start": 10505,
+     "end": 10515,
+     "quote": "Department"
+    },
+    {
+     "start": 10669,
+     "end": 10679,
+     "quote": "Department"
+    },
+    {
+     "start": 11901,
+     "end": 11911,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 413,
+    "end": 423,
+    "quote": "Commission"
+   },
+   "meaning": {
+    "start": 374,
+    "end": 410,
+    "quote": "New Hampshire Sweepstakes Commission"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 400,
+     "end": 410,
+     "quote": "Commission"
+    },
+    {
+     "start": 413,
+     "end": 423,
+     "quote": "Commission"
+    },
+    {
+     "start": 458,
+     "end": 468,
+     "quote": "Commission"
+    },
+    {
+     "start": 796,
+     "end": 806,
+     "quote": "Commission"
+    },
+    {
+     "start": 956,
+     "end": 966,
+     "quote": "Commission"
+    },
+    {
+     "start": 1016,
+     "end": 1026,
+     "quote": "Commission"
+    },
+    {
+     "start": 1331,
+     "end": 1341,
+     "quote": "Commission"
+    },
+    {
+     "start": 1447,
+     "end": 1457,
+     "quote": "Commission"
+    },
+    {
+     "start": 1534,
+     "end": 1544,
+     "quote": "Commission"
+    },
+    {
+     "start": 2227,
+     "end": 2237,
+     "quote": "Commission"
+    },
+    {
+     "start": 2554,
+     "end": 2564,
+     "quote": "Commission"
+    },
+    {
+     "start": 3096,
+     "end": 3106,
+     "quote": "Commission"
+    },
+    {
+     "start": 3232,
+     "end": 3242,
+     "quote": "Commission"
+    },
+    {
+     "start": 3519,
+     "end": 3529,
+     "quote": "Commission"
+    },
+    {
+     "start": 3995,
+     "end": 4005,
+     "quote": "Commission"
+    },
+    {
+     "start": 4784,
+     "end": 4794,
+     "quote": "Commission"
+    },
+    {
+     "start": 5039,
+     "end": 5049,
+     "quote": "Commission"
+    },
+    {
+     "start": 5620,
+     "end": 5630,
+     "quote": "Commission"
+    },
+    {
+     "start": 5764,
+     "end": 5774,
+     "quote": "Commission"
+    },
+    {
+     "start": 6368,
+     "end": 6378,
+     "quote": "Commission"
+    },
+    {
+     "start": 6631,
+     "end": 6641,
+     "quote": "Commission"
+    },
+    {
+     "start": 6868,
+     "end": 6878,
+     "quote": "Commission"
+    },
+    {
+     "start": 7421,
+     "end": 7431,
+     "quote": "Commission"
+    },
+    {
+     "start": 7821,
+     "end": 7831,
+     "quote": "Commission"
+    },
+    {
+     "start": 8079,
+     "end": 8089,
+     "quote": "Commission"
+    },
+    {
+     "start": 8169,
+     "end": 8179,
+     "quote": "Commission"
+    },
+    {
+     "start": 8459,
+     "end": 8469,
+     "quote": "Commission"
+    },
+    {
+     "start": 8552,
+     "end": 8562,
+     "quote": "Commission"
+    },
+    {
+     "start": 8699,
+     "end": 8709,
+     "quote": "Commission"
+    },
+    {
+     "start": 8999,
+     "end": 9009,
+     "quote": "Commission"
+    },
+    {
+     "start": 9204,
+     "end": 9214,
+     "quote": "Commission"
+    },
+    {
+     "start": 9416,
+     "end": 9426,
+     "quote": "Commission"
+    },
+    {
+     "start": 9485,
+     "end": 9495,
+     "quote": "Commission"
+    },
+    {
+     "start": 9573,
+     "end": 9583,
+     "quote": "Commission"
+    },
+    {
+     "start": 9843,
+     "end": 9853,
+     "quote": "Commission"
+    },
+    {
+     "start": 10169,
+     "end": 10179,
+     "quote": "Commission"
+    },
+    {
+     "start": 11377,
+     "end": 11387,
+     "quote": "Commission"
+    },
+    {
+     "start": 11562,
+     "end": 11572,
+     "quote": "Commission"
+    },
+    {
+     "start": 12045,
+     "end": 12055,
+     "quote": "Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 709,
+    "end": 718,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 676,
+    "end": 706,
+    "quote": "voluntary Settlement Agreement"
+   },
+   "uses": [
+    {
+     "start": 697,
+     "end": 706,
+     "quote": "Agreement"
+    },
+    {
+     "start": 709,
+     "end": 718,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1975,
+     "end": 1984,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2539,
+     "end": 2548,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3346,
+     "end": 3355,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6616,
+     "end": 6625,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7007,
+     "end": 7016,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7613,
+     "end": 7622,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9383,
+     "end": 9392,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9470,
+     "end": 9479,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10559,
+     "end": 10568,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10607,
+     "end": 10616,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10775,
+     "end": 10784,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10888,
+     "end": 10897,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10949,
+     "end": 10958,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11196,
+     "end": 11205,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11234,
+     "end": 11243,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11347,
+     "end": 11356,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11465,
+     "end": 11474,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11601,
+     "end": 11610,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11645,
+     "end": 11654,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 889,
+    "end": 905,
+    "quote": "lottery retailer"
+   },
+   "meaning": {
+    "start": 910,
+    "end": 990,
+    "quote": "any entity in New Hampshire authorized by the Commission to sell lottery tickets"
+   },
+   "uses": [
+    {
+     "start": 889,
+     "end": 905,
+     "quote": "lottery retailer"
+    },
+    {
+     "start": 2022,
+     "end": 2038,
+     "quote": "lottery retailer"
+    },
+    {
+     "start": 3567,
+     "end": 3583,
+     "quote": "lottery retailer"
+    },
+    {
+     "start": 4101,
+     "end": 4117,
+     "quote": "lottery retailer"
+    },
+    {
+     "start": 4209,
+     "end": 4225,
+     "quote": "lottery retailer"
+    },
+    {
+     "start": 4561,
+     "end": 4577,
+     "quote": "lottery retailer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2322,
+    "end": 2337,
+    "quote": "ADA Coordinator"
+   },
+   "meaning": {
+    "start": 2306,
+    "end": 2319,
+    "quote": "an individual"
+   },
+   "uses": [
+    {
+     "start": 2322,
+     "end": 2337,
+     "quote": "ADA Coordinator"
+    },
+    {
+     "start": 2749,
+     "end": 2764,
+     "quote": "ADA Coordinator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 10865,
+    "end": 10879,
+    "quote": "effective date"
+   },
+   "meaning": {
+    "start": 10901,
+    "end": 10937,
+    "quote": "the date of the last signature below"
+   },
+   "uses": [
+    {
+     "start": 2516,
+     "end": 2530,
+     "quote": "effective date"
+    },
+    {
+     "start": 3323,
+     "end": 3337,
+     "quote": "effective date"
+    },
+    {
+     "start": 6593,
+     "end": 6607,
+     "quote": "effective date"
+    },
+    {
+     "start": 6984,
+     "end": 6998,
+     "quote": "effective date"
+    },
+    {
+     "start": 9360,
+     "end": 9374,
+     "quote": "effective date"
+    },
+    {
+     "start": 10865,
+     "end": 10879,
+     "quote": "effective date"
+    },
+    {
+     "start": 11686,
+     "end": 11700,
+     "quote": "effective date"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 5032,
+    "end": 5150,
+    "quote": "If the Commission determines that the lottery program is not accessible to and usable by individuals with disabilities"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5509,
+    "end": 5614,
+    "quote": "In the event that structural changes to facilities are required in order to achieve program accessibility"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 7265,
+    "end": 7340,
+    "quote": "If the Department rejects the self-evaluation report or the transition plan"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 7517,
+    "end": 7606,
+    "quote": "If the parties disagree on the adequacy of the self-evaluation report and transition plan"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 8692,
+    "end": 8862,
+    "quote": "If the Commission desires to modify any portion of the self-evaluation report or the transition plan because changed conditions make performance impossible or impractical"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 10582,
+    "end": 10663,
+    "quote": "If it believes that this Agreement, or any requirement thereof, has been violated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 11625,
+    "end": 11637,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": {
+    "start": 2501,
+    "end": 2508,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": {
+    "start": 3304,
+    "end": 3312,
+    "quote": "180 days"
+   },
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": {
+    "start": 6578,
+    "end": 6585,
+    "quote": "10 days"
+   },
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": {
+    "start": 6968,
+    "end": 6976,
+    "quote": "210 days"
+   },
+   "value": "210",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": {
+    "start": 7121,
+    "end": 7128,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": {
+    "start": 7497,
+    "end": 7504,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": {
+    "start": 7951,
+    "end": 7958,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": {
+    "start": 8064,
+    "end": 8071,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "at": {
+    "start": 8325,
+    "end": 8333,
+    "quote": "180 days"
+   },
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "at": {
+    "start": 8444,
+    "end": 8453,
+    "quote": "210th day"
+   },
+   "value": "210",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "at": {
+    "start": 8674,
+    "end": 8685,
+    "quote": "three years"
+   },
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "at": {
+    "start": 9344,
+    "end": 9352,
+    "quote": "210 days"
+   },
+   "value": "210",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "at": {
+    "start": 9401,
+    "end": 9408,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "at": {
+    "start": 10403,
+    "end": 10410,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "at": {
+    "start": 11666,
+    "end": 11676,
+    "quote": "five years"
+   },
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "at": {
+    "start": 11992,
+    "end": 12009,
+    "quote": "November 10, 1997"
+   },
+   "value": "1997-11-10",
+   "role": "signature",
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "at": {
+    "start": 12158,
+    "end": 12174,
+    "quote": "November 3, 1997"
+   },
+   "value": "1997-11-03",
+   "role": "signature",
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "at": {
+    "start": 12176,
+    "end": 12192,
+    "quote": "February 7, 2001"
+   },
+   "value": "2001-02-07",
+   "role": "other",
+   "note": "Stands alone after the signature block.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 2494,
+    "end": 2548,
+    "quote": "within 30 days of the effective date of this Agreement"
+   },
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 2516,
+    "end": 2548,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 3297,
+    "end": 3355,
+    "quote": "within 180 days after the effective date of this Agreement"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 3323,
+    "end": 3355,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 6302,
+    "end": 6362,
+    "quote": "In preparing the self-evaluation report and transitionn plan"
+   },
+   "anchor": {
+    "start": 6305,
+    "end": 6362,
+    "quote": "preparing the self-evaluation report and transitionn plan"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 6571,
+    "end": 6625,
+    "quote": "Within 10 days of the effective date of this Agreement"
+   },
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 6593,
+    "end": 6625,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 6961,
+    "end": 7016,
+    "quote": "within 210 days of the effective date of this Agreement"
+   },
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 6984,
+    "end": 7016,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 7114,
+    "end": 7166,
+    "quote": "within 30 days of its receipt of the report and plan"
+   },
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 7132,
+    "end": 7166,
+    "quote": "its receipt of the report and plan"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 7490,
+    "end": 7515,
+    "quote": "within 30 days of receipt"
+   },
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 7508,
+    "end": 7515,
+    "quote": "receipt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 7944,
+    "end": 8053,
+    "quote": "within 30 days of receiving the Department's acceptance of the self-evaluation report and the transition plan"
+   },
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 7962,
+    "end": 8053,
+    "quote": "receiving the Department's acceptance of the self-evaluation report and the transition plan"
+   },
+   "note": "Whichever is earlier of this and l8b",
+   "found_by": "a"
+  },
+  {
+   "id": "l8b",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 8079,
+    "end": 8141,
+    "quote": "Commission's acceptance of the Department's proposed revisions"
+   },
+   "at": {
+    "start": 8057,
+    "end": 8141,
+    "quote": "within 30 days of the Commission's acceptance of the Department's proposed revisions"
+   },
+   "note": "Whichever is earlier of this and l8",
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 8318,
+    "end": 8424,
+    "quote": "within 180 days of receiving the Department's acceptance of the self-evaluation report and transition plan"
+   },
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 8337,
+    "end": 8424,
+    "quote": "receiving the Department's acceptance of the self-evaluation report and transition plan"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 8426,
+    "end": 8453,
+    "quote": "No later than the 210th day"
+   },
+   "times": [
+    "t10"
+   ],
+   "note": "The start of the count is not stated",
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": {
+    "start": 8658,
+    "end": 8685,
+    "quote": "for a period of three years"
+   },
+   "times": [
+    "t11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 8873,
+    "end": 8881,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 9337,
+    "end": 9392,
+    "quote": "within 210 days of the effective date of this Agreement"
+   },
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 9360,
+    "end": 9392,
+    "quote": "effective date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 9394,
+    "end": 9479,
+    "quote": "Within 30 days of the Commission's completion of its obligations under this Agreement"
+   },
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 9416,
+    "end": 9479,
+    "quote": "Commission's completion of its obligations under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 10396,
+    "end": 10494,
+    "quote": "within 30 days of the receipt of an appropriate notice from the Department and annually thereafter"
+   },
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 10418,
+    "end": 10470,
+    "quote": "receipt of an appropriate notice from the Department"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2291,
+    "end": 2295,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2296,
+    "end": 2410,
+    "quote": "designate an individual (\"ADA Coordinator\") to be responsible for carrying out its responsibilities under title II"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The 30 days is read as limiting only the publicity that follows the second 'will'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2415,
+    "end": 2419,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2420,
+    "end": 2493,
+    "quote": "publicize the name, office address, and telephone number of such employee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2565,
+    "end": 2569,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2575,
+    "end": 2720,
+    "quote": "adopt and publish grievance procedures providing for the prompt and equitable resolution of complaints alleging any actions prohibited by the ADA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2790,
+    "end": 2794,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2795,
+    "end": 2923,
+    "quote": "be available in alternate formats designed to ensure effective communication with individuals with hearing or vision impairments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2928,
+    "end": 2932,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2933,
+    "end": 3044,
+    "quote": "be published on two separate occasions in a newspaper of general circulation serving the State of New Hampshire"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3057,
+    "end": 3061,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3067,
+    "end": 3186,
+    "quote": "be prominently posted at all Commission facilities that are open to the public and at all lottery retailers' facilities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3243,
+    "end": 3247,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3248,
+    "end": 3478,
+    "quote": "conduct a self-evaluation of the lottery program within 180 days after the effective date of this Agreement to determine whether it is, when viewed in its entirety, readily accessible to and usable by individuals with disabilities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3530,
+    "end": 3534,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3535,
+    "end": 3787,
+    "quote": "evaluate the facilities of each lottery retailer, including, at a minimum, the accessibility of the parking, the route to the facility, the entrance to the facility, and the point at which the purchase of a lottery ticket takes place (e.g. the counter)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3804,
+    "end": 3808,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3809,
+    "end": 3988,
+    "quote": "include an evaluation of any curb side service provided and of whether individuals with vision or hearing impairments can purchase tickets on an equal basis with other individuals"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4006,
+    "end": 4010,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4011,
+    "end": 4043,
+    "quote": "prepare a self-evaluation report"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items (a) and (b) describe the report, so they are not separate norms",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4179,
+    "end": 4183,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4184,
+    "end": 4293,
+    "quote": "include a review of each lottery retailer's policies, if any, concerning access for persons with disabilities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4795,
+    "end": 4799,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4800,
+    "end": 5029,
+    "quote": "assess the convenience of the locations of accessible lottery retailers their dispersal within geographic areas, the ratio of accessible to inaccessible retailers in each town and each county, and the rate of use of the retailers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5155,
+    "end": 5160,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5161,
+    "end": 5243,
+    "quote": "identify both interim and permanent modification(s) to make the program accessible"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5300,
+    "end": 5304,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5305,
+    "end": 5503,
+    "quote": "ensure substantially equivalent access to the program for individuals with and without disabilities, in terms of number of lottery retailers, convenience of location, dispersal, and frequency of use"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5631,
+    "end": 5635,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5636,
+    "end": 5720,
+    "quote": "develop a transition plan setting forth the steps necessary to complete such changes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5807,
+    "end": 5812,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5833,
+    "end": 6296,
+    "quote": "identify physical obstacles in lottery retail facilities that limit accessibility;\n\n(b) describe in detail the methods that will be used to make the facilities accessible, including arrangements with owners and operators of third party facilities;\n\n(c) specify the schedule for taking the steps necessary to achieve compliance with the ADA, both on an interim and a permanent basis; and,\n\n(d) indicate the official responsible for implementing the transition plan"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Items (a) to (d) describe one thing, the plan, so this is one norm",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6379,
+    "end": 6384,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6385,
+    "end": 6569,
+    "quote": "provide an opportunity to interested persons, including individuals with disabilities or organizations representing individuals with disabilities, to participate by submitting comments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6642,
+    "end": 6646,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6652,
+    "end": 6857,
+    "quote": "publish a notice on two separate occasions in a newspaper of general circulation serving the State of New Hampshire inviting persons with disabilities to participate in preparing the self-evaluation report"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6879,
+    "end": 6888,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6889,
+    "end": 6960,
+    "quote": "submit the self-evaluation report and transition plan to the Department"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7033,
+    "end": 7042,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7043,
+    "end": 7113,
+    "quote": "either accept or reject the self-evaluation report and transition plan"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7230,
+    "end": 7238,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 7239,
+    "end": 7263,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7345,
+    "end": 7350,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7351,
+    "end": 7415,
+    "quote": "identify revisions that would make the report or plan acceptable"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7432,
+    "end": 7436,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7437,
+    "end": 7489,
+    "quote": "accept or reject the Department's proposed revisions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 7716,
+    "end": 7719,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7720,
+    "end": 7810,
+    "quote": "be adjudicated by petition to the Federal District Court for the District of New Hampshire"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Available 'in the discretion of the parties', which could be read as needing both to agree",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7924,
+    "end": 7928,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7929,
+    "end": 7943,
+    "quote": "be implemented"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8",
+    "l8b"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 8298,
+    "end": 8302,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8303,
+    "end": 8317,
+    "quote": "be implemented"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 8470,
+    "end": 8479,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8480,
+    "end": 8546,
+    "quote": "submit to the Department a final report on compliance with the ADA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 8563,
+    "end": 8567,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8568,
+    "end": 8657,
+    "quote": "maintain and make available for public inspection the self-evaluation and transition plan"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8867,
+    "end": 8872,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8882,
+    "end": 8993,
+    "quote": "notify the Department in writing, setting forth the facts and circumstances thought to justify the modification"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 9010,
+    "end": 9014,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9020,
+    "end": 9060,
+    "quote": "provide a proposed alternative provision"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9159,
+    "end": 9168,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9169,
+    "end": 9193,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 9215,
+    "end": 9219,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9220,
+    "end": 9336,
+    "quote": "publish and make available to the public the list of accessible lottery retailers referenced in Paragraph 7(a) above"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 9496,
+    "end": 9500,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9501,
+    "end": 9562,
+    "quote": "update and republish the list of accessible lottery retailers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 9584,
+    "end": 9588,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9589,
+    "end": 9806,
+    "quote": "do a biennial survey and evaluation of all lottery retailers to determine whether the lottery program in New Hampshire is, when viewed in its entirety, readily accessible to and usable by individuals with disabilities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 10180,
+    "end": 10184,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10185,
+    "end": 10356,
+    "quote": "assist the Department in reminding the lottery retailers of their title III responsibilities by distributing a notice to be prepared by the Department to lottery retailers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 10527,
+    "end": 10530,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10531,
+    "end": 10568,
+    "quote": "review compliance with this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 10691,
+    "end": 10694,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10695,
+    "end": 10854,
+    "quote": "institute a civil action seeking specific performance of the provisions of this Agreement in the United States District Court for the District of New Hampshire"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 11521,
+    "end": 11524,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11525,
+    "end": 11556,
+    "quote": "be made available to any person"
+   },
+   "note": "Passive; who may make it available is not said.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 11573,
+    "end": 11577,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11578,
+    "end": 11624,
+    "quote": "provide a copy of this Agreement to any person"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Performed to any person who asks",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": {
+    "start": 5261,
+    "end": 5272,
+    "quote": "paragraph 5"
+   },
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "at": {
+    "start": 9316,
+    "end": 9330,
+    "quote": "Paragraph 7(a)"
+   },
+   "targets": [
+    "c7(a)"
+   ],
+   "relation": "refers_to",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n37",
+   "at": {
+    "start": 10602,
+    "end": 10663,
+    "quote": "this Agreement, or any requirement thereof, has been violated"
+   },
+   "found_by": "ab"
+  }
+ ]
+}
