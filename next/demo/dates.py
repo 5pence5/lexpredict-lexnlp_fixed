@@ -10,11 +10,12 @@ from typing import Any
 
 from reading import CORE
 
+NEEDED = {"certain", "missing_code"}
 type Timeline = Callable[[str, str, str], dict[str, Any]]
 
 
 def core_timeline() -> Timeline | None:
-    """Return a function that dates the deadlines, or None when this copy of the core has none.
+    """Return a function that dates the deadlines, or None when this copy of the core cannot.
 
     It takes the contract, the event dates as a JSON object, and the first day
     to look at for deadlines that repeat ("" leaves those without a date).
@@ -22,6 +23,10 @@ def core_timeline() -> Timeline | None:
     try:
         module = importlib.import_module(f"{CORE}.extractors.deadlines.timeline")
     except ModuleNotFoundError:
+        return None
+    # Older versions do not say what they doubt. The page then counts by itself.
+    entry = module.TimelineEntry
+    if NEEDED - {*dir(entry), *entry.__annotations__}:
         return None
 
     def run(text: str, events: str = "{}", start: str = "") -> dict[str, Any]:
