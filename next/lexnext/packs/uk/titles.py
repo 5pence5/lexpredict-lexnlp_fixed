@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import re
+import string
 from dataclasses import dataclass
 from importlib.resources import files
 
@@ -29,6 +30,19 @@ def normalise_title(title: str) -> str:
     if words and words[0] == "the":
         del words[0]
     return " ".join(w for w in words if w)
+
+
+_PLAIN = str.maketrans(dict.fromkeys(string.punctuation) | {"(": " "})
+_NUMBER_GLUED = re.compile(r"[Nn]os?\.[0-9]")
+
+
+def _normalise_fast(title: str) -> str:
+    """Do what ``normalise_title`` does, much faster for the titles that allow it."""
+    if title.isascii() and "&" not in title and not _NUMBER_GLUED.search(title):
+        norm = " ".join(title.lower().translate(_PLAIN).split())
+        if " ni" not in norm:
+            return norm.removeprefix("the ")
+    return normalise_title(title)
 
 
 _SMALL_WORDS = frozenset(
@@ -71,16 +85,16 @@ class TitleTable:
     """Finds works by title, by number and by path."""
 
     def __init__(self, body: str) -> None:
-        self._works: dict[str, Work] = {}
+        self._works: dict[str, str] = {}
         self._by_title: dict[str, str | tuple[str, ...]] = {}
         self._regnal: dict[tuple[str, str, str], tuple[str, ...]] = {}
         self._loose: dict[str, str | None] | None = None
         self._stems: dict[str, list[str]] | None = None
         last_words = set()
         for line in body.splitlines():
-            path, year, ended, title = line.split("\t")
+            path, year, _, title = line.split("\t")
             parts = path.split("/")
-            self._works[path] = Work(path, title or None, year or parts[1], bool(ended))
+            self._works[path] = line
             if len(parts) == _REGNAL_PATH_PARTS:
                 key = (parts[0], year, parts[-1])
                 self._regnal[key] = (*self._regnal.get(key, ()), path)
@@ -88,7 +102,7 @@ class TitleTable:
                 continue
             # Welsh instruments give the title in both languages.
             for name in title.split(" / "):
-                norm = normalise_title(name)
+                norm = _normalise_fast(name)
                 known = self._by_title.get(norm)
                 if known is None:
                     self._by_title[norm] = path
@@ -96,7 +110,7 @@ class TitleTable:
                     self._by_title[norm] = (known, path)
                 else:
                     self._by_title[norm] = (*known, path)
-                stem = norm.split(" ")
+                stem = norm.rsplit(" ", 2)
                 if len(stem) > 1 and stem[-1].isdigit():
                     last_words.add(stem[-2])
         self.last_words = frozenset(last_words)
@@ -107,7 +121,11 @@ class TitleTable:
 
     def get(self, path: str) -> Work | None:
         """Return the work at a path, or ``None``."""
-        return self._works.get(path)
+        line = self._works.get(path)
+        if line is None:
+            return None
+        _, year, ended, title = line.split("\t")
+        return Work(path, title or None, year or path.split("/")[1], bool(ended))
 
     def by_title(self, norm: str) -> tuple[str, ...]:
         """Return the paths of the works with this normalised title."""

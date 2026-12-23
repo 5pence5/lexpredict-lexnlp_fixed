@@ -85,31 +85,47 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
 - Arbitration rules, notes to the Takeover Code, and FCA Handbook annexes and transitional provisions.
 - Practice Directions, the Takeover Code and the PRA Rulebook have no link to the exact rule.
 - Foreign Acts that share title and year with a UK Act, when nothing nearby names the country.
+- Numbers with unusual captions. About three in ten of the numbers in the harder passages were missed.
 - Local Acts, and private Acts before 1801.
 - Sort codes and account numbers are checked for shape only. The industry's check needs a licensed table.
 
 ## Results
 
-Measured on 2026-12-23. The passages were written and labelled by an AI and no person has checked them, so the first table is
-agreement with those labels, not accuracy. The held-back half was scored once, after all tuning was finished.
+Measured on 2026-12-23. The passages were written and labelled by an AI and no person has checked them, so these tables are
+agreement with those labels, not accuracy.
 
-| 30 held-back passages | Labels | Found with the exact span | Right law, case or number | Extra results |
+Independent check first: on 40 excerpts of real UK contracts, labelled by an AI that did not see this pack, the first
+version found 84% of the laws and 86% of its answers were right. The current version has not been scored on them yet.
+
+**36 passages on court rules, regulators' rules, undated laws and numbers**, held back and scored once. They were written to be
+harder than the first set.
+
+| | Labels | Right, first version | Right now | Extra results now |
 |---|---|---|---|---|
-| Legislation | 103 | 96 | 95 | 3 |
-| Court rules | 14 | 7 | 9 | 0 |
+| Court and regulators' rules | 90 | 25 | 70 | 0 |
+| Legislation | 45 | 26 | 32 | 2 |
+| Identifiers | 73 | 48 | 50 | 0 |
+| Courts | 16 | 14 | 14 | 0 |
+
+**The first 30 held-back passages.** This is the second time they were scored, so they are no longer a clean test. Nothing was
+tuned on them.
+
+| | Labels | Right, first version | Right now | Extra results now |
+|---|---|---|---|---|
+| Legislation | 103 | 95 | 98 | 0 |
+| Court rules | 14 | 9 | 14 | 0 |
 | Cases | 46 | 46 | 46 | 0 |
 | Courts | 18 | 18 | 18 | 0 |
-| Identifiers | 38 | 31 | 31 | 0 |
+| Identifiers | 38 | 31 | 32 | 0 |
 
-IBAN, LEI and ISIN are left out, because the European pack finds those.
+IBAN, LEI and ISIN are left out, because the European pack finds those. "Right" means the right law, case or number. The span
+can be slightly off.
 
 | Other checks | Result |
 |---|---|
 | Citations marked up by the editors of legislation.gov.uk, documents used for tuning | 4,880 of 4,916 found (99%) |
-| The same, documents held back and scored once | 891 of 966 found (92%) |
-| 600 contracts, nearly all American (16.6 million characters) | 58 results, nearly all of them real UK references |
-
-A "right" result can have a span that is slightly off, which is why court rules have more right than exact.
+| The same, documents held back, first version, scored once | 891 of 966 found (92%) |
+| 600 contracts, nearly all American (16.6 million characters) | 61 results, nearly all of them real UK references |
 
 ## Updating the titles
 
@@ -122,5 +138,5 @@ The site asks for five seconds between requests, so a full download takes about 
 
 ## Tests
 
-`tests/packs/uk/labels` holds 60 passages with labels made by an AI. `test_answer_key.py` checks that scores on the
+`tests/packs/uk/labels` holds 132 passages with labels made by an AI. `test_answer_key.py` checks that scores on the
 development half do not drop.
