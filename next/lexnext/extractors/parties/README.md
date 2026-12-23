@@ -154,3 +154,21 @@ as "Purchasers", so 100% is not possible. Extra parties are not measured here.
 - Only English is read. Scanned text with broken words is not repaired.
 
 To repeat the measurements, see `tests/extractors/parties/evaluation/`.
+
+### Forms, clauses, letters and lists of public bodies
+
+72 more short public contracts from 59 publishers (28 for tuning, 44 kept back; AI labels, not
+checked by a person; not published here). Contracting parties only. The kept-back half was
+scored once, after the rules were finished, so it is spent for parties.
+
+| Kept-back half, 106 parties | Found | Returned | Right of those returned | Every party right |
+| --- | --: | --: | --: | --: |
+| First release | 19 | 27 | 70% | 4 of 44 |
+| Before this step | 39 | 49 | 80% | 10 of 44 |
+| Now | 63 (59%) | 75 | 84% | 13 of 44 |
+
+On the tuning half it finds 60 of 69 (87%), so the rules still fit the contracts they were
+written on better than new ones. Company contracts score the same as before. The new reading
+(`actors.py`) runs only when nothing else gives two parties. In 1,300 company contracts and
+other documents nothing crashed. A pension or share plan can still show an extra side such
+as "Participant".
